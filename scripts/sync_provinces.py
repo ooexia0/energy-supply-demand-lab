@@ -53,19 +53,29 @@ def hydro(frequency):
     return result
 
 
-def coal_price(identifier):
+def coal_price(identifier, previous=None):
     site, province_title, pattern = MOFCOM[identifier]
     home = f"{CIF}/site/html/{site}/"
     links = Page(text_page(home)).links
+    if identifier == "gz-coal":
+        # Recent bulletins often disclose only percentage changes. The archive
+        # lists both household goods and producer prices, with ten rows per page.
+        archive = CIF + "/newsite/content/content/front/listPage?current=1&size=36&blockid=916088"
+        try:
+            links.extend(Page(text_page(archive)).links)
+        except (OSError, ValueError):
+            pass
     rows, seen = [], set()
+    inspected = []
     for href, title in links:
         if "重要生产资料" not in title or province_title not in title:
             continue
         url = urljoin(home, href)
-        if (url in seen or urlsplit(url).hostname != "cif.mofcom.gov.cn" or
+        article_id = urlsplit(url).path.rsplit("/", 1)[-1]
+        if (article_id in seen or urlsplit(url).hostname != "cif.mofcom.gov.cn" or
                 not re.search(r"/(?:newsite|site)/html/" + site + r"/", url)):
             continue
-        seen.add(url)
+        seen.add(article_id)
         period = WEEK.search(title)
         if not period:
             continue
@@ -76,9 +86,30 @@ def coal_price(identifier):
             article = Page(text_page(url)).compact
         except (ValueError, OSError):
             continue
+        if province_title in article and "煤炭" in article:
+            inspected.append(end.isoformat())
         match = re.search(pattern, article)
         if match and province_title in article:
             rows.append({"period": end.isoformat(), "value": float(match[1].replace(",", "")), "url": url})
+    if identifier == "gz-coal" and inspected:
+        # Re-read the last known price from the original report when newer
+        # bulletins omit levels. Keep the original observation date.
+        if previous and max((p["period"] for p in rows), default="") < previous["period"]:
+            old_article = Page(text_page(previous["url"])).compact
+            match = re.search(pattern, old_article)
+            dt = WEEK.search(old_article)
+            if dt and match and province_title in old_article:
+                y, m, _, end_m, day = dt.groups()
+                end_m = int(end_m or m)
+                period = date(int(y) + (end_m < int(m)), end_m, int(day)).isoformat()
+                if period == previous["period"]:
+                    rows.append({"period":period, "value":float(match[1].replace(",", "")), "url":previous["url"]})
+        if rows:
+            observed, reviewed = max(p["period"] for p in rows), max(inspected)
+            note = f"已核读至{reviewed}期周报，最新可核实的煤炭均价所属期为{observed}。"
+            if reviewed > observed:
+                note += "较近的已核读周报仅披露涨跌幅或行情描述，保留原统计期。"
+            return {identifier:rows}, {"message":note,"reportPeriod":reviewed,"observationPeriod":observed}
     if not rows:
         raise ValueError("本期未取得同口径的绝对价格，已保留前期报价")
     return {identifier: rows}
@@ -145,7 +176,8 @@ def source_jobs(by_id):
         ("nbs-annual", "国家统计局分省一次能源年产量", lambda: annual_fuel(by_id)),
     ]
     for key in MOFCOM:
-        jobs.append((key, by_id[key]["region"]+" · "+by_id[key]["name"], lambda k=key: coal_price(k)))
+        jobs.append((key, by_id[key]["region"]+" · "+by_id[key]["name"],
+                     lambda k=key: coal_price(k, by_id[k]["points"][-1])))
     for key, routine in [("gd-guangzhou-port-coal", guangzhou_port_price),
                          ("gd-guangzhou-gas-cap", guangzhou_price), ("hn-haikou-industrial-gas", haikou_price)]:
         jobs.append((key, by_id[key]["name"], lambda k=key, f=routine: {k:f()}))
@@ -166,6 +198,9 @@ def refresh():
             record = dict(old.get(key, {}), id=key, name=name, lastAttempt=today)
             try:
                 incoming = future.result()
+                details = {}
+                if isinstance(incoming, tuple):
+                    incoming, details = incoming
                 updates = {}
                 for sid, rows in incoming.items():
                     if not rows:
@@ -180,6 +215,7 @@ def refresh():
                     by_id[sid]["points"] = points
                     by_id[sid]["updatedAt"] = today
                 record.update(status="ok", lastSuccess=today, message="已核对可解析的公开数据")
+                record.update(details)
                 count += 1
             except Exception as exc:
                 record.update(status="error", message="本次未取到可复核数据，保留先前观测")

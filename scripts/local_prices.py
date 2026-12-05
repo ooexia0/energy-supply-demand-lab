@@ -7,8 +7,10 @@ from sync_energy import Page, text_page
 
 
 GUANGZHOU = "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/"
-MONITORS = ("https://www.chinaprice.cn/sydzqk/index.jhtml",
-            "https://jgjc.ndrc.gov.cn/sydzqk/index.jhtml")
+MONITORS = ("https://www.chinaprice.cn/nzsn/index.jhtml",
+            "https://www.chinaprice.cn/sydzqk/index.jhtml",
+            "https://jgjc.ndrc.gov.cn/sydzqk/index.jhtml",
+            "https://jgjc.ndrc.gov.cn/sp/index.jhtml")
 PORT_REPORTS = ("https://stock.finance.sina.com.cn/stock/go.php/vReport_List/kind/search/"
                 "index.phtml?industry=sw2_410100&t1=33")
 ARTICLE_HOSTS = {"fgw.gz.gov.cn", "www.gz.gov.cn", "www.chinaprice.cn", "jgjc.ndrc.gov.cn",
@@ -80,6 +82,9 @@ def latest_monitor(index):
     if not entries:
         raise ValueError("未发现价格监测月报第三分册链接")
     report = max(entries)
+    last_month = (date.today().replace(day=1) - timedelta(days=1)).replace(day=1)
+    if report < last_month:
+        raise ValueError("目录只列出较早的月报：" + report.strftime("%Y-%m"))
     url = entries[report]
     period = (report - timedelta(days=1)).strftime("%Y-%m")
     return haikou_point(text_page(url), url, period)

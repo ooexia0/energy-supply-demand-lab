@@ -48,7 +48,7 @@
   }
   function syncDetails(data) {
     const sync = data?.sync || {};
-    const status = {ok:"正常",success:"正常",verified:"已核验",partial:"部分来源未更新",error:"本次采集失败",failed:"本次采集失败",seed:"首批整理",seeded:"首批整理",manual:"人工整理",curated:"人工整理",warning:"部分来源需核查",unchanged:"无新增",updated:"已更新",unavailable:"暂无法获取"};
+    const status = {archive:"按原表归档",pending:"待核对",ok:"正常",success:"正常",verified:"已核验",partial:"部分来源未更新",error:"本次采集失败",failed:"本次采集失败",seed:"首批整理",seeded:"首批整理",manual:"人工整理",curated:"人工整理",warning:"部分来源需核查",unchanged:"无新增",updated:"已更新",unavailable:"暂无法获取"};
     const sourceLines = list(sync.sources).map(s => {
       if (typeof s === "string") return esc(s);
       const name = text(s.name || s.sourceName || s.label || s.source || s.id);
@@ -72,18 +72,27 @@
       '<div class="li-toolbar"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div><label class="li-search"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input type="search" aria-label="搜索政策、文号或要点" placeholder="搜索政策、文号或要点"></label></div>'+
       '<div class="li-pgrid"><section class="li-list"><h2 class="li-list-title" aria-live="polite"></h2><div class="li-scroll-list"></div></section><article class="li-detail" aria-label="所选政策详情"></article></div>'+syncDetails(data);
     const chips=root.querySelector(".li-chipset"), feed=root.querySelector(".li-scroll-list"), detail=root.querySelector(".li-detail");
+    const relatedResearch = {
+      "vpp-814": ["#experiment/security", "用典型日模型比较移峰前后的晚峰缺口"],
+      "hydro-wind-solar-92": ["#energy/yn-hydro-monthly", "查看云南水电发电量的丰枯季变化"],
+      "power-plan-942": ["#experiment/security", "推演高温少水条件下的供需平衡"],
+      "oil-gas-1055": ["#energy/cn-gas-production", "查看全国规上工业天然气产量"],
+      "coal-979": ["#energy/cn-coal-production", "查看全国规上工业原煤产量"]
+    };
     function selectPolicy(item) {
       selected=item?.id;
       feed.querySelectorAll('[data-policy-id]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.policyId===selected)));
       if (!item) { detail.innerHTML='<div class="li-empty">暂无匹配政策，请调整专题或关键词。</div>'; return; }
       const reviewed=item.reviewStatus==="reviewed";
+      const related=reviewed && relatedResearch[item.id];
       const highlights=list(item.highlights).map(h=>typeof h==="string"?h:text(h?.text)).filter(Boolean);
       detail.innerHTML='<div class="li-date">'+esc(categoryLabel(item.category))+'</div><h2>'+esc(item.title)+'</h2>'+
         '<div class="li-meta">'+[item.issuer,item.number,item.date && (item.dateType || "文件日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
         '<h3>政策重点'+(reviewed?' · 要点转述':'')+'</h3>'+
         (highlights.length?'<ul class="li-highlights">'+highlights.map(v=>'<li>'+highlight(v,item.category,item.keyTerms)+'</li>').join('')+'</ul>':'<p class="li-data-source">已收录政策原文，重点条款待整理。</p>')+
         '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'待研判')+'</h3><p>'+
-        esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，具体条款及其对研究假设的影响待核实。")+'</p></section>'+
+        esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，具体条款及其对研究假设的影响待核实。")+'</p>'+
+        (related?'<a class="li-research-link" href="'+related[0]+'">'+related[1]+' →</a>':'')+'</section>'+
         '<div class="li-source"><span>'+esc(item.sourceName || item.issuer || "政策来源")+'</span>'+link(item.url,"查阅政策原文")+(item.locator?'<span>条文位置　'+esc(item.locator)+'</span>':'')+'</div>';
     }
     function filter() {
