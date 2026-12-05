@@ -127,10 +127,12 @@ def annual_fuel(series):
                 if key in series and math.isfinite(val) and val >= 0:
                     rows.setdefault(key, {})[period[1]] = val
         for key, values in rows.items():
-            baseline = {p["period"]:p["value"] for p in series[key]["points"] if "stats.gov.cn/sj/ndsj/" in p.get("url","")}
+            baseline = {p["period"]:p for p in series[key]["points"] if "stats.gov.cn/sj/ndsj/" in p.get("url","")}
             overlap = values.keys() & baseline.keys()
-            if overlap and all(abs(values[t]-baseline[t]) <= 0.11 for t in overlap):
-                results[key] = [{"period":t, "value":v, "url":"https://data.stats.gov.cn/"} for t,v in values.items() if t not in baseline]
+            if overlap and all(abs(values[t] - baseline[t]["value"]) <= 0.11 for t in overlap):
+                results[key] = [baseline[t] if t in baseline else
+                                {"period":t, "value":v, "url":"https://data.stats.gov.cn/"}
+                                for t, v in values.items()]
     if not any(results.values()):
         raise ValueError("尚未获得可与年鉴复核的新资料，沿用原表")
     return {key: points for key, points in results.items() if points}
@@ -145,9 +147,7 @@ def source_jobs(by_id):
     for key in MOFCOM:
         jobs.append((key, by_id[key]["region"]+" · "+by_id[key]["name"], lambda k=key: coal_price(k)))
     for key, routine in [("gd-guangzhou-port-coal", guangzhou_port_price),
-                         ("gd-guangzhou-gas-cap", guangzhou_price), ("hi-haikou-industrial-gas", haikou_price)]:
-        if key == "hi-haikou-industrial-gas":
-            key = next(s["id"] for s in by_id.values() if s["region"] == "海南" and s["kind"] == "price")
+                         ("gd-guangzhou-gas-cap", guangzhou_price), ("hn-haikou-industrial-gas", haikou_price)]:
         jobs.append((key, by_id[key]["name"], lambda k=key, f=routine: {k:f()}))
     return jobs
 
@@ -181,13 +181,15 @@ def refresh():
                     by_id[sid]["updatedAt"] = today
                 record.update(status="ok", lastSuccess=today, message="已核对可解析的公开数据")
                 count += 1
-            except (ValueError, OSError, TypeError, KeyError, IndexError) as exc:
+            except Exception as exc:
                 record.update(status="error", message="本次未取到可复核数据，保留先前观测")
                 print(f"{key}: {type(exc).__name__}: {exc}")
             records[key] = record
     ordered = [records[k] for k,_,_ in jobs]
     ordered.append({"id":"gd-dapeng-gas-purchase","name":"深圳燃气向广东大鹏年度采购价","status":"archive",
                     "message":"按企业公开披露归档，当前保留2020—2025年已复核观测"})
+    ordered.append({"id":"nbs-coal-yearbook","name":"国家统计局年鉴分省原煤产量","status":"archive",
+                    "message":"2023和2024年按年鉴表逐项复核。国家数据仅在返回同指标且与年鉴重叠期吻合时续接。"})
     data["sync"].update(lastAttempt=today, lastSuccess=today if count==len(jobs) else data["sync"].get("lastSuccess"),
                         status="ok" if count==len(jobs) else "partial" if count else "error",
                         message=f"已核对{count}/{len(jobs)}项自动来源。各序列按原发布频率更新。", sources=ordered)
