@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102c2c">
+  <meta name="theme-color" content="#091923">
+  <meta name="description" content="追踪国家能源电力政策、全球与中国一次能源供给和价格，查看南方五省区地图及研究模型。">
   <title>能源电力供需研究平台</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./intel.css">
+  <script defer src="./data/snapshot.js"></script>
+  <script defer src="./map-view.js"></script>
+  <script defer src="./intel.js"></script>
+  <script defer src="./dashboard.js"></script>
   <script defer src="./research.js"></script>
   <script defer src="./scenario.js"></script>
   <script defer src="./methods.js"></script>
@@ -21,14 +28,14 @@
         <span>供需研究平台<small>ENERGY SYSTEMS LAB</small></span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a href="#overview" data-nav="overview">研究总览</a><a href="#research" data-nav="research">研究框架</a><a href="#experiment" data-nav="experiment">模型推演</a><a href="#resources" data-nav="resources">成果与资源</a>
+        <a href="#overview" data-nav="overview">研究总览</a><a href="#energy" data-nav="energy">能源监测</a><a href="#policy" data-nav="policy">国家政策</a><a href="#research" data-nav="research">研究框架</a><a href="#experiment" data-nav="experiment">模型推演</a><a href="#resources" data-nav="resources">成果与资源</a>
       </nav>
       <button id="tour-start" class="tour-start" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 18 3-4 3 4M8 6l5 2.5L8 11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>汇报演示</button>
     </div>
   </header>
   <div id="tourbar" hidden></div>
   <main id="main-content" tabindex="-1"></main>
-  <footer class="page-footer"><div><strong>能源电力供需研究平台</strong><span>南方五省区 · 研究展示版</span></div><a href="#overview">研究总览 ↑</a></footer>
+  <footer class="page-footer"><div><strong>能源电力供需研究平台</strong><span>南方五省区 · 供需协同研究</span></div><a href="#overview">研究总览 ↑</a></footer>
   <noscript>请启用 JavaScript 查看研究框架和交互模型。</noscript>
 </body>
 </html>

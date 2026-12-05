@@ -1,0 +1,3711 @@
+{
+ "schemaVersion": 1,
+ "asOf": "2026-12-05",
+ "sync": {
+  "lastAttempt": null,
+  "lastSuccess": null,
+  "status": "seed",
+  "message": "首批数据根据原始公开表逐项提取。各项统计期见指标，后续同步结果按来源记录。",
+  "sources": []
+ },
+ "series": [
+  {
+   "id": "gd-hydro-monthly",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "月度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2016-01",
+     "value": 22.64
+    },
+    {
+     "period": "2016-02",
+     "value": 23.31
+    },
+    {
+     "period": "2016-03",
+     "value": 27.05
+    },
+    {
+     "period": "2016-04",
+     "value": 33.62
+    },
+    {
+     "period": "2016-05",
+     "value": 37.8
+    },
+    {
+     "period": "2016-06",
+     "value": 40.89
+    },
+    {
+     "period": "2016-07",
+     "value": 37.77
+    },
+    {
+     "period": "2016-08",
+     "value": 33.79
+    },
+    {
+     "period": "2016-09",
+     "value": 29.55
+    },
+    {
+     "period": "2016-10",
+     "value": 24.67
+    },
+    {
+     "period": "2016-11",
+     "value": 22.5
+    },
+    {
+     "period": "2016-12",
+     "value": 20.38
+    },
+    {
+     "period": "2017-01",
+     "value": 15.11
+    },
+    {
+     "period": "2017-02",
+     "value": 14.13
+    },
+    {
+     "period": "2017-03",
+     "value": 16.67
+    },
+    {
+     "period": "2017-04",
+     "value": 16.82
+    },
+    {
+     "period": "2017-05",
+     "value": 18.12
+    },
+    {
+     "period": "2017-06",
+     "value": 22.43
+    },
+    {
+     "period": "2017-07",
+     "value": 23.13
+    },
+    {
+     "period": "2017-08",
+     "value": 19.68
+    },
+    {
+     "period": "2017-09",
+     "value": 17.26
+    },
+    {
+     "period": "2017-10",
+     "value": 15.16
+    },
+    {
+     "period": "2017-11",
+     "value": 12.37
+    },
+    {
+     "period": "2017-12",
+     "value": 14.72
+    },
+    {
+     "period": "2018-01",
+     "value": 11.95
+    },
+    {
+     "period": "2018-02",
+     "value": 10.8
+    },
+    {
+     "period": "2018-03",
+     "value": 10.85
+    },
+    {
+     "period": "2018-04",
+     "value": 10.45
+    },
+    {
+     "period": "2018-05",
+     "value": 12.75
+    },
+    {
+     "period": "2018-06",
+     "value": 13.22
+    },
+    {
+     "period": "2018-07",
+     "value": 13.86
+    },
+    {
+     "period": "2018-08",
+     "value": 14.9
+    },
+    {
+     "period": "2018-09",
+     "value": 16
+    },
+    {
+     "period": "2018-10",
+     "value": 13.02
+    },
+    {
+     "period": "2018-11",
+     "value": 10.97
+    },
+    {
+     "period": "2018-12",
+     "value": 11.4
+    },
+    {
+     "period": "2019-01",
+     "value": 8.6
+    },
+    {
+     "period": "2019-02",
+     "value": 9.73
+    },
+    {
+     "period": "2019-03",
+     "value": 16.59
+    },
+    {
+     "period": "2019-04",
+     "value": 20.76
+    },
+    {
+     "period": "2019-05",
+     "value": 21.54
+    },
+    {
+     "period": "2019-06",
+     "value": 24.39
+    },
+    {
+     "period": "2019-07",
+     "value": 23.56
+    },
+    {
+     "period": "2019-08",
+     "value": 19.44
+    },
+    {
+     "period": "2019-09",
+     "value": 15.6
+    },
+    {
+     "period": "2019-10",
+     "value": 11.76
+    },
+    {
+     "period": "2019-11",
+     "value": 9.44
+    },
+    {
+     "period": "2019-12",
+     "value": 9.42
+    },
+    {
+     "period": "2020-01",
+     "value": 9.82
+    },
+    {
+     "period": "2020-02",
+     "value": 11.2
+    },
+    {
+     "period": "2020-03",
+     "value": 14.05
+    },
+    {
+     "period": "2020-04",
+     "value": 15.18
+    },
+    {
+     "period": "2020-05",
+     "value": 15.11
+    },
+    {
+     "period": "2020-06",
+     "value": 17.57
+    },
+    {
+     "period": "2020-07",
+     "value": 14.25
+    },
+    {
+     "period": "2020-08",
+     "value": 13.3
+    },
+    {
+     "period": "2020-09",
+     "value": 13.11
+    },
+    {
+     "period": "2020-10",
+     "value": 12.92
+    },
+    {
+     "period": "2020-11",
+     "value": 10.03
+    },
+    {
+     "period": "2020-12",
+     "value": 10.63
+    },
+    {
+     "period": "2021-01",
+     "value": 9.16
+    },
+    {
+     "period": "2021-02",
+     "value": 8.75
+    },
+    {
+     "period": "2021-03",
+     "value": 9.24
+    },
+    {
+     "period": "2021-04",
+     "value": 8.96
+    },
+    {
+     "period": "2021-05",
+     "value": 13.68
+    },
+    {
+     "period": "2021-06",
+     "value": 13.85
+    },
+    {
+     "period": "2021-07",
+     "value": 10.67
+    },
+    {
+     "period": "2021-08",
+     "value": 10.38
+    },
+    {
+     "period": "2021-09",
+     "value": 9.94
+    },
+    {
+     "period": "2021-10",
+     "value": 8.09
+    },
+    {
+     "period": "2021-11",
+     "value": 8.92
+    },
+    {
+     "period": "2021-12",
+     "value": 8.63
+    },
+    {
+     "period": "2022-01",
+     "value": 8.14
+    },
+    {
+     "period": "2022-02",
+     "value": 9.29
+    },
+    {
+     "period": "2022-03",
+     "value": 12.85
+    },
+    {
+     "period": "2022-04",
+     "value": 12.38
+    },
+    {
+     "period": "2022-05",
+     "value": 18.47
+    },
+    {
+     "period": "2022-06",
+     "value": 23.28
+    },
+    {
+     "period": "2022-07",
+     "value": 23.93
+    },
+    {
+     "period": "2022-08",
+     "value": 18.33
+    },
+    {
+     "period": "2022-09",
+     "value": 14.59
+    },
+    {
+     "period": "2022-10",
+     "value": 12.63
+    },
+    {
+     "period": "2022-11",
+     "value": 11.96
+    },
+    {
+     "period": "2022-12",
+     "value": 11.44
+    },
+    {
+     "period": "2023-01",
+     "value": 13.33
+    },
+    {
+     "period": "2023-02",
+     "value": 15.39
+    },
+    {
+     "period": "2023-03",
+     "value": 17.74
+    },
+    {
+     "period": "2023-04",
+     "value": 22.79
+    },
+    {
+     "period": "2023-05",
+     "value": 21.85
+    },
+    {
+     "period": "2023-06",
+     "value": 19.67
+    },
+    {
+     "period": "2023-07",
+     "value": 20.16
+    },
+    {
+     "period": "2023-08",
+     "value": 21.29
+    },
+    {
+     "period": "2023-09",
+     "value": 23.17
+    },
+    {
+     "period": "2023-10",
+     "value": 20.19
+    },
+    {
+     "period": "2023-11",
+     "value": 17.39
+    },
+    {
+     "period": "2023-12",
+     "value": 16.78
+    },
+    {
+     "period": "2024-01",
+     "value": 16.37
+    },
+    {
+     "period": "2024-02",
+     "value": 16.78
+    },
+    {
+     "period": "2024-03",
+     "value": 18.08
+    },
+    {
+     "period": "2024-04",
+     "value": 24.86
+    },
+    {
+     "period": "2024-05",
+     "value": 30.88
+    },
+    {
+     "period": "2024-06",
+     "value": 32.27
+    },
+    {
+     "period": "2024-07",
+     "value": 29.25
+    },
+    {
+     "period": "2024-08",
+     "value": 28.88
+    },
+    {
+     "period": "2024-09",
+     "value": 24.89
+    },
+    {
+     "period": "2024-10",
+     "value": 17.36
+    },
+    {
+     "period": "2024-11",
+     "value": 15.28
+    },
+    {
+     "period": "2024-12",
+     "value": 14.44
+    },
+    {
+     "period": "2025-01",
+     "value": 15.09
+    },
+    {
+     "period": "2025-02",
+     "value": 14.38
+    },
+    {
+     "period": "2025-03",
+     "value": 12.5
+    },
+    {
+     "period": "2025-04",
+     "value": 13.84
+    },
+    {
+     "period": "2025-05",
+     "value": 18.94
+    },
+    {
+     "period": "2025-06",
+     "value": 22.32
+    },
+    {
+     "period": "2025-07",
+     "value": 23.07
+    },
+    {
+     "period": "2025-08",
+     "value": 27.83
+    },
+    {
+     "period": "2025-09",
+     "value": 22.38
+    },
+    {
+     "period": "2025-10",
+     "value": 19.22
+    },
+    {
+     "period": "2025-11",
+     "value": 16.44
+    },
+    {
+     "period": "2025-12",
+     "value": 14.74
+    },
+    {
+     "period": "2026-01",
+     "value": 14.61
+    },
+    {
+     "period": "2026-02",
+     "value": 14.54
+    },
+    {
+     "period": "2026-03",
+     "value": 14.54
+    },
+    {
+     "period": "2026-04",
+     "value": 18.65
+    },
+    {
+     "period": "2026-05",
+     "value": 21.16
+    },
+    {
+     "period": "2026-06",
+     "value": 24.27
+    },
+    {
+     "period": "2026-07",
+     "value": 27.27
+    },
+    {
+     "period": "2026-08",
+     "value": 28.38
+    },
+    {
+     "period": "2026-09",
+     "value": 22.46
+    },
+    {
+     "period": "2026-10",
+     "value": 16.85
+    }
+   ]
+  },
+  {
+   "id": "gx-hydro-monthly",
+   "scope": "province",
+   "region": "广西",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "月度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2016-01",
+     "value": 44.47
+    },
+    {
+     "period": "2016-02",
+     "value": 44.24
+    },
+    {
+     "period": "2016-03",
+     "value": 53.36
+    },
+    {
+     "period": "2016-04",
+     "value": 57.74
+    },
+    {
+     "period": "2016-05",
+     "value": 63.56
+    },
+    {
+     "period": "2016-06",
+     "value": 62.48
+    },
+    {
+     "period": "2016-07",
+     "value": 60.47
+    },
+    {
+     "period": "2016-08",
+     "value": 52.91
+    },
+    {
+     "period": "2016-09",
+     "value": 38.12
+    },
+    {
+     "period": "2016-10",
+     "value": 28.22
+    },
+    {
+     "period": "2016-11",
+     "value": 25.08
+    },
+    {
+     "period": "2016-12",
+     "value": 29.92
+    },
+    {
+     "period": "2017-01",
+     "value": 26.71
+    },
+    {
+     "period": "2017-02",
+     "value": 29.3
+    },
+    {
+     "period": "2017-03",
+     "value": 39.57
+    },
+    {
+     "period": "2017-04",
+     "value": 44.6
+    },
+    {
+     "period": "2017-05",
+     "value": 44.11
+    },
+    {
+     "period": "2017-06",
+     "value": 44.98
+    },
+    {
+     "period": "2017-07",
+     "value": 53.36
+    },
+    {
+     "period": "2017-08",
+     "value": 60.91
+    },
+    {
+     "period": "2017-09",
+     "value": 67.37
+    },
+    {
+     "period": "2017-10",
+     "value": 47.47
+    },
+    {
+     "period": "2017-11",
+     "value": 45.76
+    },
+    {
+     "period": "2017-12",
+     "value": 48.37
+    },
+    {
+     "period": "2018-01",
+     "value": 40.95
+    },
+    {
+     "period": "2018-02",
+     "value": 39.09
+    },
+    {
+     "period": "2018-03",
+     "value": 42.09
+    },
+    {
+     "period": "2018-04",
+     "value": 41.4
+    },
+    {
+     "period": "2018-05",
+     "value": 51.85
+    },
+    {
+     "period": "2018-06",
+     "value": 58.77
+    },
+    {
+     "period": "2018-07",
+     "value": 64.5
+    },
+    {
+     "period": "2018-08",
+     "value": 52.26
+    },
+    {
+     "period": "2018-09",
+     "value": 47.84
+    },
+    {
+     "period": "2018-10",
+     "value": 44.98
+    },
+    {
+     "period": "2018-11",
+     "value": 42.01
+    },
+    {
+     "period": "2018-12",
+     "value": 36.98
+    },
+    {
+     "period": "2019-01",
+     "value": 38.01
+    },
+    {
+     "period": "2019-02",
+     "value": 43.24
+    },
+    {
+     "period": "2019-03",
+     "value": 54.71
+    },
+    {
+     "period": "2019-04",
+     "value": 52.47
+    },
+    {
+     "period": "2019-05",
+     "value": 38.83
+    },
+    {
+     "period": "2019-06",
+     "value": 56.77
+    },
+    {
+     "period": "2019-07",
+     "value": 68.14
+    },
+    {
+     "period": "2019-08",
+     "value": 53.47
+    },
+    {
+     "period": "2019-09",
+     "value": 36.9
+    },
+    {
+     "period": "2019-10",
+     "value": 32
+    },
+    {
+     "period": "2019-11",
+     "value": 34.1
+    },
+    {
+     "period": "2019-12",
+     "value": 37.92
+    },
+    {
+     "period": "2020-01",
+     "value": 27.1
+    },
+    {
+     "period": "2020-02",
+     "value": 28.35
+    },
+    {
+     "period": "2020-03",
+     "value": 43.44
+    },
+    {
+     "period": "2020-04",
+     "value": 48.63
+    },
+    {
+     "period": "2020-05",
+     "value": 35.81
+    },
+    {
+     "period": "2020-06",
+     "value": 61.01
+    },
+    {
+     "period": "2020-07",
+     "value": 63.79
+    },
+    {
+     "period": "2020-08",
+     "value": 42.96
+    },
+    {
+     "period": "2020-09",
+     "value": 51
+    },
+    {
+     "period": "2020-10",
+     "value": 55.94
+    },
+    {
+     "period": "2020-11",
+     "value": 47.58
+    },
+    {
+     "period": "2020-12",
+     "value": 52.55
+    },
+    {
+     "period": "2021-01",
+     "value": 34.07
+    },
+    {
+     "period": "2021-02",
+     "value": 30.63
+    },
+    {
+     "period": "2021-03",
+     "value": 38.09
+    },
+    {
+     "period": "2021-04",
+     "value": 43.03
+    },
+    {
+     "period": "2021-05",
+     "value": 56.47
+    },
+    {
+     "period": "2021-06",
+     "value": 49.72
+    },
+    {
+     "period": "2021-07",
+     "value": 49.96
+    },
+    {
+     "period": "2021-08",
+     "value": 43
+    },
+    {
+     "period": "2021-09",
+     "value": 36.13
+    },
+    {
+     "period": "2021-10",
+     "value": 25.15
+    },
+    {
+     "period": "2021-11",
+     "value": 32.95
+    },
+    {
+     "period": "2021-12",
+     "value": 37.44
+    },
+    {
+     "period": "2022-01",
+     "value": 35.83
+    },
+    {
+     "period": "2022-02",
+     "value": 41.53
+    },
+    {
+     "period": "2022-03",
+     "value": 58.72
+    },
+    {
+     "period": "2022-04",
+     "value": 51.31
+    },
+    {
+     "period": "2022-05",
+     "value": 65.97
+    },
+    {
+     "period": "2022-06",
+     "value": 72.97
+    },
+    {
+     "period": "2022-07",
+     "value": 68.89
+    },
+    {
+     "period": "2022-08",
+     "value": 47.75
+    },
+    {
+     "period": "2022-09",
+     "value": 36.51
+    },
+    {
+     "period": "2022-10",
+     "value": 25.79
+    },
+    {
+     "period": "2022-11",
+     "value": 23.03
+    },
+    {
+     "period": "2022-12",
+     "value": 25.41
+    },
+    {
+     "period": "2023-01",
+     "value": 26.79
+    },
+    {
+     "period": "2023-02",
+     "value": 28.04
+    },
+    {
+     "period": "2023-03",
+     "value": 29.14
+    },
+    {
+     "period": "2023-04",
+     "value": 29.09
+    },
+    {
+     "period": "2023-05",
+     "value": 34.33
+    },
+    {
+     "period": "2023-06",
+     "value": 36.61
+    },
+    {
+     "period": "2023-07",
+     "value": 30.08
+    },
+    {
+     "period": "2023-08",
+     "value": 40.37
+    },
+    {
+     "period": "2023-09",
+     "value": 35.74
+    },
+    {
+     "period": "2023-10",
+     "value": 25.14
+    },
+    {
+     "period": "2023-11",
+     "value": 20.72
+    },
+    {
+     "period": "2023-12",
+     "value": 25.13
+    },
+    {
+     "period": "2024-01",
+     "value": 26.35
+    },
+    {
+     "period": "2024-02",
+     "value": 29.41
+    },
+    {
+     "period": "2024-03",
+     "value": 35.05
+    },
+    {
+     "period": "2024-04",
+     "value": 37.22
+    },
+    {
+     "period": "2024-05",
+     "value": 60.44
+    },
+    {
+     "period": "2024-06",
+     "value": 65.05
+    },
+    {
+     "period": "2024-07",
+     "value": 64.24
+    },
+    {
+     "period": "2024-08",
+     "value": 60.19
+    },
+    {
+     "period": "2024-09",
+     "value": 42.94
+    },
+    {
+     "period": "2024-10",
+     "value": 41.05
+    },
+    {
+     "period": "2024-11",
+     "value": 40.37
+    },
+    {
+     "period": "2024-12",
+     "value": 37.53
+    },
+    {
+     "period": "2025-01",
+     "value": 32.09
+    },
+    {
+     "period": "2025-02",
+     "value": 30.92
+    },
+    {
+     "period": "2025-03",
+     "value": 33.57
+    },
+    {
+     "period": "2025-04",
+     "value": 26.8
+    },
+    {
+     "period": "2025-05",
+     "value": 44.16
+    },
+    {
+     "period": "2025-06",
+     "value": 57.58
+    },
+    {
+     "period": "2025-07",
+     "value": 82.69
+    },
+    {
+     "period": "2025-08",
+     "value": 81.38
+    },
+    {
+     "period": "2025-09",
+     "value": 70.24
+    },
+    {
+     "period": "2025-10",
+     "value": 87.71
+    },
+    {
+     "period": "2025-11",
+     "value": 65.53
+    },
+    {
+     "period": "2025-12",
+     "value": 44.32
+    },
+    {
+     "period": "2026-01",
+     "value": 49.87
+    },
+    {
+     "period": "2026-02",
+     "value": 51.15
+    },
+    {
+     "period": "2026-03",
+     "value": 47.84
+    },
+    {
+     "period": "2026-04",
+     "value": 48.74
+    },
+    {
+     "period": "2026-05",
+     "value": 67.23
+    },
+    {
+     "period": "2026-06",
+     "value": 67.94
+    },
+    {
+     "period": "2026-07",
+     "value": 81.61
+    },
+    {
+     "period": "2026-08",
+     "value": 72.46
+    },
+    {
+     "period": "2026-09",
+     "value": 35.58
+    },
+    {
+     "period": "2026-10",
+     "value": 25.83
+    }
+   ]
+  },
+  {
+   "id": "gz-hydro-monthly",
+   "scope": "province",
+   "region": "贵州",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "月度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2016-01",
+     "value": 47.91
+    },
+    {
+     "period": "2016-02",
+     "value": 54.81
+    },
+    {
+     "period": "2016-03",
+     "value": 54.44
+    },
+    {
+     "period": "2016-04",
+     "value": 56.82
+    },
+    {
+     "period": "2016-05",
+     "value": 63.99
+    },
+    {
+     "period": "2016-06",
+     "value": 74.5
+    },
+    {
+     "period": "2016-07",
+     "value": 95.66
+    },
+    {
+     "period": "2016-08",
+     "value": 71.43
+    },
+    {
+     "period": "2016-09",
+     "value": 49.91
+    },
+    {
+     "period": "2016-10",
+     "value": 43.24
+    },
+    {
+     "period": "2016-11",
+     "value": 26.3
+    },
+    {
+     "period": "2016-12",
+     "value": 23.7
+    },
+    {
+     "period": "2017-01",
+     "value": 36.65
+    },
+    {
+     "period": "2017-02",
+     "value": 42.26
+    },
+    {
+     "period": "2017-03",
+     "value": 36.55
+    },
+    {
+     "period": "2017-04",
+     "value": 35.62
+    },
+    {
+     "period": "2017-05",
+     "value": 43.89
+    },
+    {
+     "period": "2017-06",
+     "value": 56.35
+    },
+    {
+     "period": "2017-07",
+     "value": 110.72
+    },
+    {
+     "period": "2017-08",
+     "value": 87.81
+    },
+    {
+     "period": "2017-09",
+     "value": 81.23
+    },
+    {
+     "period": "2017-10",
+     "value": 56.24
+    },
+    {
+     "period": "2017-11",
+     "value": 47.15
+    },
+    {
+     "period": "2017-12",
+     "value": 48.39
+    },
+    {
+     "period": "2018-01",
+     "value": 39.1
+    },
+    {
+     "period": "2018-02",
+     "value": 36.77
+    },
+    {
+     "period": "2018-03",
+     "value": 40.2
+    },
+    {
+     "period": "2018-04",
+     "value": 52.77
+    },
+    {
+     "period": "2018-05",
+     "value": 63.9
+    },
+    {
+     "period": "2018-06",
+     "value": 77.18
+    },
+    {
+     "period": "2018-07",
+     "value": 75.67
+    },
+    {
+     "period": "2018-08",
+     "value": 67.93
+    },
+    {
+     "period": "2018-09",
+     "value": 50.57
+    },
+    {
+     "period": "2018-10",
+     "value": 53.75
+    },
+    {
+     "period": "2018-11",
+     "value": 44.67
+    },
+    {
+     "period": "2018-12",
+     "value": 49.42
+    },
+    {
+     "period": "2019-01",
+     "value": 44.96
+    },
+    {
+     "period": "2019-02",
+     "value": 43.19
+    },
+    {
+     "period": "2019-03",
+     "value": 43.79
+    },
+    {
+     "period": "2019-04",
+     "value": 48.78
+    },
+    {
+     "period": "2019-05",
+     "value": 59.24
+    },
+    {
+     "period": "2019-06",
+     "value": 82.59
+    },
+    {
+     "period": "2019-07",
+     "value": 94.47
+    },
+    {
+     "period": "2019-08",
+     "value": 66.08
+    },
+    {
+     "period": "2019-09",
+     "value": 50.98
+    },
+    {
+     "period": "2019-10",
+     "value": 51.94
+    },
+    {
+     "period": "2019-11",
+     "value": 39.56
+    },
+    {
+     "period": "2019-12",
+     "value": 33.87
+    },
+    {
+     "period": "2020-01",
+     "value": 39.53
+    },
+    {
+     "period": "2020-02",
+     "value": 45.33
+    },
+    {
+     "period": "2020-03",
+     "value": 51.36
+    },
+    {
+     "period": "2020-04",
+     "value": 44.75
+    },
+    {
+     "period": "2020-05",
+     "value": 38.13
+    },
+    {
+     "period": "2020-06",
+     "value": 74.07
+    },
+    {
+     "period": "2020-07",
+     "value": 104.53
+    },
+    {
+     "period": "2020-08",
+     "value": 54.93
+    },
+    {
+     "period": "2020-09",
+     "value": 86.51
+    },
+    {
+     "period": "2020-10",
+     "value": 80.71
+    },
+    {
+     "period": "2020-11",
+     "value": 35.32
+    },
+    {
+     "period": "2020-12",
+     "value": 45.97
+    },
+    {
+     "period": "2021-01",
+     "value": 49.6
+    },
+    {
+     "period": "2021-02",
+     "value": 52.73
+    },
+    {
+     "period": "2021-03",
+     "value": 55.29
+    },
+    {
+     "period": "2021-04",
+     "value": 45.81
+    },
+    {
+     "period": "2021-05",
+     "value": 66.6
+    },
+    {
+     "period": "2021-06",
+     "value": 68.15
+    },
+    {
+     "period": "2021-07",
+     "value": 89.72
+    },
+    {
+     "period": "2021-08",
+     "value": 71.8
+    },
+    {
+     "period": "2021-09",
+     "value": 54.63
+    },
+    {
+     "period": "2021-10",
+     "value": 42.12
+    },
+    {
+     "period": "2021-11",
+     "value": 26.76
+    },
+    {
+     "period": "2021-12",
+     "value": 25.42
+    },
+    {
+     "period": "2022-01",
+     "value": 38.25
+    },
+    {
+     "period": "2022-02",
+     "value": 45.48
+    },
+    {
+     "period": "2022-03",
+     "value": 43.21
+    },
+    {
+     "period": "2022-04",
+     "value": 43.27
+    },
+    {
+     "period": "2022-05",
+     "value": 67.65
+    },
+    {
+     "period": "2022-06",
+     "value": 97.47
+    },
+    {
+     "period": "2022-07",
+     "value": 81.82
+    },
+    {
+     "period": "2022-08",
+     "value": 65.68
+    },
+    {
+     "period": "2022-09",
+     "value": 28.94
+    },
+    {
+     "period": "2022-10",
+     "value": 22.3
+    },
+    {
+     "period": "2022-11",
+     "value": 18.74
+    },
+    {
+     "period": "2022-12",
+     "value": 26.48
+    },
+    {
+     "period": "2023-01",
+     "value": 21.72
+    },
+    {
+     "period": "2023-02",
+     "value": 20.64
+    },
+    {
+     "period": "2023-03",
+     "value": 22.72
+    },
+    {
+     "period": "2023-04",
+     "value": 21.09
+    },
+    {
+     "period": "2023-05",
+     "value": 25.62
+    },
+    {
+     "period": "2023-06",
+     "value": 35.31
+    },
+    {
+     "period": "2023-07",
+     "value": 47.44
+    },
+    {
+     "period": "2023-08",
+     "value": 63.02
+    },
+    {
+     "period": "2023-09",
+     "value": 35.36
+    },
+    {
+     "period": "2023-10",
+     "value": 33.92
+    },
+    {
+     "period": "2023-11",
+     "value": 24.4
+    },
+    {
+     "period": "2023-12",
+     "value": 26.2
+    },
+    {
+     "period": "2024-01",
+     "value": 27.24
+    },
+    {
+     "period": "2024-02",
+     "value": 26.64
+    },
+    {
+     "period": "2024-03",
+     "value": 24.49
+    },
+    {
+     "period": "2024-04",
+     "value": 29.36
+    },
+    {
+     "period": "2024-05",
+     "value": 64.6
+    },
+    {
+     "period": "2024-06",
+     "value": 84.42
+    },
+    {
+     "period": "2024-07",
+     "value": 84.74
+    },
+    {
+     "period": "2024-08",
+     "value": 48.61
+    },
+    {
+     "period": "2024-09",
+     "value": 27.38
+    },
+    {
+     "period": "2024-10",
+     "value": 36.46
+    },
+    {
+     "period": "2024-11",
+     "value": 41.5
+    },
+    {
+     "period": "2024-12",
+     "value": 37.65
+    },
+    {
+     "period": "2025-01",
+     "value": 33.48
+    },
+    {
+     "period": "2025-02",
+     "value": 31.84
+    },
+    {
+     "period": "2025-03",
+     "value": 32.35
+    },
+    {
+     "period": "2025-04",
+     "value": 25.11
+    },
+    {
+     "period": "2025-05",
+     "value": 37.56
+    },
+    {
+     "period": "2025-06",
+     "value": 64.95
+    },
+    {
+     "period": "2025-07",
+     "value": 110.41
+    },
+    {
+     "period": "2025-08",
+     "value": 83.84
+    },
+    {
+     "period": "2025-09",
+     "value": 70.09
+    },
+    {
+     "period": "2025-10",
+     "value": 83.44
+    },
+    {
+     "period": "2025-11",
+     "value": 79.56
+    },
+    {
+     "period": "2025-12",
+     "value": 51.47
+    },
+    {
+     "period": "2026-01",
+     "value": 47.01
+    },
+    {
+     "period": "2026-02",
+     "value": 46.73
+    },
+    {
+     "period": "2026-03",
+     "value": 50.57
+    },
+    {
+     "period": "2026-04",
+     "value": 52.07
+    },
+    {
+     "period": "2026-05",
+     "value": 65.07
+    },
+    {
+     "period": "2026-06",
+     "value": 84.26
+    },
+    {
+     "period": "2026-07",
+     "value": 97.55
+    },
+    {
+     "period": "2026-08",
+     "value": 68.96
+    },
+    {
+     "period": "2026-09",
+     "value": 39.58
+    },
+    {
+     "period": "2026-10",
+     "value": 25.19
+    }
+   ]
+  },
+  {
+   "id": "yn-hydro-monthly",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "月度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2016-01",
+     "value": 112.27
+    },
+    {
+     "period": "2016-02",
+     "value": 107.01
+    },
+    {
+     "period": "2016-03",
+     "value": 120.67
+    },
+    {
+     "period": "2016-04",
+     "value": 115.37
+    },
+    {
+     "period": "2016-05",
+     "value": 134.85
+    },
+    {
+     "period": "2016-06",
+     "value": 169.05
+    },
+    {
+     "period": "2016-07",
+     "value": 226.37
+    },
+    {
+     "period": "2016-08",
+     "value": 238.95
+    },
+    {
+     "period": "2016-09",
+     "value": 244.35
+    },
+    {
+     "period": "2016-10",
+     "value": 238.24
+    },
+    {
+     "period": "2016-11",
+     "value": 205.52
+    },
+    {
+     "period": "2016-12",
+     "value": 155.99
+    },
+    {
+     "period": "2017-01",
+     "value": 135.81
+    },
+    {
+     "period": "2017-02",
+     "value": 132.36
+    },
+    {
+     "period": "2017-03",
+     "value": 144.38
+    },
+    {
+     "period": "2017-04",
+     "value": 138.33
+    },
+    {
+     "period": "2017-05",
+     "value": 171.95
+    },
+    {
+     "period": "2017-06",
+     "value": 188.78
+    },
+    {
+     "period": "2017-07",
+     "value": 234.31
+    },
+    {
+     "period": "2017-08",
+     "value": 258.49
+    },
+    {
+     "period": "2017-09",
+     "value": 246.11
+    },
+    {
+     "period": "2017-10",
+     "value": 229.6
+    },
+    {
+     "period": "2017-11",
+     "value": 215.29
+    },
+    {
+     "period": "2017-12",
+     "value": 177.35
+    },
+    {
+     "period": "2018-01",
+     "value": 135.44
+    },
+    {
+     "period": "2018-02",
+     "value": 124.89
+    },
+    {
+     "period": "2018-03",
+     "value": 138.9
+    },
+    {
+     "period": "2018-04",
+     "value": 137.85
+    },
+    {
+     "period": "2018-05",
+     "value": 155.37
+    },
+    {
+     "period": "2018-06",
+     "value": 206.75
+    },
+    {
+     "period": "2018-07",
+     "value": 304.8
+    },
+    {
+     "period": "2018-08",
+     "value": 323.2
+    },
+    {
+     "period": "2018-09",
+     "value": 292.81
+    },
+    {
+     "period": "2018-10",
+     "value": 298.1
+    },
+    {
+     "period": "2018-11",
+     "value": 205.67
+    },
+    {
+     "period": "2018-12",
+     "value": 155.4
+    },
+    {
+     "period": "2019-01",
+     "value": 148.05
+    },
+    {
+     "period": "2019-02",
+     "value": 156.54
+    },
+    {
+     "period": "2019-03",
+     "value": 183.79
+    },
+    {
+     "period": "2019-04",
+     "value": 185.14
+    },
+    {
+     "period": "2019-05",
+     "value": 235.39
+    },
+    {
+     "period": "2019-06",
+     "value": 223.54
+    },
+    {
+     "period": "2019-07",
+     "value": 304.67
+    },
+    {
+     "period": "2019-08",
+     "value": 314.64
+    },
+    {
+     "period": "2019-09",
+     "value": 293.02
+    },
+    {
+     "period": "2019-10",
+     "value": 267.08
+    },
+    {
+     "period": "2019-11",
+     "value": 188.54
+    },
+    {
+     "period": "2019-12",
+     "value": 165.59
+    },
+    {
+     "period": "2020-01",
+     "value": 113.62
+    },
+    {
+     "period": "2020-02",
+     "value": 105.89
+    },
+    {
+     "period": "2020-03",
+     "value": 133.94
+    },
+    {
+     "period": "2020-04",
+     "value": 128.44
+    },
+    {
+     "period": "2020-05",
+     "value": 164.71
+    },
+    {
+     "period": "2020-06",
+     "value": 257.24
+    },
+    {
+     "period": "2020-07",
+     "value": 345.85
+    },
+    {
+     "period": "2020-08",
+     "value": 387.55
+    },
+    {
+     "period": "2020-09",
+     "value": 364.82
+    },
+    {
+     "period": "2020-10",
+     "value": 341.92
+    },
+    {
+     "period": "2020-11",
+     "value": 225.92
+    },
+    {
+     "period": "2020-12",
+     "value": 172.02
+    },
+    {
+     "period": "2021-01",
+     "value": 144.13
+    },
+    {
+     "period": "2021-02",
+     "value": 133.19
+    },
+    {
+     "period": "2021-03",
+     "value": 135.62
+    },
+    {
+     "period": "2021-04",
+     "value": 156.94
+    },
+    {
+     "period": "2021-05",
+     "value": 177.87
+    },
+    {
+     "period": "2021-06",
+     "value": 267.21
+    },
+    {
+     "period": "2021-07",
+     "value": 343.66
+    },
+    {
+     "period": "2021-08",
+     "value": 352.41
+    },
+    {
+     "period": "2021-09",
+     "value": 396.12
+    },
+    {
+     "period": "2021-10",
+     "value": 316.47
+    },
+    {
+     "period": "2021-11",
+     "value": 209.86
+    },
+    {
+     "period": "2021-12",
+     "value": 167.74
+    },
+    {
+     "period": "2022-01",
+     "value": 148.05
+    },
+    {
+     "period": "2022-02",
+     "value": 151.14
+    },
+    {
+     "period": "2022-03",
+     "value": 178.44
+    },
+    {
+     "period": "2022-04",
+     "value": 208.26
+    },
+    {
+     "period": "2022-05",
+     "value": 288.93
+    },
+    {
+     "period": "2022-06",
+     "value": 365.55
+    },
+    {
+     "period": "2022-07",
+     "value": 379.21
+    },
+    {
+     "period": "2022-08",
+     "value": 331.4
+    },
+    {
+     "period": "2022-09",
+     "value": 318.72
+    },
+    {
+     "period": "2022-10",
+     "value": 290.51
+    },
+    {
+     "period": "2022-11",
+     "value": 205.79
+    },
+    {
+     "period": "2022-12",
+     "value": 193.07
+    },
+    {
+     "period": "2023-01",
+     "value": 173.23
+    },
+    {
+     "period": "2023-02",
+     "value": 160.63
+    },
+    {
+     "period": "2023-03",
+     "value": 153.8
+    },
+    {
+     "period": "2023-04",
+     "value": 121.63
+    },
+    {
+     "period": "2023-05",
+     "value": 165.38
+    },
+    {
+     "period": "2023-06",
+     "value": 252.7
+    },
+    {
+     "period": "2023-07",
+     "value": 339.09
+    },
+    {
+     "period": "2023-08",
+     "value": 407.34
+    },
+    {
+     "period": "2023-09",
+     "value": 418.33
+    },
+    {
+     "period": "2023-10",
+     "value": 328.42
+    },
+    {
+     "period": "2023-11",
+     "value": 206.66
+    },
+    {
+     "period": "2023-12",
+     "value": 179.14
+    },
+    {
+     "period": "2024-01",
+     "value": 155.57
+    },
+    {
+     "period": "2024-02",
+     "value": 143.4
+    },
+    {
+     "period": "2024-03",
+     "value": 140.16
+    },
+    {
+     "period": "2024-04",
+     "value": 154.85
+    },
+    {
+     "period": "2024-05",
+     "value": 233.26
+    },
+    {
+     "period": "2024-06",
+     "value": 347.48
+    },
+    {
+     "period": "2024-07",
+     "value": 420
+    },
+    {
+     "period": "2024-08",
+     "value": 457.06
+    },
+    {
+     "period": "2024-09",
+     "value": 346.61
+    },
+    {
+     "period": "2024-10",
+     "value": 314
+    },
+    {
+     "period": "2024-11",
+     "value": 212.55
+    },
+    {
+     "period": "2024-12",
+     "value": 202.29
+    },
+    {
+     "period": "2025-01",
+     "value": 179.46
+    },
+    {
+     "period": "2025-02",
+     "value": 171.01
+    },
+    {
+     "period": "2025-03",
+     "value": 175
+    },
+    {
+     "period": "2025-04",
+     "value": 179.2
+    },
+    {
+     "period": "2025-05",
+     "value": 227.18
+    },
+    {
+     "period": "2025-06",
+     "value": 352.42
+    },
+    {
+     "period": "2025-07",
+     "value": 373.13
+    },
+    {
+     "period": "2025-08",
+     "value": 412.49
+    },
+    {
+     "period": "2025-09",
+     "value": 430.25
+    },
+    {
+     "period": "2025-10",
+     "value": 351.09
+    },
+    {
+     "period": "2025-11",
+     "value": 249.69
+    },
+    {
+     "period": "2025-12",
+     "value": 212.88
+    },
+    {
+     "period": "2026-01",
+     "value": 188.15
+    },
+    {
+     "period": "2026-02",
+     "value": 183.67
+    },
+    {
+     "period": "2026-03",
+     "value": 198.03
+    },
+    {
+     "period": "2026-04",
+     "value": 158.2
+    },
+    {
+     "period": "2026-05",
+     "value": 201.24
+    },
+    {
+     "period": "2026-06",
+     "value": 321.02
+    },
+    {
+     "period": "2026-07",
+     "value": 405.39
+    },
+    {
+     "period": "2026-08",
+     "value": 404.28
+    },
+    {
+     "period": "2026-09",
+     "value": 349.61
+    },
+    {
+     "period": "2026-10",
+     "value": 289.52
+    }
+   ]
+  },
+  {
+   "id": "hi-hydro-monthly",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "月度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2016-01",
+     "value": 0.14
+    },
+    {
+     "period": "2016-02",
+     "value": 0.13
+    },
+    {
+     "period": "2016-03",
+     "value": 0.19
+    },
+    {
+     "period": "2016-04",
+     "value": 0.08
+    },
+    {
+     "period": "2016-05",
+     "value": 0.21
+    },
+    {
+     "period": "2016-06",
+     "value": 0.32
+    },
+    {
+     "period": "2016-07",
+     "value": 0.21
+    },
+    {
+     "period": "2016-08",
+     "value": 1.27
+    },
+    {
+     "period": "2016-09",
+     "value": 2.11
+    },
+    {
+     "period": "2016-10",
+     "value": 2.02
+    },
+    {
+     "period": "2016-11",
+     "value": 1.41
+    },
+    {
+     "period": "2016-12",
+     "value": 0.76
+    },
+    {
+     "period": "2017-01",
+     "value": 0.6
+    },
+    {
+     "period": "2017-02",
+     "value": 0.48
+    },
+    {
+     "period": "2017-03",
+     "value": 0.37
+    },
+    {
+     "period": "2017-04",
+     "value": 0.69
+    },
+    {
+     "period": "2017-05",
+     "value": 1.04
+    },
+    {
+     "period": "2017-06",
+     "value": 1.35
+    },
+    {
+     "period": "2017-07",
+     "value": 0.8
+    },
+    {
+     "period": "2017-08",
+     "value": 0.87
+    },
+    {
+     "period": "2017-09",
+     "value": 0.6
+    },
+    {
+     "period": "2017-10",
+     "value": 0.94
+    },
+    {
+     "period": "2017-11",
+     "value": 0.89
+    },
+    {
+     "period": "2017-12",
+     "value": 0.54
+    },
+    {
+     "period": "2018-01",
+     "value": 0.72
+    },
+    {
+     "period": "2018-02",
+     "value": 0.54
+    },
+    {
+     "period": "2018-03",
+     "value": 0.21
+    },
+    {
+     "period": "2018-04",
+     "value": 0.41
+    },
+    {
+     "period": "2018-05",
+     "value": 0.65
+    },
+    {
+     "period": "2018-06",
+     "value": 0.81
+    },
+    {
+     "period": "2018-07",
+     "value": 0.86
+    },
+    {
+     "period": "2018-08",
+     "value": 2.08
+    },
+    {
+     "period": "2018-09",
+     "value": 2.31
+    },
+    {
+     "period": "2018-10",
+     "value": 0.59
+    },
+    {
+     "period": "2018-11",
+     "value": 0.46
+    },
+    {
+     "period": "2018-12",
+     "value": 0.44
+    },
+    {
+     "period": "2019-01",
+     "value": 0.27
+    },
+    {
+     "period": "2019-02",
+     "value": 0.24
+    },
+    {
+     "period": "2019-03",
+     "value": 0.3
+    },
+    {
+     "period": "2019-04",
+     "value": 0.46
+    },
+    {
+     "period": "2019-05",
+     "value": 0.97
+    },
+    {
+     "period": "2019-06",
+     "value": 0.36
+    },
+    {
+     "period": "2019-07",
+     "value": 0.34
+    },
+    {
+     "period": "2019-08",
+     "value": 0.64
+    },
+    {
+     "period": "2019-09",
+     "value": 1.21
+    },
+    {
+     "period": "2019-10",
+     "value": 0.33
+    },
+    {
+     "period": "2019-11",
+     "value": 0.46
+    },
+    {
+     "period": "2019-12",
+     "value": 0.34
+    },
+    {
+     "period": "2020-01",
+     "value": 0.5
+    },
+    {
+     "period": "2020-02",
+     "value": 0.49
+    },
+    {
+     "period": "2020-03",
+     "value": 0.32
+    },
+    {
+     "period": "2020-04",
+     "value": 0.26
+    },
+    {
+     "period": "2020-05",
+     "value": 0.54
+    },
+    {
+     "period": "2020-06",
+     "value": 0.52
+    },
+    {
+     "period": "2020-07",
+     "value": 0.23
+    },
+    {
+     "period": "2020-08",
+     "value": 0.31
+    },
+    {
+     "period": "2020-09",
+     "value": 0.42
+    },
+    {
+     "period": "2020-10",
+     "value": 1.51
+    },
+    {
+     "period": "2020-11",
+     "value": 1.57
+    },
+    {
+     "period": "2020-12",
+     "value": 0.91
+    },
+    {
+     "period": "2021-01",
+     "value": 0.86
+    },
+    {
+     "period": "2021-02",
+     "value": 0.61
+    },
+    {
+     "period": "2021-03",
+     "value": 0.28
+    },
+    {
+     "period": "2021-04",
+     "value": 0.9
+    },
+    {
+     "period": "2021-05",
+     "value": 1.01
+    },
+    {
+     "period": "2021-06",
+     "value": 0.6
+    },
+    {
+     "period": "2021-07",
+     "value": 0.24
+    },
+    {
+     "period": "2021-08",
+     "value": 0.3
+    },
+    {
+     "period": "2021-09",
+     "value": 0.68
+    },
+    {
+     "period": "2021-10",
+     "value": 1.27
+    },
+    {
+     "period": "2021-11",
+     "value": 1.2
+    },
+    {
+     "period": "2021-12",
+     "value": 0.99
+    },
+    {
+     "period": "2022-01",
+     "value": 0.87
+    },
+    {
+     "period": "2022-02",
+     "value": 0.84
+    },
+    {
+     "period": "2022-03",
+     "value": 0.88
+    },
+    {
+     "period": "2022-04",
+     "value": 0.97
+    },
+    {
+     "period": "2022-05",
+     "value": 1.75
+    },
+    {
+     "period": "2022-06",
+     "value": 1.57
+    },
+    {
+     "period": "2022-07",
+     "value": 1.92
+    },
+    {
+     "period": "2022-08",
+     "value": 0.78
+    },
+    {
+     "period": "2022-09",
+     "value": 1.33
+    },
+    {
+     "period": "2022-10",
+     "value": 1.65
+    },
+    {
+     "period": "2022-11",
+     "value": 0.76
+    },
+    {
+     "period": "2022-12",
+     "value": 1.14
+    },
+    {
+     "period": "2023-01",
+     "value": 1.01
+    },
+    {
+     "period": "2023-02",
+     "value": 0.93
+    },
+    {
+     "period": "2023-03",
+     "value": 0.91
+    },
+    {
+     "period": "2023-04",
+     "value": 0.82
+    },
+    {
+     "period": "2023-05",
+     "value": 1.06
+    },
+    {
+     "period": "2023-06",
+     "value": 0.89
+    },
+    {
+     "period": "2023-07",
+     "value": 0.66
+    },
+    {
+     "period": "2023-08",
+     "value": 0.64
+    },
+    {
+     "period": "2023-09",
+     "value": 0.87
+    },
+    {
+     "period": "2023-10",
+     "value": 1.54
+    },
+    {
+     "period": "2023-11",
+     "value": 1.79
+    },
+    {
+     "period": "2023-12",
+     "value": 1.38
+    },
+    {
+     "period": "2024-01",
+     "value": 1.24
+    },
+    {
+     "period": "2024-02",
+     "value": 1.12
+    },
+    {
+     "period": "2024-03",
+     "value": 1.01
+    },
+    {
+     "period": "2024-04",
+     "value": 0.95
+    },
+    {
+     "period": "2024-05",
+     "value": 1.89
+    },
+    {
+     "period": "2024-06",
+     "value": 1.97
+    },
+    {
+     "period": "2024-07",
+     "value": 1.75
+    },
+    {
+     "period": "2024-08",
+     "value": 1.3
+    },
+    {
+     "period": "2024-09",
+     "value": 2.33
+    },
+    {
+     "period": "2024-10",
+     "value": 2.34
+    },
+    {
+     "period": "2024-11",
+     "value": 2.69
+    },
+    {
+     "period": "2024-12",
+     "value": 1.35
+    },
+    {
+     "period": "2025-01",
+     "value": 1.23
+    },
+    {
+     "period": "2025-02",
+     "value": 1.28
+    },
+    {
+     "period": "2025-03",
+     "value": 1.52
+    },
+    {
+     "period": "2025-04",
+     "value": 1.14
+    },
+    {
+     "period": "2025-05",
+     "value": 1.19
+    },
+    {
+     "period": "2025-06",
+     "value": 2.92
+    },
+    {
+     "period": "2025-07",
+     "value": 2.39
+    },
+    {
+     "period": "2025-08",
+     "value": 2.37
+    },
+    {
+     "period": "2025-09",
+     "value": 3.19
+    },
+    {
+     "period": "2025-10",
+     "value": 3.5
+    },
+    {
+     "period": "2025-11",
+     "value": 2.4
+    },
+    {
+     "period": "2025-12",
+     "value": 1.9
+    },
+    {
+     "period": "2026-01",
+     "value": 1.75
+    },
+    {
+     "period": "2026-02",
+     "value": 1.65
+    },
+    {
+     "period": "2026-03",
+     "value": 1.6
+    },
+    {
+     "period": "2026-04",
+     "value": 1.2
+    },
+    {
+     "period": "2026-05",
+     "value": 1.2
+    },
+    {
+     "period": "2026-06",
+     "value": 1
+    },
+    {
+     "period": "2026-07",
+     "value": 1.3
+    },
+    {
+     "period": "2026-08",
+     "value": 1.8
+    },
+    {
+     "period": "2026-09",
+     "value": 3
+    },
+    {
+     "period": "2026-10",
+     "value": 3.2
+    }
+   ]
+  },
+  {
+   "id": "gd-hydro-yearly",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "年度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_yearly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2011",
+     "value": 209
+    },
+    {
+     "period": "2012",
+     "value": 298
+    },
+    {
+     "period": "2013",
+     "value": 318
+    },
+    {
+     "period": "2014",
+     "value": 289
+    },
+    {
+     "period": "2015",
+     "value": 284
+    },
+    {
+     "period": "2016",
+     "value": 353.97
+    },
+    {
+     "period": "2017",
+     "value": 205.6
+    },
+    {
+     "period": "2018",
+     "value": 150.15
+    },
+    {
+     "period": "2019",
+     "value": 190.83
+    },
+    {
+     "period": "2020",
+     "value": 157.16
+    },
+    {
+     "period": "2021",
+     "value": 120.28
+    },
+    {
+     "period": "2022",
+     "value": 177.29
+    },
+    {
+     "period": "2023",
+     "value": 229.75
+    },
+    {
+     "period": "2024",
+     "value": 269.34
+    },
+    {
+     "period": "2025",
+     "value": 220.34
+    }
+   ]
+  },
+  {
+   "id": "gx-hydro-yearly",
+   "scope": "province",
+   "region": "广西",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "年度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_yearly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2011",
+     "value": 415
+    },
+    {
+     "period": "2012",
+     "value": 524
+    },
+    {
+     "period": "2013",
+     "value": 462
+    },
+    {
+     "period": "2014",
+     "value": 631
+    },
+    {
+     "period": "2015",
+     "value": 762
+    },
+    {
+     "period": "2016",
+     "value": 560.56
+    },
+    {
+     "period": "2017",
+     "value": 552.53
+    },
+    {
+     "period": "2018",
+     "value": 562.72
+    },
+    {
+     "period": "2019",
+     "value": 546.55
+    },
+    {
+     "period": "2020",
+     "value": 558.15
+    },
+    {
+     "period": "2021",
+     "value": 476.64
+    },
+    {
+     "period": "2022",
+     "value": 553.71
+    },
+    {
+     "period": "2023",
+     "value": 361.18
+    },
+    {
+     "period": "2024",
+     "value": 539.83
+    },
+    {
+     "period": "2025",
+     "value": 657.13
+    }
+   ]
+  },
+  {
+   "id": "gz-hydro-yearly",
+   "scope": "province",
+   "region": "贵州",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "年度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_yearly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2011",
+     "value": 393
+    },
+    {
+     "period": "2012",
+     "value": 560
+    },
+    {
+     "period": "2013",
+     "value": 422
+    },
+    {
+     "period": "2014",
+     "value": 733
+    },
+    {
+     "period": "2015",
+     "value": 827
+    },
+    {
+     "period": "2016",
+     "value": 662.72
+    },
+    {
+     "period": "2017",
+     "value": 682.86
+    },
+    {
+     "period": "2018",
+     "value": 651.93
+    },
+    {
+     "period": "2019",
+     "value": 659.45
+    },
+    {
+     "period": "2020",
+     "value": 701.13
+    },
+    {
+     "period": "2021",
+     "value": 648.62
+    },
+    {
+     "period": "2022",
+     "value": 579.29
+    },
+    {
+     "period": "2023",
+     "value": 377.45
+    },
+    {
+     "period": "2024",
+     "value": 533.08
+    },
+    {
+     "period": "2025",
+     "value": 704.22
+    }
+   ]
+  },
+  {
+   "id": "yn-hydro-yearly",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "年度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_yearly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2011",
+     "value": 1009
+    },
+    {
+     "period": "2012",
+     "value": 1240
+    },
+    {
+     "period": "2013",
+     "value": 1631
+    },
+    {
+     "period": "2014",
+     "value": 2082
+    },
+    {
+     "period": "2015",
+     "value": 2177
+    },
+    {
+     "period": "2016",
+     "value": 2068.62
+    },
+    {
+     "period": "2017",
+     "value": 2272.75
+    },
+    {
+     "period": "2018",
+     "value": 2479.19
+    },
+    {
+     "period": "2019",
+     "value": 2666
+    },
+    {
+     "period": "2020",
+     "value": 2741.9
+    },
+    {
+     "period": "2021",
+     "value": 2801.22
+    },
+    {
+     "period": "2022",
+     "value": 3059.07
+    },
+    {
+     "period": "2023",
+     "value": 2906.36
+    },
+    {
+     "period": "2024",
+     "value": 3127.25
+    },
+    {
+     "period": "2025",
+     "value": 3313.81
+    }
+   ]
+  },
+  {
+   "id": "hi-hydro-yearly",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "水能",
+   "kind": "supply",
+   "name": "水电发电量",
+   "unit": "亿千瓦时",
+   "frequency": "年度",
+   "basis": "按Ember中国分省电力数据库口径汇集、校准和估算，表示水能利用形成的发电量。1 TWh＝10亿千瓦时。不同频率为独立序列，存在修订。",
+   "sourceName": "Ember 中国分省电力数据（CC BY 4.0）",
+   "sourceUrl": "https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_yearly.csv",
+   "methodologyUrl": "https://ember-energy.org/data/china-electricity-data/",
+   "points": [
+    {
+     "period": "2011",
+     "value": 26
+    },
+    {
+     "period": "2012",
+     "value": 24
+    },
+    {
+     "period": "2013",
+     "value": 24
+    },
+    {
+     "period": "2014",
+     "value": 25
+    },
+    {
+     "period": "2015",
+     "value": 9
+    },
+    {
+     "period": "2016",
+     "value": 8.83
+    },
+    {
+     "period": "2017",
+     "value": 9.18
+    },
+    {
+     "period": "2018",
+     "value": 10.1
+    },
+    {
+     "period": "2019",
+     "value": 5.92
+    },
+    {
+     "period": "2020",
+     "value": 7.59
+    },
+    {
+     "period": "2021",
+     "value": 8.93
+    },
+    {
+     "period": "2022",
+     "value": 14.45
+    },
+    {
+     "period": "2023",
+     "value": 12.49
+    },
+    {
+     "period": "2024",
+     "value": 19.94
+    },
+    {
+     "period": "2025",
+     "value": 25.06
+    }
+   ]
+  },
+  {
+   "id": "gd-oil-year",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "石油",
+   "kind": "supply",
+   "name": "原油产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 2013.5,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 2242.8,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gd-gas-year",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "天然气",
+   "kind": "supply",
+   "name": "天然气产量",
+   "unit": "亿立方米",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 112,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 115.4,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gx-coal-year",
+   "scope": "province",
+   "region": "广西",
+   "commodity": "煤炭",
+   "kind": "supply",
+   "name": "原煤产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 326.5,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 315.4,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gx-oil-year",
+   "scope": "province",
+   "region": "广西",
+   "commodity": "石油",
+   "kind": "supply",
+   "name": "原油产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 34.9,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 31.6,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gz-coal-year",
+   "scope": "province",
+   "region": "贵州",
+   "commodity": "煤炭",
+   "kind": "supply",
+   "name": "原煤产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 14951.9,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 15571.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gz-gas-year",
+   "scope": "province",
+   "region": "贵州",
+   "commodity": "天然气",
+   "kind": "supply",
+   "name": "天然气产量",
+   "unit": "亿立方米",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 9.4,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 10.7,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hi-coal-year",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "煤炭",
+   "kind": "supply",
+   "name": "原煤产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 0.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 0.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hi-oil-year",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "石油",
+   "kind": "supply",
+   "name": "原油产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 38.5,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 31.7,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hi-gas-year",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "天然气",
+   "kind": "supply",
+   "name": "天然气产量",
+   "unit": "亿立方米",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 46.1,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 59.8,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "yn-coal-year",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "煤炭",
+   "kind": "supply",
+   "name": "原煤产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 7612.4,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 6740.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "yn-oil-year",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "石油",
+   "kind": "supply",
+   "name": "原油产量",
+   "unit": "万吨",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 0.2,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 0.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "yn-gas-year",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "天然气",
+   "kind": "supply",
+   "name": "天然气产量",
+   "unit": "亿立方米",
+   "frequency": "年度",
+   "basis": "国家统计局分地区主要能源产品产量，年鉴出版年份比数据年份晚一年；来源表空项不作零。",
+   "sourceName": "国家统计局《中国统计年鉴》",
+   "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
+   "points": [
+    {
+     "period": "2023",
+     "value": 0.2,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
+    },
+    {
+     "period": "2024",
+     "value": 0.3,
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "gd-guangzhou-port-coal",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "煤炭",
+   "kind": "price",
+   "name": "广州港山西产动力煤库提价（Q5500）",
+   "unit": "元/吨",
+   "frequency": "周度",
+   "basis": "广州港提货、山西产、发热量5500千卡/千克动力煤的周度市场报价。报价反映该港指定煤种的采购参考，不含港口至电厂的后续运输。",
+   "sourceName": "长城证券《电力及公用事业行业周报》",
+   "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml",
+   "points": [
+    {
+     "period": "2026-10-23",
+     "value": 1075,
+     "url": "https://www.jinguxun.com/article/news/10969743",
+     "sourceUrl": "https://www.jinguxun.com/article/news/10969743"
+    },
+    {
+     "period": "2026-10-30",
+     "value": 1065,
+     "url": "https://field.10jqka.com.cn/20261106/c681554409.shtml",
+     "sourceUrl": "https://field.10jqka.com.cn/20261106/c681554409.shtml"
+    },
+    {
+     "period": "2026-11-06",
+     "value": 1065,
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847644887654/index.phtml",
+     "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847644887654/index.phtml"
+    },
+    {
+     "period": "2026-11-13",
+     "value": 1070,
+     "url": "https://jinguxun.com/article/news/11096293",
+     "sourceUrl": "https://jinguxun.com/article/news/11096293"
+    },
+    {
+     "period": "2026-11-20",
+     "value": 1060,
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/848763074612/index.phtml",
+     "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/848763074612/index.phtml"
+    },
+    {
+     "period": "2026-11-27",
+     "value": 1065,
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml",
+     "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+    }
+   ]
+  },
+  {
+   "id": "gd-dapeng-gas-purchase",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "天然气",
+   "kind": "price",
+   "name": "深圳燃气向广东大鹏购气均价",
+   "unit": "元/立方米",
+   "frequency": "年度",
+   "basis": "深圳燃气向广东大鹏采购天然气的年度实际含税均价，反映本地气源合同采购成本。样本限这组购销双方，采购结构会影响价格。",
+   "sourceName": "深圳燃气募集说明书及2026年度跟踪评级报告（巨潮资讯）",
+   "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8",
+   "points": [
+    {
+     "period": "2020",
+     "value": 1.48,
+     "url": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114"
+    },
+    {
+     "period": "2021",
+     "value": 1.33,
+     "url": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114"
+    },
+    {
+     "period": "2022",
+     "value": 1.43,
+     "url": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2023-06-01/1216958388.PDF#page=114"
+    },
+    {
+     "period": "2023",
+     "value": 1.49,
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8"
+    },
+    {
+     "period": "2024",
+     "value": 1.51,
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8"
+    },
+    {
+     "period": "2025",
+     "value": 1.6,
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8",
+     "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225177693.PDF#page=8"
+    }
+   ]
+  },
+  {
+   "id": "gd-guangzhou-gas-cap",
+   "scope": "province",
+   "region": "广东",
+   "commodity": "天然气",
+   "kind": "price",
+   "name": "广州非居民管道气销售最高限价",
+   "unit": "元/立方米",
+   "frequency": "半年度调整",
+   "basis": "广州市非居民终端销售最高限价，各经营企业可下浮。横轴为各期生效日。该指标反映地方管制上限，实际成交价和省级均价需另行观察。",
+   "sourceName": "广州市发展和改革委员会",
+   "sourceUrl": "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html",
+   "points": [
+    {
+     "period": "2024-07-20",
+     "value": 4.42,
+     "url": "https://fgw.gz.gov.cn/gkmlpt/content/9/9765/post_9765807.html",
+     "sourceUrl": "https://fgw.gz.gov.cn/gkmlpt/content/9/9765/post_9765807.html"
+    },
+    {
+     "period": "2025-01-20",
+     "value": 4.38,
+     "url": "https://fgw.gz.gov.cn/gkmlpt/content/10/10066/post_10066663.html",
+     "sourceUrl": "https://fgw.gz.gov.cn/gkmlpt/content/10/10066/post_10066663.html"
+    },
+    {
+     "period": "2025-07-20",
+     "value": 4.47,
+     "url": "https://fgw.gz.gov.cn/gkmlpt/content/10/10350/post_10350091.html",
+     "sourceUrl": "https://fgw.gz.gov.cn/gkmlpt/content/10/10350/post_10350091.html"
+    },
+    {
+     "period": "2026-01-20",
+     "value": 4.41,
+     "url": "https://fgw.gz.gov.cn/gkmlpt/content/10/10645/post_10645476.html",
+     "sourceUrl": "https://fgw.gz.gov.cn/gkmlpt/content/10/10645/post_10645476.html"
+    },
+    {
+     "period": "2026-07-20",
+     "value": 4.41,
+     "url": "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html",
+     "sourceUrl": "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html"
+    }
+   ]
+  },
+  {
+   "id": "hn-haikou-industrial-gas",
+   "scope": "province",
+   "region": "海南",
+   "commodity": "天然气",
+   "kind": "price",
+   "name": "海口工业用天然气监测价",
+   "unit": "元/立方米",
+   "frequency": "月度",
+   "basis": "取36个大中城市价格行情表中海口市的工业用天然气终端监测价。城市样本；未取得的月份留缺。",
+   "sourceName": "中国价格信息网 · 36个大中城市其它能源价格行情表",
+   "sourceUrl": "https://www.chinaprice.cn/jsdzqk/61687.jhtml",
+   "points": [
+    {
+     "period": "2025-06",
+     "value": 3.51,
+     "url": "https://www.chinaprice.cn/zgscjgjcbg/56767.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/zgscjgjcbg/56767.jhtml"
+    },
+    {
+     "period": "2025-10",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/57642.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/57642.jhtml"
+    },
+    {
+     "period": "2025-12",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/58663.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/58663.jhtml"
+    },
+    {
+     "period": "2026-01",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/59100.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/59100.jhtml"
+    },
+    {
+     "period": "2026-03",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/59833.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/59833.jhtml"
+    },
+    {
+     "period": "2026-04",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/60183.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/60183.jhtml"
+    },
+    {
+     "period": "2026-05",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/60542.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/60542.jhtml"
+    },
+    {
+     "period": "2026-06",
+     "value": 4.01,
+     "url": "https://www.chinaprice.cn/jsdzqk/60873.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/60873.jhtml"
+    },
+    {
+     "period": "2026-09",
+     "value": 4.36,
+     "url": "https://www.chinaprice.cn/jsdzqk/61687.jhtml",
+     "sourceUrl": "https://www.chinaprice.cn/jsdzqk/61687.jhtml"
+    }
+   ]
+  },
+  {
+   "id": "yn-thermal-coal",
+   "scope": "province",
+   "region": "云南",
+   "commodity": "煤炭",
+   "kind": "price",
+   "name": "动力煤批发均价",
+   "unit": "元/吨",
+   "frequency": "周度",
+   "basis": "云南省商务厅样本企业动力煤批发均价，统计期取监测周末日。",
+   "sourceName": "云南省商务厅",
+   "sourceUrl": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/4/1796369410472.html",
+   "points": [
+    {
+     "period": "2026-05-31",
+     "value": 722.2,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/6/5/1780649355944.html"
+    },
+    {
+     "period": "2026-09-06",
+     "value": 746.4,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/9/11/1789113806749.html"
+    },
+    {
+     "period": "2026-09-20",
+     "value": 767.7,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/9/24/1790220730953.html"
+    },
+    {
+     "period": "2026-11-15",
+     "value": 783.8,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/11/27/1795767513584.html"
+    },
+    {
+     "period": "2026-11-22",
+     "value": 771,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/3/1796259690706.html"
+    },
+    {
+     "period": "2026-11-29",
+     "value": 770.6,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/4/1796369410472.html"
+    }
+   ]
+  },
+  {
+   "id": "gx-bituminous-coal",
+   "scope": "province",
+   "region": "广西",
+   "commodity": "煤炭",
+   "kind": "price",
+   "name": "烟煤监测价",
+   "unit": "元/吨",
+   "frequency": "周度",
+   "basis": "广西商务厅全区重要生产资料样本中的烟煤报价，原文未给出统一发热量。统计期取监测周末日。",
+   "sourceName": "广西壮族自治区商务厅",
+   "sourceUrl": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/11/20/1795161751337.html",
+   "points": [
+    {
+     "period": "2026-10-25",
+     "value": 1900,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/10/28/1793161155461.html"
+    },
+    {
+     "period": "2026-11-01",
+     "value": 1900,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/11/3/1793673357032.html"
+    },
+    {
+     "period": "2026-11-15",
+     "value": 2250,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/11/20/1795161751337.html"
+    }
+   ]
+  },
+  {
+   "id": "gz-coal",
+   "scope": "province",
+   "region": "贵州",
+   "commodity": "煤炭",
+   "kind": "price",
+   "name": "煤炭监测均价",
+   "unit": "元/吨",
+   "frequency": "周度",
+   "basis": "贵州省商务厅重要生产资料监测中的煤炭品类均价，监测周末日标记。部分周报仅公布涨跌幅，未据此推算元/吨水平。",
+   "sourceName": "贵州省商务厅",
+   "sourceUrl": "https://cif.mofcom.gov.cn/newsite/html/guizhou/html/916088/2026/9/30/1790754377256.html",
+   "points": [
+    {
+     "period": "2025-12-26",
+     "value": 1200,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guizhou/html/916088/2026/1/9/1767948671547.html"
+    },
+    {
+     "period": "2026-09-11",
+     "value": 1000,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guizhou/html/916088/2026/9/17/1789613310056.html"
+    },
+    {
+     "period": "2026-09-18",
+     "value": 1010,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guizhou/html/916088/2026/9/24/1790211700678.html"
+    },
+    {
+     "period": "2026-09-25",
+     "value": 1000,
+     "url": "https://cif.mofcom.gov.cn/newsite/html/guizhou/html/916088/2026/9/30/1790754377256.html"
+    }
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "region": "广东",
+   "kind": "price",
+   "note": "港口报价、企业采购成本与广州市终端最高限价分别统计。"
+  },
+  {
+   "region": "海南",
+   "kind": "price",
+   "note": "海口工业终端气价反映当地监测点，不能代表全省发电用气合同价。"
+  }
+ ]
+}

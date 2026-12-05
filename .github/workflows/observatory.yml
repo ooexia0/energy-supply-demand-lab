@@ -1,0 +1,70 @@
+name: Energy observatory
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 23:37 UTC = 07:37 the following morning in China.
+    - cron: '37 23 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Check public policy and energy sources before deployment'
+        type: boolean
+        default: true
+
+concurrency:
+  group: observatory-production
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Check public data sources
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+        run: python3 scripts/refresh_data.py
+      - name: Validate and assemble browser data
+        run: python3 scripts/build_snapshot.py
+      - name: Check official map for local delivery
+        run: python3 scripts/cache_map.py
+      - name: Save refreshed observations
+        if: github.event_name != 'push'
+        run: |
+          git add -- data/ assets/china-map.jpg
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh energy and policy observations"
+            git push origin HEAD:main
+          fi
+      - name: Prepare public website
+        run: |
+          mkdir -p _site/data
+          cp -p -- *.html *.js *.css _site/
+          cp -p -- data/snapshot.js _site/data/
+          cp -R -- assets _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish verified snapshot
+        id: pages
+        uses: actions/deploy-pages@v4

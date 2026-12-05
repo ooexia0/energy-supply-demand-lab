@@ -7,16 +7,22 @@
     {id:'forecast',type:'需求预测与平衡',title:'下月用电还会增长多少？',body:'区分趋势、气温和节假日影响，比较不同假设下的月度需求。',action:'推演月度需求'},
     {id:'security',type:'保供与供需预警',title:'最紧的时段能否保供？',body:'对照逐时负荷和可用供应，检验移峰对缺口大小和时长的影响。',action:'比较保供措施'}
   ];
-  const tourQuestions = ['用电增长主要来自哪些行业？','调整需求假设，会改变哪些月份的预测？','响应措施能否覆盖最紧时段的缺口？'];
+  function tourSteps() {
+    const policy = (window.LabIntelData?.policies?.items || []).find(item => item.reviewStatus === 'reviewed');
+    return [
+      ['overview','五省区能源供给如何变化？在中国地图上选择指标和统计期。'],
+      ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
+      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究影响。'],
+      ['experiment/econ','用电增长主要来自哪些行业？'],
+      ['experiment/forecast','调整需求假设，会改变哪些月份的预测？'],
+      ['experiment/security','响应措施能否覆盖最紧时段的缺口？']
+    ];
+  }
   let touring = false;
   let lastRoute = '';
   const svg = (view,body,attributes='') => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+attributes+'>'+body+'</svg>';
   const routeHref = id => '#experiment/'+id;
   const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
-  function contour() {
-    const paths = Array.from({length:24},(_,i)=>'<path d="M '+(-180+i*5)+' '+(368+i*6)+' C 140 '+(310+i*8)+', 240 '+(650+i*2)+', 590 '+(320+i*3)+' S 960 '+(90+i*13)+', 1200 '+(-75+i*8)+'"/>').join('');
-    return svg('0 0 1280 405','<g fill="none" stroke="#589985" stroke-width="1">'+paths+'</g>','class="hero-contour" preserveAspectRatio="none" aria-hidden="true"');
-  }
   // These chart fragments illustrate methods. The actual calculations run in each model.
   function art(id) {
     const schemes={econ:['#e2eee2','#d2e6ce','#618c6d'],forecast:['#e6ede5','#d9e5dc','#60837d'],security:['#eeeade','#e9e6d5','#817e5e']};
@@ -58,21 +64,20 @@
     document.querySelector('#hero-note').innerHTML='13时至19时，净负荷指数上升 <b>'+change.toFixed(1)+'</b> 点';
   }
   function home() {
-    main.innerHTML='<section class="hero">'+contour()+'<div class="hero-in"><div><div class="eyebrow">南方五省区 · 供需协同研究</div><h1>能源电力供需<br><em>研究平台</em></h1><p class="hero-copy">从行业用电读懂经济变化，以月度预测研判需求，在逐时平衡中检验保供措施。</p><div class="hero-actions"><a class="btn" href="#experiment/security">进入供需推演 <span aria-hidden="true">↗</span></a><a class="textlink" href="#research">查看研究框架 <span aria-hidden="true">→</span></a></div></div><div class="hero-panel"><div class="panel-head"><div><div class="graphic-label"><i></i>合成算例 · 典型日</div><h2>午间光伏与晚峰负荷</h2></div><label><span class="skip">选择光伏出力情景</span><select id="solar-preset" aria-label="选择光伏出力情景"><option value="1">基准光伏</option><option value="1.3">光伏偏强</option><option value=".55">光伏偏弱</option></select></label></div><div class="plot-key chart-ranges"><span><i class="swatch" style="background:#c5df8b"></i>总负荷</span><span><i class="swatch" style="background:#71d8c1"></i>净负荷（扣除光伏）</span></div><div id="hero-plot"></div><div class="panel-end"><span id="hero-note" aria-live="polite"></span><span>当日最高总负荷＝100</span></div></div></div></section>'+
-    '<div class="bodywrap home-content"><section aria-labelledby="scenario-list"><div class="section-head"><div><h2 id="scenario-list">重点研究场景</h2><p>从三个实际问题进入模型，调整假设，比较结果。</p></div><a class="textlink" href="#research">全部研究方向 ↗</a></div><div class="feature-grid">'+cards.map(c=>'<a class="feature" href="'+routeHref(c.id)+'">'+art(c.id)+'<div class="feature-main"><div class="type">'+c.type+'</div><h3>'+c.title+'</h3><p>'+c.body+'</p><div class="feature-foot">'+c.action+'<span class="arrow-icon" aria-hidden="true">↗</span></div></div></a>').join('')+'</div></section><section class="product-tease"><div><h3>从模型结果到研究简报</h3><p>查看电力看经济、需求预测和保供预警三类成果样例，核对指标口径和计算依据。</p></div><a class="textlink" href="#resources/products">查看成果 ↗</a></section></div>';
-    document.querySelector('#solar-preset').addEventListener('change',drawHero);
-    drawHero();
+    window.LabDashboard.render(main, cards, art, drawHero);
   }
-  function renderTour(id) {
+  function renderTour(hash) {
+    const steps=tourSteps();
+    const i=steps.findIndex(([dest])=>dest===hash);
+    if(i<0)touring=false;
     tourbar.hidden=!touring;
     if(!touring){tourbar.replaceChildren();return;}
-    const i=cards.findIndex(c=>c.id===id);
-    tourbar.innerHTML='<div class="tour-inner"><span class="tour-number">汇报演示 '+(i+1)+' / 3</span><strong class="tour-question">'+tourQuestions[i]+'</strong><div class="tour-controls"><button data-step="back" '+(i===0?'disabled':'')+'>上一步</button>'+(i<2?'<button data-step="next">下一步 →</button>':'')+'<button data-step="exit">结束演示</button></div></div>';
+    tourbar.innerHTML='<div class="tour-inner"><span class="tour-number">汇报演示 '+(i+1)+' / '+steps.length+'</span><strong class="tour-question">'+steps[i][1]+'</strong><div class="tour-controls"><button data-step="back" '+(i===0?'disabled':'')+'>上一步</button>'+(i<steps.length-1?'<button data-step="next">下一步 →</button>':'')+'<button data-step="exit">结束演示</button></div></div>';
     tourbar.querySelector('.tour-controls').addEventListener('click',event=>{
       const step=event.target.dataset.step;
       if(step==='exit'){endTour();return;}
-      if(step==='back'&&i>0) location.hash=routeHref(cards[i-1].id);
-      if(step==='next'&&i<2) location.hash=routeHref(cards[i+1].id);
+      if(step==='back'&&i>0) location.hash='#'+steps[i-1][0];
+      if(step==='next'&&i<steps.length-1) location.hash='#'+steps[i+1][0];
     });
   }
   function endTour(){touring=false;location.hash='#overview';if(lastRoute==='#overview')render();document.querySelector('#tour-start').focus();}
@@ -80,25 +85,30 @@
     const hash=(location.hash||'#overview').slice(1);
     if(hash==='main-content'){main.focus();return;}
     let [page,focus]=hash.split('/');
-    if(!['overview','research','experiment','resources'].includes(page)) page='overview';
-    if(page!=='experiment')touring=false;
+    if(!['overview','research','experiment','resources','policy','energy'].includes(page)) page='overview';
     if(page==='experiment'&&!cards.some(c=>c.id===focus))focus='security';
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-    renderTour(focus);
+    document.body.dataset.page=page;
+    renderTour(hash);
     if(page==='overview') home();
     else {
       main.innerHTML='<div class="bodywrap page-section">'+(page==='experiment'?'<header class="section-intro"><h1>模型推演</h1><p>选择研究问题，比较基准与调整后的结果。所有输入均为演示用合成数据。</p></header><nav class="experiment-nav" aria-label="选择研究模型">'+cards.map(c=>'<a '+(focus===c.id?'aria-current="page"':'')+' href="'+routeHref(c.id)+'">'+c.type+'</a>').join('')+'</nav>':'')+'<div id="model-mount"></div></div>';
       const mount=document.querySelector('#model-mount');
+      if(page==='policy'||page==='energy'){
+        let id;
+        try { id=decodeURIComponent(focus||''); } catch { id=''; }
+        window.LabIntel.render(mount,page,id);
+      }
       if(page==='research') window.LabResearch.render(mount,focus);
       if(page==='resources') window.LabResources.render(mount,focus);
       if(page==='experiment'&&focus==='security') window.LabScenario.render(mount);
       if(page==='experiment'&&focus!=='security') window.LabMethods.render(mount,focus);
     }
-    document.title=({'overview':'研究总览','research':'研究框架','experiment':'模型推演','resources':'成果与资源'}[page])+' · 能源电力供需研究平台';
+    document.title=({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源'}[page])+' · 能源电力供需研究平台';
     if(lastRoute){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
     lastRoute='#'+hash;
   }
-  document.querySelector('#tour-start').addEventListener('click',()=>{touring=true;if(location.hash==='#experiment/econ')render();else location.hash='#experiment/econ';});
+  document.querySelector('#tour-start').addEventListener('click',()=>{touring=true;if(!location.hash||location.hash==='#overview')render();else location.hash='#overview';});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&touring)endTour();});
   document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();main.scrollIntoView();});
   window.addEventListener('hashchange',render);

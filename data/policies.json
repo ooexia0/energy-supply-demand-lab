@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-05",
+  "dateBasis": "日期按官方网站公开或栏目收录日期展示，已核实的成文日期单独列示。",
+  "categories": [
+    {
+      "id": "planning",
+      "label": "规划与供需平衡"
+    },
+    {
+      "id": "supply",
+      "label": "一次能源与保供"
+    },
+    {
+      "id": "market",
+      "label": "电力市场与价格"
+    },
+    {
+      "id": "flex",
+      "label": "灵活调节与需求响应"
+    },
+    {
+      "id": "transition",
+      "label": "清洁消纳与低碳转型"
+    }
+  ],
+  "sync": {
+    "status": "ok",
+    "lastAttempt": "2026-12-05T22:39:06+08:00",
+    "lastSuccess": "2026-12-05T22:39:06+08:00",
+    "message": "首次从三个官方栏目核对65条目录记录，新增4份待研判文件。11份已精读政策分别列示政策重点和研究影响。",
+    "sources": [
+      {
+        "id": "ndrc-notices",
+        "name": "国家发展改革委 · 通知",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/index.html",
+        "lastSuccess": "2026-12-05T22:39:06+08:00",
+        "checked": 25,
+        "added": 0,
+        "status": "ok",
+        "message": "已检查公开目录"
+      },
+      {
+        "id": "ndrc-rules",
+        "name": "国家发展改革委 · 规范性文件",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
+        "lastSuccess": "2026-12-05T22:39:06+08:00",
+        "checked": 25,
+        "added": 0,
+        "status": "ok",
+        "message": "已检查公开目录"
+      },
+      {
+        "id": "nea-index",
+        "name": "国家能源局贵州监管办 · 国家政策索引",
+        "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
+        "lastSuccess": "2026-12-05T22:39:06+08:00",
+        "checked": 15,
+        "added": 4,
+        "status": "ok",
+        "message": "已检查公开目录"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "vpp-814",
+      "title": "虚拟电厂参与电力市场交易工作指引",
+      "category": "flex",
+      "issuer": "国家发展改革委办公厅、国家能源局综合司",
+      "number": "发改办能源〔2026〕814号",
+      "date": "2026-12-01",
+      "dateType": "公开日期",
+      "issuedDate": "2026-11-20",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+      "highlights": [
+        "聚合单元按响应速度、调节时长等条件分级，已入市单元需结合实际履约情况校核能力。",
+        "电力平衡要考虑交易和需求响应中标结果，并接受安全校核。"
+      ],
+      "impact": "按通知提前量和可持续时间筛选可用资源。测算晚峰支撑能力时，剔除已包含在负荷预测中的响应量。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件第一、六部分",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "auto-738f76f4e939c1af",
+      "title": "国家能源局关于修订印发《供电企业信息公开实施办法》的通知",
+      "category": "market",
+      "issuer": "国家能源局",
+      "number": "",
+      "date": "2026-12-01",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-11-27",
+      "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件"
+    },
+    {
+      "id": "hydro-wind-solar-92",
+      "title": "关于加快推动流域水风光一体化发展的指导意见",
+      "category": "transition",
+      "issuer": "国家能源局",
+      "number": "国能发新能〔2026〕92号",
+      "date": "2026-11-18",
+      "dateType": "公开日期",
+      "issuedDate": "2026-11-09",
+      "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html",
+      "highlights": [
+        "发挥水电调节作用，统筹流域内风光资源布局、基地建设、联合调度与市场消纳。"
+      ],
+      "impact": "同步改变来水、风光出力和送出通道条件，比较丰枯期可外送电量和晚峰可用出力。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家能源局",
+      "locator": "总体要求及一体化联合调度有关安排",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "storage-1565",
+      "title": "“十五五”新型储能实施方案",
+      "category": "flex",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源〔2026〕1565号",
+      "date": "2026-11-13",
+      "dateType": "公开日期",
+      "issuedDate": "2026-10-29",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html",
+      "highlights": [
+        "到2030年，全国新型储能装机目标为3亿千瓦，平均储能时长约3小时。",
+        "统筹电源、电网和负荷侧的储能布局，重点满足日内调节需要。"
+      ],
+      "impact": "用功率、可用电量和充放电时段共同测算削峰效果。全国规划目标需结合本地实际投运项目折算到省。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件第一、二部分",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "auto-65352bd1d04452a3",
+      "title": "国家能源局等部门关于促进燃气轮机创新发展的指导意见",
+      "category": "supply",
+      "issuer": "发文机关待复核",
+      "number": "国能发科技〔2026〕86号",
+      "date": "2026-10-30",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-10-16",
+      "url": "https://www.nea.gov.cn/20261030/e06ee65dc8b743e58b3888a81ba6a8b2/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "…机运维和备品备件供应需求为牵引，设计、加工制…",
+        "依托调峰发电、热电联产、分布式能源、应急电源…"
+      ],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件"
+    },
+    {
+      "id": "southern-market-715",
+      "title": "关于同意南方区域电力市场转入正式运行的复函",
+      "category": "market",
+      "issuer": "国家发展改革委办公厅、国家能源局综合司",
+      "number": "发改办体改〔2026〕715号",
+      "date": "2026-10-28",
+      "dateType": "公开日期",
+      "issuedDate": "2026-10-14",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html",
+      "highlights": [
+        "原则同意南方区域电力市场转入正式运行，要求落实政府间协议确定的省间送电，完善保供中长期合同签订与履行机制。",
+        "扩大交易范围，推进非保障性用户直接入市，加强与跨电网交易的衔接。"
+      ],
+      "impact": "把协议送电、已签合同和市场可增购电量分开测算，并核对同一时段的可用通道，避免高估省间互济。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "复函第一至三项",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "auto-eda807363c272124",
+      "title": "国家能源局关于推动煤电与新能源融合发展的实施意见",
+      "category": "transition",
+      "issuer": "国家能源局",
+      "number": "国能发电力〔2026〕69号",
+      "date": "2026-10-23",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-09-28",
+      "url": "https://www.nea.gov.cn/20261021/fbd5cb3be4584be88f63046ffb0155fc/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "…手，是促进新能源消纳的有效手段",
+        "…电对电力系统支撑调节能力的前提下实施"
+      ],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件"
+    },
+    {
+      "id": "auto-c47e86afc5ce5663",
+      "title": "国家能源局关于印发《油气管网设施公平开放信息公开与报送办法》的通知",
+      "category": "supply",
+      "issuer": "国家能源局",
+      "number": "国能发监管规〔2026〕60号",
+      "date": "2026-09-09",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-09-01",
+      "url": "https://www.nea.gov.cn/20260909/22d62e1a042a420c846f7598589136e2/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件"
+    },
+    {
+      "id": "oil-gas-1055",
+      "title": "石油天然气发展“十五五”规划",
+      "category": "supply",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源〔2026〕1055号",
+      "date": "2026-08-17",
+      "dateType": "公开日期",
+      "issuedDate": "2026-07-03",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/t20260817_1407041.html",
+      "highlights": [
+        "加强油气战略保障基地建设，推进琼粤天然气管道以及北海等液化天然气接收站外输管道建设。"
+      ],
+      "impact": "对照气源、接收站和外输管道三项条件，按项目投运时序研判气电顶峰可调用的燃料量。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件第二、三部分",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "coal-979",
+      "title": "煤炭工业发展“十五五”规划",
+      "category": "supply",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源〔2026〕979号",
+      "date": "2026-08-10",
+      "dateType": "公开日期",
+      "issuedDate": "2026-07-06",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/t20260810_1406952.html",
+      "highlights": [
+        "统筹煤炭产品、产能和产地储备，提出到2030年建成煤炭产能储备1亿吨/年以上。",
+        "补强煤炭运输通道，完善重点煤矿和用煤企业库存制度。"
+      ],
+      "impact": "把已存煤与需启动生产的储备产能分开，结合运力、到厂时间和日耗，估算库存能支撑多少天。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件第十至十二项",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "power-plan-942",
+      "title": "新型电力系统建设“十五五”规划",
+      "category": "planning",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源〔2026〕942号",
+      "date": "2026-08-03",
+      "dateType": "公开日期",
+      "issuedDate": "2026-07-21",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/t20260803_1406883.html",
+      "highlights": [
+        "2030年全国需求侧削峰能力占最大负荷比重预期超过5%，跨省跨区交易电量预期达到2万亿千瓦时。",
+        "新能源利用率指导目标按地区分档，结合网架、调节能力和用电增长情况确定。"
+      ],
+      "impact": "逐省核查可兑现响应和实际送受电能力，在保供与新能源利用测算中采用相应地区边界。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件主要指标表及第二部分",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "renewables-1067",
+      "title": "可再生能源发展“十五五”规划",
+      "category": "transition",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源〔2026〕1067号",
+      "date": "2026-07-23",
+      "dateType": "公开日期",
+      "issuedDate": "2026-07-06",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202607/t20260723_1406641.html",
+      "highlights": [
+        "把风光置信出力、迎峰度夏度冬晚高峰的风光电量占比等纳入可靠替代指标。",
+        "统筹集中与分布式开发、就地消费与跨区域外送。"
+      ],
+      "impact": "在装机和年发电量之外，单列极端天气晚峰出力。省级测算采用本地历史出力和配建储能条件。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "附件主要指标表及第二部分",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "nonfossil-622",
+      "title": "非化石能源电力消费核算指南（试行）",
+      "category": "transition",
+      "issuer": "国家发展改革委、国家能源局、生态环境部、国家统计局、国家数据局",
+      "number": "发改能源〔2026〕622号",
+      "date": "2026-06-01",
+      "dateType": "公开日期",
+      "issuedDate": "2026-05-06",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260601_1405606.html",
+      "highlights": [
+        "用于2026年及以后年份的核算，分别规定省、市和用户的非化石电力消费认定方法。",
+        "省级口径分项核算本地非化石发电、省间电能量交易、绿证交易和分摊电量。"
+      ],
+      "impact": "建立电能量、环境权益和分摊电量台账，核对跨省电量归属与重复认定，保留物理电力平衡口径。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "印发通知及指南附件1—3",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "longterm-1656",
+      "title": "电力中长期市场基本规则",
+      "category": "market",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改能源规〔2025〕1656号",
+      "date": "2025-12-26",
+      "dateType": "公开日期",
+      "issuedDate": "2025-12-17",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202512/t20251226_1402666.html",
+      "highlights": [
+        "为数年、年度、月度、月内等交割周期的交易明确注册、执行与结算规则，允许符合条件的新型经营主体参与。"
+      ],
+      "impact": "比较签约曲线、实际需求和剩余敞口，按交易周期判断还可通过补充交易覆盖多少电量。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "规则第一、二章",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "id": "renewable-tariff-136",
+      "title": "关于深化新能源上网电价市场化改革 促进新能源高质量发展的通知",
+      "category": "market",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改价格〔2025〕136号",
+      "date": "2025-02-09",
+      "dateType": "公开日期",
+      "issuedDate": "2025-01-27",
+      "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202502/t20250209_1396067_ext.html",
+      "highlights": [
+        "推动风电、光伏上网电量进入市场，允许供需双方结合新能源出力协商中长期量价和曲线。",
+        "绿电交易分别列示电能量和绿证价格。"
+      ],
+      "impact": "价格情景分别测算电能量收入、机制结算和绿证收益，分析午间低价与晚峰高价对各类资源的影响。",
+      "reviewStatus": "reviewed",
+      "sourceName": "国家发展改革委",
+      "locator": "通知第二、三部分",
+      "reviewedOn": "2026-12-05"
+    }
+  ]
+}

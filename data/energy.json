@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-05",
+  "sync": {
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "status": "verified",
+    "message": "初始快照逐项核对公开来源。后续定时检查按来源记录状态。",
+    "sources": [
+      {
+        "id": "owid",
+        "name": "全球能源产量",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "brent",
+        "name": "布伦特原油现货价",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "henry",
+        "name": "Henry Hub 气价",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "worldbank",
+        "name": "澳大利亚动力煤基准价",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "cn-production",
+        "name": "全国规上能源产量",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "cn-prices",
+        "name": "全国流通领域价格",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      },
+      {
+        "id": "cn-crude-import",
+        "name": "全国原油进口到岸单位价格",
+        "status": "verified",
+        "lastSuccess": "2026-12-05",
+        "lastAttempt": "2026-12-05"
+      }
+    ]
+  },
+  "series": [
+    {
+      "id": "world-coal-production",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "全球煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "煤炭生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
+      "sourceName": "Our World in Data（据 Energy Institute 等）",
+      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "points": [
+        {
+          "period": "2015",
+          "value": 44567.742
+        },
+        {
+          "period": "2016",
+          "value": 42191.59
+        },
+        {
+          "period": "2017",
+          "value": 43193.328
+        },
+        {
+          "period": "2018",
+          "value": 45150.984
+        },
+        {
+          "period": "2019",
+          "value": 45802.574
+        },
+        {
+          "period": "2020",
+          "value": 43486.125
+        },
+        {
+          "period": "2021",
+          "value": 45359.484
+        },
+        {
+          "period": "2022",
+          "value": 48548.547
+        },
+        {
+          "period": "2023",
+          "value": 50074.297
+        },
+        {
+          "period": "2024",
+          "value": 50618.328
+        }
+      ]
+    },
+    {
+      "id": "world-oil-production",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "全球石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "含原油、凝析油及天然气液体等，上游生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
+      "sourceName": "Our World in Data（据 Energy Institute 等）",
+      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "points": [
+        {
+          "period": "2015",
+          "value": 50735.289
+        },
+        {
+          "period": "2016",
+          "value": 50937.781
+        },
+        {
+          "period": "2017",
+          "value": 51008.156
+        },
+        {
+          "period": "2018",
+          "value": 52229.098
+        },
+        {
+          "period": "2019",
+          "value": 52156.902
+        },
+        {
+          "period": "2020",
+          "value": 48711.66
+        },
+        {
+          "period": "2021",
+          "value": 49280.457
+        },
+        {
+          "period": "2022",
+          "value": 51482.996
+        },
+        {
+          "period": "2023",
+          "value": 52501.914
+        },
+        {
+          "period": "2024",
+          "value": 52831.051
+        }
+      ]
+    },
+    {
+      "id": "world-gas-production",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "全球天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "天然气生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
+      "sourceName": "Our World in Data（据 Energy Institute 等）",
+      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "points": [
+        {
+          "period": "2015",
+          "value": 35151.949
+        },
+        {
+          "period": "2016",
+          "value": 35535.949
+        },
+        {
+          "period": "2017",
+          "value": 36843.316
+        },
+        {
+          "period": "2018",
+          "value": 38559.543
+        },
+        {
+          "period": "2019",
+          "value": 39725.438
+        },
+        {
+          "period": "2020",
+          "value": 38669.66
+        },
+        {
+          "period": "2021",
+          "value": 40465.746
+        },
+        {
+          "period": "2022",
+          "value": 40503.566
+        },
+        {
+          "period": "2023",
+          "value": 40642.184
+        },
+        {
+          "period": "2024",
+          "value": 41244.516
+        }
+      ]
+    },
+    {
+      "id": "intl-brent",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "石油",
+      "kind": "price",
+      "name": "布伦特原油现货价",
+      "unit": "美元/桶",
+      "frequency": "月度",
+      "basis": "欧洲布伦特原油离岸现货月均价，国际原油市场基准。",
+      "sourceName": "美国能源信息署（EIA）",
+      "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
+      "points": [
+        {
+          "period": "2024-01",
+          "value": 80.12
+        },
+        {
+          "period": "2024-02",
+          "value": 83.48
+        },
+        {
+          "period": "2024-03",
+          "value": 85.41
+        },
+        {
+          "period": "2024-04",
+          "value": 89.94
+        },
+        {
+          "period": "2024-05",
+          "value": 81.75
+        },
+        {
+          "period": "2024-06",
+          "value": 82.25
+        },
+        {
+          "period": "2024-07",
+          "value": 85.15
+        },
+        {
+          "period": "2024-08",
+          "value": 80.36
+        },
+        {
+          "period": "2024-09",
+          "value": 74.02
+        },
+        {
+          "period": "2024-10",
+          "value": 75.63
+        },
+        {
+          "period": "2024-11",
+          "value": 74.35
+        },
+        {
+          "period": "2024-12",
+          "value": 73.86
+        },
+        {
+          "period": "2025-01",
+          "value": 79.27
+        },
+        {
+          "period": "2025-02",
+          "value": 75.44
+        },
+        {
+          "period": "2025-03",
+          "value": 72.73
+        },
+        {
+          "period": "2025-04",
+          "value": 68.13
+        },
+        {
+          "period": "2025-05",
+          "value": 64.45
+        },
+        {
+          "period": "2025-06",
+          "value": 71.44
+        },
+        {
+          "period": "2025-07",
+          "value": 71.04
+        },
+        {
+          "period": "2025-08",
+          "value": 67.87
+        },
+        {
+          "period": "2025-09",
+          "value": 67.99
+        },
+        {
+          "period": "2025-10",
+          "value": 64.54
+        },
+        {
+          "period": "2025-11",
+          "value": 63.8
+        },
+        {
+          "period": "2025-12",
+          "value": 62.54
+        },
+        {
+          "period": "2026-01",
+          "value": 66.6
+        },
+        {
+          "period": "2026-02",
+          "value": 70.89
+        },
+        {
+          "period": "2026-03",
+          "value": 103.13
+        },
+        {
+          "period": "2026-04",
+          "value": 117.29
+        },
+        {
+          "period": "2026-05",
+          "value": 107.14
+        },
+        {
+          "period": "2026-06",
+          "value": 85.4
+        },
+        {
+          "period": "2026-07",
+          "value": 83.76
+        },
+        {
+          "period": "2026-08",
+          "value": 91.08
+        },
+        {
+          "period": "2026-09",
+          "value": 114.16
+        },
+        {
+          "period": "2026-10",
+          "value": 123.93
+        },
+        {
+          "period": "2026-11",
+          "value": 95.66
+        }
+      ]
+    },
+    {
+      "id": "intl-henry",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "天然气",
+      "kind": "price",
+      "name": "Henry Hub 天然气现货价",
+      "unit": "美元/百万英热单位",
+      "frequency": "月度",
+      "basis": "美国路易斯安那州 Henry Hub 枢纽现货月均价，代表北美气价；亚洲 LNG 到岸价需另行监测。",
+      "sourceName": "美国能源信息署（EIA）",
+      "sourceUrl": "https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm",
+      "points": [
+        {
+          "period": "2024-01",
+          "value": 3.18
+        },
+        {
+          "period": "2024-02",
+          "value": 1.72
+        },
+        {
+          "period": "2024-03",
+          "value": 1.49
+        },
+        {
+          "period": "2024-04",
+          "value": 1.6
+        },
+        {
+          "period": "2024-05",
+          "value": 2.12
+        },
+        {
+          "period": "2024-06",
+          "value": 2.54
+        },
+        {
+          "period": "2024-07",
+          "value": 2.07
+        },
+        {
+          "period": "2024-08",
+          "value": 1.99
+        },
+        {
+          "period": "2024-09",
+          "value": 2.28
+        },
+        {
+          "period": "2024-10",
+          "value": 2.2
+        },
+        {
+          "period": "2024-11",
+          "value": 2.12
+        },
+        {
+          "period": "2024-12",
+          "value": 3.01
+        },
+        {
+          "period": "2025-01",
+          "value": 4.13
+        },
+        {
+          "period": "2025-02",
+          "value": 4.19
+        },
+        {
+          "period": "2025-03",
+          "value": 4.12
+        },
+        {
+          "period": "2025-04",
+          "value": 3.42
+        },
+        {
+          "period": "2025-05",
+          "value": 3.12
+        },
+        {
+          "period": "2025-06",
+          "value": 3.02
+        },
+        {
+          "period": "2025-07",
+          "value": 3.2
+        },
+        {
+          "period": "2025-08",
+          "value": 2.91
+        },
+        {
+          "period": "2025-09",
+          "value": 2.97
+        },
+        {
+          "period": "2025-10",
+          "value": 3.19
+        },
+        {
+          "period": "2025-11",
+          "value": 3.79
+        },
+        {
+          "period": "2025-12",
+          "value": 4.26
+        },
+        {
+          "period": "2026-01",
+          "value": 7.72
+        },
+        {
+          "period": "2026-02",
+          "value": 3.62
+        },
+        {
+          "period": "2026-03",
+          "value": 3.04
+        },
+        {
+          "period": "2026-04",
+          "value": 2.77
+        },
+        {
+          "period": "2026-05",
+          "value": 2.94
+        },
+        {
+          "period": "2026-06",
+          "value": 3.15
+        },
+        {
+          "period": "2026-07",
+          "value": 2.89
+        },
+        {
+          "period": "2026-08",
+          "value": 2.78
+        },
+        {
+          "period": "2026-09",
+          "value": 2.95
+        },
+        {
+          "period": "2026-10",
+          "value": 2.99
+        },
+        {
+          "period": "2026-11",
+          "value": 3.03
+        }
+      ]
+    },
+    {
+      "id": "intl-coal-au",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "煤炭",
+      "kind": "price",
+      "name": "澳大利亚动力煤基准价",
+      "unit": "美元/吨",
+      "frequency": "月度",
+      "basis": "世界银行 Pink Sheet 澳大利亚煤炭序列。当前口径为纽卡斯尔港 6000 千卡/千克动力煤期货离岸价月均值。",
+      "sourceName": "世界银行《大宗商品价格数据》",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2026-08",
+          "value": 135.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf"
+        },
+        {
+          "period": "2026-09",
+          "value": 147.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf"
+        },
+        {
+          "period": "2026-10",
+          "value": 152.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf"
+        },
+        {
+          "period": "2026-11",
+          "value": 146.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cn-coal-production",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "全国规上工业原煤产量",
+      "unit": "亿吨",
+      "frequency": "月度",
+      "basis": "规模以上工业企业当月产量。1—2月通常合并发布，合报值不拆分。跨年直接比较受规上企业范围变动影响，官方同比按可比口径计算。",
+      "sourceName": "国家统计局",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-05",
+          "value": 4,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202606/t20260616_1963948.html"
+        },
+        {
+          "period": "2026-06",
+          "value": 3.8,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202607/t20260715_1964128.html"
+        },
+        {
+          "period": "2026-07",
+          "value": 3.4,
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965051.html"
+        },
+        {
+          "period": "2026-08",
+          "value": 3.6,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965312.html"
+        },
+        {
+          "period": "2026-09",
+          "value": 3.9,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965613.html"
+        },
+        {
+          "period": "2026-10",
+          "value": 3.8,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965837.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-oil-production",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "全国规上工业原油产量",
+      "unit": "万吨",
+      "frequency": "月度",
+      "basis": "规模以上工业企业当月产量。1—2月通常合并发布，合报值不拆分。跨年直接比较受规上企业范围变动影响，官方同比按可比口径计算。",
+      "sourceName": "国家统计局",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-05",
+          "value": 1857,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202606/t20260616_1963948.html"
+        },
+        {
+          "period": "2026-06",
+          "value": 1812,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202607/t20260715_1964128.html"
+        },
+        {
+          "period": "2026-07",
+          "value": 1827,
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965051.html"
+        },
+        {
+          "period": "2026-08",
+          "value": 1843,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965312.html"
+        },
+        {
+          "period": "2026-09",
+          "value": 1821,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965613.html"
+        },
+        {
+          "period": "2026-10",
+          "value": 1845,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965837.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-gas-production",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "全国规上工业天然气产量",
+      "unit": "亿立方米",
+      "frequency": "月度",
+      "basis": "规模以上工业企业当月产量。1—2月通常合并发布，合报值不拆分。跨年直接比较受规上企业范围变动影响，官方同比按可比口径计算。",
+      "sourceName": "国家统计局",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-05",
+          "value": 217,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202606/t20260616_1963948.html"
+        },
+        {
+          "period": "2026-06",
+          "value": 214,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202607/t20260715_1964128.html"
+        },
+        {
+          "period": "2026-07",
+          "value": 214,
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202608/t20260817_1965051.html"
+        },
+        {
+          "period": "2026-08",
+          "value": 214,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202609/t20260915_1965312.html"
+        },
+        {
+          "period": "2026-09",
+          "value": 210,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965613.html"
+        },
+        {
+          "period": "2026-10",
+          "value": 222,
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965837.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-price-coal",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "煤炭",
+      "kind": "price",
+      "name": "全国山西优混流通价",
+      "unit": "元/吨",
+      "frequency": "旬度",
+      "basis": "5500大卡，煤种名称中的山西不代表山西单省价格。 期末日期标记该旬，数值为旬内全国流通领域监测价格。",
+      "sourceName": "国家统计局（中国统计信息服务中心、卓创资讯）",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-10-20",
+          "value": 1019,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261023_1965679.html"
+        },
+        {
+          "period": "2026-10-31",
+          "value": 1029.3,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261103_1965738.html"
+        },
+        {
+          "period": "2026-11-10",
+          "value": 1015.9,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html"
+        },
+        {
+          "period": "2026-11-20",
+          "value": 1020,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261123_1965935.html"
+        },
+        {
+          "period": "2026-11-30",
+          "value": 1009.8,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-price-crude-import",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "石油",
+      "kind": "price",
+      "name": "全国原油进口到岸单位价格",
+      "unit": "美元/吨",
+      "frequency": "月度",
+      "basis": "用海关月报中当月原油进口金额（千美元）除以当月进口数量（万吨），换算为美元/吨并保留一位小数。到岸金额包括起卸前运费、相关费用和保险费。进口油种、来源地和采购时点均会影响均值；境内现货成交价另有口径。月报数量取整至万吨，所得均价为近似值。",
+      "sourceName": "海关总署《海关统计月报》第14表",
+      "sourceUrl": "http://english.customs.gov.cn/statics/report/monthly.html",
+      "points": [
+        {
+          "period": "2026-01",
+          "value": 452.4,
+          "url": "http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html"
+        },
+        {
+          "period": "2026-02",
+          "value": 462.1,
+          "url": "http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html"
+        },
+        {
+          "period": "2026-03",
+          "value": 541.3,
+          "url": "http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html"
+        },
+        {
+          "period": "2026-04",
+          "value": 744,
+          "url": "http://english.customs.gov.cn/Statics/8a5a4748-f96f-4252-8a68-cfd3e8e0dbc4.html"
+        },
+        {
+          "period": "2026-05",
+          "value": 806.8,
+          "url": "http://english.customs.gov.cn/Statics/66af1275-fa63-4fcb-82f9-d2e9770a8e6b.html"
+        },
+        {
+          "period": "2026-06",
+          "value": 765.5,
+          "url": "http://english.customs.gov.cn/Statics/e8a76dfa-0cd3-44ba-ac42-239109c0c283.html"
+        },
+        {
+          "period": "2026-07",
+          "value": 637.6,
+          "url": "http://english.customs.gov.cn/Statics/e50833c5-2b72-43c7-9b7a-46f8ed6bbb60.html"
+        },
+        {
+          "period": "2026-08",
+          "value": 599.1,
+          "url": "http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html"
+        },
+        {
+          "period": "2026-09",
+          "value": 663.3,
+          "url": "http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html"
+        },
+        {
+          "period": "2026-10",
+          "value": 814.1,
+          "url": "http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-price-lng",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "天然气",
+      "kind": "price",
+      "name": "全国液化天然气（LNG）流通价",
+      "unit": "元/吨",
+      "frequency": "旬度",
+      "basis": "全国流通环节液化天然气市场价。期末日期标记该旬，以元/吨观察燃料采购成本，不参与一次能源产量汇总。",
+      "sourceName": "国家统计局（中国统计信息服务中心、卓创资讯）",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-10-20",
+          "value": 6749.4,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261023_1965679.html"
+        },
+        {
+          "period": "2026-10-31",
+          "value": 7481.9,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261103_1965738.html"
+        },
+        {
+          "period": "2026-11-10",
+          "value": 7600.5,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html"
+        },
+        {
+          "period": "2026-11-20",
+          "value": 7260.5,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261123_1965935.html"
+        },
+        {
+          "period": "2026-11-30",
+          "value": 6844.9,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+        }
+      ]
+    },
+    {
+      "id": "cn-price-lpg",
+      "scope": "china",
+      "region": "中国",
+      "commodity": "石油",
+      "kind": "price",
+      "name": "全国液化石油气（LPG）流通价",
+      "unit": "元/吨",
+      "frequency": "旬度",
+      "basis": "石油相关燃料市场价，用于反映燃料价格传导。期末日期标记该旬。LPG价格不能代替原油价格，不参与一次能源产量汇总。",
+      "sourceName": "国家统计局（中国统计信息服务中心、卓创资讯）",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/",
+      "points": [
+        {
+          "period": "2026-10-20",
+          "value": 7968.6,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261023_1965679.html"
+        },
+        {
+          "period": "2026-10-31",
+          "value": 7906.2,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261103_1965738.html"
+        },
+        {
+          "period": "2026-11-10",
+          "value": 7872.2,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html"
+        },
+        {
+          "period": "2026-11-20",
+          "value": 7073.5,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261123_1965935.html"
+        },
+        {
+          "period": "2026-11-30",
+          "value": 6165,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "region": "全球",
+      "kind": "supply",
+      "note": "煤、油、气使用可下载数据集中的最新年度。国际基准价格按月更新。"
+    },
+    {
+      "region": "中国",
+      "kind": "price",
+      "note": "全国月度原油到岸单位价格由海关进口量额换算。煤、LNG 和 LPG 采用旬度流通价格，其中 LPG 反映关联燃料市场。"
+    }
+  ]
+}
