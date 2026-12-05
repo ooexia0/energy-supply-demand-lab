@@ -133,6 +133,7 @@
 .li-view .li-attach-option[aria-pressed=true]{background:#dceae0;color:#1c4e42;border-color:#82ab99;font-weight:650}
 .li-view .li-pdf{display:block;width:100%;min-height:320px;height:min(68vh,760px);background:white;border:1px solid #bccac2;border-radius:4px;margin:11px 0 5px}
 .li-view .li-file-links{flex-wrap:wrap;gap:12px;margin:10px 0 3px}
+.li-view .li-attachment-image,.li-view .li-attachment-image img{display:block;max-width:100%;height:auto;margin:8px auto}
 .li-policy-view :is(button,select,summary,a,[tabindex]):focus-visible{outline-offset:2px}
 .li-policy-view .li-reader :focus-visible{outline-color:#15836f}
 @media(max-width:840px){.li-policy-view .li-pgrid{grid-template-columns:minmax(182px,.6fr) minmax(0,1.5fr)}}

@@ -139,18 +139,21 @@
     const entry = entries[selectedIndex];
     const title = text(entry.title) || "政策附件";
     const local = attachmentURL(entry,true), source = attachmentURL(entry,false);
+    const previewPath = attachmentURL({path:entry.previewPath},true);
     const format = text(entry.format).toLowerCase();
     const documents = entries.map((a,i)=>trigger("attachment",String(i),text(a.title) || "附件 "+(i+1),i===selectedIndex,"li-attach-option")).join("");
-    const pdf = format==="pdf" || /\.pdf(?:$|[?#])/i.test(local || source);
-    const frame = local || (source.startsWith("https:") && /\.gov\.cn$/i.test(new URL(source).hostname) ? source : "");
+    const pdf = Boolean(previewPath) || format==="pdf" || /\.pdf(?:$|[?#])/i.test(local || source);
+    const frame = previewPath || local || (source.startsWith("https:") && /\.gov\.cn$/i.test(new URL(source).hostname) ? source : "");
     const body = list(entry.paragraphs).filter(p=>typeof p==="string" && p.trim());
     const fileLink = local ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(local)+'">打开附件原件 ↗</a>' : "";
     const links = [fileLink,link(source,"官方附件")].filter(Boolean).join("");
-    const preview = pdf && frame ? '<iframe class="li-pdf" loading="lazy" src="'+esc(frame)+'#view=FitH" title="'+esc(title)+' PDF 原件"></iframe>' : "";
+    const picture = /^(?:png|jpe?g|webp)$/.test(format) && local;
+    const preview = pdf && frame ? '<iframe class="li-pdf" loading="lazy" src="'+esc(frame)+'#view=FitH" title="'+esc(title)+' PDF 原件"></iframe>' :
+      picture ? '<a class="li-attachment-image" target="_blank" rel="noopener noreferrer" href="'+esc(local)+'"><img loading="lazy" src="'+esc(local)+'" alt="'+esc(title)+'"></a>' : "";
     return '<section class="li-attachments" aria-label="文件附件"><div class="li-attach-head"><h3>文件附件</h3><span>'+entries.length+' 份</span></div>'+
       '<div class="li-attach-options" role="group" aria-label="选择附件">'+documents+'</div>'+
       (body.length?'<div class="li-attachment-body">'+bodyText(body,query,"pa")+'</div>':"")+
-      (body.length && preview?'<details class="li-facsimile"><summary>查看 PDF 版式原件</summary>'+preview+'</details>':preview)+
+      (body.length && preview?'<details class="li-facsimile"><summary>'+(pdf?'查看 PDF 版式原件':'查看附件原图')+'</summary>'+preview+'</details>':preview)+
       '<div class="li-file-links">'+links+'</div></section>';
   }
 
@@ -236,7 +239,7 @@
           searchIndex.get(p.id)?.includes(wanted)));
       root.querySelector(".li-list-title").textContent="政策目录 · "+visible.length+" 份";
       feed.innerHTML=visible.map(p=>'<button type="button" class="li-record" data-policy-id="'+esc(p.id)+'"><small>'+esc(p.date || "日期待核")+' · '+esc(categoryLabel(p.category))+'</small><span>'+markMatches(p.title,search.trim())+'</span></button>').join('');
-      selectPolicy(visible.find(p=>p.id===selected) || visible.find(p=>p.reviewStatus==="reviewed") || visible[0],true);
+      selectPolicy(visible.find(p=>p.id===selected) || visible[0],true);
     }
     function load() {
       failed=false;

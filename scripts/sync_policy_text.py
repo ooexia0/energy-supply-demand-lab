@@ -118,15 +118,27 @@ def clean_body(raw, item, need_start=False):
             rows = rows[num_at:]
     result = []
     for p in rows:
+        if (not result and re.fullmatch(r"[\w\u4e00-\u9fff、－-]+(?:[,，][\w\u4e00-\u9fff、－-]+){5,}",p)
+                and len(p)<180):
+            continue
+        if re.fullmatch(r"\d{18,}|Aa|大中小|[Xx]|[《》\[\]【】]+",p):
+            continue
         if END.match(p) and len("".join(result)) > 60 and not p.startswith("附件下载"):
             break
         if (re.match(r"^(?:公开事项名称|索引号|主办单位|制发日期|发布日期|发布时间|来源)\s*[:：]",p)
                 or p in {"正文","目录项的基本信息","大 中 小","字号：大 中 小"}):
             continue
-        if (p.startswith(("附：","附:","政策解读：","政策解读:")) and READER_AIDS.search(p)):
+        if (p.startswith(("附：","附:","政策解读：","政策解读:")) and READER_AIDS.search(p)
+                or (len(p)<180 and (p.endswith("答记者问") or p.endswith("政策解读")))):
             continue
         if not result or result[-1] != p:
             result.append(p)
+    if item["id"].endswith("-law"):
+        last = next((i for i in reversed(range(len(result)))
+                     if re.match(r"^第[一二三四五六七八九十百〇零]+条", result[i])
+                     and re.search(r"本法自.+施行",result[i])),None)
+        if last is not None:
+            result = result[:last+1]
     return result
 
 
@@ -145,6 +157,24 @@ def attachments(node, base):
         kind = ext[1].lower()
         name = label if label and not label.isdigit() else "官方附件（" + kind.upper() + "）"
         entries.setdefault(url, {"title":name, "url":url, "format":kind})
+    directory = urlsplit(base).path.rsplit("/",1)[0]+"/"
+    for image in node.select("img[src]"):
+        try:
+            url = official(image["src"], base)
+        except ValueError:
+            continue
+        path = urlsplit(url).path
+        fmt = path.rsplit(".",1)[-1].lower()
+        if fmt not in {"jpg","jpeg","png","webp"} or not path.startswith(directory) or directory=="/":
+            continue
+        if re.search("logo|qrcode|share|icon|banner|dayin|/images/",path,re.I):
+            continue
+        label = clean(image.get("alt") or image.get("title") or "")
+        prev = image.find_previous(["p","b","strong","center"])
+        context = clean(prev.get_text(" ",strip=True)) if prev else ""
+        if not label and ("附件" in context or "附表" in context) and len(context)<100:
+            label = context
+        entries.setdefault(url,{"title":label or "公文原图","format":fmt,"url":url})
     return list(entries.values())
 
 
@@ -225,15 +255,21 @@ def file_ok(raw,fmt):
         return raw.startswith(b"PK")
     if fmt in {"doc","wps","xls"}:
         return raw.startswith((b"\xd0\xcf\x11\xe0",b"PK",b"{\\rtf"))
+    if fmt in {"jpg","jpeg"}:
+        return raw.startswith(b"\xff\xd8\xff") and raw.rstrip().endswith(b"\xff\xd9")
+    if fmt=="png":
+        return raw.startswith(b"\x89PNG\r\n\x1a\n")
+    if fmt=="webp":
+        return raw.startswith(b"RIFF") and raw[8:12]==b"WEBP"
     return False
 
 
 def cache_attachment(a, previous, referer):
     old = next((x for x in previous if x["url"]==a["url"] and x.get("path") and
                 (ROOT/x["path"]).is_file()),None)
-    if old:
+    if old and readable(old):
         return old
-    raw,_,_ = download(a["url"],24*1024*1024,referer)
+    raw = (ROOT/old["path"]).read_bytes() if old else download(a["url"],24*1024*1024,referer)[0]
     if not file_ok(raw,a["format"]):
         raise ValueError("下载结果与附件类型不符")
     digest = hashlib.sha256(raw).hexdigest()
@@ -250,7 +286,40 @@ def cache_attachment(a, previous, referer):
             info["paragraphs"] = ps
     except (ValueError,KeyError,subprocess.SubprocessError,zipfile.BadZipFile,ElementTree.ParseError):
         pass
+    fmt = a["format"]
+    if fmt in {"doc","docx","wps","xlsx","xls"} and not info.get("paragraphs") and shutil.which("libreoffice"):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp=Path(tmp_dir)
+            try:
+                subprocess.run(["libreoffice","-env:UserInstallation="+(tmp/"profile").as_uri(),
+                                "--headless","--convert-to","pdf","--outdir",str(tmp),str(path)],
+                               capture_output=True,timeout=55)
+                result = tmp/(path.stem+".pdf")
+                if result.is_file():
+                    pdf = result.read_bytes()
+                    if file_ok(pdf,"pdf") and len(pdf)<24*1024*1024:
+                        preview=FILES/(hashlib.sha256(pdf).hexdigest()[:24]+".pdf")
+                        preview.write_bytes(pdf)
+                        info["previewPath"]=preview.relative_to(ROOT).as_posix()
+                        ps=attachment_text(pdf,preview,"pdf")
+                        if ps:
+                            info["paragraphs"]=ps
+            except (OSError,subprocess.SubprocessError):
+                pass
     return info
+
+
+def readable(a):
+    return bool(a.get("path") and (a["format"] in {"pdf","jpg","jpeg","png","webp"}
+                                   or a.get("paragraphs") or a.get("previewPath")))
+
+
+def attachment_set_readable(attachments):
+    """Check that all formal attachments have a site-readable representation."""
+    formats = {a["format"] for a in attachments}
+    covered = {a["alternateFor"] for a in attachments if a.get("alternateFor") and readable(a)}
+    return all(readable(a) or a["url"] in covered or (a["format"]=="ofd" and "pdf" in formats)
+               for a in attachments)
 
 
 def notice_only(ps, assets):
@@ -265,7 +334,9 @@ def refresh_one(item, old, today, force):
         age = (date.fromisoformat(today)-date.fromisoformat(old.get("checkedAt",""))).days
     except ValueError:
         age = 999
-    cached = all((ROOT/a["path"]).is_file() for a in old.get("attachments",[]) if a.get("path"))
+    old_files = old.get("attachments",[])
+    cached = (attachment_set_readable(old_files) and
+              all((ROOT/a[k]).is_file() for a in old_files for k in ("path","previewPath") if a.get(k)))
     if (not force and old.get("status")=="full" and old.get("url")==source and
             cached and old.get("pageVerified") and 0<=age<30):
         return old
@@ -275,6 +346,10 @@ def refresh_one(item, old, today, force):
             ps,assets = [],[{"title":item["title"],"format":"pdf","url":real}]
         else:
             ps,assets = parse_page(page,real,charset,item)
+        if old.get("url")==source and old.get("status")=="full":
+            previous_length = sum(map(len,old.get("paragraphs",[])))
+            if previous_length>1200 and sum(map(len,ps))<previous_length*0.65:
+                raise ValueError("本次获取的正文显著短于此前已核验版本")
         page_ok = True
     except Exception as exc:
         ps,assets = old.get("paragraphs",[]),old.get("attachments",[])
@@ -284,6 +359,8 @@ def refresh_one(item, old, today, force):
             return {"status":"unavailable","url":source,"paragraphs":[],"attachments":[],
                     "checkedAt":today,"message":"本次未取得可核验的官方正文，保留官方入口。"}
 
+    if old.get("url")==source and not assets and old.get("attachments"):
+        assets = old["attachments"]
     formats = {a["format"] for a in assets}
     results=[]
     for a in assets:
@@ -296,7 +373,15 @@ def refresh_one(item, old, today, force):
             print(f"{item['id']}: {a['format']} {str(exc)[:105]}",flush=True)
             results.append(a)
     active = [a for a in results if a["format"]!="ofd" or "pdf" not in formats]
-    complete = (all(a.get("path") for a in active) if active else not notice_only(ps,assets))
+    primary_urls = {a["url"] for a in active}
+    alternates = [a for a in old.get("attachments",[]) if a.get("alternateFor") in primary_urls
+                  and readable(a) and (ROOT/a["path"]).is_file()]
+    for a in alternates:
+        if a["url"] not in {r["url"] for r in results}:
+            results.append(a)
+    covered = {a["alternateFor"] for a in alternates}
+    complete = (all(readable(a) or a["url"] in covered for a in active)
+                if active else not notice_only(ps,assets))
     if old.get("status")=="full" and not complete and cached:
         return dict(old,checkedAt=today,pageVerified=False,message="本次核对未完成，阅读上次已核验的全文。")
     status = "full" if complete else "notice"

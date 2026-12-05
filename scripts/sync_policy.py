@@ -21,24 +21,39 @@ CHINA = timezone(timedelta(hours=8))
 SOURCES = [
     ("ndrc-notices", "国家发展改革委 · 通知", "https://www.ndrc.gov.cn/xxgk/zcfb/tz/index.html"),
     ("ndrc-rules", "国家发展改革委 · 规范性文件", "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html"),
+    ("ndrc-orders", "国家发展改革委 · 部门规章", "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html"),
+    ("ndrc-plans", "国家发展改革委 · 规划文本", "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html"),
+    ("ndrc-bulletins", "国家发展改革委 · 通知公告", "https://www.ndrc.gov.cn/xwdt/tzgg/index.html"),
+    ("nea-home", "国家能源局 · 本部正式文件", "https://www.nea.gov.cn/"),
     ("nea-index", "国家能源局贵州监管办 · 国家政策索引", "https://gzb.nea.gov.cn/xxgk/zcfg/"),
+    ("gov-mirror", "生态环境部 · 国务院有关文件", "https://www.mee.gov.cn/zcwj/gwywj/"),
 ]
-OFFICIAL_HOSTS = {"www.ndrc.gov.cn", "www.nea.gov.cn", "gzb.nea.gov.cn"}
+OFFICIAL_HOSTS = {"www.ndrc.gov.cn", "www.nea.gov.cn", "gzb.nea.gov.cn", "www.mee.gov.cn"}
+ARCHIVE_START = "2021-01-01"
+COVERAGE_NOTE = ("收录国家层面的法律、行政法规、部门规章、规划和正式政策文件，保留原发机关和来源日期。"
+                 "国家发展改革委、国家能源局及国务院有关文件栏目每日检查；有分页的栏目逐批向前回查至2021年。"
+                 "更早的重要法律、基础制度按专题补录。各栏目进度见来源同步记录。")
+PAGED_SOURCES = {"ndrc-notices", "ndrc-rules", "ndrc-orders", "ndrc-plans", "ndrc-bulletins", "gov-mirror"}
 DAY = re.compile(r"(?<!\d)(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})(?:日)?(?!\d)")
 NUMBER = re.compile(r"(?:发改[\u4e00-\u9fff]{1,8}|国能[\u4e00-\u9fff]{1,8})[〔\[【](20\d{2})[〕\]】]\s*\d+\s*号")
 EXCLUSIONS = ("征求", "征集意见", "答记者问", "政策解读", "举报", "负责人薪酬", "公示", "中标",
-              "安全生产费用提取", "许可证注销", "信用评价", "设施许可证")
+              "安全生产费用提取", "许可证注销", "信用评价", "设施许可证", "项目核准", "项目核准的批复",
+              "招标公告", "项目申报", "工程核准", "注册登记", "典型案例", "专家解读", "答复", "新闻发布会", "一图读懂")
 TOPICS = (
     ("flex", ("虚拟电厂", "需求响应", "需求侧", "储能", "调节能力", "负荷管理", "车网互动", "辅助服务")),
     ("transition", ("绿证", "绿电", "非化石", "可再生能源", "碳排放", "消纳", "水风光", "新能源融合", "绿氢")),
     ("market", ("电力市场", "电力交易", "电价", "电力现货", "容量电价", "电力中长期", "输配电价", "输电价格", "供电企业信息公开")),
     ("supply", ("保供", "煤炭", "煤矿", "煤电", "原油", "石油", "天然气", "油气", "核电", "气电", "燃气轮机")),
-    ("planning", ("电力系统", "能源体系", "电力", "电网", "分布式能源", "风电", "光伏", "水电", "电气化")),
+    ("planning", ("电力系统", "能源体系", "电力", "电网", "分布式能源", "风电", "光伏", "水电", "电气化", "能源发展", "能源法")),
 )
 # Explicit national policy scopes outrank generic title words such as 新能源 or 电力.
 MARKET_TITLE = ("上网电价", "输配电价", "中长期市场")
 EVIDENCE_WORDS = ("响应", "顶峰", "削峰", "调峰", "调节", "备用", "供应", "保供", "输送", "消纳", "交易", "核算")
-DETAIL_HOST = {"ndrc-notices": "www.ndrc.gov.cn", "ndrc-rules": "www.ndrc.gov.cn", "nea-index": "www.nea.gov.cn"}
+DETAIL_PATH = {
+    "ndrc-notices": "/xxgk/zcfb/tz/", "ndrc-rules": "/xxgk/zcfb/ghxwj/",
+    "ndrc-orders": "/xxgk/zcfb/fzggwl/", "ndrc-plans": "/xxgk/zcfb/ghwb/",
+    "ndrc-bulletins": "/xwdt/tzgg/", "gov-mirror": "/zcwj/gwywj/",
+}
 MAX_BYTES = 3 * 1024 * 1024
 
 
@@ -169,13 +184,14 @@ def entries(html, source, index_url):
         except ValueError:
             continue
         target = urlsplit(url)
-        if target.hostname != DETAIL_HOST[source]:
+        host = "www.nea.gov.cn" if source.startswith("nea-") else urlsplit(index_url).hostname
+        if target.hostname != host:
             continue
-        if source == "nea-index":
+        if source.startswith("nea-"):
             path = re.fullmatch(r"/(20\d{6})/[A-Fa-f\d]{32}/c\.html", target.path)
         else:
-            section = "tz" if source == "ndrc-notices" else "ghxwj"
-            path = re.fullmatch(rf"/xxgk/zcfb/{section}/\d{{6}}/t(20\d{{6}})_\d+(?:_ext)?\.html", target.path)
+            prefix = re.escape(DETAIL_PATH[source])
+            path = re.fullmatch(rf"{prefix}\d{{6}}/t(20\d{{6}})_\d+(?:_ext)?\.s?html", target.path)
         if not path:
             continue
         stamp = path[1]
@@ -183,9 +199,11 @@ def entries(html, source, index_url):
             published = datetime.strptime(stamp, "%Y%m%d").date().isoformat()
         except ValueError:
             continue
-        if source == "nea-index":
+        if source.startswith("nea-"):
             published = iso_day(label) or published
         title = normalized(re.sub(r"\s*20\d\d-\d\d-\d\d\s*$", "", heading or label))
+        if source == "nea-home" and not re.search(r"关于.+(?:通知|决定|意见|公告|复函|方案)\s*$|^中华人民共和国.+法$|条例》?全文", title):
+            continue
         if len(title) >= 5:
             rows[url] = (url, title, published)
     if not rows:
@@ -196,12 +214,17 @@ def entries(html, source, index_url):
 def title_key(text):
     # Strip book-title marks, publishing boilerplate and docket so the same file
     # linked from a second agency is recognized. Keep years and amended-edition text.
-    book = re.search(r"《(.+?)》", text)
-    if book:
-        text = book[1]
+    books = re.findall(r"《([^《》]+?)》", text)
+    if books:
+        text = "、".join(books)
     text = re.sub(r"^.*?关于", "", text)
     text = NUMBER.sub("", text)
     return re.sub(r"[\s《》“”()（）\[\]。，、]", "", text)
+
+
+def same_document(known, title, year, number):
+    numbers = known.get((title_key(title), year), set())
+    return bool(numbers) and (not number or not all(numbers) or number in numbers)
 
 
 def select_passages(page):
@@ -231,13 +254,13 @@ def discover(row, source, today):
     url, title, listed = row
     page = OfficialHTML(fetch(url))
     body = normalized(" ".join(page.text))
-    if len(body) < 80 or not any(label in body for label in ("国家发展改革委", "国家能源局", "国家发展和改革委员会")):
+    if len(body) < 80 or not any(label in body for label in ("国家发展改革委", "国家能源局", "国家发展和改革委员会", "国务院", "生态环境部")):
         raise ValueError("来源正文未通过完整性校验")
     title = normalized(page.meta.get("articletitle") or title)
     category = classification(title)
     if category is None:
         return None
-    if source == "nea-index":
+    if source.startswith("nea-"):
         date_type = "栏目收录日期"
         published = listed
     else:
@@ -245,7 +268,7 @@ def discover(row, source, today):
         match = re.search(r"发布时间\s*[：:]\s*(20[0-9/年日月-]+)", body)
         published = iso_day(match[1]) if match else iso_day(page.meta.get("pubdate"))
         if not published:
-            raise ValueError("正文未标示可核实的公开日期")
+            published, date_type = listed, "官方目录日期"
     if not "2000-01-01" <= published <= today.isoformat():
         raise ValueError("来源日期异常")
     number = issue_number(title)
@@ -267,17 +290,69 @@ def discover(row, source, today):
         issuer = "国家能源局综合司"
     elif title.startswith("国家能源局关于"):
         issuer = "国家能源局"
+    elif title.startswith("国务院办公厅"):
+        issuer = "国务院办公厅"
+    elif title.startswith("国务院关于"):
+        issuer = "国务院"
+    elif source == "ndrc-orders":
+        issuer = "国家发展改革委"
     else:
         issuer = "发文机关待复核"
     return {
         "id": "auto-" + hashlib.sha256(url.encode()).hexdigest()[:16],
         "title": title, "category": category, "issuer": issuer, "number": number,
         "date": published, "dateType": date_type, "issuedDate": issued, "url": url,
-        "sourceName": "国家能源局" if source == "nea-index" else "国家发展改革委",
+        "sourceName": ("国家能源局" if source.startswith("nea-") else
+                       "生态环境部国务院文件栏目" if source == "gov-mirror" else "国家发展改革委"),
         "highlights": select_passages(page), "highlightKind": "自动定位原文片段",
         "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
         "reviewStatus": "pending", "locator": "官方正文或所附政策文件",
     }
+
+
+def index_batch(source, url, old, read, today):
+    """Read the newest list every day and continue a bounded backwards scan."""
+    current = entries(read(url), source, url)
+    selected = {row[0]: row for row in current}
+    info = {"pagesChecked": 1, "checked": len(selected)}
+    if source not in PAGED_SOURCES:
+        return selected.values(), info
+    page_number = max(1, int(old.get("nextArchivePage", 1)))
+    archived_through = old.get("archiveOldestDate")
+    if old.get("archiveComplete") and archived_through and archived_through <= ARCHIVE_START:
+        # Restart the sequence periodically to catch index reshuffling and corrections.
+        completed_on = iso_day(old.get("archiveCompletedOn", ""))
+        if completed_on and (today-date.fromisoformat(completed_on)).days < 90:
+            info.update(nextArchivePage=page_number, archiveOldestDate=archived_through,
+                        archiveComplete=True, archiveCompletedOn=completed_on)
+            return selected.values(), info
+        page_number, archived_through = 1, None
+    extension = "shtml" if source == "gov-mirror" else "html"
+    previous = {row[0] for row in current}
+    for _ in range(2):
+        if min(row[2] for row in current) < ARCHIVE_START:
+            archived_through = min(row[2] for row in current)
+            info.update(archiveComplete=True, archiveCompletedOn=today.isoformat())
+            break
+        archive_url = urljoin(url, f"index_{page_number}.{extension}")
+        try:
+            more = entries(read(archive_url), source, archive_url)
+        except (OSError, ValueError) as exc:
+            info["archiveWarning"] = str(exc)
+            break
+        observed = {row[0] for row in more}
+        if observed == previous:
+            info["archiveWarning"] = "历史分页返回重复目录，将于下次重试"
+            break
+        info["pagesChecked"] += 1
+        selected.update((row[0], row) for row in more)
+        current, previous = more, observed
+        oldest = min(row[2] for row in more)
+        archived_through = min(oldest, archived_through) if archived_through else oldest
+        page_number += 1
+    info.update(nextArchivePage=page_number, archiveOldestDate=archived_through,
+                checked=len(selected), historyStart=ARCHIVE_START)
+    return selected.values(), info
 
 
 def synchronize(catalog, fetch_index=fetch):
@@ -286,23 +361,22 @@ def synchronize(catalog, fetch_index=fetch):
     today = now.date()
     items = list(catalog["items"])
     urls = {item["url"] for item in items}
-    numbers = {item["number"] for item in items if item["number"]}
-    titles = {title_key(item["title"]) for item in items}
+    titles = {}
+    for item in items:
+        titles.setdefault((title_key(item["title"]), item["date"][:4]), set()).add(item["number"])
     history = {s["id"]: s for s in catalog["sync"].get("sources", [])}
     reports = []
     for source, name, url in SOURCES:
         old = history.get(source, {})
         last = old.get("lastSuccess")
-        cutoff = date.fromisoformat(last[:10]) - timedelta(days=14) if last else today - timedelta(days=90)
         report = {"id": source, "name": name, "url": url, "lastSuccess": last, "checked": 0, "added": 0}
         failures = []
         try:
-            rows = entries(fetch_index(url), source, url)
-            report["checked"] = len(rows)
-            todo = [row for row in rows if row[0] not in urls and row[2] >= cutoff.isoformat()
-                    and row[2] <= today.isoformat() and classification(row[1]) and title_key(row[1]) not in titles
-                    and (not issue_number(row[1]) or issue_number(row[1]) not in numbers)]
-            with ThreadPoolExecutor(max_workers=3) as pool:
+            rows, details = index_batch(source, url, old, fetch_index, today)
+            report.update(details)
+            todo = [row for row in rows if row[0] not in urls and ARCHIVE_START <= row[2] <= today.isoformat()
+                    and classification(row[1]) and not same_document(titles, row[1], row[2][:4], issue_number(row[1]))]
+            with ThreadPoolExecutor(max_workers=5) as pool:
                 tasks = [(row, pool.submit(discover, row, source, today)) for row in todo]
                 for row, task in tasks:
                     try:
@@ -312,22 +386,27 @@ def synchronize(catalog, fetch_index=fetch):
                         continue
                     if item is None:
                         continue
-                    key = title_key(item["title"])
-                    if key in titles or (item["number"] and item["number"] in numbers):
+                    key = (title_key(item["title"]), item["date"][:4])
+                    if same_document(titles, item["title"], item["date"][:4], item["number"]):
                         continue
                     items.append(item)
-                    titles.add(key)
+                    titles.setdefault(key, set()).add(item["number"])
                     urls.add(item["url"])
-                    if item["number"]:
-                        numbers.add(item["number"])
                     report["added"] += 1
             if failures:
                 report.update(status="partial", message=f"{len(failures)}份正文待重试")
+                for field in ("nextArchivePage", "archiveOldestDate", "archiveComplete", "archiveCompletedOn"):
+                    report[field] = old.get(field) if field != "nextArchivePage" else old.get(field, 1)
+            elif report.get("archiveWarning"):
+                report.update(status="partial", message="已检查最新目录，历史分页待重试")
             else:
-                report.update(status="ok", message="已检查公开目录", lastSuccess=stamp)
+                report.update(status="ok", message=f"已检查{report['pagesChecked']}页官方目录", lastSuccess=stamp)
         except (OSError, ValueError) as exc:
             failures.append(str(exc))
             report.update(status="failed", message="目录暂不可用，保留此前记录")
+            for field in ("nextArchivePage", "archiveOldestDate", "archiveComplete", "archiveCompletedOn"):
+                if field in old:
+                    report[field] = old[field]
         for failure in failures:
             print(f"{name} | {failure}", file=sys.stderr)
         reports.append(report)
@@ -336,6 +415,7 @@ def synchronize(catalog, fetch_index=fetch):
     added = sum(s["added"] for s in reports)
     if state != "failed":
         catalog["asOf"] = today.isoformat()
+    catalog["coverageNote"] = COVERAGE_NOTE
     catalog["items"] = sorted(items, key=lambda item: (item["date"], item["title"]), reverse=True)
     catalog["sync"] = {
         "status": state, "lastAttempt": stamp,

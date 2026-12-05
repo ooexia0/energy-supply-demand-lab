@@ -74,10 +74,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "办法自2027年1月1日起施行。电源项目申请接网时须提供计划投产时间，电网企业应使接网工程与电源建设进度相匹配。",
+        "项目业主应每月向电网企业通报前期工作和建设进度。电源与接网工程具备条件后，业主方可申请并网验收。"
+      ],
+      "impact": "将电源本体和配套接网工程的进度并排跟踪。迎峰保供测算分别设置按期并网、接网工程延期两种情景，量化关键月份可用出力和缺口的差额。",
+      "reviewStatus": "reviewed",
+      "locator": "第52号令施行日期；附件第六、十一、十四、二十三条",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "vpp-814",
@@ -206,10 +210,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202610/t20261023_1408364.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "签订电煤保供中长期合同时，涉及铁路运输的须衔接运输计划；执行期间，各月履约量应总体均衡稳定。",
+        "天然气合同按用途确定签约量。承担民生保供任务的需求方应签足责任区域民生用气量，非民生用气量由供需双方协商。"
+      ],
+      "impact": "迎峰测算逐月核对电煤合同、到厂量和库存；气电按电厂已落实的可用气量折算可发电量。比较运输延误或气量缩减时，受影响机组能支撑多少个高峰小时。",
+      "reviewStatus": "reviewed",
+      "locator": "附件第十三、十四条；第二十九、三十一条",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "auto-eda807363c272124",
@@ -385,11 +393,11 @@
       "category": "market",
       "issuer": "国务院办公厅",
       "number": "国办发〔2026〕4号",
-      "date": "2026-02-13",
-      "dateType": "官方转载日期",
-      "issuedDate": null,
-      "url": "https://www.szns.gov.cn/xxgk/jdxxgk/yhjdb/xxgk/zcfg/zcfgjgfxwj/content/post_12646408.html",
-      "sourceName": "深圳市南山区政府（转载中国政府网）",
+      "date": "2026-02-11",
+      "dateType": "公开日期",
+      "issuedDate": "2026-02-08",
+      "url": "https://www.gov.cn/zhengce/content/202602/content_7057744.htm",
+      "sourceName": "中国政府网",
       "highlights": [
         "文件提出跨省跨区与省内交易加强衔接，推进现货市场和中长期交易、辅助服务等各类市场协同。"
       ],
@@ -409,10 +417,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202601/t20260130_1403524.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "符合条件的电网侧独立新型储能可获容量电价。折算比例以满功率连续放电时长除以全年最长净负荷高峰持续时长，上限为1。",
+        "现货市场连续运行后，省级主管部门可适时建立可靠容量补偿机制，按机组在全年系统顶峰时段可持续供电的能力确定补偿。"
+      ],
+      "impact": "从逐时净负荷曲线提取高峰持续时长，比较相同功率、不同放电时长的储能。分别列出容量电价折算比例和逐时模拟得到的缺电量改善，检验短时储能能否覆盖整段晚峰。",
+      "reviewStatus": "reviewed",
+      "locator": "第二部分第（三）项；第三部分第（一）项",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "longterm-1656",
@@ -460,10 +472,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202505/t20250530_1398139.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "单一用户的并网型绿电直连项目需按负荷规模配置电源，年度新能源自发自用电量须同时满足发电侧和用电侧的比例要求。",
+        "项目与公共电网的交换功率须控制在申报并网容量之内；遇到新能源消纳困难时段，项目不应向公共电网反送电。"
+      ],
+      "impact": "负荷预测分别记录企业总用电和并网点净取电。逐时叠加项目风光出力、生产班次与储能充放电，核算午间剩余电量和晚峰仍需公共电网供应的功率。",
+      "reviewStatus": "reviewed",
+      "locator": "第一部分第（一）项；第二部分第（六）项；第三部分第（十）、（十一）项",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "ancillary-market-411",
@@ -761,10 +777,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202402/t20240208_1364054_ext.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "在现货市场连续运行地区，调峰功能由现货机制承担，调峰及具有类似功能的顶峰、调峰容量市场退出运行。",
+        "备用费用与出清价格、中标容量和时长挂钩。可实际提供的备用容量少于中标容量时，按实际备用容量结算。"
+      ],
+      "impact": "典型日测算同时列出每个时段的发电出力和预留备用，核查同一机组的容量占用。比较方案收益时，按照省区现货运行状态选用适用的调峰和备用结算规则。",
+      "reviewStatus": "reviewed",
+      "locator": "第二部分第（一）项；第四部分第（五）项",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "market-disclosure-9",
@@ -793,10 +813,14 @@
       "issuedDate": null,
       "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202401/t20240104_1363096.html",
       "sourceName": "国家发展改革委",
-      "highlights": [],
-      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
-      "reviewStatus": "pending",
-      "locator": "官方正文或所附政策文件"
+      "highlights": [
+        "文件提出通过有序充电和双向充放电参与削峰填谷，鼓励对居民个人充电桩等可移时负荷设置专门的峰谷电价。",
+        "支持充换电资源聚合参与需求响应，优先在公交、班车等公共领域探索双向充放电示范。"
+      ],
+      "impact": "对同一批车辆分别模拟调整充电时间和向电网放电。把到站、离站时间及出发所需电量作为约束，分别报告可从晚峰移开的负荷和可以持续回馈电网的功率。",
+      "reviewStatus": "reviewed",
+      "locator": "引言；第二部分第（三）、（四）项",
+      "reviewedOn": "2026-12-05"
     },
     {
       "id": "coal-capacity-1501",
