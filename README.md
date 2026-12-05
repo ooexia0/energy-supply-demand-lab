@@ -14,10 +14,14 @@
 
 ```sh
 python scripts/refresh_data.py
+python scripts/sync_policy_text.py
 python scripts/build_snapshot.py
+python scripts/package_site.py
 ```
 
 维护数据位于 `data/policies.json`、`data/energy.json` 和 `data/provinces.json`。研究人员精读新政策后，补充条文位置、重点和研究影响，并更新审核状态。能源序列每个观测期只保留一个对应值，指标口径、单位和原始出处与序列一起维护。
+
+政策全文和附件跟随政策目录同步。正文保留官方段落，通知与正式附件分别展示，可在文件旁核对原始出处。全文索引位于 `data/policy-text/index.json`，已保存的官方附件位于 `assets/policies/`。更新时使用 Python 的 beautifulsoup4、Poppler 的 pdftotext 和 antiword。运行打包命令后可打开 `_site/index.html` 阅读打包版本。
 
 ## 研究框架
 

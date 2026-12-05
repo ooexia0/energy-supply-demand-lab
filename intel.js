@@ -62,14 +62,111 @@
       (sourceLines.length ? '<ul>'+sourceLines.map(s=>'<li>'+s+'</li>').join('')+'</ul>' : '')+
       (data?.asOf ? '<p>清单日期 '+esc(dateOnly(data.asOf))+'。'+esc(data.dateBasis || '各指标实际统计期见观测序列。')+'</p>' : '')+'</details>';
   }
+  let policyIndexRequest;
+  function loadPolicyIndex() {
+    if (policyIndexRequest) return policyIndexRequest;
+    const version = document.querySelector('meta[name="policy-text-version"]')?.content;
+    const suffix = version ? "?v=" + encodeURIComponent(version) : "";
+    const file = "./data/policy-text/index.";
+    if (location.protocol === "file:") {
+      policyIndexRequest = new Promise((resolve, reject) => {
+        if (window.LabPolicyTexts) { resolve(window.LabPolicyTexts); return; }
+        const script = document.createElement("script");
+        script.src = file + "js" + suffix;
+        script.onload = () => { script.remove(); resolve(window.LabPolicyTexts); };
+        script.onerror = () => { script.remove(); reject(new Error("Offline policy collection unavailable")); };
+        document.head.append(script);
+      });
+    } else {
+      policyIndexRequest = fetch(file + "json" + suffix).then(response => {
+        if (!response.ok) throw new Error("Policy collection unavailable");
+        return response.json();
+      });
+    }
+    policyIndexRequest = policyIndexRequest.then(data => {
+      if (data?.schemaVersion !== 1 || !data.documents) throw new Error("Invalid policy collection");
+      return data.documents;
+    }).catch(error => { policyIndexRequest = undefined; throw error; });
+    return policyIndexRequest;
+  }
+
+  // Local reader assets can only resolve inside the packaged public policy directory.
+  function attachmentURL(attachment, local) {
+    try {
+      const original = text(local ? attachment.path : attachment.url);
+      if (!original) return "";
+      const url = new URL(original, location.href);
+      if (local) {
+        const directory = new URL("./assets/policies/", location.href);
+        if (url.origin !== directory.origin || url.protocol !== directory.protocol ||
+            !url.pathname.startsWith(directory.pathname) || /%2e|%2f|%5c/i.test(url.pathname)) return "";
+      } else if (!/^https?:$/.test(url.protocol)) return "";
+      return url.href;
+    } catch { return ""; }
+  }
+  function markMatches(value, phrase) {
+    if (!phrase) return esc(value);
+    const lower = value.toLowerCase(), query = phrase.toLowerCase();
+    let at = 0, start, html = "";
+    while ((start = lower.indexOf(query, at)) !== -1) {
+      html += esc(value.slice(at,start)) + '<mark class="li-hit">' + esc(value.slice(start,start+query.length)) + '</mark>';
+      at = start + query.length;
+    }
+    return html + esc(value.slice(at));
+  }
+  function bodyText(paragraphs, query, namespace) {
+    const lines = list(paragraphs).map(text).filter(Boolean);
+    const chapters = [];
+    const content = lines.map((line,i) => {
+      const heading = line.length <= 56 && !/[。！？；]/.test(line) &&
+        /^(第[〇零一二三四五六七八九十百千\d]+[编篇章节]|[一二三四五六七八九十百]+[、．])/.test(line);
+      const formatted = markMatches(line,query);
+      if (!heading) return '<p>'+formatted+'</p>';
+      const id = namespace + "-" + i;
+      chapters.push('<option value="'+id+'">'+esc(line)+'</option>');
+      return '<h4 id="'+id+'" tabindex="-1">'+formatted+'</h4>';
+    }).join("");
+    const jump = chapters.length>1 ? '<label class="li-section-jump">章节 <select aria-label="定位正文章节"><option value="">选择章节</option>'+chapters.join("")+'</select></label>' : "";
+    return jump + '<div class="li-legal-text">'+content+'</div>';
+  }
+  function readerAttachments(attachments) {
+    return list(attachments).filter(a=>a && (attachmentURL(a,true) || attachmentURL(a,false) || list(a.paragraphs).length));
+  }
+  function attachmentReader(attachments, active, query) {
+    const entries = readerAttachments(attachments);
+    if (!entries.length) return "";
+    const selectedIndex = Math.min(active,entries.length-1);
+    const entry = entries[selectedIndex];
+    const title = text(entry.title) || "政策附件";
+    const local = attachmentURL(entry,true), source = attachmentURL(entry,false);
+    const format = text(entry.format).toLowerCase();
+    const documents = entries.map((a,i)=>trigger("attachment",String(i),text(a.title) || "附件 "+(i+1),i===selectedIndex,"li-attach-option")).join("");
+    const pdf = format==="pdf" || /\.pdf(?:$|[?#])/i.test(local || source);
+    const frame = local || (source.startsWith("https:") && /\.gov\.cn$/i.test(new URL(source).hostname) ? source : "");
+    const body = list(entry.paragraphs).filter(p=>typeof p==="string" && p.trim());
+    const fileLink = local ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(local)+'">打开附件原件 ↗</a>' : "";
+    const links = [fileLink,link(source,"官方附件")].filter(Boolean).join("");
+    const preview = pdf && frame ? '<iframe class="li-pdf" loading="lazy" src="'+esc(frame)+'#view=FitH" title="'+esc(title)+' PDF 原件"></iframe>' : "";
+    return '<section class="li-attachments" aria-label="文件附件"><div class="li-attach-head"><h3>文件附件</h3><span>'+entries.length+' 份</span></div>'+
+      '<div class="li-attach-options" role="group" aria-label="选择附件">'+documents+'</div>'+
+      (body.length?'<div class="li-attachment-body">'+bodyText(body,query,"pa")+'</div>':"")+
+      (body.length && preview?'<details class="li-facsimile"><summary>查看 PDF 版式原件</summary>'+preview+'</details>':preview)+
+      '<div class="li-file-links">'+links+'</div></section>';
+  }
+
   function policyView(root, data, focus) {
     const items = list(data.items).filter(p=>p && p.id && p.title).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     const categories = list(data.categories);
     const categoryLabel = id => categories.find(c=>c.id === id)?.label || id || "未分类";
-    let category="all", search="", selected=items.find(p=>p.id===focus)?.id;
+    const years = [...new Set(items.map(p=>String(p.date || "").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+    let category="all", year="", search="", selected=items.find(p=>p.id===focus)?.id;
+    let corpus, searchIndex=new Map(), failed=false, view="document", attachment=0, hitPosition=-1;
     if(!selected && categories.some(c=>c.id===focus)) category=focus;
-    root.innerHTML='<header class="li-head"><div><h1>国家能源电力政策</h1><p>按研究专题查阅政策要点，核对影响供需平衡、市场运行和需求响应的具体规定。</p></div><div class="li-count"><b>'+items.length+'</b>份已收录</div></header>'+
-      '<div class="li-toolbar"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div><label class="li-search"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input type="search" aria-label="搜索政策、文号或要点" placeholder="搜索政策、文号或要点"></label></div>'+
+    root.classList.add("li-policy-view");
+    root.innerHTML='<header class="li-head"><div><h1>国家能源电力政策</h1><p>按专题检索政策，阅读官方文件与附件，查看对供需研究的影响。</p></div><div class="li-count"><b>'+items.length+'</b>份已收录</div></header>'+
+      '<div class="li-policy-controls"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div>'+
+      '<div class="li-policy-filters"><label class="li-search"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input type="search" aria-label="检索标题、文号或全文" placeholder="检索标题、文号或全文"></label>'+
+      '<label class="li-year">发布年份 <select aria-label="筛选发布年份"><option value="">全部年份</option>'+years.map(y=>'<option>'+y+'</option>').join("")+'</select></label></div></div>'+
       '<div class="li-pgrid"><section class="li-list"><h2 class="li-list-title" aria-live="polite"></h2><div class="li-scroll-list"></div></section><article class="li-detail" aria-label="所选政策详情"></article></div>'+syncDetails(data);
     const chips=root.querySelector(".li-chipset"), feed=root.querySelector(".li-scroll-list"), detail=root.querySelector(".li-detail");
     const relatedResearch = {
@@ -79,38 +176,125 @@
       "oil-gas-1055": ["#energy/cn-gas-production", "查看全国规上工业天然气产量"],
       "coal-979": ["#energy/cn-coal-production", "查看全国规上工业原煤产量"]
     };
-    function selectPolicy(item) {
+    function researchPanel(item) {
+      const reviewed=item.reviewStatus==="reviewed", related=reviewed && relatedResearch[item.id];
+      const highlights=list(item.highlights).map(h=>typeof h==="string"?h:text(h?.text)).filter(Boolean);
+      return '<div class="li-analysis"><h3>政策重点'+(reviewed?' · 要点转述':'')+'</h3>'+
+        (highlights.length?'<ul class="li-highlights">'+highlights.map(v=>'<li>'+highlight(v,item.category,item.keyTerms)+'</li>').join('')+'</ul>':'<p class="li-data-source">重点条款待整理。</p>')+
+        '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'待研判')+'</h3><p>'+
+        esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，条款及其对研究假设的影响待核实。")+'</p>'+
+        (related?'<a class="li-research-link" href="'+related[0]+'">'+related[1]+' →</a>':'')+'</section>'+
+        (item.locator?'<div class="li-source">相关条文　'+esc(item.locator)+'</div>':'')+'</div>';
+    }
+    function officialPanel(item) {
+      if (!corpus && !failed) return '<p class="li-document-status" role="status">正在加载官方文件…</p>';
+      const doc=corpus?.[item.id];
+      const paragraphs=list(doc?.paragraphs).map(text).filter(Boolean);
+      const parts=attachmentReader(doc?.attachments,attachment,search.trim());
+      const original=link(doc?.url || item.url,"前往官方发布页");
+      if (!doc || (!paragraphs.length && !parts)) {
+        return '<div class="li-document-status"><p>'+ (failed?'全文资料暂未载入。':'该文件的完整正文正在收录。')+'</p>'+
+          (original || '')+(failed?' <button type="button" data-retry>重新加载</button>':'')+'</div>';
+      }
+      const isNotice=doc.status==="notice";
+      const content=paragraphs.length?bodyText(paragraphs,search.trim(),"pd"):"";
+      const noticeFirst=paragraphs.join("");
+      const foldNotice=parts && (isNotice || (noticeFirst.length<1300 && /印发给你们|现予公布|随文印发|现印发/.test(noticeFirst)));
+      const label=foldNotice?"发布通知与正式附件":isNotice?"发布通知":"文件正文";
+      return '<div class="li-reader"><div class="li-reader-label"><span>'+label+'</span>'+
+        (parts && content && !foldNotice?'<button type="button" data-goto-attachments>查看附件 ↓</button>':'')+'</div>'+
+        (content?(foldNotice?'<details class="li-notice"><summary>阅读发布通知</summary>'+content+'</details>':content):'')+
+        (isNotice && !parts?'<p class="li-document-status">已收录官方发布通知。配套正式文件可在官方发布页查阅。</p>':'')+
+        parts+'</div>';
+    }
+    function selectPolicy(item, showMatch=false) {
+      if(selected!==item?.id) { view="document"; attachment=0; }
       selected=item?.id;
       feed.querySelectorAll('[data-policy-id]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.policyId===selected)));
-      if (!item) { detail.innerHTML='<div class="li-empty">暂无匹配政策，请调整专题或关键词。</div>'; return; }
-      const reviewed=item.reviewStatus==="reviewed";
-      const related=reviewed && relatedResearch[item.id];
-      const highlights=list(item.highlights).map(h=>typeof h==="string"?h:text(h?.text)).filter(Boolean);
+      if (!item) { detail.innerHTML='<div class="li-empty">暂无匹配政策，请调整专题、年份或关键词。</div>'; return; }
+      const wanted=search.trim().toLowerCase();
+      const doc=corpus?.[item.id];
+      if (showMatch && wanted && !list(doc?.paragraphs).some(p=>text(p).toLowerCase().includes(wanted))) {
+        const match=readerAttachments(doc?.attachments).findIndex(a=>[a.title,...list(a.paragraphs)].some(p=>text(p).toLowerCase().includes(wanted)));
+        if (match!==-1) attachment=match;
+      }
+      const official=link(item.url,"官方发布页");
       detail.innerHTML='<div class="li-date">'+esc(categoryLabel(item.category))+'</div><h2>'+esc(item.title)+'</h2>'+
-        '<div class="li-meta">'+[item.issuer,item.number,item.date && (item.dateType || "文件日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
-        '<h3>政策重点'+(reviewed?' · 要点转述':'')+'</h3>'+
-        (highlights.length?'<ul class="li-highlights">'+highlights.map(v=>'<li>'+highlight(v,item.category,item.keyTerms)+'</li>').join('')+'</ul>':'<p class="li-data-source">已收录政策原文，重点条款待整理。</p>')+
-        '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'待研判')+'</h3><p>'+
-        esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，具体条款及其对研究假设的影响待核实。")+'</p>'+
-        (related?'<a class="li-research-link" href="'+related[0]+'">'+related[1]+' →</a>':'')+'</section>'+
-        '<div class="li-source"><span>'+esc(item.sourceName || item.issuer || "政策来源")+'</span>'+link(item.url,"查阅政策原文")+(item.locator?'<span>条文位置　'+esc(item.locator)+'</span>':'')+'</div>';
+        '<div class="li-meta">'+[item.issuer,item.number,item.date && (item.dateType || "公开日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
+        '<div class="li-modebar"><div class="li-modes" role="group" aria-label="政策阅读内容">'+
+        trigger("reading","document","全文与附件",view==="document","li-mode")+trigger("reading","research","研究要点",view==="research","li-mode")+
+        '</div>'+official+'</div><div class="li-document-panel">'+(view==="document"?officialPanel(item):researchPanel(item))+'</div>';
+      hitPosition=-1;
+      const hits=detail.querySelectorAll(".li-legal-text .li-hit").length;
+      if (hits) detail.querySelector(".li-document-panel").insertAdjacentHTML("afterbegin",
+        '<div class="li-match-bar"><span aria-live="polite">本文 '+hits+' 处匹配</span><div><button type="button" data-hit="-1" aria-label="上一处匹配">上一处</button><button type="button" data-hit="1" aria-label="下一处匹配">下一处</button></div></div>');
     }
     function filter() {
       const wanted=search.trim().toLowerCase();
-      const visible=items.filter(p=>(category==="all" || p.category===category) && (!wanted || [p.title,p.number,p.issuer,...list(p.highlights),p.impact,categoryLabel(p.category)].filter(Boolean).join(" ").toLowerCase().includes(wanted)));
+      const visible=items.filter(p=>(category==="all" || p.category===category) && (!year || String(p.date).startsWith(year)) &&
+        (!wanted || [p.title,p.number,p.issuer,...list(p.highlights),p.impact,categoryLabel(p.category)].filter(Boolean).join(" ").toLowerCase().includes(wanted) ||
+          searchIndex.get(p.id)?.includes(wanted)));
       root.querySelector(".li-list-title").textContent="政策目录 · "+visible.length+" 份";
-      feed.innerHTML=visible.map(p=>'<button type="button" class="li-record" data-policy-id="'+esc(p.id)+'"><small>'+esc(p.date || "日期待核")+' · '+esc(categoryLabel(p.category))+(p.reviewStatus!=="reviewed"?' · 待研判':'')+'</small><span>'+esc(p.title)+'</span></button>').join('');
-      selectPolicy(visible.find(p=>p.id===selected) || visible.find(p=>p.reviewStatus==="reviewed") || visible[0]);
+      feed.innerHTML=visible.map(p=>'<button type="button" class="li-record" data-policy-id="'+esc(p.id)+'"><small>'+esc(p.date || "日期待核")+' · '+esc(categoryLabel(p.category))+'</small><span>'+markMatches(p.title,search.trim())+'</span></button>').join('');
+      selectPolicy(visible.find(p=>p.id===selected) || visible.find(p=>p.reviewStatus==="reviewed") || visible[0],true);
+    }
+    function load() {
+      failed=false;
+      loadPolicyIndex().then(collection=>{
+        if (!root.isConnected) return;
+        corpus=collection;
+        for (const [id,doc] of Object.entries(collection)) {
+          const all=list(doc.paragraphs).concat(...list(doc.attachments).map(a=>[a.title,...list(a.paragraphs)]));
+          searchIndex.set(id,all.filter(v=>typeof v==="string").join("\n").toLowerCase());
+        }
+        filter();
+      }).catch(()=>{ if (root.isConnected) { failed=true; filter(); } });
     }
     chips.innerHTML=[{id:"all",label:"全部专题"},...categories].map(c=>trigger("category",c.id,c.label,c.id===category,"li-chip")).join('');
     chips.addEventListener("click",e=>{
       const b=e.target.closest("button[data-category]");if(!b)return;
       category=b.dataset.category; chips.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",String(c===b))); filter();
     });
-    feed.addEventListener("click",e=>{const b=e.target.closest("[data-policy-id]"); if(b)selectPolicy(items.find(p=>String(p.id)===b.dataset.policyId));});
-    root.querySelector("input").addEventListener("input",e=>{search=e.target.value;filter();});
-    filter();
+    feed.addEventListener("click",e=>{
+      const b=e.target.closest("[data-policy-id]");if(!b)return;
+      selectPolicy(items.find(p=>p.id===b.dataset.policyId),true);
+      const target="#policy/"+encodeURIComponent(selected);
+      if (location.hash!==target) history.replaceState(history.state,"",target);
+      if (matchMedia("(max-width:650px)").matches) detail.scrollIntoView({block:"start"});
+    });
+    detail.addEventListener("click",e=>{
+      const b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-retry")) { load(); }
+      else if(b.dataset.hit) {
+        const hits=detail.querySelectorAll(".li-legal-text .li-hit");
+        const delta=Number(b.dataset.hit);
+        if (hitPosition>=0) hits[hitPosition].classList.remove("li-current-hit");
+        hitPosition=hitPosition<0?(delta>0?0:hits.length-1):(hitPosition+delta+hits.length)%hits.length;
+        const hit=hits[hitPosition];
+        const folded=hit.closest("details");
+        if(folded) folded.open=true;
+        hit.classList.add("li-current-hit"); hit.scrollIntoView({block:"center"});
+        detail.querySelector(".li-match-bar span").textContent="第 "+(hitPosition+1)+" / "+hits.length+" 处";
+      }
+      else if(b.hasAttribute("data-goto-attachments")) { detail.querySelector(".li-attachments")?.scrollIntoView({block:"start"}); }
+      else if(b.dataset.reading || b.dataset.attachment!==undefined) {
+        if (b.dataset.reading) view=b.dataset.reading;
+        else attachment=Number(b.dataset.attachment);
+        selectPolicy(items.find(p=>p.id===selected));
+        const selector=b.dataset.reading?'[data-reading="'+view+'"]':'[data-attachment="'+attachment+'"]';
+        detail.querySelector(selector)?.focus({preventScroll:true});
+      }
+    });
+    detail.addEventListener("change",e=>{
+      if(!e.target.closest(".li-section-jump") || !e.target.value) return;
+      const heading=document.getElementById(e.target.value);
+      if(heading) { heading.scrollIntoView({block:"start"}); heading.focus({preventScroll:true}); }
+    });
+    root.querySelector(".li-year select").addEventListener("change",e=>{year=e.target.value;filter();});
+    root.querySelector(".li-search input").addEventListener("input",e=>{search=e.target.value;filter();});
+    filter(); load();
   }
+
 
   function parsePeriod(label) {
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(label)) return NaN;

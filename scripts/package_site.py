@@ -1,5 +1,6 @@
 """Give each deployed browser asset a name tied to its contents."""
 import hashlib
+import json
 import re
 from pathlib import Path
 from shutil import copytree
@@ -25,5 +26,24 @@ def install_asset(match):
 if __name__ == "__main__":
     SITE.mkdir(exist_ok=True)
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    text_dir = ROOT / "data" / "policy-text"
+    index = (text_dir / "index.json").read_bytes()
+    docs = json.loads(index)
+    if docs.get("schemaVersion") != 1 or not docs.get("documents"):
+        raise ValueError("The official policy reading collection is empty or invalid.")
+    catalog = json.loads((ROOT / "data" / "policies.json").read_text(encoding="utf-8-sig"))
+    expected = {item["id"] for item in catalog["items"]}
+    if set(docs["documents"]) != expected:
+        raise ValueError("The policy catalogue and its reading index describe different documents.")
+    for document in docs["documents"].values():
+        for attachment in document.get("attachments", []):
+            if attachment.get("path") and not (ROOT / attachment["path"]).is_file():
+                raise FileNotFoundError(attachment["path"])
+    policy_site = SITE / "data" / "policy-text"
+    copytree(text_dir, policy_site, dirs_exist_ok=True)
+    version = hashlib.sha256(index).hexdigest()[:12]
+    html = html.replace("<head>", '<head>\n  <meta name="policy-text-version" content="' + version + '">', 1)
+    bundle = json.dumps(docs, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    (policy_site / "index.js").write_text("window.LabPolicyTexts=" + bundle + ";\n", encoding="utf-8")
     (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
     copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)

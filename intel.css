@@ -87,3 +87,54 @@
 @media print{.li-view{color-scheme:light;--li-text:#192c34;--li-muted:#394f59;--li-teal:#12665e;--li-gold:#85560c;background:white;border:0;color:#192c34}.li-view .li-detail,.li-view .li-chart-panel,.li-view .li-impact{background:white}.li-view .li-impact p,.li-view .li-statnum{color:#15232b}.li-view .li-toolbar,.li-view .li-list,.li-view .li-series-list{display:none}.li-view .li-pgrid,.li-view .li-egrid{display:block}}
 .li-research-link{display:inline-block;margin-top:.65rem;color:#91e8d7;font-weight:650;text-underline-offset:.23em}
 @media print{.li-research-link{color:#115f54}}
+/* Government policy reader */
+.li-policy-controls{display:grid;gap:12px;margin:19px 0 20px}
+.li-policy-filters,.li-year,.li-modebar,.li-modes,.li-attach-head,.li-file-links,.li-reader-label,.li-section-jump{display:flex;align-items:center;gap:9px}
+.li-view .li-policy-filters .li-search{max-width:340px;min-width:0;flex:1}
+.li-year{color:var(--li-muted);font-size:13px;white-space:nowrap}
+.li-policy-view .li-pgrid{grid-template-columns:minmax(224px,.62fr) minmax(0,1.55fr)}
+.li-policy-view .li-list{position:sticky;top:14px}
+.li-policy-view .li-scroll-list{max-height:min(75vh,830px)}
+.li-policy-view .li-record{padding:11px 10px}
+.li-policy-view .li-record[aria-pressed=true]{padding-left:8px}
+.li-policy-view .li-detail{padding:clamp(15px,2vw,27px);scroll-margin-top:18px}
+.li-view .li-modebar{justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--li-line);margin-bottom:18px}
+.li-view .li-modebar>a,.li-view .li-file-links a{font-size:13px;font-weight:650}
+.li-view .li-modes{align-self:stretch;gap:16px}
+.li-view .li-mode{padding:7px 0 10px;color:var(--li-muted);border-bottom:2px solid transparent;font-size:15px;font-weight:650}
+.li-view .li-mode[aria-pressed=true]{color:var(--li-teal);border-color:var(--li-teal)}
+.li-view .li-reader{color:#172e33;background:#f5f5ee;border-radius:6px;padding:clamp(16px,2.25vw,35px);min-width:0}
+.li-view .li-reader-label{min-height:24px;justify-content:space-between;align-items:baseline;border-bottom:1px solid #c5d5cb;padding-bottom:9px;margin-bottom:13px;color:#39695e;font-size:13px;font-weight:700}
+.li-view .li-reader-label>span{display:inline-flex;align-items:center;gap:7px}
+.li-view .li-reader-label>span::before{content:"";width:15px;height:2px;background:#2a8f7b}
+.li-view .li-reader button[data-goto-attachments],.li-view .li-reader a{color:#175e54}
+.li-view .li-reader button[data-goto-attachments]{font-size:13px;font-weight:650}
+.li-view .li-legal-text{max-width:47em;margin:auto;color:#203433;font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-size:clamp(16px,1.25vw,18px);line-height:1.92;letter-spacing:.01em;overflow-wrap:anywhere}
+.li-view .li-legal-text p{margin:.72em 0 0;white-space:pre-line}
+.li-view .li-legal-text h4{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:1.05em;line-height:1.7;margin:1.25em 0 .45em;color:#154f43;scroll-margin-top:24px;font-weight:750}
+.li-view .li-section-jump{font-size:12px;color:#49655f;margin:10px 0}
+.li-view .li-section-jump select{color:#234943;background:#fff;border-color:#aec6b9;color-scheme:light;min-width:0;max-width:min(85%,32em)}
+.li-view .li-reader .li-hit{background:#ffdf86;color:#322a12;box-shadow:0 1px #bd8415}
+.li-view .li-reader .li-current-hit{background:#ffbb43;outline:2px solid #b45b05}
+.li-view .li-match-bar{position:sticky;top:4px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#14363e;color:#dcf3ef;border:1px solid var(--li-line);border-radius:4px;padding:4px 8px;margin:0 0 8px;font-size:12px}
+.li-view .li-match-bar button{color:var(--li-teal);font-size:12px;padding:4px 8px}
+.li-view .li-record .li-hit{background:#ebc887;color:#242e2e}
+.li-view .li-document-status{padding:16px 12px;color:var(--li-muted);font-size:14px}
+.li-view .li-document-status a,.li-view .li-document-status button{display:inline-block;margin-top:9px;margin-right:12px}
+.li-view .li-document-status button{text-decoration:underline;color:var(--li-teal)}
+.li-view .li-reader .li-document-status{color:#6e5429;padding:10px 0 0}
+.li-view .li-notice,.li-view .li-facsimile{padding:5px 0;color:#2d5148}
+.li-view .li-notice>summary,.li-view .li-facsimile>summary{cursor:pointer;font-weight:650;font-size:14px}
+.li-view .li-attachments{margin-top:18px;border-top:1px solid #c0d0c7;padding-top:13px;scroll-margin-top:20px}
+.li-view .li-attach-head{color:#526e65;justify-content:space-between;font-size:12px}
+.li-view .li-attach-head h3{font-size:17px;line-height:1.45;color:#194b42;margin:0}
+.li-view .li-attach-options{display:grid;gap:5px;margin:9px 0}
+.li-view .li-attach-option{color:#3b5a50;border:1px solid #c6d5cb;border-radius:4px;text-align:left;padding:6px 9px;background:white;line-height:1.55;font-size:13px}
+.li-view .li-attach-option[aria-pressed=true]{background:#dceae0;color:#1c4e42;border-color:#82ab99;font-weight:650}
+.li-view .li-pdf{display:block;width:100%;min-height:320px;height:min(68vh,760px);background:white;border:1px solid #bccac2;border-radius:4px;margin:11px 0 5px}
+.li-view .li-file-links{flex-wrap:wrap;gap:12px;margin:10px 0 3px}
+.li-policy-view :is(button,select,summary,a,[tabindex]):focus-visible{outline-offset:2px}
+.li-policy-view .li-reader :focus-visible{outline-color:#15836f}
+@media(max-width:840px){.li-policy-view .li-pgrid{grid-template-columns:minmax(182px,.6fr) minmax(0,1.5fr)}}
+@media(max-width:650px){.li-view .li-policy-controls{gap:10px;margin:13px 0}.li-policy-view .li-pgrid{grid-template-columns:1fr}.li-policy-view .li-list{position:static}.li-policy-view .li-scroll-list{max-height:145px}.li-policy-view .li-record{padding:6px 8px}.li-policy-view .li-record[aria-pressed=true]{padding-left:6px}.li-view .li-policy-filters{flex-wrap:wrap;gap:6px}.li-view .li-policy-filters .li-search{width:auto;min-width:115px}.li-view .li-year{font-size:12px;gap:4px}.li-view .li-year select{padding:5px}.li-policy-view .li-detail{padding:13px 10px}.li-view .li-modebar{gap:6px;margin-bottom:12px}.li-view .li-mode{font-size:14px}.li-view .li-modes{gap:12px}.li-view .li-reader{padding:13px 11px}.li-view .li-reader .li-legal-text{font-size:16px}.li-view .li-section-jump select{max-width:80%}}
+@media print{.li-view .li-policy-controls,.li-view .li-modebar,.li-view .li-reader-label button,.li-view .li-section-jump{display:none}.li-view .li-reader{background:white;color:black;padding:0}.li-policy-view .li-pgrid{display:block}.li-view .li-legal-text{font-size:11pt;max-width:none}.li-view .li-pdf{display:none}.li-view .li-file-links{display:block}}

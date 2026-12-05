@@ -20,24 +20,36 @@ permissions: {}
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 28
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Check public data sources
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: python3 scripts/refresh_data.py
+      - name: Prepare official document readers
+        run: |
+          python3 -m pip install --disable-pip-version-check beautifulsoup4==4.13.5
+          if ! command -v pdftotext >/dev/null || ! command -v antiword >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils antiword
+          fi
+      - name: Retrieve official policy texts and attachments
+        run: python3 scripts/sync_policy_text.py
       - name: Validate and assemble browser data
         run: python3 scripts/build_snapshot.py
       - name: Check official map for local delivery
         run: python3 scripts/cache_map.py
       - name: Save refreshed observations
-        if: github.event_name != 'push'
         run: |
           git add -- data/ assets/china-map.jpg
+          if [ -d assets/policies ]; then git add -- assets/policies/; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
