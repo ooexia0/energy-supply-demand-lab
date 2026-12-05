@@ -2,103 +2,103 @@
  "schemaVersion": 1,
  "asOf": "2026-12-05",
  "sync": {
-  "lastAttempt": null,
+  "lastAttempt": "2026-12-05",
   "lastSuccess": null,
-  "status": "seed",
-  "message": "首批数据根据原始公开表逐项提取。各项统计期见指标，后续同步结果按来源记录。",
+  "status": "partial",
+  "message": "已核对7/9项自动来源。各序列按原发布频率更新。",
   "sources": [
    {
     "id": "ember-monthly",
     "name": "五省区水电月度",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "ember-yearly",
     "name": "五省区水电年度",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "nbs-annual",
     "name": "国家统计局分省一次能源年产量",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "yn-thermal-coal",
     "name": "云南 · 动力煤批发均价",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "gx-bituminous-coal",
     "name": "广西 · 烟煤监测价",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "gz-coal",
     "name": "贵州 · 煤炭监测均价",
-    "status": "seed",
+    "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
+    "lastAttempt": "2026-12-05",
     "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "message": "本次未取到可复核数据，保留先前观测"
    },
    {
     "id": "gd-guangzhou-port-coal",
     "name": "广州港山西产动力煤库提价（Q5500）",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "gd-guangzhou-gas-cap",
     "name": "广州非居民管道气销售最高限价",
-    "status": "seed",
+    "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
-    "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "lastAttempt": "2026-12-05",
+    "lastSuccess": "2026-12-05",
+    "message": "已核对可解析的公开数据"
    },
    {
     "id": "hn-haikou-industrial-gas",
     "name": "海口工业用天然气监测价",
-    "status": "seed",
+    "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": null,
+    "lastAttempt": "2026-12-05",
     "lastSuccess": null,
-    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+    "message": "本次未取到可复核数据，保留先前观测"
    },
    {
     "id": "gd-dapeng-gas-purchase",
     "name": "深圳燃气向广东大鹏年度采购价",
     "status": "archive",
-    "message": "2020至2025年按企业披露与跟踪评级报告归档。"
+    "message": "按企业公开披露归档，当前保留2020—2025年已复核观测"
    },
    {
     "id": "nbs-coal-yearbook",
     "name": "国家统计局年鉴分省原煤产量",
     "status": "archive",
-    "message": "2023和2024年按年鉴表复核。国家数据提供同指标时校验重叠年份后续接。"
+    "message": "2023和2024年按年鉴表逐项复核。国家数据仅在返回同指标且与年鉴重叠期吻合时续接。"
    }
   ]
  },
@@ -247,7 +247,7 @@
     },
     {
      "period": "2018-09",
-     "value": 16
+     "value": 16.0
     },
     {
      "period": "2018-10",
@@ -637,7 +637,8 @@
      "period": "2026-10",
      "value": 16.85
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gx-hydro-monthly",
@@ -835,7 +836,7 @@
     },
     {
      "period": "2019-10",
-     "value": 32
+     "value": 32.0
     },
     {
      "period": "2019-11",
@@ -879,7 +880,7 @@
     },
     {
      "period": "2020-09",
-     "value": 51
+     "value": 51.0
     },
     {
      "period": "2020-10",
@@ -923,7 +924,7 @@
     },
     {
      "period": "2021-08",
-     "value": 43
+     "value": 43.0
     },
     {
      "period": "2021-09",
@@ -1173,7 +1174,8 @@
      "period": "2026-10",
      "value": 25.83
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gz-hydro-monthly",
@@ -1709,7 +1711,8 @@
      "period": "2026-10",
      "value": 25.19
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "yn-hydro-monthly",
@@ -2135,7 +2138,7 @@
     },
     {
      "period": "2024-07",
-     "value": 420
+     "value": 420.0
     },
     {
      "period": "2024-08",
@@ -2147,7 +2150,7 @@
     },
     {
      "period": "2024-10",
-     "value": 314
+     "value": 314.0
     },
     {
      "period": "2024-11",
@@ -2167,7 +2170,7 @@
     },
     {
      "period": "2025-03",
-     "value": 175
+     "value": 175.0
     },
     {
      "period": "2025-04",
@@ -2245,7 +2248,8 @@
      "period": "2026-10",
      "value": 289.52
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "hi-hydro-monthly",
@@ -2763,7 +2767,7 @@
     },
     {
      "period": "2026-06",
-     "value": 1
+     "value": 1.0
     },
     {
      "period": "2026-07",
@@ -2775,13 +2779,14 @@
     },
     {
      "period": "2026-09",
-     "value": 3
+     "value": 3.0
     },
     {
      "period": "2026-10",
      "value": 3.2
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gd-hydro-yearly",
@@ -2799,23 +2804,23 @@
    "points": [
     {
      "period": "2011",
-     "value": 209
+     "value": 209.0
     },
     {
      "period": "2012",
-     "value": 298
+     "value": 298.0
     },
     {
      "period": "2013",
-     "value": 318
+     "value": 318.0
     },
     {
      "period": "2014",
-     "value": 289
+     "value": 289.0
     },
     {
      "period": "2015",
-     "value": 284
+     "value": 284.0
     },
     {
      "period": "2016",
@@ -2857,7 +2862,8 @@
      "period": "2025",
      "value": 220.34
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gx-hydro-yearly",
@@ -2875,23 +2881,23 @@
    "points": [
     {
      "period": "2011",
-     "value": 415
+     "value": 415.0
     },
     {
      "period": "2012",
-     "value": 524
+     "value": 524.0
     },
     {
      "period": "2013",
-     "value": 462
+     "value": 462.0
     },
     {
      "period": "2014",
-     "value": 631
+     "value": 631.0
     },
     {
      "period": "2015",
-     "value": 762
+     "value": 762.0
     },
     {
      "period": "2016",
@@ -2933,7 +2939,8 @@
      "period": "2025",
      "value": 657.13
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gz-hydro-yearly",
@@ -2951,23 +2958,23 @@
    "points": [
     {
      "period": "2011",
-     "value": 393
+     "value": 393.0
     },
     {
      "period": "2012",
-     "value": 560
+     "value": 560.0
     },
     {
      "period": "2013",
-     "value": 422
+     "value": 422.0
     },
     {
      "period": "2014",
-     "value": 733
+     "value": 733.0
     },
     {
      "period": "2015",
-     "value": 827
+     "value": 827.0
     },
     {
      "period": "2016",
@@ -3009,7 +3016,8 @@
      "period": "2025",
      "value": 704.22
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "yn-hydro-yearly",
@@ -3027,23 +3035,23 @@
    "points": [
     {
      "period": "2011",
-     "value": 1009
+     "value": 1009.0
     },
     {
      "period": "2012",
-     "value": 1240
+     "value": 1240.0
     },
     {
      "period": "2013",
-     "value": 1631
+     "value": 1631.0
     },
     {
      "period": "2014",
-     "value": 2082
+     "value": 2082.0
     },
     {
      "period": "2015",
-     "value": 2177
+     "value": 2177.0
     },
     {
      "period": "2016",
@@ -3059,7 +3067,7 @@
     },
     {
      "period": "2019",
-     "value": 2666
+     "value": 2666.0
     },
     {
      "period": "2020",
@@ -3085,7 +3093,8 @@
      "period": "2025",
      "value": 3313.81
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "hi-hydro-yearly",
@@ -3103,23 +3112,23 @@
    "points": [
     {
      "period": "2011",
-     "value": 26
+     "value": 26.0
     },
     {
      "period": "2012",
-     "value": 24
+     "value": 24.0
     },
     {
      "period": "2013",
-     "value": 24
+     "value": 24.0
     },
     {
      "period": "2014",
-     "value": 25
+     "value": 25.0
     },
     {
      "period": "2015",
-     "value": 9
+     "value": 9.0
     },
     {
      "period": "2016",
@@ -3161,7 +3170,8 @@
      "period": "2025",
      "value": 25.06
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gd-oil-year",
@@ -3452,6 +3462,16 @@
    "sourceUrl": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg",
    "points": [
     {
+     "period": "2020",
+     "value": 0.0,
+     "url": "https://data.stats.gov.cn/"
+    },
+    {
+     "period": "2022",
+     "value": 0.0,
+     "url": "https://data.stats.gov.cn/"
+    },
+    {
      "period": "2023",
      "value": 0.2,
      "url": "https://www.stats.gov.cn/sj/ndsj/2024/html/C09-19.jpg"
@@ -3460,8 +3480,14 @@
      "period": "2024",
      "value": 0.3,
      "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C09-19.jpg"
+    },
+    {
+     "period": "2025",
+     "value": 0.34,
+     "url": "https://data.stats.gov.cn/"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gd-guangzhou-port-coal",
@@ -3508,11 +3534,11 @@
     },
     {
      "period": "2026-11-27",
-     "value": 1065,
-     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml",
-     "sourceUrl": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+     "value": 1065.0,
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gd-dapeng-gas-purchase",
@@ -3605,10 +3631,10 @@
     {
      "period": "2026-07-20",
      "value": 4.41,
-     "url": "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html",
-     "sourceUrl": "https://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html"
+     "url": "http://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "hn-haikou-industrial-gas",
@@ -3714,7 +3740,7 @@
     },
     {
      "period": "2026-11-22",
-     "value": 771,
+     "value": 771.0,
      "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/3/1796259690706.html"
     },
     {
@@ -3722,7 +3748,8 @@
      "value": 770.6,
      "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/4/1796369410472.html"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gx-bituminous-coal",
@@ -3739,20 +3766,21 @@
    "points": [
     {
      "period": "2026-10-25",
-     "value": 1900,
+     "value": 1900.0,
      "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/10/28/1793161155461.html"
     },
     {
      "period": "2026-11-01",
-     "value": 1900,
+     "value": 1900.0,
      "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/11/3/1793673357032.html"
     },
     {
      "period": "2026-11-15",
-     "value": 2250,
+     "value": 2250.0,
      "url": "https://cif.mofcom.gov.cn/newsite/html/guangxi/html/24448824/2026/11/20/1795161751337.html"
     }
-   ]
+   ],
+   "updatedAt": "2026-12-05"
   },
   {
    "id": "gz-coal",
