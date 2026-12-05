@@ -1,23 +1,10 @@
 (() => {
   "use strict";
 
-  const catalog = [
-    {
-      title: "能源经济数据", status: "外部数据目录", intro: "用于识别用电变化背后的生产、气温与市场因素。",
-      fields: [
-        ["经济与产业", "地区、月份、行业、工业增加值增速、主要产品产量", "区分可比价增速与实物量，记录首次发布日和修订批次。"],
-        ["气象与日历", "地区、日期、平均气温、最高气温、节假日", "日度气温聚合到月，春节按实际假期及节前节后工作日标记。"],
-        ["能源与市场", "品种、市场、日期、价格、计价单位", "区分现货与长协、到厂与离岸价格，统一币种和热值口径。"]
-      ]
-    },
-    {
-      title: "电力供需数据", status: "内部数据目录", intro: "用于把用电预测和供应能力放在同一地区、时点与计量边界下比较。",
-      fields: [
-        ["用电与负荷", "地区、统计期、产业、全社会用电量、小时负荷", "电量用亿千瓦时，负荷用万千瓦。标注全社会或调度统计范围。"],
-        ["发电与交换", "电源类型、时段、可用出力、发电量、省间交换", "电力与电量分别汇总，受入为正，送出为负，记录线损处理方式。"],
-        ["项目与调节资源", "资源类型、预计投产期、能力、持续时长、可用时段", "计划投产须经情景折算后方可计入，已纳入负荷曲线的响应量单独标记。"]
-      ]
-    }
+  const observationThemes = [
+    ["supply", "一次能源生产", "比较不同地区煤、油、气的生产规模与变化。"],
+    ["price", "能源采购与价格", "对照市场报价、企业采购价、进口单位价格和政府限价，核对交货地与计价单位。"],
+    ["balance", "发电与供需平衡", "比较电源出力和不同省区的丰枯季变化，识别电量平衡的敏感时段。"]
   ];
 
   const assets = [
@@ -89,15 +76,236 @@
     .labres .lr-policies{margin-top:25px}.labres .lr-policies h2{font-size:16px}.labres .lr-policies ul{list-style:none;margin:6px 0 0;padding:0}
     .labres .lr-policies li{padding:6px 0}.labres .lr-policies a{color:#076a61;text-decoration:underline;text-underline-offset:3px;font-size:14px}
     .labres .lr-policies small{margin-left:8px;color:var(--muted,#536d67);font-size:12px}
+    .labres .lr-datasets{margin:0 0 30px}.labres .lr-datasets h2{margin-bottom:12px}
+    .labres .lr-datasets .lr-catalog{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+    .labres .lr-dataset-refs,.labres .lr-topics{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+    .labres .lr-dataset-refs{margin-top:12px;font-size:14px;color:var(--muted,#536d67)}
+    .labres .lr-index-table a,.labres .lr-dataset-refs a,.labres .lr-back{color:#075e54;text-underline-offset:3px;font-weight:650}
+    .labres .lr-back{display:inline-block;margin-bottom:12px;font-size:14px}
+    .labres .lr-topics{margin:15px 0 6px;gap:6px}
+    .labres .lr-topics button{border:1px solid #b8cfc6;border-radius:5px;background:#fff;padding:5px 10px;font-size:14px}
+    .labres .lr-topics button[aria-pressed=true]{background:#e4f3ed;color:#07594f;border-color:#67a991;font-weight:650}
+    .labres .lr-index-scroll{max-height:min(66vh,590px);margin-top:12px;overflow:auto;scrollbar-width:thin;border:1px solid #cbdcd5;border-radius:8px;background:white}
+    .labres .lr-index-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.55}
+    .labres .lr-index-table :is(th,td){padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #dde9e2}
+    .labres .lr-index-table thead th{position:sticky;top:0;z-index:1;background:#eaf3ed;color:#284b42;font-weight:650;white-space:nowrap}
+    .labres .lr-index-table th[scope=row]{font-weight:650}.labres .lr-index-table tr:last-child :is(td,th[scope=row]){border-bottom:0}
+    .labres .lr-index-table td{font-variant-numeric:tabular-nums}.labres .lr-csv-scroll td{white-space:nowrap}
+    .labres .lr-dataset-host{margin-top:16px}.labres .lr-dataset-host .lr-note{margin:0}
+    .labres .lr-precision{margin-top:14px;padding:10px 14px;border-left:3px solid #76ac99;background:#eaf3ed;font-size:13px;color:#315b50}
+    .labres .lr-precision a{color:#075e54;text-underline-offset:3px;white-space:nowrap}
+    .labres .lr-trend-card{margin:16px 0 18px;padding:15px 18px;border:1px solid #cbdcd5;background:#fff;border-radius:8px}
+    .labres .lr-trend-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.labres .lr-trend-head label{font-size:13px;color:#3b5d53}
+    .labres .lr-trend-head select{font:inherit;color:#164d40;background:white;border:1px solid #aec8bc;border-radius:4px;padding:4px 7px;max-width:100%}
+    .labres .lr-trend-meta{font-size:13px;color:#45665b;margin:4px 0}.labres .lr-trend-plot{display:block;width:100%;height:auto;max-height:200px}.labres .lr-trend-plot text{font-size:12px;fill:#49665c}
+    .labres .lr-trend-values{display:flex;max-width:100%;overflow:auto;margin:6px 0 0;gap:0;border-top:1px solid #d7e3db;font-variant-numeric:tabular-nums}
+    .labres .lr-trend-values div{flex:1;min-width:72px;padding:7px 6px 0 0}.labres .lr-trend-values dt{font-size:12px;color:#556e64}.labres .lr-trend-values dd{margin:0;font-size:15px;color:#194a3e;font-weight:650}
+    @media(max-width:615px){.labres .lr-trend-card{padding:10px}.labres .lr-trend-values div{min-width:68px}.labres .lr-trend-head label{max-width:100%;display:flex;align-items:center;gap:4px}.labres .lr-trend-plot text{font-size:15px}}
+    @media(max-width:615px){.labres .lr-index-table{font-size:13px}.labres .lr-index-table :is(th,td){padding:7px 8px}.labres .lr-index-table th[scope=row]{min-width:120px}.labres .lr-index-table td{min-width:80px}.labres .lr-datasets{margin-bottom:22px}}
     .labres :focus-visible{outline:3px solid #b36a0f;outline-offset:3px}
     @media(max-width:790px){.labres .lr-assets{grid-template-columns:repeat(2,minmax(0,1fr))}.labres .lr-reports{grid-template-columns:1fr}.labres .lr-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.labres .lr-choice{padding:9px;font-size:14px}}
     @media(max-width:615px){.labres .lr-catalog,.labres .lr-assets{grid-template-columns:1fr}.labres .lr-nav{gap:0}.labres .lr-nav button{font-size:14px;padding:8px}.labres .lr-policies small{display:block;margin-left:0}}
   `;
 
-  function catalogView() {
-    const cards = catalog.map(item => `<article class="lr-card"><div class="lr-kicker">${item.status}</div><h2>${item.title}</h2><p class="lr-intro">${item.intro}</p><dl class="lr-fields">${item.fields.map(([group, fields, note]) => `<div class="lr-row"><dt>${group}</dt><dd>${fields}</dd><dd class="lr-subtle">${note}</dd></div>`).join("")}</dl></article>`).join("");
-    return `<div class="lr-catalog">${cards}</div><p class="lr-note">本页展示建议字段和统计口径，未连接业务数据库。</p>`;
+  const escapeCatalog = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+
+  function catalogLink(url, label, allowLocal = false) {
+    if (typeof url !== "string" || !url.trim()) return "";
+    const local = allowLocal && /^(?:#[a-z][\w/-]*|(?:\.\/)?(?:data|assets)\/[\w./-]+)$/.test(url) &&
+      !url.split("/").includes("..");
+    if (local) return '<a href="'+escapeCatalog(url)+'">'+escapeCatalog(label)+'</a>';
+    try {
+      const address = new URL(url);
+      if (!["https:", "http:"].includes(address.protocol)) return "";
+      return '<a href="'+escapeCatalog(address.href)+'" target="_blank" rel="noopener noreferrer">'+escapeCatalog(label)+' ↗</a>';
+    } catch { return ""; }
   }
+
+  function observationCatalog() {
+    const data = window.LabIntelData || {};
+    const series = [...(data.energy?.series || []), ...(data.provinces?.series || [])];
+    const groups = new Map(observationThemes.map(([key]) => [key, []]));
+    for (const s of series) {
+      if (!s.id || !s.name || !Array.isArray(s.points) || !s.points.length) continue;
+      let group = "supply";
+      if (s.kind === "price") group = "price";
+      else if (s.commodity === "水能" || /发电量|电力供需|负荷/.test(s.name)) group = "balance";
+      groups.get(group).push(s);
+    }
+    return groups;
+  }
+
+  function libraries() {
+    const catalog = window.LabDatasetCatalog || window.LabIntelData?.datasets;
+    const entries = Array.isArray(catalog) ? catalog : catalog?.datasets || [];
+    const national = {
+      id:"energy-statistics", title:"能源生产与电力供应", theme:"能源供给",
+      description:"对照煤、油、气生产与电力供应的月度变化，按指标查看统计范围、计量单位、同比增速和原表。",
+      coverage:"全国", frequency:"月度", sourceName:"国家统计局", sourceUrl:"https://www.stats.gov.cn/sj/zxfb/",
+      precision:"原煤、原油、天然气产量及发电量（总量、分电源）采用国家统计局月度序列，保留一位小数。同比增速和原油加工量取自当月发布表。对照“公报列示当月值”可查看月报公布的产量，通常为整数。",
+      queryUrl:"https://data.stats.gov.cn/dg/website/page.html", queryLabel:"国家数据·月度查询", rowSourceLabel:"当月发布表",
+      csv:"data/energy-statistics.csv"
+    };
+    const datasets = new Map([[national.id,national]]);
+    for (const entry of entries) {
+      if (entry?.id && entry.title && entry.csv) datasets.set(entry.id,entry);
+    }
+    return [...datasets.values()];
+  }
+
+  function csvPath(entry) {
+    return /^(?:\.\/)?data\/[a-z0-9][\w./-]*\.csv$/i.test(entry.csv) && !entry.csv.split("/").includes("..") ? entry.csv : "";
+  }
+
+  function csvDownload(entry) {
+    const path=csvPath(entry);
+    return path?'<a download href="'+escapeCatalog(path)+'">下载 CSV ↓</a>':'';
+  }
+
+  function projectCatalog() {
+    const entries = libraries().filter(csvPath);
+    if (!entries.length) return "";
+    const cards = entries.map(entry => {
+      const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
+      const view = catalogLink("#resources/"+encodeURIComponent(entry.id),"查看数据表 →",true);
+      const terms = [entry.theme,entry.coverage,entry.frequency].filter(Boolean).map(escapeCatalog).join(" · ");
+      return '<article class="lr-card"><div class="lr-kicker">'+terms+'</div><h3>'+escapeCatalog(entry.title)+'</h3>'+
+        (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
+        '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
+    }).join("");
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+cards+'</div></section>';
+  }
+
+  function observationsTable(rows) {
+    if (!rows.length) return '<p class="lr-note">该主题暂无可浏览的观测序列。</p>';
+    return '<div class="lr-index-scroll" role="region" aria-label="观测指标与出处" tabindex="0"><table class="lr-index-table"><thead><tr>'+
+      ["指标","范围与频率","观测期间","原始出处"].map(t=>'<th scope="col">'+t+'</th>').join("")+
+      '</tr></thead><tbody>'+rows.map(s=>{
+        const first=s.points[0], last=s.points.at(-1);
+        const period=first.period===last.period?first.period:first.period+" 至 "+last.period;
+        const source=catalogLink(s.sourceUrl,s.sourceName || "原始来源") || escapeCatalog(s.sourceName);
+        return '<tr><th scope="row">'+catalogLink("#energy/"+encodeURIComponent(s.id),s.name,true)+'</th>'+
+          '<td>'+[s.region,s.frequency].filter(Boolean).map(escapeCatalog).join(" · ")+'</td>'+
+          '<td>'+escapeCatalog(period)+'</td><td>'+source+'</td></tr>';
+      }).join("")+'</tbody></table></div>';
+  }
+
+  function catalogView(topic, groups) {
+    const selected=observationThemes.find(([id])=>id===topic) || observationThemes[0];
+    const choose=observationThemes.map(([id,title])=>'<button type="button" data-topic="'+id+'" aria-pressed="'+(id===selected[0])+'">'+title+'</button>').join("");
+    return projectCatalog()+'<section class="lr-observations"><h2>按研究用途查找观测指标</h2>'+
+      '<div class="lr-topics" role="group" aria-label="选择研究用途">'+choose+'</div>'+
+      '<p class="lr-intro">'+selected[2]+'</p>'+observationsTable(groups.get(selected[0]))+'</section>';
+  }
+
+  function parseCSV(input) {
+    const text = input.replace(/^\uFEFF/, "");
+    const records = [];
+    let record = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      if (char === '"') {
+        if (quoted && text[i+1] === '"') { field += '"'; i++; }
+        else quoted = !quoted;
+      } else if (!quoted && char === ",") { record.push(field); field = ""; }
+      else if (!quoted && (char === "\n" || char === "\r")) {
+        if (char === "\r" && text[i+1] === "\n") i++;
+        record.push(field);
+        if (record.some(cell=>cell.trim())) records.push(record);
+        record=[]; field="";
+      } else field += char;
+    }
+    if (quoted) throw new Error("Unclosed CSV field");
+    record.push(field);
+    if (record.some(cell=>cell.trim())) records.push(record);
+    if (records.length<2 || records.some(row=>row.length!==records[0].length)) throw new Error("Invalid CSV table");
+    return records;
+  }
+
+  function monthlyTrend(host, header, rows) {
+    const fields=["统计期","地区","指标","单位","当月值"].map(name=>header.indexOf(name));
+    if (fields.includes(-1)) return;
+    const groups=new Map();
+    for (const row of rows) {
+      const [period,region,name,unit,raw]=fields.map(i=>row[i].trim());
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period) || !/^-?\d+(?:\.\d+)?$/.test(raw)) continue;
+      const key=JSON.stringify([region,name,unit]);
+      if (!groups.has(key)) groups.set(key,{region,name,unit,points:[]});
+      groups.get(key).points.push({period,raw,value:Number(raw)});
+    }
+    const rank=name=>/^(?:(?:规模以上|规上)工业)?发电量$/.test(name)?0:name==="原煤"?1:2;
+    const series=[...groups.values()].sort((a,b)=>rank(a.name)-rank(b.name));
+    if (!series.length) return;
+    host.innerHTML='<section class="lr-trend-card"><div class="lr-trend-head"><h3>指标月度趋势</h3>'+
+      '<label>指标 <select aria-label="选择月度趋势指标">'+series.map((s,i)=>'<option value="'+i+'">'+escapeCatalog(s.name)+'</option>').join("")+'</select></label></div>'+
+      '<div class="lr-trend-body" aria-live="polite"></div></section>';
+    const selector=host.querySelector("select"), panel=host.querySelector(".lr-trend-body");
+    const ordinal=period=>Number(period.slice(0,4))*12+Number(period.slice(5,7));
+    function draw() {
+      const s=series[Number(selector.value)];
+      const points=[...s.points].sort((a,b)=>a.period.localeCompare(b.period));
+      const first=points[0], last=points.at(-1);
+      const left=63,right=598,top=18,bottom=122;
+      const values=points.map(p=>p.value), low=Math.min(...values), high=Math.max(...values);
+      const padding=(high-low || Math.abs(high)*0.12 || 1)*0.15;
+      const min=low>=0?Math.max(0,low-padding):low-padding, max=high+padding;
+      const duration=ordinal(last.period)-ordinal(first.period);
+      const x=p=>duration?left+(right-left)*(ordinal(p.period)-ordinal(first.period))/duration:(left+right)/2;
+      const y=p=>bottom-(p.value-min)/(max-min)*(bottom-top);
+      const digits=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:1});
+      const ticks=[0,.5,1].map(t=>{const yy=bottom-t*(bottom-top);return '<path d="M'+left+' '+yy+'H'+right+'" stroke="#c4d7cb" stroke-dasharray="3 4"/><text x="'+(left-8)+'" y="'+(yy+4)+'" text-anchor="end">'+digits.format(min+t*(max-min))+'</text>';}).join("");
+      const line=points.map((p,i)=>(i && ordinal(p.period)-ordinal(points[i-1].period)===1?"L":"M")+x(p).toFixed(2)+" "+y(p).toFixed(2)).join(" ");
+      const markers=points.map(p=>'<circle cx="'+x(p).toFixed(2)+'" cy="'+y(p).toFixed(2)+'" r="3.7" fill="#137965"><title>'+escapeCatalog(p.period+"　"+p.raw+" "+s.unit)+'</title></circle>').join("");
+      const labelCount=Math.min(points.length,5);
+      const labels=Array.from({length:labelCount},(_,i)=>{
+        const p=points[Math.round(i*(points.length-1)/Math.max(1,labelCount-1))];
+        return '<text x="'+x(p)+'" y="145" text-anchor="'+(labelCount===1?"middle":i===0?"start":i===labelCount-1?"end":"middle")+'">'+p.period+'</text>';
+      }).join("");
+      const valuesTable=points.map(p=>'<div><dt>'+p.period+'</dt><dd>'+escapeCatalog(p.raw)+'</dd></div>').join("");
+      panel.innerHTML='<p class="lr-trend-meta">'+escapeCatalog(s.region)+' · 单位：'+escapeCatalog(s.unit)+'</p>'+
+        '<svg class="lr-trend-plot" role="img" aria-label="'+escapeCatalog(s.name+'月度趋势，单位'+s.unit)+'" viewBox="0 0 616 156">'+ticks+'<path d="'+line+'" fill="none" stroke="#147660" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+markers+labels+'</svg>'+
+        '<dl aria-label="该指标逐月数值" class="lr-trend-values">'+valuesTable+'</dl>';
+    }
+    selector.addEventListener("change",draw);
+    draw();
+  }
+
+  async function previewCSV(host, entry) {
+    const path = csvPath(entry);
+    if (!path) return;
+    if (location.protocol==="file:") {
+      host.textContent="离线浏览时可下载 CSV，查看全部记录与逐行来源。";
+      return;
+    }
+    try {
+      const response = await fetch(path,{cache:"no-cache"});
+      if (!response.ok) throw new Error("CSV unavailable");
+      const [header,...rows] = parseCSV(await response.text());
+      if (!host.isConnected) return;
+      const sourceIndex=header.indexOf("原始发布网址");
+      const headings=header.map(t=>'<th scope="col">'+escapeCatalog(t)+'</th>').join("");
+      const body=rows.map(row=>'<tr>'+row.map((v,i)=>{
+        const cell=i===sourceIndex?(catalogLink(v,entry.rowSourceLabel || "原表") || escapeCatalog(v)):escapeCatalog(v);
+        return i===0?'<th scope="row">'+cell+'</th>':'<td>'+cell+'</td>';
+      }).join("")+'</tr>').join("");
+      host.innerHTML='<div data-monthly-trend></div><p class="lr-note" role="status">共 '+rows.length+' 条观测</p><div class="lr-index-scroll lr-csv-scroll" role="region" aria-label="数据集全部观测" tabindex="0">'+
+        '<table class="lr-index-table"><thead><tr>'+headings+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+      if (entry.id==="energy-statistics") monthlyTrend(host.querySelector("[data-monthly-trend]"),header,rows);
+    } catch {
+      if (host.isConnected) host.textContent="数据表暂未加载，可下载 CSV 或查阅原始发布页。";
+    }
+  }
+
+  function datasetView(entry) {
+    const source=catalogLink(entry.sourceUrl,entry.sourceName || "原始发布页") || escapeCatalog(entry.sourceName);
+    const precision=entry.precision?'<p class="lr-precision"><strong>数据口径与精度</strong>　'+escapeCatalog(entry.precision)+' '+catalogLink(entry.queryUrl,entry.queryLabel || "数据查询")+'</p>':'';
+    return '<section class="lr-dataset"><a class="lr-back" href="#resources/data">← 数据目录</a><h2>'+escapeCatalog(entry.title)+'</h2>'+
+      '<p class="lr-intro">'+escapeCatalog(entry.description)+'</p><div class="lr-dataset-refs"><span>原始发布机构　'+source+'</span>'+csvDownload(entry)+'</div>'+precision+
+      '<div class="lr-dataset-host" data-csv-host><p role="status">正在读取数据表…</p></div></section>';
+  }
+
 
   function assetsView() {
     return `<div class="lr-assets">${assets.map(([kind, name, detail, status, report]) => `<article class="lr-asset"><div class="lr-kicker">${kind}</div><h2>${name}</h2><p>${detail}</p><footer><span>${status}</span>${report === undefined ? "" : `<button type="button" class="lr-textbtn" data-sample="${report}">查看算例 ↗</button>`}</footer></article>`).join("")}</div>`;
@@ -124,6 +332,9 @@
   function render(container, focus) {
     const tabs = [["data", "数据目录"], ["models", "模型与工具"], ["products", "成果样例"]];
     let tab = tabs.some(([key]) => key === focus) ? focus : "data";
+    let dataset = libraries().find(entry=>entry.id===focus && csvPath(entry));
+    let topic = observationThemes[0][0];
+    const groups = observationCatalog();
     let sample = 0;
     container.innerHTML = `<style>${css}</style><section class="labres" aria-label="研究资源与成果"><header class="lr-head"><h1>研究资源与成果</h1><p>查阅供需研究的数据口径、分析方法和可复核的成果样例。</p></header><div class="lr-nav" role="group" aria-label="资源分类"></div><div class="lr-content"></div><aside class="lr-policies"><h2>政策原文</h2><ul>${policies.map(([name, doc, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a><small>${doc}</small></li>`).join("")}</ul></aside></section>`;
     const root = container.querySelector(".labres");
@@ -135,7 +346,10 @@
       nav.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tab === tab)));
       if (tab === "products") content.innerHTML = reportView(sample);
       else if (tab === "models") content.innerHTML = assetsView();
-      else content.innerHTML = catalogView();
+      else if (dataset) {
+        content.innerHTML=datasetView(dataset);
+        previewCSV(content.querySelector("[data-csv-host]"),dataset);
+      } else content.innerHTML = catalogView(topic,groups);
     }
 
     root.addEventListener("click", event => {
@@ -145,12 +359,18 @@
         download(sample);
         return;
       }
-      if (button.dataset.tab) tab = button.dataset.tab;
+      if (button.dataset.topic) topic=button.dataset.topic;
+      else if (button.dataset.tab) {
+        tab = button.dataset.tab;
+        dataset = undefined;
+        history.replaceState(history.state,"","#resources/"+tab);
+      }
       else if (button.hasAttribute("data-sample")) {
         tab = "products";
         sample = Number(button.dataset.sample);
       } else return;
       update();
+      if(button.dataset.topic) content.querySelector('[data-topic="'+topic+'"]')?.focus({preventScroll:true});
       if (button.hasAttribute("data-sample")) content.querySelector(`[data-sample="${sample}"]`).focus({preventScroll:true});
     });
     update();

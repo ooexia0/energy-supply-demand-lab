@@ -59,7 +59,9 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Prepare public website
-        run: python3 scripts/package_site.py
+        run: |
+          python3 scripts/package_site.py
+          cp -- data/energy-statistics.csv _site/data/energy-statistics.csv
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
