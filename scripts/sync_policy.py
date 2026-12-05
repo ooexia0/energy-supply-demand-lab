@@ -3,6 +3,7 @@
 Run with Python 3.10+ from any directory. No API keys or external packages are needed.
 """
 
+import argparse
 import hashlib
 import json
 import re
@@ -55,6 +56,12 @@ DETAIL_PATH = {
     "ndrc-bulletins": "/xwdt/tzgg/", "gov-mirror": "/zcwj/gwywj/",
 }
 MAX_BYTES = 3 * 1024 * 1024
+DECREE = re.compile(r"(?:中华人民共和国\s*)?(国务院令|国家发展改革委令|国家发展和改革委员会令)\s*第\s*(\d+)\s*号")
+ROSTER_NOTICES = (
+    re.compile(r"全国新增建档立卡新能源发电.{0,25}项目情况的公告"),
+    re.compile(r"煤矿智能化技术升级应用试点项目名单"),
+    re.compile(r"(?:春耕.{0,12})?化肥保供稳价"),
+)
 
 
 def normalized(text):
@@ -168,7 +175,7 @@ class OfficialHTML(HTMLParser):
 
 
 def classification(title):
-    if any(word in title for word in EXCLUSIONS):
+    if any(word in title for word in EXCLUSIONS) or any(rule.search(title) for rule in ROSTER_NOTICES):
         return None
     if any(word in title for word in MARKET_TITLE):
         return "market"
@@ -219,12 +226,51 @@ def title_key(text):
         text = "、".join(books)
     text = re.sub(r"^.*?关于", "", text)
     text = NUMBER.sub("", text)
+    text = DECREE.sub("", text)
     return re.sub(r"[\s《》“”()（）\[\]。，、]", "", text)
 
 
 def same_document(known, title, year, number):
     numbers = known.get((title_key(title), year), set())
     return bool(numbers) and (not number or not all(numbers) or number in numbers)
+
+
+def decree_identity(item):
+    # A shared issuing notice can include several separately titled rules.
+    # Only collapse an identical formal title with an identical order/version.
+    match = DECREE.search(item.get("number", "")) or DECREE.search(item["title"])
+    if not match:
+        return None
+    issuer = "国务院" if match[1] == "国务院令" else "国家发展改革委"
+    # Department order numbering can restart. Preserve separately issued editions.
+    edition_year = "" if issuer == "国务院" else (item.get("issuedDate") or item["date"])[:4]
+    return (issuer, edition_year, match[2], title_key(item["title"]))
+
+
+def tidy_catalog(catalog):
+    items = catalog["items"]
+    dropped = set()
+    preferred = {}
+    def priority(row):
+        return (row["id"].startswith("auto-"), row.get("reviewStatus") != "reviewed", row["id"])
+
+    for item in items:
+        if any(rule.search(item["title"]) for rule in ROSTER_NOTICES):
+            dropped.add(item["id"])
+            continue
+        signature = decree_identity(item)
+        if signature is None:
+            continue
+        other = preferred.get(signature)
+        if other is not None:
+            # Stable human-assigned identifiers are linked from existing research pages.
+            winner, duplicate = sorted((item, other), key=priority)
+            dropped.add(duplicate["id"])
+            preferred[signature] = winner
+        else:
+            preferred[signature] = item
+    catalog["items"] = [item for item in items if item["id"] not in dropped]
+    return sorted(dropped)
 
 
 def select_passages(page):
@@ -359,6 +405,7 @@ def synchronize(catalog, fetch_index=fetch):
     now = datetime.now(CHINA)
     stamp = now.isoformat(timespec="seconds")
     today = now.date()
+    tidy_catalog(catalog)
     items = list(catalog["items"])
     urls = {item["url"] for item in items}
     titles = {}
@@ -417,6 +464,7 @@ def synchronize(catalog, fetch_index=fetch):
         catalog["asOf"] = today.isoformat()
     catalog["coverageNote"] = COVERAGE_NOTE
     catalog["items"] = sorted(items, key=lambda item: (item["date"], item["title"]), reverse=True)
+    tidy_catalog(catalog)
     catalog["sync"] = {
         "status": state, "lastAttempt": stamp,
         "lastSuccess": stamp if state == "ok" else catalog["sync"].get("lastSuccess"),
@@ -427,14 +475,25 @@ def synchronize(catalog, fetch_index=fetch):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tidy-only", action="store_true", help="清理现有目录同版法规和专题外清单，不访问网络")
+    args = parser.parse_args()
     catalog = json.loads(TARGET.read_text(encoding="utf-8"))
     if catalog.get("schemaVersion") != 1 or not catalog.get("items"):
         raise ValueError("既有政策快照不完整，已停止更新")
-    state = synchronize(catalog)
+    if args.tidy_only:
+        dropped = tidy_catalog(catalog)
+        print(f"政策库整理：移除{len(dropped)}项，保留{len(catalog['items'])}份")
+        if not dropped:
+            return 0
+        state = "tidied"
+    else:
+        state = synchronize(catalog)
     temp = TARGET.with_suffix(".json.tmp")
     temp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(TARGET)
-    print(catalog["sync"]["message"])
+    if not args.tidy_only:
+        print(catalog["sync"]["message"])
     return 1 if state == "failed" else 0
 
 
