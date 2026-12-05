@@ -5,7 +5,7 @@
   "lastAttempt": "2026-12-05",
   "lastSuccess": null,
   "status": "partial",
-  "message": "已核对8/9项自动来源。各序列按原发布频率更新。",
+  "message": "已核对5/9项自动来源。各序列按原发布频率更新。",
   "sources": [
    {
     "id": "ember-monthly",
@@ -37,29 +37,29 @@
    {
     "id": "yn-thermal-coal",
     "name": "云南 · 动力煤批发均价",
-    "status": "ok",
+    "status": "error",
     "verifiedAt": "2026-12-05",
     "lastAttempt": "2026-12-05",
     "lastSuccess": "2026-12-05",
-    "message": "已核对可解析的公开数据"
+    "message": "本次未取到可复核数据，保留先前观测"
    },
    {
     "id": "gx-bituminous-coal",
     "name": "广西 · 烟煤监测价",
-    "status": "ok",
+    "status": "error",
     "verifiedAt": "2026-12-05",
     "lastAttempt": "2026-12-05",
     "lastSuccess": "2026-12-05",
-    "message": "已核对可解析的公开数据"
+    "message": "本次未取到可复核数据，保留先前观测"
    },
    {
     "id": "gz-coal",
     "name": "贵州 · 煤炭监测均价",
-    "status": "ok",
+    "status": "error",
     "verifiedAt": "2026-12-05",
     "lastAttempt": "2026-12-05",
     "lastSuccess": "2026-12-05",
-    "message": "已核读至2026-11-27期周报，最新可核实的煤炭均价所属期为2026-09-25。较近的已核读周报仅披露涨跌幅或行情描述，保留原统计期。",
+    "message": "本次未取到可复核数据，保留先前观测",
     "reportPeriod": "2026-11-27",
     "observationPeriod": "2026-09-25"
    },
