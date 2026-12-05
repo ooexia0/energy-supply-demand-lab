@@ -45,11 +45,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Prepare public website
-        run: |
-          mkdir -p _site/data
-          cp -p -- *.html *.js *.css _site/
-          cp -p -- data/snapshot.js _site/data/
-          cp -R -- assets _site/
+        run: python3 scripts/package_site.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
