@@ -6,7 +6,101 @@
   "lastSuccess": null,
   "status": "seed",
   "message": "首批数据根据原始公开表逐项提取。各项统计期见指标，后续同步结果按来源记录。",
-  "sources": []
+  "sources": [
+   {
+    "id": "ember-monthly",
+    "name": "五省区水电月度",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "ember-yearly",
+    "name": "五省区水电年度",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "nbs-annual",
+    "name": "国家统计局分省一次能源年产量",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "yn-thermal-coal",
+    "name": "云南 · 动力煤批发均价",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "gx-bituminous-coal",
+    "name": "广西 · 烟煤监测价",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "gz-coal",
+    "name": "贵州 · 煤炭监测均价",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "gd-guangzhou-port-coal",
+    "name": "广州港山西产动力煤库提价（Q5500）",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "gd-guangzhou-gas-cap",
+    "name": "广州非居民管道气销售最高限价",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "hn-haikou-industrial-gas",
+    "name": "海口工业用天然气监测价",
+    "status": "seed",
+    "verifiedAt": "2026-12-05",
+    "lastAttempt": null,
+    "lastSuccess": null,
+    "message": "已核对首批公开观测，自动采集状态以运行记录为准。"
+   },
+   {
+    "id": "gd-dapeng-gas-purchase",
+    "name": "深圳燃气向广东大鹏年度采购价",
+    "status": "archive",
+    "message": "2020至2025年按企业披露与跟踪评级报告归档。"
+   },
+   {
+    "id": "nbs-coal-yearbook",
+    "name": "国家统计局年鉴分省原煤产量",
+    "status": "archive",
+    "message": "2023和2024年按年鉴表复核。国家数据提供同指标时校验重叠年份后续接。"
+   }
+  ]
  },
  "series": [
   {
@@ -3706,6 +3800,26 @@
    "region": "海南",
    "kind": "price",
    "note": "海口工业终端气价反映当地监测点，不能代表全省发电用气合同价。"
+  },
+  {
+   "region": "广东",
+   "kind": "supply",
+   "note": "2023和2024年年鉴原煤格为空，保留原表缺项。"
+  },
+  {
+   "region": "广西",
+   "kind": "supply",
+   "note": "2023和2024年年鉴天然气格为空，保留原表缺项。"
+  },
+  {
+   "region": "贵州",
+   "kind": "supply",
+   "note": "2023和2024年年鉴原油格为空，保留原表缺项。"
+  },
+  {
+   "region": "贵州",
+   "kind": "price",
+   "note": "周报披露绝对价格时收录；仅发布涨跌幅的统计期留空。"
   }
  ]
 }
