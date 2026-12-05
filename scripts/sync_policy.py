@@ -30,6 +30,12 @@ SOURCES = [
     ("gov-mirror", "生态环境部 · 国务院有关文件", "https://www.mee.gov.cn/zcwj/gwywj/"),
 ]
 OFFICIAL_HOSTS = {"www.ndrc.gov.cn", "www.nea.gov.cn", "gzb.nea.gov.cn", "www.mee.gov.cn"}
+# The regulator's index still points to a soft 404 for this item. Both URLs
+# are on the original issuing agency's site; the replacement carries its formal notice.
+VERIFIED_REPLACEMENTS = {
+    "https://www.nea.gov.cn/20260807/d642247193994b779ae516e739fda224/c.html":
+    "https://www.nea.gov.cn/20260807/f098081c878044999a75f7ed82688e7f/c.html",
+}
 ARCHIVE_START = "2021-01-01"
 COVERAGE_NOTE = ("收录国家层面的法律、行政法规、部门规章、规划和正式政策文件，保留原发机关和来源日期。"
                  "国家发展改革委、国家能源局及国务院有关文件栏目每日检查；有分页的栏目逐批向前回查至2021年。"
@@ -39,7 +45,7 @@ DAY = re.compile(r"(?<!\d)(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})(?:日)?(?!\d
 NUMBER = re.compile(r"(?:发改[\u4e00-\u9fff]{1,8}|国能[\u4e00-\u9fff]{1,8})[〔\[【](20\d{2})[〕\]】]\s*\d+\s*号")
 EXCLUSIONS = ("征求", "征集意见", "答记者问", "政策解读", "举报", "负责人薪酬", "公示", "中标",
               "安全生产费用提取", "许可证注销", "信用评价", "设施许可证", "项目核准", "项目核准的批复",
-              "招标公告", "项目申报", "工程核准", "注册登记", "典型案例", "专家解读", "答复", "新闻发布会", "一图读懂")
+              "招标公告", "项目申报", "工程核准", "注册登记", "典型案例", "解读", "图解", "政策问答", "答复", "新闻发布会", "一图读懂")
 TOPICS = (
     ("flex", ("虚拟电厂", "需求响应", "需求侧", "储能", "调节能力", "负荷管理", "车网互动", "辅助服务")),
     ("transition", ("绿证", "绿电", "非化石", "可再生能源", "碳排放", "消纳", "水风光", "新能源融合", "绿氢")),
@@ -88,7 +94,8 @@ def official_url(raw, base):
     if (url.hostname not in OFFICIAL_HOSTS or url.scheme not in {"https", "http"}
             or url.username or url.password or url.port):
         raise ValueError("来源链接不属于已配置的官方站点")
-    return urlunsplit(("https", url.hostname, url.path, url.query, ""))
+    result = urlunsplit(("https", url.hostname, url.path, url.query, ""))
+    return VERIFIED_REPLACEMENTS.get(result, result)
 
 
 class OfficialRedirect(HTTPRedirectHandler):
@@ -130,6 +137,7 @@ class OfficialHTML(HTMLParser):
         self.links = []
         self.meta = {}
         self.paragraphs = []
+        self.article_images = []
         self.text = []
         self.anchor = None
         self.paragraph = None
@@ -149,6 +157,8 @@ class OfficialHTML(HTMLParser):
             self.anchor = [values.get("href") or "", values.get("title") or "", []]
         if tag == "p":
             self.paragraph = []
+        if tag == "img" and self.paragraph is not None:
+            self.article_images.append((values.get("src") or "", values.get("alt") or ""))
 
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self.skip:
@@ -296,16 +306,42 @@ def select_passages(page):
     return list(dict.fromkeys(results))
 
 
+def attached_official_document(page, url, title):
+    # A short covering page can publish the entire instrument as a linked file or scan.
+    # Match the document title. Generic download links and page furniture do not suffice.
+    article_title = page.meta.get("articletitle") or ""
+    key = title_key(title)
+    if not article_title or len(key) < 5 or title_key(article_title) != key:
+        return False
+    assets = [(href, heading + label, False) for href, heading, label in page.links]
+    assets.extend((src, alt, True) for src, alt in page.article_images)
+    for href, label, is_image in assets:
+        try:
+            path = urlsplit(official_url(href, url)).path.lower()
+        except ValueError:
+            continue
+        if key not in title_key(label):
+            continue
+        suffixes = (".png", ".jpg", ".jpeg", ".webp") if is_image else (".pdf", ".ofd", ".doc", ".docx")
+        if path.endswith(suffixes):
+            return True
+    return False
+
+
 def discover(row, source, today):
     url, title, listed = row
+    url = official_url(url, url)
     page = OfficialHTML(fetch(url))
     body = normalized(" ".join(page.text))
-    if len(body) < 80 or not any(label in body for label in ("国家发展改革委", "国家能源局", "国家发展和改革委员会", "国务院", "生态环境部")):
-        raise ValueError("来源正文未通过完整性校验")
     title = normalized(page.meta.get("articletitle") or title)
     category = classification(title)
     if category is None:
         return None
+    if "找不到页面了" in body or "5秒之后将返回首页" in body:
+        raise ValueError("官方链接返回页面不存在，待核实原文")
+    authority = any(label in body for label in ("国家发展改革委", "国家能源局", "国家发展和改革委员会", "国务院", "生态环境部"))
+    if not ((len(body) >= 80 and authority) or attached_official_document(page, url, title)):
+        raise ValueError("来源正文未通过完整性校验")
     if source.startswith("nea-"):
         date_type = "栏目收录日期"
         published = listed
@@ -476,7 +512,10 @@ def synchronize(catalog, fetch_index=fetch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tidy-only", action="store_true", help="清理现有目录同版法规和专题外清单，不访问网络")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tidy-only", action="store_true", help="清理现有目录同版法规和专题外清单，不访问网络")
+    mode.add_argument("--retry-document", nargs=2, metavar=("SOURCE_ID", "URL"),
+                      help="仅复核一个官方目录中的指定文件，不推进分页游标")
     args = parser.parse_args()
     catalog = json.loads(TARGET.read_text(encoding="utf-8"))
     if catalog.get("schemaVersion") != 1 or not catalog.get("items"):
@@ -487,12 +526,34 @@ def main():
         if not dropped:
             return 0
         state = "tidied"
+    elif args.retry_document:
+        source, raw_url = args.retry_document
+        indexes = {key: url for key, _, url in SOURCES}
+        if source not in indexes:
+            parser.error("未知官方栏目")
+        index = indexes[source]
+        url = official_url(raw_url, index)
+        row = next((r for r in entries(fetch(index), source, index) if r[0] == url), None)
+        if row is None:
+            parser.error("本期指定栏目未列出该正式文件")
+        now = datetime.now(CHINA)
+        item = discover(row, source, now.date())
+        if item is None:
+            parser.error("此条不是收录范围内的正式政策")
+        if any(p["url"] == item["url"] or p["id"] == item["id"] for p in catalog["items"]):
+            print("已核实，目录已有该原文")
+            return 0
+        catalog["items"].append(item)
+        catalog["items"].sort(key=lambda p: (p["date"], p["title"]), reverse=True)
+        catalog["asOf"] = now.date().isoformat()
+        print("已补录：" + item["title"])
+        state = "retried"
     else:
         state = synchronize(catalog)
     temp = TARGET.with_suffix(".json.tmp")
     temp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(TARGET)
-    if not args.tidy_only:
+    if not args.tidy_only and not args.retry_document:
         print(catalog["sync"]["message"])
     return 1 if state == "failed" else 0
 
