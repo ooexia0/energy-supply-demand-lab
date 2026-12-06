@@ -1,109 +1,208 @@
 (() => {
   'use strict';
-  const {topics,provinces,caseFigures,provincialCases}=window.LabKnowledgeContent;
-  const archive=window.LabKnowledgeSources;
-  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const topicById=Object.fromEntries(topics.map(t=>[t.id,t]));
-  const colors=['#096c70','#a95615','#694d9e','#22623f'];
-  const sourceFor=term=>archive.items.find(s=>s.title.includes(term));
-  const original=s=>'<a class="k-original" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+' ↗</a>';
-  const internal=(id,label)=>'<a href="#knowledge/'+id+'">'+esc(label)+'</a>';
-  const shortNav=()=>'<nav class="k-crumb" aria-label="专栏导航"><a href="#knowledge">供需分析知识</a><span aria-hidden="true">/</span>';
-  function sourceStrip(terms) {
-    const sources=[...new Set(terms.map(sourceFor).filter(Boolean))];
-    return '<ul class="k-links">'+sources.map(s=>'<li>'+original(s)+'<small>'+esc(s.date)+'</small></li>').join('')+'</ul>';
+  const {topics,provinces}=window.LabKnowledgeContent;
+  const {chapters,areas,additional,documents}=window.LabHandbook;
+  const topicMap=new Map(topics.map(topic=>[topic.id,topic]));
+  const provinceNames=provinces.map(province=>province[0]);
+  const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const link=(route,label)=>'<a href="#knowledge'+(route?'/'+escape(route):'')+'">'+escape(label)+'</a>';
+  const external=(url,label)=>'<a class="k-original" href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+escape(label)+' ↗</a>';
+  const shortTitle=title=>title.replace(/^.{1,13}?\s*[|｜丨┃]\s*/,'');
+  const list=value=>Array.isArray(value)?value:[value];
+  const clean=value=>String(value).normalize('NFKC').toLowerCase().replace(/兆瓦时/g,'mwh').replace(/吉瓦时/g,'gwh').replace(/吉瓦/g,'gw').replace(/兆瓦/g,'mw').replace(/摄氏度|°c/g,'℃').replace(/％/g,'%').replace(/[−－]/g,'-');
+  const match=(text,query)=>clean(query).trim().split(/\s+/).filter(Boolean).every(word=>text.includes(word));
+  const entries=window.LabKnowledgeSources.items.map(source=>{
+    const url=new URL(source.url);
+    const key=url.searchParams.get('mid')+'-'+url.searchParams.get('idx');
+    const [n,title,points]=window.LabKnowledgeFindings[key];
+    return {...source,key,n,heading:title,points,extra:additional[n]||[],topics:new Set(source.tags),areas:new Set(source.regions),related:[]};
+  });
+  const byNumber=new Map(entries.map(s=>[s.n,s]));
+  const byKey=new Map(entries.map(s=>[s.key,s]));
+  const numbers=window.LabKnowledgeMeasurements.flatMap(([tag,n,period,indicator,unit,note,values])=>Object.entries(values).map(([place,value])=>({tag,n,period,indicator,unit,note,place,value})));
+  function usedIn(chapter){
+    return [...new Set([...chapter.sections.flatMap(section=>section[2]),...chapter.rows.flatMap(row=>list(row[3])),chapter.chart[4]])];
   }
-  function applicationTable(table){
-    if(!table)return '';
-    return '<section class="k-article k-application"><h2>'+esc(table.title)+'</h2><div class="k-tablewrap"><table><thead><tr>'+table.columns.map(label=>'<th scope="col">'+esc(label)+'</th>').join('')+'</tr></thead><tbody>'+table.rows.map(([signal,data,method,term])=>{
-      const source=sourceFor(term);
-      const link=source?'<a class="k-original" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(source.title)+'">查看原文 ↗</a>':'';
-      return '<tr><th scope="row">'+esc(signal)+'</th><td>'+esc(data)+'</td><td>'+esc(method)+link+'</td></tr>';
-    }).join('')+'</tbody></table></div></section>';
-  }
-  function figure(chart){
-    return '<figure class="k-figure"><figcaption><strong>'+esc(chart.title)+'</strong><span>'+esc(chart.credit||'教学算例')+' · '+esc(chart.unit)+'</span></figcaption><canvas height="245" role="img" aria-label="'+esc(chart.title)+'，具体数值见下方数据表"></canvas><div class="k-legend">'+chart.series.map(([name],i)=>'<span><i style="background:'+colors[i]+'"></i>'+esc(name)+'</span>').join('')+'</div><p>'+esc(chart.note)+'</p>'+(chart.source?sourceStrip([chart.source]):'')+'<details><summary>查看图表数值</summary><div class="k-tablewrap"><table><thead><tr><th scope="col">观测点</th>'+chart.series.map(([n])=>'<th scope="col">'+esc(n)+'</th>').join('')+'</tr></thead><tbody>'+chart.labels.map((l,i)=>'<tr><th scope="row">'+esc(l)+'</th>'+chart.series.map(([,v])=>'<td>'+v[i]+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details></figure>';
-  }
-  const observers=[];
-  function paintGraph(canvas,c){
-    if(!canvas) return;
-    function draw(){
-      const w=Math.max(240,Math.floor(canvas.getBoundingClientRect().width)), h=w<480?185:220;
-      const scale=Math.min(3,window.devicePixelRatio||1);
-      canvas.width=w*scale;canvas.height=h*scale;canvas.style.height=h+'px';
-      const ctx=canvas.getContext('2d');if(!ctx)return;
-      ctx.scale(scale,scale);
-      const nums=c.series.flatMap(([,v])=>v),max=Math.max(...nums);
-      const raw=max/4,unit=Math.pow(10,Math.floor(Math.log10(raw||1)));
-      const jump=([1,2,2.5,5,10].find(v=>v>=raw/unit)||10)*unit;
-      const top=Math.ceil(max/jump)*jump, L=36,R=24,T=13,B=h-34;
-      const domain=c.labels.map((s,i)=>/^\d+(?:\.\d+)?时$/.test(s)?parseFloat(s):i);
-      const x=i=>c.kind==='bar' ? L+(w-L-R)*(i+.5)/c.labels.length : L+(w-L-R)*(domain[i]-domain[0])/(domain.at(-1)-domain[0]||1);
-      const y=v=>B-(B-T)*v/(top||1);
-      ctx.font='11px "Microsoft YaHei",sans-serif';
-      ctx.lineWidth=1;ctx.textAlign='right';ctx.fillStyle='#53685f';
-      for(let value=0;value<=top+.001;value+=jump){
-        const yy=y(value);ctx.strokeStyle='#dce5dd';ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(w-R,yy);ctx.stroke();ctx.fillText(String(+value.toFixed(2)),L-6,yy+4);
-      }
-      ctx.textAlign='center';
-      c.labels.forEach((l,i)=>{if(c.kind!=='bar'&&w<550&&c.labels.length>4&&i%2===1&&i!==c.labels.length-1)return;ctx.fillText(l.replace('元/吨',''),x(i),B+20,Math.max(37,(w-L-R)/c.labels.length+7));});
-      c.series.forEach(([,vals],j)=>{
-        if(c.kind==='bar'){
-          const bw=Math.min(62,(w-L-R)/c.labels.length*.54);
-          ctx.fillStyle=colors[j];
-          vals.forEach((v,i)=>{ctx.fillRect(x(i)-bw/2,y(v),bw,B-y(v));ctx.fillText(String(v),x(i),Math.max(11,y(v)-5));});
-          return;
-        }
-        ctx.strokeStyle=colors[j];ctx.lineWidth=j===c.series.length-1?3:2.3;
-        ctx.setLineDash(j===1?[6,4]:j===3?[2,2]:[]);
-        ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle=colors[j];vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),2.6,0,Math.PI*2);ctx.fill();});
-      });
+  for(const [id,chapter] of Object.entries(chapters)){
+    for(const n of usedIn(chapter)) byNumber.get(n).topics.add(id);
+    for(const [label,period,fact,ids] of chapter.rows){
+      for(const n of list(ids)) byNumber.get(n).related.push({label,period,fact,group:topicMap.get(id).title,route:id});
     }
-    draw();
-    if(window.ResizeObserver){const resize=new ResizeObserver(draw);resize.observe(canvas.parentElement);observers.push(resize);}
+  }
+  areas.forEach((area,i)=>{
+    for(const [label,period,fact,ids] of area.rows){
+      for(const n of list(ids)){
+        const s=byNumber.get(n);
+        s.areas.add(provinceNames[i]);
+        s.related.push({label,period,fact,group:provinceNames[i],route:'region-'+i});
+      }
+    }
+  });
+  for(const row of numbers) byNumber.get(row.n).topics.add(row.tag);
+  for(const s of entries){
+    const words=[s.heading,...s.points,...s.extra.flat(),...s.related.flatMap(row=>[row.label,row.period,row.fact]),s.title];
+    for(const name of provinceNames) if(words.some(text=>text.includes(name)))s.areas.add(name);
+    s.search=clean([...words,s.date,...s.areas,...Array.from(s.topics,t=>topicMap.get(t).title),...numbers.filter(row=>row.n===s.n).flatMap(row=>[row.indicator,row.place,row.value,row.unit,row.note])].join(' '));
+  }
+
+  const itemRoute=s=>'case-'+s.key;
+  const cite=ids=>'<span class="h-citations">'+list(ids).map(n=>{
+    const source=byNumber.get(n);
+    return '<a title="'+escape(source.title+' · '+source.date)+'" href="#knowledge/'+itemRoute(source)+'">'+escape(shortTitle(source.title))+'</a>';
+  }).join('')+'</span>';
+  function crumbs(name){
+    return '<nav class="k-crumb" aria-label="当前位置">'+link('','供需分析知识')+'<span aria-hidden="true">/</span><span>'+escape(name)+'</span></nav>';
+  }
+  function header(title,body,overline=''){
+    return '<header class="k-lead">'+(overline?'<span>'+escape(overline)+'</span>':'')+'<h1>'+escape(title)+'</h1><p>'+escape(body)+'</p></header>';
+  }
+  function topLinks(){
+    return '<nav class="h-tools" aria-label="知识专栏工具">'+link('data','指标数据表')+link('regions','南方五省区')+link('sources','研究条目检索')+'</nav>';
+  }
+  const provinceNav=()=>'<nav class="k-provs" aria-label="省区">'+provinces.map((p,i)=>link('region-'+i,p[0])).join('')+'</nav>';
+  const topicNav=()=>'<nav class="k-provs" aria-label="分析专题">'+topics.map(t=>link(t.id,t.title)).join('')+'</nav>';
+  function table(title,rows,cols=['指标或研究问题','样本期与范围','数据与口径']){
+    return '<section class="h-panel"><h2>'+escape(title)+'</h2><div class="k-tablewrap"><table class="h-table"><thead><tr>'+cols.map(c=>'<th scope="col">'+escape(c)+'</th>').join('')+'<th scope="col">资料</th></tr></thead><tbody>'+rows.map(([label,period,fact,source])=>'<tr><th scope="row">'+escape(label)+'</th><td>'+escape(period)+'</td><td>'+escape(fact)+'</td><td>'+cite(source)+'</td></tr>').join('')+'</tbody></table></div></section>';
+  }
+  function chart([title,unit,data,note,source]){
+    const max=Math.max(...data.map(d=>d[1]));
+    return '<figure class="h-figure"><figcaption><strong>'+escape(title)+'</strong><span>'+escape(unit)+'</span></figcaption><div class="h-bars">'+data.map(([label,v])=>'<div class="h-bar"><span>'+escape(label)+'</span><span class="h-track" aria-hidden="true"><i style="width:'+Math.max(0,v/max*100)+'%"></i></span><b>'+escape(v)+'</b></div>').join('')+'</div><p>'+escape(note)+'</p>'+cite(source)+'</figure>';
+  }
+  function card(s){
+    const supplements=s.extra.length?'<details class="h-extra"><summary>更多数据与口径（'+s.extra.length+'项）</summary>'+s.extra.map(([h,p])=>'<div><b>'+escape(h)+'</b><p>'+escape(p)+'</p></div>').join('')+'</details>':'';
+    return '<article class="h-card" data-entry="'+s.key+'"><h3>'+link(itemRoute(s),s.heading)+'</h3><ul>'+s.points.map(point=>'<li>'+escape(point)+'</li>').join('')+'</ul>'+supplements+'<footer><time datetime="'+s.date+'">'+s.date+'</time>'+external(s.url,s.title)+link(itemRoute(s),'条目详情')+'</footer></article>';
+  }
+  function collection(mount,id,items){
+    const el=mount.querySelector('#'+id);
+    const out=el.querySelector('.h-entrylist'),btn=el.querySelector('button');
+    let full=false;
+    function paint(){
+      out.innerHTML=(full?items:items.slice(0,5)).map(card).join('');
+      btn.hidden=items.length<=5;
+      btn.textContent=full?'收起后续条目':'展开其余 '+(items.length-5)+' 条';
+      btn.setAttribute('aria-expanded',String(full));
+    }
+    btn.addEventListener('click',()=>{full=!full;paint();if(!full)el.scrollIntoView({block:'start'});});
+    paint();
+  }
+  function collectionShell(id,title,count){
+    return '<section id="'+id+'" class="h-collection"><h2>'+escape(title)+' <small>'+count+' 条</small></h2><div class="h-entrylist"></div><button type="button" class="h-more" aria-expanded="false" hidden></button></section>';
   }
   function home(mount){
-    const featured=topics[0],n=archive.items.length;
-    mount.innerHTML='<div class="labk"><header class="k-mast"><div class="k-mastcopy"><h1>供需分析知识</h1><p>从一次天气过程、一条负荷曲线或一笔跨省送电，追到影响电力供需的具体环节。各专题结合南方五省区案例，附有分析步骤、数据口径和原文。</p><div class="k-actions">'+internal('sources','检索 '+n+' 篇原文')+internal('regions','查阅五省区案例')+'</div></div><div class="k-cover"><div class="k-coverlabel">本期导读 · 源荷平衡</div><strong>日落之后，谁来补上供给？</strong><div class="k-mini" aria-hidden="true">'+[5,7,12,23,38,56,73,80,85,73,62,46,27,15,7,4].map(v=>'<i style="height:'+v+'%"></i>').join('')+'</div>'+internal(featured.id,'看净负荷与晚峰爬坡 →')+'</div></header><section aria-labelledby="k-index"><div class="k-heading"><h2 id="k-index">分析专题</h2></div><div class="k-topicgrid">'+topics.map(t=>'<a class="k-topic" href="#knowledge/'+t.id+'"><strong>'+esc(t.title)+'</strong><span>'+esc(t.question)+'</span><i aria-hidden="true">↗</i></a>').join('')+'</div></section><div class="k-bottom"><div><h2>南方五省区</h2><p>以本地供需特征选择切入点。</p><div class="k-provs">'+provinces.map((v,i)=>internal('region-'+i,v[0])).join('')+'</div></div><div><h2>原文与收录范围</h2><p>'+esc(archive.scope)+'</p>'+internal('sources','查看篇目、日期及原文 ↗')+'</div></div></div>';
+    const source=byNumber.get(65);
+    const highlights=[
+      ['温度与用电','海南，夏季同月','每升温1℃，日均负荷约增6.7%。广东在控制辐照后，夏夜升温1℃负荷约增9%。',59],
+      ['汛末西电','广东，2026年10月上半月','平均受电23.2吉瓦，同比少7.8吉瓦；近30天凌晨0—5时受电同比少约8.4吉瓦。',65],
+      ['燃料与晚峰电价','广东，22个月样本','进口现货LNG此前30天均价每升1美元/MMBtu，晚峰实时均价对应高约24元/兆瓦时，午间约10元/兆瓦时。',32],
+      ['连续顶峰的保障','贵州，2025年上半年','电煤供应3906万吨，统调火电存煤1183万吨，披露时可支撑30天以上。',125],
+      ['实发恢复滞后','20次风机覆冰过程','覆冰天气持续时间中位数为13小时，风电低出力为37.5小时。评估顶峰能力需覆盖融冰恢复期。',18]
+    ];
+    mount.innerHTML='<div class="labk">'+
+      '<header class="k-mast"><div class="k-mastcopy"><h1>供需分析知识</h1><p>查阅负荷、燃料、来水、风光出力和省间交换怎样共同改变电力平衡。各专题列出可核验的数值、计算方法和适用条件。</p><div class="k-actions">'+link('data','查指标数据')+link('sources','检索研究条目')+link('regions','看南方五省区')+'</div></div>'+
+      '<section class="k-cover h-feature"><div class="k-coverlabel">广东与云南 · 汛末供需变化</div><strong>粤滇日前价差由正转负</strong><div class="h-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南，元/兆瓦时</p>'+link(itemRoute(source),'查看受电、来水与负荷 →')+'</section></header>'+
+      '<section class="h-index"><h2>按研究问题查阅</h2><div class="k-topicgrid">'+topics.map(t=>'<a class="k-topic" href="#knowledge/'+t.id+'"><strong>'+escape(t.title)+'</strong><span>'+escape(chapters[t.id].headline)+'</span></a>').join('')+'</div></section>'+
+      table('供需研究常用数据',highlights,['研究问题','地区或时段','可以直接引用的结果'])+
+      '<section class="h-index"><h2>南方五省区</h2>'+provinceNav()+'</section>'+
+      '<section class="h-panel h-scope"><h2>资料范围</h2><p>选取大地量子公众号2019年1月以来与能源电力供需有关的资料，收录截至2026年12月6日的'+entries.length+'篇。研究条目保留样本期、统计范围和出处，部分交易规则另附正式文件。各页图表均可追溯到对应资料。</p>'+topLinks()+'</section></div>';
   }
   function topicPage(mount,t){
-    const charts=[t.chart,caseFigures[t.id]].filter(Boolean);
-    mount.innerHTML='<article class="labk">'+shortNav()+'<span>'+esc(t.title)+'</span></nav><header class="k-lead"><span>分析专题</span><h1>'+esc(t.title)+'</h1><h2>'+esc(t.question)+'</h2><p>'+esc(t.lead)+'</p></header><div class="k-detailgrid"><div><section class="k-article"><h2>原文中的观察</h2><p>'+esc(t.caseText)+'</p></section>'+charts.map(figure).join('')+applicationTable(t.applicationTable)+'<section class="k-article"><h2>实验室分析步骤</h2><ol class="k-steps">'+t.steps.map(([label,body])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(body)+'</p></li>').join('')+'</ol></section></div><aside><section class="k-note"><h2>需要的数据</h2><p>'+esc(t.data)+'</p><a href="#resources/observations">查平台数据 →</a></section><section class="k-note"><h2>口径核查</h2><p>'+esc(t.check)+'</p></section><section class="k-note"><h2>五省区怎么用</h2><p>'+esc(t.apply)+'</p></section></aside></div><section class="k-article"><h2>原文依据</h2>'+sourceStrip(t.sources)+internal('sources-'+t.id,'检索本专题全部篇目 →')+'</section><nav class="k-provs" aria-label="其他专题">'+topics.filter(x=>x!==t).map(x=>internal(x.id,x.title)).join('')+'</nav></article>';
-    mount.querySelectorAll('canvas').forEach((canvas,i)=>paintGraph(canvas,charts[i]));
+    const g=chapters[t.id];
+    const featured=usedIn(g), ranked=[...new Set([...g.chart.slice(4),...featured])];
+    const rows=[...ranked.map(n=>byNumber.get(n)),...entries.filter(s=>s.topics.has(t.id)&&!ranked.includes(s.n))];
+    mount.innerHTML='<article class="labk">'+crumbs(t.title)+header(t.title,g.headline)+
+      topLinks()+'<div class="h-reading"><div><div class="h-prose">'+g.sections.map(([h,p,refs])=>'<section><h2>'+escape(h)+'</h2><p>'+escape(p)+'</p>'+cite(refs)+'</section>').join('')+'</div></div>'+
+      '<aside>'+chart(g.chart)+'<section class="k-note"><h2>研究所需数据</h2><p>'+escape(t.data)+'</p>'+link('data-'+t.id,'查本专题指标 →')+'</section></aside></div>'+
+      table(g.table,g.rows)+'<section class="h-method"><h2>'+escape(g.method[0])+'</h2><strong>'+escape(g.method[1])+'</strong><p>'+escape(g.method[2])+'</p>'+cite(t.id==='storage'?70:t.id==='carbon'?14:featured.slice(0,2))+'</section>'+
+      '<section class="h-panel"><h2>复现分析</h2><ol class="k-steps">'+t.steps.map(([h,p])=>'<li><b>'+escape(h)+'</b><p>'+escape(p)+'</p></li>').join('')+'</ol><p class="h-footnote">'+escape(t.check)+'</p></section>'+
+      collectionShell('h-topic-cases','相关研究条目',rows.length)+'<div class="h-tools">'+link('sources-'+t.id,'按年份或关键词筛选本专题')+'</div>'+topicNav()+'</article>';
+    collection(mount,'h-topic-cases',rows);
   }
   function regions(mount,i){
-    const chosen=Number.isInteger(i)&&i>=0&&i<provinces.length;
-    const rows=chosen?[[i,provinces[i]]]:provinces.map((v,i)=>[i,v]);
-    mount.innerHTML='<div class="labk">'+shortNav()+'<span>五省区案例</span></nav><header class="k-lead"><h1>'+esc(chosen?provinces[i][0]+'供需分析':'南方五省区案例')+'</h1><p>先确认本省约束，再与送受端和相邻省区交叉验证。每个入口附有原作者的地区分析。</p></header><nav class="k-provs" aria-label="五省区">'+internal('regions','全部')+provinces.map((r,k)=>internal('region-'+k,r[0])).join('')+'</nav><div class="k-regions">'+rows.map(([idx,[name,label,body,term,topic]])=>'<article class="k-region"><div class="k-regionhead"><span>'+esc(name)+'</span><h2>'+esc(label)+'</h2></div><p>'+esc(body)+'</p><h3>原文案例</h3><p>'+esc(provincialCases[idx].facts)+'</p><div class="k-tablewrap"><table><thead><tr><th>研判环节</th><th>对照数据</th></tr></thead><tbody>'+provincialCases[idx].fields.map(([label,data])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(data)+'</td></tr>').join('')+'</tbody></table></div><div class="k-regionlinks">'+internal(topic,'阅读专题 · '+topicById[topic].title)+'</div>'+sourceStrip([term,...provincialCases[idx].more])+'</article>').join('')+'</div></div>';
+    if(i===undefined){
+      mount.innerHTML='<div class="labk">'+crumbs('南方五省区')+header('南方五省区','从本地负荷、电源结构、燃料与来水出发，再看送受端怎样相互影响。各省区单列历史实绩、样本期和区域运行案例。')+topLinks()+
+        '<div class="k-regions">'+areas.map((a,j)=>'<article class="k-region"><div class="k-regionhead"><h2>'+link('region-'+j,a.title)+'</h2></div><p>'+escape(a.intro)+'</p><h3>'+escape(a.rows[0][0])+' · '+escape(a.rows[0][1])+'</h3><p>'+escape(a.rows[0][2])+'</p>'+cite(a.rows[0][3])+'<div class="h-tools">'+link('region-'+j,'查看数据与研究条目 →')+'</div></article>').join('')+'</div></div>';return;
+    }
+    const area=areas[i],name=provinceNames[i],ids=[...new Set(area.rows.flatMap(r=>list(r[3])))];
+    const items=[...ids.map(n=>byNumber.get(n)),...entries.filter(s=>s.areas.has(name)&&!ids.includes(s.n))];
+    mount.innerHTML='<article class="labk">'+crumbs(name)+header(area.title,area.intro)+provinceNav()+table(name+'供需指标与案例',area.rows)+'<section class="h-method"><h2>分时研判方法</h2><p>'+escape(area.steps)+'</p></section>'+collectionShell('h-province-cases',name+'相关研究条目',items.length)+topLinks()+'</article>';
+    collection(mount,'h-province-cases',items);
   }
+  function detail(mount,s){
+    const stats=numbers.filter(row=>row.n===s.n);
+    const ref=documents[s.n]||[];
+    mount.innerHTML='<article class="labk">'+crumbs('研究条目')+'<header class="k-lead"><span>研究条目 · <time>'+s.date+'</time></span><h1>'+escape(s.heading)+'</h1></header>'+
+      '<div class="h-datum-body">'+s.points.map(p=>'<p>'+escape(p)+'</p>').join('')+'</div>'+
+      (s.extra.length?'<section class="h-prose h-detail-extra">'+s.extra.map(([h,p])=>'<section><h2>'+escape(h)+'</h2><p>'+escape(p)+'</p></section>').join('')+'</section>':'')+
+      (s.n===69?weeklyTables(stats):stats.length?'<section class="h-panel"><h2>指标明细</h2>'+metricTable(stats,false)+'</section>':'')+
+      (s.related.length?'<section class="h-panel"><h2>在专题与省区分析中的应用</h2><dl class="h-extracts">'+s.related.map(row=>'<div><dt>'+escape(row.label)+' · '+escape(row.period)+'</dt><dd>'+escape(row.fact)+' '+link(row.route,row.group+' →')+'</dd></div>').join('')+'</dl></section>':'')+
+      '<section class="h-panel"><h2>资料出处</h2><p>大地量子 TerraQuanta · <time>'+s.date+'</time></p>'+external(s.url,s.title)+(ref.length?'<h3>相关文件</h3><ul>'+ref.map(([label,url])=>'<li>'+external(url,label)+'</li>').join('')+'</ul>':'')+'</section>'+
+      '<nav class="k-provs">'+Array.from(s.topics,id=>link(id,topicMap.get(id).title)).join('')+'</nav>'+topLinks()+'</article>';
+  }
+  const options=values=>values.map(([id,label])=>'<option value="'+escape(id)+'">'+escape(label)+'</option>').join('');
+  function weeklyTables(stats){
+    function pivot(title,names,labels,note){
+      const values=names.map(name=>new Map(stats.filter(r=>r.indicator===name).map(r=>[r.place,r.value])));
+      return '<section class="h-panel"><h2>'+escape(title)+'</h2><p>'+escape(note)+'</p><div class="k-tablewrap"><table class="h-table h-weekly"><thead><tr><th scope="col">观察区</th>'+labels.map(label=>'<th scope="col">'+escape(label)+'</th>').join('')+'</tr></thead><tbody>'+Array.from(values[0].keys(),place=>'<tr><th scope="row">'+escape(place)+'</th>'+values.map(v=>'<td class="h-numeric">'+escape(v.get(place))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
+    }
+    return pivot('25个观察区的现货价格分布',['现货周均价','现货价格第25百分位','现货价格第75百分位'],['周均价','第25百分位','第75百分位'],'2026年5月24—31日，单位为元/兆瓦时。两列百分位之间覆盖样本中间50%的价格。')+
+      pivot('两小时与四小时峰谷价差',['2小时平均峰谷价差','4小时平均峰谷价差'],['两小时价差','四小时价差'],'单位为元/兆瓦时。按两小时价差选出最高和最低各三个观察区。安徽有6个有效日，其余五地各8日。');
+  }
+  const selects=topics.map(t=>[t.id,t.title]);
   function catalogue(mount,pre){
-    const groups=[...new Set(archive.items.flatMap(r=>r.regions))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
-    const state={q:'',tag:topicById[pre]?pre:'',region:'',year:'',page:0};
-    const options=(values,current)=>values.map(([key,name])=>'<option value="'+esc(key)+'"'+(key===current?' selected':'')+'>'+esc(name)+'</option>').join('');
-    const years=[...new Set(archive.items.map(s=>s.date.slice(0,4)))].sort().reverse();
-    mount.innerHTML='<div class="labk">'+shortNav()+'<span>原文篇目库</span></nav><header class="k-lead"><h1>原文篇目库</h1><p>'+esc(archive.scope)+'</p></header><form class="k-filters" role="search"><label>检索题名或内容<input type="search" name="q" placeholder="例如 金沙江、午间、煤价"></label><label>专题<select name="tag"><option value="">全部专题</option>'+options(topics.map(t=>[t.id,t.title]),state.tag)+'</select></label><label>地区<select name="region"><option value="">全部地区</option>'+options(groups.map(g=>[g,g]),'')+'</select></label><label>发表年份<select name="year"><option value="">全部年份</option>'+options(years.map(y=>[y,y]),'')+'</select></label></form><div class="k-results" aria-live="polite"></div><div class="k-sourcelist"></div><div class="k-pages"></div></div>';
-    const form=mount.querySelector('form'),list=mount.querySelector('.k-sourcelist'),results=mount.querySelector('.k-results'),pages=mount.querySelector('.k-pages');
+    const groupNames=[...new Set(entries.flatMap(s=>[...s.areas]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    const years=[...new Set(entries.map(s=>s.date.slice(0,4)))].sort().reverse();
+    mount.innerHTML='<div class="labk">'+crumbs('研究条目检索')+header('研究条目检索','在'+entries.length+'个条目中检索数据、方法、样本期、地区或发表年份。结果直接显示研究结论，可进入详情核对指标和出处。')+topLinks()+
+      '<form class="k-filters" role="search"><label>检索知识与数据<input type="search" name="q" placeholder="输入关键词或数值，如 覆冰、527.9"></label><label>专题<select name="tag"><option value="">全部专题</option>'+options(selects)+'</select></label><label>地区<select name="area"><option value="">全部地区</option>'+options(groupNames.map(g=>[g,g]))+'</select></label><label>发表年份<select name="year"><option value="">全部年份</option>'+options(years.map(y=>[y,y]))+'</select></label></form><div class="k-results" aria-live="polite"></div><div class="h-entrylist"></div><div class="k-pages"></div></div>';
+    const form=mount.querySelector('form'),out=mount.querySelector('.h-entrylist'),status=mount.querySelector('.k-results'),pages=mount.querySelector('.k-pages');
+    let page=0;const size=12;
+    if(topicMap.has(pre))form.elements.tag.value=pre;
     function show(){
-      const q=state.q.toLowerCase().trim();
-      const selected=archive.items.filter(s=>(!state.tag||s.tags.includes(state.tag))&&(!state.region||s.regions.includes(state.region))&&(!state.year||s.date.startsWith(state.year))&&(!q||[s.title,s.note,s.kind,...s.regions,...s.tags.map(id=>topicById[id].title)].join(' ').toLowerCase().includes(q)));
-      const size=12,totalPages=Math.ceil(selected.length/size);
-      state.page=Math.max(0,Math.min(state.page,totalPages-1));
-      const rows=selected.slice(state.page*size,state.page*size+size);
-      results.textContent='共 '+selected.length+' 篇'+(rows.length?' · 按发表日期从近到远排列':'');
-      list.innerHTML=rows.length?rows.map(s=>'<article class="k-source"><time datetime="'+s.date+'">'+s.date+'</time><div><h2>'+original(s)+'</h2>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'<small>'+esc([s.kind,...s.regions,...s.tags.map(t=>topicById[t].title)].filter(Boolean).join(' · '))+'</small></div></article>').join(''):'<p class="k-empty">没有符合当前条件的篇目。可放宽年份、地区或关键词。</p>';
-      pages.innerHTML=totalPages>1?'<button type="button" data-dir="-1"'+(state.page===0?' disabled':'')+'>上一页</button><span>第 '+(state.page+1)+' / '+totalPages+' 页</span><button type="button" data-dir="1"'+(state.page+1===totalPages?' disabled':'')+'>下一页</button>':'';
+      const {q,tag,area,year}=form.elements;
+      const selected=entries.filter(s=>(!tag.value||s.topics.has(tag.value))&&(!area.value||s.areas.has(area.value))&&(!year.value||s.date.startsWith(year.value))&&match(s.search,q.value));
+      const count=Math.ceil(selected.length/size);
+      page=Math.max(0,Math.min(page,count-1));
+      status.textContent='共 '+selected.length+' 条'+(selected.length?' · 按发表日期从近到远排列':'');
+      out.innerHTML=selected.length?selected.slice(page*size,(page+1)*size).map(card).join(''):'<p class="k-empty">没有匹配的条目。可缩短关键词或放宽地区、年份。</p>';
+      pages.innerHTML=count>1?'<button type="button" data-dir="-1"'+(page===0?' disabled':'')+'>上一页</button><span>第 '+(page+1)+' / '+count+' 页</span><button type="button" data-dir="1"'+(page>=count-1?' disabled':'')+'>下一页</button>':'';
     }
     form.addEventListener('submit',e=>e.preventDefault());
-    form.addEventListener('input',e=>{state[e.target.name]=e.target.value;state.page=0;show();});
-    pages.addEventListener('click',e=>{const b=e.target.closest('button');if(b){state.page+=Number(b.dataset.dir);show();results.scrollIntoView({block:'start'});}});
+    form.addEventListener('input',()=>{page=0;show();});
+    pages.addEventListener('click',e=>{const btn=e.target.closest('[data-dir]');if(btn){page+=Number(btn.dataset.dir);show();status.scrollIntoView({block:'start'});}});
     show();
   }
-  window.LabKnowledge={render(mount,id=''){
-    observers.splice(0).forEach(observer=>observer.disconnect());
-    if(topicById[id])topicPage(mount,topicById[id]);
-    else if(id==='regions'||/^region-[0-4]$/.test(id))regions(mount,id==='regions'?undefined:Number(id.slice(7)));
-    else if(id==='sources'||id.startsWith('sources-'))catalogue(mount,id.slice(8));
+  function metricTable(items,withLink=true){
+    return '<div class="k-tablewrap"><table class="h-table h-metrics"><thead><tr>'+['指标','地区或对象','数值','单位','样本期','统计口径',...(withLink?['资料']:[])].map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+items.map(r=>'<tr><th scope="row">'+escape(r.indicator)+'</th><td>'+escape(r.place)+'</td><td class="h-numeric">'+escape(r.value)+'</td><td>'+escape(r.unit)+'</td><td>'+escape(r.period)+'</td><td>'+escape(r.note)+'</td>'+(withLink?'<td>'+cite(r.n)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+  }
+  function download(items){
+    const lines=[['专题','指标','地区或对象','数值','单位','样本期','口径','来源标题','来源发布日期','来源网址'],...items.map(r=>{
+      const s=byNumber.get(r.n);return [topicMap.get(r.tag).title,r.indicator,r.place,r.value,r.unit,r.period,r.note,s.title,s.date,s.url];
+    })];
+    const csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+    const a=document.createElement('a');a.href=url;a.download='供需分析知识-指标数据.csv';document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function dataPage(mount,pre){
+    mount.innerHTML='<div class="labk">'+crumbs('指标数据表')+header('指标数据表','同一指标按地区、时段或情景逐行列示。可按关键词或专题筛选，导出的表格保留数值、单位、统计口径和来源网址。')+topLinks()+
+      '<form class="k-filters h-datafilters" role="search"><label>查指标或地区<input type="search" name="q" placeholder="例如 广东 受电、2026年2月、绿电"></label><label>专题<select name="tag"><option value="">全部专题</option>'+options(selects)+'</select></label><button type="button" class="h-more">导出当前数据 CSV</button></form><div class="k-results" aria-live="polite"></div><div class="h-datalist"></div></div>';
+    const form=mount.querySelector('form'),out=mount.querySelector('.h-datalist'),status=mount.querySelector('.k-results'),button=form.querySelector('button');
+    let selected=[];
+    if(topicMap.has(pre))form.elements.tag.value=pre;
+    function show(){
+      const {q,tag}=form.elements;
+      selected=numbers.filter(r=>(!tag.value||tag.value===r.tag)&&match(clean([r.indicator,r.unit,r.note,r.place,r.period,r.value,topicMap.get(r.tag).title,byNumber.get(r.n).title].join(' ')),q.value));
+      button.disabled=!selected.length;status.textContent='共 '+selected.length+' 条指标值';
+      out.innerHTML=selected.length?metricTable(selected):'<p>没有匹配的指标，可放宽关键词或改选专题。</p>';
+    }
+    form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',show);button.addEventListener('click',()=>download(selected));show();
+  }
+  window.LabKnowledge={render(mount,route=''){
+    if(topicMap.has(route)) topicPage(mount,topicMap.get(route));
+    else if(route==='regions') regions(mount);
+    else if(/^region-[0-4]$/.test(route)) regions(mount,Number(route.slice(7)));
+    else if(route==='sources'||route.startsWith('sources-')) catalogue(mount,route.slice(8));
+    else if(route==='data'||route.startsWith('data-')) dataPage(mount,route.slice(5));
+    else if(route.startsWith('case-')&&byKey.has(route.slice(5))) detail(mount,byKey.get(route.slice(5)));
     else home(mount);
   }};
 })();
