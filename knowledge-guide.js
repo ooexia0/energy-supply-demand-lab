@@ -1491,6 +1491,12 @@ window.LabHandbook = {
     "https://www.nxepta.com/attached/file/20251124/20251124012137638.pdf"
    ]
   ],
+  "118": [
+   [
+    "EM探索 · 广州点位的气象数据获取与换算",
+    "https://mp.weixin.qq.com/s?__biz=MzkxMDE5NjU4OQ%3D%3D&mid=2247483952&idx=1&sn=635166724eb6bc187c5af5e9873d00be"
+   ]
+  ],
   "182": [
    [
     "国家发展改革委、国家能源局 · 发改价格〔2025〕136号",
