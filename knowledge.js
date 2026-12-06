@@ -13,6 +13,14 @@
     const sources=[...new Set(terms.map(sourceFor).filter(Boolean))];
     return '<ul class="k-links">'+sources.map(s=>'<li>'+original(s)+'<small>'+esc(s.date)+'</small></li>').join('')+'</ul>';
   }
+  function applicationTable(table){
+    if(!table)return '';
+    return '<section class="k-article k-application"><h2>'+esc(table.title)+'</h2><div class="k-tablewrap"><table><thead><tr>'+table.columns.map(label=>'<th scope="col">'+esc(label)+'</th>').join('')+'</tr></thead><tbody>'+table.rows.map(([signal,data,method,term])=>{
+      const source=sourceFor(term);
+      const link=source?'<a class="k-original" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(source.title)+'">查看原文 ↗</a>':'';
+      return '<tr><th scope="row">'+esc(signal)+'</th><td>'+esc(data)+'</td><td>'+esc(method)+link+'</td></tr>';
+    }).join('')+'</tbody></table></div></section>';
+  }
   function figure(chart){
     return '<figure class="k-figure"><figcaption><strong>'+esc(chart.title)+'</strong><span>'+esc(chart.credit||'教学算例')+' · '+esc(chart.unit)+'</span></figcaption><canvas height="245" role="img" aria-label="'+esc(chart.title)+'，具体数值见下方数据表"></canvas><div class="k-legend">'+chart.series.map(([name],i)=>'<span><i style="background:'+colors[i]+'"></i>'+esc(name)+'</span>').join('')+'</div><p>'+esc(chart.note)+'</p>'+(chart.source?sourceStrip([chart.source]):'')+'<details><summary>查看图表数值</summary><div class="k-tablewrap"><table><thead><tr><th scope="col">观测点</th>'+chart.series.map(([n])=>'<th scope="col">'+esc(n)+'</th>').join('')+'</tr></thead><tbody>'+chart.labels.map((l,i)=>'<tr><th scope="row">'+esc(l)+'</th>'+chart.series.map(([,v])=>'<td>'+v[i]+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details></figure>';
   }
@@ -38,7 +46,7 @@
         const yy=y(value);ctx.strokeStyle='#dce5dd';ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(w-R,yy);ctx.stroke();ctx.fillText(String(+value.toFixed(2)),L-6,yy+4);
       }
       ctx.textAlign='center';
-      c.labels.forEach((l,i)=>{if(w<550&&c.labels.length>4&&i%2===1&&i!==c.labels.length-1)return;ctx.fillText(l.replace('元/吨',''),x(i),B+20,Math.max(37,(w-L-R)/c.labels.length+7));});
+      c.labels.forEach((l,i)=>{if(c.kind!=='bar'&&w<550&&c.labels.length>4&&i%2===1&&i!==c.labels.length-1)return;ctx.fillText(l.replace('元/吨',''),x(i),B+20,Math.max(37,(w-L-R)/c.labels.length+7));});
       c.series.forEach(([,vals],j)=>{
         if(c.kind==='bar'){
           const bw=Math.min(62,(w-L-R)/c.labels.length*.54);
@@ -61,7 +69,7 @@
   }
   function topicPage(mount,t){
     const charts=[t.chart,caseFigures[t.id]].filter(Boolean);
-    mount.innerHTML='<article class="labk">'+shortNav()+'<span>'+esc(t.title)+'</span></nav><header class="k-lead"><span>分析专题</span><h1>'+esc(t.title)+'</h1><h2>'+esc(t.question)+'</h2><p>'+esc(t.lead)+'</p></header><div class="k-detailgrid"><div><section class="k-article"><h2>原文中的观察</h2><p>'+esc(t.caseText)+'</p></section>'+charts.map(figure).join('')+'<section class="k-article"><h2>实验室分析步骤</h2><ol class="k-steps">'+t.steps.map(([label,body])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(body)+'</p></li>').join('')+'</ol></section></div><aside><section class="k-note"><h2>需要的数据</h2><p>'+esc(t.data)+'</p><a href="#resources/observations">查平台数据 →</a></section><section class="k-note"><h2>口径核查</h2><p>'+esc(t.check)+'</p></section><section class="k-note"><h2>五省区怎么用</h2><p>'+esc(t.apply)+'</p></section></aside></div><section class="k-article"><h2>原文依据</h2>'+sourceStrip(t.sources)+internal('sources-'+t.id,'检索本专题全部篇目 →')+'</section><nav class="k-provs" aria-label="其他专题">'+topics.filter(x=>x!==t).map(x=>internal(x.id,x.title)).join('')+'</nav></article>';
+    mount.innerHTML='<article class="labk">'+shortNav()+'<span>'+esc(t.title)+'</span></nav><header class="k-lead"><span>分析专题</span><h1>'+esc(t.title)+'</h1><h2>'+esc(t.question)+'</h2><p>'+esc(t.lead)+'</p></header><div class="k-detailgrid"><div><section class="k-article"><h2>原文中的观察</h2><p>'+esc(t.caseText)+'</p></section>'+charts.map(figure).join('')+applicationTable(t.applicationTable)+'<section class="k-article"><h2>实验室分析步骤</h2><ol class="k-steps">'+t.steps.map(([label,body])=>'<li><strong>'+esc(label)+'</strong><p>'+esc(body)+'</p></li>').join('')+'</ol></section></div><aside><section class="k-note"><h2>需要的数据</h2><p>'+esc(t.data)+'</p><a href="#resources/observations">查平台数据 →</a></section><section class="k-note"><h2>口径核查</h2><p>'+esc(t.check)+'</p></section><section class="k-note"><h2>五省区怎么用</h2><p>'+esc(t.apply)+'</p></section></aside></div><section class="k-article"><h2>原文依据</h2>'+sourceStrip(t.sources)+internal('sources-'+t.id,'检索本专题全部篇目 →')+'</section><nav class="k-provs" aria-label="其他专题">'+topics.filter(x=>x!==t).map(x=>internal(x.id,x.title)).join('')+'</nav></article>';
     mount.querySelectorAll('canvas').forEach((canvas,i)=>paintGraph(canvas,charts[i]));
   }
   function regions(mount,i){
@@ -78,12 +86,12 @@
     const form=mount.querySelector('form'),list=mount.querySelector('.k-sourcelist'),results=mount.querySelector('.k-results'),pages=mount.querySelector('.k-pages');
     function show(){
       const q=state.q.toLowerCase().trim();
-      const selected=archive.items.filter(s=>(!state.tag||s.tags.includes(state.tag))&&(!state.region||s.regions.includes(state.region))&&(!state.year||s.date.startsWith(state.year))&&(!q||[s.title,s.note,...s.regions,...s.tags.map(id=>topicById[id].title)].join(' ').toLowerCase().includes(q)));
+      const selected=archive.items.filter(s=>(!state.tag||s.tags.includes(state.tag))&&(!state.region||s.regions.includes(state.region))&&(!state.year||s.date.startsWith(state.year))&&(!q||[s.title,s.note,s.kind,...s.regions,...s.tags.map(id=>topicById[id].title)].join(' ').toLowerCase().includes(q)));
       const size=12,totalPages=Math.ceil(selected.length/size);
       state.page=Math.max(0,Math.min(state.page,totalPages-1));
       const rows=selected.slice(state.page*size,state.page*size+size);
       results.textContent='共 '+selected.length+' 篇'+(rows.length?' · 按发表日期从近到远排列':'');
-      list.innerHTML=rows.length?rows.map(s=>'<article class="k-source"><time datetime="'+s.date+'">'+s.date+'</time><div><h2>'+original(s)+'</h2>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'<small>'+esc([...s.regions,...s.tags.map(t=>topicById[t].title)].join(' · '))+'</small></div></article>').join(''):'<p class="k-empty">没有符合当前条件的篇目。可放宽年份、地区或关键词。</p>';
+      list.innerHTML=rows.length?rows.map(s=>'<article class="k-source"><time datetime="'+s.date+'">'+s.date+'</time><div><h2>'+original(s)+'</h2>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+'<small>'+esc([s.kind,...s.regions,...s.tags.map(t=>topicById[t].title)].filter(Boolean).join(' · '))+'</small></div></article>').join(''):'<p class="k-empty">没有符合当前条件的篇目。可放宽年份、地区或关键词。</p>';
       pages.innerHTML=totalPages>1?'<button type="button" data-dir="-1"'+(state.page===0?' disabled':'')+'>上一页</button><span>第 '+(state.page+1)+' / '+totalPages+' 页</span><button type="button" data-dir="1"'+(state.page+1===totalPages?' disabled':'')+'>下一页</button>':'';
     }
     form.addEventListener('submit',e=>e.preventDefault());

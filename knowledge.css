@@ -52,6 +52,11 @@
 .k-tablewrap { overflow-x:auto; }
 .k-tablewrap table { width:100%; border-collapse:collapse; margin:7px 0; text-align:left; }
 .k-tablewrap th,.k-tablewrap td { border-bottom:1px solid var(--k-line); padding:4px 6px; }
+.k-application table { font-size:14px; line-height:1.65; }
+.k-application th,.k-application td { padding:10px 8px; vertical-align:top; }
+.k-application tbody th { width:20%; }
+.k-application tbody td:first-of-type { width:25%; }
+.k-application .k-original { display:block; margin-top:4px; }
 .k-steps { padding-left:23px; } .k-steps li { padding-left:4px; margin-bottom:12px; } .k-steps li::marker { color:var(--k-green); font-weight:bold; }
 .k-steps p { margin-top:2px; font-size:15px; }
 .k-links { list-style:none; margin:6px 0 12px; padding:0; }
