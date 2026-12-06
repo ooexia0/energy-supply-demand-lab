@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from shutil import copytree
+from package_series import package_series
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
@@ -47,3 +48,4 @@ if __name__ == "__main__":
     (policy_site / "index.js").write_text("window.LabPolicyTexts=" + bundle + ";\n", encoding="utf-8")
     (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
     copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
+    package_series(ROOT / "data" / "lab-series", SITE / "assets" / "lab-series")

@@ -166,7 +166,9 @@
 
   function projectCatalog() {
     const entries = libraries().filter(csvPath);
-    if (!entries.length) return "";
+    const monitoring = '<article class="lr-card"><div class="lr-kicker">全国及南方五省区 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
+      '<p class="lr-intro">查询一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象数据。</p>'+
+      '<div class="lr-dataset-refs"><a href="#resources/observations">查询历史数据 →</a></div></article>';
     const cards = entries.map(entry => {
       const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
       const view = catalogLink("#resources/"+encodeURIComponent(entry.id),"查看数据表 →",true);
@@ -175,7 +177,7 @@
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
         '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
     }).join("");
-    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+cards+'</div></section>';
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+monitoring+cards+'</div></section>';
   }
 
   function observationsTable(rows) {
@@ -332,6 +334,7 @@
   function render(container, focus) {
     const tabs = [["data", "数据目录"], ["models", "模型与工具"], ["products", "成果样例"]];
     let tab = tabs.some(([key]) => key === focus) ? focus : "data";
+    let showMonitoring = focus === "observations";
     let dataset = libraries().find(entry=>entry.id===focus && csvPath(entry));
     let topic = observationThemes[0][0];
     const groups = observationCatalog();
@@ -346,6 +349,7 @@
       nav.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tab === tab)));
       if (tab === "products") content.innerHTML = reportView(sample);
       else if (tab === "models") content.innerHTML = assetsView();
+      else if (showMonitoring) window.LabSeriesBrowser.render(content, parseCSV);
       else if (dataset) {
         content.innerHTML=datasetView(dataset);
         previewCSV(content.querySelector("[data-csv-host]"),dataset);
@@ -363,6 +367,7 @@
       else if (button.dataset.tab) {
         tab = button.dataset.tab;
         dataset = undefined;
+        showMonitoring = false;
         history.replaceState(history.state,"","#resources/"+tab);
       }
       else if (button.hasAttribute("data-sample")) {
