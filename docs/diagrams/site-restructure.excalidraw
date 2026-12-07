@@ -1,0 +1,3679 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "https://proma.cool",
+ "elements": [
+  {
+   "id": "frame-home",
+   "type": "frame",
+   "x": 0,
+   "y": 860,
+   "width": 1640,
+   "height": 900,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1245315470,
+   "version": 1,
+   "versionNonce": 1711312495,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "name": "② 首页重排：首屏保留地图与价格，加入今日动态；合成算例移出首页"
+  },
+  {
+   "id": "frame-ia",
+   "type": "frame",
+   "x": 0,
+   "y": 0,
+   "width": 1640,
+   "height": 800,
+   "angle": 0,
+   "strokeColor": "#bbbbbb",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 695425565,
+   "version": 1,
+   "versionNonce": 2035525363,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "name": "① 栏目重组：从按资料类型并列，改为按研究顺序组织（9 → 6）"
+  },
+  {
+   "id": "ia-old-label",
+   "type": "rectangle",
+   "x": 40,
+   "y": 90,
+   "width": 110,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 323946140,
+   "version": 1,
+   "versionNonce": 847877000,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "ia-old-label-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "ia-old-label-t",
+   "type": "text",
+   "x": 50,
+   "y": 112.75,
+   "width": 90,
+   "height": 58.5,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1397871145,
+   "version": 1,
+   "versionNonce": 103694313,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "现状\n9 个栏目\n并列",
+   "originalText": "现状\n9 个栏目\n并列",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "ia-old-label",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "ia-new-label",
+   "type": "rectangle",
+   "x": 40,
+   "y": 400,
+   "width": 110,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#0f4a43",
+   "backgroundColor": "#0f4a43",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 155555738,
+   "version": 1,
+   "versionNonce": 1763673107,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "ia-new-label-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "ia-new-label-t",
+   "type": "text",
+   "x": 50,
+   "y": 445.75,
+   "width": 90,
+   "height": 58.5,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1150797846,
+   "version": 1,
+   "versionNonce": 202142729,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "目标\n6 个栏目\n按研究环节",
+   "originalText": "目标\n6 个栏目\n按研究环节",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "ia-new-label",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-home",
+   "type": "rectangle",
+   "x": 170,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 785310973,
+   "version": 1,
+   "versionNonce": 1251527727,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-home-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-home-new-home"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-home-t",
+   "type": "text",
+   "x": 180,
+   "y": 116.65,
+   "width": 126,
+   "height": 50.7,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 124551739,
+   "version": 1,
+   "versionNonce": 1953574603,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "研究总览\n地图 · 价格\n合成算例",
+   "originalText": "研究总览\n地图 · 价格\n合成算例",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-home",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-hot",
+   "type": "rectangle",
+   "x": 330,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1089709947,
+   "version": 1,
+   "versionNonce": 461060839,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-hot-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-hot-new-hot"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-hot-t",
+   "type": "text",
+   "x": 340,
+   "y": 125.1,
+   "width": 126,
+   "height": 33.800000000000004,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 80521325,
+   "version": 1,
+   "versionNonce": 184570286,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "热点研判\n专题 · 每日动态",
+   "originalText": "热点研判\n专题 · 每日动态",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-hot",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-energy",
+   "type": "rectangle",
+   "x": 490,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 931247022,
+   "version": 1,
+   "versionNonce": 898017870,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-energy-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-energy-new-data"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-energy-t",
+   "type": "text",
+   "x": 500,
+   "y": 125.1,
+   "width": 126,
+   "height": 33.800000000000004,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 150013384,
+   "version": 1,
+   "versionNonce": 516819859,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "能源监测\n42 组燃料量价",
+   "originalText": "能源监测\n42 组燃料量价",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-energy",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-load",
+   "type": "rectangle",
+   "x": 650,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 194804717,
+   "version": 1,
+   "versionNonce": 1183364968,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-load-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-load-new-data"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-load-t",
+   "type": "text",
+   "x": 660,
+   "y": 125.1,
+   "width": 126,
+   "height": 33.800000000000004,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 911648020,
+   "version": 1,
+   "versionNonce": 126938844,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "负荷曲线\n3 个国际运营商",
+   "originalText": "负荷曲线\n3 个国际运营商",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-load",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-policy",
+   "type": "rectangle",
+   "x": 810,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1775651416,
+   "version": 1,
+   "versionNonce": 1214302568,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-policy-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-policy-new-policy"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-policy-t",
+   "type": "text",
+   "x": 820,
+   "y": 116.65,
+   "width": 126,
+   "height": 50.7,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 265862674,
+   "version": 1,
+   "versionNonce": 2034632751,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "国家政策\n106 份\n80 份无研究要点",
+   "originalText": "国家政策\n106 份\n80 份无研究要点",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-policy",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-know",
+   "type": "rectangle",
+   "x": 970,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 479402029,
+   "version": 1,
+   "versionNonce": 1354258845,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-know-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-know-new-research"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-know-t",
+   "type": "text",
+   "x": 980,
+   "y": 116.65,
+   "width": 126,
+   "height": 50.7,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1347402587,
+   "version": 1,
+   "versionNonce": 1251976313,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "供需分析知识\n250 篇资料\n388 个数值",
+   "originalText": "供需分析知识\n250 篇资料\n388 个数值",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-know",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-frame",
+   "type": "rectangle",
+   "x": 1130,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2035189461,
+   "version": 1,
+   "versionNonce": 132847737,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-frame-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-frame-new-research"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-frame-t",
+   "type": "text",
+   "x": 1140,
+   "y": 125.1,
+   "width": 126,
+   "height": 33.800000000000004,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1239319144,
+   "version": 1,
+   "versionNonce": 1257440635,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "研究框架\n19 个方向说明",
+   "originalText": "研究框架\n19 个方向说明",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-frame",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-model",
+   "type": "rectangle",
+   "x": 1290,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 851864843,
+   "version": 1,
+   "versionNonce": 106492239,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-model-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-model-new-tools"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-model-t",
+   "type": "text",
+   "x": 1300,
+   "y": 125.1,
+   "width": 126,
+   "height": 33.800000000000004,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 2096491879,
+   "version": 1,
+   "versionNonce": 474769609,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "模型推演\n3 个合成算例",
+   "originalText": "模型推演\n3 个合成算例",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-model",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "old-res",
+   "type": "rectangle",
+   "x": 1450,
+   "y": 90,
+   "width": 146,
+   "height": 104,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 100035545,
+   "version": 1,
+   "versionNonce": 1195428768,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "old-res-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-data"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-research"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-tools"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "old-res-t",
+   "type": "text",
+   "x": 1460,
+   "y": 108.19999999999999,
+   "width": 126,
+   "height": 67.60000000000001,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1843546982,
+   "version": 1,
+   "versionNonce": 285990743,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "成果与资源\n数据目录 · 模型清单\n简报样例 · Wind\n180 指标在第三层",
+   "originalText": "成果与资源\n数据目录 · 模型清单\n简报样例 · Wind\n180 指标在第三层",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "old-res",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-home",
+   "type": "rectangle",
+   "x": 170,
+   "y": 400,
+   "width": 214,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 621931212,
+   "version": 1,
+   "versionNonce": 900094242,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-home-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-home-new-home"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-home-t",
+   "type": "text",
+   "x": 180,
+   "y": 429.5,
+   "width": 194,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 309785427,
+   "version": 1,
+   "versionNonce": 1161114103,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "总览\n\n首屏保留地图与价格\n新增今日动态条\n政策更新 · 工具入口",
+   "originalText": "总览\n\n首屏保留地图与价格\n新增今日动态条\n政策更新 · 工具入口",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-home",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-hot",
+   "type": "rectangle",
+   "x": 400,
+   "y": 400,
+   "width": 214,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 252956897,
+   "version": 1,
+   "versionNonce": 1226027821,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-hot-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-hot-new-hot"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-hot-t",
+   "type": "text",
+   "x": 410,
+   "y": 429.5,
+   "width": 194,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 662459677,
+   "version": 1,
+   "versionNonce": 1203143341,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "热点研判\n\n专题研判\n每日动态\n（AI 起草、核对后发布）",
+   "originalText": "热点研判\n\n专题研判\n每日动态\n（AI 起草、核对后发布）",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-hot",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-data",
+   "type": "rectangle",
+   "x": 630,
+   "y": 400,
+   "width": 260,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1752618008,
+   "version": 1,
+   "versionNonce": 1464589643,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-data-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-energy-new-data"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-load-new-data"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-data"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-data-t",
+   "type": "text",
+   "x": 640,
+   "y": 429.5,
+   "width": 240,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 388106950,
+   "version": 1,
+   "versionNonce": 221310450,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "数据\n\n燃料与价格 · 分省发电\n负荷曲线 · 历史序列（Wind）\n数据目录 · 统一检索 · 下载",
+   "originalText": "数据\n\n燃料与价格 · 分省发电\n负荷曲线 · 历史序列（Wind）\n数据目录 · 统一检索 · 下载",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-data",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-policy",
+   "type": "rectangle",
+   "x": 906,
+   "y": 400,
+   "width": 200,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1248976841,
+   "version": 1,
+   "versionNonce": 1226652085,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-policy-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-policy-new-policy"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-policy-t",
+   "type": "text",
+   "x": 916,
+   "y": 429.5,
+   "width": 180,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1372056228,
+   "version": 1,
+   "versionNonce": 403449955,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "政策\n\n研究要点优先\n全文与附件\n要点 AI 初稿进入待审",
+   "originalText": "政策\n\n研究要点优先\n全文与附件\n要点 AI 初稿进入待审",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-policy",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-research",
+   "type": "rectangle",
+   "x": 1122,
+   "y": 400,
+   "width": 260,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 799717634,
+   "version": 1,
+   "versionNonce": 209230570,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-research-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-know-new-research"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-frame-new-research"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-research"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-research-t",
+   "type": "text",
+   "x": 1132,
+   "y": 429.5,
+   "width": 240,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1176272277,
+   "version": 1,
+   "versionNonce": 1529246226,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "研究\n\n研究专题 10 个 · 五省区\n方法与前沿（原研究框架）\n资料与数值库 · 成果样例",
+   "originalText": "研究\n\n研究专题 10 个 · 五省区\n方法与前沿（原研究框架）\n资料与数值库 · 成果样例",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-research",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "new-tools",
+   "type": "rectangle",
+   "x": 1398,
+   "y": 400,
+   "width": 200,
+   "height": 150,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 134838300,
+   "version": 1,
+   "versionNonce": 1211971682,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "new-tools-t"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-model-new-tools"
+    },
+    {
+     "type": "arrow",
+     "id": "map-old-res-new-tools"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "new-tools-t",
+   "type": "text",
+   "x": 1408,
+   "y": 429.5,
+   "width": 180,
+   "height": 91.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 127992539,
+   "version": 1,
+   "versionNonce": 1329312985,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "工具\n\n燃料成本测算（实测）\n行业用电 · 需求预测\n保供校核（合成，标注）",
+   "originalText": "工具\n\n燃料成本测算（实测）\n行业用电 · 需求预测\n保供校核（合成，标注）",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "new-tools",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "ribbon-0",
+   "type": "rectangle",
+   "x": 170,
+   "y": 562,
+   "width": 444,
+   "height": 30,
+   "angle": 0,
+   "strokeColor": "#0f4a43",
+   "backgroundColor": "#0f4a43",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 442292976,
+   "version": 1,
+   "versionNonce": 1066042003,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "ribbon-0-t",
+   "type": "text",
+   "x": 182,
+   "y": 567,
+   "width": 420,
+   "height": 19.5,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1461147819,
+   "version": 1,
+   "versionNonce": 1141860530,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "看形势、出研判",
+   "originalText": "看形势、出研判",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "ribbon-1",
+   "type": "rectangle",
+   "x": 630,
+   "y": 562,
+   "width": 752,
+   "height": 30,
+   "angle": 0,
+   "strokeColor": "#0f4a43",
+   "backgroundColor": "#0f4a43",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 918247488,
+   "version": 1,
+   "versionNonce": 1669086093,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "ribbon-1-t",
+   "type": "text",
+   "x": 642,
+   "y": 567,
+   "width": 728,
+   "height": 19.5,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 674625912,
+   "version": 1,
+   "versionNonce": 999872393,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "找依据：数据、政策、文献",
+   "originalText": "找依据：数据、政策、文献",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "ribbon-2",
+   "type": "rectangle",
+   "x": 1398,
+   "y": 562,
+   "width": 200,
+   "height": 30,
+   "angle": 0,
+   "strokeColor": "#0f4a43",
+   "backgroundColor": "#0f4a43",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1257484521,
+   "version": 1,
+   "versionNonce": 1983075268,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "ribbon-2-t",
+   "type": "text",
+   "x": 1410,
+   "y": 567,
+   "width": 176,
+   "height": 19.5,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 973206041,
+   "version": 1,
+   "versionNonce": 776492205,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "做测算",
+   "originalText": "做测算",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "map-old-home-new-home",
+   "type": "arrow",
+   "x": 243.0,
+   "y": 198,
+   "width": 34.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 643744727,
+   "version": 1,
+   "versionNonce": 533492028,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     34.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-home",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-home",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-hot-new-hot",
+   "type": "arrow",
+   "x": 403.0,
+   "y": 198,
+   "width": 104.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1705916948,
+   "version": 1,
+   "versionNonce": 386046158,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     104.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-hot",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-hot",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-energy-new-data",
+   "type": "arrow",
+   "x": 563.0,
+   "y": 198,
+   "width": 197.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1501079115,
+   "version": 1,
+   "versionNonce": 1674671377,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     197.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-energy",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-data",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-load-new-data",
+   "type": "arrow",
+   "x": 723.0,
+   "y": 198,
+   "width": 37.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 524193278,
+   "version": 1,
+   "versionNonce": 175782304,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     37.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-load",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-data",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-policy-new-policy",
+   "type": "arrow",
+   "x": 883.0,
+   "y": 198,
+   "width": 123.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1233565528,
+   "version": 1,
+   "versionNonce": 644780075,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     123.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-policy",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-policy",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-know-new-research",
+   "type": "arrow",
+   "x": 1043.0,
+   "y": 198,
+   "width": 209.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1127850897,
+   "version": 1,
+   "versionNonce": 1063254276,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     209.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-know",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-research",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-frame-new-research",
+   "type": "arrow",
+   "x": 1203.0,
+   "y": 198,
+   "width": 49.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1879343460,
+   "version": 1,
+   "versionNonce": 737608423,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     49.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-frame",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-research",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-model-new-tools",
+   "type": "arrow",
+   "x": 1363.0,
+   "y": 198,
+   "width": 135.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 1566471825,
+   "version": 1,
+   "versionNonce": 963864094,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     135.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-model",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-tools",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-res-new-data",
+   "type": "arrow",
+   "x": 1523.0,
+   "y": 198,
+   "width": -763.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 618341637,
+   "version": 1,
+   "versionNonce": 1307729535,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -763.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-res",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-data",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-res-new-research",
+   "type": "arrow",
+   "x": 1523.0,
+   "y": 198,
+   "width": -271.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 2104909469,
+   "version": 1,
+   "versionNonce": 157197672,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -271.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-res",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-research",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "map-old-res-new-tools",
+   "type": "arrow",
+   "x": 1523.0,
+   "y": 198,
+   "width": -25.0,
+   "height": 198,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1.5,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 2
+   },
+   "seed": 253544329,
+   "version": 1,
+   "versionNonce": 1099367391,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -25.0,
+     198
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startBinding": {
+    "elementId": "old-res",
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "new-tools",
+    "focus": 0,
+    "gap": 4
+   },
+   "startArrowhead": null,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "lg-0",
+   "type": "rectangle",
+   "x": 170,
+   "y": 630,
+   "width": 130,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 897911925,
+   "version": 1,
+   "versionNonce": 354253419,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "lg-0-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "lg-0-t",
+   "type": "text",
+   "x": 180,
+   "y": 638.55,
+   "width": 110,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1625947776,
+   "version": 1,
+   "versionNonce": 734559256,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "实时内容",
+   "originalText": "实时内容",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lg-0",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "lg-1",
+   "type": "rectangle",
+   "x": 320,
+   "y": 630,
+   "width": 130,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 326384299,
+   "version": 1,
+   "versionNonce": 2004182514,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "lg-1-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "lg-1-t",
+   "type": "text",
+   "x": 330,
+   "y": 638.55,
+   "width": 110,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1050040258,
+   "version": 1,
+   "versionNonce": 905590325,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "数据",
+   "originalText": "数据",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lg-1",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "lg-2",
+   "type": "rectangle",
+   "x": 470,
+   "y": 630,
+   "width": 130,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 84196940,
+   "version": 1,
+   "versionNonce": 2065920251,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "lg-2-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "lg-2-t",
+   "type": "text",
+   "x": 480,
+   "y": 638.55,
+   "width": 110,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1434982633,
+   "version": 1,
+   "versionNonce": 166688708,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "文献与研究",
+   "originalText": "文献与研究",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lg-2",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "lg-3",
+   "type": "rectangle",
+   "x": 620,
+   "y": 630,
+   "width": 130,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e9ecef",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1641903440,
+   "version": 1,
+   "versionNonce": 1198458558,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "lg-3-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "lg-3-t",
+   "type": "text",
+   "x": 630,
+   "y": 638.55,
+   "width": 110,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1230563834,
+   "version": 1,
+   "versionNonce": 1694566832,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "平台说明",
+   "originalText": "平台说明",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lg-3",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "lg-4",
+   "type": "rectangle",
+   "x": 770,
+   "y": 630,
+   "width": 130,
+   "height": 34,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1880074284,
+   "version": 1,
+   "versionNonce": 1757400422,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "lg-4-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "lg-4-t",
+   "type": "text",
+   "x": 780,
+   "y": 638.55,
+   "width": 110,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 673767655,
+   "version": 1,
+   "versionNonce": 730407202,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "测算工具",
+   "originalText": "测算工具",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lg-4",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "lg-dash",
+   "type": "text",
+   "x": 930,
+   "y": 637,
+   "width": 800,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1493135432,
+   "version": 1,
+   "versionNonce": 752002366,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "虚线：原“成果与资源”拆分到数据、研究、工具三处",
+   "originalText": "虚线：原“成果与资源”拆分到数据、研究、工具三处",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "ia-rules",
+   "type": "text",
+   "x": 170,
+   "y": 700,
+   "width": 1430,
+   "height": 39.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-ia",
+   "roundness": null,
+   "seed": 1276399591,
+   "version": 1,
+   "versionNonce": 1066600998,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "约束：功能一项不删；旧链接（#energy、#load、#knowledge、#experiment/…、#resources/…）全部自动跳转到新位置；\n实测数据与合成算例在每个入口标明；首页首屏仍以真实监测为主体。",
+   "originalText": "约束：功能一项不删；旧链接（#energy、#load、#knowledge、#experiment/…、#resources/…）全部自动跳转到新位置；\n实测数据与合成算例在每个入口标明；首页首屏仍以真实监测为主体。",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-top",
+   "type": "rectangle",
+   "x": 40,
+   "y": 910,
+   "width": 1100,
+   "height": 40,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 979693494,
+   "version": 1,
+   "versionNonce": 147667305,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-top-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-top-t",
+   "type": "text",
+   "x": 50,
+   "y": 920.9,
+   "width": 1080,
+   "height": 18.2,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1803817088,
+   "version": 1,
+   "versionNonce": 200995868,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "导航：总览 · 热点研判 · 数据 · 政策 · 研究 · 工具        [研究导览]",
+   "originalText": "导航：总览 · 热点研判 · 数据 · 政策 · 研究 · 工具        [研究导览]",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-top",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-head",
+   "type": "rectangle",
+   "x": 40,
+   "y": 964,
+   "width": 1100,
+   "height": 70,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#cfe3dd",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2028687212,
+   "version": 1,
+   "versionNonce": 579690177,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-head-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-head-t",
+   "type": "text",
+   "x": 50,
+   "y": 989.25,
+   "width": 1080,
+   "height": 19.5,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1018118421,
+   "version": 1,
+   "versionNonce": 1496886435,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "页头：能源电力供需研究平台 · 数据截至 12-07 07:37 · 每日更新",
+   "originalText": "页头：能源电力供需研究平台 · 数据截至 12-07 07:37 · 每日更新",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-head",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-today",
+   "type": "rectangle",
+   "x": 40,
+   "y": 1046,
+   "width": 1100,
+   "height": 46,
+   "angle": 0,
+   "strokeColor": "#b86e14",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1426256014,
+   "version": 1,
+   "versionNonce": 139586394,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-today-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-today-t",
+   "type": "text",
+   "x": 50,
+   "y": 1059.9,
+   "width": 1080,
+   "height": 18.2,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 130286598,
+   "version": 1,
+   "versionNonce": 1570152712,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "新增 · 今日动态条：12月7日 5 条｜阿曼湾三天内五艘油轮遇袭……｜正在跟踪：霍尔木兹海峡局势 →",
+   "originalText": "新增 · 今日动态条：12月7日 5 条｜阿曼湾三天内五艘油轮遇袭……｜正在跟踪：霍尔木兹海峡局势 →",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-today",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-map",
+   "type": "rectangle",
+   "x": 40,
+   "y": 1104,
+   "width": 720,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 1506442652,
+   "version": 1,
+   "versionNonce": 664876774,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-map-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-map-t",
+   "type": "text",
+   "x": 50,
+   "y": 1233.2,
+   "width": 700,
+   "height": 41.6,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1389698625,
+   "version": 1,
+   "versionNonce": 1241130074,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "中国分省能源地图（保留）\n指标 · 频率 · 统计期 · 地区联动",
+   "originalText": "中国分省能源地图（保留）\n指标 · 频率 · 统计期 · 地区联动",
+   "fontSize": 16,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-map",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-market",
+   "type": "rectangle",
+   "x": 776,
+   "y": 1104,
+   "width": 364,
+   "height": 300,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d0ebff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 2132657286,
+   "version": 1,
+   "versionNonce": 1462945690,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-market-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-market-t",
+   "type": "text",
+   "x": 786,
+   "y": 1233.2,
+   "width": 344,
+   "height": 41.6,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1765070035,
+   "version": 1,
+   "versionNonce": 957006265,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "供给与价格（保留）\n全球 / 中国 · 价格 / 供给",
+   "originalText": "供给与价格（保留）\n全球 / 中国 · 价格 / 供给",
+   "fontSize": 16,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-market",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-fold",
+   "type": "text",
+   "x": 40,
+   "y": 1412,
+   "width": 1100,
+   "height": 16.900000000000002,
+   "angle": 0,
+   "strokeColor": "#8a9a94",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 611164248,
+   "version": 1,
+   "versionNonce": 1538946474,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "—— 首屏下沿（1080p） ——",
+   "originalText": "—— 首屏下沿（1080p） ——",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-policy",
+   "type": "rectangle",
+   "x": 40,
+   "y": 1444,
+   "width": 540,
+   "height": 120,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 828480808,
+   "version": 1,
+   "versionNonce": 1904904517,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-policy-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-policy-t",
+   "type": "text",
+   "x": 50,
+   "y": 1484.5,
+   "width": 520,
+   "height": 39.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1435920784,
+   "version": 1,
+   "versionNonce": 745188127,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "政策更新\n最新 3 份 · 一句研究要点",
+   "originalText": "政策更新\n最新 3 份 · 一句研究要点",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-policy",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-hotcard",
+   "type": "rectangle",
+   "x": 600,
+   "y": 1444,
+   "width": 540,
+   "height": 120,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 48453508,
+   "version": 1,
+   "versionNonce": 2020027419,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-hotcard-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-hotcard-t",
+   "type": "text",
+   "x": 610,
+   "y": 1484.5,
+   "width": 520,
+   "height": 39.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 991483082,
+   "version": 1,
+   "versionNonce": 763353365,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "热点专题卡\n核心判断一句 · 3 个关键数字",
+   "originalText": "热点专题卡\n核心判断一句 · 3 个关键数字",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-hotcard",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-tools",
+   "type": "rectangle",
+   "x": 40,
+   "y": 1580,
+   "width": 720,
+   "height": 110,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#e5dbff",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 360881140,
+   "version": 1,
+   "versionNonce": 1311939741,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-tools-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-tools-t",
+   "type": "text",
+   "x": 50,
+   "y": 1615.5,
+   "width": 700,
+   "height": 39.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 251461309,
+   "version": 1,
+   "versionNonce": 1060197638,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "研究工具入口 × 4\n每个标注：实测数据 / 合成示例",
+   "originalText": "研究工具入口 × 4\n每个标注：实测数据 / 合成示例",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-tools",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-pick",
+   "type": "rectangle",
+   "x": 776,
+   "y": 1580,
+   "width": 364,
+   "height": 110,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "#d3f9d8",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 126603649,
+   "version": 1,
+   "versionNonce": 468597630,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-pick-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-pick-t",
+   "type": "text",
+   "x": 786,
+   "y": 1615.5,
+   "width": 344,
+   "height": 39.0,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1649767777,
+   "version": 1,
+   "versionNonce": 617255373,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "研究库精选\n一个数据观察（如粤滇价差）",
+   "originalText": "研究库精选\n一个数据观察（如粤滇价差）",
+   "fontSize": 15,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-pick",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-out-1",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 1104,
+   "width": 400,
+   "height": 90,
+   "angle": 0,
+   "strokeColor": "#c0392b",
+   "backgroundColor": "#ffe3e3",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 277756008,
+   "version": 1,
+   "versionNonce": 1585623284,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-out-1-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-out-1-t",
+   "type": "text",
+   "x": 1210,
+   "y": 1130.8,
+   "width": 380,
+   "height": 36.4,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 531748802,
+   "version": 1,
+   "versionNonce": 854478761,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "移出：午间光伏与晚峰负荷（合成算例）\n→ 工具 › 保供校核",
+   "originalText": "移出：午间光伏与晚峰负荷（合成算例）\n→ 工具 › 保供校核",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-out-1",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-out-2",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 1212,
+   "width": 400,
+   "height": 90,
+   "angle": 0,
+   "strokeColor": "#c0392b",
+   "backgroundColor": "#ffe3e3",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 839558095,
+   "version": 1,
+   "versionNonce": 1968847850,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-out-2-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-out-2-t",
+   "type": "text",
+   "x": 1210,
+   "y": 1238.8,
+   "width": 380,
+   "height": 36.4,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1871364441,
+   "version": 1,
+   "versionNonce": 1066240031,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "移出：从模型结果到研究简报\n→ 研究 › 成果样例",
+   "originalText": "移出：从模型结果到研究简报\n→ 研究 › 成果样例",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-out-2",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-out-3",
+   "type": "rectangle",
+   "x": 1200,
+   "y": 1320,
+   "width": 400,
+   "height": 84,
+   "angle": 0,
+   "strokeColor": "#b86e14",
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": {
+    "type": 3
+   },
+   "seed": 173047028,
+   "version": 1,
+   "versionNonce": 357268878,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "hm-out-3-t"
+    }
+   ],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   }
+  },
+  {
+   "id": "hm-out-3-t",
+   "type": "text",
+   "x": 1210,
+   "y": 1343.8,
+   "width": 380,
+   "height": 36.4,
+   "angle": 0,
+   "strokeColor": "#1f3b36",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 964622594,
+   "version": 1,
+   "versionNonce": 862524476,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "改写：三张“重点研究场景”卡\n→ 并入工具入口，标明数据来源",
+   "originalText": "改写：三张“重点研究场景”卡\n→ 并入工具入口，标明数据来源",
+   "fontSize": 14,
+   "fontFamily": 2,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "hm-out-3",
+   "lineHeight": 1.3
+  },
+  {
+   "id": "hm-legend",
+   "type": "text",
+   "x": 1200,
+   "y": 1444,
+   "width": 400,
+   "height": 50.7,
+   "angle": 0,
+   "strokeColor": "#5b7a72",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": "frame-home",
+   "roundness": null,
+   "seed": 1179913225,
+   "version": 1,
+   "versionNonce": 596654992,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796656000000,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "owner": "proma"
+   },
+   "text": "黄框：新增或改写\n红色虚线：移出首页（功能保留在新位置）\n蓝框：保留不变",
+   "originalText": "黄框：新增或改写\n红色虚线：移出首页（功能保留在新位置）\n蓝框：保留不变",
+   "fontSize": 13,
+   "fontFamily": 2,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.3
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": 20
+ },
+ "files": {}
+}
