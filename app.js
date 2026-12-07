@@ -86,7 +86,7 @@
     const hash=(location.hash||'#overview').slice(1);
     if(hash==='main-content'){main.focus();return;}
     let [page,focus]=hash.split('/');
-    if(!['overview','research','experiment','resources','policy','energy','knowledge','load'].includes(page)) page='overview';
+    if(!['overview','hotspot','research','experiment','resources','policy','energy','knowledge','load'].includes(page)) page='overview';
     if(page==='experiment'&&!cards.some(c=>c.id===focus))focus='security';
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
@@ -101,13 +101,14 @@
         window.LabIntel.render(mount,page,id);
       }
       if(page==='load') window.PublicLoad.render(mount,focus);
+      if(page==='hotspot') window.LabHotspot.render(mount,focus);
       if(page==='research') window.LabResearch.render(mount,focus);
       if(page==='resources') window.LabResources.render(mount,focus);
       if(page==='knowledge') window.LabKnowledge.render(mount,focus);
       if(page==='experiment'&&focus==='security') window.LabScenario.render(mount);
       if(page==='experiment'&&focus!=='security') window.LabMethods.render(mount,focus);
     }
-    document.title=({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源','knowledge':'供需分析知识','load':'国际负荷曲线'}[page])+' · 能源电力供需研究平台';
+    document.title=(page==='hotspot'?window.LabHotspot.title(focus):({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源','knowledge':'供需分析知识','load':'国际负荷曲线'}[page]))+' · 能源电力供需研究平台';
     if(lastRoute){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
     lastRoute='#'+hash;
   }

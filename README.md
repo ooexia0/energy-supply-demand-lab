@@ -23,6 +23,17 @@ python scripts/package_site.py
 
 政策全文和附件跟随政策目录同步。正文保留官方段落，通知与正式附件分别展示，可在文件旁核对原始出处。全文索引位于 `data/policy-text/index.json`，已保存的官方附件位于 `assets/policies/`。更新时使用 Python 的 beautifulsoup4、Poppler 的 pdftotext 和 antiword。运行打包命令后可打开 `_site/index.html` 阅读打包版本。
 
+## 热点研判与每日动态
+
+导航栏“热点研判”汇集专题研判和每日动态。专题内容保存在 `data/hotspots.json`，包括核心判断、传导链条、局势脉络、图表配置、情景测算参数和参考资料。正文用 `[来源id]` 标注出处，构建脚本会检查每个引用都能在参考资料中找到，单段不超过 330 字。图表直接读取平台历史观测（`lab:指标代码`）或监测序列（`intel:序列id`），数据更新后图表随之更新。
+
+每日动态分两步产生，草稿不会直接上线：
+
+1. **起草**：每天 07:37 的工作流运行 `scripts/daily_digest.py`。脚本从公开新闻源和 EIA 收集近 36 小时的报道，尽量还原原始链接并摘取正文，再调用 DeepSeek 按 `docs/writing-style.md` 的规范起草，结果写入 `data/review/digest/日期.json`，状态为 `pending`。未配置密钥时脚本自动跳过，失败也不会影响数据刷新和发布。
+2. **复核与发布**：复核人逐条核对原文，修改措辞、替换聚合链接，将状态改为 `approved`，然后运行 `python scripts/publish_digest.py data/review/digest/日期.json` 和 `python scripts/build_snapshot.py`，提交后由工作流发布。不需要的条目可加 `"drop": true`。
+
+密钥配置：在仓库 Settings → Secrets and variables → Actions 中新增 Secret `DEEPSEEK_API_KEY`。模型默认 `deepseek-flash`，如需更换可新增 Variable `DEEPSEEK_MODEL`。密钥只存在 GitHub Secrets 中，不写入仓库，也不会出现在网页里。手动运行 Energy observatory 工作流时勾选 `digest` 可立即生成当天草稿。
+
 ## 国际负荷曲线
 
 提供 2025 年大不列颠 NESO（30 分钟）、美国 BPA 平衡区（5 分钟）与澳大利亚 NSW1（5 分钟）的公开历史曲线。页面按市场日选取时点，支持 UTC、峰值归一化、上周同日对照、单日 CSV 与全年 CSV 压缩包。全年样本按原始市场口径归档。公开分省发电量和国际曲线可在 Energy observatory 手动工作流中选择 map、curves 或 all 重新生成。数据生成与校验分别使用 `scripts/public_research_data.py` 和 `scripts/validate_public_research.py`。

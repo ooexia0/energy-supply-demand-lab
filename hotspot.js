@@ -1,0 +1,355 @@
+(() => {
+  'use strict';
+  const LAB = './assets/lab-series/points/';
+  const GENERATION = './assets/public-data/generation.json';
+  const COLORS = ['#0b7d70', '#c27716', '#3f6e9e', '#8a6aa8'];
+  const LNG_M3_PER_TONNE = 1380;
+  const COAL_FACTOR = 7000 / 5500;
+  const cache = new Map();
+
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const fmt = (value, digits = 1) => Number(value).toLocaleString('zh-CN', {maximumFractionDigits: digits, minimumFractionDigits: digits});
+  const fmtInt = value => Math.round(value).toLocaleString('zh-CN');
+  const pct = value => (value >= 0 ? '+' : '−') + fmt(Math.abs(value), 1) + '%';
+  const monthLabel = period => Number(period.slice(5, 7)) + '月';
+  const dayLabel = date => date.length >= 10 ? Number(date.slice(5, 7)) + '月' + Number(date.slice(8, 10)) + '日' : date;
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(field); rows.push(row); row = []; field = '';
+      } else field += c;
+    }
+    if (field || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function load(src) {
+    if (cache.has(src)) return cache.get(src);
+    let request;
+    if (src.startsWith('lab:')) {
+      request = fetch(LAB + src.slice(4) + '.csv').then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.text();
+      }).then(text => parseCSV(text.replace(/^\ufeff/, '')).slice(1)
+        .filter(row => row[0] && row[1] !== '' && Number.isFinite(Number(row[1])))
+        .map(row => ({date: row[0], value: Number(row[1])}))
+        .sort((a, b) => a.date.localeCompare(b.date)));
+    } else {
+      const id = src.slice(6);
+      const data = window.LabIntelData || {};
+      const series = [...(data.energy?.series || []), ...(data.provinces?.series || [])].find(s => s.id === id);
+      request = series ? Promise.resolve(series.points.map(p => ({date: p.period, value: p.value})))
+        : Promise.reject(new Error('Unknown series ' + id));
+    }
+    request = request.catch(error => { cache.delete(src); throw error; });
+    cache.set(src, request);
+    return request;
+  }
+
+  function monthly(points) {
+    const sums = new Map();
+    for (const {date, value} of points) {
+      const key = date.slice(0, 7);
+      const entry = sums.get(key) || [0, 0];
+      entry[0] += value; entry[1] += 1;
+      sums.set(key, entry);
+    }
+    return new Map([...sums].map(([key, [sum, n]]) => [key, sum / n]));
+  }
+
+  function refs(topic) {
+    const order = new Map((topic.sources || []).map((source, i) => [source.id, i + 1]));
+    return text => esc(text).replace(/\[([a-z0-9-]+)\]/g, (match, id) => order.has(id)
+      ? '<sup class="hs-ref"><a href="#hotspot/' + esc(topic.id) + '" data-ref="' + esc(id) + '" title="查看参考资料 ' + order.get(id) + '">' + order.get(id) + '</a></sup>' : '');
+  }
+
+  function niceTicks(min, max, count = 4) {
+    if (min === max) { min -= 1; max += 1; }
+    const raw = (max - min) / count;
+    const power = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * power).find(s => s >= raw) || raw;
+    const start = Math.floor(min / step) * step;
+    const ticks = [];
+    for (let v = start; ticks.length < 12; v += step) {
+      ticks.push(Number(v.toFixed(10)));
+      if (v >= max - 1e-9) break;
+    }
+    return ticks;
+  }
+
+  function lineChart(spec, rows) {
+    const periods = [...new Set(rows.flatMap(r => [...r.values.keys()]))].filter(p => !spec.from || p >= spec.from).sort();
+    if (periods.length < 2) return '<p class="hs-chart-empty">数据不足，暂不能绘图。</p>';
+    const W = 560, H = 252, L = 46, R = 58, T = 14, B = 30;
+    const values = rows.flatMap(r => periods.map(p => r.values.get(p)).filter(Number.isFinite));
+    const ticks = niceTicks(Math.min(...values), Math.max(...values));
+    const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+    const x = i => L + i * (W - L - R) / (periods.length - 1);
+    const y = v => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+    let out = '';
+    for (const t of ticks) out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" class="hs-grid"/><text x="' + (L - 7) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="hs-axis">' + fmt(t, t % 1 ? 1 : 0) + '</text>';
+    const every = Math.max(1, Math.ceil(periods.length / 7));
+    let shownYear = '';
+    periods.forEach((p, i) => {
+      if (i % every === 0 || i === periods.length - 1) {
+        const year = p.slice(0, 4);
+        out += '<text x="' + x(i) + '" y="' + (H - 9) + '" text-anchor="middle" class="hs-axis">' + (year !== shownYear ? year.slice(2) + '年' : '') + monthLabel(p) + '</text>';
+        shownYear = year;
+      }
+    });
+    if (spec.marker) {
+      const i = periods.indexOf(spec.marker.after);
+      if (i >= 0 && i < periods.length - 1) {
+        const mx = x(i) + (x(i + 1) - x(i)) * 0.9;
+        out += '<line x1="' + mx + '" x2="' + mx + '" y1="' + T + '" y2="' + (H - B) + '" class="hs-marker"/><text x="' + (mx + 5) + '" y="' + (T + 11) + '" class="hs-marker-label">' + esc(spec.marker.label) + '</text>';
+      }
+    }
+    if (spec.index) out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(100) + '" y2="' + y(100) + '" class="hs-base"/>';
+    const ends = [];
+    rows.forEach((row, n) => {
+      const pts = periods.map((p, i) => [i, row.values.get(p)]).filter(([, v]) => Number.isFinite(v));
+      if (!pts.length) return;
+      const color = COLORS[n % COLORS.length];
+      out += '<path d="' + pts.map(([i, v], k) => (k ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" class="hs-line"/>';
+      for (const [i, v] of pts) out += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="7" fill="transparent"><title>' + esc(row.label) + ' ' + periods[i] + '：' + fmt(v, 1) + '</title></circle>';
+      const [li, lv] = pts[pts.length - 1];
+      out += '<circle cx="' + x(li) + '" cy="' + y(lv) + '" r="3.4" fill="#fff" stroke="' + color + '" stroke-width="2"/>';
+      ends.push({x: x(li) + 7, y: y(lv) + 4, color, text: fmt(lv, lv >= 1000 ? 0 : 1)});
+    });
+    ends.sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 13) ends[k].y = ends[k - 1].y + 13;
+    for (const e of ends) out += '<text x="' + e.x + '" y="' + e.y.toFixed(1) + '" class="hs-end" fill="' + e.color + '">' + e.text + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(spec.title) + '">' + out + '</svg>';
+  }
+
+  function yoyChart(spec, row) {
+    const [prev, curr] = spec.years;
+    const months = [];
+    for (let m = 1; m <= 12; m++) {
+      const key = String(m).padStart(2, '0');
+      const a = row.values.get(prev + '-' + key), b = row.values.get(curr + '-' + key);
+      if (Number.isFinite(b)) months.push({m, a, b});
+    }
+    if (!months.length) return '<p class="hs-chart-empty">数据不足，暂不能绘图。</p>';
+    const W = 560, H = 252, L = 46, R = 10, T = 26, B = 30;
+    const ticks = niceTicks(0, Math.max(...months.flatMap(d => [d.a || 0, d.b])));
+    const y1 = ticks[ticks.length - 1];
+    const band = (W - L - R) / months.length, bar = Math.min(15, band * 0.32);
+    const y = v => T + (H - T - B) * (1 - v / y1);
+    let out = '';
+    for (const t of ticks) out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" class="hs-grid"/><text x="' + (L - 7) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="hs-axis">' + fmtInt(t) + '</text>';
+    months.forEach((d, i) => {
+      const cx = L + band * (i + 0.5);
+      if (Number.isFinite(d.a)) out += '<rect x="' + (cx - bar - 1) + '" y="' + y(d.a) + '" width="' + bar + '" height="' + (y(0) - y(d.a)) + '" rx="1.5" class="hs-bar-prev"><title>' + prev + '年' + d.m + '月：' + fmt(d.a, 1) + ' ' + esc(spec.unit) + '</title></rect>';
+      out += '<rect x="' + (cx + 1) + '" y="' + y(d.b) + '" width="' + bar + '" height="' + (y(0) - y(d.b)) + '" rx="1.5" class="hs-bar-curr"><title>' + curr + '年' + d.m + '月：' + fmt(d.b, 1) + ' ' + esc(spec.unit) + '</title></rect>';
+      if (Number.isFinite(d.a) && d.a) {
+        const change = (d.b / d.a - 1) * 100;
+        const rounded = Math.round(Math.abs(change));
+        out += '<text x="' + cx + '" y="' + (Math.min(y(d.a), y(d.b)) - 6) + '" text-anchor="middle" class="hs-yoy ' + (change < 0 ? 'down' : 'up') + '">' + (rounded === 0 ? '0%' : (change < 0 ? '−' : '+') + rounded + '%') + '</text>';
+      }
+      out += '<text x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle" class="hs-axis">' + d.m + '月</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(spec.title) + '">' + out + '</svg>';
+  }
+
+  async function drawChart(figure, spec) {
+    const host = figure.querySelector('.hs-plot');
+    try {
+      const rows = await Promise.all(spec.series.map(async s => {
+        const values = monthly(await load(s.src));
+        if (spec.index) {
+          const base = values.get(spec.index);
+          for (const [k, v] of values) values.set(k, v / base * 100);
+        }
+        return {label: s.label, values};
+      }));
+      host.innerHTML = spec.type === 'yoy' ? yoyChart(spec, rows[0]) : lineChart(spec, rows);
+    } catch (error) {
+      host.innerHTML = '<p class="hs-chart-empty">数据暂时无法读取（' + esc(error.message) + '）。打包后的网页可正常显示。</p>';
+    }
+  }
+
+  function legend(spec) {
+    if (spec.type === 'yoy') return '<span><i class="sw prev"></i>' + spec.years[0] + '年</span><span><i class="sw curr"></i>' + spec.years[1] + '年（标注为同比）</span>';
+    return spec.series.map((s, i) => '<span><i class="sw" style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(s.label) + '</span>').join('');
+  }
+
+  function chartCard(spec) {
+    const codes = spec.series.map(s => s.src.replace(/^(lab|intel):/, '')).join('、');
+    return '<figure class="hs-chart" data-chart="' + esc(spec.id) + '"><figcaption><strong>' + esc(spec.title) + '</strong><span>' + esc(spec.unit) + '</span></figcaption><div class="hs-legend">' + legend(spec) + '</div><div class="hs-plot"><div class="hs-loading">正在读取数据…</div></div><p class="hs-chart-note">' + esc(spec.note || '') + ' 数据：本平台历史观测 ' + esc(codes) + '。<a href="#resources/observations">查看原始序列</a></p></figure>';
+  }
+
+  function digestItems(items, topics) {
+    return items.map(item => {
+      const related = item.hotspot && topics.find(t => t.id === item.hotspot);
+      return '<article class="hs-news"><div class="hs-chips">' + (item.topics || []).map(t => '<span>' + esc(t) + '</span>').join('') + '</div><h3>' + esc(item.title) + '</h3><p>' + esc(item.summary) + '</p><div class="hs-news-src">' +
+        item.sources.map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.publisher) + ' · ' + esc(s.date) + ' ↗</a>').join('') +
+        (related ? '<a class="hs-news-topic" href="#hotspot/' + esc(related.id) + '">相关专题：' + esc(related.short || related.title) + ' →</a>' : '') + '</div></article>';
+    }).join('');
+  }
+
+  function digestDays(days, topics) {
+    return days.map(day => '<section class="hs-day"><header><time datetime="' + esc(day.date) + '">' + dayLabel(day.date) + '</time><span>' + esc(day.process || '') + '</span></header>' + digestItems(day.items, topics) + '</section>').join('');
+  }
+
+  function renderIndex(mount, data) {
+    const topics = data.hotspots?.topics || [];
+    const days = data.digest?.days || [];
+    const latest = days[0];
+    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态</div><h1>热点研判</h1><p>从正在发生的能源事件出发，把公开报道、平台数据和测算工具放在一起，回答供需研究中需要尽快给出判断的问题。每个专题列明依据和出处，测算参数可以自行调整。</p></div>' +
+      (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态</span><strong>' + dayLabel(latest.date) + ' · ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>查看全部动态 →</em></a>' : '') + '</header>' +
+      '<h2 class="hs-h2">专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>更新于 ' + esc(t.updated) + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
+      '<div class="hs-h2row"><h2 class="hs-h2">每日动态</h2><a href="#hotspot/daily">全部动态 →</a></div><p class="hs-sub">每天由大模型从公开报道中初选并起草，核对原文、修改措辞后发布。未经核对的草稿不会出现在这里。</p>' +
+      (days.length ? digestDays(days.slice(0, 2), topics) : '<p class="hs-sub">暂无已发布的动态。</p>') + '</section>';
+  }
+
+  function renderDaily(mount, data) {
+    const topics = data.hotspots?.topics || [];
+    const days = data.digest?.days || [];
+    mount.innerHTML = '<section class="hs" aria-label="每日动态"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态</nav><header class="section-intro"><h1>每日动态</h1><p>能源电力供需相关的公开报道，按日整理。每条均附原文链接。</p></header>' + digestDays(days, topics) + '</section>';
+  }
+
+  function stat(label, value, note) {
+    return '<div class="hs-stat"><span>' + label + '</span><strong>' + value + '</strong><em>' + note + '</em></div>';
+  }
+
+  async function fillStats(host) {
+    const tasks = [
+      load('lab:S5111905').then(p => { const l = p[p.length - 1]; return stat('布伦特原油现货', fmt(l.value, 1) + '<small>美元/桶</small>', dayLabel(l.date) + '，Wind S5111905'); }),
+      load('lab:S5122457').then(p => { const l = p[p.length - 1]; const base = monthly(p).get('2026-02'); return stat('广州 LNG 到货价', fmtInt(l.value) + '<small>元/吨</small>', dayLabel(l.date) + '，较2月均值 ' + pct((l.value / base - 1) * 100)); }),
+      load('lab:S0027235').then(p => {
+        const m = monthly(p); const last = p[p.length - 1].date.slice(0, 7); const year = Number(last.slice(0, 4)); const upto = Number(last.slice(5, 7));
+        let a = 0, b = 0;
+        for (let i = 1; i <= upto; i++) { const k = String(i).padStart(2, '0'); a += m.get((year - 1) + '-' + k) || 0; b += m.get(year + '-' + k) || 0; }
+        return stat('原油进口累计同比', pct((b / a - 1) * 100), year + '年1—' + upto + '月，Wind S0027235');
+      })
+    ];
+    const results = await Promise.allSettled(tasks);
+    host.innerHTML = results.map(r => r.status === 'fulfilled' ? r.value : '').join('') || '<p class="hs-chart-empty">数据暂时无法读取。</p>';
+  }
+
+  function renderTopic(mount, data, topic) {
+    const r = refs(topic);
+    const days = (data.digest?.days || []).map(d => ({...d, items: d.items.filter(i => i.hotspot === topic.id)})).filter(d => d.items.length).slice(0, 2);
+    mount.innerHTML = '<article class="hs hs-article" aria-label="' + esc(topic.title) + '"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>' + esc(topic.short || topic.title) + '</nav>' +
+      '<header class="hs-mast hs-mast-topic"><div class="hs-mastcopy"><div class="hs-kicker">' + esc(topic.kicker) + '</div><h1>' + esc(topic.title) + '</h1><p>' + esc(topic.dek) + '</p><div class="hs-meta"><span class="hs-status">' + esc(topic.status) + '</span><span>更新于 ' + esc(topic.updated) + '</span><span>' + topic.sources.length + ' 项参考资料</span></div></div><div class="hs-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></header>' +
+      '<section class="hs-block"><h2 class="hs-h2">核心判断</h2><div class="hs-judgments">' + topic.judgments.map((j, i) => '<div class="hs-judgment"><span class="hs-num">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(j.head) + '</h3><p>' + r(j.body) + '</p></div>').join('') + '</div></section>' +
+      '<section class="hs-block"><h2 class="hs-h2">冲击如何传到电力系统</h2><ol class="hs-chain">' + topic.chain.map(c => '<li><strong>' + esc(c.stage) + '</strong><p>' + r(c.text) + '</p></li>').join('') + '</ol></section>' +
+      '<section class="hs-block"><h2 class="hs-h2">数据观察</h2><div class="hs-charts">' + topic.charts.map(chartCard).join('') + '</div></section>' +
+      (topic.model?.type === 'fuel-cost' ? '<section class="hs-block" id="hs-tool"><h2 class="hs-h2">情景测算：' + esc(topic.model.title) + '</h2><div class="hs-tool"><div class="hs-loading">正在读取燃料价格…</div></div></section>' : '') +
+      '<div class="hs-two"><section class="hs-block"><h2 class="hs-h2">局势脉络</h2><ol class="hs-timeline">' + topic.timeline.map(e => '<li><time>' + esc(e.date) + '</time><p>' + esc(e.text) + e.src.map(id => r('[' + id + ']')).join('') + '</p></li>').join('') + '</ol></section>' +
+      '<div><section class="hs-block">' + (topic.sections || []).map(s => '<h2 class="hs-h2">' + esc(s.head) + '</h2>' + s.paras.map(p => '<p class="hs-para">' + r(p) + '</p>').join('')).join('') + '</section>' +
+      '<section class="hs-block"><h2 class="hs-h2">后续关注</h2><ul class="hs-watch">' + topic.watch.map(w => '<li>' + r(w) + '</li>').join('') + '</ul></section></div></div>' +
+      (days.length ? '<section class="hs-block"><div class="hs-h2row"><h2 class="hs-h2">相关动态</h2><a href="#hotspot/daily">全部动态 →</a></div>' + digestDays(days, data.hotspots.topics) + '</section>' : '') +
+      '<section class="hs-block hs-sources" id="hs-sources"><h2 class="hs-h2">参考资料</h2><ol>' + topic.sources.map(s => '<li id="hs-src-' + esc(s.id) + '"><a href="' + esc(s.url) + '"' + (s.kind === 'data' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(s.title) + '</a><span>' + esc(s.publisher) + ' · ' + esc(s.date) + '</span></li>').join('') + '</ol>' +
+      '<p class="hs-disclaimer">本专题由平台研究人员整理，大模型参与资料检索和初稿撰写，所有事实均已对照原文。情景测算用于说明传导机理，不代表对价格或电价的预测。</p></section></article>';
+    mount.querySelectorAll('.hs-chart').forEach((figure, i) => drawChart(figure, topic.charts[i]));
+    fillStats(mount.querySelector('.hs-stats'));
+    mount.addEventListener('click', event => {
+      const link = event.target.closest('[data-ref]');
+      if (!link) return;
+      event.preventDefault();
+      const target = mount.querySelector('#hs-src-' + CSS.escape(link.dataset.ref));
+      if (target) { target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); target.classList.remove('hs-flash'); void target.offsetWidth; target.classList.add('hs-flash'); }
+    });
+    if (topic.model?.type === 'fuel-cost') fuelTool(mount.querySelector('.hs-tool'), topic, r);
+  }
+
+  async function provinceMix(code) {
+    try {
+      const data = await (await fetch(GENERATION)).json();
+      const yearly = data.frequencies.yearly;
+      const i = yearly.periods.length - 1;
+      const value = metric => yearly.metrics[metric]?.[code]?.[i];
+      const total = value('total');
+      const known = ['wind', 'hydro', 'coalpower', 'solar', 'nuclear'].map(value);
+      if (!Number.isFinite(total) || known.some(v => !Number.isFinite(v))) return null;
+      return {year: yearly.periods[i], gas: total - known.reduce((a, b) => a + b, 0), coal: value('coalpower')};
+    } catch { return null; }
+  }
+
+  async function fuelTool(host, topic, r) {
+    const spec = topic.model;
+    let lng, coal, mix;
+    try { [lng, coal, mix] = await Promise.all([load(spec.lng), load(spec.coal), provinceMix(spec.province)]); }
+    catch (error) { host.innerHTML = '<p class="hs-chart-empty">燃料价格暂时无法读取（' + esc(error.message) + '）。打包后的网页可正常显示。</p>'; return; }
+    const year = spec.baseline.slice(0, 4);
+    const peak = points => points.filter(p => p.date >= year).reduce((a, b) => (b.value > a.value ? b : a));
+    const presets = [
+      {id: 'base', label: '冲突前', note: Number(spec.baseline.slice(5)) + '月均值', lng: monthly(lng).get(spec.baseline), coal: monthly(coal).get(spec.baseline)},
+      {id: 'latest', label: '最新观测', note: 'LNG ' + dayLabel(lng[lng.length - 1].date) + '，煤 ' + dayLabel(coal[coal.length - 1].date), lng: lng[lng.length - 1].value, coal: coal[coal.length - 1].value},
+      {id: 'peak', label: year + '年最高', note: 'LNG ' + dayLabel(peak(lng).date) + '，煤 ' + dayLabel(peak(coal).date), lng: peak(lng).value, coal: peak(coal).value}
+    ];
+    const state = {lng: presets[1].lng, coal: presets[1].coal, gasUse: 0.19, coalUse: 300, share: 100, gasGen: mix ? Math.round(mix.gas) : 1000, coalGen: mix ? Math.round(mix.coal) : 3000};
+    const base = presets[0];
+    const slider = (key, label, min, max, step, unit, digits = 0) => '<label class="hs-field"><span>' + label + '<output data-out="' + key + '"></output><small>' + unit + '</small></span><input type="range" data-key="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + state[key] + '" data-digits="' + digits + '"></label>';
+    host.innerHTML = '<div class="hs-tool-grid"><div class="hs-tool-inputs"><div class="hs-presets" role="group" aria-label="价格情景">' + presets.map(p => '<button type="button" data-preset="' + p.id + '" aria-pressed="' + (p.id === 'latest') + '"><strong>' + p.label + '</strong><span>' + esc(p.note) + '</span></button>').join('') + '</div>' +
+      slider('lng', '广州 LNG 到货价', 3000, 11000, 50, '元/吨') + slider('coal', '广州港进口动力煤到岸价', 500, 1600, 5, '元/吨') +
+      '<details class="hs-params"><summary>测算参数</summary>' + slider('gasUse', '气电气耗', 0.16, 0.24, 0.005, '立方米/千瓦时', 3) + slider('coalUse', '煤电供电标煤耗', 270, 340, 1, '克/千瓦时') + slider('share', '随现货价格变动的燃料占比', 0, 100, 5, '%') +
+      slider('gasGen', spec.provinceName + '气电等年发电量', 0, 2500, 10, '亿千瓦时') + slider('coalGen', spec.provinceName + '煤电年发电量', 0, 5000, 10, '亿千瓦时') + '</details></div>' +
+      '<div class="hs-tool-out" aria-live="polite"></div></div><p class="hs-method">测算口径：每吨 LNG 折 ' + LNG_M3_PER_TONNE + ' 立方米天然气；煤电按供电标煤耗折算为 5500 大卡动力煤。燃料价格取本平台广州 LNG 到货价（S5122457）和广州港进口动力煤到岸价（S5134474）的实际观测。' +
+      (mix ? '发电量默认值取 Ember ' + mix.year + ' 年' + spec.provinceName + '数据，其中“气电等”为总发电量扣除煤电、水电、核电、风电、光伏后的余量，以气电为主。' : '') +
+      '结果只含燃料成本，不含容量电价、运维和碳成本。到货价是市场现货价格，代表边际成本的上限；电厂以长协为主，实际采购成本通常更低，可通过“随现货价格变动的燃料占比”调整。</p>';
+    const out = host.querySelector('.hs-tool-out');
+    const gasCost = s => s.lng / LNG_M3_PER_TONNE * s.gasUse;
+    const coalCost = s => s.coal / 1000 * s.coalUse / 1000 * COAL_FACTOR;
+    function update() {
+      host.querySelectorAll('input[type=range]').forEach(input => {
+        input.value = state[input.dataset.key];
+        host.querySelector('[data-out="' + input.dataset.key + '"]').textContent = fmt(state[input.dataset.key], Number(input.dataset.digits));
+      });
+      const g = gasCost(state), c = coalCost(state);
+      const g0 = gasCost({...state, lng: base.lng}), c0 = coalCost({...state, coal: base.coal});
+      const share = state.share / 100;
+      const dg = (g - g0) * share, dc = (c - c0) * share;
+      const refsList = spec.references || [];
+      const scale = Math.max(g, c, ...refsList.map(x => x.value)) * 1.08;
+      const bar = (label, value, cls) => '<div class="hs-bar ' + cls + '"><span>' + label + '</span><div><i style="width:' + (value / scale * 100).toFixed(1) + '%"></i></div><b>' + fmt(value, 3) + '</b></div>';
+      const delta = value => (value >= 0 ? '增加 ' : '减少 ') + '<b>' + fmtInt(Math.abs(value)) + '</b> 亿元';
+      out.innerHTML = '<div class="hs-kpis"><div><span>气电燃料成本</span><strong>' + fmt(g, 2) + '<small>元/千瓦时</small></strong><em>较冲突前 ' + (g >= g0 ? '+' : '−') + fmt(Math.abs(g - g0), 2) + '</em></div><div><span>煤电燃料成本</span><strong>' + fmt(c, 2) + '<small>元/千瓦时</small></strong><em>较冲突前 ' + (c >= c0 ? '+' : '−') + fmt(Math.abs(c - c0), 2) + '</em></div><div><span>气电与煤电之比</span><strong>' + fmt(g / c, 1) + '<small>倍</small></strong><em>冲突前为 ' + fmt(g0 / c0, 1) + ' 倍</em></div></div>' +
+        '<div class="hs-bars">' + bar('煤电燃料成本', c, 'coal') + bar('气电燃料成本', g, 'gas') + refsList.map(x => bar(esc(x.label) + r('[' + x.src + ']'), x.value, 'ref')).join('') + '<p class="hs-bars-unit">单位：元/千瓦时。参照值为全年均价，不区分时段。</p></div>' +
+        '<p class="hs-annual">按' + spec.provinceName + '气电等 ' + fmtInt(state.gasGen) + ' 亿千瓦时、煤电 ' + fmtInt(state.coalGen) + ' 亿千瓦时的年发电量计算，' + (share < 1 ? '若 ' + state.share + '% 的燃料随现货价格变动，' : '若燃料全部按现货价格采购（上限口径），') + '全年气电燃料成本较冲突前' + delta(dg * state.gasGen) + '，煤电' + delta(dc * state.coalGen) + '。</p>';
+    }
+    host.addEventListener('input', event => {
+      const key = event.target.dataset.key;
+      if (!key) return;
+      state[key] = Number(event.target.value);
+      if (key === 'lng' || key === 'coal') host.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      update();
+    });
+    host.addEventListener('click', event => {
+      const button = event.target.closest('[data-preset]');
+      if (!button) return;
+      const preset = presets.find(p => p.id === button.dataset.preset);
+      state.lng = preset.lng; state.coal = preset.coal;
+      host.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      update();
+    });
+    update();
+  }
+
+  window.LabHotspot = {
+    render(mount, focus) {
+      const data = window.LabIntelData || {};
+      const topic = (data.hotspots?.topics || []).find(t => t.id === focus);
+      if (focus === 'daily') renderDaily(mount, data);
+      else if (topic) renderTopic(mount, data, topic);
+      else renderIndex(mount, data);
+    },
+    title(focus) {
+      const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === focus);
+      return focus === 'daily' ? '每日动态' : topic ? topic.short || topic.title : '热点研判';
+    }
+  };
+})();

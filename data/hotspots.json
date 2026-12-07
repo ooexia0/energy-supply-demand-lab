@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "hormuz-2026",
+      "title": "霍尔木兹海峡局势对能源电力供需的影响",
+      "short": "霍尔木兹海峡局势",
+      "kicker": "热点研判 · 地缘冲突与燃料供应",
+      "status": "持续跟踪",
+      "updated": "2026-12-07",
+      "tags": ["原油", "液化天然气", "气电", "南方区域"],
+      "dek": "2月28日冲突爆发以来，霍尔木兹海峡先后经历断航、双重封锁和受控通行。到12月初，海湾原油出口已恢复到战前八成左右，液化天然气供应仍明显偏紧。对我国而言，这次冲击的压力主要落在燃料成本上，电力电量平衡总体可控。南方区域需要重点关注沿海气电的成本和冬季顶峰能力。",
+      "judgments": [
+        {
+          "head": "原油供应已大体恢复，风险溢价仍将长期存在",
+          "body": "国际能源署11月月报显示，10月海湾国家（不含阿曼）原油出口回升至每日1500万桶，约为战前的82%，四季度全球石油市场预计出现每日170万桶的供应过剩[iea-omr]。但海峡没有恢复正常通航：伊朗按自设的许可制度放行船舶，美国维持海上封锁，12月初阿曼湾又发生多起油轮遇袭[gzjk]。今后油价会更多随安全事件起落，12月4日布伦特现货仍为每桶101.8美元[wind-brent]。"
+        },
+        {
+          "head": "液化天然气受损最深，恢复周期以年计",
+          "body": "卡塔尔拉斯拉凡两条液化生产线3月遇袭受损，涉及年产能1280万吨，修复需要三到五年[jogmec]。7月，Kpler把卡塔尔2026年出口预期下调到2700万吨以下，不足上年的三分之一[reuters-jul]。价格方面，我国10月LNG进口均价为每吨792美元，同比上涨64%；广州LNG到货价11月均值为每吨8125元，比冲突前的2月高出84%[wind-lng]。"
+        },
+        {
+          "head": "我国以控量、换源和增产应对，电量保障压力有限",
+          "body": "前10个月我国进口原油39989.5万吨，同比下降15.1%；6月单月降至2927.2万吨，为2016年10月以来最低[cnenergy]。1—9月自中东进口原油减少39%，欧洲、南美来源的占比分别升至24.6%和16.3%[cnenergy]。今冬天然气资源超过2000亿立方米，地下储气库已应储尽储[xinhua]。南方电厂电煤库存11月底为18.6天，与上年同期相当[wind-coalstock]。燃料保障的矛盾主要在价格，不在数量。"
+        },
+        {
+          "head": "南方区域的影响集中在沿海气电成本和现货价格",
+          "body": "广东燃气机组装机5700万千瓦，占统调装机的21.9%，用电高峰时往往是现货市场的边际定价机组[dfzq]。4月13日广东现货实时均价达到0.823元/千瓦时，2025年全年均值为0.314元/千瓦时[21jj]。按本页测算工具和12月4日价格，气电每千瓦时燃料成本约1.06元，约为煤电的2.7倍。今冬明春应重点关注气电顶峰可用率和长协气源的恢复情况。"
+        }
+      ],
+      "timeline": [
+        {"date": "2026-02-28", "text": "美国和以色列对伊朗发动军事打击，伊朗革命卫队宣布关闭霍尔木兹海峡。", "src": ["chinareports"]},
+        {"date": "2026-03-04", "text": "卡塔尔能源公司宣布不可抗力，依赖卡塔尔长协的亚洲买家转向现货市场。", "src": ["eia-lng"]},
+        {"date": "2026-03 上旬", "text": "海峡船舶通行量比正常水平下降约95%，两万余名船员滞留波斯湾。", "src": ["unctad"]},
+        {"date": "2026-03-19", "text": "拉斯拉凡工业城遇袭，两条液化生产线受损，涉及年产能1280万吨。", "src": ["jogmec"]},
+        {"date": "2026-04-08", "text": "美伊宣布停火，大型班轮公司仍未恢复经海峡的航线。", "src": ["cnstock"]},
+        {"date": "2026-04-13", "text": "美国宣布封锁海峡及阿曼湾，海峡进入“双重封锁”状态。", "src": ["chinareports"]},
+        {"date": "2026-05-04", "text": "伊朗设立“波斯湾海峡管理局”，船舶须提交申请、获得许可后方可通行。", "src": ["chinareports"]},
+        {"date": "2026-06 中旬", "text": "美伊传出达成和平协议的消息，航运和能源市场一度缓和。", "src": ["huanqiu"]},
+        {"date": "2026-07 下旬", "text": "胡塞武装袭击沙特油轮，航运风险扩大到曼德海峡；Kpler转向“危机长期化”判断。", "src": ["reuters-jul"]},
+        {"date": "2026-08", "text": "伊朗公布首批“不合规”船舶名单，涉及45艘油轮，此后名单持续扩大。", "src": ["ft-sohu"]},
+        {"date": "2026-10 上旬", "text": "北海布伦特现货一度升至每桶136美元，随后随海湾出口恢复回落。", "src": ["iea-omr"]},
+        {"date": "2026-11-13", "text": "国际能源署月报预计四季度全球石油供应过剩每日170万桶。", "src": ["iea-omr"]},
+        {"date": "2026-11-19", "text": "国际能源署《世界能源展望2026》估计，截至10月底中东石油、天然气累计供应损失分别为28亿桶和600亿立方米。", "src": ["ce"]},
+        {"date": "2026-12-01 至 06", "text": "海峡附近多艘油轮触雷或遇袭；伊朗议会议长表示，美国不解除海上封锁，伊朗不会开放海峡。", "src": ["gzjk", "stheadline"]}
+      ],
+      "chain": [
+        {"stage": "通道受限", "text": "正常年份经由海峡的石油约每日2000万桶[ce]，约九成石油和86%的LNG运往亚洲[spglobal]。"},
+        {"stage": "国际价格", "text": "冲突后10天内，布伦特上涨26%，东北亚LNG现货价格（JKM）上涨48%[spglobal]。"},
+        {"stage": "进口量价", "text": "我国原油进口量下降，LNG进口量3—4月同比减少两成左右，进口均价持续上行[wind-lng]。"},
+        {"stage": "国内燃料", "text": "广州LNG到货价和进口动力煤到岸价分别比2月上涨84%和39%[wind-lng][wind-coal]。"},
+        {"stage": "发电成本", "text": "气电成为高峰时段的边际定价机组，燃料涨价推高现货价格[dfzq]。"},
+        {"stage": "用户电价", "text": "广东工业用户约八成电量通过年度合同锁定[bt]，现货价格对用户电价的直接影响有限[nfnews]。"}
+      ],
+      "charts": [
+        {
+          "id": "fuel-index",
+          "title": "油价已经回落，气价和进口煤价仍在高位",
+          "type": "line",
+          "unit": "指数，2026年2月=100",
+          "from": "2025-06",
+          "index": "2026-02",
+          "marker": {"after": "2026-02", "label": "2月28日冲突爆发"},
+          "series": [
+            {"label": "布伦特原油现货", "src": "lab:S5111905"},
+            {"label": "广州 LNG 到货价", "src": "lab:S5122457"},
+            {"label": "广州港进口动力煤到岸价", "src": "lab:S5134474"}
+          ],
+          "note": "月均值。12月为截至当月最新观测的均值。"
+        },
+        {
+          "id": "crude-imports",
+          "title": "原油进口6月同比下降四成，10月降幅收窄到13%",
+          "type": "yoy",
+          "unit": "万吨",
+          "years": [2025, 2026],
+          "series": [{"label": "中国原油进口量", "src": "lab:S0027235"}],
+          "note": "海关总署月度数据。"
+        },
+        {
+          "id": "lng-imports",
+          "title": "LNG进口量已接近上年，缺口集中在3—4月",
+          "type": "yoy",
+          "unit": "万吨",
+          "years": [2025, 2026],
+          "series": [{"label": "中国LNG进口量", "src": "lab:S0071174"}],
+          "note": "海关总署月度数据。"
+        },
+        {
+          "id": "lng-price",
+          "title": "LNG进口均价10月为每吨792美元，同比上涨64%",
+          "type": "line",
+          "unit": "美元/吨",
+          "from": "2024-01",
+          "marker": {"after": "2026-02", "label": "2月28日冲突爆发"},
+          "series": [{"label": "中国LNG进口平均单价", "src": "lab:S0117127"}],
+          "note": "海关进口金额除以进口数量。"
+        }
+      ],
+      "model": {
+        "type": "fuel-cost",
+        "title": "燃料价格变化对广东发电燃料成本的影响",
+        "lng": "lab:S5122457",
+        "coal": "lab:S5134474",
+        "baseline": "2026-02",
+        "province": "44",
+        "provinceName": "广东",
+        "references": [
+          {"label": "2025年广东现货实时加权均价", "value": 0.314, "src": "21jj"},
+          {"label": "2025年全国现货市场气电结算均价", "value": 0.682, "src": "cec"}
+        ]
+      },
+      "sections": [
+        {
+          "head": "今冬明春的主要风险在气电顶峰，不在电煤供应",
+          "paras": [
+            "电煤方面，南方电厂库存可用天数11月底为18.6天[wind-coalstock]，广州港进口动力煤到岸价虽升至每吨1045元[wind-coal]，国内煤炭供应仍然充足，煤电出力有保障。气电方面，广州LNG到货价12月4日为每吨7712.5元[wind-lng]，气电燃料成本明显高于煤电。寒潮期间负荷快速上升时，气电能否按调度要求顶峰，取决于现货价格能否覆盖燃料成本，以及长协气源能否按时到港。"
+          ]
+        },
+        {
+          "head": "现货价格对用户电价的传导有限，但会抬高后续交易的价格中枢",
+          "paras": [
+            "广东工业用户约八成电量通过年度合同锁定[bt]，广州电力交易中心也表示，现货电量占比较小，对用户电价影响有限[nfnews]。但现货价格是月度和年度交易的重要参照。4月的价格上涨还叠加了用电需求增长、西南枯水和集中检修等因素[nfnews]。如果海峡局势到明年汛前仍无改善，同样的组合可能再次出现，后续交易的价格中枢会随之上移。"
+          ]
+        }
+      ],
+      "watch": [
+        "海峡周度通行量：Lloyd's List 统计的非伊朗关联船舶通行在11月16—22日为113艘次，比前一周增加13艘次，能否继续回升是判断供应恢复的直接依据[lloyds]。",
+        "卡塔尔长协复供：广东能源集团与卡塔尔能源的10年期LNG合同自海峡受阻以来暂停执行[bt]，复供时间决定明年沿海气电的燃料成本。",
+        "冬季气电顶峰：寒潮期间LNG现货采购量、气电可用容量与现货价格的变化。",
+        "进口煤价与电厂库存：进口煤与LNG同时上涨时，煤电替代气电的空间会收窄。",
+        "明年汛前时段：西南枯水、机组检修和需求增长叠加的时段，是现货价格再次走高的高发期[nfnews]。"
+      ],
+      "sources": [
+        {"id": "iea-omr", "title": "IEA sees oil market swing to 1.7 million bpd Q4 surplus as Gulf exports rebound（转引国际能源署11月《石油市场报告》）", "publisher": "Economy Middle East", "date": "2026-11-13", "url": "https://economymiddleeast.com/news/iea-sees-oil-market-swing-to-1-7-million-bpd-q4-surplus-as-gulf-exports-rebound/"},
+        {"id": "ce", "title": "中东冲突改写全球能源市场格局（国际能源署《世界能源展望2026》）", "publisher": "经济日报", "date": "2026-12-05", "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261205_3320637.shtml"},
+        {"id": "gzjk", "title": "地缘溢价与供应过剩博弈，油价走势震荡", "publisher": "广州金控期货研究中心", "date": "2026-12-07", "url": "http://www.gzjkqh.com/col24/14301"},
+        {"id": "stheadline", "title": "大行晨报：国际油价年底前料区间上落", "publisher": "星岛头条（光大证券国际）", "date": "2026-12-03", "url": "https://www.stheadline.com/zh-hans/opinion/3643653/%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5-%e5%9b%bd%e9%99%85%e6%b2%b9%e4%bb%b7%e5%b9%b4%e5%ba%95%e5%89%8d%e6%96%99%e5%8c%ba%e9%97%b4%e4%b8%8a%e8%90%bd%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5"},
+        {"id": "lloyds", "title": "Strait of Hormuz Brief: 03 December 2026", "publisher": "Lloyd's List Intelligence", "date": "2026-12-03", "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"},
+        {"id": "cnenergy", "title": "进口量下降 炼化端调整：国内原油市场如何做到新均衡", "publisher": "中国能源报（国家管网集团网站转载）", "date": "2026-12-07", "url": "https://www.pipechina.com.cn/front/news/3006582.html"},
+        {"id": "xinhua", "title": "当前中国经济问答⑤：国际“油荒”下，中国为何不慌？", "publisher": "新华社（中国经济周刊网转载）", "date": "2026-12-07", "url": "https://www.ceweekly.cn/news/important/2026/1207/504103.html"},
+        {"id": "ft-sohu", "title": "为规避伊朗袭击，原油运输被迫采取“双重转运”模式（转引《金融时报》）", "publisher": "航贸瞭望塔（搜狐转载）", "date": "2026-12-04", "url": "https://www.sohu.com/a/1110129666_122014422"},
+        {"id": "unctad", "title": "Review of Maritime Transport 2026", "publisher": "联合国贸易和发展会议（UNCTAD）", "date": "2026-11-26", "url": "https://unctad.org/publication/review-maritime-transport-2026"},
+        {"id": "reuters-jul", "title": "Asia spot LNG hits four-month high on fears of wider ME shipping disruption（路透社）", "publisher": "The Financial Express 转载", "date": "2026-07-27", "url": "https://today.thefinancialexpress.com.bd/trade-commodities/asia-spot-lng-hits-four-month-high-on-fears-of-wider-me-shipping-disruption-1785084287"},
+        {"id": "huanqiu", "title": "国际贸易仍将承压前行", "publisher": "环球时报（网易转载）", "date": "2026-06-16", "url": "https://www.163.com/dy/article/KVHKAF4L05504DOQ.html"},
+        {"id": "chinareports", "title": "开了又关，这场海峡对峙对全球经济影响几何？", "publisher": "中国报道", "date": "2026-05-12", "url": "http://new.chinareports.org.cn/index/news/96112.html"},
+        {"id": "eia-lng", "title": "International LNG prices rise amid Strait of Hormuz closure", "publisher": "美国能源信息署（EIA）", "date": "2026-04-28", "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=67604"},
+        {"id": "cnstock", "title": "地缘冲突形势多变 航运航空业波动加剧", "publisher": "上海证券报", "date": "2026-04-10", "url": "https://paper.cnstock.com/html/2026-04/10/content_2198360.htm"},
+        {"id": "jogmec", "title": "Natural gas and LNG related information, March 2026", "publisher": "日本能源金属矿物资源机构（JOGMEC）", "date": "2026-03", "url": "https://journal.jogmec.go.jp/oilgas/nglng-en/previous-articles/202603.html"},
+        {"id": "spglobal", "title": "Asia-Pacific Utilities Could Feel The Pinch Of Higher Prices", "publisher": "标普全球评级（S&P Global Ratings）", "date": "2026-03-12", "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101674617"},
+        {"id": "dfzq", "title": "公用事业行业周报：能源价格传导初现，广东现货电价走高", "publisher": "东方证券（同花顺转载）", "date": "2026-04-13", "url": "http://field.10jqka.com.cn/20260413/c675926148.shtml"},
+        {"id": "21jj", "title": "最高实时均价逼近1元/度，广东电力现货价格为何大涨？", "publisher": "21世纪经济报道", "date": "2026-04-16", "url": "https://www.21jingji.com/article/20260416/herald/70deb3259df2b57258b3d205ccb7576d.html"},
+        {"id": "cec", "title": "地缘变局下，气电保供调峰再思辨", "publisher": "电联新媒", "date": "2026-06-18", "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTAzMjc3MA==&mid=2650747305&idx=1&sn=45ae9d4421bcb071fa22c1b08d9b4723"},
+        {"id": "nfnews", "title": "广东现货电价站上历史高位，电费会涨吗？", "publisher": "南方+", "date": "2026-04-27", "url": "https://static.nfnews.com/content/202604/27/c12378775.html"},
+        {"id": "bt", "title": "China's Guangdong industrial hub faces gas price shock as Iran war tightens supply（彭博社）", "publisher": "The Business Times 转载", "date": "2026-04-23", "url": "https://www.businesstimes.com.sg/international/chinas-guangdong-industrial-hub-faces-gas-price-shock-iran-war-tightens-supply"},
+        {"id": "wind-brent", "title": "全球：现货价：原油（英国布伦特Dtd），S5111905", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-12-04", "url": "#resources/observations", "kind": "data"},
+        {"id": "wind-lng", "title": "广州LNG到货价 S5122457；中国LNG进口数量 S0071174、进口平均单价 S0117127", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-12-04", "url": "#resources/observations", "kind": "data"},
+        {"id": "wind-coal", "title": "广州港进口动力煤（Q5500）到岸价，S5134474", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-11-27", "url": "#resources/observations", "kind": "data"},
+        {"id": "wind-coalstock", "title": "南方电厂煤炭库存可用天数，H6006939", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-11-30", "url": "#resources/observations", "kind": "data"}
+      ]
+    }
+  ]
+}
