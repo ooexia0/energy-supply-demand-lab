@@ -1,32 +1,19 @@
-name: Validate public research datasets
+name: Check published research pages
 on:
   push:
     branches: [public-research-atlas-20261207]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  public-data:
+  public-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
-      - name: Read published source schemas
-        if: ${{ hashFiles('scripts/public_research_data.py') == '' }}
-        run: python scripts/check_public_sources.py
-      - name: Assemble and validate public research datasets
-        if: ${{ hashFiles('scripts/public_research_data.py') != '' }}
-        run: python scripts/public_research_data.py
-      - name: Record verified public series
-        if: ${{ hashFiles('assets/public-data/manifest.json') != '' }}
-        run: |
-          git add -- assets/public-data
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "更新公开负荷曲线和分省发电量样本"
-            git push origin HEAD:"$GITHUB_REF_NAME"
-          fi
+      - name: Install browser driver
+        run: python -m pip install --disable-pip-version-check playwright
+      - name: Verify production data, downloads and rendered pages
+        run: python scripts/check_online_research.py
