@@ -1,6 +1,6 @@
 # 平台内容组织与呈现重构方案（草案）
 
-2026-12-07 · 待确认后实施
+2026-12-07 · 用户已确认，一期在分支 `redesign-phase1` 实施
 
 结构对照图：[docs/diagrams/site-restructure.excalidraw](diagrams/site-restructure.excalidraw)
 
@@ -71,7 +71,7 @@
 | 研究 | 这个问题以前怎样分析，有哪些依据 | 10 个研究专题、五省区、方法与前沿（原研究框架）、资料与数值库、成果样例 | 供需分析知识、研究框架、成果与资源 › 成果样例 |
 | 工具 | 换一组假设，结果会怎样 | 燃料成本测算（实测数据）、行业用电分解、需求预测与平衡、保供校核，每个工具标明数据来源 | 模型推演、成果与资源 › 模型与工具 |
 
-旧链接跳转：`#energy` → `#data/fuel`，`#load` → `#data/load`，`#resources/observations` → `#data/series`，`#resources` → `#data/catalog`，`#knowledge/…` → `#research/…`，`#research/hard` → `#research/methods`，`#resources/products` → `#research/briefs`，`#experiment/…` → `#tools/…`。研究导览的步骤同步调整。
+旧链接跳转（一期实际实现）：保留 `#energy`、`#load`、`#policy`、`#knowledge`、`#research` 等原地址，新增 `#data`、`#atlas`、`#series`、`#briefs`、`#tools/<id>`；`#resources…` 和 `#experiment/<id>` 自动改写到新地址。研究导览的步骤同步调整。
 
 ## 四、首页重排
 

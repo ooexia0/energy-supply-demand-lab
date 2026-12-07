@@ -49,9 +49,9 @@
     view.querySelector("[data-chart-end]").textContent = period(rows.at(-1)[0], series.frequency);
   }
 
-  async function render(host, parseCSV) {
-    host.innerHTML = `<section class="lr-series lr-dataset"><a class="lr-back" href="#resources/data">← 数据目录</a>
-      <div class="ls-title"><div><h2>能源电力与经济监测数据</h2><p class="lr-intro" data-summary role="status">正在读取指标目录…</p></div>
+  async function render(host, parseCSV, preferred) {
+    host.innerHTML = `<section class="lr-series lr-dataset">
+      <div class="ls-title"><div><p class="lr-intro" data-summary role="status">正在读取指标目录…</p></div>
       <a class="ls-link" download href="${base}energy-monitoring.zip">下载全部数据（ZIP）↓</a></div>
       <div class="ls-filters" hidden><label>主题<select data-topic-filter></select></label><label>地区<select data-region-filter></select></label>
       <label>搜索指标<input type="search" placeholder="名称、指标代码或来源" data-query></label></div>
@@ -156,6 +156,7 @@
       choice.replaceChildren(...matches.map(s => new Option(s.name + " · " + s.frequency + " · " + s.code, s.code)));
       choice.disabled = !matches.length;
       if (matches.some(s => s.code === prior)) choice.value = prior;
+      else if (preferred && matches.some(s => s.code === preferred)) choice.value = preferred;
       else if (matches.some(s => s.code === "S0026989")) choice.value = "S0026989";
       el("[data-match]").textContent = "选择指标（" + matches.length + " 项）";
       if (choice.value !== prior || !series) choose();
@@ -169,5 +170,5 @@
     filter();
   }
 
-  window.LabSeriesBrowser = { render };
+  window.LabSeriesBrowser = { render, catalog };
 })();

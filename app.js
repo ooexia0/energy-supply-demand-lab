@@ -2,36 +2,67 @@
   'use strict';
   const main = document.querySelector('#main-content');
   const tourbar = document.querySelector('#tourbar');
-  const cards = [
-    {id:'econ',type:'电力与经济耦合',title:'谁在拉动用电增长？',body:'调整行业增速，分解用电增量，观察电力与经济增速差异。',action:'分析行业贡献'},
-    {id:'forecast',type:'需求预测与平衡',title:'下月用电还会增长多少？',body:'区分趋势、气温和节假日影响，比较不同假设下的月度需求。',action:'推演月度需求'},
-    {id:'security',type:'保供与供需预警',title:'最紧的时段能否保供？',body:'对照逐时负荷和可用供应，检验移峰对缺口大小和时长的影响。',action:'比较保供措施'}
+  const subbar = document.querySelector('#subbar');
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (v, d = 1) => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: d});
+  const data = () => window.LabIntelData || {};
+  const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
+  const byId = id => allSeries().find(s => s.id === id);
+
+  // Research tools. "real" marks tools that run on observed platform data.
+  const tools = [
+    {id:'fuel', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用平台实测的广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
+      lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。'},
+    {id:'econ', tab:'行业用电分解', type:'电力与经济耦合', title:'谁在拉动用电增长？', body:'按上年同期行业用电权重和本期增速，计算各行业对用电增长的贡献。', action:'分析行业贡献',
+      lead:'按上年同期各行业用电权重和本期增速，计算各行业对全社会用电增长的贡献，比较用电与经济增速。', plan:'计划接入 Wind 历史序列中 37 项用电与行业指标，直接分析五省区。'},
+    {id:'forecast', tab:'月度需求预测', type:'需求预测与平衡', title:'下月用电还会增长多少？', body:'区分趋势、高温和春节错期的影响，比较不同假设下的月度电量。', action:'推演月度需求',
+      lead:'以上年同月用电为基线，分别测算高温带来的新增电量和春节错期造成的月间转移，并给出回测误差。', plan:'计划接入 Wind 历史序列中的 21 项气象指标和分省月度用电。'},
+    {id:'security', tab:'保供校核', type:'保供与供需预警', title:'晚峰最紧的时段能否保供？', body:'对照逐时负荷和可用供应，比较移峰和需求响应对缺口大小与时长的影响。', action:'比较保供措施',
+      lead:'对照典型日逐时负荷和可用供应，检验高温、来水、光伏出力和晚峰负荷转移对缺口大小与持续时间的影响。', plan:'计划用国际运营商负荷曲线和分省发电数据替换示例输入。'}
   ];
+  const toolIds = tools.map(t => t.id);
+  const groups = {
+    overview: {label:'总览'},
+    hotspot: {label:'热点研判'},
+    data: {label:'数据', tabs:[['data','目录与检索'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['series','历史序列']]},
+    policy: {label:'政策'},
+    study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
+    tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
+  };
+  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', energy:'data', atlas:'data', load:'data', series:'data',
+    policy:'policy', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
+
   function tourSteps() {
-    const policy = (window.LabIntelData?.policies?.items || []).find(item => item.reviewStatus === 'reviewed');
+    const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
     return [
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
-      ['load/neso','看一天的负荷何时达峰，并与上周同日比较。'],
+      ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
-      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究影响。'],
-      ['experiment/econ','用电增长主要来自哪些行业？'],
-      ['experiment/forecast','调整需求假设，会改变哪些月份的预测？'],
-      ['experiment/security','响应措施能否覆盖最紧时段的缺口？']
+      ['load/neso','一天的负荷何时达峰？与一周前同日比较。'],
+      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
+      ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
+      ['tools/fuel','燃料涨价后，气电和煤电的燃料成本相差多少？'],
+      ['tools/econ','用电增长主要来自哪些行业？'],
+      ['tools/forecast','调整需求假设，会改变哪些月份的预测？'],
+      ['tools/security','响应措施能否覆盖最紧时段的缺口？']
     ];
   }
   let touring = false;
   let lastRoute = '';
   const svg = (view,body,attributes='') => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+attributes+'>'+body+'</svg>';
-  const routeHref = id => '#experiment/'+id;
   const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
-  // These chart fragments illustrate methods. The actual calculations run in each model.
+  // These chart fragments illustrate methods. The actual calculations run in each tool.
   function art(id) {
-    const schemes={econ:['#e2eee2','#d2e6ce','#618c6d'],forecast:['#e6ede5','#d9e5dc','#60837d'],security:['#eeeade','#e9e6d5','#817e5e']};
-    const [bg,grid,ink]=schemes[id];
+    const schemes={fuel:['#efeadf','#e5ddcd','#8a6a3a'],econ:['#e2eee2','#d2e6ce','#618c6d'],forecast:['#e6ede5','#d9e5dc','#60837d'],security:['#eeeade','#e9e6d5','#817e5e']};
+    const [bg,grid]=schemes[id];
     let shape='<rect width="370" height="112" fill="'+bg+'"/>';
     for(let x=18;x<370;x+=24) shape+='<path d="M'+x+' 10V105" stroke="'+grid+'"/>';
     for(let y=16;y<112;y+=20) shape+='<path d="M0 '+y+'H370" stroke="'+grid+'"/>';
-    if(id==='econ') {
+    if(id==='fuel') {
+      const gas=[44,45,44,47,70,84,80,76,70,66,68,69,67], coal=[27,28,27,28,31,33,32,32,33,32,31,32,32];
+      gas.forEach((h,i)=>{shape+='<rect x="'+(22+i*26)+'" y="'+(100-h)+'" width="9" height="'+h+'" rx="1.5" fill="'+(i>3?'#cf914a':'#dcb68a')+'"/><rect x="'+(32+i*26)+'" y="'+(100-coal[i])+'" width="9" height="'+coal[i]+'" rx="1.5" fill="#7f9c8d"/>';});
+      shape+='<path d="M117 10V105" stroke="#8a6a3a" stroke-dasharray="3 4"/>';
+    } else if(id==='econ') {
       const bar=[22,28,24,36,31,42,37,49,58,55,69,66,77];
       bar.forEach((h,i)=>{shape+='<rect x="'+(25+i*23)+'" y="'+(95-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i>8?'#629476':'#98bc9e')+'"/>'});
       shape+='<path d="M18 76L53 72 78 77 104 62 130 64 153 52 178 59 199 45 228 51 255 33 276 39 302 27 337 18" fill="none" stroke="#245f51" stroke-width="3" stroke-linecap="round"/><circle cx="337" cy="18" r="4" fill="#dbefc7" stroke="#245f51" stroke-width="2"/>';
@@ -46,8 +77,13 @@
     }
     return svg('0 0 370 112',shape,'class="feature-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"');
   }
+  const badge = real => '<span class="pg-badge '+(real?'is-real':'is-demo')+'">'+(real?'实测数据':'合成示例')+'</span>';
+  const toolCard = t => '<a class="feature" href="#tools/'+t.id+'">'+art(t.id)+'<div class="feature-main"><div class="type">'+t.type+badge(t.real)+'</div><h3>'+t.title+'</h3><p>'+t.body+'</p><div class="feature-foot">'+t.action+'<span class="arrow-icon" aria-hidden="true">↗</span></div></div></a>';
+
+  // Synthetic typical-day example, kept with the security tool.
   const gross = [58,55,53,52,53,57,65,77,84,88,90,92,91,90,93,96,94,93,98,100,97,90,78,66];
   const solar = [0,0,0,0,0,0,1,4,9,17,26,34,39,38,32,24,15,7,2,0,0,0,0,0];
+  const solarCase='<section class="tool-extra"><h2>附：午间光伏与晚峰净负荷</h2><p>典型日总负荷扣除光伏出力后得到净负荷。光伏越强，午间净负荷越低，傍晚光伏退出后净负荷爬坡越陡。本例为合成数据。</p><div class="hero-panel"><div class="panel-head"><div><div class="graphic-label"><i></i>合成算例</div><h2>午间光伏与晚峰负荷</h2></div><select id="solar-preset" aria-label="选择光伏出力情景"><option value="1">基准光伏</option><option value="1.3">光伏偏强</option><option value=".55">光伏偏弱</option></select></div><div class="plot-key chart-ranges"><span><i class="swatch" style="background:#c5df8b"></i>总负荷</span><span><i class="swatch" style="background:#71d8c1"></i>净负荷（扣除光伏）</span></div><div id="hero-plot"></div><div class="panel-end"><span id="hero-note" aria-live="polite"></span><span>当日最高总负荷＝100</span></div></div></section>';
   function drawHero() {
     const factor = Number(document.querySelector('#solar-preset').value);
     const net = gross.map((v,i)=>v-solar[i]*factor);
@@ -64,9 +100,163 @@
     const change=100-net[index];
     document.querySelector('#hero-note').innerHTML='13时至19时，净负荷指数上升 <b>'+change.toFixed(1)+'</b> 点';
   }
-  function home(focus) {
-    window.LabDashboard.render(main, cards, art, drawHero, focus);
+
+  // Lead sentences are written from the latest observations, so they change with the data.
+  function periodLabel(p) {
+    p = String(p);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(p)) { const d = Number(p.slice(8)); return Number(p.slice(5,7))+'月'+(d<=10?'上旬':d<=20?'中旬':'下旬'); }
+    if (/^\d{4}-\d{2}$/.test(p)) return Number(p.slice(5))+'月';
+    return p+'年';
   }
+  const dateLabel = d => /^\d{4}-\d{2}-\d{2}/.test(d) ? Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日' : d;
+  function perUnit(value, unit) {
+    const n = fmt(value, Math.abs(value) >= 1000 ? 0 : 1), m = /^(.+?)\/(.+)$/.exec(unit || '');
+    return m ? '每'+m[2]+n+m[1] : n+(unit || '');
+  }
+  function change(s, label) {
+    const pts = (s.points || []).filter(p => Number.isFinite(p.value)), b = pts.at(-1), a = pts.at(-2);
+    if (!b) return '';
+    let t = periodLabel(b.period)+label+'为'+perUnit(b.value, s.unit);
+    if (a && a.value) {
+      const r = (b.value/a.value-1)*100;
+      t += Math.abs(r) < .05 ? '，与'+periodLabel(a.period)+'持平' : '，比'+periodLabel(a.period)+(r>0?'上升':'下降')+fmt(Math.abs(r))+'%';
+    }
+    return t;
+  }
+  function priceLead() {
+    const parts = [['intl-brent','布伦特原油现货月均价'],['cn-price-lng','全国液化天然气流通价']].map(([id,label]) => { const s = byId(id); return s ? change(s,label) : ''; }).filter(Boolean);
+    return parts.length ? esc(parts.join('；'))+'。' : '';
+  }
+  function mast(o) {
+    const facts = (o.facts || []).map(([l,v,u]) => '<div><dt>'+esc(l)+'</dt><dd>'+v+(u?'<small>'+esc(u)+'</small>':'')+'</dd></div>').join('');
+    return '<header class="pg-mast"><div class="pg-copy"><div class="pg-kicker">'+esc(o.kicker)+(o.badge?badge(o.badge==='real'):'')+'</div><h1>'+esc(o.title)+'</h1><p class="pg-lead">'+(o.lead || '')+'</p></div>'+(facts?'<dl class="pg-facts">'+facts+'</dl>':'')+'</header>';
+  }
+  function setText(selector, value) { const el = main.querySelector(selector); if (el) el.textContent = value; }
+
+  async function atlasLead() {
+    try {
+      const response = await fetch('./assets/public-data/generation.json');
+      if (!response.ok) return;
+      const monthly = (await response.json()).frequencies.monthly;
+      const i = monthly.periods.length-1, last = monthly.periods[i];
+      const j = monthly.periods.indexOf((Number(last.slice(0,4))-1)+last.slice(4));
+      const metric = name => monthly.metrics[name] || {};
+      let total=0, renew=0, now=0, before=0, count=0;
+      for (const [code, values] of Object.entries(metric('total'))) {
+        if (!Number.isFinite(values[i])) continue;
+        count++; total += values[i];
+        renew += (metric('wind')[code]?.[i] || 0) + (metric('solar')[code]?.[i] || 0);
+        if (j >= 0 && Number.isFinite(values[j])) { now += values[i]; before += values[j]; }
+      }
+      if (!count) return;
+      const yoy = before ? (now/before-1)*100 : NaN;
+      setText('[data-lead]', last.slice(0,4)+'年'+Number(last.slice(5))+'月，'+count+' 个省级地区总发电量合计 '+fmt(total,0)+' 亿千瓦时'+
+        (Number.isFinite(yoy)?'，同比'+(yoy>=0?'增长':'下降')+fmt(Math.abs(yoy))+'%':'')+'；风电和太阳能发电量合计占 '+fmt(renew/total*100)+'%。');
+    } catch { /* The lead keeps its static wording when the file cannot be read. */ }
+  }
+  async function seriesFacts() {
+    try {
+      const table = await window.LabSeriesBrowser.catalog();
+      const topics = [...new Set(table.series.map(s => s.topic))];
+      setText('[data-fact="count"]', fmt(table.seriesCount,0));
+      setText('[data-fact="obs"]', fmt(table.observationCount/10000)+'万');
+      setText('[data-fact="wind"]', fmt(table.seriesCount,0));
+      const earliest = table.series.map(s => s.start).sort()[0] || '';
+      setText('[data-lead]', '公开发布和获准公开的 Wind 摘取数据，共 '+fmt(table.seriesCount,0)+' 项指标、'+fmt(table.observationCount,0)+' 条观测，分 '+topics.length+' 个主题，最早的序列从 '+earliest.slice(0,4)+' 年开始。');
+    } catch { /* Counts stay at their packaged defaults. */ }
+  }
+
+  function toolIndex(mount) {
+    const planned = (window.LabResources?.models || []).filter(a => a[3] === '建议建设');
+    mount.innerHTML = '<div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div>'+
+      '<section class="tool-plans"><h2>接入真实数据的进度</h2><ul>'+tools.map(t => '<li><strong>'+t.tab+'</strong>'+badge(t.real)+'<span>'+(t.real?'已使用平台每日更新的燃料价格观测。':t.plan)+'</span></li>').join('')+'</ul></section>'+
+      (planned.length?'<section class="tool-plans"><h2>规划中的工具</h2><ul>'+planned.map(([kind,name,detail]) => '<li><strong>'+esc(name)+'</strong><span class="pg-badge is-plan">'+esc(kind)+'</span><span>'+esc(detail.replace(/^拟/, ''))+'</span></li>').join('')+'</ul></section>':'');
+  }
+
+  const views = {
+    data(focus) {
+      const entry = focus && window.LabResources.datasetInfo(focus);
+      if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
+      return {kicker:'数据', title:'数据目录与检索',
+        lead:priceLead()+'平台汇集燃料量价、分省发电、国际负荷曲线和 Wind 历史序列四类数据，可在下方按指标名称、地区或代码统一检索。',
+        facts:[['燃料量价',allSeries().length,'组'],['分省发电','31','省'],['负荷曲线','3','系统'],['Wind 序列','<span data-fact="wind">180</span>','项']],
+        run:m => { window.LabDataHub.render(m); seriesFacts(); }};
+    },
+    energy(focus) {
+      const synced = [data().energy, data().provinces].map(d => d?.sync?.lastSuccess || d?.asOf || '').filter(Boolean).sort().at(-1) || '';
+      return {kicker:'数据 · 燃料与价格', title:'一次能源供给与价格',
+        lead:priceLead()+'本页收录全球、全国和南方五省区 '+allSeries().length+' 组燃料产量与价格序列，每天 07:37 检查更新。',
+        facts:[['指标序列',allSeries().length,'组'],['最近同步',esc(synced.slice(5,10) || '—')]],
+        run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'energy',id); }};
+    },
+    atlas(focus) {
+      return {kicker:'数据 · 分省发电', title:'分省发电量与电源结构',
+        lead:'<span data-lead>内地 31 个省级地区的月度和年度发电量，分总量、煤电、水电、核电、风电和太阳能六项。</span>数据来自 Ember 对国家统计局等公开资料的整理。切换到南方五省区专题后，可另查原煤、原油和天然气产量。',
+        facts:[['省级地区','31','个'],['电源类别','6','类'],['月度数据起始','2016','年']],
+        run:m => { m.innerHTML='<div class="pg-dark"><section class="db-map" id="atlas-map" aria-label="全国分省发电与南方五省区专题地图"></section></div>'; window.LabMap.render(m.querySelector('#atlas-map'), focus); atlasLead(); }};
+    },
+    load(focus) {
+      return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
+        lead:'英国大不列颠、美国 BPA 平衡区和澳大利亚新南威尔士三个电力系统 2025 年全年的实测负荷，分别按 30 分钟和 5 分钟记录。可按日期查看日内峰谷，与一周前同日比较，并下载带时区的原始数值。',
+        facts:[['电力系统','3','个'],['数据年份','2025'],['记录间隔','5–30','分钟']],
+        run:m => window.PublicLoad.render(m, focus)};
+    },
+    series(focus) {
+      return {kicker:'数据 · 历史序列', title:'Wind 历史序列',
+        lead:'<span data-lead>公开发布和获准公开的 Wind 摘取数据，覆盖用电与行业、发电量、经济活动、气象、电源装机、电煤库存和燃料价格等主题。</span>可按主题、地区和关键词筛选，查看走势，按日期查询并逐项下载 CSV。',
+        facts:[['指标','<span data-fact="count">180</span>','项'],['观测','<span data-fact="obs">9.5万</span>','条']],
+        run:m => { window.LabResources.series(m, focus); seriesFacts(); }};
+    },
+    policy(focus) {
+      const items = data().policies?.items || [];
+      const reviewed = items.filter(p => p.reviewStatus === 'reviewed').length;
+      const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
+      const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
+      return {kicker:'政策', title:'国家能源电力政策',
+        lead:'收录国家层面能源电力政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。其中 '+reviewed+' 份已整理研究要点，说明对供需测算假设的影响；其余文件的要点正在整理。',
+        facts:[['收录',items.length,'份'],['有研究要点',reviewed,'份'],['最近公布',latest?esc(latest.date.slice(5)):'—']],
+        run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
+    },
+    research(focus) {
+      return {kicker:'研究 · 方法与前沿', title:'研究方向与前沿方法',
+        lead:'宏观经济、能源供需及两者交叉的 13 个研究方向，6 类前沿方法，以及平台的 6 个模型工具模块。每个方向写明研究问题、所需数据、方法和检验方式，并附国内外文献。',
+        facts:[['研究方向','13','个'],['前沿方法','6','类'],['模型模块','6','个']],
+        run:m => window.LabResearch.render(m, focus)};
+    },
+    briefs() {
+      return {kicker:'研究 · 成果样例', title:'研究简报样例', badge:'demo',
+        lead:'三份样例展示把测算结果写成研究简报的过程，分别对应行业用电贡献、月度电量平衡和晚峰保供缺口。样例使用合成数据，数字不对应任何真实地区。',
+        facts:[['样例','3','份']],
+        run:m => window.LabResources.products(m)};
+    },
+    tools(focus) {
+      const t = tools.find(x => x.id === focus);
+      if (!t) return {kicker:'工具', title:'研究工具',
+        lead:'燃料成本测算直接使用平台每日更新的实测价格。行业用电分解、月度需求预测和保供校核目前用合成数据演示方法，各工具接入真实数据的计划列在下方。',
+        facts:[['实测数据','1','个'],['合成示例','3','个']], run:toolIndex};
+      return {kicker:'工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
+        run:m => {
+          if (t.id === 'fuel') window.LabHotspot.tool(m, 'hormuz-2026');
+          else if (t.id === 'security') {
+            m.innerHTML = '<div id="tool-main"></div>'+solarCase;
+            window.LabScenario.render(m.querySelector('#tool-main'));
+            m.querySelector('#solar-preset').addEventListener('change', drawHero); drawHero();
+          } else window.LabMethods.render(m, t.id);
+        }};
+    }
+  };
+  const titles = {overview:'研究总览', knowledge:'研究专题'};
+
+  // Earlier addresses stay valid and are rewritten to the new section layout.
+  function moved(page, focus) {
+    if (page === 'resources') {
+      if (!focus || focus === 'data') return 'data';
+      return {observations:'series', products:'briefs', models:'tools'}[focus] || 'data/'+focus;
+    }
+    if (page === 'experiment') return toolIds.includes(focus) ? 'tools/'+focus : 'tools';
+    return null;
+  }
+
   function renderTour(hash) {
     const steps=tourSteps();
     const i=steps.findIndex(([dest])=>dest===hash);
@@ -82,33 +272,40 @@
     });
   }
   function endTour(){touring=false;location.hash='#overview';if(lastRoute==='#overview')render();document.querySelector('#tour-start').focus();}
+  function renderSubbar(group, current) {
+    const g = groups[group];
+    subbar.hidden = !g.tabs;
+    if (!g.tabs) { subbar.replaceChildren(); return; }
+    subbar.innerHTML = '<div class="subbar-inner"><span class="subbar-label">'+g.label+'</span>'+g.tabs.map(([href,label]) => '<a href="#'+href+'"'+(href===current?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+  }
   function render() {
-    const hash=(location.hash||'#overview').slice(1);
+    let hash=(location.hash||'#overview').slice(1);
     if(hash==='main-content'){main.focus();return;}
     let [page,focus]=hash.split('/');
-    if(!['overview','hotspot','research','experiment','resources','policy','energy','knowledge','load'].includes(page)) page='overview';
-    if(page==='experiment'&&!cards.some(c=>c.id===focus))focus='security';
-    for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+    const target=moved(page,focus);
+    if(target){history.replaceState(history.state,'','#'+target);hash=target;[page,focus]=target.split('/');}
+    if(!pageGroup[page]) page='overview';
+    if(page==='tools'&&!toolIds.includes(focus)) focus=undefined;
+    const group=pageGroup[page];
+    for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
+    document.body.dataset.group=group;
+    renderSubbar(group, page==='tools'&&focus?'tools/'+focus:page);
     renderTour(hash);
-    if(page==='overview') home(focus);
-    else {
-      main.innerHTML='<div class="bodywrap page-section">'+(page==='experiment'?'<header class="section-intro"><h1>模型推演</h1><p>选择研究问题，比较基准与调整后的结果。所有输入均为演示用合成数据。</p></header><nav class="experiment-nav" aria-label="选择研究模型">'+cards.map(c=>'<a '+(focus===c.id?'aria-current="page"':'')+' href="'+routeHref(c.id)+'">'+c.type+'</a>').join('')+'</nav>':'')+'<div id="model-mount"></div></div>';
-      const mount=document.querySelector('#model-mount');
-      if(page==='policy'||page==='energy'){
-        let id;
-        try { id=decodeURIComponent(focus||''); } catch { id=''; }
-        window.LabIntel.render(mount,page,id);
-      }
-      if(page==='load') window.PublicLoad.render(mount,focus);
-      if(page==='hotspot') window.LabHotspot.render(mount,focus);
-      if(page==='research') window.LabResearch.render(mount,focus);
-      if(page==='resources') window.LabResources.render(mount,focus);
-      if(page==='knowledge') window.LabKnowledge.render(mount,focus);
-      if(page==='experiment'&&focus==='security') window.LabScenario.render(mount);
-      if(page==='experiment'&&focus!=='security') window.LabMethods.render(mount,focus);
+    let title=titles[page];
+    if(page==='overview') window.LabDashboard.render(main, tools, art, toolCard, focus);
+    else if(page==='hotspot'||page==='knowledge') {
+      main.innerHTML='<div class="bodywrap page-section"><div id="model-mount"></div></div>';
+      const mount=main.querySelector('#model-mount');
+      if(page==='hotspot'){window.LabHotspot.render(mount,focus);title=window.LabHotspot.title(focus);}
+      else window.LabKnowledge.render(mount,focus);
+    } else {
+      const view=views[page](focus);
+      main.innerHTML='<div class="bodywrap page-section">'+mast(view)+'<div id="model-mount"></div></div>';
+      view.run(main.querySelector('#model-mount'));
+      title=view.title;
     }
-    document.title=(page==='hotspot'?window.LabHotspot.title(focus):({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源','knowledge':'供需分析知识','load':'国际负荷曲线'}[page]))+' · 能源电力供需研究平台';
+    document.title=title+' · 能源电力供需研究平台';
     if(lastRoute){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
     lastRoute='#'+hash;
   }

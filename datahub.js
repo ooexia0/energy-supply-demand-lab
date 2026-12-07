@@ -1,0 +1,77 @@
+(() => {
+  'use strict';
+  // One search box over every dataset on the platform: fuel series, Wind series, load curves,
+  // provincial generation and the values quoted in research entries.
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = v => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: 2});
+  const clean = v => String(v ?? '').normalize('NFKC').toLowerCase();
+  // Common abbreviations are indexed alongside the Chinese names used in the source tables.
+  const aliases = [['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'], ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温']];
+  const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
+  const PAGE = 40;
+  const quick = ['布伦特', 'LNG', '动力煤', '电煤 库存', '广东 用电', '云南 水电', '气温', '负荷'];
+  const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
+  let index;
+
+  async function build() {
+    if (index) return index;
+    const data = window.LabIntelData || {};
+    const rows = [];
+    for (const s of [...(data.energy?.series || []), ...(data.provinces?.series || [])]) {
+      const last = (s.points || []).at(-1);
+      rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});
+    }
+    for (const [key, label] of generation) rows.push({kind:'分省发电', name:label, region:'31 个省级地区', freq:'月度 · 年度', value:'', period:'2016 年起', source:'Ember', href:'#atlas', extra:'发电量 电源结构 省 分省 地图 '+key});
+    const findings = new Map(Object.entries(window.LabKnowledgeFindings || {}).map(([key, [n, heading]]) => [n, {key, heading}]));
+    for (const [tag, n, period, indicator, unit, note, values] of window.LabKnowledgeMeasurements || []) {
+      const f = findings.get(n);
+      for (const [place, value] of Object.entries(values)) rows.push({kind:'研究数值', name:indicator, region:place, freq:'', value:value+' '+unit, period, source:f ? f.heading : '', href:f ? '#knowledge/case-'+f.key : '#knowledge/data-'+tag, extra:note});
+    }
+    try {
+      const manifest = await (await fetch('./assets/public-data/manifest.json')).json();
+      for (const s of manifest.series || []) rows.push({kind:'负荷曲线', name:'实测负荷 · '+s.name, region:s.territory || s.name, freq:(s.step / 60)+' 分钟', value:'', period:'2025 年全年', source:s.operator, href:'#load/'+encodeURIComponent(s.id), extra:'负荷 需求 曲线 '+(s.basis || '')});
+    } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
+    try {
+      const table = await window.LabSeriesBrowser.catalog();
+      for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
+    } catch { /* The Wind catalogue is optional for the index. */ }
+    for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
+    index = rows;
+    return rows;
+  }
+
+  async function render(mount) {
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、地区或代码，例如 广东 LNG、电煤库存、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+      '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
+      '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
+    window.LabResources.catalog(mount.querySelector('.dh-catalog'));
+    const input = mount.querySelector('#dh-q'), out = mount.querySelector('.dh-results'), count = mount.querySelector('.dh-count'), kindsBox = mount.querySelector('.dh-kinds');
+    let kind = '', shown = PAGE;
+    const rows = await build();
+    if (!mount.isConnected) return;
+    const kinds = [...new Set(rows.map(r => r.kind))];
+    kindsBox.innerHTML = ['', ...kinds].map(k => '<button type="button" data-kind="' + esc(k) + '" aria-pressed="' + (k === kind) + '">' + (k || '全部类别') + ' <small>' + (k ? rows.filter(r => r.kind === k).length : rows.length) + '</small></button>').join('');
+    function show() {
+      const terms = clean(input.value).trim().split(/\s+/).filter(Boolean);
+      const hits = rows.filter(r => (!kind || r.kind === kind) && terms.every(t => r.search.includes(t)));
+      count.textContent = terms.length || kind ? '找到 ' + hits.length + ' 项' : '共 ' + rows.length + ' 项可检索';
+      if (!terms.length && !kind) { out.innerHTML = ''; return; }
+      out.innerHTML = hits.length ? '<div class="dh-tablewrap" role="region" aria-label="检索结果" tabindex="0"><table class="dh-table"><thead><tr><th scope="col">指标</th><th scope="col">类别</th><th scope="col">地区</th><th scope="col">频率</th><th scope="col">最新值或期间</th><th scope="col">出处</th></tr></thead><tbody>' +
+        hits.slice(0, shown).map(r => '<tr><th scope="row"><a href="' + esc(r.href) + '">' + esc(r.name) + '</a></th><td><span class="dh-kind">' + esc(r.kind) + '</span></td><td>' + esc(r.region) + '</td><td>' + esc(r.freq) + '</td><td>' + (r.value ? '<b>' + esc(r.value) + '</b> ' : '') + '<small>' + esc(r.period) + '</small></td><td>' + esc(r.source) + '</td></tr>').join('') + '</tbody></table></div>' +
+        (hits.length > shown ? '<button type="button" class="dh-more" data-more>再显示 ' + Math.min(PAGE, hits.length - shown) + ' 项（共 ' + hits.length + ' 项）</button>' : '')
+        : '<p class="dh-empty">没有匹配的数据。可以减少关键词，或换用指标的常用简称。</p>';
+    }
+    input.addEventListener('input', () => { shown = PAGE; show(); });
+    mount.querySelector('.dh-search').addEventListener('submit', e => e.preventDefault());
+    mount.querySelector('.dh').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.q !== undefined) { input.value = b.dataset.q; shown = PAGE; show(); input.focus(); }
+      else if (b.dataset.kind !== undefined) { kind = b.dataset.kind; shown = PAGE; kindsBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }
+      else if (b.hasAttribute('data-more')) { shown += PAGE; show(); }
+    });
+    show();
+  }
+
+  window.LabDataHub = {render};
+})();

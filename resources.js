@@ -69,7 +69,7 @@
     .labres .lr-choices{display:grid;gap:8px}.labres .lr-choice{width:100%;text-align:left;padding:14px;background:white;border:1px solid var(--line,#dbe4df);border-radius:8px;font-weight:650}
     .labres .lr-choice[aria-pressed=true]{background:#edf6f2;border-color:#7ab9a8;color:#075d55}
     .labres .lr-report{padding:clamp(17px,2.5vw,30px)}.labres .lr-report .lr-result{margin:18px 0;padding:12px 16px;background:#eef7f3;border-left:3px solid #16816a}
-    .labres .lr-result strong{font-family:ui-monospace,monospace;font-size:32px;line-height:1.2;letter-spacing:-.04em;color:#075e56}
+    .labres .lr-result strong{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:32px;line-height:1.2;letter-spacing:-.04em;color:#075e56}
     .labres .lr-result span{font-size:13px;margin-left:5px}.labres .lr-result small{display:block;color:#496c61}
     .labres .lr-report h3{margin-top:15px;font-size:15px}.labres .lr-report p{font-size:15px;line-height:1.85}
     .labres .lr-download{margin-top:18px;border:1px solid #0c6a60;background:#08695f;color:white;border-radius:7px;padding:7px 15px;font-weight:650;font-size:14px}
@@ -168,12 +168,12 @@
     const entries = libraries().filter(csvPath);
     const monitoring = '<article class="lr-card"><div class="lr-kicker">公开发布与获准公开的 Wind 摘取 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
       '<p class="lr-intro">查询一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象数据。</p>'+
-      '<div class="lr-dataset-refs"><a href="#resources/observations">查询历史数据 →</a></div></article>';
-    const geography = '<article class="lr-card"><div class="lr-kicker">全国分省 · 月度与年度</div><h3>分省发电量与电源结构</h3><p class="lr-intro">比较内地 31 个省级地区的总发电量、水电、煤电、核电、风电和太阳能发电量。可另选南方五省区专题。</p><div class="lr-dataset-refs"><a href="#overview">打开分省地图 →</a><a href="#overview/south">南方五省区 →</a></div></article>';
+      '<div class="lr-dataset-refs"><a href="#series">查询历史数据 →</a></div></article>';
+    const geography = '<article class="lr-card"><div class="lr-kicker">全国分省 · 月度与年度</div><h3>分省发电量与电源结构</h3><p class="lr-intro">比较内地 31 个省级地区的总发电量、水电、煤电、核电、风电和太阳能发电量。可另选南方五省区专题。</p><div class="lr-dataset-refs"><a href="#atlas">打开分省地图 →</a><a href="#atlas/south">南方五省区 →</a></div></article>';
     const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 5 分钟与 30 分钟</div><h3>实测负荷与市场需求曲线</h3><p class="lr-intro">大不列颠、美国西北部 BPA 平衡区和澳大利亚 NSW1 三区域 2025 年时序，提供日曲线、时点表和 CSV 下载。</p><div class="lr-dataset-refs"><a href="#load">选择运营商与日期 →</a></div></article>';
     const cards = entries.map(entry => {
       const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
-      const view = catalogLink("#resources/"+encodeURIComponent(entry.id),"查看数据表 →",true);
+      const view = catalogLink("#data/"+encodeURIComponent(entry.id),"查看数据表 →",true);
       const terms = [entry.theme,entry.coverage,entry.frequency].filter(Boolean).map(escapeCatalog).join(" · ");
       return '<article class="lr-card"><div class="lr-kicker">'+terms+'</div><h3>'+escapeCatalog(entry.title)+'</h3>'+
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
@@ -305,15 +305,11 @@
   function datasetView(entry) {
     const source=catalogLink(entry.sourceUrl,entry.sourceName || "原始发布页") || escapeCatalog(entry.sourceName);
     const precision=entry.precision?'<p class="lr-precision"><strong>数据口径与精度</strong>　'+escapeCatalog(entry.precision)+' '+catalogLink(entry.queryUrl,entry.queryLabel || "数据查询")+'</p>':'';
-    return '<section class="lr-dataset"><a class="lr-back" href="#resources/data">← 数据目录</a><h2>'+escapeCatalog(entry.title)+'</h2>'+
+    return '<section class="lr-dataset"><a class="lr-back" href="#data">← 数据目录</a><h2>'+escapeCatalog(entry.title)+'</h2>'+
       '<p class="lr-intro">'+escapeCatalog(entry.description)+'</p><div class="lr-dataset-refs"><span>原始发布机构　'+source+'</span>'+csvDownload(entry)+'</div>'+precision+
       '<div class="lr-dataset-host" data-csv-host><p role="status">正在读取数据表…</p></div></section>';
   }
 
-
-  function assetsView() {
-    return `<div class="lr-assets">${assets.map(([kind, name, detail, status, report]) => `<article class="lr-asset"><div class="lr-kicker">${kind}</div><h2>${name}</h2><p>${detail}</p><footer><span>${status}</span>${report === undefined ? "" : `<button type="button" class="lr-textbtn" data-sample="${report}">查看算例 ↗</button>`}</footer></article>`).join("")}</div>`;
-  }
 
   function reportView(index) {
     const r = reports[index];
@@ -333,55 +329,58 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  function render(container, focus) {
-    const tabs = [["data", "数据目录"], ["models", "模型与工具"], ["products", "成果样例"]];
-    let tab = tabs.some(([key]) => key === focus) ? focus : "data";
-    let showMonitoring = focus === "observations";
-    let dataset = libraries().find(entry=>entry.id===focus && csvPath(entry));
+  function shell(container, inner) {
+    container.innerHTML = `<style>${css}</style><section class="labres">${inner}</section>`;
+    return container.querySelector(".labres");
+  }
+
+  // Data catalogue: datasets, observation index by research use, policy originals.
+  function catalog(container) {
     let topic = observationThemes[0][0];
     const groups = observationCatalog();
-    let sample = 0;
-    container.innerHTML = `<style>${css}</style><section class="labres" aria-label="研究资源与成果"><header class="lr-head"><h1>研究资源与成果</h1><p>查阅供需研究的数据口径、分析方法和可复核的成果样例。</p></header><div class="lr-nav" role="group" aria-label="资源分类"></div><div class="lr-content"></div><aside class="lr-policies"><h2>政策原文</h2><ul>${policies.map(([name, doc, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a><small>${doc}</small></li>`).join("")}</ul></aside></section>`;
-    const root = container.querySelector(".labres");
-    const nav = root.querySelector(".lr-nav");
-    nav.innerHTML = tabs.map(([key, label]) => `<button type="button" data-tab="${key}">${label}</button>`).join("");
+    const root = shell(container, `<div class="lr-content"></div>`);
     const content = root.querySelector(".lr-content");
+    const draw = () => { content.innerHTML = catalogView(topic, groups); };
+    root.addEventListener("click", event => {
+      const button = event.target.closest("button[data-topic]");
+      if (!button) return;
+      topic = button.dataset.topic; draw();
+      content.querySelector('[data-topic="'+topic+'"]')?.focus({preventScroll:true});
+    });
+    draw();
+  }
 
-    function update() {
-      nav.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tab === tab)));
-      if (tab === "products") content.innerHTML = reportView(sample);
-      else if (tab === "models") content.innerHTML = assetsView();
-      else if (showMonitoring) window.LabSeriesBrowser.render(content, parseCSV);
-      else if (dataset) {
-        content.innerHTML=datasetView(dataset);
-        previewCSV(content.querySelector("[data-csv-host]"),dataset);
-      } else content.innerHTML = catalogView(topic,groups);
-    }
+  function dataset(container, id) {
+    const entry = libraries().find(item => item.id === id && csvPath(item));
+    if (!entry) return catalog(container);
+    const root = shell(container, datasetView(entry));
+    previewCSV(root.querySelector("[data-csv-host]"), entry);
+  }
 
+  function series(container, code) {
+    const root = shell(container, `<div class="lr-content"></div>`);
+    window.LabSeriesBrowser.render(root.querySelector(".lr-content"), parseCSV, code);
+  }
+
+  function products(container) {
+    let sample = 0;
+    const root = shell(container, `<div class="lr-content"></div><aside class="lr-policies"><h2>样例引用的政策原文</h2><ul>${policies.map(([name, doc, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a><small>${doc}</small></li>`).join("")}</ul></aside>`);
+    const content = root.querySelector(".lr-content");
+    const draw = () => { content.innerHTML = reportView(sample); };
     root.addEventListener("click", event => {
       const button = event.target.closest("button");
       if (!button) return;
-      if (button.hasAttribute("data-download")) {
-        download(sample);
-        return;
-      }
-      if (button.dataset.topic) topic=button.dataset.topic;
-      else if (button.dataset.tab) {
-        tab = button.dataset.tab;
-        dataset = undefined;
-        showMonitoring = false;
-        history.replaceState(history.state,"","#resources/"+tab);
-      }
-      else if (button.hasAttribute("data-sample")) {
-        tab = "products";
-        sample = Number(button.dataset.sample);
-      } else return;
-      update();
-      if(button.dataset.topic) content.querySelector('[data-topic="'+topic+'"]')?.focus({preventScroll:true});
-      if (button.hasAttribute("data-sample")) content.querySelector(`[data-sample="${sample}"]`).focus({preventScroll:true});
+      if (button.hasAttribute("data-download")) { download(sample); return; }
+      if (!button.hasAttribute("data-sample")) return;
+      sample = Number(button.dataset.sample); draw();
+      content.querySelector(`[data-sample="${sample}"]`).focus({preventScroll:true});
     });
-    update();
+    draw();
   }
 
-  window.LabResources = {render};
+  function datasetInfo(id) {
+    return libraries().find(item => item.id === id && csvPath(item));
+  }
+
+  window.LabResources = {catalog, dataset, datasetInfo, series, products, parseCSV, catalogHTML: projectCatalog, models: assets};
 })();

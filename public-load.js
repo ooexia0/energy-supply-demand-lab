@@ -42,7 +42,7 @@
   }
   const link=(url,name)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>';
   async function render(host,focus){
-    host.innerHTML='<section class="pl-view"><header class="pl-header"><div class="pl-kicker">运营商公开数据</div><h1>国际负荷曲线</h1><p>按市场和日期查看日内负荷，比较一周前同一天的峰谷，并下载带时区的原始数值。</p></header><div class="pl-main" aria-live="polite">正在读取运营商数据目录…</div></section>';
+    host.innerHTML='<section class="pl-view"><div class="pl-main" aria-live="polite">正在读取运营商数据目录…</div></section>';
     const root=host.querySelector('.pl-main');let manifest;
     try{manifest=await read('manifest.json');}catch{root.innerHTML='数据目录暂时无法读取。<button class="pl-retry">重试</button>';root.querySelector('button').onclick=()=>render(host,focus);return;}
     if(!host.isConnected)return;

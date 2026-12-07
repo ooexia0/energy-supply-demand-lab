@@ -163,19 +163,18 @@
     const categoryLabel = id => categories.find(c=>c.id === id)?.label || id || "未分类";
     const years = [...new Set(items.map(p=>String(p.date || "").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
     let category="all", year="", search="", selected=items.find(p=>p.id===focus)?.id;
-    let corpus, searchIndex=new Map(), failed=false, view="document", attachment=0, hitPosition=-1;
+    let corpus, searchIndex=new Map(), failed=false, view=items.find(p=>p.id===selected)?.reviewStatus==="reviewed"?"research":"document", attachment=0, hitPosition=-1;
     if(!selected && categories.some(c=>c.id===focus)) category=focus;
     root.classList.add("li-policy-view");
-    root.innerHTML='<header class="li-head"><div><h1>国家能源电力政策</h1><p>按专题检索政策，阅读官方文件与附件，查看对供需研究的影响。</p></div><div class="li-count"><b>'+items.length+'</b>份已收录</div></header>'+
-      '<div class="li-policy-controls"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div>'+
+    root.innerHTML='<div class="li-policy-controls"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div>'+
       '<div class="li-policy-filters"><label class="li-search"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input type="search" aria-label="检索标题、文号或全文" placeholder="检索标题、文号或全文"></label>'+
       '<label class="li-year">发布年份 <select aria-label="筛选发布年份"><option value="">全部年份</option>'+years.map(y=>'<option>'+y+'</option>').join("")+'</select></label></div></div>'+
       '<div class="li-pgrid"><section class="li-list"><h2 class="li-list-title" aria-live="polite"></h2><div class="li-scroll-list"></div></section><article class="li-detail" aria-label="所选政策详情"></article></div>'+syncDetails(data);
     const chips=root.querySelector(".li-chipset"), feed=root.querySelector(".li-scroll-list"), detail=root.querySelector(".li-detail");
     const relatedResearch = {
-      "vpp-814": ["#experiment/security", "用典型日模型比较移峰前后的晚峰缺口"],
+      "vpp-814": ["#tools/security", "用典型日模型比较移峰前后的晚峰缺口"],
       "hydro-wind-solar-92": ["#energy/yn-hydro-monthly", "查看云南水电发电量的丰枯季变化"],
-      "power-plan-942": ["#experiment/security", "推演高温少水条件下的供需平衡"],
+      "power-plan-942": ["#tools/security", "推演高温少水条件下的供需平衡"],
       "oil-gas-1055": ["#energy/cn-gas-production", "查看全国规上工业天然气产量"],
       "coal-979": ["#energy/cn-coal-production", "查看全国规上工业原煤产量"]
     };
@@ -211,7 +210,7 @@
         parts+'</div>';
     }
     function selectPolicy(item, showMatch=false) {
-      if(selected!==item?.id) { view="document"; attachment=0; }
+      if(selected!==item?.id) { view=item?.reviewStatus==="reviewed" && !search.trim() ? "research" : "document"; attachment=0; }
       selected=item?.id;
       feed.querySelectorAll('[data-policy-id]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.policyId===selected)));
       if (!item) { detail.innerHTML='<div class="li-empty">暂无匹配政策，请调整专题、年份或关键词。</div>'; return; }
@@ -225,7 +224,7 @@
       detail.innerHTML='<div class="li-date">'+esc(categoryLabel(item.category))+'</div><h2>'+esc(item.title)+'</h2>'+
         '<div class="li-meta">'+[item.issuer,item.number,item.date && (item.dateType || "公开日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
         '<div class="li-modebar"><div class="li-modes" role="group" aria-label="政策阅读内容">'+
-        trigger("reading","document","全文与附件",view==="document","li-mode")+trigger("reading","research","研究要点",view==="research","li-mode")+
+        trigger("reading","research","研究要点",view==="research","li-mode")+trigger("reading","document","全文与附件",view==="document","li-mode")+
         '</div>'+official+'</div><div class="li-document-panel">'+(view==="document"?officialPanel(item):researchPanel(item))+'</div>';
       hitPosition=-1;
       const hits=detail.querySelectorAll(".li-legal-text .li-hit").length;
@@ -328,6 +327,14 @@
     }
     return all;
   }
+  function niceTicks(min, max, count=4) {
+    if (min===max) { const pad=Math.abs(max)*.1 || 1; min-=pad; max+=pad; }
+    const raw=(max-min)/count, power=Math.pow(10,Math.floor(Math.log10(raw)));
+    const step=[1,2,2.5,5,10].map(m=>m*power).find(v=>v>=raw) || raw;
+    const ticks=[];
+    for (let v=Math.floor(min/step)*step; ticks.length<12; v+=step) { ticks.push(Number(v.toFixed(10))); if (v>=max-1e-9) break; }
+    return ticks;
+  }
   function chart(panel, series, points) {
     const svgHost=panel.querySelector(".li-trend");
     const slider=panel.querySelector("input[type=range]"),output=panel.querySelector("output");
@@ -335,8 +342,8 @@
     const width=660,height=218,left=65,right=21,top=20,bottom=30;
     const ymax=points.reduce((a,b)=>Math.max(a,b.value),-Infinity);
     const ymin=points.reduce((a,b)=>Math.min(a,b.value),Infinity);
-    const widthY=(ymax-ymin) || Math.abs(ymax)*.15 || 1;
-    const low=ymin===0 && ymax>=0 ? 0 : ymin-widthY*.1, high=ymax+widthY*.1;
+    const ticks=niceTicks(ymin===0 && ymax>=0 ? 0 : ymin, ymax);
+    const low=ticks[0], high=ticks[ticks.length-1];
     const timeStart=points[0].stamp, timeSpan=points[points.length-1].stamp-timeStart;
     const x=p=>timeSpan ? left+(width-left-right)*(p.stamp-timeStart)/timeSpan : (width+left-right)/2;
     const y=p=>top+(height-top-bottom)*(high-p.value)/(high-low);
@@ -346,9 +353,9 @@
     const threshold=maxGapDays[series.frequency] || Infinity;
     const chunks=segments(points,(a,b)=>(b.stamp-a.stamp)/86400000>threshold);
     let grid="";
-    for(let i=0;i<5;i++){
-      const yy=top+(yEnd-top)*i/4, value=high-(high-low)*i/4;
-      grid+='<path d="M'+left+' '+yy+'H'+xEnd+'" stroke="#345260" stroke-dasharray="3 5"/><text x="'+(left-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+esc(number(value))+'</text>';
+    for(const value of ticks){
+      const yy=top+(yEnd-top)*(high-value)/(high-low);
+      grid+='<path d="M'+left+' '+yy+'H'+xEnd+'" stroke="#c9d8d2" stroke-dasharray="3 5"/><text x="'+(left-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12">'+esc(number(value))+'</text>';
     }
     const nTicks=Math.min(points.length,4);
     for(let i=0;i<nTicks;i++){
@@ -357,13 +364,13 @@
       grid+='<text x="'+x(p)+'" y="'+(height-7)+'" text-anchor="'+anchor+'" font-size="12">'+esc(p.period)+'</text>';
     }
     const curve=chunks.map(part=>{
-      if(part.length===1) return '<circle cx="'+x(part[0])+'" cy="'+y(part[0])+'" r="3" fill="#65ddcb"/>';
+      if(part.length===1) return '<circle cx="'+x(part[0])+'" cy="'+y(part[0])+'" r="3" fill="#0b7d70"/>';
       const path=part.map((p,i)=>(i?'L':'M')+x(p).toFixed(2)+' '+y(p).toFixed(2)).join(' ');
       const area=path+' L'+x(part[part.length-1]).toFixed(2)+' '+yEnd+' L'+x(part[0]).toFixed(2)+' '+yEnd+' Z';
-      return '<path d="'+area+'" fill="#3bc8b7" opacity=".12"/><path d="'+path+'" fill="none" stroke="#62e0ca" stroke-width="2.8" stroke-linejoin="round"/>';
+      return '<path d="'+area+'" fill="#0b7d70" opacity=".08"/><path d="'+path+'" fill="none" stroke="#0b7d70" stroke-width="2.4" stroke-linejoin="round"/>';
     }).join('');
     svgHost.innerHTML='<svg class="li-chart" role="img" viewBox="0 0 '+width+' '+height+'" aria-label="'+esc(series.name)+'趋势图"><title>'+esc(series.name)+'，单位'+esc(unit)+'。可使用日期滑块查看各期观测。</title>'+grid+curve+
-      '<line class="li-cross" y1="'+top+'" y2="'+yEnd+'" stroke="#f1be75" stroke-dasharray="3 3"/><circle class="li-dot" r="4" fill="#f1be75" stroke="#0d2830" stroke-width="2"/></svg>';
+      '<line class="li-cross" y1="'+top+'" y2="'+yEnd+'" stroke="#c27716" stroke-dasharray="3 3"/><circle class="li-dot" r="4" fill="#c27716" stroke="#fff" stroke-width="2"/></svg>';
     const cross=svgHost.querySelector(".li-cross"),dot=svgHost.querySelector(".li-dot");
     function move(index) {
       const p=points[index],xx=x(p);
@@ -388,15 +395,14 @@
     const series=[...list(energy.series),...list(provincial.series)].filter(s=>s?.id && s.name);
     const coverage=[...list(energy.coverage),...list(provincial.coverage)];
     const target=series.find(s=>s.id===focus);
-    let scope=target?.scope || "global", kind=target?.kind || "supply";
+    let scope=target?.scope || "global", kind=target?.kind || "price";
     let region=target?.scope==="province" ? target.region : "广东", currentId=target?.id;
-    root.innerHTML='<header class="li-head"><div><h1>一次能源供给与价格</h1><p>按全球、全国和南方五省区专题查阅公开燃料量价、历史变化及统计口径。各省区发电量可在首页地图按月或按年查询。</p></div><div class="li-count"><b>'+series.length+'</b>组指标序列</div></header>'+
-      '<nav class="li-tabs" aria-label="能源市场范围"></nav><div class="li-energy-tools"><div class="li-chipset" role="group" aria-label="指标类型"></div><div class="li-region"></div></div>'+
+    root.innerHTML='<nav class="li-tabs" aria-label="能源市场范围"></nav><div class="li-energy-tools"><div class="li-chipset" role="group" aria-label="指标类型"></div><div class="li-region"></div></div>'+
       '<div class="li-egrid"><section class="li-series-list"><h2 aria-live="polite"></h2><div class="li-scroll-list"></div></section><section class="li-chart-panel" aria-label="指标详情"></section></div><div class="li-sync-wrap"></div>';
     const tabs=root.querySelector(".li-tabs"), kinds=root.querySelector(".li-chipset"),picker=root.querySelector(".li-region");
     const feed=root.querySelector(".li-scroll-list"), panel=root.querySelector(".li-chart-panel"),sync=root.querySelector(".li-sync-wrap");
     tabs.innerHTML=[["global","全球"],["china","中国"],["province","南方五省区"]].map(([id,title])=>trigger("scope",id,title,id===scope,"li-tab")).join('');
-    kinds.innerHTML=[["supply","供给"],["price","价格"]].map(([id,title])=>trigger("kind",id,title,id===kind,"li-chip")).join('');
+    kinds.innerHTML=[["price","价格"],["supply","供给"]].map(([id,title])=>trigger("kind",id,title,id===kind,"li-chip")).join('');
     function coverageNotes() {
       const wanted = scope==="province" ? region : scope==="china" ? "中国" : "全球";
       const notes=coverage.filter(c=>c && (!c.kind || c.kind===kind) && (!c.region || c.region===wanted) && (!c.scope || c.scope===scope)).map(c=>text(c.note)).filter(Boolean);

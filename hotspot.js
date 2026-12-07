@@ -347,6 +347,14 @@
       else if (topic) renderTopic(mount, data, topic);
       else renderIndex(mount, data);
     },
+    stats: fillStats,
+    // The fuel-cost model is also offered on its own in the tools section.
+    tool(mount, topicId) {
+      const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === topicId);
+      if (!topic || topic.model?.type !== 'fuel-cost') { mount.innerHTML = '<p class="hs-chart-empty">测算参数暂未载入。</p>'; return; }
+      mount.innerHTML = '<section class="hs"><div class="hs-tool"><div class="hs-loading">正在读取燃料价格…</div></div><p class="hs-sub hs-tool-from">本工具也用于<a href="#hotspot/' + esc(topic.id) + '">' + esc(topic.short || topic.title) + '专题</a>，专题中有价格走势、传导链条和参考资料。</p></section>';
+      fuelTool(mount.querySelector('.hs-tool'), topic, refs(topic));
+    },
     title(focus) {
       const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === focus);
       return focus === 'daily' ? '每日动态' : topic ? topic.short || topic.title : '热点研判';

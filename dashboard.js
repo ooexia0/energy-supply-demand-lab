@@ -4,6 +4,7 @@
   const number = v => Number(v).toLocaleString('zh-CN',{maximumFractionDigits:2});
   const link = (page,id) => '#'+page+'/'+encodeURIComponent(id);
   const validSeries = s => Array.isArray(s.points) && s.points.length && Number.isFinite(s.points.at(-1).value);
+  const dayLabel = d => /^\d{4}-\d{2}-\d{2}/.test(d||'') ? Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日' : (d||'');
   const order = ['石油','天然气','煤炭'];
   function sparkline(points, color) {
     const values=points.slice(-18).map(p=>p.value);
@@ -55,23 +56,47 @@
     });draw();
   }
   function policyHighlights(data) {
-    const items=(data.items||[]).filter(p=>p.reviewStatus==='reviewed').sort((a,b)=>b.date.localeCompare(a.date));
-    const seen=new Set(), selected=[];
-    for(const p of items){if(!seen.has(p.category)){seen.add(p.category);selected.push(p);}if(selected.length===3)break;}
+    const items=(data.items||[]).filter(p=>p.reviewStatus==='reviewed').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
     const names=Object.fromEntries((data.categories||[]).map(c=>[c.id,c.label]));
-    return selected.map(p=>'<a class="db-policy" href="'+link('policy',p.id)+'"><div><span>'+escape(names[p.category]||'国家政策')+'</span><time>'+escape(p.date)+'</time></div><h3>'+escape(p.title)+'</h3><p>'+escape(p.impact)+'</p><b>查看政策要点 <i>↗</i></b></a>').join('');
+    return items.map(p=>'<a class="db-policy" href="'+link('policy',p.id)+'"><div><span>'+escape(names[p.category]||'国家政策')+'</span><time>'+escape(p.date)+'</time></div><h3>'+escape(p.title)+'</h3><p>'+escape(p.impact)+'</p><b>研究要点 <i>↗</i></b></a>').join('');
   }
-  const solarCase='<details class="db-solar"><summary>典型日演示 · 查看光伏对晚峰净负荷的影响</summary><div class="hero-panel"><div class="panel-head"><div><div class="graphic-label"><i></i>合成算例</div><h2>午间光伏与晚峰负荷</h2></div><select id="solar-preset" aria-label="选择光伏出力情景"><option value="1">基准光伏</option><option value="1.3">光伏偏强</option><option value=".55">光伏偏弱</option></select></div><div class="plot-key chart-ranges"><span><i class="swatch" style="background:#c5df8b"></i>总负荷</span><span><i class="swatch" style="background:#71d8c1"></i>净负荷（扣除光伏）</span></div><div id="hero-plot"></div><div class="panel-end"><span id="hero-note" aria-live="polite"></span><span>当日最高总负荷＝100</span></div></div></details>';
-  function render(main,cards,art,drawHero,focus) {
+  // One line under the masthead: the latest published digest day and the topic being tracked.
+  function todayStrip(data) {
+    const day=(data.digest?.days||[])[0];
+    const topic=(data.hotspots?.topics||[]).find(t=>t.status==='持续跟踪')||(data.hotspots?.topics||[])[0];
+    if(!day&&!topic) return '';
+    return '<div class="db-today" role="region" aria-label="今日动态">'+
+      (day?'<a class="db-today-news" href="#hotspot/daily"><span class="db-today-label">每日动态 · '+escape(dayLabel(day.date))+' · '+day.items.length+' 条</span><strong>'+escape(day.items[0]?.title||'')+'</strong></a>':'')+
+      (topic?'<a class="db-today-topic" href="#hotspot/'+escape(topic.id)+'"><span class="db-today-label">正在跟踪</span><strong>'+escape(topic.short||topic.title)+'</strong><i aria-hidden="true">→</i></a>':'')+'</div>';
+  }
+  function topicCard(data) {
+    const topic=(data.hotspots?.topics||[])[0];
+    if(!topic) return '';
+    const lead=String(topic.dek||'').split('。').slice(-3).join('。').trim();
+    return '<section class="db-topic"><div class="db-topic-copy"><div class="db-topic-kicker">热点研判 · '+escape(topic.status)+' · 更新于 '+escape(topic.updated)+'</div><h2><a href="#hotspot/'+escape(topic.id)+'">'+escape(topic.title)+'</a></h2><p>'+escape(lead)+'</p>'+
+      '<ol class="db-topic-points">'+(topic.judgments||[]).map(j=>'<li>'+escape(j.head)+'</li>').join('')+'</ol><a class="db-topic-more" href="#hotspot/'+escape(topic.id)+'">阅读专题研判 →</a></div><div class="hs-stats db-topic-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></section>';
+  }
+  function researchPick() {
+    const count=window.LabKnowledgeSources?.items?.length||0;
+    return '<section class="db-pick"><div class="db-pick-kicker">研究专题 · 广东与云南</div><h3>汛末来水转枯，粤滇日前价差由正转负</h3>'+
+      '<div class="db-pick-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南的日前均价差，元/兆瓦时。同期广东受电同比少 7.8 吉瓦，云南外送转弱。</p>'+
+      '<div class="db-pick-links"><a href="#knowledge/case-2247497265-1">查看受电、来水与负荷 →</a><a href="#knowledge">全部 10 个研究专题'+(count?'（'+count+' 篇资料）':'')+' →</a></div></section>';
+  }
+  function render(main,tools,art,toolCard,focus) {
     const data=window.LabIntelData||{policies:{},energy:{},provinces:{}};
     const series=data.energy.series||[];
     const dates=[data.policies,data.energy,data.provinces].map(d=>d.sync?.lastSuccess||d.asOf||'').filter(Boolean).sort();
-    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据研究</div><h1>能源电力供需<em>研究平台</em></h1><p>基于公开数据研究全国各省区的能源供应、电力需求与市场价格，结合国际运营商的实际负荷曲线分析日内峰谷。</p><nav class="public-shortcuts" aria-label="研究专题"><a href="#hotspot/hormuz-2026">热点研判：霍尔木兹海峡 ↗</a><a href="#overview/south">南方五省区专题 ↗</a><a href="#load">国际负荷曲线 ↗</a><a href="#research/hard">前沿文献与方法 ↗</a></nav></div><div class="db-asof"><span>政策及能源快照</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions/workflows/observatory.yml" target="_blank" rel="noopener noreferrer">每日 07:37（北京）检查更新 ↗</a></div></header>'+
+    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据研究</div><h1>能源电力供需<em>研究平台</em></h1><p>跟踪全国分省发电、燃料价格和国家能源政策，研判能源事件对电力供需的影响。</p><nav class="public-shortcuts" aria-label="常用入口"><a href="#overview/south">南方五省区 ↗</a><a href="#data">数据检索 ↗</a><a href="#tools/fuel">燃料成本测算 ↗</a><a href="#research/hard">前沿方法 ↗</a></nav></div><div class="db-asof"><span>数据截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions/workflows/observatory.yml" target="_blank" rel="noopener noreferrer">每日 07:37（北京）检查更新 ↗</a></div></header>'+
+      todayStrip(data)+
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
-      '<div class="db-wrap db-paper"><section class="db-briefs"><div class="section-head"><div><h2>国家能源电力政策</h2><p>按专题提取政策重点，查看供需研究需要调整的假设和指标。</p></div><a class="textlink" href="#policy">政策专题库 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section><section class="db-models"><div class="section-head"><div><h2>重点研究场景</h2><p>调整假设，比较需求变化与保供措施的效果。</p></div><a class="textlink" href="#research">全部研究方向 ↗</a></div><div class="feature-grid">'+cards.map(c=>'<a class="feature" href="#experiment/'+c.id+'">'+art(c.id)+'<div class="feature-main"><div class="type">'+c.type+'</div><h3>'+c.title+'</h3><p>'+c.body+'</p><div class="feature-foot">'+c.action+'<span class="arrow-icon" aria-hidden="true">↗</span></div></div></a>').join('')+'</div></section>'+solarCase+'<section class="product-tease"><div><h3>从模型结果到研究简报</h3><p>核对指标口径和计算依据，下载研究成果样例。</p></div><a class="textlink" href="#resources/products">查看成果 ↗</a></section></div>';
+      '<div class="db-wrap db-paper"><div class="db-row">'+topicCard(data)+'</div>'+
+      '<section class="db-briefs"><div class="section-head"><div><h2>政策更新</h2><p>最近整理了研究要点的国家政策，每份列明对供需测算假设的影响。</p></div><a class="textlink" href="#policy">全部 '+(data.policies.items||[]).length+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
+      '<section class="db-models"><div class="section-head"><div><h2>研究工具</h2><p>燃料成本测算使用平台实测价格，其余三个工具目前用合成数据演示方法。</p></div><a class="textlink" href="#tools">工具说明 ↗</a></div><div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div></section>'+
+      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据</div><h3>四类公开数据，一处检索</h3><p>燃料量价、31 个省级地区发电、3 个电力系统的负荷曲线和 180 项 Wind 历史序列，可按指标名称、地区或代码统一查找并下载。</p><div class="db-pick-links"><a href="#data">打开数据目录与检索 →</a><a href="#series">Wind 历史序列 →</a></div></section></div></div>';
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);
-    main.querySelector('#solar-preset').addEventListener('change',drawHero);drawHero();
+    const stats=main.querySelector('.db-topic-stats');
+    if(stats&&window.LabHotspot?.stats) window.LabHotspot.stats(stats);
   }
   window.LabDashboard={render};
 })();

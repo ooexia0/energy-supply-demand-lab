@@ -239,12 +239,12 @@
       inputs:'公开再分析气象、流域来水或公开水电发电量、风光出力与负荷。分清逐时功率和月度电量。',
       method:'按同一历史天气年份建立负荷、风、光、来水序列，计算剩余负荷，再按超过阈值的连续时段识别事件。保留跨日及跨区相关性。',
       output:'事件起止、持续天数、累计缺口和跨省区同期发生程度。',check:'变更气候基准期、阈值及水库初始蓄能，检查极端事件排序。月发电量可用于季节性比较，日内过程需要更高频的实绩。',
-      refs:[['Temporally compounding energy droughts in European electricity systems with hydropower','Nature Energy · 2024','说明时间上相继发生的能源短缺和水电条件如何共同影响系统风险。','https://www.nature.com/articles/s41560-024-01640-5'],['Climate-driven compounding effects and historical trends in renewable electricity droughts in Europe','Applied Energy · 2025','从气候驱动因素检验跨资源复合低出力事件的演变。','https://www.sciencedirect.com/science/article/pii/S0306261925013534']],use:['#overview','查看分省发电量']},
+      refs:[['Temporally compounding energy droughts in European electricity systems with hydropower','Nature Energy · 2024','说明时间上相继发生的能源短缺和水电条件如何共同影响系统风险。','https://www.nature.com/articles/s41560-024-01640-5'],['Climate-driven compounding effects and historical trends in renewable electricity droughts in Europe','Applied Energy · 2025','从气候驱动因素检验跨资源复合低出力事件的演变。','https://www.sciencedirect.com/science/article/pii/S0306261925013534']],use:['#atlas','查看分省发电量']},
     {id:'hard-adequacy',title:'资源充裕度与有效容量',question:'装机规模相同，为什么不同资源对降低缺电风险的贡献不同？',
       inputs:'逐时负荷、风光可用出力、机组故障率、区域交换上限和储能约束。未公开的参数写入情景假设。',
       method:'按天气年与机组随机停运生成时序场景，逐时平衡。加入待评估资源后增加负荷，使系统失负荷风险回到原水平，所得可增加的负荷为有效载荷能力（ELCC）。',
       output:'失负荷期望时数（LOLE）、期望未供电量（EENS）、边际有效容量和风险时段。',check:'检查样本收敛性、跨区互济假设和功率电量平衡。保留最大缺口及持续时间，区分频次与后果。',
-      refs:[['European Resource Adequacy Assessment 2025 · Methodology','ENTSO-E / ACER · 2025 年度评估','整理区域充裕度的气候年、随机停运、交换约束与风险指标。','https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ic-Methodology.pdf'],['New Resource Adequacy Criteria for the Energy Transition','ESIG · 2024','对照缺电频率、持续时间与严重程度。','https://www.esig.energy/reports-briefs/new-resource-adequacy-criteria/']],use:['#experiment/security','查看逐时平衡合成算例']},
+      refs:[['European Resource Adequacy Assessment 2025 · Methodology','ENTSO-E / ACER · 2025 年度评估','整理区域充裕度的气候年、随机停运、交换约束与风险指标。','https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ic-Methodology.pdf'],['New Resource Adequacy Criteria for the Energy Transition','ESIG · 2024','对照缺电频率、持续时间与严重程度。','https://www.esig.energy/reports-briefs/new-resource-adequacy-criteria/']],use:['#tools/security','查看逐时平衡合成算例']},
     {id:'hard-storage',title:'储能时长与跨日调节能力',question:'连续数日的晚峰中，储能在什么时候还具备放电能力？',
       inputs:'公开负荷、风光出力或电价，储能额定功率、能量和效率。初始荷电状态、预见时间按情景列明。',
       method:'逐时更新荷电状态，约束充放电功率、可用能量和末端状态。比较 2、4、8 小时配置，并采用滚动调度评估有限预见的影响。',
@@ -268,7 +268,7 @@
     let field=direction?.field||getDirection('nowcast').field;
     let onlyExamples=false;
     const root=document.createElement('section'); root.className='lr-view';
-    root.innerHTML='<style>'+css+'</style><header class="lr-head"><h1>研究框架</h1><p>从全国和分省区的实际问题出发，查阅研究方法、公开数据、前沿文献与可操作的模型工具。</p></header><div class="lr-body"></div>';
+    root.innerHTML='<style>'+css+'</style><div class="lr-body"></div>';
     container.replaceChildren(root);
     const el=root.querySelector('.lr-body');
     function btn(key,val,name,active){return '<button type="button" data-key="'+key+'" data-value="'+sanitize(val)+'" aria-pressed="'+active+'">'+sanitize(name)+'</button>';}
@@ -279,8 +279,8 @@
       const design=[['数据输入',current.inputs],['方法与实施',current.method],['研究输出',current.output],['检验与适用条件',current.check]];
       const references=science?'<section class="frontier-refs"><h4>前沿文献与方法来源</h4>'+current.refs.map(([t,p,why,url])=>'<article><a href="'+sanitize(url)+'" target="_blank" rel="noopener noreferrer">'+sanitize(t)+' ↗</a><small>'+sanitize(p)+'</small><p>'+sanitize(why)+'</p></article>').join('')+'</section>':'';
       const related=soft?modules.filter(m=>m.links.includes(current.id)):science?[]:current.links.map(getDirection);
-      const use=science?current.use:(!soft&&current.initial)?['#experiment/'+current.id,'运行合成算例']:null;
-      el.innerHTML='<div class="lr-mode" role="group" aria-label="研究类别">'+[['soft','软科学研究方向'],['hard','硬科学研究方向'],['modules','供需平台模型工具模块']].map(([k,t])=>btn('mode',k,t,k===mode)).join('')+'</div>'+
+      const use=science?current.use:(!soft&&current.initial)?['#tools/'+current.id,'打开工具（合成示例）']:null;
+      el.innerHTML='<div class="lr-mode" role="group" aria-label="研究类别">'+[['soft','研究方向'],['hard','前沿方法'],['modules','模型模块']].map(([k,t])=>btn('mode',k,t,k===mode)).join('')+'</div>'+
         (sub?'<div class="lr-field" role="group" aria-label="分类筛选">'+sub+'</div>':'')+'<div class="lr-grid"><nav class="lr-directory" aria-label="研究目录"><h2>'+(mode==='modules'?'工具模块':'研究方向')+'（'+list.length+'）</h2><div class="lr-list">'+list.map(x=>btn('item',x.id,x.title,x.id===current.id)).join('')+'</div></nav><article class="lr-detail"><p class="lr-context">'+(soft?getField(field).title:science?'前沿研究与方法':'模型工具')+'</p><h3>'+sanitize(current.title)+'</h3><p class="lr-question">'+sanitize(current.question)+'</p><dl class="lr-methods">'+design.map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+sanitize(v)+'</dd></div>').join('')+'</dl>'+references+
         (related.length?'<div class="lr-related"><strong>'+(soft?'相关工具':'相关研究')+'</strong>'+related.map(x=>'<a href="#research/'+x.id+'">'+sanitize(x.title)+'</a>').join('')+'</div>':'')+(use?'<a class="lr-demo" href="'+use[0]+'">'+use[1]+' ↗</a>':'')+'</article></div>';
     }
