@@ -1,5 +1,7 @@
-# 中国地图底图
+# 分省地图与公开数据
 
-`china-map.jpg` 保存外交部 2026 年 7 月 22 日《中国地图》页面提供的 600 × 422 像素横版预览原图。底图保持完整，网页另设可操作的五省区数据标记。点击底图来源可查阅官方大图。
+首页地图使用 DataV GeoAtlas / 高德开放平台的行政区多边形，按省区指标着色。页面保留边界来源、南海诸岛附图和官方地图资料入口。发电量采用 Ember 中国电力数据，南方五省区一次能源产量取自国家统计局公开年鉴。相关单位、统计期和方法见地图下方。
 
-[外交部《中国地图》](https://www.mfa.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml) · [原始预览图片](https://www.mfa.gov.cn/ziliao_674904/zgdt/202607/W020260722504285998671.jpg)
+[DataV GeoAtlas](https://datav.aliyun.com/portal/school/atlas/atlas_publish) · [Ember 中国电力数据](https://ember-energy.org/data/china-electricity-data/) · [外交部中国地图](https://www.mfa.gov.cn/ziliao_674904/zgdt/)
+
+国际运营商曲线与分省地图数据位于 `public-data/`。发电量图层和按月拆分的负荷数据使用同站 JSON。全年曲线另附包含 UTC 和市场时间的 CSV 压缩包。

@@ -390,7 +390,7 @@
     const target=series.find(s=>s.id===focus);
     let scope=target?.scope || "global", kind=target?.kind || "supply";
     let region=target?.scope==="province" ? target.region : "广东", currentId=target?.id;
-    root.innerHTML='<header class="li-head"><div><h1>一次能源供给与价格</h1><p>对照全球、中国和南方五省区的公开观测，查看供应变化、市场价格及其统计口径。</p></div><div class="li-count"><b>'+series.length+'</b>组指标序列</div></header>'+
+    root.innerHTML='<header class="li-head"><div><h1>一次能源供给与价格</h1><p>按全球、全国和南方五省区专题查阅公开燃料量价、历史变化及统计口径。各省区发电量可在首页地图按月或按年查询。</p></div><div class="li-count"><b>'+series.length+'</b>组指标序列</div></header>'+
       '<nav class="li-tabs" aria-label="能源市场范围"></nav><div class="li-energy-tools"><div class="li-chipset" role="group" aria-label="指标类型"></div><div class="li-region"></div></div>'+
       '<div class="li-egrid"><section class="li-series-list"><h2 aria-live="polite"></h2><div class="li-scroll-list"></div></section><section class="li-chart-panel" aria-label="指标详情"></section></div><div class="li-sync-wrap"></div>';
     const tabs=root.querySelector(".li-tabs"), kinds=root.querySelector(".li-chipset"),picker=root.querySelector(".li-region");

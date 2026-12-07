@@ -166,9 +166,11 @@
 
   function projectCatalog() {
     const entries = libraries().filter(csvPath);
-    const monitoring = '<article class="lr-card"><div class="lr-kicker">全国及南方五省区 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
+    const monitoring = '<article class="lr-card"><div class="lr-kicker">公开发布与获准公开的 Wind 摘取 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
       '<p class="lr-intro">查询一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象数据。</p>'+
       '<div class="lr-dataset-refs"><a href="#resources/observations">查询历史数据 →</a></div></article>';
+    const geography = '<article class="lr-card"><div class="lr-kicker">全国分省 · 月度与年度</div><h3>分省发电量与电源结构</h3><p class="lr-intro">比较内地 31 个省级地区的总发电量、水电、煤电、核电、风电和太阳能发电量。可另选南方五省区专题。</p><div class="lr-dataset-refs"><a href="#overview">打开分省地图 →</a><a href="#overview/south">南方五省区 →</a></div></article>';
+    const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 5 分钟与 30 分钟</div><h3>实测负荷与市场需求曲线</h3><p class="lr-intro">大不列颠、美国西北部 BPA 平衡区和澳大利亚 NSW1 三区域 2025 年时序，提供日曲线、时点表和 CSV 下载。</p><div class="lr-dataset-refs"><a href="#load">选择运营商与日期 →</a></div></article>';
     const cards = entries.map(entry => {
       const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
       const view = catalogLink("#resources/"+encodeURIComponent(entry.id),"查看数据表 →",true);
@@ -177,7 +179,7 @@
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
         '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
     }).join("");
-    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+monitoring+cards+'</div></section>';
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+geography+curves+monitoring+cards+'</div></section>';
   }
 
   function observationsTable(rows) {

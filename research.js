@@ -15,7 +15,7 @@
       inputs: '分行业进出口、主要贸易伙伴、投入产出表和产业地区分布。',
       method: '识别出口集中度较高的行业，沿投入产出关系估算对上游行业的间接影响。',
       output: '重点产业外需敞口清单及区域影响专题。',
-      check: '以订单、产量和行业用电验证影响的方向、时滞。'
+      check: '以公开的订单景气指标、产量和行业用电验证影响的方向、时滞。'
     },
     {
       id: 'productivity', field: 'economy', title: '产业结构演进与生产率',
@@ -27,7 +27,7 @@
     },
     {
       id: 'region', field: 'economy', title: '区域协调发展与空间格局',
-      question: '同一产业在五省区的布局如何变化，新增用电集中在哪里？',
+      question: '同一产业在不同省区的布局如何变化，新增用电集中在哪里？',
       inputs: '分地区产业增加值、重点行业用电量、产业园区与公开项目进度。',
       method: '比较各地产业份额及增量贡献，识别产业集聚与承接地区。',
       output: '产业与用电增量分布图、区域比较专报。',
@@ -100,7 +100,7 @@
     {
       id: 'coupling', field: 'joint', title: '宏观经济与电力经济双向耦合',
       question: '产业变化如何拉动用电，供电条件又如何影响企业生产？',
-      inputs: '行业产能、生产用电、产值、电价、供电条件和样本企业情况。',
+      inputs: '行业产能、生产用电、产值、电价、公开披露的供电条件和企业样本。',
       method: '对照行业扩产、生产调整和电力供给变化的先后顺序，检验传导路径。',
       output: '分行业电力与经济关系及适用条件。',
       check: '对照实物量、样本覆盖范围和外部冲击，区分相关性与因果证据。'
@@ -127,7 +127,7 @@
     {
       id: 'forecast', title: '电力需求预测与电力电量平衡', initial: true, links: ['flexible', 'resilience', 'coupling', 'region'],
       question: '下月需要多少电量？典型高峰时段需要多大供电能力？',
-      inputs: '分产业及居民用电、历史负荷、工作日、气温、经济指标、可用出力和跨省送受电安排。',
+      inputs: '公开分产业及居民用电、运营商公布的负荷、天气和经济统计。可用出力及跨区交换采用公开披露值或明确的情景假设。',
       method: '按省、按行业预测电量，单列春节错期和温度影响。另按最大负荷核算电力平衡，衔接月度电量平衡。',
       output: '分省月度用电预测及区间、分时段电力平衡表和月度电量平衡表。',
       check: '逐月滚动回测，与同期水平、近期趋势等基准比较。核对省区汇总、线损及送受电口径。'
@@ -135,7 +135,7 @@
     {
       id: 'security', title: '电力保供及供需预警', initial: true, links: ['resilience', 'global', 'multi-energy'],
       question: '来水、负荷或投产进度变化时，哪些地区和时段需提前采取措施？',
-      inputs: '保供电源可用能力、新建电源投产安排、输变电工程进度、负荷和送受电边界。',
+      inputs: '公开投产公告、工程进度及运营商负荷。机组可用能力和送受电上限采用有出处的公开值，缺项作为情景参数。',
       method: '对可用出力与工程进度分别设定情景，核算时段余缺，并检验省间互济、需求响应等措施的贡献。',
       output: '预警时段及其触发条件、峰时功率缺口、缺电量和措施对照表。',
       check: '用历史困难时段检验提示是否及时，分别记录误报、漏报和边界调整原因。'
@@ -159,7 +159,7 @@
     {
       id: 'policy', title: '供需协同政策机制', initial: false, links: ['macro-policy', 'business', 'transition'],
       question: '什么样的价格和交易机制能引导用户把用电转移到系统需要的时段？',
-      inputs: '分时电价与交易规则、用户负荷、响应成本、资源参与和结算记录。',
+      inputs: '公开分时电价、交易规则、已披露的响应案例与汇总结算结果。用户曲线和响应成本可用披露样本或明确的算例。',
       method: '将困难时段与价格信号对照，在相同供需边界下比较移峰激励、交易安排及主体收益。',
       output: '面向需求响应、市场交易和低碳运行的政策评估与机制建议。',
       check: '按用户类型检验受益与成本变化，核对需求回补、执行条件与节假日影响。'
@@ -229,118 +229,72 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  function render(container, focus) {
-    const initialModule = getModule(focus);
-    let mode = initialModule ? 'module' : 'direction';
-    let activeDirection = 'nowcast';
-    let activeModule = initialModule ? initialModule.id : 'econ';
-    let fieldId = getDirection(activeDirection).field;
-    let moduleFilter = 'all';
-    const root = document.createElement('section');
-    root.className = 'lr-view';
-    root.innerHTML = `<style>${css}</style>
-      <header class="lr-head"><h1>研究框架</h1><p>从五省区经济运行和能源供需中的具体问题出发，明确所需数据、分析方法和决策产品。</p></header>
-      <div class="lr-body"></div>
-      <section class="lab-build" aria-label="研究平台建设与应用">
-        <h2>研究任务如何落到平台上</h2>
-        <div class="build-grid">
-          <article><h3>把需求变化与可用供应放在同一口径下比较</h3><p>产业活动、气温和能源价格用于解释需求变化，电源出力、负荷与省间交换用于校核供需平衡。先对齐地区、时段和计量单位，再比较各因素的影响。<a href="#resources/data">查阅数据目录与出处</a></p></article>
-          <article><h3>从工程进度追到保供影响</h3><p>把保供电源能力、新建电源投产进度和输变电工程进度折算到相应时段，核查是否影响电源可用出力或跨省送受能力。五省区全景展示汇集结果，供需预警定位风险。</p></article>
-          <article><h3>把可复核的方法沉淀为研究资源</h3><p>围绕态势感知、智能分析、决策推演和知识沉淀，组织高质量数据集、专业小模型、智能体、技能和工具。共享数智空间承担复用与协作，展示页提供算例、假设和推导。</p></article>
-        </div>
-      </section>`;
-    const body = root.querySelector('.lr-body');
+  const hard = [
+    {id:'hard-load',title:'概率负荷预测与跨地区迁移',question:'模型能否提前识别高峰，并给出可信的预测区间？',
+      inputs:'运营商公开负荷、当地时钟与假日、预测当时可取得的天气预报。按市场分别建模，保留夏令时和缺测标记。',
+      method:'用上周同一时段和温度回归作基准，再比较分位数回归与预训练时间序列模型。按周向前滚动，每次仅用预测起点之前的观测。',
+      output:'分时段 P10、P50、P90 负荷曲线，高峰误差及区间覆盖率。',check:'同时报告 MAE、分位数损失和覆盖率。在新地区留出完整月份，单列极端高温日。公开年度样本适合验证流程，跨年外推需要更长历史。',
+      refs:[['Chronos: Learning the Language of Time Series','TMLR · 2024','以数值分箱和语言模型生成概率预测，提供可与季节性基准比较的方法。','https://www.amazon.science/publications/chronos-learning-the-language-of-time-series'],['Probabilistic electric load forecasting: A tutorial review','International Journal of Forecasting · 2016','负荷概率预测的建模、区间解释及评价方法。','https://www.sciencedirect.com/science/article/pii/S0169207015001508']],use:['#load','打开运营商实测曲线']},
+    {id:'hard-weather',title:'复合气象事件与持续供能不足',question:'弱风、低辐照和偏枯来水连续出现时，缺口会持续多久？',
+      inputs:'公开再分析气象、流域来水或公开水电发电量、风光出力与负荷。分清逐时功率和月度电量。',
+      method:'按同一历史天气年份建立负荷、风、光、来水序列，计算剩余负荷，再按超过阈值的连续时段识别事件。保留跨日及跨区相关性。',
+      output:'事件起止、持续天数、累计缺口和跨省区同期发生程度。',check:'变更气候基准期、阈值及水库初始蓄能，检查极端事件排序。月发电量可用于季节性比较，日内过程需要更高频的实绩。',
+      refs:[['Temporally compounding energy droughts in European electricity systems with hydropower','Nature Energy · 2024','说明时间上相继发生的能源短缺和水电条件如何共同影响系统风险。','https://www.nature.com/articles/s41560-024-01640-5'],['Climate-driven compounding effects and historical trends in renewable electricity droughts in Europe','Applied Energy · 2025','从气候驱动因素检验跨资源复合低出力事件的演变。','https://www.sciencedirect.com/science/article/pii/S0306261925013534']],use:['#overview','查看分省发电量']},
+    {id:'hard-adequacy',title:'资源充裕度与有效容量',question:'装机规模相同，为什么不同资源对降低缺电风险的贡献不同？',
+      inputs:'逐时负荷、风光可用出力、机组故障率、区域交换上限和储能约束。未公开的参数写入情景假设。',
+      method:'按天气年与机组随机停运生成时序场景，逐时平衡。加入待评估资源后增加负荷，使系统失负荷风险回到原水平，所得可增加的负荷为有效载荷能力（ELCC）。',
+      output:'失负荷期望时数（LOLE）、期望未供电量（EENS）、边际有效容量和风险时段。',check:'检查样本收敛性、跨区互济假设和功率电量平衡。保留最大缺口及持续时间，区分频次与后果。',
+      refs:[['European Resource Adequacy Assessment 2025 · Methodology','ENTSO-E / ACER · 2025 年度评估','整理区域充裕度的气候年、随机停运、交换约束与风险指标。','https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ic-Methodology.pdf'],['New Resource Adequacy Criteria for the Energy Transition','ESIG · 2024','对照缺电频率、持续时间与严重程度。','https://www.esig.energy/reports-briefs/new-resource-adequacy-criteria/']],use:['#experiment/security','查看逐时平衡合成算例']},
+    {id:'hard-storage',title:'储能时长与跨日调节能力',question:'连续数日的晚峰中，储能在什么时候还具备放电能力？',
+      inputs:'公开负荷、风光出力或电价，储能额定功率、能量和效率。初始荷电状态、预见时间按情景列明。',
+      method:'逐时更新荷电状态，约束充放电功率、可用能量和末端状态。比较 2、4、8 小时配置，并采用滚动调度评估有限预见的影响。',
+      output:'缺口削减量、可持续放电时间、再充电窗口及收益分布。',check:'逐步核对能量守恒和效率损失，防止同一电量同时计入调峰与顶峰。用连续多天检验逐日重置是否高估能力。',
+      refs:[['New Resource Adequacy Criteria for the Energy Transition','ESIG · 2024','讨论能量受限资源在不同持续时间短缺事件中的作用。','https://www.esig.energy/wp-content/uploads/2024/03/ESIG-New-Criteria-Resource-Adequacy-report-2024a.pdf'],['Capacity credit evaluation of generalized energy storage considering strategic capacity withholding and decision-dependent uncertainty','Applied Energy · 2025','将储能可用性和运行决策的不确定性纳入容量信用评估。','https://www.sciencedirect.com/science/article/pii/S0306261925010402']],use:['#load/aemo','查看澳大利亚市场日曲线']},
+    {id:'hard-grid',title:'多区域电力平衡与输电约束',question:'一个地区的富余电力在什么条件下能够支援另一个地区？',
+      inputs:'公开分区供需、交换电量、输电容量或公开情景值，明确净受入方向和网络分区。',
+      method:'把地区作为节点，以通道容量约束交换功率。逐时求解成本最小的出力与潮流，并比较正常通道、受限通道及极端天气下的余缺。',
+      output:'瓶颈通道、同时紧张的地区及新增互联能力带来的边际收益。',check:'校核区域交换守恒。对网络聚合、线路容量、气象年份做敏感性分析，区分物理潮流和交易计划。',
+      refs:[['PyPSA-Eur · Model overview','开放能源系统模型 · 方法与数据文档','按公开网络与负荷搭建分区和网络约束，可更换空间及时间分辨率。','https://pypsa-eur.readthedocs.io/en/latest/design/overview/'],['European Resource Adequacy Assessment 2025 · Methodology','ENTSO-E / ACER · 2025 年度评估','可与跨区交换能力及缺电风险的统一评估方法对读。','https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-06-2026-ERAA-2025-Annex-Ic-Methodology.pdf']],use:['#knowledge/grid','查阅跨省互济案例']},
+    {id:'hard-charging',title:'电动汽车充电曲线与柔性负荷',question:'充电地点、到站时间和电价如何改变地区的日内负荷形态？',
+      inputs:'公开出行调查、到离站样本、充电功率、充电设施比例和运营商负荷曲线。按车型与城乡分层。',
+      method:'由出行里程换算用电需求，按到离站窗口生成充电事件。分别模拟到站即充、分时电价和有序充电，将增量叠加到地区负荷。',
+      output:'充电负荷曲线、晚峰新增功率、午间可转移电量及出行需求满足率。',check:'用保有量和充电电量校准总量，以到站时刻和充电功率核验形状。跨国迁移时重估车型、通勤与家庭车位分布。',
+      refs:[['Charging infrastructure access and operation to reduce the grid impacts of deep electric vehicle adoption','Nature Energy · 2022','比较基础设施可获得性和充电时段对净负荷的影响。','https://www.nature.com/articles/s41560-022-01105-7'],['Large-scale empirical study of electric vehicle usage patterns and charging infrastructure needs','npj Sustainable Mobility and Transport · 2025','用大规模出行和使用记录检验充电设施需求。','https://www.nature.com/articles/s44333-024-00023-3']],use:['#load/neso','查看大不列颠负荷形态']}
+  ];
+  function render(container,focus) {
+    let h=hard.find(x=>x.id===focus), module=getModule(focus), direction=getDirection(focus);
+    let mode=h||focus==='hard'?'hard':module||focus==='modules'?'modules':'soft';
+    let current=h||module||direction||(mode==='hard'?hard[0]:mode==='modules'?modules[0]:getDirection('nowcast'));
+    let field=direction?.field||getDirection('nowcast').field;
+    let onlyExamples=false;
+    const root=document.createElement('section'); root.className='lr-view';
+    root.innerHTML='<style>'+css+'</style><header class="lr-head"><h1>研究框架</h1><p>从全国和分省区的实际问题出发，查阅研究方法、公开数据、前沿文献与可操作的模型工具。</p></header><div class="lr-body"></div>';
     container.replaceChildren(root);
-
-    function button(action, value, label, pressed, extra = '') {
-      const state = typeof pressed === 'boolean' ? ` aria-pressed="${pressed}"` : '';
-      return `<button type="button" data-action="${action}" data-value="${sanitize(value)}"${state}>${sanitize(label)}${extra}</button>`;
+    const el=root.querySelector('.lr-body');
+    function btn(key,val,name,active){return '<button type="button" data-key="'+key+'" data-value="'+sanitize(val)+'" aria-pressed="'+active+'">'+sanitize(name)+'</button>';}
+    function draw() {
+      const soft=mode==='soft',science=mode==='hard';
+      const list=science?hard:soft?directions.filter(x=>x.field===field):modules.filter(x=>!onlyExamples||x.initial);
+      const sub=soft?fields.map(v=>btn('field',v.id,v.title,v.id===field)).join(''):science?'':[btn('filter','all','全部模块',!onlyExamples),btn('filter','demo','可运行算例',onlyExamples)].join('');
+      const design=[['数据输入',current.inputs],['方法与实施',current.method],['研究输出',current.output],['检验与适用条件',current.check]];
+      const references=science?'<section class="frontier-refs"><h4>前沿文献与方法来源</h4>'+current.refs.map(([t,p,why,url])=>'<article><a href="'+sanitize(url)+'" target="_blank" rel="noopener noreferrer">'+sanitize(t)+' ↗</a><small>'+sanitize(p)+'</small><p>'+sanitize(why)+'</p></article>').join('')+'</section>':'';
+      const related=soft?modules.filter(m=>m.links.includes(current.id)):science?[]:current.links.map(getDirection);
+      const use=science?current.use:(!soft&&current.initial)?['#experiment/'+current.id,'运行合成算例']:null;
+      el.innerHTML='<div class="lr-mode" role="group" aria-label="研究类别">'+[['soft','软科学研究方向'],['hard','硬科学研究方向'],['modules','供需平台模型工具模块']].map(([k,t])=>btn('mode',k,t,k===mode)).join('')+'</div>'+
+        (sub?'<div class="lr-field" role="group" aria-label="分类筛选">'+sub+'</div>':'')+'<div class="lr-grid"><nav class="lr-directory" aria-label="研究目录"><h2>'+(mode==='modules'?'工具模块':'研究方向')+'（'+list.length+'）</h2><div class="lr-list">'+list.map(x=>btn('item',x.id,x.title,x.id===current.id)).join('')+'</div></nav><article class="lr-detail"><p class="lr-context">'+(soft?getField(field).title:science?'前沿研究与方法':'模型工具')+'</p><h3>'+sanitize(current.title)+'</h3><p class="lr-question">'+sanitize(current.question)+'</p><dl class="lr-methods">'+design.map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+sanitize(v)+'</dd></div>').join('')+'</dl>'+references+
+        (related.length?'<div class="lr-related"><strong>'+(soft?'相关工具':'相关研究')+'</strong>'+related.map(x=>'<a href="#research/'+x.id+'">'+sanitize(x.title)+'</a>').join('')+'</div>':'')+(use?'<a class="lr-demo" href="'+use[0]+'">'+use[1]+' ↗</a>':'')+'</article></div>';
     }
-
-    function renderContents(focusTarget) {
-      const isDirection = mode === 'direction';
-      const selected = isDirection ? getDirection(activeDirection) : getModule(activeModule);
-      const field = isDirection ? getField(fieldId) : null;
-      const visible = isDirection ? directions.filter(item => item.field === fieldId)
-        : modules.filter(item => moduleFilter === 'all' || item.initial);
-      const filters = isDirection
-        ? fields.map(item => button('field', item.id, item.title, item.id === fieldId)).join('')
-        : [button('filter', 'all', '全部六个模块', moduleFilter === 'all'),
-           button('filter', 'initial', '首期重点', moduleFilter === 'initial')].join('');
-      const list = visible.map(item => button('item', item.id, item.title, selected.id === item.id,
-        '<i class="lr-arrow" aria-hidden="true"></i>')).join('');
-      const related = isDirection ? modules.filter(module => module.links.includes(selected.id)) : selected.links.map(getDirection);
-      const relatedAction = isDirection ? 'module' : 'direction';
-      const detail = [
-        ['数据输入', selected.inputs], ['分析方法', selected.method],
-        ['决策产品', selected.output], ['验证与适用边界', selected.check]
-      ];
-      const programContext = selected.initial ? ' <span>首期重点</span>' : '';
-      const scope = isDirection ? field.title : '供需分析平台' + programContext;
-      const experiment = !isDirection && selected.initial ?
-        `<a class="lr-demo" href="#experiment/${selected.id}">进入${({econ:'电力经济', forecast:'需求预测', security:'供需平衡'})[selected.id]}演示 <span aria-hidden="true">↗</span></a>` : '';
-      body.innerHTML = `
-        <div class="lr-mode" role="group" aria-label="框架视图">
-          ${button('mode', 'direction', '网级研究方向', isDirection)}
-          ${button('mode', 'module', '供需平台模块', !isDirection)}
-        </div>
-        <p class="lr-intro">${isDirection ? '网级实验室设置三大领域、十三个方向。选择一个方向，可查看研究问题及其对接的平台模块。' :
-          '供需平台总体设计包含六个模块。首期研究聚焦电力与经济耦合、需求预测与平衡、保供预警。'}</p>
-        <div class="lr-field" role="group" aria-label="${isDirection ? '研究领域' : '模块范围'}">${filters}</div>
-        <div class="lr-grid">
-          <nav class="lr-directory" aria-label="${isDirection ? '研究方向目录' : '平台模块目录'}">
-            <h2>${isDirection ? `研究方向（${visible.length}）` : `平台模块（${visible.length}）`}</h2>
-            <div class="lr-list">${list}</div>
-          </nav>
-          <article class="lr-detail" aria-label="研究设计">
-            <p class="lr-context">${scope}</p>
-            <h3>${sanitize(selected.title)}</h3>
-            <p class="lr-question">${sanitize(selected.question)}</p>
-            <dl class="lr-methods">${detail.map(([label, value]) => `<div><dt>${label}</dt><dd>${sanitize(value)}</dd></div>`).join('')}</dl>
-            <div class="lr-related"><strong>${isDirection ? '对接模块' : '关联研究方向'}</strong>
-              ${related.map(item => button(relatedAction, item.id, item.title)).join('')}
-            </div>
-            ${experiment}
-          </article>
-        </div>`;
-      if (focusTarget) {
-        const target = [...body.querySelectorAll('button')].find(item =>
-          item.dataset.action === focusTarget[0] && item.dataset.value === focusTarget[1]);
-        if (target) target.focus({preventScroll:true});
-      }
-    }
-
-    root.addEventListener('click', event => {
-      const btn = event.target.closest('button[data-action]');
-      if (!btn || !root.contains(btn)) return;
-      const {action, value} = btn.dataset;
-      let nextFocus = [action, value];
-      if (action === 'mode') {
-        mode = value;
-      } else if (action === 'field') {
-        fieldId = value;
-        if (getDirection(activeDirection).field !== fieldId) activeDirection = directions.find(item => item.field === fieldId).id;
-      } else if (action === 'filter') {
-        moduleFilter = value;
-        if (moduleFilter === 'initial' && !getModule(activeModule).initial) activeModule = 'econ';
-      } else if (action === 'item') {
-        if (mode === 'direction') activeDirection = value;
-        else activeModule = value;
-      } else if (action === 'module') {
-        mode = 'module';
-        activeModule = value;
-        moduleFilter = 'all';
-        nextFocus = ['item', value];
-      } else if (action === 'direction') {
-        mode = 'direction';
-        activeDirection = value;
-        fieldId = getDirection(value).field;
-        nextFocus = ['item', value];
-      }
-      renderContents(nextFocus);
-    });
-    renderContents();
+    el.onclick=e=>{
+      const b=e.target.closest('button[data-key]');if(!b)return;
+      const {key,value}=b.dataset;
+      if(key==='mode'){mode=value;current=mode==='hard'?hard[0]:mode==='soft'?directions.find(x=>x.field===field):modules[0];}
+      if(key==='field'){field=value;current=directions.find(x=>x.field===field);}
+      if(key==='filter'){onlyExamples=value==='demo';if(onlyExamples&&!current.initial)current=modules[0];}
+      if(key==='item')current=(mode==='hard'?hard:mode==='soft'?directions:modules).find(x=>x.id===value);
+      history.replaceState(null,'','#research/'+current.id);draw();
+      [...el.querySelectorAll('button')].find(x=>x.dataset.key===key&&x.dataset.value===value)?.focus({preventScroll:true});
+    };
+    draw();
   }
-
-  window.LabResearch = {render};
+  window.LabResearch={render};
 })();

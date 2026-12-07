@@ -10,7 +10,8 @@
   function tourSteps() {
     const policy = (window.LabIntelData?.policies?.items || []).find(item => item.reviewStatus === 'reviewed');
     return [
-      ['overview','五省区能源供给如何变化？在中国地图上选择指标和统计期。'],
+      ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
+      ['load/neso','看一天的负荷何时达峰，并与上周同日比较。'],
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究影响。'],
       ['experiment/econ','用电增长主要来自哪些行业？'],
@@ -63,8 +64,8 @@
     const change=100-net[index];
     document.querySelector('#hero-note').innerHTML='13时至19时，净负荷指数上升 <b>'+change.toFixed(1)+'</b> 点';
   }
-  function home() {
-    window.LabDashboard.render(main, cards, art, drawHero);
+  function home(focus) {
+    window.LabDashboard.render(main, cards, art, drawHero, focus);
   }
   function renderTour(hash) {
     const steps=tourSteps();
@@ -72,7 +73,7 @@
     if(i<0)touring=false;
     tourbar.hidden=!touring;
     if(!touring){tourbar.replaceChildren();return;}
-    tourbar.innerHTML='<div class="tour-inner"><span class="tour-number">汇报演示 '+(i+1)+' / '+steps.length+'</span><strong class="tour-question">'+steps[i][1]+'</strong><div class="tour-controls"><button data-step="back" '+(i===0?'disabled':'')+'>上一步</button>'+(i<steps.length-1?'<button data-step="next">下一步 →</button>':'')+'<button data-step="exit">结束演示</button></div></div>';
+    tourbar.innerHTML='<div class="tour-inner"><span class="tour-number">研究导览 '+(i+1)+' / '+steps.length+'</span><strong class="tour-question">'+steps[i][1]+'</strong><div class="tour-controls"><button data-step="back" '+(i===0?'disabled':'')+'>上一步</button>'+(i<steps.length-1?'<button data-step="next">下一步 →</button>':'')+'<button data-step="exit">结束演示</button></div></div>';
     tourbar.querySelector('.tour-controls').addEventListener('click',event=>{
       const step=event.target.dataset.step;
       if(step==='exit'){endTour();return;}
@@ -85,12 +86,12 @@
     const hash=(location.hash||'#overview').slice(1);
     if(hash==='main-content'){main.focus();return;}
     let [page,focus]=hash.split('/');
-    if(!['overview','research','experiment','resources','policy','energy','knowledge'].includes(page)) page='overview';
+    if(!['overview','research','experiment','resources','policy','energy','knowledge','load'].includes(page)) page='overview';
     if(page==='experiment'&&!cards.some(c=>c.id===focus))focus='security';
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
     renderTour(hash);
-    if(page==='overview') home();
+    if(page==='overview') home(focus);
     else {
       main.innerHTML='<div class="bodywrap page-section">'+(page==='experiment'?'<header class="section-intro"><h1>模型推演</h1><p>选择研究问题，比较基准与调整后的结果。所有输入均为演示用合成数据。</p></header><nav class="experiment-nav" aria-label="选择研究模型">'+cards.map(c=>'<a '+(focus===c.id?'aria-current="page"':'')+' href="'+routeHref(c.id)+'">'+c.type+'</a>').join('')+'</nav>':'')+'<div id="model-mount"></div></div>';
       const mount=document.querySelector('#model-mount');
@@ -99,13 +100,14 @@
         try { id=decodeURIComponent(focus||''); } catch { id=''; }
         window.LabIntel.render(mount,page,id);
       }
+      if(page==='load') window.PublicLoad.render(mount,focus);
       if(page==='research') window.LabResearch.render(mount,focus);
       if(page==='resources') window.LabResources.render(mount,focus);
       if(page==='knowledge') window.LabKnowledge.render(mount,focus);
       if(page==='experiment'&&focus==='security') window.LabScenario.render(mount);
       if(page==='experiment'&&focus!=='security') window.LabMethods.render(mount,focus);
     }
-    document.title=({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源','knowledge':'供需分析知识'}[page])+' · 能源电力供需研究平台';
+    document.title=({'overview':'研究总览','policy':'国家能源电力政策','energy':'一次能源监测','research':'研究框架','experiment':'模型推演','resources':'成果与资源','knowledge':'供需分析知识','load':'国际负荷曲线'}[page])+' · 能源电力供需研究平台';
     if(lastRoute){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
     lastRoute='#'+hash;
   }
