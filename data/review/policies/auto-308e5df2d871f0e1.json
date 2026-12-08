@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-308e5df2d871f0e1",
+ "title": "关于新形势下配电网高质量发展的指导意见(发改能源〔2024〕187号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202403/t20240301_1364313.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T19:54:34+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4916,
+  "completion_tokens": 392,
+  "total_tokens": 5308,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3380
+ },
+ "sourceChars": 5601,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年，配电网具备5亿千瓦左右分布式新能源、1200万台左右充电桩接入能力。",
+   "quote": "具备5亿千瓦左右分布式新能源、1200万台左右充电桩接入能力",
+   "locator": "第一部分（三）发展目标",
+   "quoteFound": true
+  },
+  {
+   "text": "直接接入配电网的新能源场站、储能电站接网工程投资原则上由电网企业承担；电网企业建设困难或时序不匹配的，相关主体可自主投资，经协商后由电网企业依法依规回购。",
+   "quote": "直接接入配电网的新能源场站、储能电站接网工程投资原则上由电网企业承担",
+   "locator": "第四部分（二）优化项目投资管理",
+   "quoteFound": true
+  },
+  {
+   "text": "2025年电网企业全面淘汰S7（含S8）型和运行年限超25年且能效达不到准入水平的配电变压器；全社会在运能效节能水平及以上变压器占比较2021年提高超过10个百分点。",
+   "quote": "2025年，电网企业全面淘汰S7（含S8）型和运行年限超25年且能效达不到准入水平的配电变压器",
+   "locator": "第二部分（二）提高装备能效和智能化水平",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按分布式新能源和充电桩接入能力目标，分省核对配电网可接入容量与已备案项目，测算受阻容量对就近消纳和高峰负荷的影响；将接网工程投资主体和回购安排纳入项目投产情景。",
+ "locator": "第一部分（三）；第二部分（二）；第四部分（二）",
+ "keyTerms": [
+  "接网工程投资"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "复核“5亿千瓦”“1200万台”是否确为2025年目标口径；接网工程回购条款的适用条件需回原文核对；原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

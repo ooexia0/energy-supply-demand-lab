@@ -1,0 +1,65 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-346052d20dacad3b",
+ "title": "关于进一步加快电力现货市场建设工作的通知(发改办体改〔2023〕813号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202311/t20231101_1361704.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T19:54:34+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3643,
+  "completion_tokens": 474,
+  "total_tokens": 4117,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2107
+ },
+ "sourceChars": 3379,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "各省/区域、省间现货市场连续运行一年以上并按出清结果调度结算的，可经第三方评估后转正式运行，报国家发展改革委、国家能源局备案。",
+   "quote": "各省/区域、省间现货市场连续运行一年以上，并依据市场出清结果进行调度生产和结算的，可按程序转入正式运行。",
+   "locator": "第二部分（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "福建2023年底前开展长周期结算试运行，浙江2024年6月前启动连续结算试运行，辽宁、江苏、安徽、河南、湖北、河北南网、江西、陕西力争2023年底前开展长周期结算试运行。",
+   "quote": "福建尽快完善市场方案设计，2023年底前开展长周期结算试运行。浙江加快市场衔接，2024年6月前启动现货市场连续结算试运行。",
+   "locator": "第二部分（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "现货试点地区按2030年新能源全面参与市场交易节点制定分步方案；暂未参与现货的新能源视为价格接受者出清，按原价格机制结算并公平承担不平衡费用。",
+   "quote": "暂未参与所在地区现货市场的新能源发电主体，应视为价格接受者参与电力现货市场出清，可按原有价格机制进行结算",
+   "locator": "第三部分（五）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按各省现货市场所处阶段（未运行、长周期试运行、连续结算、正式运行）分档设定出清价格上下限和偏差结算假设。新能源按价格接受者出清时，需另设其不参与报价、仅承担不平衡费用的情景，核对不平衡费用分摊口径。",
+ "locator": "第二部分（一）（二）；第三部分（五）；第四部分（十）",
+ "keyTerms": [
+  "连续运行一年",
+  "2030年新能源全面参与",
+  "价格接受者"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "issuers": [
+  "国家发展改革委办公厅",
+  "国家能源局综合司"
+ ],
+ "reviewNote": "发文日期正文落款为2023年10月12日，与平台标注的2023-11-01不一致，需核对；发文机关为两办公厅，平台“发文机关待复核”应补全。浙江、福建及八省试运行时间点需逐字回原文核对。原文完整，未被截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

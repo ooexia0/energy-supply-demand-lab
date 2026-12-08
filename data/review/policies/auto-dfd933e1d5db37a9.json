@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-dfd933e1d5db37a9",
+ "title": "关于加强绿色电力证书与节能降碳政策衔接大力促进非化石能源消费的通知(发改环资〔2024〕113号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202402/t20240202_1363856.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T19:54:34+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3733,
+  "completion_tokens": 415,
+  "total_tokens": 4148,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2197
+ },
+ "sourceChars": 3436,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "“十四五”省级节能目标责任评价考核中，可再生能源、核电等非化石能源消费量从能源消费总量中扣除，据此核算各地区能耗强度降低指标。",
+   "quote": "将可再生能源、核电等非化石能源消费量从各地区能源消费总量中扣除，据此核算各地区能耗强度降低指标。",
+   "locator": "第二部分第（一）条",
+   "quoteFound": true
+  },
+  {
+   "text": "跨省绿证交易对应电量按绿证流向计入受端省份可再生能源消费量，不再计入送端；受端通过绿证抵扣的量原则上不超过完成能耗强度下降目标所需节能量的50%。",
+   "quote": "受端省份通过绿证交易抵扣的可再生能源消费量，原则上不超过本地区完成“十四五”能耗强度下降目标所需节能量的50%。",
+   "locator": "第二部分第（三）条",
+   "quoteFound": true
+  },
+  {
+   "text": "绿证现阶段仅可交易一次，不得由第三方收储转卖；价格由市场形成，跨省交易不得被限制，也不得向企业摊派购买任务。",
+   "quote": "现阶段绿证仅可交易一次，不得通过第三方开展绿证收储和转卖。",
+   "locator": "第三部分第（七）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算省级能耗强度时，把非化石能源消费量和跨省绿证抵扣量单列，抵扣上限按所需节能量的50%设置情景；核对绿证对应电量的生产时间与考核年度是否一致，避免与绿电交易电量重复扣除。",
+ "locator": "第二部分第（一）、（三）、（四）条；第三部分第（七）条",
+ "keyTerms": [
+  "能耗强度",
+  "跨省绿证交易",
+  "50%"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家统计局",
+  "国家能源局"
+ ],
+ "reviewNote": "发文机关在原文落款为国家发展改革委、国家统计局、国家能源局，与给出的“待复核”不一致，请核对。第（三）条“所需节能量的50%”口径需回原文确认；原文完整，未被截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

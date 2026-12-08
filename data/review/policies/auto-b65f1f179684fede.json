@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-b65f1f179684fede",
+ "title": "关于核定跨省天然气管道运输价格的通知(发改价格〔2023〕1628号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202312/t20231205_1362429.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T19:54:34+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3639,
+  "completion_tokens": 467,
+  "total_tokens": 4106,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2103
+ },
+ "sourceChars": 2466,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "四个价区含税运价率核定：西北0.1262、东北0.1828、中东部0.2783、西南0.3411元/千立方米·公里，自2024年1月1日起执行。",
+   "quote": "核定西北价区运价率为0.1262元/千立方米·公里（含9%增值税，下同），东北价区运价率为0.1828元/千立方米·公里，中东部价区运价率为0.2783元/千立方米·公里，西南价区运价率为0.3411元/千立方米·公里。",
+   "locator": "第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "国家管网集团按各价区运价率和入口至出口运输距离，计算具体管道运输价格表并公开。",
+   "quote": "国家石油天然气管网集团有限公司应当根据各价区运价率，以及天然气入口与出口的运输距离，计算确定管道运输具体价格表，并通过公司门户网站或指定平台向社会公开。",
+   "locator": "第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "附件按价区列明主要跨省干线及支干线、联络线；未列明的跨省管道按所属价区运价率执行。",
+   "quote": "表中未注明的其他跨省天然气管道及重要支干线和必要联络线，按照所属价区运价率执行。",
+   "locator": "附件注",
+   "quoteFound": true
+  }
+ ],
+ "impact": "影响有限：文件只定管输价，不涉及气量、用气结构或发电安排。做气电燃料成本时，可按电厂所在价区和气源入口距离重算管输费，核对跨价区气源路径，不宜据此调整供需平衡或保供测算。",
+ "locator": "第一、二条及附件注",
+ "keyTerms": [
+  "0.3411元/千立方米·公里",
+  "2024年1月1日"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委"
+ ],
+ "reviewNote": "核对四个价区运价率数字及执行日期是否与原文一致；附件表格在文本中顺序错乱，价区与管道对应关系需回原PDF核对，我未据此转述具体管道归属。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}
