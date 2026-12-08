@@ -56,7 +56,7 @@
     });draw();
   }
   function policyHighlights(data) {
-    const items=(data.items||[]).filter(p=>p.reviewStatus==='reviewed').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+    const items=(data.items||[]).filter(p=>p.reviewStatus==='reviewed'&&p.relevance!=='low').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
     const names=Object.fromEntries((data.categories||[]).map(c=>[c.id,c.label]));
     return items.map(p=>'<a class="db-policy" href="'+link('policy',p.id)+'"><div><span>'+escape(names[p.category]||'国家政策')+'</span><time>'+escape(p.date)+'</time></div><h3>'+escape(p.title)+'</h3><p>'+escape(p.impact)+'</p><b>研究要点 <i>↗</i></b></a>').join('');
   }

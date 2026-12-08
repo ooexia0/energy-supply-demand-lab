@@ -1,7 +1,7 @@
 window.LabHandbook = {
  "chapters": {
   "balance": {
-   "headline": "晚峰看可用功率，全天看可供电量",
+   "headline": "晚峰是否紧张取决于可用功率，全天是否平衡取决于可供电量",
    "sections": [
     [
      "从用户需求还原到电网承担的负荷",
@@ -105,7 +105,7 @@ window.LabHandbook = {
    ]
   },
   "water": {
-   "headline": "从坝址以上的降雨和积雪，推到可发、可留、可送的水电",
+   "headline": "水电能发多少，要从坝址以上流域的降水和积雪算起",
    "sections": [
     [
      "按控制流域归集水量",
@@ -195,7 +195,7 @@ window.LabHandbook = {
    ]
   },
   "weather": {
-   "headline": "把天气过程换成分时出力，并跟踪恢复时间",
+   "headline": "风光出力随天气过程变化，灾害天气后的恢复时间需要单独估计",
    "sections": [
     [
      "正常天气按场站换算，灾害天气另建恢复曲线",
@@ -276,7 +276,7 @@ window.LabHandbook = {
    ]
   },
   "load": {
-   "headline": "把基础用电、天气增量和分布式自用分别核算",
+   "headline": "负荷变化由基础用电、天气增量和分布式光伏自用三部分组成",
    "sections": [
     [
      "同月估温敏，分季节、分小时复核",
@@ -375,7 +375,7 @@ window.LabHandbook = {
    ]
   },
   "fuel": {
-   "headline": "到厂燃料价格决定成本，边际机组决定价格传导时段",
+   "headline": "燃料涨价影响发电成本，是否推高电价取决于当时的边际机组",
    "sections": [
     [
      "电煤沿产地、港口、到厂三段核价",
@@ -466,7 +466,7 @@ window.LabHandbook = {
    ]
   },
   "grid": {
-   "headline": "发得出、留得下、送得到，分别核算",
+   "headline": "外送电量同时受送端电源出力、本地消纳和通道容量限制",
    "sections": [
     [
      "先查送端真正可以增送的部分",
@@ -558,7 +558,7 @@ window.LabHandbook = {
    ]
   },
   "market": {
-   "headline": "分开解释绝对价格、日前实时价差和用户结算成本",
+   "headline": "日前价、实时价和用户结算价反映的是三件不同的事",
    "sections": [
     [
      "按市场披露项重建竞价空间",
@@ -655,7 +655,7 @@ window.LabHandbook = {
    ]
   },
   "storage": {
-   "headline": "先问什么时段能调、能调多久，再核算能挣多少钱",
+   "headline": "评估调节资源，先确定可调时段和持续时长，再计算收益",
    "sections": [
     [
      "可用功率、可用电量和连续时长缺一不可",
@@ -749,7 +749,7 @@ window.LabHandbook = {
    ]
   },
   "carbon": {
-   "headline": "电量、环境属性、碳履约分别计量",
+   "headline": "一笔绿电交易涉及电量、环境属性和碳排放三本账",
    "sections": [
     [
      "把一笔绿电交易的价格拆开",
@@ -842,7 +842,7 @@ window.LabHandbook = {
    ]
   },
   "remote": {
-   "headline": "从可观测的地表变化，推到可以核实的供需指标",
+   "headline": "遥感信号只能作为线索，需用电量、水位或到港量核实",
    "sections": [
     [
      "水面与水色要走不同的验证路径",

@@ -261,6 +261,16 @@
       output:'充电负荷曲线、晚峰新增功率、午间可转移电量及出行需求满足率。',check:'用保有量和充电电量校准总量，以到站时刻和充电功率核验形状。跨国迁移时重估车型、通勤与家庭车位分布。',
       refs:[['Charging infrastructure access and operation to reduce the grid impacts of deep electric vehicle adoption','Nature Energy · 2022','比较基础设施可获得性和充电时段对净负荷的影响。','https://www.nature.com/articles/s41560-022-01105-7'],['Large-scale empirical study of electric vehicle usage patterns and charging infrastructure needs','npj Sustainable Mobility and Transport · 2025','用大规模出行和使用记录检验充电设施需求。','https://www.nature.com/articles/s44333-024-00023-3']],use:['#load/neso','查看大不列颠负荷形态']}
   ];
+  // Where a research direction already has material on the platform.
+  const platformLinks = {
+    global:['#hotspot/hormuz-2026','霍尔木兹海峡局势专题'],
+    'multi-energy':['#energy','燃料供给与价格数据'],
+    region:['#atlas','分省发电量地图'],
+    resilience:['#tools/security','保供校核工具（合成示例）'],
+    nowcast:['#series','Wind 用电与行业序列'],
+    elasticity:['#tools/econ','行业用电分解工具（合成示例）'],
+    flexible:['#load','国际负荷曲线']
+  };
   function render(container,focus) {
     let h=hard.find(x=>x.id===focus), module=getModule(focus), direction=getDirection(focus);
     let mode=h||focus==='hard'?'hard':module||focus==='modules'?'modules':'soft';
@@ -279,7 +289,7 @@
       const design=[['数据输入',current.inputs],['方法与实施',current.method],['研究输出',current.output],['检验与适用条件',current.check]];
       const references=science?'<section class="frontier-refs"><h4>前沿文献与方法来源</h4>'+current.refs.map(([t,p,why,url])=>'<article><a href="'+sanitize(url)+'" target="_blank" rel="noopener noreferrer">'+sanitize(t)+' ↗</a><small>'+sanitize(p)+'</small><p>'+sanitize(why)+'</p></article>').join('')+'</section>':'';
       const related=soft?modules.filter(m=>m.links.includes(current.id)):science?[]:current.links.map(getDirection);
-      const use=science?current.use:(!soft&&current.initial)?['#tools/'+current.id,'打开工具（合成示例）']:null;
+      const use=science?current.use:soft?platformLinks[current.id]:current.initial?['#tools/'+current.id,'打开工具（合成示例）']:null;
       el.innerHTML='<div class="lr-mode" role="group" aria-label="研究类别">'+[['soft','研究方向'],['hard','前沿方法'],['modules','模型模块']].map(([k,t])=>btn('mode',k,t,k===mode)).join('')+'</div>'+
         (sub?'<div class="lr-field" role="group" aria-label="分类筛选">'+sub+'</div>':'')+'<div class="lr-grid"><nav class="lr-directory" aria-label="研究目录"><h2>'+(mode==='modules'?'工具模块':'研究方向')+'（'+list.length+'）</h2><div class="lr-list">'+list.map(x=>btn('item',x.id,x.title,x.id===current.id)).join('')+'</div></nav><article class="lr-detail"><p class="lr-context">'+(soft?getField(field).title:science?'前沿研究与方法':'模型工具')+'</p><h3>'+sanitize(current.title)+'</h3><p class="lr-question">'+sanitize(current.question)+'</p><dl class="lr-methods">'+design.map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+sanitize(v)+'</dd></div>').join('')+'</dl>'+references+
         (related.length?'<div class="lr-related"><strong>'+(soft?'相关工具':'相关研究')+'</strong>'+related.map(x=>'<a href="#research/'+x.id+'">'+sanitize(x.title)+'</a>').join('')+'</div>':'')+(use?'<a class="lr-demo" href="'+use[0]+'">'+use[1]+' ↗</a>':'')+'</article></div>';

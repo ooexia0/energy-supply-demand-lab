@@ -4,7 +4,7 @@
  "title": "关于印发《核电厂退役准备管理暂行办法》的通知(发改能源规〔2026〕582号)",
  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202605/t20260519_1405292.html",
  "category": "supply",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-08T09:22:47+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -21,7 +21,7 @@
  "truncated": false,
  "highlights": [
   {
-   "text": "退役费用在机组商运后运行期内逐年提取，原则上按竣工决算建成价的一定比例计提，累计提取率暂按不低于10%执行。",
+   "text": "退役费用在机组商运后的运行期内逐年提取、列入生产成本，总量原则上按竣工决算建成价的一定比例计提，累计提取率暂按不低于10%执行。",
    "quote": "累计提取率暂按不低于 10%执行",
    "locator": "第十三条",
    "quoteFound": true
@@ -33,17 +33,17 @@
    "quoteFound": true
   },
   {
-   "text": "办法自2026年7月1日起施行，有效期5年，适用于核电厂退役准备工作。",
+   "text": "办法自2026年7月1日起施行，有效期5年。",
    "quote": "本办法自 2026 年 7 月 1 日起施行，有效期 5 年",
    "locator": "第十八条",
    "quoteFound": true
   }
  ],
- "impact": "对电力供需平衡测算影响有限：退役准备不改变在运机组的出力和可用容量。可在长期电源规划中把退役费用计入核电成本参数，核对各机组商运年份以确定提取起点。",
- "locator": "第十三条、第十八条",
+ "impact": "对供需测算的影响有限。办法规定退役费用提取和退役准备，不改变在运核电机组的出力和可用容量；长期电源成本测算可把不低于10%的累计提取率计入核电成本。",
+ "locator": "第十三条、第十四条、第十八条",
  "keyTerms": [
   "10%",
-  "5年",
+  "生产成本",
   "2026年7月1日"
  ],
  "relevance": "low",
@@ -57,5 +57,8 @@
   "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
   "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
   "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
- ]
+ ],
+ "reviewedBy": "agent",
+ "reviewSummary": "核实计提基数为竣工决算建成价；删去 H3 中原文无据的适用范围表述，impact 精简。",
+ "publishedAt": "2026-12-08T09:34:59+08:00"
 }

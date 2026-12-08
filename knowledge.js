@@ -57,7 +57,7 @@
     return '<header class="k-lead">'+(overline?'<span>'+escape(overline)+'</span>':'')+'<h1>'+escape(title)+'</h1><p>'+escape(body)+'</p></header>';
   }
   function topLinks(){
-    return '<nav class="h-tools" aria-label="知识专栏工具">'+link('data','指标数据表')+link('regions','南方五省区')+link('sources','研究条目检索')+'</nav>';
+    return '<nav class="h-tools" aria-label="研究专题工具">'+link('data','指标数据表')+link('regions','南方五省区')+link('sources','研究条目检索')+'</nav>';
   }
   const provinceNav=()=>'<nav class="k-provs" aria-label="省区">'+provinces.map((p,i)=>link('region-'+i,p[0])).join('')+'</nav>';
   const topicNav=()=>'<nav class="k-provs" aria-label="分析专题">'+topics.map(t=>link(t.id,t.title)).join('')+'</nav>';
@@ -102,9 +102,9 @@
       '<header class="k-mast"><div class="k-mastcopy"><h1>研究专题</h1><p>'+entries.length+' 篇供需分析资料按 10 个研究问题整理，涉及负荷、燃料、来水、风光出力和省间交换如何共同改变电力平衡。每个专题列出关键数值、计算方法和适用条件。</p><div class="k-actions">'+link('data','查指标数据')+link('sources','检索研究条目')+link('regions','看南方五省区')+'</div></div>'+
       '<section class="k-cover h-feature"><div class="k-coverlabel">广东与云南 · 汛末供需变化</div><strong>粤滇日前价差由正转负</strong><div class="h-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南，元/兆瓦时</p>'+link(itemRoute(source),'查看受电、来水与负荷 →')+'</section></header>'+
       '<section class="h-index"><h2>按研究问题查阅</h2><div class="k-topicgrid">'+topics.map(t=>'<a class="k-topic" href="#knowledge/'+t.id+'"><strong>'+escape(t.title)+'</strong><span>'+escape(chapters[t.id].headline)+'</span></a>').join('')+'</div></section>'+
-      table('供需研究常用数据',highlights,['研究问题','地区或时段','可以直接引用的结果'])+
+      table('供需研究常用数据',highlights,['研究问题','地区或时段','结果'])+
       '<section class="h-index"><h2>南方五省区</h2>'+provinceNav()+'</section>'+
-      '<section class="h-panel h-scope"><h2>资料范围</h2><p>选取大地量子公众号2019年1月以来与能源电力供需有关的资料，收录截至2026年12月6日的'+entries.length+'篇。研究条目保留样本期、统计范围和出处，部分交易规则另附正式文件。各页图表均可追溯到对应资料。</p>'+topLinks()+'</section></div>';
+      '<section class="h-panel h-scope"><h2>资料范围</h2><p>选取大地量子公众号2019年1月以来与能源电力供需有关的资料，收录截至2026年12月6日的'+entries.length+'篇。每个研究条目注明样本期、统计范围和原文链接，部分交易规则附正式文件。</p>'+topLinks()+'</section></div>';
   }
   function topicPage(mount,t){
     const g=chapters[t.id];
@@ -120,7 +120,7 @@
   }
   function regions(mount,i){
     if(i===undefined){
-      mount.innerHTML='<div class="labk">'+crumbs('南方五省区')+header('南方五省区','从本地负荷、电源结构、燃料与来水出发，再看送受端怎样相互影响。各省区单列历史实绩、样本期和区域运行案例。')+topLinks()+
+      mount.innerHTML='<div class="labk">'+crumbs('南方五省区')+header('南方五省区','广东、海南以负荷和气电为主要变量，云南、贵州、广西以来水、电煤和外送为主要变量。各省区列出历史实绩、样本期和运行案例。')+topLinks()+
         '<div class="k-regions">'+areas.map((a,j)=>'<article class="k-region"><div class="k-regionhead"><h2>'+link('region-'+j,a.title)+'</h2></div><p>'+escape(a.intro)+'</p><h3>'+escape(a.rows[0][0])+' · '+escape(a.rows[0][1])+'</h3><p>'+escape(a.rows[0][2])+'</p>'+cite(a.rows[0][3])+'<div class="h-tools">'+link('region-'+j,'查看数据与研究条目 →')+'</div></article>').join('')+'</div></div>';return;
     }
     const area=areas[i],name=provinceNames[i],ids=[...new Set(area.rows.flatMap(r=>list(r[3])))];
@@ -152,7 +152,7 @@
   function catalogue(mount,pre){
     const groupNames=[...new Set(entries.flatMap(s=>[...s.areas]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     const years=[...new Set(entries.map(s=>s.date.slice(0,4)))].sort().reverse();
-    mount.innerHTML='<div class="labk">'+crumbs('研究条目检索')+header('研究条目检索','在'+entries.length+'个条目中检索数据、方法、样本期、地区或发表年份。结果直接显示研究结论，可进入详情核对指标和出处。')+topLinks()+
+    mount.innerHTML='<div class="labk">'+crumbs('研究条目检索')+header('研究条目检索','在'+entries.length+'个条目可按关键词、地区和年份检索，结果列出每条资料的主要结论。')+topLinks()+
       '<form class="k-filters" role="search"><label>检索知识与数据<input type="search" name="q" placeholder="输入关键词或数值，如 覆冰、527.9"></label><label>专题<select name="tag"><option value="">全部专题</option>'+options(selects)+'</select></label><label>地区<select name="area"><option value="">全部地区</option>'+options(groupNames.map(g=>[g,g]))+'</select></label><label>发表年份<select name="year"><option value="">全部年份</option>'+options(years.map(y=>[y,y]))+'</select></label></form><div class="k-results" aria-live="polite"></div><div class="h-entrylist"></div><div class="k-pages"></div></div>';
     const form=mount.querySelector('form'),out=mount.querySelector('.h-entrylist'),status=mount.querySelector('.k-results'),pages=mount.querySelector('.k-pages');
     let page=0;const size=12;
@@ -184,7 +184,7 @@
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   function dataPage(mount,pre){
-    mount.innerHTML='<div class="labk">'+crumbs('指标数据表')+header('指标数据表','同一指标按地区、时段或情景逐行列示。可按关键词或专题筛选，导出的表格保留数值、单位、统计口径和来源网址。')+topLinks()+
+    mount.innerHTML='<div class="labk">'+crumbs('指标数据表')+header('指标数据表','研究条目中引用的数值，每行一个地区、时段或情景。导出的 CSV 含数值、单位、口径说明和原文链接。')+topLinks()+
       '<form class="k-filters h-datafilters" role="search"><label>查指标或地区<input type="search" name="q" placeholder="例如 广东 受电、2026年2月、绿电"></label><label>专题<select name="tag"><option value="">全部专题</option>'+options(selects)+'</select></label><button type="button" class="h-more">导出当前数据 CSV</button></form><div class="k-results" aria-live="polite"></div><div class="h-datalist"></div></div>';
     const form=mount.querySelector('form'),out=mount.querySelector('.h-datalist'),status=mount.querySelector('.k-results'),button=form.querySelector('button');
     let selected=[];

@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from policy_notes import CATALOG, REVIEW, CHINA  # noqa: E402
+from policy_notes import CATALOG, REVIEW, CHINA, issuer_label  # noqa: E402
 
 
 def fail(name, message):
@@ -65,6 +65,10 @@ def main():
         item.update(highlights=highlights, impact=impact, reviewStatus="reviewed", reviewedOn=today,
                     locator=str(draft.get("locator") or item.get("locator") or "").strip(),
                     noteProcess="大模型起草，核对原文后发布")
+        if item.get("issuer") == "发文机关待复核" and draft.get("issuers"):
+            item["issuer"], item["issuers"] = issuer_label(draft["issuers"]), draft["issuers"]
+        if draft.get("relevance") in ("high", "medium", "low"):
+            item["relevance"] = draft["relevance"]
         terms = [t for t in draft.get("keyTerms", []) if any(t in h for h in highlights)]
         if terms:
             item["keyTerms"] = terms

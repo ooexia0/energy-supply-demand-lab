@@ -104,7 +104,7 @@
       input(sector + "基期用电占比，百分数", "weight", base.weights[i], 0, 100) + "</td><td>" +
       input(sector + "用电同比增速，百分数", "rate", base.rates[i], -100, 200) +
       '</td><td class="lm-contribution"></td></tr>').join("");
-    root.innerHTML = '<h3>谁在拉动用电增长？</h3><p class="lm-note">示例区域 · 合成数据。调整基期用电占比和本期增速，比较各部门拉动全社会用电增长的百分点。</p>' +
+    root.innerHTML = '<h3>谁在拉动用电增长？</h3><p class="lm-note">示例区域 · 合成数据。各部门对全社会用电增长的贡献，等于基期用电占比乘以本期增速。改变这两组参数，可以看出哪个部门对总增速的影响最大。</p>' +
       presets(economies) + '<div class="lm-lead" data-summary aria-live="polite"></div><div data-metrics></div>' +
       '<div class="lm-scroll"><table class="lm-economic"><thead><tr><th scope="col">用电类别</th><th scope="col">基期占比（%）</th><th scope="col">用电增速（%）</th><th scope="col">贡献（百分点）</th></tr></thead><tbody>' + rows +
       '</tbody><tfoot><tr><th scope="row">合计</th><td data-total-weight></td><td>—</td><td data-total-rate></td></tr></tfoot></table></div>' +
@@ -219,7 +219,7 @@
       p.name + '<output for="' + prefix + p.id + '" data-output="' + p.id + '"></output></label><input type="range" id="' +
       prefix + p.id + '" data-param="' + p.id + '" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' +
       climates[0].values[i] + '"></div>').join("");
-    root.innerHTML = '<h3>高温和春节错期会怎样改变月度电量？</h3><p class="lm-note">示例区域 · 合成数据。采用最近一年各月用电量构建趋势基线，分别测算高温带来的新增电量和春节错期带来的月间转移。</p>' +
+    root.innerHTML = '<h3>高温和春节错期会怎样改变月度电量？</h3><p class="lm-note">示例区域 · 合成数据。趋势基线按上年同月用电量和基础增长率推算，在此基础上分别计入高温带来的新增电量和春节错期造成的月间转移。</p>' +
       presets(climates) + '<div class="lm-lead" data-summary aria-live="polite"></div><div data-metrics></div><div class="lm-sliders">' +
       controls + '</div><div data-chart></div><details><summary>查看12个月的电量分解</summary><div class="lm-scroll"><table><thead><tr><th>月份</th><th>上年样本</th><th>趋势基线</th><th>高温增量</th><th>春节移量</th><th>调整后预测</th></tr></thead><tbody data-rows></tbody></table></div><p class="lm-note">单位为亿千瓦时。合计按未舍入值计算。</p></details>' +
       '<details><summary>计算方法与适用范围</summary><p class="lm-method">趋势基线＝上年同月电量 ×（1＋基础增长率）。初始增长率采用样本最近6个月累计用电同比。7、8月按所设高温增幅调增基线，6、9月取该增幅的一半。春节参数为正表示从2月移至1月，为负表示从1月移至2月，两个月合计不变。上述参数是演示假设，可作比较静态分析。</p><p class="lm-method">真实预测需结合各地工作日历、停复工、日度气温敏感性及最新经济指标估计参数。月度电量用于观察能量需求，顶峰容量还需小时负荷曲线。</p></details>' + backtest();
@@ -239,7 +239,7 @@
       let summary = "情景下全年用电量" + num(sum(projected)) + "亿千瓦时，" + month + "月用电量最高。";
       if (hotSum > 0) summary += "高温使6—9月合计增加" + num(hotSum) + "亿千瓦时。";
       if (shift !== 0) summary += "春节错期使" + (shift > 0 ? "2月" : "1月") + "的" + num(Math.abs(shift)) + "亿千瓦时移至" + (shift > 0 ? "1月" : "2月") + "，全年电量不变。";
-      if (hotSum === 0 && shift === 0) summary += "各月按基础增长率推算，可切换高温或春节情景查看额外影响。";
+      if (hotSum === 0 && shift === 0) summary += "各月按基础增长率推算。选择高温或春节情景后，图中显示额外增减的电量。";
       root.querySelector("[data-summary]").textContent = summary;
       root.querySelector("[data-metrics]").innerHTML = tiles([["全年预测电量", num(sum(projected)), "亿千瓦时"], ["较上年增长", signed(yoy, 2), "%"], ["较趋势基线增量", signed(sum(projected) - sum(base)), "亿千瓦时"]]);
       root.querySelector("[data-chart]").innerHTML = lineChart(base, projected);

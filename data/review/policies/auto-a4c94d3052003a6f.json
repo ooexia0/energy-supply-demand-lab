@@ -4,7 +4,7 @@
  "title": "关于印发《完善碳排放统计核算体系工作方案》的通知(发改环资〔2024〕1479号)",
  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202410/t20241024_1393879.html",
  "category": "transition",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-08T09:23:08+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -27,7 +27,7 @@
    "quoteFound": true
   },
   {
-   "text": "定期更新全国及各省级地区电力平均排放因子和化石能源电力排放因子，为各层级碳排放核算提供支撑。",
+   "text": "研究完善电力平均排放因子核算方法，定期更新全国及各省级地区的电力平均排放因子和化石能源电力排放因子，由生态环境部、国家统计局牵头。",
    "quote": "定期更新全国及各省级地区电力平均排放因子和化石能源电力排放因子",
    "locator": "二、重点任务（六）17",
    "quoteFound": true
@@ -39,7 +39,7 @@
    "quoteFound": true
   }
  ],
- "impact": "影响有限。文件面向碳排放统计核算体系建设，未涉及电力供需平衡、保供测算或电力交易规则。研究人员可在核算相关分析中关注电力排放因子更新节奏，供需测算参数无需调整。",
+ "impact": "对供需测算的影响有限。文件针对碳排放统计核算，不涉及电力供需平衡或保供参数；平台如测算用电量或电源结构变化对应的碳排放，应采用最新发布的省级电力平均排放因子。",
  "locator": "一、主要目标；二、重点任务（三）8、（六）17",
  "keyTerms": [
   "2025年",
@@ -57,5 +57,8 @@
   "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
   "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
   "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
- ]
+ ],
+ "reviewedBy": "agent",
+ "reviewSummary": "转述核实无误，H2 补牵头部门，impact 改为明确的口径提示。",
+ "publishedAt": "2026-12-08T09:34:59+08:00"
 }

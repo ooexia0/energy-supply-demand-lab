@@ -207,7 +207,7 @@
     const topics = data.hotspots?.topics || [];
     const days = data.digest?.days || [];
     const latest = days[0];
-    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态</div><h1>热点研判</h1><p>从正在发生的能源事件出发，把公开报道、平台数据和测算工具放在一起，回答供需研究中需要尽快给出判断的问题。每个专题列明依据和出处，测算参数可以自行调整。</p></div>' +
+    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态</div><h1>热点研判</h1><p>针对正在发生的能源事件，结合公开报道、平台数据和测算工具，判断其对国际和国内能源电力供需的影响。每个专题注明出处，测算参数可以调整。</p></div>' +
       (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态</span><strong>' + dayLabel(latest.date) + ' · ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>查看全部动态 →</em></a>' : '') + '</header>' +
       '<h2 class="hs-h2">专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>更新于 ' + esc(t.updated) + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
       '<div class="hs-h2row"><h2 class="hs-h2">每日动态</h2><a href="#hotspot/daily">全部动态 →</a></div><p class="hs-sub">每天由大模型从公开报道中初选并起草，核对原文、修改措辞后发布。未经核对的草稿不会出现在这里。</p>' +
@@ -217,7 +217,7 @@
   function renderDaily(mount, data) {
     const topics = data.hotspots?.topics || [];
     const days = data.digest?.days || [];
-    mount.innerHTML = '<section class="hs" aria-label="每日动态"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态</nav><header class="section-intro"><h1>每日动态</h1><p>能源电力供需相关的公开报道，按日整理。每条均附原文链接。</p></header>' + digestDays(days, topics) + '</section>';
+    mount.innerHTML = '<section class="hs" aria-label="每日动态"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态</nav><header class="section-intro"><h1>每日动态</h1><p>与能源电力供需相关的公开报道，按日整理，每条附原文链接。</p></header>' + digestDays(days, topics) + '</section>';
   }
 
   function stat(label, value, note) {

@@ -213,7 +213,7 @@
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
       return {kicker:'政策', title:'国家能源电力政策',
-        lead:'收录国家层面能源电力政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。其中 '+reviewed+' 份已整理研究要点，说明对供需测算假设的影响；其余文件的要点正在整理。',
+        lead:'收录国家层面能源电力政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。'+(reviewed===items.length?'每份文件都整理了研究要点，说明它改变了哪些供需测算假设。':'其中 '+reviewed+' 份已整理研究要点，说明它改变了哪些供需测算假设；其余文件的要点正在整理。'),
         facts:[['收录',items.length,'份'],['有研究要点',reviewed,'份'],['最近公布',latest?esc(latest.date.slice(5)):'—']],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
     },

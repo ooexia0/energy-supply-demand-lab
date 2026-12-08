@@ -61,6 +61,44 @@ def source_text(doc):
     return text, len(text) > LIMIT_CHARS
 
 
+AGENCIES = ["国家发展改革委办公厅", "国家发展改革委", "国家能源局综合司", "国家能源局", "工业和信息化部办公厅",
+            "工业和信息化部", "国务院国资委", "市场监管总局办公厅", "市场监管总局", "财政部", "生态环境部",
+            "住房城乡建设部", "交通运输部", "商务部", "国家数据局", "国家统计局", "应急部", "国家矿山安监局",
+            "农业农村部", "中国气象局", "国家林业和草原局", "国家乡村振兴局", "自然资源部", "水利部"]
+
+
+def agencies(line):
+    found, rest = [], line
+    while rest:
+        name = next((a for a in AGENCIES if rest.startswith(a)), None)
+        if not name:
+            return None
+        found.append(name)
+        rest = rest[len(name):]
+    return found
+
+
+def signatories(doc, number=""):
+    """Read the issuing agencies from the signature block above the closing date."""
+    paragraphs = [squeeze(p) for p in doc.get("paragraphs", [])]
+    dates = [k for k, p in enumerate(paragraphs) if re.fullmatch(r"20\d\d年\d{1,2}月\d{1,2}日", p)]
+    if not dates:
+        return []
+    found, k = [], dates[-1] - 1
+    while k >= 0 and agencies(paragraphs[k]):
+        found = agencies(paragraphs[k]) + found
+        k -= 1
+    if found and number.startswith("发改") and found[0] not in ("国家发展改革委", "国家发展改革委办公厅"):
+        # Long signature lists are sometimes cut at the top of the web page; the number names the lead agency.
+        lead = "国家发展改革委办公厅" if number.startswith("发改办") else "国家发展改革委"
+        found = [lead] + [a for a in found if a != lead]
+    return found
+
+
+def issuer_label(names):
+    return "、".join(names[:2]) + f"等{len(names)}部门" if len(names) > 3 else "、".join(names)
+
+
 def system_prompt(examples):
     style = STYLE.read_text(encoding="utf-8") if STYLE.exists() else ""
     shots = "\n\n".join(
@@ -114,6 +152,7 @@ def draft_one(item, doc, prompt, key, model, base):
         "locator": str(result.get("locator") or "").strip(),
         "keyTerms": [str(t) for t in result.get("keyTerms", []) if str(t) and any(str(t) in h["text"] for h in highlights)][:3],
         "relevance": result.get("relevance", "medium"), "confidence": result.get("confidence", "medium"),
+        "issuers": signatories(doc, item.get("number", "")),
         "reviewNote": str(result.get("reviewNote") or ""),
         "checks": {
             "quotesFound": f"{sum(h['quoteFound'] for h in highlights)}/{len(highlights)}",

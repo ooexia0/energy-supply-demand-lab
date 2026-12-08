@@ -181,10 +181,10 @@
     function researchPanel(item) {
       const reviewed=item.reviewStatus==="reviewed", related=reviewed && relatedResearch[item.id];
       const highlights=list(item.highlights).map(h=>typeof h==="string"?h:text(h?.text)).filter(Boolean);
-      return '<div class="li-analysis"><h3>政策重点'+(reviewed?' · 要点转述':'')+'</h3>'+
-        (highlights.length?'<ul class="li-highlights">'+highlights.map(v=>'<li>'+highlight(v,item.category,item.keyTerms)+'</li>').join('')+'</ul>':'<p class="li-data-source">重点条款待整理。</p>')+
-        '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'待研判')+'</h3><p>'+
-        esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，条款及其对研究假设的影响待核实。")+'</p>'+
+      return '<div class="li-analysis"><h3>'+(reviewed?'政策重点 · 要点转述':'原文片段 · 自动摘取')+'</h3>'+
+        (highlights.length?'<ul class="li-highlights">'+highlights.map(v=>'<li>'+highlight(v,item.category,item.keyTerms)+'</li>').join('')+'</ul>':'<p class="li-data-source">研究要点正在整理。</p>')+
+        '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'研究要点整理中')+'</h3><p>'+
+        esc(reviewed ? (item.impact || "具体影响待补充。") : "这份文件的研究要点正在整理，可先阅读全文与附件。")+'</p>'+
         (related?'<a class="li-research-link" href="'+related[0]+'">'+related[1]+' →</a>':'')+'</section>'+
         (item.locator||item.noteProcess?'<div class="li-source">'+(item.locator?'<span>相关条文　'+esc(item.locator)+'</span>':'')+(item.noteProcess?'<span>'+esc(item.noteProcess)+(item.reviewedOn?' · '+esc(item.reviewedOn):'')+'</span>':'')+'</div>':'')+'</div>';
     }
@@ -222,7 +222,7 @@
       }
       const official=link(item.url,"官方发布页");
       detail.innerHTML='<div class="li-date">'+esc(categoryLabel(item.category))+'</div><h2>'+esc(item.title)+'</h2>'+
-        '<div class="li-meta">'+[item.issuer,item.number,item.date && (item.dateType || "公开日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
+        '<div class="li-meta">'+[list(item.issuers).length>3 ? list(item.issuers).join('、') : item.issuer,item.number,item.date && (item.dateType || "公开日期")+' '+item.date,item.issuedDate && item.issuedDate!==item.date && '成文日期 '+item.issuedDate].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
         '<div class="li-modebar"><div class="li-modes" role="group" aria-label="政策阅读内容">'+
         trigger("reading","research","研究要点",view==="research","li-mode")+trigger("reading","document","全文与附件",view==="document","li-mode")+
         '</div>'+official+'</div><div class="li-document-panel">'+(view==="document"?officialPanel(item):researchPanel(item))+'</div>';

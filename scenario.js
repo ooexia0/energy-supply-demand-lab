@@ -76,7 +76,7 @@
     const label=presets.find(p=>controls.every(c=>p[c.key]===state[c.key]))?.name || '自定义情景';
     return [
       '# 典型日供需情景测算',
-      '分析范围：'+state.area+'。情景：'+label+'。数据性质：独立合成的教学示例。',
+      '分析范围：'+state.area+'。情景：'+label+'。数据性质：合成示例，省区名称仅用于区分参数组，数值不对应真实运行数据。',
       '## 当前方案',
       ...controls.map(c=>'- '+c.name+'：'+percent(state[c.key])),
       '- 新增电源投产安排：'+(state.delay?'延期，当日不可用':'按期，当日可用')+'。',
