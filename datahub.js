@@ -1,11 +1,8 @@
 (() => {
   'use strict';
-  // One search box over every dataset on the platform: fuel series, Wind series, load curves,
-  // provincial generation, research measurements and curated institutional/brokerage/expert views.
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = v => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: 2});
   const clean = v => String(v ?? '').normalize('NFKC').toLowerCase();
-  // Common abbreviations are indexed alongside the Chinese names used in the source tables.
   const aliases = [
     ['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'],
     ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
@@ -54,17 +51,20 @@
     }
     try {
       const manifest = await (await fetch('./assets/public-data/manifest.json')).json();
-      for (const s of manifest.series || []) rows.push({
-        kind:'负荷曲线',
-        name:'实测负荷 · '+s.name,
-        region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
-        freq:(s.step / 60)+' 分钟',
-        value:s.peakMW ? '峰值 '+Math.round(s.peakMW).toLocaleString('zh-CN')+' MW' : '',
-        period:'2025 年全年',
-        source:s.operator,
-        href:'#load/'+encodeURIComponent(s.id),
-        extra:['负荷 需求 曲线', s.id, s.region || '', s.keywords || '', s.basis || ''].join(' '),
-      });
+      for (const s of manifest.series || []) {
+        const y26Peak = s.byYear?.['2026']?.peakMW || s.peakMW;
+        rows.push({
+          kind:'负荷曲线',
+          name:'实测负荷 · '+s.name,
+          region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
+          freq:(s.step / 60)+' 分钟',
+          value:y26Peak ? '2026 峰值 '+Math.round(y26Peak).toLocaleString('zh-CN')+' MW' : '',
+          period:'2025 至 '+(s.latestDate || '2026'),
+          source:s.operator,
+          href:'#load/'+encodeURIComponent(s.id),
+          extra:['负荷 需求 曲线 2025 2026', s.id, s.region || '', s.keywords || '', s.basis || ''].join(' '),
+        });
+      }
     } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
     try {
       const table = await window.LabSeriesBrowser.catalog();

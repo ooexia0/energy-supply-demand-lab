@@ -1,4 +1,4 @@
-"""Check the packaged atlas, native-resolution days and complete-year downloads."""
+"""Check the packaged atlas, native-resolution days and multi-year (2025–2026) downloads."""
 import csv
 import io
 import json
@@ -38,45 +38,66 @@ def atlas():
 
 
 def curves():
-    inventory = read("manifest.json")["series"]
+    manifest = read("manifest.json")
+    inventory = manifest["series"]
     assert {s["id"] for s in inventory} == EXPECTED_IDS, f"Got IDs: {[s['id'] for s in inventory]}"
+    assert manifest.get("years") == [2025, 2026]
+
     for s in inventory:
-        assert len(s["months"]) == 12
         assert s.get("region") in {"北美", "欧洲", "亚太"}
+        assert s.get("years") == [2025, 2026]
         assert s["peakMW"] >= s["avgMW"] >= s["minMW"] > 0
-        count = missing = 0
         zone = ZoneInfo(s["zone"])
-        last = None
-        with ZipFile(DATA / s["download"]) as packed:
-            assert len(packed.namelist()) == 1 and not packed.testzip()
-            with packed.open(packed.namelist()[0]) as raw:
-                records = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"))
-                for month in s["months"]:
-                    data = read(f'curves/{s["id"]}/{month["id"]}.json')
-                    assert data["start"] == month["start"] and data["step"] == s["step"]
-                    assert len(data["values"]) == month["expected"]
-                    observed = sum(v is not None for v in data["values"])
-                    assert observed == month["count"]
-                    count += observed
-                    missing += month["expected"] - observed
-                    for i, value in enumerate(data["values"]):
-                        t = data["start"] + i * s["step"]
-                        assert last is None or t == last + s["step"]
-                        last = t
-                        row = next(records)
-                        utc = datetime.fromisoformat(row["UTC"])
-                        local = datetime.fromisoformat(row["local_time_with_offset"])
-                        assert utc.timestamp() == t and local == utc
-                        assert local.utcoffset() == utc.astimezone(zone).utcoffset()
-                        assert local.strftime("%Y-%m") == month["id"]
-                        assert row["operator"] == s["id"] and row["source_field"] == s["field"]
-                        assert (float(row["demand_MW"]) if row["demand_MW"] else None) == value
-                assert next(records, None) is None
-        assert (count, missing) == (s["count"], s["missing"])
+        months_2025 = [m for m in s["months"] if m["id"].startswith("2025-")]
+        months_2026 = [m for m in s["months"] if m["id"].startswith("2026-")]
+        assert len(months_2025) == 12
+        assert len(months_2026) >= 11, f"{s['id']} 2026 months only {len(months_2026)}"
+
+        total_count = total_missing = 0
+        last_global = None
+
+        for y_str, y_months in (("2025", months_2025), ("2026", months_2026)):
+            y_meta = s["byYear"][y_str]
+            y_count = y_missing = 0
+            with ZipFile(DATA / y_meta["download"]) as packed:
+                assert len(packed.namelist()) == 1 and not packed.testzip()
+                with packed.open(packed.namelist()[0]) as raw:
+                    records = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"))
+                    for idx_m, month in enumerate(y_months):
+                        data = read(f'curves/{s["id"]}/{month["id"]}.json')
+                        assert data["start"] == month["start"] and data["step"] == s["step"]
+                        assert len(data["values"]) == month["expected"]
+                        observed = sum(v is not None for v in data["values"])
+                        assert observed == month["count"]
+                        if not month.get("partial"):
+                            assert observed >= month["expected"] * 0.80, f'{s["id"]} {month["id"]} {observed}/{month["expected"]}'
+                        else:
+                            assert idx_m == len(y_months) - 1 and observed >= 1
+                        y_count += observed
+                        y_missing += month["expected"] - observed
+                        for i, value in enumerate(data["values"]):
+                            t = data["start"] + i * s["step"]
+                            assert last_global is None or t == last_global + s["step"]
+                            last_global = t
+                            row = next(records)
+                            utc = datetime.fromisoformat(row["UTC"])
+                            local = datetime.fromisoformat(row["local_time_with_offset"])
+                            assert utc.timestamp() == t and local == utc
+                            assert local.utcoffset() == utc.astimezone(zone).utcoffset()
+                            assert local.strftime("%Y-%m") == month["id"]
+                            assert row["operator"] == s["id"] and row["source_field"] == s["field"]
+                            assert (float(row["demand_MW"]) if row["demand_MW"] else None) == value
+                    assert next(records, None) is None
+            assert (y_count, y_missing) == (y_meta["count"], y_meta["missing"])
+            total_count += y_count
+            total_missing += y_missing
+
+        assert (total_count, total_missing) == (s["count"], s["missing"])
+        y25, y26 = s["byYear"]["2025"], s["byYear"]["2026"]
         print(
             f'{s["id"]:9s} [{s["region"]} · {s["step"]//60:2d}m] '
-            f'{count:6d} valid, {missing:4d} missing | '
-            f'peak={s["peakMW"]:9.1f} MW ({s["peakLocal"]}) avg={s["avgMW"]:8.1f} MW min={s["minMW"]:8.1f} MW'
+            f'2025={y25["count"]:6d} (peak {y25["peakMW"]:8.1f}) | '
+            f'2026={y26["count"]:6d} through {y26["latestLocal"]} (peak {y26["peakMW"]:8.1f} on {y26["peakDate"]})'
         )
 
 

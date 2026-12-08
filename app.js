@@ -43,7 +43,7 @@
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
-      ['load/caiso','欧美与亚太电网日内负荷何时达峰？可跨系统同日对比曲线形态。'],
+      ['load/caiso','欧美与亚太电网 2026 年负荷如何演变？支持去年同日同比与跨网对比。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
@@ -57,7 +57,6 @@
   let lastRoute = '';
   const svg = (view,body,attributes='') => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+attributes+'>'+body+'</svg>';
   const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
-  // These chart fragments illustrate methods. The actual calculations run in each tool.
   function art(id) {
     const schemes={fuel:['#efeadf','#e5ddcd','#8a6a3a'],econ:['#e2eee2','#d2e6ce','#618c6d'],forecast:['#e6ede5','#d9e5dc','#60837d'],security:['#eeeade','#e9e6d5','#817e5e']};
     const [bg,grid]=schemes[id];
@@ -86,7 +85,6 @@
   const badge = real => '<span class="pg-badge '+(real?'is-real':'is-demo')+'">'+(real?'实测数据':'合成示例')+'</span>';
   const toolCard = t => '<a class="feature" href="#tools/'+t.id+'">'+art(t.id)+'<div class="feature-main"><div class="type">'+t.type+badge(t.real)+'</div><h3>'+t.title+'</h3><p>'+t.body+'</p><div class="feature-foot">'+t.action+'<span class="arrow-icon" aria-hidden="true">↗</span></div></div></a>';
 
-  // Synthetic typical-day example, kept with the security tool.
   const gross = [58,55,53,52,53,57,65,77,84,88,90,92,91,90,93,96,94,93,98,100,97,90,78,66];
   const solar = [0,0,0,0,0,0,1,4,9,17,26,34,39,38,32,24,15,7,2,0,0,0,0,0];
   const solarCase='<section class="tool-extra"><h2>附：午间光伏与晚峰净负荷</h2><p>典型日总负荷扣除光伏出力后得到净负荷。光伏越强，午间净负荷越低，傍晚光伏退出后净负荷爬坡越陡。本例为合成数据。</p><div class="hero-panel"><div class="panel-head"><div><div class="graphic-label"><i></i>合成算例</div><h2>午间光伏与晚峰负荷</h2></div><select id="solar-preset" aria-label="选择光伏出力情景"><option value="1">基准光伏</option><option value="1.3">光伏偏强</option><option value=".55">光伏偏弱</option></select></div><div class="plot-key chart-ranges"><span><i class="swatch" style="background:#c5df8b"></i>总负荷</span><span><i class="swatch" style="background:#71d8c1"></i>净负荷（扣除光伏）</span></div><div id="hero-plot"></div><div class="panel-end"><span id="hero-note" aria-live="polite"></span><span>当日最高总负荷＝100</span></div></div></section>';
@@ -107,7 +105,6 @@
     document.querySelector('#hero-note').innerHTML='13时至19时，净负荷指数上升 <b>'+change.toFixed(1)+'</b> 点';
   }
 
-  // Lead sentences are written from the latest observations, so they change with the data.
   function periodLabel(p) {
     p = String(p);
     if (/^\d{4}-\d{2}-\d{2}$/.test(p)) { const d = Number(p.slice(8)); return Number(p.slice(5,7))+'月'+(d<=10?'上旬':d<=20?'中旬':'下旬'); }
@@ -185,7 +182,7 @@
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
       const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集燃料量价、分省发电、17 个国际电力系统负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
+        lead:priceLead()+'平台汇集燃料量价、分省发电、17 个国际电力系统 2025—2026 年负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
         facts:[['燃料量价',allSeries().length,'组'],['国际负荷','17','系统'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['分省发电','31','省']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
     },
@@ -204,8 +201,8 @@
     },
     load(focus) {
       return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
-        lead:'收录北美（CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德国、法国、英国、西班牙、意大利、比利时、瑞典）及亚太（日本东京、澳大利亚新南威尔士与维多利亚）共 17 个电力系统 2025 年全年实测负荷，按 5 至 60 分钟原始间隔归档。支持跨电网同日对比、峰值日一键定位及带时区 CSV 下载。',
-        facts:[['电力系统','17','个'],['覆盖区域','3','大洲'],['采样间隔','5–60','分钟']],
+        lead:'收录北美（CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德国、法国、英国、西班牙、意大利、比利时、瑞典）及亚太（日本东京、澳大利亚新南威尔士与维多利亚）共 17 个电力系统 2025 年至 2026 年最新实测负荷（5 至 60 分钟间隔）。支持 2026 与 2025 跨年同日同比、跨电网同日对比及分年度 CSV 下载。',
+        facts:[['电力系统','17','个'],['时间跨度','2025–2026'],['采样间隔','5–60','分钟']],
         run:m => window.PublicLoad.render(m, focus)};
     },
     series(focus) {
@@ -263,7 +260,6 @@
   };
   const titles = {overview:'研究总览', knowledge:'研究专题'};
 
-  // Earlier addresses stay valid and are rewritten to the new section layout.
   function moved(page, focus) {
     if (page === 'resources') {
       if (!focus || focus === 'data') return 'data';

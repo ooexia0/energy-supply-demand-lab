@@ -170,7 +170,7 @@
       '<p class="lr-intro">一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象，共 11 个主题。</p>'+
       '<div class="lr-dataset-refs"><a href="#series">查询历史数据 →</a></div></article>';
     const geography = '<article class="lr-card"><div class="lr-kicker">全国分省 · 月度与年度</div><h3>分省发电量与电源结构</h3><p class="lr-intro">比较内地 31 个省级地区的总发电量、水电、煤电、核电、风电和太阳能发电量。可另选南方五省区专题。</p><div class="lr-dataset-refs"><a href="#atlas">打开分省地图 →</a><a href="#atlas/south">南方五省区 →</a></div></article>';
-    const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 5 / 15 / 30 / 60 分钟</div><h3>17 个国际电力系统实测负荷曲线</h3><p class="lr-intro">涵盖北美（CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）与亚太（日本东京、澳洲 NSW1 与 VIC1）2025 年全年实测时序，支持跨电网同日对比与 CSV 下载。</p><div class="lr-dataset-refs"><a href="#load">选择电网与日期 →</a></div></article>';
+    const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 2025—2026 · 5 至 60 分钟</div><h3>17 个国际电力系统实测负荷曲线</h3><p class="lr-intro">涵盖北美（CAISO、PJM、ERCOT 等 7 系统）、欧洲（德、法、英、西、意、比、瑞 7 系统）与亚太（日本东京、澳洲 NSW1 与 VIC1）2025 至 2026 年最新实测时序，支持跨年同日同比与跨网对比。</p><div class="lr-dataset-refs"><a href="#load">选择电网与日期 →</a></div></article>';
     const cards = entries.map(entry => {
       const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
       const view = catalogLink("#data/"+encodeURIComponent(entry.id),"查看数据表 →",true);
@@ -310,7 +310,6 @@
       '<div class="lr-dataset-host" data-csv-host><p role="status">正在读取数据表…</p></div></section>';
   }
 
-
   function reportView(index) {
     const r = reports[index];
     return `<div class="lr-reports"><div class="lr-choices" role="group" aria-label="选择成果样例">${reports.map((it, i) => `<button type="button" class="lr-choice" data-sample="${i}" aria-pressed="${i === index}">${it.name}</button>`).join("")}</div><article class="lr-report"><div class="lr-kicker">${r.name} · 合成算例</div><h2>${r.headline}</h2><div class="lr-result"><strong>${r.metric}</strong><span>${r.unit}</span><small>${r.metricLabel}</small></div><p>${r.lead}</p><h3>计算依据</h3><p>${r.calculation}</p><h3>研判边界</h3><p>${r.use}</p><button type="button" class="lr-download" data-download>下载样例（Markdown） ↓</button></article></div>`;
@@ -334,7 +333,6 @@
     return container.querySelector(".labres");
   }
 
-  // Data catalogue: datasets, observation index by research use, policy originals.
   function catalog(container) {
     let topic = observationThemes[0][0];
     const groups = observationCatalog();

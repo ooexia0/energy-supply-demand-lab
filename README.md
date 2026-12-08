@@ -4,13 +4,13 @@
 
 ## 栏目结构
 
-导航按研究环节分为七个栏目，栏目内用二级导航切换页面（2026 年 12 月重构并接入【观点】栏与 17 个国际电网【负荷曲线】，方案见 `docs/redesign-plan.md` 与 `docs/views-plan.md`）。
+导航按研究环节分为七个栏目，栏目内用二级导航切换页面（2026 年 12 月重构并接入【观点】栏与 17 个国际电网 2025—2026【负荷曲线】，方案见 `docs/redesign-plan.md` 与 `docs/views-plan.md`）。
 
 | 栏目 | 页面与地址 | 内容 |
 | --- | --- | --- |
 | 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、各方观点摘要、政策更新、工具入口 |
 | 热点研判 | `#hotspot`、`#hotspot/<专题id>`、`#hotspot/daily` | 专题研判与每日动态 |
-| 数据 | `#data`（目录与统一检索）、`#energy`、`#atlas`、`#load`、`#series` | 燃料与价格、分省发电、17 个国际电网负荷曲线、Wind 历史序列；`#data/<数据集id>` 打开 CSV 数据集，统一检索同步索引已发布机构与券商观点 |
+| 数据 | `#data`（目录与统一检索）、`#energy`、`#atlas`、`#load`、`#series` | 燃料与价格、分省发电、17 个国际电网 2025—2026 负荷曲线、Wind 历史序列；`#data/<数据集id>` 打开 CSV 数据集，统一检索同步索引已发布机构与券商观点 |
 | 政策 | `#policy`、`#policy/<id>` | 政策库，已整理要点的文件默认显示研究要点 |
 | 观点 | `#views`、`#views/broker`、`#views/reports`、`#views/compare` | 最新观点（按八大研究维度、券商/投行研报及七类发言主体筛选）、定期报告与券商年度策略登记表、十一组多机构与券商预测对照 |
 | 研究 | `#knowledge`、`#research`、`#briefs` | 研究专题、方法与前沿、成果样例 |
@@ -69,13 +69,13 @@ python scripts/package_site.py
 
 ## 国际负荷曲线
 
-`#load` 页面收录北美、欧洲、亚太共 **17 个代表性电力系统** 2025 年全年公开实测负荷（合计逾 71.5 万条时点记录）：
+`#load` 页面收录北美、欧洲、亚太共 **17 个代表性电力系统** **2025 年全年至 2026 年最新（11—12 月）** 的公开实测负荷（合计逾 138.7 万条时点记录）：
 
-- **北美电网（7 个）**：美国加州 CAISO（60 分钟，EMS 实测）、PJM 东部互联电网（60 分钟，EIA-930）、得州 ERCOT（60 分钟，EIA-930）、中部大陆 MISO（60 分钟，EIA-930）、新英格兰 ISO-NE（60 分钟，EIA-930）、纽约州 NYISO（5 分钟，11 分区实时实测）、西北部 BPA 平衡区（5 分钟）。
-- **欧洲电网（7 个）**：德国全网四大 TSO（15 分钟，联邦网络局 SMARD）、法国全网 RTE（30 分钟，éCO2mix 核定版）、英国大不列颠 NESO（30 分钟）、西班牙全网 REE（5 分钟，REData 实时实测）、意大利全网 Terna（60 分钟，ENTSO-E / Energy-Charts）、比利时全网 Elia（15 分钟，Elia Open Data）、北欧瑞典全网 SvK（60 分钟，ENTSO-E / Energy-Charts）。
+- **北美电网（7 个）**：美国加州 CAISO（60 分钟，EMS 实测与 EIA-930 衔接）、PJM 东部互联电网（60 分钟，EIA-930）、得州 ERCOT（60 分钟，EIA-930）、中部大陆 MISO（60 分钟，EIA-930）、新英格兰 ISO-NE（60 分钟，EIA-930）、纽约州 NYISO（5 分钟，11 分区实时实测）、西北部 BPA 平衡区（5 分钟）。
+- **欧洲电网（7 个）**：德国全网四大 TSO（15 分钟，联邦网络局 SMARD）、法国全网 RTE（30 分钟，éCO2mix 核定版与实时表衔接）、英国大不列颠 NESO（30 分钟）、西班牙全网 REE（5 分钟，REData 实时实测）、意大利全网 Terna（60 分钟，ENTSO-E / Energy-Charts）、比利时全网 Elia（15 分钟，Elia Open Data）、北欧瑞典全网 SvK（60 分钟，ENTSO-E / Energy-Charts）。
 - **亚太电网（3 个）**：日本东京电网 TEPCO（30 分钟，电力预报月度实绩）、澳大利亚新南威尔士 NSW1（5 分钟，AEMO NEM）、澳大利亚维多利亚 VIC1（5 分钟，AEMO NEM）。
 
-页面支持按三大洲分区筛选、跨电网同日叠加对比（自动对齐不同采样步长的 24 小时进度轴）、全年峰值日与最低谷日一键跳转、UTC 与当地时区切换、峰值归一化（`当日峰值 = 100%`）、上周同日对照、单日 CSV 导出与全年 CSV（ZIP）下载，并在页底提供 17 个系统的年峰值、年均值、负荷率与有效时点对照表。公开分省发电量和国际曲线可在 Energy observatory 手动工作流中选择 `map`、`curves` 或 `all` 重新生成，数据生成与完整性校验分别使用 `scripts/public_research_data.py` 和 `scripts/validate_public_research.py`。
+页面支持 2025—2026 连续选日、跨年同日同比叠加（2026 vs 2025）、跨电网同日对比、2026 最新日与双年度峰值日一键跳转、UTC 与当地时区切换、峰值归一化、单日 CSV 导出及 2025 / 2026 分年度 CSV（ZIP）下载。可通过 `python scripts/public_research_data.py --section curves --years 2026` 单独快速刷新当年最新月份，或使用 `scripts/validate_public_research.py` 执行跨年连续性校验。
 
 ## 方法与前沿
 
