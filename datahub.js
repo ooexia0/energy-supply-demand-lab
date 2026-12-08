@@ -12,10 +12,11 @@
     ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署'],
     ['算力', '数据中心 aidc 算电协同'], ['数据中心', '算力 aidc'], ['固态变压器', 'sst 800v'],
     ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
+    ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['算力 用电', '券商', '特高压', '新型储能', '布伦特', '动力煤', '广东 用电', '800V', '绿氢', '负荷'];
+  const quick = ['算力 用电', '券商', 'CAISO', 'PJM', '欧洲 负荷', '特高压', '新型储能', '布伦特', '广东 用电', '800V'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -53,7 +54,17 @@
     }
     try {
       const manifest = await (await fetch('./assets/public-data/manifest.json')).json();
-      for (const s of manifest.series || []) rows.push({kind:'负荷曲线', name:'实测负荷 · '+s.name, region:s.territory || s.name, freq:(s.step / 60)+' 分钟', value:'', period:'2025 年全年', source:s.operator, href:'#load/'+encodeURIComponent(s.id), extra:'负荷 需求 曲线 '+(s.basis || '')});
+      for (const s of manifest.series || []) rows.push({
+        kind:'负荷曲线',
+        name:'实测负荷 · '+s.name,
+        region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
+        freq:(s.step / 60)+' 分钟',
+        value:s.peakMW ? '峰值 '+Math.round(s.peakMW).toLocaleString('zh-CN')+' MW' : '',
+        period:'2025 年全年',
+        source:s.operator,
+        href:'#load/'+encodeURIComponent(s.id),
+        extra:['负荷 需求 曲线', s.id, s.region || '', s.keywords || '', s.basis || ''].join(' '),
+      });
     } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
     try {
       const table = await window.LabSeriesBrowser.catalog();
@@ -65,7 +76,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、券商研报与机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、券商、机构或产业关键词，例如 中信证券、算力用电、800V、特高压、新型储能、广东 LNG、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、国际负荷曲线、券商研报与机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、电网、券商或产业关键词，例如 CAISO、PJM、欧洲负荷、中信证券、算力用电、800V、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

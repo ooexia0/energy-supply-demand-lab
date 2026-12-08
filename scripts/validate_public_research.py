@@ -10,6 +10,12 @@ from zoneinfo import ZoneInfo
 
 DATA = Path(__file__).resolve().parents[1] / "assets" / "public-data"
 
+EXPECTED_IDS = {
+    "caiso", "pjm", "ercot", "miso", "isone", "nyiso", "bpa",
+    "smard", "rte", "neso", "ree", "terna", "elia", "svk",
+    "tepco", "aemo", "aemo_vic",
+}
+
 
 def read(path):
     return json.loads((DATA / path).read_text(encoding="utf-8"))
@@ -33,9 +39,11 @@ def atlas():
 
 def curves():
     inventory = read("manifest.json")["series"]
-    assert {s["id"] for s in inventory} == {"bpa", "neso", "aemo"}
+    assert {s["id"] for s in inventory} == EXPECTED_IDS, f"Got IDs: {[s['id'] for s in inventory]}"
     for s in inventory:
         assert len(s["months"]) == 12
+        assert s.get("region") in {"北美", "欧洲", "亚太"}
+        assert s["peakMW"] >= s["avgMW"] >= s["minMW"] > 0
         count = missing = 0
         zone = ZoneInfo(s["zone"])
         last = None
@@ -65,7 +73,11 @@ def curves():
                         assert (float(row["demand_MW"]) if row["demand_MW"] else None) == value
                 assert next(records, None) is None
         assert (count, missing) == (s["count"], s["missing"])
-        print(s["id"], count, "valid observations,", missing, "missing")
+        print(
+            f'{s["id"]:9s} [{s["region"]} · {s["step"]//60:2d}m] '
+            f'{count:6d} valid, {missing:4d} missing | '
+            f'peak={s["peakMW"]:9.1f} MW ({s["peakLocal"]}) avg={s["avgMW"]:8.1f} MW min={s["minMW"]:8.1f} MW'
+        )
 
 
 if __name__ == "__main__":

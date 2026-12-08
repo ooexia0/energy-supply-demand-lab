@@ -43,7 +43,7 @@
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
-      ['load/neso','一天的负荷何时达峰？与一周前同日比较。'],
+      ['load/caiso','欧美与亚太电网日内负荷何时达峰？可跨系统同日对比曲线形态。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
@@ -185,8 +185,8 @@
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
       const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集燃料量价、分省发电、国际负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
-        facts:[['燃料量价',allSeries().length,'组'],['分省发电','31','省'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['负荷曲线','3','系统']])],
+        lead:priceLead()+'平台汇集燃料量价、分省发电、17 个国际电力系统负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
+        facts:[['燃料量价',allSeries().length,'组'],['国际负荷','17','系统'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['分省发电','31','省']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
     },
     energy(focus) {
@@ -204,8 +204,8 @@
     },
     load(focus) {
       return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
-        lead:'英国大不列颠、美国 BPA 平衡区和澳大利亚新南威尔士三个电力系统 2025 年全年的实测负荷，分别按 30 分钟和 5 分钟记录。可按日期查看日内峰谷，与一周前同日比较，并下载带时区的原始数值。',
-        facts:[['电力系统','3','个'],['数据年份','2025'],['记录间隔','5–30','分钟']],
+        lead:'收录北美（CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德国、法国、英国、西班牙、意大利、比利时、瑞典）及亚太（日本东京、澳大利亚新南威尔士与维多利亚）共 17 个电力系统 2025 年全年实测负荷，按 5 至 60 分钟原始间隔归档。支持跨电网同日对比、峰值日一键定位及带时区 CSV 下载。',
+        facts:[['电力系统','17','个'],['覆盖区域','3','大洲'],['采样间隔','5–60','分钟']],
         run:m => window.PublicLoad.render(m, focus)};
     },
     series(focus) {
