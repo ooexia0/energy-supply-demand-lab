@@ -13,7 +13,7 @@
 | 数据 | `#data`（目录与统一检索）、`#energy`、`#atlas`、`#load`、`#series` | 燃料与价格、分省发电、负荷曲线、Wind 历史序列；`#data/<数据集id>` 打开 CSV 数据集 |
 | 政策 | `#policy`、`#policy/<id>` | 政策库，已整理要点的文件默认显示研究要点 |
 | 研究 | `#knowledge`、`#research`、`#briefs` | 研究专题、方法与前沿、成果样例 |
-| 工具 | `#tools`、`#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | 燃料成本测算（实测数据）及三个合成示例工具 |
+| 工具 | `#tools`、`#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | 燃料成本测算、用电增长分解、月度用电预测、广东电量平衡校核，均读取平台实测数据；各工具下附原合成算例作方法演示 |
 
 旧地址自动跳转：`#resources` → `#data`，`#resources/observations` → `#series`，`#resources/products` → `#briefs`，`#resources/models` → `#tools`，`#resources/<数据集id>` → `#data/<数据集id>`，`#experiment/<id>` → `#tools/<id>`。数据、政策、研究和工具页的页头导语由最新数据生成，随数据更新。
 

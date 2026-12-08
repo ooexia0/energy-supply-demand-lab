@@ -91,7 +91,7 @@
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
       '<div class="db-wrap db-paper"><div class="db-row">'+topicCard(data)+'</div>'+
       '<section class="db-briefs"><div class="section-head"><div><h2>政策更新</h2><p>最近整理了研究要点的国家政策，每份列明对供需测算假设的影响。</p></div><a class="textlink" href="#policy">全部 '+(data.policies.items||[]).length+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
-      '<section class="db-models"><div class="section-head"><div><h2>研究工具</h2><p>燃料成本测算使用平台实测价格，其余三个工具目前用合成数据演示方法。</p></div><a class="textlink" href="#tools">工具说明 ↗</a></div><div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div></section>'+
+      '<section class="db-models"><div class="section-head"><div><h2>研究工具</h2><p>四个工具都直接读取平台的实测数据计算，结果随数据更新。</p></div><a class="textlink" href="#tools">工具说明 ↗</a></div><div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div></section>'+
       '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据</div><h3>四类公开数据，一处检索</h3><p>燃料量价、31 个省级地区发电、3 个电力系统的负荷曲线和 180 项 Wind 历史序列，可按指标名称、地区或代码统一查找并下载。</p><div class="db-pick-links"><a href="#data">打开数据目录与检索 →</a><a href="#series">Wind 历史序列 →</a></div></section></div></div>';
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);

@@ -11,14 +11,18 @@
 
   // Research tools. "real" marks tools that run on observed platform data.
   const tools = [
-    {id:'fuel', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用平台实测的广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
-      lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。'},
-    {id:'econ', tab:'行业用电分解', type:'电力与经济耦合', title:'谁在拉动用电增长？', body:'按上年同期行业用电权重和本期增速，计算各行业对用电增长的贡献。', action:'分析行业贡献',
-      lead:'按上年同期各行业用电权重和本期增速，计算各行业对全社会用电增长的贡献，比较用电与经济增速。', plan:'计划接入 Wind 历史序列中 37 项用电与行业指标，直接分析五省区。'},
-    {id:'forecast', tab:'月度需求预测', type:'需求预测与平衡', title:'下月用电还会增长多少？', body:'区分趋势、高温和春节错期的影响，比较不同假设下的月度电量。', action:'推演月度需求',
-      lead:'以上年同月用电为基线，分别测算高温带来的新增电量和春节错期造成的月间转移，并给出回测误差。', plan:'计划接入 Wind 历史序列中的 21 项气象指标和分省月度用电。'},
-    {id:'security', tab:'保供校核', type:'保供与供需预警', title:'晚峰最紧的时段能否保供？', body:'对照逐时负荷和可用供应，比较移峰和需求响应对缺口大小与时长的影响。', action:'比较保供措施',
-      lead:'对照典型日逐时负荷和可用供应，检验高温、来水、光伏出力和晚峰负荷转移对缺口大小与持续时间的影响。', plan:'计划用国际运营商负荷曲线和分省发电数据替换示例输入。'}
+    {id:'fuel', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
+      lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。',
+      data:'广州 LNG 到货价、广州港进口动力煤到岸价（日度、周度），Ember 广东分电源发电量。'},
+    {id:'econ', tab:'用电增长分解', type:'电力与经济耦合', real:true, title:'谁在拉动用电增长？', body:'按广东、海南、贵州的分行业实际用电，计算各行业对用电增长的贡献，并与工业增加值增速对照。', action:'分解用电增长',
+      lead:'用省统计局公布的分行业用电量，计算各行业对用电增长的贡献，并与同月规上工业增加值增速对照。广东、海南为月度工业与非工业用电，贵州为分产业和分行业月度用电，另有广东制造业分行业年度数据。',
+      data:'广东、海南月度全社会与工业用电量，贵州分产业和分行业月度用电（至2023年3月），广东制造业分行业年度用电，各省规上工业增加值同比。'},
+    {id:'forecast', tab:'月度用电预测', type:'需求预测与平衡', real:true, title:'未来一年每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算月度用电',
+      lead:'以上年同月实际用电量为基础，按最近6个月同比增速推算未来12个月，并用历年夏季气温与用电的关系修正高温影响。滚动回测只使用每个月之前已公布的数据。',
+      data:'广东、海南月度用电量，广州、海口月平均气温（至2025年12月）。'},
+    {id:'security', tab:'电量平衡校核', type:'保供与供需预警', real:true, title:'明年同月火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核电量平衡',
+      lead:'用广东实际用电量、分电源发电量和火电装机，按用电增速、外来电、来水和新能源情景推算下一年同月火电需发电量，并与2019年以来同月最高利用小时比较，判断月度电量是否偏紧。',
+      data:'广东月度用电量、发电量及火电、水电、核电、风电、光伏分电源发电量，火电、风电、光伏装机。'}
   ];
   const toolIds = tools.map(t => t.id);
   const groups = {
@@ -42,9 +46,9 @@
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/fuel','燃料涨价后，气电和煤电的燃料成本相差多少？'],
-      ['tools/econ','用电增长主要来自哪些行业？'],
-      ['tools/forecast','调整需求假设，会改变哪些月份的预测？'],
-      ['tools/security','响应措施能否覆盖最紧时段的缺口？']
+      ['tools/econ','广东用电增长主要来自工业还是非工业？'],
+      ['tools/forecast','夏季气温偏高1℃，广东每月多用多少电？'],
+      ['tools/security','明年同月火电需要发多少电，是否超过历史最高水平？']
     ];
   }
   let touring = false;
@@ -169,7 +173,7 @@
   function toolIndex(mount) {
     const planned = (window.LabResources?.models || []).filter(a => a[3] === '建议建设');
     mount.innerHTML = '<div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div>'+
-      '<section class="tool-plans"><h2>接入真实数据的进度</h2><ul>'+tools.map(t => '<li><strong>'+t.tab+'</strong>'+badge(t.real)+'<span>'+(t.real?'已使用平台每日更新的燃料价格观测。':t.plan)+'</span></li>').join('')+'</ul></section>'+
+      '<section class="tool-plans"><h2>各工具使用的数据</h2><ul>'+tools.map(t => '<li><strong>'+t.tab+'</strong>'+badge(t.real)+'<span>'+t.data+'</span></li>').join('')+'</ul></section>'+
       (planned.length?'<section class="tool-plans"><h2>规划中的工具</h2><ul>'+planned.map(([kind,name,detail]) => '<li><strong>'+esc(name)+'</strong><span class="pg-badge is-plan">'+esc(kind)+'</span><span>'+esc(detail.replace(/^拟/, ''))+'</span></li>').join('')+'</ul></section>':'');
   }
 
@@ -232,16 +236,22 @@
     tools(focus) {
       const t = tools.find(x => x.id === focus);
       if (!t) return {kicker:'工具', title:'研究工具',
-        lead:'燃料成本测算直接使用平台每日更新的实测价格。行业用电分解、月度需求预测和保供校核目前用合成数据演示方法，各工具接入真实数据的计划列在下方。',
-        facts:[['实测数据','1','个'],['合成示例','3','个']], run:toolIndex};
+        lead:'四个工具都在浏览器里直接读取平台的实测数据计算，结果随数据更新：燃料价格每天更新，用电、发电和装机按月更新。每个工具下方另附原来的合成算例，用于演示测算方法。',
+        facts:[['实测数据工具','4','个'],['覆盖省区','3','个']], run:toolIndex};
       return {kicker:'工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
-          if (t.id === 'fuel') window.LabHotspot.tool(m, 'hormuz-2026');
-          else if (t.id === 'security') {
-            m.innerHTML = '<div id="tool-main"></div>'+solarCase;
-            window.LabScenario.render(m.querySelector('#tool-main'));
-            m.querySelector('#solar-preset').addEventListener('change', drawHero); drawHero();
-          } else window.LabMethods.render(m, t.id);
+          if (t.id === 'fuel') { window.LabHotspot.tool(m, 'hormuz-2026'); return; }
+          const demo = {econ:['行业贡献分解的方法演示（合成数据）','用一组合成数据说明贡献分解的计算步骤，可以自行调整各部门占比和增速。'],
+            forecast:['高温与春节错期的方法演示（合成数据）','用合成样本演示高温增量和春节错期月间转移的计算，以及滚动回测的做法。'],
+            security:['逐时保供校核的方法演示（合成数据）','平台暂无公开的逐时负荷与机组出力数据。以下用合成的典型日曲线演示逐时平衡、工程延期和移峰的测算步骤。']}[t.id];
+          m.innerHTML = '<div id="tool-main"></div><details class="tool-demo"><summary>'+demo[0]+'</summary><p>'+demo[1]+'</p><div id="tool-demo"></div>'+(t.id==='security'?solarCase:'')+'</details>';
+          window.LabRealTools[t.id==='security'?'balance':t.id](m.querySelector('#tool-main'));
+          const box = m.querySelector('.tool-demo'), host = m.querySelector('#tool-demo');
+          box.addEventListener('toggle', () => {
+            if (!box.open || host.childElementCount) return;
+            if (t.id === 'security') { window.LabScenario.render(host); m.querySelector('#solar-preset').addEventListener('change', drawHero); drawHero(); }
+            else window.LabMethods.render(host, t.id);
+          });
         }};
     }
   };
