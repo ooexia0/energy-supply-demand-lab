@@ -27,7 +27,7 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判'},
-    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
@@ -41,7 +41,7 @@
     return [
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
-      ['world/CHN','全球主要国家一次能源结构、煤油气自给率与电力装机如何演变？支持双国同图对标。'],
+      ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/pjm_dom','欧美与亚太电网及数据中心负荷如何演变？支持跨年同比与算力分项拆解。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
@@ -182,14 +182,20 @@
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
       const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集全球 35 个主要经济体能源与电力全景、燃料量价、31 省发电、18 个国际电网负荷、9 组数据中心负荷曲线、Wind 历史序列及各方量化观点，可在下方统一检索。',
+        lead:priceLead()+'平台汇集全球 35 个主要经济体能源电力与终端电气化率、62 组燃料量价、31 省发电、18 个国际电网与 9 组数据中心负荷曲线、Wind 历史序列及各方量化观点，可在下方统一检索。',
         facts:[['全球经济体','35','个'],['燃料量价',allSeries().length,'组'],['电网与算力','18+9','组'], ...(viewCount?[['各方观点',viewCount,'条']]:[['Wind 序列','<span data-fact="wind">180</span>','项']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
     },
     world(focus) {
+      if (typeof focus === 'string' && (focus === 'elec' || focus.startsWith('elec-'))) {
+        return {kicker:'数据 · 各国电气化率', title:'全球主要国家电气化率专题',
+          lead:'整合 IEA/联合国能源平衡表（Enerdata 2026 年鉴）、中电联《中国电气化年度发展报告 2026》、欧盟 Eurostat/Ember 分部门库、美国 EIA 终端表及全球新车电动化高频库，系统呈现 35 个主要经济体 2000—2025 年终端能源消费电气化率、工业/建筑/交通分部门横比、清洁终端电气化率与 2026 新车电动化渗透率。',
+          facts:[['覆盖经济体','35','个'],['终端序列','2000–2025'],['中国2025','29.5%','中电联']],
+          run:m => window.WorldEnergy.render(m, focus)};
+      }
       return {kicker:'数据 · 全球各国能源', title:'全球主要国家能源与电力数据',
-        lead:'整合 Energy Institute《世界能源统计年鉴 2026》（OWID 汇编）与 Ember 全球电力数据库，覆盖亚太、东南亚、北美、欧洲、中东欧亚等 31 个主要国家及全球、G20、欧盟、东盟 4 大基准（2010—2025 一次能源消费、煤油气自给率、分电源发电与装机容量 GW，及 2024—2026 年 11 月高频月度电力序列）。',
-        facts:[['主要国家','31','国'],['区域基准','4','组'],['时间跨度','2010–2026']],
+        lead:'整合 Energy Institute《世界能源统计年鉴 2026》（OWID 汇编）、Ember 全球电力数据库与国际终端电气化率序列，覆盖亚太、东南亚、北美、欧洲、中东欧亚等 31 个主要国家及全球、G20、欧盟、东盟 4 大基准（一次能源结构、终端电气化率、煤油气自给率、分电源装机 GW 与 2026 月度电力）。',
+        facts:[['主要国家','31','国'],['区域基准','4','组'],['时间跨度','2000–2026']],
         run:m => window.WorldEnergy.render(m, focus)};
     },
     energy(focus) {
@@ -317,6 +323,7 @@
     const subCurrent = page==='tools'&&focus ? 'tools/'+focus
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
+      : page==='world'&&focus&&(focus==='elec'||focus.startsWith('elec-')) ? 'world/elec'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);

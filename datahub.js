@@ -11,11 +11,11 @@
     ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
     ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
     ['东南亚', '东盟 asean 新加坡 马来西亚 印尼 越南 泰国 菲律宾'],
-    ['全球能源', '各国能源 一次能源 装机 发电结构 自给率'],
+    ['电气化率', '终端用能电气化 电能占终端能源消费比重 工业电气化 建筑电气化 交通电气化 电动化 中电联'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['全球各国能源', '美国', '东南亚', '欧盟', '数据中心 负荷', 'TTF', 'CAISO', 'PJM', '券商', '算力 用电'];
+  const quick = ['电气化率', '全球各国能源', '美国', '东南亚', '欧盟', '数据中心 负荷', 'TTF', 'CAISO', 'PJM', '券商'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -45,8 +45,23 @@
           href:'#world/'+encodeURIComponent(e.id),
           extra:['全球各国能源 一次能源 发电量 装机容量 煤油气自给率 清洁电力', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
         });
+        if (Number.isFinite(s.tfecElecPct)) {
+          const altNote = e.id === 'CHN' ? '（中电联口径 29.5%）' : (Number.isFinite(s.tfecAltPct) ? '（剔除原料 '+s.tfecAltPct+'%）' : '');
+          const evNote = Number.isFinite(s.evSharePct) ? ' · 新车电动化 '+s.evSharePct+'%' : '';
+          rows.push({
+            kind:'各国电气化率',
+            name:e.name+'（'+e.id+'）终端能源消费电气化率与分部门进程',
+            region:e.region,
+            freq:'年度（2000—2025）+ 2026 EV',
+            value:'终端电气化率 '+s.tfecElecPct+'%'+altNote+evNote,
+            period:'2000—2026',
+            source:e.id === 'CHN' ? 'Enerdata / IEA & 中电联 2026 报告' : 'Enerdata / IEA & Ember',
+            href:'#world/elec-'+encodeURIComponent(e.id),
+            extra:['电气化率 终端用能电气化 电能占终端能源消费比重 工业 建筑 交通 新车电动化 通电率', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+          });
+        }
       }
-    } catch { /* World energy panorama is optional when unavailable. */ }
+    } catch { /* World energy and electrification panorama is optional when unavailable. */ }
     for (const [key, label] of generation) rows.push({kind:'分省发电', name:label, region:'31 个省级地区', freq:'月度 · 年度', value:'', period:'2016 年起', source:'Ember', href:'#atlas', extra:'发电量 电源结构 省 分省 地图 '+key});
     const findings = new Map(Object.entries(window.LabKnowledgeFindings || {}).map(([key, [n, heading]]) => [n, {key, heading}]));
     for (const [tag, n, period, indicator, unit, note, values] of window.LabKnowledgeMeasurements || []) {
@@ -114,7 +129,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力、燃料量价、电网与算力负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入国家、能源品种、电网、数据中心或券商，例如 美国、德国、越南、沙特、TTF、日本LNG、数据中心负荷、CAISO"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网与算力负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入国家、电气化率、能源品种、电网、数据中心或券商，例如 电气化率、挪威、越南、美国、TTF、数据中心负荷"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

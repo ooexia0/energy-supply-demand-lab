@@ -1,4 +1,4 @@
-"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, global Data Center load, and World Energy datasets."""
+"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, global Data Center load, and World Energy & Electrification datasets."""
 import csv
 import io
 import json
@@ -121,26 +121,35 @@ def datacenters():
 def world_energy():
     we = read("world-energy.json")
     years = we.get("years", [])
+    er_years = we.get("electrificationYears", [])
     assert years == list(range(2010, 2026)), f"Unexpected years: {years}"
+    assert er_years == list(range(2000, 2026)), f"Unexpected electrificationYears: {er_years}"
     econs = we.get("economies", [])
     assert len(econs) == 35, f"Expected 35 economies, got {len(econs)}"
     ids = {e["id"] for e in econs}
     assert {"CHN", "USA", "IND", "JPN", "DEU", "FRA", "GBR", "RUS", "SAU", "IDN", "VNM", "MYS", "SGP", "WRL", "EU", "ASEAN"} <= ids
     n_primary_2025 = 0
     n_monthly_2026 = 0
+    n_tfec_2025 = 0
     for e in econs:
         snap = e["snapshot"]
         assert snap["genTWh"] is not None and snap["genTWh"] > 0, f"{e['id']} missing genTWh"
         assert len(e["elecAnnual"]["gen"]) == len(years)
         assert len(e["primaryAnnual"]["total"]) == len(years)
+        assert len(e["electrification"]["tfecPct"]) == len(er_years)
+        if snap["tfecElecPct"] is not None and 5.0 <= snap["tfecElecPct"] <= 70.0:
+            n_tfec_2025 += 1
         if snap["primaryYear"] == 2025 and snap["totalEnergyTWh"]:
             n_primary_2025 += 1
         if snap["latestMonth"] and snap["latestMonth"].startswith("2026-"):
             n_monthly_2026 += 1
+    assert n_tfec_2025 == 35, f"Expected 35 economies with TFEC electrification rate, got {n_tfec_2025}"
+    assert len(we.get("sectoralBenchmarks", [])) >= 10
     assert n_primary_2025 >= 30, f"Only {n_primary_2025} economies have 2025 primary energy"
     assert n_monthly_2026 >= 28, f"Only {n_monthly_2026} economies have 2026 monthly electricity"
     assert (DATA / "world-energy-summary.csv").is_file()
-    print(f"world-energy: {len(econs)} economies ({n_primary_2025} with 2025 primary energy, {n_monthly_2026} with 2026 monthly electricity)")
+    assert (DATA / "world-electrification.csv").is_file()
+    print(f"world-energy: {len(econs)} economies ({n_tfec_2025}/35 with 2000–2025 TFEC electrification, {len(we['sectoralBenchmarks'])} sectoral benchmarks)")
 
 
 if __name__ == "__main__":

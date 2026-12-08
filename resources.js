@@ -167,6 +167,7 @@
   function projectCatalog() {
     const entries = libraries().filter(csvPath);
     const worldCard = '<article class="lr-card"><div class="lr-kicker">Energy Institute / OWID &amp; Ember · 2010—2026</div><h3>全球 31 个主要国家与 4 大区域能源电力全景库</h3><p class="lr-intro">覆盖亚太、东南亚、北美、欧洲、中东欧亚等主要国家一次能源消费结构、煤油气自给率、分电源装机容量（GW）与发电量（TWh）及 2026 年最新月度电力序列。</p><div class="lr-dataset-refs"><a href="#world">浏览各国能源全景 →</a><a download href="./assets/public-data/world-energy-summary.csv">下载 35 国总表 CSV ↓</a></div></article>';
+    const elecRateCard = '<article class="lr-card"><div class="lr-kicker">IEA/Enerdata · 中电联 2026 · Eurostat · 2000—2026</div><h3>全球主要国家电气化率与分部门演进数据库</h3><p class="lr-intro">收录 35 个主要经济体 2000—2025 年终端能源消费电气化率、中电联与欧盟多口径对照、工业/建筑/交通分部门电气化率及 2015—2026 新车电动化渗透率。</p><div class="lr-dataset-refs"><a href="#world/elec">打开各国电气化率专题 →</a><a download href="./assets/public-data/world-electrification.csv">下载电气化率 CSV ↓</a></div></article>';
     const monitoring = '<article class="lr-card"><div class="lr-kicker">公开发布与获准公开的 Wind 摘取 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
       '<p class="lr-intro">一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象，共 11 个主题。</p>'+
       '<div class="lr-dataset-refs"><a href="#series">查询历史数据 →</a></div></article>';
@@ -181,7 +182,7 @@
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
         '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
     }).join("");
-    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+worldCard+geography+curves+dcCard+monitoring+cards+'</div></section>';
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+worldCard+elecRateCard+geography+curves+dcCard+monitoring+cards+'</div></section>';
   }
 
   function observationsTable(rows) {
