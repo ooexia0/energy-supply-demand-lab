@@ -1,16 +1,15 @@
-"""Collect stated views on energy and power development and draft them for review.
+"""Collect stated views on energy, power and related industries and draft them for review.
 
-Sources cover macro energy-power strategy, electricity demand & emerging loads,
-power generation installed capacity & mix, electricity markets, and primary
-energy markets across official briefings, industry bodies, research institutes,
-academics, media commentary and international organisations (see FEEDS). For
-every article whose text can be read, DeepSeek extracts explicit judgements:
-who made them, what research theme they belong to, what they concluded and a
-verbatim quote (plus a Chinese translation for foreign-language quotes). The
-script checks that each quote really appears in the article text and writes the
-drafts to data/review/views/YYYY-MM-DD.json with status "pending". Nothing is
-published here: a reviewer checks each view against the original, sets its
-decision to "approved" or "rejected" and runs scripts/publish_views.py.
+Sources cover 8 research dimensions — macro energy-power strategy, AI computing
+power & digital infrastructure, electricity demand & end-use electrification,
+installed generation capacity & mix, grid investment & power equipment, new
+energy supply chains & hydrogen/storage, power markets & carbon mechanisms, and
+primary energy & fuel markets — across official briefings, domestic brokerages,
+research institutes, industry associations, media commentary, international
+organisations and global investment banks (see FEEDS). For every article whose
+text can be read, DeepSeek extracts explicit judgements, research theme, speaker
+and a verbatim quote (plus Chinese translation for foreign quotes). Drafts are
+saved to data/review/views/YYYY-MM-DD.json with status "pending" for human review.
 
 Environment: DEEPSEEK_API_KEY (required unless --dry-run), DEEPSEEK_MODEL,
 DEEPSEEK_BASE_URL. Python 3.10+, standard library only.
@@ -41,53 +40,81 @@ REVIEW = DATA / 'review' / 'views'
 
 CATEGORIES = {
     'cn-official': '国内官方与行业组织',
-    'cn-research': '国内研究机构与报告',
+    'cn-broker': '国内券商研究所',
+    'cn-research': '国内研究机构与智库',
     'cn-media': '国内媒体与专家',
     'intl-org': '国际组织与定期报告',
-    'intl-media': '国外媒体、智库与专家',
+    'intl-broker': '国际投行与市场机构',
+    'intl-media': '国际智库与媒体',
 }
 THEMES = [
     '宏观能源电力战略',
-    '电力需求与新型负荷',
+    '算力电力与数字基建',
+    '电力需求与终端电气化',
     '发电装机与电源结构',
-    '电力市场与体制机制',
+    '电网投资与电力装备',
+    '新能源产业链与氢储',
+    '电力市场与电碳机制',
     '一次能源与燃料市场',
 ]
-TOPICS = ['油气与地缘', '煤炭', '电力供需', '新能源与转型', '电力市场与价格', '南方区域']
+TOPICS = [
+    '电力供需',
+    '算力与AI用电',
+    '电网与电力装备',
+    '新能源与转型',
+    '储能与氢能',
+    '电力市场与价格',
+    '电碳与绿证',
+    '南方区域',
+    '煤炭',
+    '油气与地缘',
+]
 KINDS = {'forecast': '预测', 'assessment': '形势判断', 'risk': '风险提示', 'advice': '政策建议'}
 
 # (category hint, label, Google News query or RSS URL, English search?)
 FEEDS = [
-    # 国内官方与行业组织：供需形势、战略规划、装机与电煤保供
+    # 国内官方与行业组织：供需形势、战略规划、装机、储能光伏与电煤保供
     ('cn-official', '国家能源局', '国家能源局 新闻发布会 OR 例行发布会 电力 OR 能源 形势 OR 装机', False),
     ('cn-official', '能源战略规划', '国家能源局 OR 国家发展改革委 "新型能源体系" OR "新型电力系统" OR "能源强国" 规划', False),
     ('cn-official', '中电联供需与装机', '中电联 全社会用电量 OR 电力供需 OR 发电装机 预测 OR 报告', False),
-    ('cn-official', '电网企业与南方区域', '国家电网 OR 南方电网 迎峰度冬 OR 迎峰度夏 OR 用电负荷 OR 西电东送 OR 南方五省区', False),
-    ('cn-official', '煤炭与核能协会', '中国煤炭工业协会 OR 中国核能行业协会 供需 OR 装机 OR 预测 OR 蓝皮书', False),
-    # 国内研究机构、院士与智库：需求预测、装机演变、宏观战略与碳排放双控
-    ('cn-research', '电力能源研究机构', '国网能源研究院 OR 电力规划设计总院 OR 南网能源院 OR 中国能源研究会 报告 OR 展望 OR 预测', False),
-    ('cn-research', '电力需求与新兴负荷', '"电力需求" OR "全社会用电量" OR "算力用电" OR "终端电气化" OR "虚拟电厂" 预测 OR 十五五', False),
-    ('cn-research', '发电装机与电源转型', '"发电装机" OR "电源结构" OR "置信出力" OR "新型储能" OR "煤电转型" 预测 OR 2030', False),
-    ('cn-research', '宏观战略与院士观点', '中国电机工程学会 OR 国家气候战略中心 OR 院士 "新型电力系统" OR "碳排放双控" OR "能源转型"', False),
-    ('cn-research', '研究报告与蓝皮书', '能源 OR 电力 研究报告 发布 展望 OR 预测 OR 蓝皮书', False),
+    ('cn-official', '电网企业与南方区域', '国家电网 OR 南方电网 迎峰度冬 OR 迎峰度夏 OR 固定资产投资 OR 西电东送 OR 南方五省区', False),
+    ('cn-official', '煤炭与核能协会', '中国煤炭工业协会 OR 中国核能行业协会 供需 OR 装机 OR 小型堆 OR 预测', False),
+    ('cn-official', '储能光伏与氢能协会', '中关村储能产业技术联盟 OR 中国光伏行业协会 OR 中国氢能联盟 装机 OR 预测 OR 路线图', False),
+    # 国内各大券商研究所：电力公用事业、算电协同与AIDC、电网设备出海、风光储氢与固态电池
+    ('cn-broker', '头部券商电力公用研报', '中信证券 OR 中金公司 OR 长江证券 OR 华泰证券 研报 电力 OR 电价 OR 容量电价 OR 火电 OR 核电 OR 水电', False),
+    ('cn-broker', '券商电力与煤炭策略', '广发证券 OR 申万宏源 OR 国泰海通 OR 华源证券 OR 国金证券 研报 电力 OR 公用事业 OR 长协电价 OR 动力煤', False),
+    ('cn-broker', '券商算力电力与AIDC研报', '中信证券 OR 中金公司 OR 国泰海通 OR 银河证券 OR 国盛证券 研报 "算电协同" OR "AIDC" OR "数据中心" 电力 OR 液冷 OR 800V', False),
+    ('cn-broker', '券商AIDC电源与固态变压器', '东吴证券 OR 招商证券 OR 中信建投 OR 光大证券 研报 "固态变压器" OR "SST" OR "HVDC" OR "燃气轮机" OR "柴发" 数据中心', False),
+    ('cn-broker', '券商电网投资与设备出海', '中信建投 OR 东吴证券 OR 光大证券 OR 平安证券 OR 华泰证券 研报 "电网投资" OR "特高压" OR "变压器" 出海', False),
+    ('cn-broker', '券商风光储氢与固态电池', '东吴证券 OR 中信建投 OR 国金证券 OR 西南证券 OR 开源证券 研报 新型储能 OR 构网型储能 OR 固态电池 OR 光伏 OR 绿氢', False),
+    # 国内研究机构、院士与产业智库
+    ('cn-research', '电力能源研究机构', '国网能源研究院 OR 电力规划设计总院 OR 水电水利规划设计总院 OR 南网能源院 报告 OR 展望 OR 预测', False),
+    ('cn-research', '算力与车网互动智库', '中国信通院 OR 赛迪顾问 OR 车百会 OR 清华大学 "算电协同" OR "液冷" OR "车网互动" OR "V2G" OR "虚拟电厂" 报告', False),
+    ('cn-research', '电力需求与终端电气化', '"电力需求" OR "全社会用电量" OR "终端电气化" OR "电动重卡" OR "绿电铝" 预测 OR 十五五', False),
+    ('cn-research', '发电装机与电源转型', '"发电装机" OR "电源结构" OR "置信出力" OR "小型堆" OR "煤电转型" 预测 OR 2030', False),
+    ('cn-research', '电碳耦合与绿电直连', '"全国碳市场" OR "绿电直连" OR "绿证" OR "碳足迹" OR "CBAM" 电力 OR 电解铝 OR 钢铁 研究 OR 报告', False),
+    ('cn-research', '宏观战略与院士观点', '中国电机工程学会 OR 国家气候战略中心 OR 院士 "新型电力系统" OR "碳排放双控" OR "长时储能"', False),
     # 国内媒体与专家评论
-    ('cn-media', '中央媒体评论', '人民日报 OR 新华社 OR 经济日报 OR 求是 能源 OR 电力 OR 新型电网 评论 OR 观察', False),
-    ('cn-media', '行业媒体与专家', '中国能源报 OR 中国电力报 专家 OR 院士 电力供需 OR 发电装机 OR 电力市场', False),
+    ('cn-media', '中央媒体评论', '人民日报 OR 新华社 OR 经济日报 OR 求是 能源 OR 电力 OR 算电协同 评论 OR 观察', False),
+    ('cn-media', '行业媒体与专家', '中国能源报 OR 中国电力报 OR 上海证券报 OR 证券时报 专家 OR 院士 电力供需 OR 电网投资 OR 储能', False),
     ('cn-media', '市场与燃料观点', '专家 认为 OR 预计 电力市场 OR 现货电价 OR 动力煤 OR LNG', False),
-    # 国际组织与定期报告：电力时代、装机展望、油气市场
+    # 国际组织与定期报告
     ('intl-org', 'IEA检索', 'site:iea.org', True),
-    ('intl-org', 'IEA电力与世界能源展望', 'IEA "World Energy Outlook" OR "Electricity" demand OR capacity OR electrification China', True),
+    ('intl-org', 'IEA电力与AI能耗展望', 'IEA "World Energy Outlook" OR "Electricity" OR "data centre" demand OR capacity China', True),
     ('intl-org', 'IEA/OPEC/EIA油气月报', 'IEA OR OPEC OR EIA forecast oil OR LNG OR electricity demand 2027', True),
-    ('intl-org', 'IRENA/Ember/World Bank', 'IRENA OR Ember OR "World Bank" OR IEF electricity OR renewable capacity outlook report', True),
+    ('intl-org', 'IRENA/Ember/World Bank', 'IRENA OR Ember OR "World Bank" OR GWEC electricity OR renewable capacity outlook report', True),
     ('intl-org', 'EIA press', 'https://www.eia.gov/rss/press_rss.xml', True),
     ('intl-org', 'EIA Today in Energy', 'https://www.eia.gov/rss/todayinenergy.xml', True),
-    # 国外媒体、投行与智库
-    ('intl-media', 'Reuters columns', 'Reuters column oil OR LNG OR power OR electricity grid', True),
-    ('intl-media', 'FT/Bloomberg/BNEF', '"Financial Times" OR Bloomberg OR BloombergNEF electricity demand OR power capacity OR energy outlook', True),
-    ('intl-media', 'Think tanks & banks', '"Oxford Institute for Energy Studies" OR "Goldman Sachs" OR "Wood Mackenzie" OR IEEFA oil OR LNG OR power forecast', True),
+    # 国际投行与市场咨询机构
+    ('intl-broker', '国际投行AI电力与电网', '"Goldman Sachs" OR "Morgan Stanley" OR "J.P. Morgan" OR UBS OR Citi "data center" power OR electricity OR grid 2030', True),
+    ('intl-broker', 'Gartner/WoodMac/Rystad算力与装备', 'Gartner OR "Wood Mackenzie" OR "Rystad Energy" OR McKinsey "data center" OR "gas turbine" OR transformer power', True),
+    ('intl-broker', 'BNEF新能源与储能算力', 'BloombergNEF OR BNEF "data center" OR "energy storage" OR "grid investment" OR solar outlook', True),
+    # 国际智库与媒体
+    ('intl-media', 'Reuters energy columns', 'Reuters column oil OR LNG OR power OR electricity grid OR data center', True),
+    ('intl-media', 'FT/Bloomberg energy', '"Financial Times" OR Bloomberg electricity demand OR power grid OR nuclear SMR OR energy transition', True),
+    ('intl-media', 'Oxford/IEEFA/RMI', '"Oxford Institute for Energy Studies" OR IEEFA OR RMI power OR grid OR LNG OR renewable forecast', True),
     ('intl-media', 'Carbon Brief', 'https://www.carbonbrief.org/feed/', True),
     ('intl-media', 'Rigzone', 'https://www.rigzone.com/news/rss/rigzone_latest.aspx', True),
-    ('intl-media', 'Energy Monitor', 'https://www.energymonitor.ai/feed/', True),
     ('intl-media', '牛津能源研究所', 'https://www.oxfordenergy.org/publications/feed/', True),
 ]
 
@@ -109,21 +136,23 @@ def feed_url(query, english, days):
 
 
 def infer_theme(topics, text=''):
-    """Fallback mapping from topics/keywords to the 5 research dimensions."""
+    """Fallback mapping from topics/keywords to the 8 research dimensions."""
     blob = ' '.join(topics or []) + ' ' + (text or '')
+    if re.search(r'算力|数据中心|data cent(?:er|re)|AIDC|算电协同|Token|词元|液冷|PUE|800V|HVDC|固态变压器|\bSST\b|柴发', blob, re.I):
+        return '算力电力与数字基建'
+    if re.search(r'特高压|电网投资|配电网|变压器|高压开关|燃气轮机|gas turbine|transformer|输变电|电力设备出海', blob, re.I):
+        return '电网投资与电力装备'
+    if re.search(r'新型储能|独立储能|构网型|大储|户储|固态电池|钠电|绿氢|氢氨醇|制氢|钙钛矿|BC电池|反内卷|逆变器', blob, re.I):
+        return '新能源产业链与氢储'
     if re.search(r'能源强国|新型能源体系|碳排放双控|异步互联|三步走|零碳电力系统|十五五.*规划', blob):
         return '宏观能源电力战略'
-    if re.search(r'装机|核电|光伏|风电|抽水蓄能|新型储能|置信出力|煤电.*转型', blob):
+    if re.search(r'现货市场|电力市场|长协电价|机制电价|容量电价|容量补偿|绿证|绿电直连|全国碳市场|CBAM|碳足迹|接网', blob, re.I):
+        return '电力市场与电碳机制'
+    if re.search(r'装机|核电|小型堆|\bSMR\b|风电|海上风电|光伏|水电|抽水蓄能|置信出力|煤电.*转型|公用事业化', blob, re.I):
         return '发电装机与电源结构'
-    if re.search(r'用电量|电力需求|最大负荷|尖峰负荷|算力|数据中心|充换电|电气化率|制冷', blob):
-        return '电力需求与新型负荷'
-    if '电力市场与价格' in (topics or []) or re.search(r'现货市场|电力市场|电价|绿证|接网', blob):
-        return '电力市场与体制机制'
-    if any(t in (topics or []) for t in ('油气与地缘', '煤炭')):
+    if any(t in (topics or []) for t in ('油气与地缘', '煤炭')) or re.search(r'布伦特|原油|OPEC|LNG|动力煤|电煤|霍尔木兹', blob, re.I):
         return '一次能源与燃料市场'
-    if '新能源与转型' in (topics or []):
-        return '发电装机与电源结构'
-    return '电力需求与新型负荷'
+    return '电力需求与终端电气化'
 
 
 # ---- collection ----
@@ -164,7 +193,7 @@ def collect(now, days, per_feed):
                 if attempt:
                     errors.append(f'{label}: {error}')
                 time.sleep(2)
-        time.sleep(0.5)
+        time.sleep(0.4)
     cutoff = since.strftime('%Y-%m-%d')
     for category, label, url, pattern, english in LISTS:
         try:
@@ -198,8 +227,9 @@ def collect(now, days, per_feed):
 
 
 ENERGY = re.compile(
-    r'能源|电力|电网|用电|发电|装机|负荷|算力|电气化|电价|煤|石油|原油|油价|天然气|LNG|新能源|光伏|风电|核电|水电|储能|虚拟电厂|碳排放|双碳|减排|'
-    r'oil|crude|\bgas\b|power|electric|energy|coal|solar|wind|grid|nuclear|renewable|storage|emission|OPEC',
+    r'能源|电力|电网|特高压|变压器|燃气轮机|用电|发电|装机|负荷|算力|数据中心|AIDC|算电协同|液冷|固态变压器|HVDC|'
+    r'电气化|电价|容量电价|绿电|绿证|碳市场|煤|石油|原油|油价|天然气|LNG|新能源|光伏|风电|核电|小型堆|水电|储能|固态电池|氢能|绿氢|虚拟电厂|车网互动|V2G|电动重卡|'
+    r'oil|crude|\bgas\b|power|electric|energy|coal|solar|wind|grid|nuclear|\bSMR\b|renewable|storage|battery|hydrogen|data cent(?:er|re)|turbine|transformer|OPEC',
     re.I,
 )
 NOISE = re.compile(
@@ -319,18 +349,21 @@ def quote_check(quote, text):
 def system_prompt():
     style = STYLE.read_text(encoding='utf-8') if STYLE.exists() else ''
     return (
-        '你是能源电力研究平台的观点编辑。从给定文章正文中抽取围绕“宏观能源电力战略、电力需求与新型负荷、发电装机与电源结构、'
-        '电力市场与体制机制、一次能源与燃料市场”五大维度的明确判断，供研究员核对后收录。\n'
-        '收录标准：必须是明确机构或署名个人作出的判断、预测、风险提示或政策建议（拒绝“业内”“机构研报”等匿名主体，拒绝非能源电力行业的泛商业宣传）；'
-        '单纯报道事实、数据或政策条文的不收；记者自己的叙述不收，评论员署名文章可收；同一篇文章最多抽取3条。\n'
+        '你是能源电力与关联产业研究平台的观点编辑。从给定文章正文中抽取围绕以下八大研究维度的明确判断，供研究员核对后收录：\n'
+        '1. 宏观能源电力战略；2. 算力电力与数字基建（AI数据中心耗电、算电协同、800V HVDC/固态变压器SST、液冷、现场燃机/柴发/SMR）；\n'
+        '3. 电力需求与终端电气化（全社会用电量、充换电、电动重卡、车网互动V2G、虚拟电厂、高载能绿电转型）；4. 发电装机与电源结构；\n'
+        '5. 电网投资与电力装备（两网投资、特高压、配电网、变压器与电力设备出海）；6. 新能源产业链与氢储（光伏反内卷、新型储能、构网型大储、固态电池、绿氢氨醇）；\n'
+        '7. 电力市场与电碳机制（现货/长协电价、容量与机制电价、绿电直连、全国碳市场、CBAM）；8. 一次能源与燃料市场。\n'
+        '收录标准：必须是明确机构（含政府部门、行业组织、国内外券商研究所、国际投行、咨询智库）或署名个人作出的判断、预测、风险提示或政策建议'
+        '（拒绝“业内”“机构研报”等未指明具体机构名称的匿名主体，拒绝纯个股买卖评级无行业供需/产业判断的内容）；同一篇文章最多抽取3条。\n'
         '引语 quote 必须从正文逐字复制一段连续原文（中文15–120字，英文一到两句），不得改写、拼接或加省略号。\n'
         '若 quote 为英文或其他外文，必须同时在 quoteZh 给出准确平实的中文译文；中文引语则 quoteZh 设为空字符串。\n'
-        '媒体转述他人观点时，speaker 写原发言人或机构，relay 写转述媒体。外文观点的 judgement 用中文转述。\n'
+        '媒体转述他人或券商研报观点时，speaker 写原发言人或具体券商/机构名称（若有署名分析师则在 speakerRole 注明），relay 写转述媒体。\n'
         'theme 必须从 ' + json.dumps(THEMES, ensure_ascii=False) + ' 中选最贴切的一项。\n'
-        'category 取值：' + json.dumps(CATEGORIES, ensure_ascii=False) + '，按发言主体而不是刊登媒体判断。\n'
-        'kind 取值：' + json.dumps(KINDS, ensure_ascii=False) + '。topics 从 ' + json.dumps(TOPICS, ensure_ascii=False) + ' 中选1–2个。\n'
+        'category 取值：' + json.dumps(CATEGORIES, ensure_ascii=False) + '（国内券商归 cn-broker，高盛/大摩/瑞银/BNEF/Gartner/WoodMac等归 intl-broker）。\n'
+        'kind 取值：' + json.dumps(KINDS, ensure_ascii=False) + '。topics 从 ' + json.dumps(TOPICS, ensure_ascii=False) + ' 中选1–3个。\n'
         '预测类若有数值，填 metric：{"name":指标,"value":数值或区间文字（不要重复写unit里的单位）,"unit":单位,"period":时间范围}，否则为 null。\n'
-        'judgement 是一句话判断，不超过60字，先说结论；措辞平实，严禁使用“赋能、抓手、助力、打造、聚焦、压舱石”等词。约束力弱的表述（力争、预计、可能）保留原有分寸。\n'
+        'judgement 是一句话判断，不超过76字，先说结论；措辞平实，严禁使用“赋能、抓手、助力、打造、聚焦、压舱石、重磅”等词。\n'
         '只输出 JSON：{"views":[{"sourceId","theme","speaker","speakerRole","relay","category","kind","topics","judgement","quote","quoteZh","metric","reviewNote"}],"skipped":"简述未收录的原因"}。\n'
         '没有符合标准的观点时 views 为空数组。\n\n写作规范摘要：\n' + style[:2500]
     )
@@ -350,11 +383,11 @@ def build_views(result, by_id):
         c = by_id.get(raw.get('sourceId'))
         quote, judgement = str(raw.get('quote') or '').strip(), str(raw.get('judgement') or '').strip()
         speaker = str(raw.get('speaker') or '').strip()
-        if not c or not quote or not judgement or not speaker or speaker in ('业内', '业内人士', '机构研报', '市场人士'):
+        if not c or not quote or not judgement or not speaker or speaker in ('业内', '业内人士', '机构研报', '市场人士', '分析人士'):
             continue
         check = quote_check(quote, c.get('text', ''))
         category = raw.get('category') if raw.get('category') in CATEGORIES else c['category']
-        topics = [t for t in raw.get('topics', []) if t in TOPICS][:2]
+        topics = [t for t in raw.get('topics', []) if t in TOPICS][:3]
         theme = raw.get('theme') if raw.get('theme') in THEMES else infer_theme(topics, judgement + ' ' + quote)
         metric = raw.get('metric') if isinstance(raw.get('metric'), dict) and raw['metric'].get('name') else None
         views.append({
@@ -367,7 +400,7 @@ def build_views(result, by_id):
             'judgement': judgement, 'quote': quote,
             'quoteZh': str(raw.get('quoteZh') or '').strip(),
             'quoteCheck': check, 'metric': metric,
-            'lengthWarning': len(judgement) > 60,
+            'lengthWarning': len(judgement) > 76,
             'reviewNote': str(raw.get('reviewNote') or '').strip(),
             'source': {k: c.get(k, '') for k in ('title', 'publisher', 'date', 'url')},
             'sourceId': c['id'],
@@ -407,7 +440,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--days', type=int, default=2, help='look-back window in days')
     parser.add_argument('--per-feed', type=int, default=12, help='items kept from each feed')
-    parser.add_argument('--limit', type=int, default=60, help='maximum new articles per run')
+    parser.add_argument('--limit', type=int, default=75, help='maximum new articles per run')
     parser.add_argument('--batch', type=int, default=5, help='articles per model request')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--name', default='', help='draft file name, defaults to today')
@@ -463,9 +496,9 @@ def main():
         'window': {'days': args.days, 'byCategory': by_category},
         'process': '大模型抽取起草，核对原文后发布',
         'reviewChecklist': [
-            '逐条打开来源，核对发言主体、职务、研究维度（theme）、引语和数值与原文一致',
+            '逐条打开来源，核对发言主体（含券商研究所/分析师）、研究维度（theme）、引语和数值与原文一致',
             'quoteCheck 不是 exact 的条目，必须在原文中找到连续引语替换，找不到则 rejected',
-            '外文引语须核对 quoteZh 中文译文准确无误；删去只是转述事实、没有判断的条目',
+            '外文引语须核对 quoteZh 中文译文准确无误；删去只是转述事实、没有行业或供需判断的条目',
             '聚合链接换成原始报道链接；每条 decision 改为 approved 或 rejected',
             '全部处理后将 status 改为 approved，再运行 python scripts/publish_views.py',
         ],

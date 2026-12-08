@@ -9,10 +9,38 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DATE = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2})?)?$")
 AGGREGATORS = {"news.google.com", "news.yahoo.com", "www.msn.com", "finance.yahoo.com"}
-VIEW_CATEGORIES = {"cn-official", "cn-research", "cn-media", "intl-org", "intl-media"}
+VIEW_CATEGORIES = {
+    "cn-official",
+    "cn-broker",
+    "cn-research",
+    "cn-media",
+    "intl-org",
+    "intl-broker",
+    "intl-media",
+}
 VIEW_KINDS = {"forecast", "assessment", "risk", "advice"}
-VIEW_TOPICS = {"油气与地缘", "煤炭", "电力供需", "新能源与转型", "电力市场与价格", "南方区域"}
-VIEW_THEMES = {"宏观能源电力战略", "电力需求与新型负荷", "发电装机与电源结构", "电力市场与体制机制", "一次能源与燃料市场"}
+VIEW_TOPICS = {
+    "电力供需",
+    "算力与AI用电",
+    "电网与电力装备",
+    "新能源与转型",
+    "储能与氢能",
+    "电力市场与价格",
+    "电碳与绿证",
+    "南方区域",
+    "煤炭",
+    "油气与地缘",
+}
+VIEW_THEMES = {
+    "宏观能源电力战略",
+    "算力电力与数字基建",
+    "电力需求与终端电气化",
+    "发电装机与电源结构",
+    "电网投资与电力装备",
+    "新能源产业链与氢储",
+    "电力市场与电碳机制",
+    "一次能源与燃料市场",
+}
 
 
 def check(condition, detail):

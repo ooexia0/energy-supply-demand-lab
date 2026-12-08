@@ -1,14 +1,14 @@
-/* 【观点】栏目：最新观点、定期报告、预测对照及首页摘要 */
+/* 【观点】栏目：八大研究维度、券商/投行专区筛选、定期报告、预测对照及首页摘要 */
 .vw{--vw-ink:#16352f;--vw-muted:#4f665e;--vw-line:#d3dfd8;--vw-teal:#0b6d63;--vw-amber:#b86e14;color:var(--vw-ink)}
 .vw h2,.vw h3,.vw p,.vw blockquote{margin:0}
 .vw a{color:#075e55;text-underline-offset:3px}
 
-/* 五大研究维度卡片筛选带 */
-.vw-themes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 16px}
-.vw-theme-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:11px 13px;border:1px solid #cad9d0;border-radius:9px;background:#fff;text-align:left;transition:border-color .16s,background .16s,box-shadow .16s}
+/* 八大研究维度卡片筛选带（1+8=9宫格，桌面3列×3行） */
+.vw-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.vw-theme-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:11px 14px;border:1px solid #cad9d0;border-radius:9px;background:#fff;text-align:left;transition:border-color .16s,background .16s,box-shadow .16s}
 .vw-theme-btn:hover{border-color:#6da394;box-shadow:0 3px 10px #10322a0d}
-.vw-theme-btn strong{font-size:13.5px;line-height:1.35;color:#163830}
-.vw-theme-btn span{display:flex;align-items:baseline;justify-content:space-between;width:100%;font-size:11.5px;color:#5f766e}
+.vw-theme-btn strong{font-size:14px;line-height:1.35;color:#163830}
+.vw-theme-btn span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;font-size:12px;color:#5f766e}
 .vw-theme-btn b{font-size:18px;font-weight:650;color:#0b6d63;font-variant-numeric:tabular-nums}
 .vw-theme-btn[aria-pressed=true]{border-color:#134e46;background:linear-gradient(135deg,#11433c,#19584e);color:#f3faf6;box-shadow:0 4px 14px #0e383124}
 .vw-theme-btn[aria-pressed=true] strong,.vw-theme-btn[aria-pressed=true] b{color:#f4fbe9}
@@ -26,8 +26,10 @@
 .vw-cats{display:flex;flex-wrap:wrap;gap:6px}
 .vw-cats button,.vw-chip-bar button{padding:4px 11px;border:1px solid #c5d5cc;border-radius:5px;background:#fff;color:#3b5850;font-size:13px}
 .vw-cats button:hover,.vw-chip-bar button:hover{border-color:#7ca89b;color:#0b5d55}
+.vw-cats button.is-broker-pill{border-color:#cfa76a;background:#fdf8ee;color:#7a4b0b;font-weight:650}
+.vw-cats button.is-broker-pill:hover{border-color:#b38339;background:#fbf0dc}
 .vw-cats button[aria-pressed=true],.vw-chip-bar button[aria-pressed=true]{border-color:#145a52;background:#145a52;color:#fff}
-.vw-cats button small,.vw-chip-bar button small{margin-left:3px;opacity:.78;font-variant-numeric:tabular-nums}
+.vw-cats button small,.vw-chip-bar button small{margin-left:3px;opacity:.82;font-variant-numeric:tabular-nums}
 .vw-selects{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
 .vw-selects select{padding:4px 9px;border:1px solid #bdd0c6;border-radius:5px;background:#fff;color:#1b3c34;font-size:13px}
 .vw-metric-toggle{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#2f4e46;cursor:pointer;user-select:none}
@@ -51,6 +53,7 @@
 .vw-tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:4px;font-size:11.5px;font-weight:600;line-height:1.65;white-space:nowrap}
 .vw-tag.is-theme{background:#e4f0ec;color:#14554b}
 .vw-tag.is-cat{background:#eff3f1;color:#466058}
+.vw-tag.is-cat-broker{background:#fcf1dc;color:#804e09;border:1px solid #ead1a3}
 .vw-tag.is-topic{background:#f4f7f4;color:#4a645b;border:1px solid #dce6df}
 .vw-tag.is-kind-forecast{background:#dff0ea;color:#0b6358}
 .vw-tag.is-kind-assessment{background:#e3eef3;color:#215364}
@@ -81,6 +84,7 @@
 .vw-reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .vw-report{display:flex;flex-direction:column;padding:19px 21px 16px;border:1px solid var(--vw-line);border-top:3px solid #0b7d70;border-radius:10px;background:#fff}
 .vw-report[data-intl=true]{border-top-color:#2d677a}
+.vw-report[data-broker=true]{border-top-color:#b87718}
 .vw-rep-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:8px;font-size:12px}
 .vw-rep-org{font-weight:700;color:#1a5248}
 .vw-rep-freq{padding:1px 8px;border-radius:12px;background:#ebf3ef;color:#355c52;font-weight:600}
@@ -119,16 +123,17 @@
 .vw-table td.vw-date{white-space:nowrap;color:#5c736b;font-size:12.5px}
 .vw-table td.vw-basis{min-width:220px;color:#4a625a}
 
-/* 总览页：最新观点三条摘要 */
+/* 总览页：最新观点代表摘要 */
 .db-views{margin-bottom:30px}
 .db-views-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .db-view{border-top-color:#0b7d70}
 .db-view[data-kind=risk]{border-top-color:#c27716}
 .db-view[data-kind=assessment]{border-top-color:#2b6577}
+.db-view[data-broker=true]{border-top-color:#b87718}
 .db-view-who{margin:7px 0 3px;font-size:12.5px;font-weight:650;color:#24594f}
 .db-view-who small{margin-left:5px;font-weight:400;color:#60756e}
 .db-view blockquote{margin:0 0 11px;padding-left:10px;border-left:2px solid #b3cec4;color:#516760;font-size:13px;line-height:1.68}
 
-@media(max-width:1060px){.vw-themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.vw-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.vw-reports{grid-template-columns:1fr}.vw-selects{margin-left:0;width:100%}}
-@media(max-width:640px){.vw-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.vw-card{padding:15px 16px}.vw-comp{padding:16px}}
+@media(max-width:560px){.vw-themes{grid-template-columns:1fr}.vw-card{padding:15px 16px}.vw-comp{padding:16px}}

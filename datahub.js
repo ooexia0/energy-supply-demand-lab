@@ -1,17 +1,24 @@
 (() => {
   'use strict';
   // One search box over every dataset on the platform: fuel series, Wind series, load curves,
-  // provincial generation, research measurements and curated institutional/expert views.
+  // provincial generation, research measurements and curated institutional/brokerage/expert views.
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = v => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: 2});
   const clean = v => String(v ?? '').normalize('NFKC').toLowerCase();
   // Common abbreviations are indexed alongside the Chinese names used in the source tables.
-  const aliases = [['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'], ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'], ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署']];
+  const aliases = [
+    ['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'],
+    ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
+    ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署'],
+    ['算力', '数据中心 aidc 算电协同'], ['数据中心', '算力 aidc'], ['固态变压器', 'sst 800v'],
+    ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
+  ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['布伦特', 'LNG', '动力煤', '电煤 库存', '广东 用电', '算力 用电', '发电装机', '负荷'];
+  const quick = ['算力 用电', '券商', '特高压', '新型储能', '布伦特', '动力煤', '广东 用电', '800V', '绿氢', '负荷'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
+  const brokerCats = new Set(['cn-broker', 'intl-broker']);
   let index;
 
   async function build() {
@@ -31,6 +38,7 @@
     for (const v of (data.views?.views || [])) {
       const m = v.metric;
       const val = m ? m.value + (m.unit ? ' ' + m.unit : '') : '';
+      const brokerHint = brokerCats.has(v.category) ? '券商 投行 研报 卖方' : '';
       rows.push({
         kind:'各方观点',
         name:v.speaker + '：' + v.judgement,
@@ -40,7 +48,7 @@
         period:m?.period ? (m.period + ' · ' + (v.source?.date || '')) : (v.source?.date || ''),
         source:v.source?.publisher || '',
         href:'#views/'+encodeURIComponent(v.id),
-        extra:[v.speakerRole, v.quote, v.quoteZh, ...(v.topics || []), m?.name || ''].join(' '),
+        extra:[brokerHint, v.speakerRole, v.quote, v.quoteZh, ...(v.topics || []), m?.name || ''].join(' '),
       });
     }
     try {
@@ -57,7 +65,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据与量化观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、地区、发言人或代码，例如 广东 LNG、电煤库存、算力用电、舒印彪、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、券商研报与机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、券商、机构或产业关键词，例如 中信证券、算力用电、800V、特高压、新型储能、广东 LNG、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));
