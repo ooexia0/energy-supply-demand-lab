@@ -30,11 +30,12 @@
     hotspot: {label:'热点研判'},
     data: {label:'数据', tabs:[['data','目录与检索'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['series','历史序列']]},
     policy: {label:'政策'},
+    views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', energy:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
+    policy:'policy', views:'views', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
@@ -44,6 +45,7 @@
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
       ['load/neso','一天的负荷何时达峰？与一周前同日比较。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
+      ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/fuel','燃料涨价后，气电和煤电的燃料成本相差多少？'],
       ['tools/econ','广东用电增长主要来自工业还是非工业？'],
@@ -181,9 +183,10 @@
     data(focus) {
       const entry = focus && window.LabResources.datasetInfo(focus);
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
+      const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集燃料量价、分省发电、国际负荷曲线和 Wind 历史序列四类数据，可在下方按指标名称、地区或代码统一检索。',
-        facts:[['燃料量价',allSeries().length,'组'],['分省发电','31','省'],['负荷曲线','3','系统'],['Wind 序列','<span data-fact="wind">180</span>','项']],
+        lead:priceLead()+'平台汇集燃料量价、分省发电、国际负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
+        facts:[['燃料量价',allSeries().length,'组'],['分省发电','31','省'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['负荷曲线','3','系统']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
     },
     energy(focus) {
@@ -220,6 +223,9 @@
         lead:'收录国家层面能源电力政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。'+(reviewed===items.length?'每份文件都整理了研究要点，说明它改变了哪些供需测算假设。':'其中 '+reviewed+' 份已整理研究要点，说明它改变了哪些供需测算假设；其余文件的要点正在整理。'),
         facts:[['收录',items.length,'份'],['有研究要点',reviewed,'份'],['最近公布',latest?esc(latest.date.slice(5)):'—']],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
+    },
+    views(focus) {
+      return window.LabViews.page(focus);
     },
     research(focus) {
       return {kicker:'研究 · 方法与前沿', title:'研究方向与前沿方法',
@@ -300,7 +306,10 @@
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
     document.body.dataset.group=group;
-    renderSubbar(group, page==='tools'&&focus?'tools/'+focus:page);
+    const subCurrent = page==='tools'&&focus ? 'tools/'+focus
+      : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
+      : page;
+    renderSubbar(group, subCurrent);
     renderTour(hash);
     let title=titles[page];
     if(page==='overview') window.LabDashboard.render(main, tools, art, toolCard, focus);

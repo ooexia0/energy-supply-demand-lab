@@ -5,13 +5,14 @@ Usage:
 
 A draft must have status "approved". Only views whose decision is "approved"
 are published, and each needs:
-  - a speaker, a category from views_collect.CATEGORIES and a judgement of at
-    most 80 characters;
+  - a speaker, a category from views_collect.CATEGORIES, a theme from
+    views_collect.THEMES and a judgement of at most 80 characters;
   - a quote found verbatim in the article (quoteCheck "exact"), or
     "verified": true set by the reviewer after checking the original;
   - a source URL that points to the publisher, not a news aggregator.
 Views already published (same id, or same URL and quote) are skipped.
-After publishing, run python scripts/build_snapshot.py.
+Existing periodic reports and forecast comparisons in data/views.json are
+preserved. After publishing, run python scripts/build_snapshot.py.
 """
 
 import json
@@ -21,13 +22,13 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from views_collect import CATEGORIES, KINDS, TOPICS  # noqa: E402
+from views_collect import CATEGORIES, KINDS, THEMES, TOPICS, infer_theme  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWS = ROOT / 'data' / 'views.json'
 CHINA = timezone(timedelta(hours=8))
 AGGREGATORS = {'news.google.com', 'news.yahoo.com', 'www.msn.com', 'finance.yahoo.com'}
-FIELDS = ('id', 'speaker', 'speakerRole', 'relay', 'category', 'kind', 'topics', 'judgement', 'quote', 'quoteZh', 'metric', 'source')
+FIELDS = ('id', 'theme', 'speaker', 'speakerRole', 'relay', 'category', 'kind', 'topics', 'judgement', 'quote', 'quoteZh', 'metric', 'source')
 
 
 def fail(message):
@@ -36,8 +37,20 @@ def fail(message):
 
 def load_views():
     if VIEWS.exists():
-        return json.loads(VIEWS.read_text(encoding='utf-8-sig'))
-    return {'schemaVersion': 1, 'updated': '', 'process': '大模型抽取起草，核对原文后发布', 'views': [], 'reports': []}
+        loaded = json.loads(VIEWS.read_text(encoding='utf-8-sig'))
+        loaded.setdefault('themes', THEMES)
+        loaded.setdefault('reports', [])
+        loaded.setdefault('comparisons', [])
+        return loaded
+    return {
+        'schemaVersion': 1,
+        'updated': '',
+        'process': '大模型抽取起草，核对原文后发布',
+        'themes': THEMES,
+        'views': [],
+        'reports': [],
+        'comparisons': [],
+    }
 
 
 def clean_view(view):
@@ -59,8 +72,11 @@ def clean_view(view):
         fail(f'{vid}: source URL must point to the publisher')
     if not source.get('date', '')[:10]:
         fail(f'{vid}: source date missing')
+    topics = [t for t in view.get('topics', []) if t in TOPICS]
+    theme = view.get('theme') if view.get('theme') in THEMES else infer_theme(topics, f"{view.get('judgement', '')} {view.get('quote', '')}")
     out = {k: view.get(k) for k in FIELDS if view.get(k) not in (None, '', [])}
-    out['topics'] = [t for t in view.get('topics', []) if t in TOPICS]
+    out['theme'] = theme
+    out['topics'] = topics
     out['source'] = {k: source.get(k, '') for k in ('title', 'publisher', 'date', 'url')}
     out['source']['date'] = out['source']['date'][:10]
     return out
@@ -95,7 +111,7 @@ def main(paths):
         Path(path).write_text(json.dumps(draft, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     data['views'].sort(key=lambda v: (v['source']['date'], v['id']), reverse=True)
     data['updated'] = datetime.now(CHINA).strftime('%Y-%m-%d')
-    VIEWS.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    VIEWS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{added} views published; {len(data["views"])} in total. Run python scripts/build_snapshot.py next.')
 
 

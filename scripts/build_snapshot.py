@@ -8,6 +8,11 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DATE = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2})?)?$")
+AGGREGATORS = {"news.google.com", "news.yahoo.com", "www.msn.com", "finance.yahoo.com"}
+VIEW_CATEGORIES = {"cn-official", "cn-research", "cn-media", "intl-org", "intl-media"}
+VIEW_KINDS = {"forecast", "assessment", "risk", "advice"}
+VIEW_TOPICS = {"油气与地缘", "煤炭", "电力供需", "新能源与转型", "电力市场与价格", "南方区域"}
+VIEW_THEMES = {"宏观能源电力战略", "电力需求与新型负荷", "发电装机与电源结构", "电力市场与体制机制", "一次能源与燃料市场"}
 
 
 def check(condition, detail):
@@ -43,7 +48,7 @@ def validate(key, data):
         dates = [p["period"] for p in points]
         check(dates == sorted(set(dates)), "Unsorted or duplicate periods: " + s["id"])
         for p in points:
-            check(bool(DATE.fullmatch(p["period"])) and isinstance(p["value"], (int,float))
+            check(bool(DATE.fullmatch(p["period"])) and isinstance(p["value"], (int, float))
                   and math.isfinite(p["value"]), s["id"])
             if p.get("url"):
                 check(link(p["url"]), s["id"])
@@ -100,6 +105,41 @@ def validate_digest(data):
                   f"digest: sources for {item['title']}")
 
 
+def validate_views(data):
+    check(data.get("schemaVersion") == 1 and isinstance(data.get("views"), list) and bool(data["views"]), "views: schema")
+    check(bool(DATE.fullmatch(data.get("updated", ""))), "views: updated date")
+    seen_ids = set()
+    for v in data["views"]:
+        vid = v.get("id", "")
+        check(text_ok(vid) and vid not in seen_ids, f"views: duplicate or empty id {vid}")
+        seen_ids.add(vid)
+        check(v.get("category") in VIEW_CATEGORIES, f"views: category {vid}")
+        check(v.get("kind") in VIEW_KINDS, f"views: kind {vid}")
+        if v.get("theme"):
+            check(v["theme"] in VIEW_THEMES, f"views: theme {vid}")
+        check(isinstance(v.get("topics"), list) and set(v["topics"]) <= VIEW_TOPICS, f"views: topics {vid}")
+        check(text_ok(v.get("speaker")) and text_ok(v.get("judgement"), 80) and text_ok(v.get("quote")), f"views: text {vid}")
+        src = v.get("source") or {}
+        host = urlsplit(src.get("url", "")).hostname or ""
+        check(source_ok(src) and host not in AGGREGATORS, f"views: source {vid}")
+        check(bool(DATE.fullmatch(src.get("date", ""))), f"views: source date {vid}")
+    reports = data.get("reports", [])
+    rep_ids = {r.get("id") for r in reports}
+    check(len(rep_ids) == len(reports), "views: duplicate report ids")
+    for r in reports:
+        for k in ("id", "title", "organization", "frequency", "latestEdition", "nextExpected", "coreJudgement"):
+            check(text_ok(r.get(k)), f"views: report {r.get('id')} missing {k}")
+        check(r.get("category") in VIEW_CATEGORIES and link(r.get("url", "")), f"views: report link/cat {r.get('id')}")
+        check(bool(DATE.fullmatch(r.get("latestDate", ""))), f"views: report date {r.get('id')}")
+    comparisons = data.get("comparisons", [])
+    comp_ids = {c.get("id") for c in comparisons}
+    check(len(comp_ids) == len(comparisons), "views: duplicate comparison ids")
+    for c in comparisons:
+        for k in ("id", "indicator", "period", "platformBaseline"):
+            check(text_ok(c.get(k)), f"views: comparison {c.get('id')} missing {k}")
+        check(isinstance(c.get("forecasts"), list) and bool(c["forecasts"]), f"views: comparison forecasts {c.get('id')}")
+
+
 def build():
     contents = {}
     for key in ("policies", "energy", "provinces"):
@@ -112,14 +152,22 @@ def build():
     digest = json.loads((DATA / "digest.json").read_text(encoding="utf-8-sig"))
     validate_digest(digest)
     contents["digest"] = digest
+    views_path = DATA / "views.json"
+    if views_path.exists():
+        views = json.loads(views_path.read_text(encoding="utf-8-sig"))
+        validate_views(views)
+        contents["views"] = views
+    else:
+        views = {"views": [], "reports": [], "comparisons": []}
     text = json.dumps(contents, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    text = text.replace("<", r"\u003c").replace("\u2028",r"\u2028").replace("\u2029",r"\u2029")
+    text = text.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     path = DATA / "snapshot.js"
     path.write_text("window.LabIntelData=" + text + ";\n", encoding="utf-8")
     print(f"{len(contents['policies']['items'])} policies, "
           f"{len(contents['energy']['series'])} international/domestic series, "
           f"{len(contents['provinces']['series'])} provincial series, "
-          f"{len(hotspots['topics'])} hotspot topics, {len(digest['days'])} digest days")
+          f"{len(hotspots['topics'])} hotspot topics, {len(digest['days'])} digest days, "
+          f"{len(views['views'])} views ({len(views.get('reports', []))} reports, {len(views.get('comparisons', []))} comparisons)")
 
 
 if __name__ == "__main__":

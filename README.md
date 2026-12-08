@@ -1,21 +1,22 @@
 # 能源电力供需研究平台
 
-平台面向能源电力供需研究人员，以公开资料研究全国及各省区，设南方五省区专题。国内统计、经授权公开的 Wind 摘取、国际运营商负荷和政策原文均保留出处及数据口径。工具栏目中使用合成输入的工具和简报样例均标注“合成示例”。
+平台面向能源电力供需研究人员，以公开资料研究全国及各省区，设南方五省区专题。国内统计、经授权公开的 Wind 摘取、国际运营商负荷、权威机构观点和政策原文均保留出处及数据口径。工具栏目中使用合成输入的工具和简报样例均标注“合成示例”。
 
 ## 栏目结构
 
-导航按研究环节分为六个栏目，栏目内用二级导航切换页面（2026 年 12 月重构，方案见 `docs/redesign-plan.md`）。
+导航按研究环节分为七个栏目，栏目内用二级导航切换页面（2026 年 12 月重构并接入【观点】栏，方案见 `docs/redesign-plan.md` 与 `docs/views-plan.md`）。
 
 | 栏目 | 页面与地址 | 内容 |
 | --- | --- | --- |
-| 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、政策更新、工具入口 |
+| 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、各方观点摘要、政策更新、工具入口 |
 | 热点研判 | `#hotspot`、`#hotspot/<专题id>`、`#hotspot/daily` | 专题研判与每日动态 |
-| 数据 | `#data`（目录与统一检索）、`#energy`、`#atlas`、`#load`、`#series` | 燃料与价格、分省发电、负荷曲线、Wind 历史序列；`#data/<数据集id>` 打开 CSV 数据集 |
+| 数据 | `#data`（目录与统一检索）、`#energy`、`#atlas`、`#load`、`#series` | 燃料与价格、分省发电、负荷曲线、Wind 历史序列；`#data/<数据集id>` 打开 CSV 数据集，统一检索同步索引已发布观点 |
 | 政策 | `#policy`、`#policy/<id>` | 政策库，已整理要点的文件默认显示研究要点 |
+| 观点 | `#views`、`#views/reports`、`#views/compare` | 最新观点（按五大研究维度与五类发言主体筛选）、定期报告与五年规划登记表、多机构预测与战略目标对照 |
 | 研究 | `#knowledge`、`#research`、`#briefs` | 研究专题、方法与前沿、成果样例 |
 | 工具 | `#tools`、`#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | 燃料成本测算、用电增长分解、月度用电预测、广东电量平衡校核，均读取平台实测数据；各工具下附原合成算例作方法演示 |
 
-旧地址自动跳转：`#resources` → `#data`，`#resources/observations` → `#series`，`#resources/products` → `#briefs`，`#resources/models` → `#tools`，`#resources/<数据集id>` → `#data/<数据集id>`，`#experiment/<id>` → `#tools/<id>`。数据、政策、研究和工具页的页头导语由最新数据生成，随数据更新。
+旧地址自动跳转：`#resources` → `#data`，`#resources/observations` → `#series`，`#resources/products` → `#briefs`，`#resources/models` → `#tools`，`#resources/<数据集id>` → `#data/<数据集id>`，`#experiment/<id>` → `#tools/<id>`。数据、政策、观点、研究和工具页的页头导语由最新数据生成，随数据更新。
 
 ## 监测与同步
 
@@ -34,7 +35,7 @@ python scripts/build_snapshot.py
 python scripts/package_site.py
 ```
 
-维护数据位于 `data/policies.json`、`data/energy.json` 和 `data/provinces.json`。研究人员精读新政策后，补充条文位置、重点和研究影响，并更新审核状态。能源序列每个观测期只保留一个对应值，指标口径、单位和原始出处与序列一起维护。
+维护数据位于 `data/policies.json`、`data/energy.json`、`data/provinces.json` 和 `data/views.json`。研究人员精读新政策后，补充条文位置、重点和研究影响，并更新审核状态。能源序列每个观测期只保留一个对应值，指标口径、单位和原始出处与序列一起维护。
 
 政策全文和附件跟随政策目录同步。正文保留官方段落，通知与正式附件分别展示，可在文件旁核对原始出处。全文索引位于 `data/policy-text/index.json`，已保存的官方附件位于 `assets/policies/`。更新时使用 Python 的 beautifulsoup4、Poppler 的 pdftotext 和 antiword。运行打包命令后可打开 `_site/index.html` 阅读打包版本。
 
@@ -55,6 +56,16 @@ python scripts/package_site.py
 
 1. **起草**：`Policy research notes` 工作流（每天北京时间 09:20，或手动运行并指定数量）运行 `scripts/policy_notes.py`。脚本读取 `data/policy-text/index.json` 中的官方正文和附件，请 DeepSeek 写出 2 至 3 条要点和“对供需研究的影响”，每条要点必须附一句原文摘录。脚本逐句核对摘录是否在原文中出现（`quoteFound`），结果写入 `data/review/policies/<id>.json`，状态为 `pending`。
 2. **复核与发布**：复核人对照原文修改转述和影响，将状态改为 `approved`，运行 `python scripts/publish_policy_notes.py` 和 `python scripts/build_snapshot.py`。摘录未在原文中找到的要点不能发布，除非复核人核实附件后标注 `"verified": true`；不需要的要点可加 `"drop": true`。发布后政策页标注“大模型起草，核对原文后发布”。
+
+## 观点采集、复核与预测对照
+
+导航栏“观点”围绕 **宏观能源电力战略**、**电力需求与新型负荷**、**发电装机与电源结构**、**电力市场与体制机制**、**一次能源与燃料市场** 五大研究维度，收录国内外官方机构、研究智库、行业协会和署名专家的明确判断，保存在 `data/views.json`：
+
+- **最新观点**（`#views`）：支持按五大研究维度、国内外范围、五类发言主体、六类话题标签、四类观点性质（预测、形势判断、风险提示、政策建议）及“仅看带量化指标”组合筛选，支持 `#views/<id>`、`#views/q-<关键词>`、`#views/theme-<维度>` 深链定位；外文观点保留英文原句并配中文译文。
+- **定期报告**（`#views/reports`）：登记国家五年规划及中电联、电规总院、国网能源院、中国核能行业协会、IEA、EIA、Ember 等定期报告的最新期次、核心量化结论与下期预计时间，可一键筛选该机构已收录观点。
+- **预测对照**（`#views/compare`）：横向对照全国电力需求增速、算力等新型负荷与调节规模、发电装机与电源结构目标、宏观能源战略路线图、全球石油供需平衡、布伦特油价与国内动力煤价等七组多机构预测，并自动读取平台最新实测序列对照。
+
+日常增量采集由 `.github/workflows/views.yml`（每天北京时间 07:05）运行 `scripts/views_collect.py`，检索 26 组国内外定向源并校验原文引语，草稿写入 `data/review/views/日期.json`（`pending`）；人工核对发言主体、引语与原始链接后，通过 `python scripts/publish_views.py data/review/views/日期.json` 和 `python scripts/build_snapshot.py` 发布上线。
 
 ## 国际负荷曲线
 
@@ -85,7 +96,7 @@ python scripts/package_site.py
 
 ## 研究导览
 
-从首页右上角进入“研究导览”，共 10 步：分省地图、霍尔木兹专题、燃料价格、国际负荷曲线、国家政策、研究专题，最后进入四个工具。
+从首页右上角进入“研究导览”，共 11 步：分省地图、霍尔木兹专题、燃料价格、国际负荷曲线、国家政策、多机构预测对照、研究专题，最后进入四个工具。
 
 1. 对比基准结构与工业加快情景，观察工业拉动用电增长的百分点与全社会用电增速。
 2. 切换夏季高温和春节错期，比较新增电量与跨月转移电量。展开滚动回测查看各月留出结果。
