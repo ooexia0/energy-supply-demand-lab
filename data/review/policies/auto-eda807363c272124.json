@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-eda807363c272124",
+ "title": "国家能源局关于推动煤电与新能源融合发展的实施意见",
+ "url": "https://www.nea.gov.cn/20261021/fbd5cb3be4584be88f63046ffb0155fc/c.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:18:59+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3308,
+  "completion_tokens": 461,
+  "total_tokens": 3769,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 3308
+ },
+ "sourceChars": 2583,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "融合项目新能源场址边缘距煤电厂址直线距离原则上不超过100公里；新能源可接入厂内储能储热设施、厂内配电装置或送出系统第一接入点，与公用电网形成清晰的物理和责任界面并公平承担费用。",
+   "quote": "原则上融合项目新能源场址边缘距离煤电厂址直线距离不超过100公里。",
+   "locator": "第（七）条",
+   "quoteFound": true
+  },
+  {
+   "text": "融合项目须具备煤电与新能源独立电量计量条件，合理设置关口计量表；新能源应实现“可观、可测、可调、可控”，并满足暂态（静态）稳定、短路电流和电能质量等系统安全标准。",
+   "quote": "融合项目应具备煤电与新能源独立电量计量条件，合理设置关口计量表，确保计量界面清晰、结果准确。",
+   "locator": "第（九）（十）条",
+   "quoteFound": true
+  },
+  {
+   "text": "融合项目按现行电力调度机制运行，通过参与电力市场实现协同运行；其新能源产生的弃电不纳入新能源利用率统计与考核。",
+   "quote": "融合项目新能源产生的弃电不纳入新能源利用率统计与考核。",
+   "locator": "第（十四）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算中把融合项目的新能源弃电从利用率考核口径中剔除，另设含弃电和不含弃电两种情景；按100公里半径核对近区新能源资源与煤电送出通道容量；用独立计量口径拆分煤电与新能源电量，评估深度调峰后最小技术出力下降对晚峰可用出力的影响。",
+ "locator": "第（一）（七）（九）（十）（十四）条",
+ "keyTerms": [
+  "100公里",
+  "独立电量计量"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "请回原文核对：第（七）条接入方式与100公里距离限制的表述是否完整转述；第（十）条涉网性能要求列举是否遗漏；第（十四）条弃电不纳入考核的适用范围是否仅指融合项目新能源。原文未给出融合规模、装机目标或实施时间节点，仅提出“十五五”末的定性目标，无法量化，转述中未补数字。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

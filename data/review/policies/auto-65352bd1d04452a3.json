@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-65352bd1d04452a3",
+ "title": "国家能源局等部门关于促进燃气轮机创新发展的指导意见",
+ "url": "https://www.nea.gov.cn/20261030/e06ee65dc8b743e58b3888a81ba6a8b2/c.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:18:59+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3867,
+  "completion_tokens": 427,
+  "total_tokens": 4294,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 3867
+ },
+ "sourceChars": 3759,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2030年，燃气轮机自主创新能力和可靠性水平提升，建成自主可控的全产业链体系，基本满足分布式能源、海上油气平台用燃气轮机及油气长输管道压缩机需要，重型燃气轮机发电试点应用取得阶段性成效。",
+   "quote": "到2030年，我国燃气轮机自主创新能力显著增强，具备整机和关键部件研发制造能力",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "依托调峰发电、热电联产、分布式能源、应急电源等项目建设推进自主燃气轮机试点应用，探索“天然气+燃气轮机发电”“新能源+燃气轮机发电”联营。",
+   "quote": "依托调峰发电、热电联产、分布式能源、应急电源、油气长输管道和海上油气平台等能源项目建设，推进自主燃气轮机试点和推广应用",
+   "locator": "第（十）条",
+   "quoteFound": true
+  },
+  {
+   "text": "支持气电项目采用自主燃气轮机并加强气源保障，推动给予试点项目相对稳定的天然气供给价格；鼓励地方完善气电容量电价实施方案，引导提升顶峰能力，并鼓励企业参与电力市场获取合理收益。",
+   "quote": "鼓励各地方制定并完善气电容量电价实施方案，引导自主燃气轮机提升顶峰能力",
+   "locator": "第（十二）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "气电供需测算可增加自主燃气轮机试点投运情景，按试点项目并网时间调整可用容量；顶峰能力测算需核对地方容量电价实施方案和天然气供给价格，分别设置气价稳定与波动两种情景。",
+ "locator": "第（十）、（十二）条",
+ "keyTerms": [
+  "2030年",
+  "自主燃气轮机试点",
+  "气电容量电价"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "发文机关在原文落款为国家能源局、工业和信息化部、国务院国资委、市场监管总局，与标题“等部门”及平台“发文机关待复核”不一致，请核对。第（十二）条“相对稳定的天然气供给价格”未给出具体价格或机制，转述未量化。原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

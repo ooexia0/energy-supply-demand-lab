@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-738f76f4e939c1af",
+ "title": "国家能源局关于修订印发《供电企业信息公开实施办法》的通知",
+ "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:18:59+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3601,
+  "completion_tokens": 368,
+  "total_tokens": 3969,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 3601
+ },
+ "sourceChars": 3435,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "供电企业须按季度更新本地区配电网用电报装（含充电基础设施）和分布式光伏接入能力、容量受限情况。",
+   "quote": "包括本地区配电网服务电力用户用电报装（含充电基础设施用电报装）、分布式光伏发电项目接入能力和容量受限情况，相关信息按季度更新。",
+   "locator": "第七条第九项",
+   "quoteFound": true
+  },
+  {
+   "text": "供电可靠性和电压合格率指标按年度发布；停电区域、线路和起止时间须公开，电力供应不足时按政府批准的有序用电方案及时公布。",
+   "quote": "供电可靠性、电能质量相关标准和公开发布的政策文件，电压合格率和供电可靠性指标按年度发布。",
+   "locator": "第七条第四项、第五项",
+   "quoteFound": true
+  },
+  {
+   "text": "主动公开信息未明确更新时限的，自变化之日起10个工作日内更新；办法自2026年12月1日起施行，有效期5年。",
+   "quote": "应当自发生变化之日起10个工作日内更新",
+   "locator": "第七条末段；第十七条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "可开放容量按季度公开，为分布式光伏和充电报装受限测算提供数据来源，可据此核对分省接入能力。供电可靠性年度指标可用于校核保供测算中的停电假设。办法不涉及电价形成和交易规则，对电量平衡测算影响有限。",
+ "locator": "第七条第四、五项、第九项；第十七条",
+ "keyTerms": [
+  "按季度更新",
+  "2026年12月1日"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "reviewNote": "核对第七条第九项“按季度更新”的适用范围是否仅限可开放容量信息；第七条末段10个工作日时限与“国家另有规定”的衔接需回原文确认。原文完整，未被截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}
