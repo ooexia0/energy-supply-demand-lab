@@ -1,19 +1,19 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-07",
+ "asOf": "2026-12-08",
  "sync": {
-  "lastAttempt": "2026-12-07",
+  "lastAttempt": "2026-12-08",
   "lastSuccess": null,
   "status": "partial",
-  "message": "已核对5/9项自动来源。各序列按原发布频率更新。",
+  "message": "已核对4/9项自动来源。各序列按原发布频率更新。",
   "sources": [
    {
     "id": "ember-monthly",
     "name": "五省区水电月度",
     "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
-    "lastSuccess": "2026-12-07",
+    "lastAttempt": "2026-12-08",
+    "lastSuccess": "2026-12-08",
     "message": "已核对可解析的公开数据"
    },
    {
@@ -21,8 +21,8 @@
     "name": "五省区水电年度",
     "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
-    "lastSuccess": "2026-12-07",
+    "lastAttempt": "2026-12-08",
+    "lastSuccess": "2026-12-08",
     "message": "已核对可解析的公开数据"
    },
    {
@@ -30,8 +30,8 @@
     "name": "国家统计局分省一次能源年产量",
     "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
-    "lastSuccess": "2026-12-07",
+    "lastAttempt": "2026-12-08",
+    "lastSuccess": "2026-12-08",
     "message": "已核对可解析的公开数据"
    },
    {
@@ -39,7 +39,7 @@
     "name": "云南 · 动力煤批发均价",
     "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
+    "lastAttempt": "2026-12-08",
     "lastSuccess": "2026-12-05",
     "message": "本次未取到可复核数据，保留先前观测"
    },
@@ -48,7 +48,7 @@
     "name": "广西 · 烟煤监测价",
     "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
+    "lastAttempt": "2026-12-08",
     "lastSuccess": "2026-12-05",
     "message": "本次未取到可复核数据，保留先前观测"
    },
@@ -57,7 +57,7 @@
     "name": "贵州 · 煤炭监测均价",
     "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
+    "lastAttempt": "2026-12-08",
     "lastSuccess": "2026-12-05",
     "message": "本次未取到可复核数据，保留先前观测",
     "reportPeriod": "2026-11-27",
@@ -66,19 +66,19 @@
    {
     "id": "gd-guangzhou-port-coal",
     "name": "广州港山西产动力煤库提价（Q5500）",
-    "status": "ok",
+    "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
+    "lastAttempt": "2026-12-08",
     "lastSuccess": "2026-12-07",
-    "message": "已核对可解析的公开数据"
+    "message": "本次未取到可复核数据，保留先前观测"
    },
    {
     "id": "gd-guangzhou-gas-cap",
     "name": "广州非居民管道气销售最高限价",
     "status": "ok",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
-    "lastSuccess": "2026-12-07",
+    "lastAttempt": "2026-12-08",
+    "lastSuccess": "2026-12-08",
     "message": "已核对可解析的公开数据"
    },
    {
@@ -86,7 +86,7 @@
     "name": "海口工业用天然气监测价",
     "status": "error",
     "verifiedAt": "2026-12-05",
-    "lastAttempt": "2026-12-07",
+    "lastAttempt": "2026-12-08",
     "lastSuccess": null,
     "message": "本次未取到可复核数据，保留先前观测"
    },
@@ -640,7 +640,7 @@
      "value": 16.85
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gx-hydro-monthly",
@@ -1177,7 +1177,7 @@
      "value": 25.83
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gz-hydro-monthly",
@@ -1714,7 +1714,7 @@
      "value": 25.19
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "yn-hydro-monthly",
@@ -2251,7 +2251,7 @@
      "value": 289.52
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "hi-hydro-monthly",
@@ -2788,7 +2788,7 @@
      "value": 3.2
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gd-hydro-yearly",
@@ -2865,7 +2865,7 @@
      "value": 220.34
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gx-hydro-yearly",
@@ -2942,7 +2942,7 @@
      "value": 657.13
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gz-hydro-yearly",
@@ -3019,7 +3019,7 @@
      "value": 704.22
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "yn-hydro-yearly",
@@ -3096,7 +3096,7 @@
      "value": 3313.81
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "hi-hydro-yearly",
@@ -3173,7 +3173,7 @@
      "value": 25.06
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gd-oil-year",
@@ -3489,7 +3489,7 @@
      "url": "https://data.stats.gov.cn/"
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "gd-guangzhou-port-coal",
@@ -3636,7 +3636,7 @@
      "url": "http://fgw.gz.gov.cn/ztzl/gzsfzggwzdlyxxgkzl/ys/content/post_10901490.html"
     }
    ],
-   "updatedAt": "2026-12-07"
+   "updatedAt": "2026-12-08"
   },
   {
    "id": "hn-haikou-industrial-gas",
