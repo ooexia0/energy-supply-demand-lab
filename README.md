@@ -49,6 +49,13 @@ python scripts/package_site.py
 
 密钥配置：在仓库 Settings → Secrets and variables → Actions 中新增 Secret `DEEPSEEK_API_KEY`。模型默认 `deepseek-flash`，如需更换可新增 Variable `DEEPSEEK_MODEL`。密钥只存在 GitHub Secrets 中，不写入仓库，也不会出现在网页里。手动运行 Energy observatory 工作流时勾选 `digest` 可立即生成当天草稿。
 
+## 政策研究要点
+
+新收录的政策先以“待研判”状态进入政策库。研究要点同样由大模型起草、人工核对后发布：
+
+1. **起草**：`Policy research notes` 工作流（每天北京时间 09:20，或手动运行并指定数量）运行 `scripts/policy_notes.py`。脚本读取 `data/policy-text/index.json` 中的官方正文和附件，请 DeepSeek 写出 2 至 3 条要点和“对供需研究的影响”，每条要点必须附一句原文摘录。脚本逐句核对摘录是否在原文中出现（`quoteFound`），结果写入 `data/review/policies/<id>.json`，状态为 `pending`。
+2. **复核与发布**：复核人对照原文修改转述和影响，将状态改为 `approved`，运行 `python scripts/publish_policy_notes.py` 和 `python scripts/build_snapshot.py`。摘录未在原文中找到的要点不能发布，除非复核人核实附件后标注 `"verified": true`；不需要的要点可加 `"drop": true`。发布后政策页标注“大模型起草，核对原文后发布”。
+
 ## 国际负荷曲线
 
 提供 2025 年大不列颠 NESO（30 分钟）、美国 BPA 平衡区（5 分钟）与澳大利亚 NSW1（5 分钟）的公开历史曲线。页面按市场日选取时点，支持 UTC、峰值归一化、上周同日对照、单日 CSV 与全年 CSV 压缩包。全年样本按原始市场口径归档。公开分省发电量和国际曲线可在 Energy observatory 手动工作流中选择 map、curves 或 all 重新生成。数据生成与校验分别使用 `scripts/public_research_data.py` 和 `scripts/validate_public_research.py`。

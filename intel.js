@@ -186,7 +186,7 @@
         '<section class="li-impact'+(reviewed?'':' li-pending')+'"><h3>'+ (reviewed?'对供需研究的影响':'待研判')+'</h3><p>'+
         esc(reviewed ? (item.impact || "具体影响待补充。") : "该文件已进入政策目录，条款及其对研究假设的影响待核实。")+'</p>'+
         (related?'<a class="li-research-link" href="'+related[0]+'">'+related[1]+' →</a>':'')+'</section>'+
-        (item.locator?'<div class="li-source">相关条文　'+esc(item.locator)+'</div>':'')+'</div>';
+        (item.locator||item.noteProcess?'<div class="li-source">'+(item.locator?'<span>相关条文　'+esc(item.locator)+'</span>':'')+(item.noteProcess?'<span>'+esc(item.noteProcess)+(item.reviewedOn?' · '+esc(item.reviewedOn):'')+'</span>':'')+'</div>':'')+'</div>';
     }
     function officialPanel(item) {
       if (!corpus && !failed) return '<p class="li-document-status" role="status">正在加载官方文件…</p>';
