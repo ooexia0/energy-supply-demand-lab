@@ -7,13 +7,14 @@
     ['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'],
     ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
     ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署'],
-    ['算力', '数据中心 aidc 算电协同'], ['数据中心', '算力 aidc'], ['固态变压器', 'sst 800v'],
+    ['算力', '数据中心 aidc 算电协同 智算'], ['数据中心', '算力 aidc 智算 pue'], ['固态变压器', 'sst 800v'],
     ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
     ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
+    ['东南亚', '新加坡 马来西亚 柔佛 johor singapore'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['算力 用电', '券商', 'CAISO', 'PJM', '欧洲 负荷', '特高压', '新型储能', '布伦特', '广东 用电', '800V'];
+  const quick = ['数据中心 负荷', '东南亚', 'CAISO', 'PJM', '券商', '算力 用电', '欧洲 负荷', '特高压', '新型储能', '800V'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -55,7 +56,7 @@
         const y26Peak = s.byYear?.['2026']?.peakMW || s.peakMW;
         rows.push({
           kind:'负荷曲线',
-          name:'实测负荷 · '+s.name,
+          name:'电网实测负荷 · '+s.name,
           region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
           freq:(s.step / 60)+' 分钟',
           value:y26Peak ? '2026 峰值 '+Math.round(y26Peak).toLocaleString('zh-CN')+' MW' : '',
@@ -67,6 +68,24 @@
       }
     } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
     try {
+      const dc = await (await fetch('./assets/public-data/datacenter-load.json')).json();
+      for (const p of dc.profiles || []) {
+        const s = p.seasons?.summer;
+        const u = p.unit || 'MW';
+        rows.push({
+          kind:'数据中心负荷',
+          name:'算力负荷 · '+p.name,
+          region:p.region+' · '+(p.location || ''),
+          freq:p.stepMinutes+' 分钟 · '+p.badge,
+          value:s ? '夏峰 '+s.peakMW+' '+u+'（PUE '+s.avgPue.toFixed(2)+'）' : '',
+          period:'冬夏典型周',
+          source:p.operator,
+          href:'#load/dc-'+encodeURIComponent(p.id),
+          extra:['数据中心 算力 智算 负荷曲线 pue 液冷 风冷 github', p.id, p.region, p.location, p.basis].join(' '),
+        });
+      }
+    } catch { /* Data center curves are optional when unavailable. */ }
+    try {
       const table = await window.LabSeriesBrowser.catalog();
       for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
     } catch { /* The Wind catalogue is optional for the index. */ }
@@ -76,7 +95,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、国际负荷曲线、券商研报与机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、电网、券商或产业关键词，例如 CAISO、PJM、欧洲负荷、中信证券、算力用电、800V、S5111905"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、电网与数据中心负荷曲线、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、电网、数据中心、东南亚、券商或代码，例如 数据中心负荷、新加坡、柔佛、阿里云、PJM-DOM、CAISO"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

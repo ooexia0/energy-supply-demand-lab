@@ -1,4 +1,4 @@
-"""Check the packaged atlas, native-resolution days and multi-year (2025–2026) downloads."""
+"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, and global Data Center load datasets."""
 import csv
 import io
 import json
@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 DATA = Path(__file__).resolve().parents[1] / "assets" / "public-data"
 
 EXPECTED_IDS = {
-    "caiso", "pjm", "ercot", "miso", "isone", "nyiso", "bpa",
+    "caiso", "pjm", "pjm_dom", "ercot", "miso", "isone", "nyiso", "bpa",
     "smard", "rte", "neso", "ree", "terna", "elia", "svk",
     "tepco", "aemo", "aemo_vic",
 }
@@ -101,6 +101,24 @@ def curves():
         )
 
 
+def datacenters():
+    dc = read("datacenter-load.json")
+    profiles = dc.get("profiles", [])
+    assert len(profiles) == 9, f"Expected 9 DC profiles, got {len(profiles)}"
+    assert {p["region"] for p in profiles} == {"国内", "东南亚", "欧美"}
+    for p in profiles:
+        for sk in ("summer", "winter"):
+            sv = p["seasons"][sk]
+            assert len(sv["points"]) >= 160
+            assert sv["peakMW"] >= sv["avgMW"] >= sv["minMW"] > 0
+            assert 1.0 <= sv["avgPue"] <= 3.5
+    assert len(dc.get("irelandCSO", {}).get("quarters", [])) >= 40
+    assert len(dc.get("regionalBuildout", {}).get("markets", [])) == 7
+    assert (DATA / "datacenter-profiles.csv").is_file()
+    print(f"datacenters: {len(profiles)} profiles, {len(dc['irelandCSO']['quarters'])} Ireland CSO quarters, {len(dc['openDatasets'])} open repositories verified")
+
+
 if __name__ == "__main__":
     atlas()
     curves()
+    datacenters()

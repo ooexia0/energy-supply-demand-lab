@@ -9,7 +9,6 @@
   const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
   const byId = id => allSeries().find(s => s.id === id);
 
-  // Research tools. "real" marks tools that run on observed platform data.
   const tools = [
     {id:'fuel', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
       lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。',
@@ -28,7 +27,7 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判'},
-    data: {label:'数据', tabs:[['data','目录与检索'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
@@ -43,7 +42,7 @@
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
-      ['load/caiso','欧美与亚太电网 2026 年负荷如何演变？支持去年同日同比与跨网对比。'],
+      ['load/pjm_dom','欧美与亚太电网及数据中心负荷如何演变？支持跨年同比与算力分项拆解。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
@@ -182,8 +181,8 @@
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
       const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集燃料量价、分省发电、17 个国际电力系统 2025—2026 年负荷曲线、Wind 历史序列及各方量化观点，可在下方按指标名称、地区、发言人或代码统一检索。',
-        facts:[['燃料量价',allSeries().length,'组'],['国际负荷','17','系统'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['分省发电','31','省']])],
+        lead:priceLead()+'平台汇集燃料量价、分省发电、18 个国际电网与算力走廊负荷曲线、全球数据中心负荷库、Wind 历史序列及各方量化观点，可在下方统一检索。',
+        facts:[['燃料量价',allSeries().length,'组'],['电网与算力','18+9','组'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['分省发电','31','省']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
     },
     energy(focus) {
@@ -200,9 +199,15 @@
         run:m => { m.innerHTML='<div class="pg-dark"><section class="db-map" id="atlas-map" aria-label="全国分省发电与南方五省区专题地图"></section></div>'; window.LabMap.render(m.querySelector('#atlas-map'), focus); atlasLead(); }};
     },
     load(focus) {
+      if (typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'))) {
+        return {kicker:'数据 · 数据中心负荷', title:'全球数据中心与算力负荷曲线',
+          lead:'整合国内（长三角、广东韶关、河北张家口）、东南亚（新加坡、马来西亚柔佛）与欧美（北弗吉尼亚、LBNL 国家实验室标定及丹麦机房电表实测）共 9 组算力中心总负荷、IT 设备功率与制冷 PUE 时序，另附爱尔兰全国数据中心 44 个季度独立抄表序列与 532 座亚太算力项目台账。',
+          facts:[['算力曲线','9','组'],['覆盖区域','国内·东南亚·欧美'],['开源数据源','14','套']],
+          run:m => window.PublicLoad.render(m, focus)};
+      }
       return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
-        lead:'收录北美（CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德国、法国、英国、西班牙、意大利、比利时、瑞典）及亚太（日本东京、澳大利亚新南威尔士与维多利亚）共 17 个电力系统 2025 年至 2026 年最新实测负荷（5 至 60 分钟间隔）。支持 2026 与 2025 跨年同日同比、跨电网同日对比及分年度 CSV 下载。',
-        facts:[['电力系统','17','个'],['时间跨度','2025–2026'],['采样间隔','5–60','分钟']],
+        lead:'收录北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）及亚太（日本东京、澳大利亚 NSW1 与 VIC1）共 18 个电力系统 2025 至 2026 年最新实测负荷。支持跨年同日同比、跨电网对比及切换查看全球数据中心负荷专区。',
+        facts:[['电力系统','18','个'],['时间跨度','2025–2026'],['采样间隔','5–60','分钟']],
         run:m => window.PublicLoad.render(m, focus)};
     },
     series(focus) {
@@ -304,6 +309,7 @@
     document.body.dataset.group=group;
     const subCurrent = page==='tools'&&focus ? 'tools/'+focus
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
+      : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);

@@ -6,6 +6,7 @@
   const fmtInt = v => Number.isFinite(v) ? Math.round(v).toLocaleString('zh-CN') : '—';
   const formatters = new Map(), cache = new Map();
   const REGIONS = ['全部', '北美', '欧洲', '亚太'];
+  const DC_REGIONS = ['全部', '国内', '东南亚', '欧美'];
 
   const formatter = (zone, kind) => {
     const key = zone + kind;
@@ -55,6 +56,21 @@
       );
     }
     return cache.get(path);
+  }
+
+  const link = (url, name) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
+
+  function modeSwitchHTML(activeTab) {
+    return (
+      '<nav class="pl-modes" aria-label="负荷曲线类别切换">' +
+        '<a href="#load" class="pl-mode-tab' + (activeTab === 'grid' ? ' is-active' : '') + '">' +
+          '<strong>国际电网实测负荷</strong><span>18 个电力系统 · 2025—2026（含北弗吉尼亚算力走廊 PJM-DOM）</span>' +
+        '</a>' +
+        '<a href="#load/dc" class="pl-mode-tab' + (activeTab === 'dc' ? ' is-active' : '') + '">' +
+          '<strong>全球数据中心与算力负荷</strong><span>国内 · 东南亚 · 欧美 9 组曲线 + 爱尔兰电网抄表 + 亚太算力台账</span>' +
+        '</a>' +
+      '</nav>'
+    );
   }
 
   async function samples(meta, day) {
@@ -158,16 +174,439 @@
     );
   }
 
-  const link = (url, name) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
+  function svgDataCenterWeekChart(pts, altPts, peerPts, viewMode) {
+    const w = 840, h = 262, l = 64, r = 22, top = 20, bottom = 216;
+    if (!pts || !pts.length) return '<p class="pl-empty">暂无有效负荷序列。</p>';
+    const n = pts.length;
+    const xPos = (i, len) => l + ((w - r - l) * i) / Math.max(1, len - 1);
+
+    const maxTot = Math.max(...pts.map(p => p.totalMW));
+    const altMax = altPts.length ? Math.max(...altPts.map(p => p.totalMW)) : 1;
+    const peerMax = peerPts.length ? Math.max(...peerPts.map(p => p.totalMW)) : 1;
+
+    const valOf = (p, mx, field) => {
+      if (viewMode === 'pue') return p.pue;
+      if (viewMode === 'index') return mx ? (p[field] * 100) / mx : 0;
+      return p[field];
+    };
+
+    const allVals = [];
+    pts.forEach(p => {
+      allVals.push(valOf(p, maxTot, 'totalMW'));
+      if (viewMode === 'split') allVals.push(p.itMW);
+    });
+    altPts.forEach(p => allVals.push(valOf(p, altMax, 'totalMW')));
+    peerPts.forEach(p => allVals.push(valOf(p, peerMax, 'totalMW')));
+
+    const lo = Math.min(...allVals), hi = Math.max(...allVals);
+    const pad = Math.max((hi - lo) * 0.14, viewMode === 'pue' ? 0.04 : hi * 0.02, 0.05);
+    const ymin = viewMode === 'pue' ? Math.max(1.0, lo - pad) : Math.max(0, lo - pad);
+    const ymax = hi + pad;
+    const yPos = v => bottom - ((v - ymin) * (bottom - top)) / Math.max(1e-6, ymax - ymin);
+
+    let grid = '', ticks = '';
+    for (let i = 0; i <= 4; i++) {
+      const val = ymin + ((ymax - ymin) * i) / 4, py = yPos(val);
+      const txt = viewMode === 'pue'
+        ? val.toFixed(2)
+        : viewMode === 'index'
+          ? val.toFixed(0) + '%'
+          : (ymax <= 10 ? val.toFixed(2) : Math.round(val).toLocaleString('en-US'));
+      grid += '<path d="M' + l + ' ' + py.toFixed(1) + 'H' + (w - r) + '"/><text x="' + (l - 9) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + txt + '</text>';
+    }
+
+    const dayLabels = pts[0].t.includes('[')
+      ? ['25% 负载阶跃', '50% 负载阶跃', '75% 负载阶跃', '100% 满载段']
+      : ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+    dayLabels.forEach((dl, idx) => {
+      const frac = (idx + 0.5) / dayLabels.length;
+      const xp = l + (w - r - l) * frac;
+      if (idx > 0) {
+        const sepX = l + (w - r - l) * (idx / dayLabels.length);
+        grid += '<path d="M' + sepX.toFixed(1) + ' ' + top + 'V' + bottom + '" stroke-opacity=".55"/>';
+      }
+      ticks += '<text x="' + xp.toFixed(1) + '" y="240" text-anchor="middle">' + dl + '</text>';
+    });
+
+    const buildPath = (seq, mx, field) =>
+      seq
+        .map((p, i) => (i ? 'L' : 'M') + xPos(i, seq.length).toFixed(2) + ' ' + yPos(valOf(p, mx, field)).toFixed(2))
+        .join('');
+
+    let coolingArea = '';
+    let itLine = '';
+    if (viewMode === 'split') {
+      const topPath = pts.map((p, i) => (i ? 'L' : 'M') + xPos(i, n).toFixed(2) + ' ' + yPos(p.totalMW).toFixed(2)).join('');
+      const botPath = [...pts]
+        .reverse()
+        .map((p, k) => 'L' + xPos(n - 1 - k, n).toFixed(2) + ' ' + yPos(p.itMW).toFixed(2))
+        .join('');
+      coolingArea = '<path d="' + topPath + botPath + 'Z" fill="#e0a96d" fill-opacity=".24"/>';
+      itLine = '<g class="pl-dc-it"><path d="' + buildPath(pts, maxTot, 'itMW') + '" fill="none" vector-effect="non-scaling-stroke"/></g>';
+    }
+
+    const altLine = altPts.length
+      ? '<g class="pl-yoy"><path d="' + buildPath(altPts, altMax, 'totalMW') + '" fill="none" vector-effect="non-scaling-stroke"/></g>'
+      : '';
+    const peerLine = peerPts.length
+      ? '<g class="pl-peer"><path d="' + buildPath(peerPts, peerMax, 'totalMW') + '" fill="none" vector-effect="non-scaling-stroke"/></g>'
+      : '';
+    const mainLine = '<g class="pl-current"><path d="' + buildPath(pts, maxTot, 'totalMW') + '" fill="none" vector-effect="non-scaling-stroke"/></g>';
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="数据中心逐时总负荷、IT负荷与PUE曲线">' +
+        '<g class="pl-grid">' + grid + '</g>' +
+        '<g class="pl-ticks">' + ticks + '</g>' +
+        coolingArea +
+        itLine +
+        altLine +
+        peerLine +
+        mainLine +
+      '</svg>'
+    );
+  }
+
+  function svgIrelandChart(quarters) {
+    if (!quarters || !quarters.length) return '';
+    const w = 780, h = 210, l = 52, r = 48, top = 20, bottom = 176;
+    const maxGWh = Math.max(...quarters.map(q => q.dcGWh)) * 1.12;
+    const maxPct = Math.max(...quarters.map(q => q.sharePct)) * 1.12;
+    const bw = (w - l - r) / quarters.length;
+    const yBar = v => bottom - (v / maxGWh) * (bottom - top);
+    const yPct = v => bottom - (v / maxPct) * (bottom - top);
+
+    let grid = '', bars = '', line = '', labels = '';
+    for (let i = 0; i <= 3; i++) {
+      const gv = (maxGWh * i) / 3, pv = (maxPct * i) / 3, py = yBar(gv);
+      grid +=
+        '<path d="M' + l + ' ' + py.toFixed(1) + 'H' + (w - r) + '"/>' +
+        '<text x="' + (l - 7) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + Math.round(gv) + '</text>' +
+        '<text x="' + (w - r + 7) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="start">' + pv.toFixed(0) + '%</text>';
+    }
+    quarters.forEach((q, i) => {
+      const cx = l + i * bw + bw * 0.5;
+      const by = yBar(q.dcGWh);
+      bars += '<rect x="' + (l + i * bw + 1.2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + Math.max(2, bw - 2.4).toFixed(1) + '" height="' + (bottom - by).toFixed(1) + '" fill="#8ec3b0" rx="1"><title>' + esc(q.quarter + '：' + q.dcGWh + ' GWh（占全网 ' + q.sharePct + '%，折合均荷 ' + q.avgMW + ' MW）') + '</title></rect>';
+      line += (i ? 'L' : 'M') + cx.toFixed(1) + ' ' + yPct(q.sharePct).toFixed(1);
+      if (q.quarter.endsWith('Q1') && (i % 8 === 0 || i >= quarters.length - 4)) {
+        labels += '<text x="' + cx.toFixed(1) + '" y="196" text-anchor="middle">' + esc(q.quarter.slice(0, 4)) + '</text>';
+      }
+    });
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="爱尔兰数据中心季度实测用电量与占全国总用电比例">' +
+        '<g class="pl-grid">' + grid + '</g>' +
+        '<g>' + bars + '</g>' +
+        '<path d="' + line + '" fill="none" stroke="#b85a28" stroke-width="2.4"/>' +
+        '<g class="pl-ticks">' + labels + '</g>' +
+      '</svg>'
+    );
+  }
+
+  async function renderDataCenters(host, root, focusId) {
+    let dcData;
+    try {
+      dcData = await read('datacenter-load.json');
+    } catch {
+      root.innerHTML = modeSwitchHTML('dc') + '<p class="pl-empty">数据中心负荷库暂时无法读取。<button class="pl-retry">重试</button></p>';
+      root.querySelector('button').onclick = () => render(host, 'dc');
+      return;
+    }
+    if (!host.isConnected) return;
+
+    const profiles = dcData.profiles || [];
+    const cleanFocus = (focusId || '').replace(/^dc-?/, '');
+    let profile = profiles.find(p => p.id === cleanFocus) || profiles[0];
+    let region = '全部';
+    let season = 'summer';
+    let viewMode = 'split';
+    let seasonCompare = false;
+    let peerId = '';
+
+    const regionCounts = Object.fromEntries(
+      DC_REGIONS.map(r => [r, r === '全部' ? profiles.length : profiles.filter(p => p.region === r).length])
+    );
+
+    const peerOpts = () =>
+      '<option value="">不叠加其他算力中心</option>' +
+      ['国内', '东南亚', '欧美']
+        .map(
+          reg =>
+            '<optgroup label="' + reg + '">' +
+            profiles
+              .filter(p => p.region === reg)
+              .map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>')
+              .join('') +
+            '</optgroup>'
+        )
+        .join('');
+
+    const ireland = dcData.irelandCSO || {quarters: []};
+    const irFirst = ireland.quarters[0], irLast = ireland.quarters.at(-1);
+    const buildout = dcData.regionalBuildout || {markets: []};
+    const openList = dcData.openDatasets || [];
+
+    root.innerHTML =
+      modeSwitchHTML('dc') +
+      '<div class="pl-toolbar">' +
+        '<div class="pl-regions" role="group" aria-label="按区域筛选数据中心">' +
+          DC_REGIONS.map(
+            r =>
+              '<button type="button" data-dcregion="' + r + '" aria-pressed="' + (r === region) + '">' +
+              (r === '全部' ? '全部算力样本' : r + '数据中心') +
+              ' <small>' + regionCounts[r] + '</small></button>'
+          ).join('') +
+        '</div>' +
+        '<div class="pl-summary"><a href="#load/pjm_dom" class="pl-gridjump">对比美东北弗吉尼亚算力走廊（PJM-DOM）2025—2026 电网实测 →</a></div>' +
+      '</div>' +
+      '<div class="pl-sources" role="group" aria-label="选择数据中心或智算集群"></div>' +
+      '<div class="pl-controls">' +
+        '<label>典型季节 / 工况<select data-dc="season"></select></label>' +
+        '<label>展示维度<select data-dc="mode">' +
+          '<option value="split">总负荷 + IT 与制冷拆解</option>' +
+          '<option value="index">周峰值归一化对比（%）</option>' +
+          '<option value="pue">逐时 PUE 走势</option>' +
+        '</select></label>' +
+        '<label>跨区域算力曲线对比<select data-dc="peer">' + peerOpts() + '</select></label>' +
+        '<label class="pl-check"><input type="checkbox" data-dc="seasonCompare">同图叠加冬/夏（或改造前后）对比</label>' +
+      '</div>' +
+      '<div class="pl-results" aria-live="polite"></div>' +
+      '<div class="pl-bottom">' +
+        '<section>' +
+          '<h3>爱尔兰全国数据中心独立抄表实测（2015—2025）</h3>' +
+          '<p>爱尔兰中央统计局（CSO MEC02）按季度对全国所有并网数据中心独立抄表：' +
+            (irFirst && irLast
+              ? irFirst.quarter + ' 数据中心用电 <b>' + irFirst.dcGWh + ' GWh</b>（占全国总用电 <b>' + irFirst.sharePct + '%</b>），至 ' +
+                irLast.quarter + ' 升至 <b>' + irLast.dcGWh + ' GWh</b>（占全国总用电 <b>' + irLast.sharePct + '%</b>，折合全季连续均荷 <b>' + irLast.avgMW + ' MW</b>）。'
+              : '') +
+          '</p>' +
+          '<div class="pl-chart">' + svgIrelandChart(ireland.quarters) + '</div>' +
+          '<div class="pl-key"><span class="pl-bar-key">左轴：数据中心季度实测电量（GWh）</span><span class="pl-yoy-key">右轴：占爱尔兰全网实测总用电比例（%）</span><small>' + link(ireland.sourceUrl, 'CSO MEC02 官方数据表') + '</small></div>' +
+        '</section>' +
+        '<section>' +
+          '<h3>东南亚六国与中国枢纽算力项目装机台账</h3>' +
+          '<p>汇总 GitHub / HuggingFace 开源项目级数据库 ArusGrid（截至 ' + esc(buildout.asOf) + '）跟踪的在运、在建及规划 IT 负荷（MW）：马来西亚柔佛州已成为东南亚最大跨境智算负荷增长极。</p>' +
+          '<div class="pl-overview-scroll">' +
+            '<table class="pl-overview-table">' +
+              '<thead><tr><th>市场 / 枢纽</th><th>项目数</th><th>已投运 IT</th><th>在建 IT</th><th>规划合计</th></tr></thead>' +
+              '<tbody>' +
+                buildout.markets.map(m =>
+                  '<tr>' +
+                    '<td><strong>' + esc(m.market) + '</strong></td>' +
+                    '<td>' + fmtInt(m.projectCount) + '</td>' +
+                    '<td>' + fmtInt(m.operationalMW) + ' MW</td>' +
+                    '<td>' + fmtInt(m.constructionMW) + ' MW</td>' +
+                    '<td><b>' + fmtInt(m.totalTrackedMW) + ' MW</b></td>' +
+                  '</tr>'
+                ).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<p class="pl-origin">' + link(buildout.sourceUrl, 'ArusGrid 开源数据集') + ' · <a download href="' + base + 'datacenter-profiles.csv">下载全部 9 组算力负荷曲线合集 CSV ↓</a></p>' +
+        '</section>' +
+      '</div>' +
+      '<section class="pl-overview">' +
+        '<div class="pl-overview-head"><div><h3>全球 14 套开源数据中心负荷、GPU 集群轨迹与PUE数据集索引（含 GitHub / Zenodo / OEDI）</h3><p>点击右侧直链可访问各数据集原始代码仓库或下载原始电表与集群轨迹文件。</p></div></div>' +
+        '<div class="pl-overview-scroll">' +
+          '<table class="pl-overview-table">' +
+            '<thead><tr><th>数据集与发布方</th><th>区域</th><th>数据类型</th><th>时间粒度</th><th>开源入口</th></tr></thead>' +
+            '<tbody>' +
+              openList.map(d =>
+                '<tr>' +
+                  '<td><strong>' + esc(d.name) + '</strong></td>' +
+                  '<td>' + esc(d.region) + '</td>' +
+                  '<td>' + esc(d.kind) + '</td>' +
+                  '<td>' + esc(d.granularity) + '</td>' +
+                  '<td>' + link(d.url, '打开数据源') + '</td>' +
+                '</tr>'
+              ).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</section>';
+
+    const sourcesBox = root.querySelector('.pl-sources');
+    const seasonSelect = root.querySelector('[data-dc="season"]');
+    const modeSelect = root.querySelector('[data-dc="mode"]');
+    const peerSelect = root.querySelector('[data-dc="peer"]');
+    const results = root.querySelector('.pl-results');
+
+    function drawDC() {
+      root.querySelectorAll('[data-dcregion]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dcregion === region)));
+      const visible = region === '全部' ? profiles : profiles.filter(p => p.region === region);
+      sourcesBox.innerHTML = visible
+        .map(p => {
+          const u = p.unit || 'MW';
+          const s = p.seasons.summer;
+          return (
+            '<button type="button" data-dcid="' + esc(p.id) + '" aria-pressed="' + (p.id === profile.id) + '">' +
+              '<small class="pl-card-tag"><i>' + esc(p.region) + '</i><b>' + esc(p.badge) + '</b></small>' +
+              '<strong>' + esc(p.name) + '</strong>' +
+              '<span>峰值 ' + fmt(s.peakMW) + ' ' + u + ' · 均 PUE ' + s.avgPue.toFixed(2) + ' · 负荷率 ' + s.loadFactorPct + '%</span>' +
+            '</button>'
+          );
+        })
+        .join('');
+
+      seasonSelect.innerHTML =
+        '<option value="summer">' + esc(profile.seasons.summer.label) + '</option>' +
+        '<option value="winter">' + esc(profile.seasons.winter.label) + '</option>';
+      seasonSelect.value = season;
+      modeSelect.value = viewMode;
+      if (peerId === profile.id) peerId = '';
+      peerSelect.value = peerId;
+      Array.from(peerSelect.options).forEach(opt => {
+        if (opt.value) opt.disabled = opt.value === profile.id;
+      });
+
+      const u = profile.unit || 'MW';
+      const curS = profile.seasons[season] || profile.seasons.summer;
+      const otherKey = season === 'summer' ? 'winter' : 'summer';
+      const altS = profile.seasons[otherKey];
+      const peerProf = peerId ? profiles.find(p => p.id === peerId) : null;
+      const peerS = peerProf ? (peerProf.seasons[season] || peerProf.seasons.summer) : null;
+
+      let effectiveMode = viewMode;
+      let scaleHint = '';
+      if (peerProf && effectiveMode === 'split' && (peerProf.unit || 'MW') !== u) {
+        effectiveMode = 'index';
+        scaleHint = '<p class="pl-notice">所选两座中心量纲不同（MW 与 kW），已自动按周峰值归一化（%）对齐曲线形态。</p>';
+      }
+
+      const pts = curS.points || [];
+      const altPts = seasonCompare && altS ? altS.points : [];
+      const peerPts = peerS ? peerS.points : [];
+
+      const coolShare = curS.avgPue > 1 ? (((curS.avgPue - 1) / curS.avgPue) * 100).toFixed(1) + '%' : '—';
+      const seasonDeltaPct = profile.seasons.winter.peakMW
+        ? (((profile.seasons.summer.peakMW / profile.seasons.winter.peakMW) - 1) * 100)
+        : 0;
+      const kpi = (label, val, note) => '<div><span>' + label + '</span><strong>' + val + '</strong><small>' + note + '</small></div>';
+
+      results.innerHTML =
+        '<div class="pl-sheet">' +
+          '<div class="pl-charthead">' +
+            '<div><span>' + esc(profile.region + ' · ' + profile.location + ' · ' + profile.badge) + '</span><h2>' + esc(profile.name) + ' · ' + esc(curS.label) + '</h2></div>' +
+            '<b>' + (effectiveMode === 'pue' ? '指标：瞬时 PUE' : effectiveMode === 'index' ? '周峰值 = 100%' : '单位：' + u) + '</b>' +
+          '</div>' +
+          '<div class="pl-chart">' + svgDataCenterWeekChart(pts, altPts, peerPts, effectiveMode) + '</div>' +
+          '<div class="pl-key">' +
+            '<span>' + esc(effectiveMode === 'pue' ? '逐时 PUE' : '机房总电负荷（IT + 制冷与配电损耗）') + '</span>' +
+            (effectiveMode === 'split' ? '<span class="pl-it-key">IT 设备负荷（服务器/GPU）</span><span class="pl-cool-key">橙色填充带：制冷冷机与配电损耗</span>' : '') +
+            (altPts.length ? '<span class="pl-yoy-key">' + esc(altS.label) + '</span>' : '') +
+            (peerProf && peerPts.length ? '<span class="pl-peer-key">' + esc(peerProf.name) + '</span>' : '') +
+            '<small>连续 168 个采样点 · 每 ' + profile.stepMinutes + ' 分钟</small>' +
+          '</div>' +
+          scaleHint +
+          '<div class="pl-kpis">' +
+            kpi('周最高总负荷', fmt(curS.peakMW) + ' <em>' + u + '</em>', '平均总负荷 ' + fmt(curS.avgMW) + ' ' + u) +
+            kpi('周最低总负荷', fmt(curS.minMW) + ' <em>' + u + '</em>', '周负荷率 ' + curS.loadFactorPct + '%') +
+            kpi('平均 PUE', curS.avgPue.toFixed(3), '平均 IT 负荷 ' + fmt(curS.avgItMW) + ' ' + u + ' · 非 IT 占 ' + coolShare) +
+            kpi(profile.id === 'eu_aau_denmark_metered' ? '改造节能对比' : '夏冬峰值差',
+                (seasonDeltaPct >= 0 ? '+' : '') + seasonDeltaPct.toFixed(1) + '%',
+                esc(profile.seasons.summer.label.slice(0, 4) + ' ' + fmt(profile.seasons.summer.peakMW) + ' vs ' + profile.seasons.winter.label.slice(0, 4) + ' ' + fmt(profile.seasons.winter.peakMW) + ' ' + u)) +
+          '</div>' +
+        '</div>' +
+        '<div class="pl-bottom">' +
+          '<section>' +
+            '<h3>数据来源与折算口径</h3>' +
+            '<p>' + esc(profile.basis) + '</p>' +
+            '<dl>' +
+              '<dt>数据性质</dt><dd><span class="pg-badge ' + (profile.badge.includes('电表实测') ? 'is-real' : 'is-demo') + '">' + esc(profile.badge) + '</span></dd>' +
+              '<dt>原始出处</dt><dd>' + esc(profile.operator) + '</dd>' +
+              '<dt>所在节点</dt><dd>' + esc(profile.location) + '</dd>' +
+            '</dl>' +
+            '<p class="pl-origin">' +
+              link(profile.sourceUrl, '主数据集 / GitHub 仓库') +
+              (profile.secondaryUrl ? ' · ' + link(profile.secondaryUrl, '配套气象 / 论文参考') : '') +
+            '</p>' +
+          '</section>' +
+          '<section>' +
+            '<h3>时序导出与逐点核对</h3>' +
+            '<p>单套 CSV 同时导出该算力中心在夏季与冬季（或改造前后）两套工况下的 IT 负荷、制冷及配电损耗、机房总负荷、瞬时 PUE 与环境温度。</p>' +
+            '<div class="pl-download">' +
+              '<button type="button" data-dc-csv>下载当前算力中心 CSV ↓</button>' +
+              '<a download href="' + base + 'datacenter-profiles.csv">下载全球 9 组算力合集 CSV ↓</a>' +
+            '</div>' +
+            '<details class="pl-table">' +
+              '<summary>查看当前工况全部 ' + pts.length + ' 个时点明细</summary>' +
+              '<div><table><thead><tr><th>时刻</th><th>IT（' + u + '）</th><th>制冷+损耗</th><th>总负荷</th><th>PUE</th><th>温度</th></tr></thead><tbody>' +
+                pts.map(pt =>
+                  '<tr><td>' + esc(pt.t) + '</td><td>' + fmt(pt.itMW) + '</td><td>' + fmt(pt.coolMW) + '</td><td><b>' + fmt(pt.totalMW) + '</b></td><td>' + pt.pue.toFixed(2) + '</td><td>' + pt.tempC + '℃</td></tr>'
+                ).join('') +
+              '</tbody></table></div>' +
+            '</details>' +
+          '</section>' +
+        '</div>';
+
+      results.querySelector('[data-dc-csv]').onclick = () => {
+        const rowsOut = [['profile_id', 'name', 'season', 'timestamp_local', 'IT_' + u, 'cooling_loss_' + u, 'total_' + u, 'PUE', 'temp_C', 'source_url']];
+        for (const [sk, sv] of Object.entries(profile.seasons)) {
+          for (const pt of sv.points) {
+            rowsOut.push([profile.id, profile.name, sk, pt.t, pt.itMW, pt.coolMW, pt.totalMW, pt.pue, pt.tempC, profile.sourceUrl]);
+          }
+        }
+        const blob = new Blob(['\ufeff' + rowsOut.map(r => r.join(',')).join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'});
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url;
+        a.download = 'datacenter-' + profile.id + '.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      };
+    }
+
+    root.querySelector('.pl-regions').onclick = e => {
+      const b = e.target.closest('button[data-dcregion]');
+      if (!b) return;
+      region = b.dataset.dcregion;
+      if (region !== '全部' && profile.region !== region) {
+        const first = profiles.find(p => p.region === region);
+        if (first) {
+          profile = first;
+          history.replaceState(null, '', '#load/dc-' + profile.id);
+        }
+      }
+      drawDC();
+    };
+
+    sourcesBox.onclick = e => {
+      const b = e.target.closest('button[data-dcid]');
+      if (!b) return;
+      const picked = profiles.find(p => p.id === b.dataset.dcid);
+      if (!picked) return;
+      profile = picked;
+      history.replaceState(null, '', '#load/dc-' + profile.id);
+      drawDC();
+    };
+
+    root.querySelector('.pl-controls').onchange = e => {
+      const k = e.target.dataset.dc;
+      if (!k) return;
+      if (k === 'season') season = e.target.value;
+      else if (k === 'mode') viewMode = e.target.value;
+      else if (k === 'peer') peerId = e.target.value;
+      else if (k === 'seasonCompare') seasonCompare = e.target.checked;
+      drawDC();
+    };
+
+    drawDC();
+  }
 
   async function render(host, focus) {
-    host.innerHTML = '<section class="pl-view"><div class="pl-main" aria-live="polite">正在读取 2025—2026 国际电力系统负荷目录…</div></section>';
+    const isDC = typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'));
+    host.innerHTML = '<section class="pl-view"><div class="pl-main" aria-live="polite">正在读取负荷曲线数据目录…</div></section>';
     const root = host.querySelector('.pl-main');
+    root.removeAttribute('aria-live');
+
+    if (isDC) {
+      await renderDataCenters(host, root, focus);
+      return;
+    }
+
     let manifest;
     try {
       manifest = await read('manifest.json');
     } catch {
-      root.innerHTML = '数据目录暂时无法读取。<button class="pl-retry">重试</button>';
+      root.innerHTML = modeSwitchHTML('grid') + '数据目录暂时无法读取。<button class="pl-retry">重试</button>';
       root.querySelector('button').onclick = () => render(host, focus);
       return;
     }
@@ -185,8 +624,6 @@
 
     let day = defaultDayOf(meta);
     let kind = 'mw', clock = 'market', compare = false, yoyCompare = true, peerId = '', token = 0;
-
-    root.removeAttribute('aria-live');
 
     const regionCounts = Object.fromEntries(
       REGIONS.map(r => [r, r === '全部' ? list.length : list.filter(s => s.region === r).length])
@@ -207,6 +644,7 @@
         .join('');
 
     root.innerHTML =
+      modeSwitchHTML('grid') +
       '<div class="pl-toolbar">' +
         '<div class="pl-regions" role="group" aria-label="按区域筛选电网">' +
           REGIONS.map(
@@ -236,7 +674,7 @@
       '<div class="pl-results" aria-live="polite"></div>' +
       '<section class="pl-overview">' +
         '<div class="pl-overview-head">' +
-          '<div><h3>' + list.length + ' 个国际电力系统 2025—2026 年实测负荷特征对照</h3><p>点击系统名称跳至 2026 最新实测日，点击 2026 或 2025 峰值可直达对应年度极值日曲线。</p></div>' +
+          '<div><h3>' + list.length + ' 个国际电力系统（含北弗吉尼亚算力走廊）2025—2026 年实测负荷对照</h3><p>点击系统名称跳至 2026 最新实测日，点击 2026 或 2025 峰值可直达对应年度极值日曲线。</p></div>' +
         '</div>' +
         '<div class="pl-overview-scroll">' +
           '<table class="pl-overview-table">' +
@@ -332,10 +770,8 @@
           }
         }
         let pYoy = Promise.resolve([]);
-        if (yoyCompare) {
-          if (yoyTarget >= minDayOf(meta) && yoyTarget <= maxDayOf(meta)) {
-            pYoy = samples(meta, yoyTarget);
-          }
+        if (yoyCompare && yoyTarget >= minDayOf(meta) && yoyTarget <= maxDayOf(meta)) {
+          pYoy = samples(meta, yoyTarget);
         }
         const pPeer = peerMeta ? samples(peerMeta, day) : Promise.resolve([]);
 
@@ -349,12 +785,8 @@
             other = rPrior;
           }
         }
-        if (rYoy.some(x => Number.isFinite(x.v))) {
-          yoyRows = rYoy;
-        }
-        if (rPeer.some(x => Number.isFinite(x.v))) {
-          peerRows = rPeer;
-        }
+        if (rYoy.some(x => Number.isFinite(x.v))) yoyRows = rYoy;
+        if (rPeer.some(x => Number.isFinite(x.v))) peerRows = rPeer;
       } catch {
         if (current === token && host.isConnected) {
           results.innerHTML = '<p class="pl-empty">所选月份数据暂时无法读取。 <button type="button" class="pl-retry" data-retry>重试</button></p>';

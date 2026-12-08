@@ -170,7 +170,8 @@
       '<p class="lr-intro">一次能源供应与价格、电源装机与发电、分行业用电、经济活动和气象，共 11 个主题。</p>'+
       '<div class="lr-dataset-refs"><a href="#series">查询历史数据 →</a></div></article>';
     const geography = '<article class="lr-card"><div class="lr-kicker">全国分省 · 月度与年度</div><h3>分省发电量与电源结构</h3><p class="lr-intro">比较内地 31 个省级地区的总发电量、水电、煤电、核电、风电和太阳能发电量。可另选南方五省区专题。</p><div class="lr-dataset-refs"><a href="#atlas">打开分省地图 →</a><a href="#atlas/south">南方五省区 →</a></div></article>';
-    const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 2025—2026 · 5 至 60 分钟</div><h3>17 个国际电力系统实测负荷曲线</h3><p class="lr-intro">涵盖北美（CAISO、PJM、ERCOT 等 7 系统）、欧洲（德、法、英、西、意、比、瑞 7 系统）与亚太（日本东京、澳洲 NSW1 与 VIC1）2025 至 2026 年最新实测时序，支持跨年同日同比与跨网对比。</p><div class="lr-dataset-refs"><a href="#load">选择电网与日期 →</a></div></article>';
+    const curves = '<article class="lr-card"><div class="lr-kicker">国际运营商 · 2025—2026 · 5 至 60 分钟</div><h3>18 个国际电力系统与算力走廊实测负荷</h3><p class="lr-intro">涵盖北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT 等 8 系统）、欧洲（7 系统）与亚太（3 系统）2025 至 2026 年最新实测时序，支持跨年同日同比。</p><div class="lr-dataset-refs"><a href="#load">打开电网负荷 →</a><a href="#load/pjm_dom">北弗吉尼亚算力走廊 →</a></div></article>';
+    const dcCard = '<article class="lr-card"><div class="lr-kicker">全球算力 · 国内 · 东南亚 · 欧美</div><h3>全球数据中心与智算集群负荷曲线库</h3><p class="lr-intro">整合阿里云 GenAI/DLRM、商汤 Helios、Google Borg、新加坡与柔佛热带园区、LBNL 标定模型、丹麦机房电表及爱尔兰全国独立抄表序列，拆解 IT 与制冷 PUE。</p><div class="lr-dataset-refs"><a href="#load/dc">浏览算力负荷曲线 →</a><a download href="./assets/public-data/datacenter-profiles.csv">下载合集 CSV ↓</a></div></article>';
     const cards = entries.map(entry => {
       const source = catalogLink(entry.sourceUrl,entry.sourceName || "原始来源") || escapeCatalog(entry.sourceName);
       const view = catalogLink("#data/"+encodeURIComponent(entry.id),"查看数据表 →",true);
@@ -179,7 +180,7 @@
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
         '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
     }).join("");
-    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+geography+curves+monitoring+cards+'</div></section>';
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+geography+curves+dcCard+monitoring+cards+'</div></section>';
   }
 
   function observationsTable(rows) {

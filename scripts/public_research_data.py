@@ -38,8 +38,8 @@ US_BPA = "https://transmission.bpa.gov/Business/Operations/Wind/OPITabularReport
 US_CAISO = "https://www.caiso.com/documents/historical-ems-hourly-load-for-{}-{}.xlsx"
 US_NYISO_ZIP = "https://mis.nyiso.com/public/csv/pal/{}{:02d}01pal_csv.zip"
 US_NYISO_INT_ZIP = "https://mis.nyiso.com/public/csv/palIntegrated/{}{:02d}01palIntegrated_csv.zip"
-US_NYISO_DAY = "https://mis.nyiso.com/public/csv/pal/{}{:02d}{:02d}pal.csv"
 US_EIA930 = "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_{}_{}.csv"
+US_EIA930_SUB = "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_{}_{}.csv"
 
 DE_SMARD_INDEX = "https://www.smard.de/app/chart_data/410/DE/index_quarterhour.json"
 DE_SMARD_CHUNK = "https://www.smard.de/app/chart_data/410/DE/410_DE_quarterhour_{}.json"
@@ -109,6 +109,21 @@ META = {
         licence="https://www.eia.gov/about/copyrights_reuse.php",
         credit="Source: U.S. Energy Information Administration (Form EIA-930), Balancing Authority PJM, 2025–2026 (Public Domain).",
         keywords="pjm 美东 东部互联 弗吉尼亚 数据中心 算力 宾州 芝加哥",
+    ),
+    "pjm_dom": dict(
+        region="北美",
+        name="美国 · 北弗吉尼亚算力走廊 PJM-DOM",
+        operator="PJM Dominion Zone（U.S. EIA-930 Subregion DOM）",
+        territory="弗吉尼亚与北卡 Dominion 供电区（全球最大数据中心集群阿什本所在地）",
+        zone="America/New_York",
+        step=3600,
+        field="Demand (MW) [BA=PJM, Sub-Region=DOM]",
+        basis="PJM 旗下 Dominion Energy（DOM）分区小时实测负荷（Form EIA-930 分区表）。该分区承载北弗吉尼亚劳登县“全球数据中心走廊”逾 4.5 GW 超大规模云与 AI 智算负荷（占分区总用电四分之一以上），夜间基荷高企、谷峰比显著高于普通城市电网，是国际算力负荷实证研究的基准分区。",
+        stamp="小时时段起点（原表为小时终点）",
+        source="https://www.eia.gov/electricity/gridmonitor/",
+        licence="https://www.eia.gov/about/copyrights_reuse.php",
+        credit="Source: U.S. Energy Information Administration (Form EIA-930 Subregion), PJM Sub-Region DOM, 2025–2026 (Public Domain).",
+        keywords="pjm dom dominion 北弗吉尼亚 弗吉尼亚 阿什本 数据中心走廊 算力 数据中心 aidc",
     ),
     "ercot": dict(
         region="北美",
@@ -335,13 +350,13 @@ META = {
 }
 
 SERIES_ORDER = [
-    "caiso", "pjm", "ercot", "miso", "isone", "nyiso", "bpa",
+    "caiso", "pjm", "pjm_dom", "ercot", "miso", "isone", "nyiso", "bpa",
     "smard", "rte", "neso", "ree", "terna", "elia", "svk",
     "tepco", "aemo", "aemo_vic",
 ]
 
 
-def download(url, max_bytes=85_000_000, timeout=65):
+def download(url, max_bytes=95_000_000, timeout=70):
     for attempt in range(4):
         try:
             req = Request(url, headers={"User-Agent": UA})
@@ -362,7 +377,7 @@ def download(url, max_bytes=85_000_000, timeout=65):
             time.sleep(1.5 * (attempt + 1))
 
 
-def download_optional(url, max_bytes=85_000_000, timeout=65):
+def download_optional(url, max_bytes=95_000_000, timeout=70):
     try:
         return download(url, max_bytes=max_bytes, timeout=timeout)
     except HTTPError as exc:
@@ -404,6 +419,7 @@ def add(points, timestamp, value, strict=False, positive_only=True):
 
 _EIA_LOCK = threading.Lock()
 _EIA_CACHE = {}
+_EIA_SUB_CACHE = {}
 
 
 def eia930_year(year):
@@ -414,7 +430,7 @@ def eia930_year(year):
         by_ba = {ba: {} for ba in target_bas}
         urls = [US_EIA930.format(year, "Jan_Jun"), US_EIA930.format(year, "Jul_Dec")]
         for url in urls:
-            raw = download_optional(url, max_bytes=85_000_000, timeout=90)
+            raw = download_optional(url, max_bytes=95_000_000, timeout=90)
             if not raw:
                 continue
             reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
@@ -436,11 +452,46 @@ def eia930_year(year):
         return _EIA_CACHE[year]
 
 
+def eia930_subregion_year(year):
+    with _EIA_LOCK:
+        if year in _EIA_SUB_CACHE:
+            return _EIA_SUB_CACHE[year]
+        targets = {("PJM", "DOM")}
+        by_sub = {k: {} for k in targets}
+        urls = [US_EIA930_SUB.format(year, "Jan_Jun"), US_EIA930_SUB.format(year, "Jul_Dec")]
+        for url in urls:
+            raw = download_optional(url, max_bytes=95_000_000, timeout=90)
+            if not raw:
+                continue
+            reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="replace")))
+            for r in reader:
+                key = ((r.get("Balancing Authority") or "").strip(), (r.get("Sub-Region") or "").strip())
+                if key not in targets:
+                    continue
+                utc_end_raw = (r.get("UTC Time at End of Hour") or "").strip()
+                val = num(r.get("Demand (MW)"))
+                if not utc_end_raw or val is None or val <= 0:
+                    continue
+                end_dt = datetime.strptime(utc_end_raw, "%m/%d/%Y %I:%M:%S %p").replace(tzinfo=UTC)
+                start_ts = int((end_dt - timedelta(hours=1)).timestamp())
+                by_sub[key][start_ts] = round(val, 2)
+        _EIA_SUB_CACHE[year] = (by_sub, urls)
+        return _EIA_SUB_CACHE[year]
+
+
 def eia_ba(ba_code):
     def _reader(year):
         by_ba, urls = eia930_year(year)
         month_urls = [urls[0]] * 6 + [urls[1]] * 6
         return dict(by_ba[ba_code]), month_urls
+    return _reader
+
+
+def eia_subregion(ba_code, sub_code):
+    def _reader(year):
+        by_sub, urls = eia930_subregion_year(year)
+        month_urls = [urls[0]] * 6 + [urls[1]] * 6
+        return dict(by_sub[(ba_code, sub_code)]), month_urls
     return _reader
 
 
@@ -528,7 +579,6 @@ def nyiso(year):
             for name in csv_names:
                 parse_pal_csv(zf.read(name).decode("utf-8-sig", errors="replace"), by_ts_zone, 300)
 
-    # For any month where NYISO's 5-min PAL zip omitted early days, check palIntegrated zip + EIA-930 NYIS
     for m_idx in sparse_months:
         raw_int = download_optional(US_NYISO_INT_ZIP.format(year, m_idx))
         if raw_int:
@@ -556,7 +606,6 @@ def nyiso(year):
         for h_start, h_val in hourly_fallback.items():
             if h_start > max_pal_ts:
                 continue
-            # Only fill 5-min slots inside an hour that has zero native 5-min PAL readings
             if not any((h_start + k * 300) in points for k in range(12)):
                 for k in range(12):
                     points[h_start + k * 300] = h_val
@@ -973,12 +1022,13 @@ def load_existing_year(dest, key, year, existing_series):
     )
 
 
-def curve_multiyear(dest, key, reader, active_years, existing_series):
+def curve_multiyear(dest, key, reader, active_years, only_keys, existing_series):
     meta = META[key].copy()
     by_year = {}
     all_months = []
+    should_fetch = (not only_keys) or (key in only_keys)
     for y in ALL_YEARS:
-        if y in active_years:
+        if should_fetch and (y in active_years):
             pts, urls = reader(y)
             y_res = build_year_from_points(dest, key, y, pts, urls)
         else:
@@ -1105,7 +1155,7 @@ def geometry(dest):
     write_json(dest / "china-areas.json", dict(view=bounds(main, 10), inset=bounds(south, 3), features=features, source="https://datav.aliyun.com/portal/school/atlas/atlas_publish"))
 
 
-def run(section, years):
+def run(section, years, only_keys=None):
     DEST.parent.mkdir(parents=True, exist_ok=True)
     existing_series = {}
     manifest_path = DEST / "manifest.json"
@@ -1116,6 +1166,7 @@ def run(section, years):
             existing_series = {}
 
     active_years = set(years)
+    only_set = set(only_keys or [])
     with tempfile.TemporaryDirectory(dir=DEST.parent) as tmp:
         dest = Path(tmp)
         if section in ("all", "map"):
@@ -1125,6 +1176,7 @@ def run(section, years):
             readers = {
                 "caiso": caiso,
                 "pjm": eia_ba("PJM"),
+                "pjm_dom": eia_subregion("PJM", "DOM"),
                 "ercot": eia_ba("ERCO"),
                 "miso": eia_ba("MISO"),
                 "isone": eia_ba("ISNE"),
@@ -1143,7 +1195,7 @@ def run(section, years):
             }
             tasks = [(key, readers[key]) for key in SERIES_ORDER]
             with ThreadPoolExecutor(max_workers=4) as pool:
-                series = list(pool.map(lambda item: curve_multiyear(dest, item[0], item[1], active_years, existing_series), tasks))
+                series = list(pool.map(lambda item: curve_multiyear(dest, item[0], item[1], active_years, only_set, existing_series), tasks))
             write_json(dest / "manifest.json", dict(version=2, years=list(ALL_YEARS), series=series))
             print(
                 "Verified multi-year hourly and sub-hourly sources",
@@ -1156,5 +1208,6 @@ if __name__ == "__main__":
     opts = argparse.ArgumentParser()
     opts.add_argument("--section", choices=["all", "map", "curves"], default="all")
     opts.add_argument("--years", nargs="+", type=int, choices=list(ALL_YEARS), default=list(ALL_YEARS))
+    opts.add_argument("--only", nargs="*", choices=SERIES_ORDER, default=None)
     args = opts.parse_args()
-    run(args.section, args.years)
+    run(args.section, args.years, args.only)
