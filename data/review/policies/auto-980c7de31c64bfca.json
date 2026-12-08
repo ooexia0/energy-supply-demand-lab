@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-980c7de31c64bfca",
+ "title": "关于印发“十四五”可再生能源发展规划的通知(发改能源〔2021〕1445号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/202206/t20220601_1326719.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:22+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 8477,
+  "completion_tokens": 436,
+  "total_tokens": 8913,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 6941
+ },
+ "sourceChars": 28282,
+ "truncated": true,
+ "highlights": [
+  {
+   "text": "2025年可再生能源年发电量目标3.3万亿千瓦时，可再生能源发电量增量占全社会用电量增量超过50%，风电和太阳能发电量实现翻倍。",
+   "quote": "2025年，可再生能源年发电量达到3.3万亿千瓦时左右。“十四五”期间，可再生能源发电量增量在全社会用电量增量中的占比超过50%，风电和太阳能发电量实现翻倍。",
+   "locator": "第二部分（三）发展目标",
+   "quoteFound": true
+  },
+  {
+   "text": "2025年全国可再生能源电力总量消纳责任权重33%左右，非水电消纳责任权重18%左右，可再生能源利用率保持在合理水平。",
+   "quote": "2025年，全国可再生能源电力总量消纳责任权重达到33%左右，可再生能源电力非水电消纳责任权重达到18%左右，可再生能源利用率保持在合理水平。",
+   "locator": "第二部分（三）发展目标",
+   "quoteFound": true
+  },
+  {
+   "text": "新增跨省区输电通道中可再生能源电量占比不低于50%，配套建设风电光伏基地；依托既有通道提升输电能力和新能源电量占比。",
+   "quote": "按照新增通道中可再生能源电量占比不低于50%的要求，配套建设风电光伏基地。",
+   "locator": "第三部分（一）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "把2025年风光发电量翻倍、可再生能源电量增量占比超50%作为需求侧基准情景，据此推算煤电等常规电源的发电空间和利用小时。按33%和18%两个消纳权重核对各省消纳空间，新增通道按可再生能源电量占比不低于50%折算受端可接纳电量。",
+ "locator": "第二部分（三）；第三部分（一）",
+ "keyTerms": [
+  "3.3万亿千瓦时",
+  "33%",
+  "18%"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "原文附件正文在生物质能部分被截断，存储消纳、市场化机制、保障措施等章节未见全文，相关条款未纳入。专栏1目标表中2020年消纳权重数值与正文表述的对应关系需回原文核对；发展目标中“利用率保持在合理水平”未给具体数值，转述未量化。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

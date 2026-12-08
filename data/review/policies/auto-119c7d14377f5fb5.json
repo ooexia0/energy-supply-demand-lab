@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-119c7d14377f5fb5",
+ "title": "关于印发《天然气管道运输价格管理办法(暂行)》和《天然气管道运输定价成本监审办法(暂行)》的通知(发改价格规〔2021〕818号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202106/t20210609_1282912.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:26+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 6224,
+  "completion_tokens": 454,
+  "total_tokens": 6678,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4688
+ },
+ "sourceChars": 7675,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "跨省天然气管道运输价格实行政府定价，按“准许成本加合理收益”核定准许收入，首次核定准许收益率按8%确定，后续动态调整。",
+   "quote": "管道运输价格实行政府定价，按照“准许成本加合理收益”的方法制定",
+   "locator": "附件《天然气管道运输价格管理办法（暂行）》第三条、第九条",
+   "quoteFound": true
+  },
+  {
+   "text": "管道运输价格按西北、西南、东北及中东部4个价区分区核定运价率，按入口到出口路径和距离形成具体价格。",
+   "quote": "将国家管网集团经营管道划入西北、西南、东北及中东部 4 个定价区域",
+   "locator": "附件《天然气管道运输价格管理办法（暂行）》第十一条",
+   "quoteFound": true
+  },
+  {
+   "text": "价区管道负荷率低于75%时，按75%负荷率对应气量确定周转量；运价率按准许收入除以监审期末年总周转量计算。",
+   "quote": "低于 75%时，按 75%负荷率对应的气量确定周转量",
+   "locator": "附件《天然气管道运输价格管理办法（暂行）》第十三条、第十四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算气电燃料成本时，按气源入口、出口所在价区和路径距离折算管输费，不再用单一全国均价。负荷率低于75%的价区按75%气量计周转量，需核对各价区实际结算气量与设计输气能力。",
+ "locator": "附件《天然气管道运输价格管理办法（暂行）》第九、十一、十三、十四条",
+ "keyTerms": [
+  "4个价区",
+  "75%负荷率"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "需回原文核对：准许收益率8%仅适用于首次核定价格，后续为动态调整；4个价区名称及附件管道表归类；75%负荷率条款中“总结算气量除以总设计输气能力”的口径。原文完整，无截断。成本监审办法中的折旧年限、修理费2.5%上限、损耗气量0.2%上限未写入要点，如需用于成本测算应另行核对。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

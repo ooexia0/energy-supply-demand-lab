@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-87e0435d75ddbece",
+ "title": "《煤炭矿区总体规划管理规定》 2024年第29号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202412/t20241223_1395117.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:06+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4197,
+  "completion_tokens": 442,
+  "total_tokens": 4639,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2661
+ },
+ "sourceChars": 4425,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "规划总规模超过1000万吨/年的煤炭矿区，总体规划报国家发展改革委审批；1000万吨/年及以下的由省级部门审批并报备案。",
+   "quote": "规划总规模超过 1000 万吨/年的煤炭矿区，其总体规划由矿区所在地省级煤炭矿区总体规划管理部门会同省级煤炭行业管理等部门提出审查意见后，报国家发展改革委审批。",
+   "locator": "第十三条、第二十六条",
+   "quoteFound": true
+  },
+  {
+   "text": "已生产建设煤矿总规模超过原规划总规模，或单个煤矿规模增幅超30%及以上，属重大调整，须修编并重新报批。",
+   "quote": "矿区内已有生产建设煤矿总规模（已建成煤矿和已核准建设煤矿产能之和）超过原矿区规划总规模的",
+   "locator": "第十九条第（四）项、第（五）项",
+   "quoteFound": true
+  },
+  {
+   "text": "煤矿须在规划确定的产能规模内建设生产；通过改扩建、技改、产能核增等方式超规划规模增加产能的，须先修编或局部调整规划并报批。",
+   "quote": "通过项目改扩建、技术改造、生产能力核定等方式增加产能超出规划确定规模的，应先组织修编或局部调整煤炭矿区总体规划并报规划审批部门审批或同意。",
+   "locator": "第二十一条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "把矿区规划总规模和已核准、已建成产能作为产能核增的上限约束。测算煤炭新增供给时，区分规划内产能和须修编后才能释放的产能，超30%增幅的核增按重新报批处理，并跟踪审批周期对投产时点的影响。",
+ "locator": "第十三条、第十九条、第二十一条、第二十六条",
+ "keyTerms": [
+  "1000万吨/年",
+  "30%",
+  "产能规模"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "核对第十九条第（五）项30%口径是否仅针对单个煤矿建设规模，以及产能储备煤矿的例外范围；第二十一条“规划确定规模”指矿区总规模还是井田规模，原文未明确，需回原文确认。原文附件PDF未提供，条文以文本为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

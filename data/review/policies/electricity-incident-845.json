@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "electricity-incident-845",
+ "title": "电力安全事故应急处置和调查处理条例",
+ "url": "https://www.nea.gov.cn/20260904/2165aeebb935486cb20e8b560414bed0/c.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:43+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5293,
+  "completion_tokens": 398,
+  "total_tokens": 5691,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3757
+ },
+ "sourceChars": 6400,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "事故按对系统安全稳定运行和正常供电的影响程度分为特别重大、重大、较大、一般四级，等级标准见附表，调整须报国务院批准。",
+   "quote": "事故分为特别重大事故、重大事故、较大事故和一般事故。事故等级划分标准由本条例附表列示。",
+   "locator": "第三条",
+   "quoteFound": true
+  },
+  {
+   "text": "条例自2027年1月1日起施行。事故报告须载明电网减供负荷、发电设备减少出力数值和停电范围。",
+   "quote": "停运的发电设备数量、电网减供负荷或者发电设备减少出力的数值、停电范围",
+   "locator": "第十条；第三十八条",
+   "quoteFound": true
+  },
+  {
+   "text": "事故可能导致系统失稳或大面积停电时，调度机构可决定拉限负荷、解列电网和发电设备；区域全停时启动具备孤网运行能力的机组或外来电源恢复。",
+   "quote": "电力调度机构有权决定采取拉限负荷、解列电网、解列发电设备等必要措施。",
+   "locator": "第十四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "保供测算增加事故情景：按单一线路或变电站故障、拉限负荷、区域全停三类设定减供负荷和停电用户数，核对重要用户自备应急电源可支撑时长，评估孤网机组和外来电源的恢复时间。",
+ "locator": "第三条、第十条、第十四条、第十五条、第十九条、第三十八条",
+ "keyTerms": [
+  "拉限负荷",
+  "2027年1月1日"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "原文附件“电力安全事故等级划分标准”的具体数值未给出，减供负荷比例和停电用户数门槛无法转述，需回原文附表核对。第三条单一线路或变电站的另行标准尚未发布，测算时暂按通用标准处理。第十四条调度命令权限和第十五条恢复优先次序建议逐字复核。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

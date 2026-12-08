@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "unified-market-118",
+ "title": "关于加快建设全国统一电力市场体系的指导意见",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202201/t20220128_1313653.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:24+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4531,
+  "completion_tokens": 401,
+  "total_tokens": 4932,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2995
+ },
+ "sourceChars": 4973,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年全国统一电力市场体系初步建成，跨省跨区资源市场化配置和绿色电力交易规模显著提高；到2030年基本建成，新能源全面参与市场交易。",
+   "quote": "到2025年，全国统一电力市场体系初步建成",
+   "locator": "一、总体要求（三）总体目标",
+   "quoteFound": true
+  },
+  {
+   "text": "按先增量、后存量原则分类放开跨省跨区优先发电计划，将国家送电计划、地方政府送电协议转为政府授权中长期合同，并建立市场化跨省跨区输电权分配和交易机制。",
+   "quote": "按照先增量、后存量原则，分类放开跨省跨区优先发电计划",
+   "locator": "二、（四）有序推进跨省跨区市场间开放合作",
+   "quoteFound": true
+  },
+  {
+   "text": "新能源报量报价参与现货市场，报价未中标电量不纳入弃风弃光电量考核；各地可探索容量补偿、容量市场、稀缺电价等容量成本回收方式。",
+   "quote": "对报价未中标电量不纳入弃风弃光电量考核",
+   "locator": "六、（一）（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "跨省跨区测算把送电计划、政府协议和市场化交易电量分开，按输电权可用容量设情景；新能源出力按报价中标口径折算，未中标电量不计弃电；容量补偿单独计入固定成本回收。",
+ "locator": "二（四）；三（二）；六（一）（二）",
+ "keyTerms": [
+  "2025年",
+  "2030年",
+  "输电权"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "核对总体目标年份表述与原文一致；跨省跨区优先发电计划放开原则的转述需回二（四）逐字核对；新能源未中标电量不纳入弃风弃光考核的适用范围（是否限现货市场）请回六（一）确认。原文完整，未截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

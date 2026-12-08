@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-803a72cc7fc56269",
+ "title": "关于印发《新型能源体系建设“十五五”规划》的通知(发改能源〔2026〕884号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:45+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 8346,
+  "completion_tokens": 445,
+  "total_tokens": 8791,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 6810
+ },
+ "sourceChars": 11051,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "2030年电力总装机目标38.9亿千瓦，风电和太阳能发电装机比重超过50%、成为装机主体，非化石能源发电量比重达到50%。",
+   "quote": "风电和太阳能发电装机比重超过50%、成为电力装机主体，非化石能源发电量比重达到50%、成为电量主体",
+   "locator": "第一部分主要目标",
+   "quoteFound": true
+  },
+  {
+   "text": "2030年新增西电东送能力8000万千瓦以上，区域间电网互济能力提升4000万千瓦左右，抽水蓄能1.6亿千瓦、新型储能3亿千瓦。",
+   "quote": "新增西电东送能力8000万千瓦以上",
+   "locator": "专栏2第4项；第二部分（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "2030年虚拟电厂调节能力5000万千瓦以上，车网互动聚合可调充电规模5000万千瓦左右，配电网具备承载9亿千瓦分布式新能源接入能力。",
+   "quote": "2030年虚拟电厂调节能力达到5000万千瓦以上",
+   "locator": "第二部分（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按2030年装机38.9亿千瓦、风光装机占比过半、非化石电量占比50%重设电源结构和电量平衡参数。新增西电东送8000万千瓦、互济4000万千瓦纳入省间送受电情景；储能、虚拟电厂、车网互动按目标值折算削峰和调节能力，分档测算。",
+ "locator": "第一部分主要目标；专栏2第4项；第二部分（二）",
+ "keyTerms": [
+  "38.9亿千瓦"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "原文附件为PDF，正文中专栏1指标表数字与指标名称错位，2025年电力总装机38.9亿千瓦与2030年目标的对应关系需回原文核对；非化石能源消费比重25%等指标未逐条转述。西电东送、互济、储能、虚拟电厂等数字均取自正文，需核对是否与专栏1口径一致。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

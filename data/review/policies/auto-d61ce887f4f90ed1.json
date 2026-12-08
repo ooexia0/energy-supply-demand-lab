@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-d61ce887f4f90ed1",
+ "title": "关于深化提升“获得电力”服务水平 全面打造现代化用电营商环境的意见(发改能源规〔2025〕624号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202506/t20250603_1398199.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:01+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5242,
+  "completion_tokens": 460,
+  "total_tokens": 5702,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3706
+ },
+ "sourceChars": 6147,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "低压办电“零投资”范围扩大到160千瓦及以下各类民营经济组织，有条件的地区可继续提高低压接入容量上限。",
+   "quote": "将低压办电“零投资”扩大至160千瓦及以下各类民营经济组织，鼓励有条件的地区进一步提升低压接入容量上限。",
+   "locator": "第二部分第（一）条",
+   "quoteFound": true
+  },
+  {
+   "text": "实行“三零”服务的低压用户，无外线工程办电不超过5个工作日，有外线工程不超过15个工作日；涉及10千伏及以上公共电网升级改造的，工期不满足时限时应明确完成时限并报备。",
+   "quote": "低压用户全过程办电时间，无电力外线工程的不超过5个工作日，有电力外线工程的不超过15个工作日",
+   "locator": "第二部分第（一）条",
+   "quoteFound": true
+  },
+  {
+   "text": "供电企业应按“一年内停电次数不超过5次”“连续60天停电次数不超过3次”管控频繁停电，恶劣天气等不可抗力和外力破坏除外。",
+   "quote": "严格按照“一年内停电次数不超过5次”“连续60天停电次数不超过3次”标准（因恶劣天气等不可抗力和外力破坏造成的停电除外）进行总体管控",
+   "locator": "第三部分第（七）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "本意见主要约束办电时限、低压接入投资和停电频次，不改变电量平衡参数。测算中可把160千瓦低压接入和配电网投资计划作为负荷接电进度假设，将频繁停电管控标准用于供电可靠性情景，并核对配电网投资报送数据。",
+ "locator": "第二部分第（一）条、第三部分第（五）（七）条、文末施行日期",
+ "keyTerms": [
+  "160千瓦",
+  "5个工作日",
+  "停电次数不超过5次"
+ ],
+ "relevance": "low",
+ "confidence": "medium",
+ "reviewNote": "附件时限表在原文中为PDF，正文未列出各环节具体工作日数，无法转述高压用户分环节时限，需回附件核对。发文日期正文为2025年5月16日，与平台标注的2025-06-03不一致，请复核。施行日期2025年7月1日、有效期5年已核对。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

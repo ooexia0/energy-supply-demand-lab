@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "renewable-law",
+ "title": "中华人民共和国可再生能源法",
+ "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202203/t20220304_2622622.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:30+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4097,
+  "completion_tokens": 434,
+  "total_tokens": 4531,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2561
+ },
+ "sourceChars": 4767,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "国家实行可再生能源发电全额保障性收购制度，电网企业须与符合规划、依法取得许可或备案的项目签订并网协议，全额收购其电网覆盖范围内符合并网技术标准项目的上网电量。",
+   "quote": "电网企业应当与按照可再生能源开发利用规划建设，依法取得行政许可或者报送备案的可再生能源发电企业签订并网协议，全额收购其电网覆盖范围内符合并网技术标准的可再生能源并网发电项目的上网电量。",
+   "locator": "第十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "可再生能源发电上网电价由国务院价格主管部门按类型和地区确定并公布，随技术发展适时调整；招标项目的电价按中标价执行，但不得高于同类项目确定的电价水平。",
+   "quote": "依照本法第十三条第三款规定实行招标的可再生能源发电项目的上网电价，按照中标确定的价格执行；但是，不得高于依照前款规定确定的同类可再生能源发电项目的上网电价水平。",
+   "locator": "第十九条",
+   "quoteFound": true
+  },
+  {
+   "text": "电网企业按确定上网电价收购可再生能源电量，其高于常规能源发电平均上网电价计算的费用差额，由在全国范围对销售电量征收的可再生能源电价附加补偿。",
+   "quote": "高于按照常规能源发电平均上网电价计算所发生费用之间的差额，由在全国范围对销售电量征收可再生能源电价附加补偿。",
+   "locator": "第二十条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算可再生能源电量时按全额收购处理，不设弃风弃光上限；电价差额按销售电量征收的附加补偿，需核对本地销售电量和附加征收标准。电网未完成收购造成发电企业损失的须赔偿，可增设收购不足情景。",
+ "locator": "第十四条、第十九条、第二十条、第二十九条",
+ "keyTerms": [
+  "全额保障性收购",
+  "可再生能源电价附加",
+  "上网电价"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "核对第十四条全额收购的适用条件（符合规划、取得许可或备案、符合并网技术标准）是否在转述中完整；第二十条电价附加的补偿对象是电网企业收购费用差额，勿误写为直接补贴发电企业。原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

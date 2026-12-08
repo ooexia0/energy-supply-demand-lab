@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-a4c94d3052003a6f",
+ "title": "关于印发《完善碳排放统计核算体系工作方案》的通知(发改环资〔2024〕1479号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202410/t20241024_1393879.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:08+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4160,
+  "completion_tokens": 336,
+  "total_tokens": 4496,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2624
+ },
+ "sourceChars": 4446,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年，国家及省级地区碳排放年报、快报制度全面建立，国家温室气体排放因子数据库基本建成并定期更新。",
+   "quote": "到 2025 年，国家及省级地区碳排放年报、快报制度全面建立",
+   "locator": "一、主要目标",
+   "quoteFound": true
+  },
+  {
+   "text": "定期更新全国及各省级地区电力平均排放因子和化石能源电力排放因子，为各层级碳排放核算提供支撑。",
+   "quote": "定期更新全国及各省级地区电力平均排放因子和化石能源电力排放因子",
+   "locator": "二、重点任务（六）17",
+   "quoteFound": true
+  },
+  {
+   "text": "在重点行业企业间接碳排放核算中，研究企业使用非化石能源电力的碳排放计算方法。",
+   "quote": "在重点行业企业间接碳排放核算中，研究企业使用非化石能源电力相关碳排放计算方法。",
+   "locator": "二、重点任务（三）8",
+   "quoteFound": true
+  }
+ ],
+ "impact": "影响有限。文件面向碳排放统计核算体系建设，未涉及电力供需平衡、保供测算或电力交易规则。研究人员可在核算相关分析中关注电力排放因子更新节奏，供需测算参数无需调整。",
+ "locator": "一、主要目标；二、重点任务（三）8、（六）17",
+ "keyTerms": [
+  "2025年",
+  "电力平均排放因子",
+  "非化石能源电力"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "reviewNote": "三条转述均直接对应原文条款，可重点核对（六）17中“定期更新”的表述是否完整覆盖全国及省级两层；附件PDF正文未提供，仅依据通知所附文字整理，未见截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

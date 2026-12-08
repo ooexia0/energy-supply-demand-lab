@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-f828239213409aa9",
+ "title": "关于促进可再生能源绿色电力证书市场高质量发展的意见(发改能源〔2025〕262号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202503/t20250318_1396627.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:04+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3754,
+  "completion_tokens": 449,
+  "total_tokens": 4203,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2218
+ },
+ "sourceChars": 3481,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "绿证依据电网企业和电力交易机构提供的已建档立卡项目月度结算电量，逐月统一批量自动核发，原则上当月完成上个月电量对应绿证核发。",
+   "quote": "依据电网企业和电力交易机构提供的已建档立卡可再生能源发电项目月度结算电量，逐月统一批量自动核发绿证",
+   "locator": "第二部分（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "钢铁、有色、建材、石化、化工等行业企业和数据中心等重点用能单位，到2030年绿色电力消费比例原则上不低于全国可再生能源电力总量消纳责任权重平均水平；国家枢纽节点新建数据中心在80%基础上进一步提升。",
+   "quote": "到2030年原则上不低于全国可再生能源电力总量消纳责任权重平均水平；国家枢纽节点新建数据中心绿色电力消费比例在80%基础上进一步提升",
+   "locator": "第三部分（五）",
+   "quoteFound": true
+  },
+  {
+   "text": "推动将可再生能源电力消纳责任权重压实至重点用能单位，使用绿证用于权重核算；逐步扩大绿色电力消费比例要求的行业企业范围并使用绿证核算。",
+   "quote": "推动将可再生能源电力消纳责任权重压实至重点用能单位，使用绿证用于权重核算",
+   "locator": "第五部分（十四）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "绿电消费比例考核对象扩大到重点行业和数据中心后，测算需把强制绿电消费量从总用电量中单列，按行业分档设定绿电占比情景；核对绿证核发所依据的月度结算电量口径，避免与消纳责任权重测算重复计算。",
+ "locator": "第二部分（一）；第三部分（五）；第五部分（十四）",
+ "keyTerms": [
+  "消纳责任权重"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "需回原文核对：2030年绿电消费比例“不低于全国可再生能源电力总量消纳责任权重平均水平”的表述是否完整、有无例外条款；数据中心80%的基准出处原文未在本文件中说明，转述时未展开。发文机关以文末落款五部门为准，与头部“发文机关待复核”不一致，请复核。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-12c03c1844544369",
+ "title": "关于2025年可再生能源电力消纳责任权重及有关事项的通知(发改办能源〔2025〕669号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/t20250711_1399141.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:00+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5601,
+  "completion_tokens": 427,
+  "total_tokens": 6028,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4065
+ },
+ "sourceChars": 5450,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "2025年各省可再生能源电力消纳责任权重为约束性指标，按此考核；2026年权重为预期性指标，用于项目储备。2025年权重须当年完成，不再转移至2026年。",
+   "quote": "2025年可再生能源电力消纳责任权重为约束性指标，按此对各省（自治区、直辖市）进行考核评估；2026年权重为预期性指标",
+   "locator": "第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "在电解铝基础上，2025年新增钢铁、水泥、多晶硅和国家枢纽节点新建数据中心绿色电力消费比例。电解铝考核，其余三类只监测不考核。",
+   "quote": "2025年增设钢铁、水泥、多晶硅行业和国家枢纽节点新建数据中心绿色电力消费比例",
+   "locator": "第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "消纳责任权重核算以本省实际消纳物理电量为主、省级绿证账户购买省外绿证为辅；重点用能行业绿色电力消费比例核算以绿证为主。",
+   "quote": "以本省级行政区域实际消纳的物理电量为主、以省级绿证账户购买省外的绿证为辅",
+   "locator": "第三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按附件1分省总量和非水电权重核对本地可再生能源电量占比，把省外绿证折算量单列。新增钢铁、水泥、多晶硅和数据中心绿电比例作为用电增量情景，测算其绿电购电对本地消纳和跨省交易的影响。",
+ "locator": "第一至三条；附件1至4",
+ "keyTerms": [
+  "约束性指标",
+  "绿色电力消费比例",
+  "物理电量"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "附件3中福建、山东等省2025年绿电比例与附件1总量权重数值不一致（如福建25.2%对24.2%），需回原文核对；发文机关标注为“待复核”，正文落款为国家发展改革委办公厅、国家能源局综合司，请确认。附件表格为PDF转文本，个别数字需对照原件。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "carbon-dual-39",
+ "title": "加快构建碳排放双控制度体系工作方案",
+ "url": "https://www.mee.gov.cn/zcwj/gwywj/202408/t20240806_1083433.shtml",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:10+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3504,
+  "completion_tokens": 386,
+  "total_tokens": 3890,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1968
+ },
+ "sourceChars": 3195,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "“十五五”时期碳排放强度降低作为约束性指标，不再将能耗强度作为约束性指标，同时开展碳排放总量核算。",
+   "quote": "将碳排放强度降低作为国民经济和社会发展约束性指标，开展碳排放总量核算工作，不再将能耗强度作为约束性指标。",
+   "locator": "第二部分（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "以电力、钢铁、有色、建材、石化、化工等工业和城乡建设、交通运输为重点开展行业碳排放核算，对增长较快的行业预警并可从严管控新上项目。",
+   "quote": "以电力、钢铁、有色、建材、石化、化工等工业行业和城乡建设、交通运输等领域为重点，合理划定行业领域碳排放核算范围",
+   "locator": "第四部分（七）（八）",
+   "quoteFound": true
+  },
+  {
+   "text": "碳排放评价纳入固定资产投资项目节能审查，审查评价意见作为项目开工、竣工验收和运营管理的重要依据。",
+   "quote": "将碳排放评价有关要求纳入固定资产投资项目节能审查，对项目用能和碳排放情况开展综合评价",
+   "locator": "第六部分（十一）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "供需测算的约束指标由能耗强度改为碳排放强度，需按地区碳排放强度目标重算新增用电的空间；电力项目按节能审查中的碳排放评价核对投产条件，并增加碳排放增长预警下新上项目受限的情景。",
+ "locator": "第二部分（一）；第四部分（七）（八）；第六部分（十一）",
+ "keyTerms": [
+  "碳排放强度",
+  "约束性指标",
+  "碳排放评价"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "原文标注“本文有删减”，总体要求中2025年、碳达峰后等阶段表述可能不完整，引用前请核对完整文本。重点核对“不再将能耗强度作为约束性指标”的适用范围是否仅限“十五五”时期，以及电力行业在核算和环评中的具体口径。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

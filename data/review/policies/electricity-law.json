@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "electricity-law",
+ "title": "中华人民共和国电力法",
+ "url": "https://hbj.nea.gov.cn/xxgk/fdzdgknr/dlaqjgxx/aqjgxgfl/202311/t20231105_196089.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:28+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5441,
+  "completion_tokens": 401,
+  "total_tokens": 5842,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3905
+ },
+ "sourceChars": 6850,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "电力发展规划应体现电源与电网配套发展；输变电、调度通信自动化等电网配套工程应与发电工程同时设计、同时建设、同时验收、同时投入使用。",
+   "quote": "输变电工程、调度通信自动化工程等电网配套工程和环境保护工程，应当与发电工程项目同时设计、同时建设、同时验收、同时投入使用。",
+   "locator": "第十五条",
+   "quoteFound": true
+  },
+  {
+   "text": "电价分为上网电价、电网间互供电价和销售电价，实行统一政策、统一定价原则、分级管理；上网电价实行同网同质同价。",
+   "quote": "上网电价实行同网同质同价。具体办法和实施步骤由国务院规定。",
+   "locator": "第三十五条、第三十七条",
+   "quoteFound": true
+  },
+  {
+   "text": "国家实行分类电价和分时电价，分类标准与分时办法由国务院确定；同一电网内同一电压等级、同一用电类别的用户执行相同电价标准。",
+   "quote": "国家实行分类电价和分时电价。分类标准和分时办法由国务院确定。",
+   "locator": "第四十一条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "本法为框架性法律，未给出具体测算参数，对供需研究影响有限。可据此核对电价口径：测算用户侧电价时区分上网电价、互供电价和销售电价，分时电价按国务院确定的分时办法设置峰谷时段，不自行设定。",
+ "locator": "第十五条、第三十五条、第三十七条、第四十一条",
+ "keyTerms": [
+  "同网同质同价",
+  "分时电价"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "reviewNote": "本法为2018年第三次修正版本，条文均为原则性规定，无量化指标和实施时间表（仅第七十五条载明1996年4月1日施行）。第三十七条“同网同质同价”的具体办法授权国务院规定，原文未列，转述时未展开。原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

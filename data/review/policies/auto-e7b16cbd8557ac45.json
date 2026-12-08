@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-e7b16cbd8557ac45",
+ "title": "关于跨电网经营区常态化电力交易机制方案的复函(发改体改〔2025〕915号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/t20250711_1399134.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:00+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5870,
+  "completion_tokens": 471,
+  "total_tokens": 6341,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4334
+ },
+ "sourceChars": 6721,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "2025年迎峰度夏期间，两网依托跨电网常态化交易机制配置电力资源支撑保供；年底前统一市场规则、交易品种和交易时序，实现跨电网交易常态化开市。",
+   "quote": "年底前，进一步统一市场规则、交易品种和交易时序，实现跨电网交易常态化开市。",
+   "locator": "复函第三条",
+   "quoteFound": true
+  },
+  {
+   "text": "跨经营区中长期交易按大型直流工程送电、联网工程电能互济、相邻省区电源灵活转供三类场景分别组织；交易结果物理执行，作为各经营区内现货市场的运行边界。",
+   "quote": "跨经营区中长期交易结果应物理执行，并作为各经营区内现货市场的运行边界。",
+   "locator": "附件第二、五部分",
+   "quoteFound": true
+  },
+  {
+   "text": "非福建、广东两省之间的交易使用闽粤联网输电价暂按每小时2.56分/千瓦收取，网损折价暂按上一年综合线损率计算，输电费各按50%冲减福建、广东容量电费。",
+   "quote": "使用闽粤联网输电价暂按每小时 2.56 分/千瓦收取，网损折价暂按上一年综合线损率计算。",
+   "locator": "附件第九部分",
+   "quoteFound": true
+  }
+ ],
+ "impact": "跨省跨区送电测算中，把跨经营区交易按三类场景分别列出，并核对通道富余能力；闽粤直流非闽粤交易按2.56分/千瓦时加网损计入落地成本。迎峰度夏增加跨经营区互济情景，核对交易结果作为现货边界后的受端可用电力。",
+ "locator": "复函第三条；附件第二、五、九部分",
+ "keyTerms": [
+  "2.56分/千瓦",
+  "物理执行"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "复函正文落款日期为2025年7月1日，与文号标注的2025-07-11不一致，需核对。附件为PDF，正文中未见其全文，第二至十部分条款序号按文本顺序推定，引用locator需回原文核对。闽粤输电价的计量口径（是否含税、按关口电量）原文未写明。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

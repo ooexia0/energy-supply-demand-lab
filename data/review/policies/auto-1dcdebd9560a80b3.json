@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-1dcdebd9560a80b3",
+ "title": "碳排放权交易管理暂行条例",
+ "url": "https://www.mee.gov.cn/zcwj/gwywj/202610/t20261010_1175967.shtml",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:42+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4614,
+  "completion_tokens": 393,
+  "total_tokens": 5007,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3078
+ },
+ "sourceChars": 5665,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "重点排放单位须按核查结果足额清缴配额，可通过全国碳市场买卖配额，也可购买经核证的减排量用于清缴。",
+   "quote": "重点排放单位应当根据省级人民政府生态环境主管部门对年度排放报告的核查结果，按照国务院生态环境主管部门规定的时限，足额清缴其碳排放配额。",
+   "locator": "第十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "未按期足额清缴的，处100万元以上500万元以下罚款；限期内仍未完成的，按清缴时限前1个月市场平均成交价的5至10倍罚款，可责令停产整治。",
+   "quote": "处未清缴的碳排放配额清缴时限前1个月市场交易平均成交价格5倍以上10倍以下的罚款，可以责令停产整治。",
+   "locator": "第二十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "重点排放单位消费非化石能源电力的，其配额和排放量按国家规定相应调整；条例自2024年5月1日起施行。",
+   "quote": "重点排放单位消费非化石能源电力的，按照国家有关规定对其碳排放配额和温室气体排放量予以相应调整。",
+   "locator": "第三十一条；第三十三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "对电力供需测算影响有限：条例不改变电量平衡和机组出力假设。涉及碳成本时，可把配额清缴缺口和绿电消费调整作为火电边际成本的一个参数，并核对本地重点排放单位名录。",
+ "locator": "第十四、二十四、三十一、三十三条",
+ "keyTerms": [
+  "足额清缴",
+  "非化石能源电力",
+  "2024年5月1日"
+ ],
+ "relevance": "low",
+ "confidence": "medium",
+ "reviewNote": "请回原文核对第二十四条罚款倍数与“清缴时限前1个月市场交易平均成交价格”的表述是否完整；第三十一条只说“按照国家有关规定”调整，具体口径原文未写，未作推测。原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

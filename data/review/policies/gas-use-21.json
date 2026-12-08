@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "gas-use-21",
+ "title": "天然气利用管理办法",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202406/t20240619_1387036_ext.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:13+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3285,
+  "completion_tokens": 464,
+  "total_tokens": 3749,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1749
+ },
+ "sourceChars": 2578,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "办法自2024年8月1日起施行，同时废止2012年第15号令。国产和进口天然气利用均适用，分优先、限制、禁止、允许四类管理。",
+   "quote": "本办法自 2024 年 8 月 1 日起施行。国家发展改革委 2012 年 10 月 14 日发布的《天然气利用政策》（国家发展改革委令第 15 号）同时废止。",
+   "locator": "第十六条",
+   "quoteFound": true
+  },
+  {
+   "text": "气源落实、经济可持续的天然气调峰电站和热电联产项目列入优先类；除调峰、热电联产、带补燃光热外的天然气发电项目列入允许类。",
+   "quote": "（六）气源落实、具有经济可持续性的天然气调峰电站项目；（七）天然气热电联产项目；",
+   "locator": "第六条第六、七项；第九条第五项",
+   "quoteFound": true
+  },
+  {
+   "text": "十四个大型煤炭基地建设基荷燃气发电项目列入限制类，禁止新建、已建产能不再扩建；违规项目不予审批核准。",
+   "quote": "神东、陕北、黄陇、晋北、晋中、晋东、鲁西、两淮、冀中、河南、云贵、蒙东（东北）、宁东、新疆十四个大型煤炭基地建设基荷燃气发电项目",
+   "locator": "第七条第二项；第十二条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按气电项目类型分类：优先类调峰、热电联产机组可计入可用容量；允许类气电按气源和经济性设情景；限制类基地基荷气电不再新增，测算时剔除其扩建产能。核对在建项目是否位于十四个煤炭基地。",
+ "locator": "第六、七、九、十二条",
+ "keyTerms": [
+  "2024年8月1日",
+  "调峰电站",
+  "基荷燃气发电"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "核对第六条第六、七项与第九条第五项的发电项目分类边界，尤其“带补燃的太阳能热发电”归入优先类是否影响气电口径；限制类煤炭基地名称按原文逐字核对。原文附件PDF未提供，条文以正文为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

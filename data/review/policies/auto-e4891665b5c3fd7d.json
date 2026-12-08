@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-e4891665b5c3fd7d",
+ "title": "《固定资产投资项目节能审查和碳排放评价办法》 2025年第31号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202507/t20250725_1399391.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:58+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5139,
+  "completion_tokens": 426,
+  "total_tokens": 5565,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3603
+ },
+ "sourceChars": 6346,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "年综合能源消费量1万吨标准煤及以上（或年煤炭消费量1万吨及以上）的项目，节能审查由省级机关负责，不得下放至县级。",
+   "quote": "年综合能源消费量……10000 吨标准煤及以上（或年煤炭消费量 10000 吨及以上）的固定资产投资项目，除应由国家发展改革委审查的，其节能审查由省级节能审查机关负责。",
+   "locator": "第八条",
+   "quoteFound": false
+  },
+  {
+   "text": "办法自2025年9月1日起施行，原2023年第2号令同时废止；未通过节能审查的项目不得开工，已建成的不得投产使用。",
+   "quote": "本办法自 2025 年 9 月 1 日起施行。原《固定资产投资项目节能审查办法》（国家发展和改革委员会令 2023 年第 2 号）同时废止。",
+   "locator": "第三十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "项目投产前须验收节能审查意见落实情况，实际综合能耗或碳排放总量高于批复水平10%的须限期整改。",
+   "quote": "年实际综合能源消费量或碳排放总量高于节能审查批复水平 10% 等未落实节能审查意见要求的，由管理节能工作的部门责令建设单位限期整改。",
+   "locator": "第二十六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "把已批复项目的年综合能源消费量和碳排放总量作为投产约束参数，按批复水平上浮10%设整改阈值。测算新增用电需求时，核对项目是否已取得节能审查意见及2年有效期，避免把未批或意见失效项目计入投产出力。",
+ "locator": "第八、十八、二十一、二十六条",
+ "keyTerms": [
+  "2025年9月1日",
+  "10%"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "重点核对第八条审查权限的能耗门槛表述和电力折算系数口径（当量值），以及第二十六条10%的适用对象是单位产品综合能耗、碳排放还是总量。原文附件PDF未提供，条文以正文为准。",
+ "checks": {
+  "quotesFound": "2/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

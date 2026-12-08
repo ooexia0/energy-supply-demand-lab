@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-41549e387ee8ea43",
+ "title": "关于第四监管周期省级电网输配电价、区域电网输电价格及有关事项的通知(发改价格〔2026〕1077号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202607/t20260710_1406431.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:45+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 11366,
+  "completion_tokens": 486,
+  "total_tokens": 11852,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 9830
+ },
+ "sourceChars": 18501,
+ "truncated": true,
+ "highlights": [
+  {
+   "text": "第四监管周期省级电网输配电价、区域电网输电价格自2026年8月1日起执行，工商业用电按电压等级执行电量电价和容（需）量电价两部制或单一制。",
+   "quote": "核定第四监管周期省级电网输配电价、区域电网输电价格，自2026年8月1日起执行",
+   "locator": "正文第一段",
+   "quoteFound": true
+  },
+  {
+   "text": "上网环节线损费用在输配电价外单列，各省核定省内上网环节线损率，如北京3.11%、蒙东6.41%、黑龙江6.46%。",
+   "quote": "上网环节线损费用在输配电价外单列，省内上网环节线损率为 3.11%",
+   "locator": "附件1北京电网输配电价表注3",
+   "quoteFound": true
+  },
+  {
+   "text": "因省间互济等临时送省外电量，送出省输电价格按每千瓦时0.03元（含税）执行，不计线损；部分省另有外送电送出省输电价格和送省外线损率。",
+   "quote": "因省间互济等因素临时送省外电量，送出省输电价格按每千瓦时 0.03 元（含税）执行，不计线损",
+   "locator": "附件1北京电网输配电价表注4",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算省间互济和临时送电时，按0.03元/千瓦时另计送出省输电价且不计线损，避免重复计入网损。核对各省线损率用于购电成本折算。居民农业用电仍执行目录电价，不纳入市场化测算。",
+ "locator": "正文第一段；附件1各省输配电价表注3、注4",
+ "keyTerms": [
+  "2026年8月1日",
+  "上网环节线损率"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "原文附件在贵州电网后截断，其余省份电价表未纳入。需核对：各省线损率数字与注3对应关系；外送电条款中部分省为固定0.03元、部分省为单独定价，转述已区分但复核时应逐省确认；正文发文日期为7月8日、标注日期为7月10日，以哪个为准需确认。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

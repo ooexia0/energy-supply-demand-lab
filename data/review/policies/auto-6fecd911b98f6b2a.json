@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-6fecd911b98f6b2a",
+ "title": "关于发布《煤炭清洁高效利用重点领域标杆水平和基准水平(2025年版)》的通知(发改运行〔2025〕1499号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251217_1402480.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:50+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4235,
+  "completion_tokens": 423,
+  "total_tokens": 4658,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2699
+ },
+ "sourceChars": 4011,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "燃煤发电供电煤耗、供热煤耗纳入标杆和基准水平管理，按机组类型和容量分档，并给出燃煤成分、冷却方式、气温、负荷、海拔、供热等修正系数K。",
+   "quote": "超临界600MW级供电煤耗",
+   "locator": "附件第二部分燃煤发电",
+   "quoteFound": true
+  },
+  {
+   "text": "燃煤发电基准水平自2026年4月起执行；煤制合成氨、炼焦、煤制甲醇、煤制乙二醇、煤制烯烃的标杆和基准水平自2026年1月起执行。",
+   "quote": "基准水平2026年4月开始执行",
+   "locator": "附件注3及燃煤发电参考标准栏",
+   "quoteFound": true
+  },
+  {
+   "text": "低于基准水平的存量项目应有序改造，各地明确改造升级和淘汰时限（一般不超过3年）及年度计划，且不得影响电力、热力供应；逾期未完成改造的予以淘汰。",
+   "quote": "各地应在不影响电力、热力供应的情况下明确改造升级和淘汰时限（一般不超过3年）以及年度计划",
+   "locator": "通知第二条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按机组类型、容量和修正系数K重新折算煤电供电煤耗和供热煤耗，把2026年4月基准水平执行作为约束。保供测算增设改造停机情景：按各省3年改造计划扣减对应机组出力和供热量，核对改造期电力、热力平衡。",
+ "locator": "通知第二条；附件第二部分及注3",
+ "keyTerms": [
+  "供电煤耗"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "附件为PDF转换文本，供电煤耗、供热煤耗各档标杆值和基准值数字与机组类型的对应关系错乱，需回原文附件逐档核对；修正系数K的具体取值原文未列出。通知发文日期（2025年12月17日）与文末成文日期（2025年11月24日）不一致，需复核。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

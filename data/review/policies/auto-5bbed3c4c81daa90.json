@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-5bbed3c4c81daa90",
+ "title": "关于印发《新型储能规模化建设专项行动方案(2025—2027年)》的通知(发改能源〔2025〕1144号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202509/t20250912_1400425.html",
+ "category": "flex",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:57+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3891,
+  "completion_tokens": 443,
+  "total_tokens": 4334,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2355
+ },
+ "sourceChars": 3857,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2027年全国新型储能装机规模达到1.8亿千瓦以上，带动项目直接投资约2500亿元，技术路线仍以锂离子电池储能为主。",
+   "quote": "全国新型储能装机规模达到 1.8 亿千瓦以上，带动项目直接投资约 2500 亿元",
+   "locator": "附件第一部分",
+   "quoteFound": true
+  },
+  {
+   "text": "电力现货市场未连续运行地区应优化各类调节资源调用序位，结合系统需要科学增加新型储能调用，减少煤电机组频繁深度调峰和日内启停调峰。",
+   "quote": "电力现货市场未连续运行地区应综合考虑系统需求、安全性、调节经济性等因素，优化各类调节资源调用序位，结合系统需要科学增加新型储能调用，尽量减少煤电机组频繁深度调峰、日内启停调峰。",
+   "locator": "附件第三部分第（六）条",
+   "quoteFound": true
+  },
+  {
+   "text": "新型储能可联合新能源一体化参与电能量市场，符合条件的可作为独立主体参与电能量市场；有序引导其参与调频、备用等辅助服务市场，并完善容量电价和可靠容量补偿机制。",
+   "quote": "推动“新能源＋储能”作为联合报价主体，一体化参与电能量市场交易。",
+   "locator": "附件第六部分第（十四）至（十六）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按2027年1.8亿千瓦目标折算本省可用储能功率与电量，纳入平衡测算。未连续运行现货市场地区，将储能调用增加作为替代煤电深度调峰的情景；已运行地区按市场出清结果测算。核对容量补偿与辅助服务收益对储能可用容量的影响。",
+ "locator": "附件第一、三、六部分",
+ "keyTerms": [
+  "1.8亿千瓦",
+  "2027年",
+  "调用序位"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "附件为PDF转文本，第（六）条“科学增加新型储能调用”的表述需回原文核对；装机目标1.8亿千瓦的口径（是否含“新能源＋储能”配建）原文未明确，需复核；发文机关以通知落款为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

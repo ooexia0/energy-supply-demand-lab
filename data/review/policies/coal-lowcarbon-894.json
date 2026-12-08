@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "id": "coal-lowcarbon-894",
+ "title": "煤电低碳化改造建设行动方案（2024—2027年）",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202407/t20240715_1391663_ext.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:13+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3748,
+  "completion_tokens": 453,
+  "total_tokens": 4201,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2212
+ },
+ "sourceChars": 3466,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年首批项目全部开工，度电碳排放较2023年同类机组平均水平降约20%；到2027年降约50%，接近天然气发电水平。",
+   "quote": "到 2027 年，煤电低碳发电技术路线进一步拓宽，建造和运行成本显著下降；相关项目度电碳排放较 2023 年同类煤电机组平均碳排放水平降低 50%左右、接近天然气发电机组碳排放水平",
+   "locator": "第一部分主要目标",
+   "quoteFound": true
+  },
+  {
+   "text": "改造后机组须具备掺烧10%以上生物质或10%以上绿氨的能力；新上机组须已纳入国家规划，优先支持多种技术路线耦合项目。",
+   "quote": "改造建设后煤电机组应具备掺烧 10%以上生物质燃料能力",
+   "locator": "第二部分（一）（二）；第三部分（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "对掺烧生物质或绿氨发电、加装碳捕集设施部分的电量单独计量，可再生能源或零碳电量优先上网；未达降碳目标或弄虚作假的扣减追回超发电价补贴。",
+   "quote": "对项目的可再生能源发电量或零碳发电量予以优先上网",
+   "locator": "第四部分（三）；第五部分（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在煤电出力与碳排放测算中，对纳入清单的机组按掺烧比例折减燃煤量和度电碳排放，并单列优先上网的零碳电量。保供测算需核对改造机组的可用容量和调峰能力是否受影响。",
+ "locator": "第一部分；第二部分（一）（二）；第四部分（三）",
+ "keyTerms": [
+  "掺烧10%"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "请回原文核对：2025年、2027年降碳比例与“接近天然气发电机组碳排放水平”的表述；掺烧10%分别对应生物质和绿氨两条；优先上网仅限“可再生能源发电量或零碳发电量”，勿扩大为全部电量。原文附件为PDF，正文已完整给出，未见截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

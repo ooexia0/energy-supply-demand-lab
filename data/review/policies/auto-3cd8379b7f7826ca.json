@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-3cd8379b7f7826ca",
+ "title": "关于加强煤炭清洁高效利用的意见(发改运行〔2024〕1345号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202409/t20240929_1393429.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:08+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4028,
+  "completion_tokens": 419,
+  "total_tokens": 4447,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2492
+ },
+ "sourceChars": 3869,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年底，大气污染防治重点区域完成30万千瓦及以上热电联产电厂供热半径30公里内燃煤锅炉和落后燃煤小热电（含自备电厂）的关停或整合。",
+   "quote": "到2025年底，完成其供热半径30公里范围内的燃煤锅炉和落后燃煤小热电机组（含自备电厂）的关停或整合。",
+   "locator": "第（十）条",
+   "quoteFound": true
+  },
+  {
+   "text": "到2025年底，大气污染防治重点区域平原地区散煤基本清零；散煤替代须先落实气源等条件，因地制宜推进煤改气、煤改电。",
+   "quote": "到2025年底，大气污染防治重点区域平原地区散煤基本清零。",
+   "locator": "第（十四）条",
+   "quoteFound": true
+  },
+  {
+   "text": "电煤中长期合同应有明确的质量条款并纳入履约监管；地方和企业结合实际明确电煤最低质量要求。",
+   "quote": "电煤中长期合同应有明确的质量条款，并纳入履约监管。",
+   "locator": "第（十五）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算重点区域供热机组出力时，把30公里内小热电关停整合计入供热能力减量，核对替代热源。散煤清零地区按煤改气、煤改电折算新增电力和气量负荷。电煤合同按质量条款核对热值，调整煤耗和可用出力假设。",
+ "locator": "第（十）、（十四）、（十五）条",
+ "keyTerms": [
+  "30公里",
+  "散煤基本清零"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "发文机关原文列国家发展改革委等六部门，平台字段“发文机关待复核”需补全；落款日期2024年9月11日与字段日期2024-09-29不一致，请核对。第（十）条关停整合对象含自备电厂，转述已保留，请回原文确认范围。原文完整，未截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

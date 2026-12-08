@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-56027dcfe1277e40",
+ "title": "关于完善价格机制促进新能源发电就近消纳的通知(发改价格〔2025〕1192号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202509/t20250912_1400444.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:55+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 2663,
+  "completion_tokens": 389,
+  "total_tokens": 3052,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1127
+ },
+ "sourceChars": 1509,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "就近消纳项目须以新能源为主要电源，新能源年自发自用电量占总可用发电量不低于60%，占总用电量不低于30%，2030年起新增项目不低于35%。",
+   "quote": "新能源年自发自用电量占总可用发电量比例不低于60%，占总用电量比例不低于30%、2030年起新增项目不低于35%",
+   "locator": "第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "项目按容（需）量缴纳输配电费，下网电量不再缴系统备用费和输配环节电量电费；容（需）量电费按平均负荷率、730小时和接入容量计算。",
+   "quote": "项目实行按容（需）量缴纳输配电费，下网电量不再缴纳系统备用费、输配环节的电量电费。",
+   "locator": "第二条（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "项目原则上作为统一整体参与电力市场，不得由电网企业代理购电；现货市场未连续运行地区原则上不向公共电网反向送电。",
+   "quote": "项目用电时，应当直接参与市场交易，不得由电网企业代理购电",
+   "locator": "第三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算就近消纳项目下网需求时，按接入容量和平均负荷率折算容（需）量电费，不再按下网电量计输配电费。增加自发自用比例60%、30%两档情景，核对分表计量和反送电条件。",
+ "locator": "第一、二、三条",
+ "keyTerms": [
+  "60%",
+  "30%",
+  "容（需）量电费"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "发文机关在原文落款为国家发展改革委、国家能源局，与给出的“待复核”不一致，请核对。平均负荷率取110千伏及以上工商业两部制用户平均水平，需回原文确认。原文完整，未截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

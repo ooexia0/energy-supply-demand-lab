@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-5b9524d11d9c82c4",
+ "title": "关于印发《电力现货连续运行地区市场建设指引》的通知(发改能源〔2025〕1171号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202509/t20250912_1400454.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:55+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3414,
+  "completion_tokens": 372,
+  "total_tokens": 3786,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1878
+ },
+ "sourceChars": 3000,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "中长期交易须分时段组织并推行D-2连续开市；国家明确签约比例要求，各地在范围内动态调整。",
+   "quote": "加快推动中长期交易分时段组织与 D-2 连续开市",
+   "locator": "第二部分",
+   "quoteFound": true
+  },
+  {
+   "text": "煤电中长期交易限价逐步向现货限价贴近，覆盖月度、月内等较短时间尺度，具体标准由价格主管部门确定。",
+   "quote": "逐步实现月度、月内等较短时间尺度中长期交易限价范围与现货市场限价贴近",
+   "locator": "第二部分",
+   "quoteFound": true
+  },
+  {
+   "text": "建立发电机组可靠容量评估机制，评估各类型机组及新型储能的容量系数；按回收边际机组固定成本确定单位可靠容量补偿标准并动态调整。",
+   "quote": "省级价格主管部门会同有关部门按照基本回收市场边际机组固定成本的原则",
+   "locator": "第四部分",
+   "quoteFound": true
+  }
+ ],
+ "impact": "中长期签约比例和D-2连续开市改变月度电量与分时曲线假设，测算需按分时段合同重排；限价贴近现货后，煤电报价区间收窄，需重算边际机组和现货价格上限情景；容量补偿按容量系数折算各电源可靠容量，核对本地补偿标准与机组可用容量。",
+ "locator": "第二、四部分",
+ "keyTerms": [
+  "D-2连续开市",
+  "可靠容量补偿"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "发文机关在材料中标注为待复核，正文落款为国家发展改革委、国家能源局，请核对；附件PDF未提供全文，highlights仅依据通知正文所附指引文字，容量补偿标准、签约比例的具体数值原文未给出，转述中未填数字，复核时请确认指引正文与附件是否一致。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

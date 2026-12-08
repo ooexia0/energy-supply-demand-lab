@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-69d1cc9f3f2ebaaf",
+ "title": "关于促进新能源消纳和调控的指导意见(发改能源〔2025〕1360号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202511/t20251110_1401469.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:53+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4378,
+  "completion_tokens": 348,
+  "total_tokens": 4726,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2842
+ },
+ "sourceChars": 4577,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2030年，新增用电量需求主要由新增新能源发电满足，满足全国每年新增2亿千瓦以上新能源的合理消纳需求。",
+   "quote": "新增用电量需求主要由新增新能源发电满足",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "五年电力发展规划分档设置各地区新能源利用率目标；省级部门制定年度利用率目标及未来3年展望，并据此确定年度并网新增开发规模。",
+   "quote": "在五年电力发展规划中分档设置不同地区新能源利用率目标",
+   "locator": "第二十条",
+   "quoteFound": true
+  },
+  {
+   "text": "新能源利用率显著下滑或未完成目标的地区，须科学论证新增并网规模；消纳评估由单一利用率指标转向综合评价指标体系。",
+   "quote": "新能源利用率显著下滑或未完成利用率目标的地区要科学论证新能源新增并网规模",
+   "locator": "第二十条、第二十二条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算新增装机时，把省级利用率目标和年度并网规模作为约束参数，不再按资源潜力外推。增加利用率目标收紧、跨省通道受限两种情景，核对分省利用率统计口径与未来3年目标。",
+ "locator": "第一部分；第二十条、第二十二条",
+ "keyTerms": [
+  "2亿千瓦",
+  "新能源利用率目标"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "发文机关和日期以原文落款为准（国家发展改革委、国家能源局，2025年10月29日），标题标注的2025-11-10需核对。重点核对第二十条“分档设置利用率目标”和“统筹确定年度并网新增开发规模”的表述是否完整转述；原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

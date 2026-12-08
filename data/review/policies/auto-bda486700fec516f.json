@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-bda486700fec516f",
+ "title": "关于印发《核电厂退役准备管理暂行办法》的通知(发改能源规〔2026〕582号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202605/t20260519_1405292.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:47+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 2646,
+  "completion_tokens": 332,
+  "total_tokens": 2978,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1110
+ },
+ "sourceChars": 1634,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "退役费用在机组商运后运行期内逐年提取，原则上按竣工决算建成价的一定比例计提，累计提取率暂按不低于10%执行。",
+   "quote": "累计提取率暂按不低于 10%执行",
+   "locator": "第十三条",
+   "quoteFound": true
+  },
+  {
+   "text": "核电集团原则上每5年评估所控股核电厂退役费用准备情况，并据评估结果动态调整提取率。",
+   "quote": "原则上每 5 年对所控股核电厂退役费用准备情况进行评估，根据评估结果动态调整提取率",
+   "locator": "第十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "办法自2026年7月1日起施行，有效期5年，适用于核电厂退役准备工作。",
+   "quote": "本办法自 2026 年 7 月 1 日起施行，有效期 5 年",
+   "locator": "第十八条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "对电力供需平衡测算影响有限：退役准备不改变在运机组的出力和可用容量。可在长期电源规划中把退役费用计入核电成本参数，核对各机组商运年份以确定提取起点。",
+ "locator": "第十三条、第十八条",
+ "keyTerms": [
+  "10%",
+  "5年",
+  "2026年7月1日"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "reviewNote": "附件为PDF，正文仅含办法条文，未包含附件其他内容；发文日期与文号日期不一致（通知落款2026年4月23日，平台标注2026-05-19），需回原文核对。第十三条“竣工决算建成价”的计提基数口径需核对原文表述。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

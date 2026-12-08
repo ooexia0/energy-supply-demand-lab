@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-6eab8600e55cad0c",
+ "title": "《油气管网设施公平开放监管办法》 2025年第33号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202510/t20251015_1400985.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:55+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4213,
+  "completion_tokens": 444,
+  "total_tokens": 4657,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2677
+ },
+ "sourceChars": 4422,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "办法自2025年11月1日起施行，适用于境内及所辖海域油气管网设施公平开放监管，城镇燃气设施不适用。",
+   "quote": "本办法自 2025 年 11 月 1 日起施行。",
+   "locator": "第三十七条",
+   "quoteFound": true
+  },
+  {
+   "text": "用户范围含燃油（燃气）发电企业；运营企业须公开剩余能力，具备服务能力时不得拒绝符合条件用户。",
+   "quote": "包括原油、成品油（含煤制油、生物质油等）、天然气（含煤制天然气、煤层气、页岩气、致密砂岩气、生物质气等）生产企业、城镇燃气企业、油气零售企业、燃油（燃气）发电企业",
+   "locator": "第三十五条第二项",
+   "quoteFound": true
+  },
+  {
+   "text": "对承担国家或区域重大应急保供责任的油气资源、2014年底前签订并经国家确定的长贸气合同资源，简化受理流程，提供便捷稳定输送。",
+   "quote": "对由政府部门明确需承担国家或区域重大应急保供责任的油气资源、属于 2014 年底前签订且经国家确定的长贸气合同项下的进口天然气、列入国家规划的煤制天然气和煤制油等油气资源，油气管网设施运营企业应当简化受理流程，提供便捷稳定输送服务。",
+   "locator": "第十六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "气电保供测算中，把发电企业可申请的管输容量、储气库库容和LNG接收站窗口期作为可用气量的约束条件，核对已签合同与实际提取量；对应急保供资源和长贸气合同资源单列，测算简化受理后气电顶峰可用气量的增量。",
+ "locator": "第十六、三十五条",
+ "keyTerms": [
+  "2025年11月1日",
+  "燃油（燃气）发电企业",
+  "应急保供"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "第十六条对应急保供资源、长贸气合同资源的表述需回原文核对适用条件；第三十五条用户定义中发电企业是否涵盖所有类型需核对。原文附件PDF未提供，条款以文本为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

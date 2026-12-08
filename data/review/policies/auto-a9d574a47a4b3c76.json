@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-a9d574a47a4b3c76",
+ "title": "关于建立全国统一电力市场评价制度的通知(发改办体改〔2025〕1032号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251217_1402475.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:50+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3426,
+  "completion_tokens": 461,
+  "total_tokens": 3887,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1890
+ },
+ "sourceChars": 2982,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "自2026年起组织开展全国统一电力市场评价，制定市场评价标准；鼓励各地按需开展评价，鼓励市场运营机构开展量化评价。",
+   "quote": "自2026年起组织开展全国统一电力市场评价，制定市场评价标准。",
+   "locator": "三、评价方法（四）",
+   "quoteFound": true
+  },
+  {
+   "text": "评价围绕市场运营效果、市场作用发挥、经营主体可持续发展、市场竞争充分度四方面，其中安全效益考察电能量市场顶峰保供激励、辅助服务调节潜力和容量电价引导作用。",
+   "quote": "电能量市场对各类电源的顶峰保供激励作用，辅助服务市场挖掘发用两侧调节潜力，对电网安全稳定运行作用；容量电价对支撑性电源、调节性资源的投资进行合理引导。",
+   "locator": "二、评价内容（二）第7项",
+   "quoteFound": true
+  },
+  {
+   "text": "评价要求跨省跨区交易频率和规模持续增长、跨经营区交易常态化开市，并监测市场集中度指数与供需平衡、价格波动风险阈值。",
+   "quote": "跨省跨区电力交易频率、交易规模持续增长，增强电网整体运行效率。跨经营区交易常态化开市",
+   "locator": "二、评价内容（二）第6项、（四）第14项",
+   "quoteFound": true
+  }
+ ],
+ "impact": "评价指标体系和标准另行制定，暂不改变现有测算参数。可先按四方面梳理数据缺口：顶峰保供激励、辅助服务调节能力、容量电价覆盖、跨省跨区交易规模与集中度，为2026年评价报送预留口径。",
+ "locator": "二、评价内容；三、评价方法（一）（四）",
+ "keyTerms": [
+  "2026年",
+  "跨省跨区交易",
+  "市场集中度"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "原文落款日期为2025年12月2日，与标题所列2025-12-17不一致，需核对；发文机关标题写“国家发展改革委办公厅国家能源局综合司”，与“发文机关待复核”对应。第7项安全效益、第14项集中度阈值的转述需回原文逐句核对；指标体系尚未出台，影响部分为推断性提示。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

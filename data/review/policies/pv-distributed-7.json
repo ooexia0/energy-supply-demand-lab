@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "pv-distributed-7",
+ "title": "分布式光伏发电开发建设管理办法",
+ "url": "https://www.nea.gov.cn/20250123/112c5b199c5f45dd8e7ac93c9f5e4eaf/c.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:05+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 6258,
+  "completion_tokens": 436,
+  "total_tokens": 6694,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4722
+ },
+ "sourceChars": 8425,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "分布式光伏分四类：自然人户用、非自然人户用、一般工商业、大型工商业，按并网电压和装机容量划分，大型工商业为35千伏不超20兆瓦或110千伏（66千伏）不超50兆瓦。",
+   "quote": "与公共电网连接点电压等级为 35 千伏、总装机容量原则上不超过 20 兆瓦或者与公共电网连接点电压等级为 110 千伏（66 千伏）、总装机容量原则上不超过 50 兆瓦",
+   "locator": "第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "上网模式按类型限定：一般工商业只能全部自发自用或自发自用余电上网，余电上网的年自发自用比例由省级确定；大型工商业原则上全部自发自用，仅现货市场连续运行地区可余电上网参与现货。",
+   "quote": "大型工商业分布式光伏原则上选择全部自发自用模式；在电力现货市场连续运行地区，大型工商业分布式光伏可采用自发自用余电上网模式参与现货市场",
+   "locator": "第五条",
+   "quoteFound": true
+  },
+  {
+   "text": "配电网可开放容量按季度发布和预警；已备案且具备建设条件但无容量时，省级能源主管部门组织制定解决方案。新建项目须实现“可观、可测、可调、可控”。",
+   "quote": "建立配电网可开放容量按季度发布和预警机制",
+   "locator": "第二十三条、第二十九条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按四类项目分别统计装机与上网模式，测算余电上网电量时须扣除省级确定的自发自用比例。增加可开放容量不足导致项目延期并网的情景，并核对季度可开放容量数据。",
+ "locator": "第四、五、二十三、二十九、四十三条",
+ "keyTerms": [
+  "自发自用余电上网",
+  "可开放容量",
+  "20兆瓦"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "重点核对第四条四类项目的电压与容量界限、第五条各类型可选上网模式，以及第四十三条新老项目衔接（2025年5月1日前并网按原政策）。原文完整，未见截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

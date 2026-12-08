@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-754c967db4b2de59",
+ "title": "关于促进电网高质量发展的指导意见(发改能源〔2025〕1710号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251231_1402949.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:49+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4742,
+  "completion_tokens": 430,
+  "total_tokens": 5172,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3206
+ },
+ "sourceChars": 5184,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2030年，“西电东送”规模超过4.2亿千瓦，新增省间电力互济能力4000万千瓦左右，支撑新能源发电量占比30%左右。",
+   "quote": "“西电东送”规模超过4.2亿千瓦，新增省间电力互济能力4000万千瓦左右，支撑新能源发电量占比达到30%左右",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "到2030年，接纳分布式新能源能力达到9亿千瓦，支撑充电基础设施超过4000万台，智能微电网作为有益补充。",
+   "quote": "接纳分布式新能源能力达到9亿千瓦，支撑充电基础设施超过4000万台",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "对以输送清洁能源电量或联网功能为主的工程，探索实行两部制或单一容量制电价；新能源就近消纳等新业态实行单一容量制电价。",
+   "quote": "对以输送清洁能源电量或联网功能为主的工程，探索实行两部制或单一容量制电价；对新能源就近消纳等新业态，实行单一容量制电价。",
+   "locator": "第二十三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "省间互济测算按2030年新增4000万千瓦分档设置情景，核对通道与送受端出力；分布式接纳按9亿千瓦校核配电网承载力；输配电价改容量制后，跨省送电成本参数需重算。",
+ "locator": "第一部分；第二十三条",
+ "keyTerms": [
+  "4.2亿千瓦",
+  "4000万千瓦",
+  "9亿千瓦"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "发文日期正文为2025年12月26日，与标注的2025-12-31不一致，需核对；发文机关标注“待复核”，原文署国家发展改革委、国家能源局。4.2亿千瓦、4000万千瓦、9亿千瓦、30%等目标均为2030年口径，转述时须保留年份。第二十三条电价规则为“探索实行”，不宜写成已定。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

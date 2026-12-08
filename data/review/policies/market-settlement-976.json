@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "market-settlement-976",
+ "title": "电力市场计量结算基本规则",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202508/t20250806_1399686.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:57+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 6326,
+  "completion_tokens": 384,
+  "total_tokens": 6710,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4790
+ },
+ "sourceChars": 7935,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "结算原则上按自然月开展；现货连续运行地区采用“日清月结”，月度结算结果为日清分累计值叠加按月结算科目。",
+   "quote": "原则上采用“日清月结”的结算模式，按日对已执行的成交结果进行量价清分",
+   "locator": "第九条",
+   "quoteFound": true
+  },
+  {
+   "text": "现货地区电网企业和调度机构每日提供前1日跨省跨区通道和发电企业计量数据；用户侧按日提供前1日分时电量。",
+   "quote": "现货市场运行地区，电网企业、电力调度机构应每日提供前 1 日跨省跨区输电通道和发电企业的计量数据。",
+   "locator": "第二十五条",
+   "quoteFound": true
+  },
+  {
+   "text": "规则自2025年10月1日起施行，有效期五年；虚拟电厂（聚合商）、新型储能等新型经营主体按本规则执行，以市场经营主体为单元结算。",
+   "quote": "本规则自 2025 年 10 月 1 日起施行。",
+   "locator": "第五十四条、第六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按日清分口径调整月度电量与电费测算，把跨省跨区通道和用户侧分时数据纳入日度核对。追退补追溯期按不超过12个月设置结算调整情景，新型储能、虚拟电厂单独列示结算单元。",
+ "locator": "第六条、第九条、第二十五条、第四十八条、第五十四条",
+ "keyTerms": [
+  "日清月结",
+  "2025年10月1日"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "第九条“日清月结”适用范围限于现货连续运行地区，转述已注明；第二十五条区分现货与非现货的报送时限，需回原文核对两类地区口径。原文附件PDF未展开，条款序号以正文为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

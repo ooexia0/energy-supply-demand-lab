@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "id": "coal-upgrade-363",
+ "title": "新一代煤电升级专项行动实施方案（2025—2027年）",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202504/t20250414_1397185.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:03+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5268,
+  "completion_tokens": 522,
+  "total_tokens": 5790,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3732
+ },
+ "sourceChars": 5815,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "现役机组最小发电出力达到25%—40%额定负荷，新建燃用烟煤的煤粉炉机组纯凝工况力争达到25%或更低，新一代煤电试点示范机组达到20%额定负荷以下。",
+   "quote": "现役机组最小发电出力达到 25%—40%额定负荷。新建燃用烟煤的煤粉炉机组在纯凝工况下力争达到 25%或更低",
+   "locator": "第二部分（一）深度调峰技术要求",
+   "quoteFound": true
+  },
+  {
+   "text": "现役机组负荷变化速率达到0.8%—2.5%额定功率/分钟；新建烟煤煤粉炉机组50%及以上、30%—50%负荷力争分别达到2.2%、1%；试点示范机组分别达到4%、2%。",
+   "quote": "新建燃用烟煤的煤粉炉机组 50%及以上、30%—50%负荷力争分别达到 2.2%、1%额定功率/分钟",
+   "locator": "第二部分（二）负荷变化速率技术要求",
+   "quoteFound": true
+  },
+  {
+   "text": "保供期申报出力达标率：现役、新建机组不低于98%，试点示范机组不低于99%；保供期非计划停运次数均不高于0.3次/台年。",
+   "quote": "现役机组、新建机组保供期申报出力达标率不低于 98%，保供期非计划停运次数不高于 0.3 次/台年。",
+   "locator": "第二部分（五）安全可靠技术要求",
+   "quoteFound": true
+  }
+ ],
+ "impact": "保供测算把煤电机组最小出力从常规水平下调至25%—40%，试点示范按20%设置情景；按负荷变化速率重算爬坡能力与调节缺口；用98%、99%出力达标率和0.3次/台年非计划停运折算保供期可用容量，并核对分省工作方案中的改造规模与投运时序。",
+ "locator": "第二部分（一）（二）（五）；第三部分（八）",
+ "keyTerms": [
+  "25%—40%额定负荷"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "附件技术指标体系为PDF转换后的表格，数字与正文存在交叉，现役机组分煤种、炉型的最小出力和负荷变化速率具体分档需回原文附件表格核对；试点示范机组20%出力、4%/2%速率以正文为准。原文附件表格排版错乱，部分单元格对应关系不确定。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

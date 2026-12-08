@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-99ee9614206da6e9",
+ "title": "关于印发中小型三相异步电动机、电力变压器、通风机、平板电视、机顶盒五类产品能源效率标识实施规则(修订版)的通知(发改环资规〔2021〕679号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202105/t20210522_1280548.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:27+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 10647,
+  "completion_tokens": 547,
+  "total_tokens": 11194,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 9111
+ },
+ "sourceChars": 25910,
+ "truncated": true,
+ "highlights": [
+  {
+   "text": "电动机、电力变压器、通风机三类产品的能效标识实施规则自2021年6月1日起实施，2021年6月1日前出厂或8月1日前进口的产品可延至2022年6月1日前加施新标识。",
+   "quote": "自2021年6月1日起实施，2021年6月1日前出厂或8月1日前进口的产品，可延迟至2022年6月1日前按修订后的实施规则加施能效标识。",
+   "locator": "通知正文第二段",
+   "quoteFound": true
+  },
+  {
+   "text": "电力变压器标识适用范围为10 kV、30～2500 kVA油浸及干式配电变压器，以及35～500 kV、3150 kVA及以上三相油浸式电力变压器；充气式和高阻抗变压器不适用。",
+   "quote": "适用于额定频率为 50 Hz、三相 10 kV 电压等级、无励磁调压、额定容量 30 kVA～2 500 kVA 的油浸式配电变压器和额定容量 30 kVA～2 500 kVA 的干式配电变压器",
+   "locator": "附件电力变压器规则1.2",
+   "quoteFound": true
+  },
+  {
+   "text": "变压器标识须标注空载损耗、负载损耗和铁心材质，能效等级与损耗值依据GB 20052-2020确定，出厂或进口的每一台均须加施标识。",
+   "quote": "能效等级、空载损耗和负载损耗等产品能效性能相关参数应依据 GB 20052 的现行有效版本和检测报告确定。",
+   "locator": "附件电力变压器规则4.3、5.1",
+   "quoteFound": true
+  }
+ ],
+ "impact": "对供需平衡测算影响有限：规则约束的是用电设备制造端标识，不改变负荷总量和出力。做电网损耗或业扩报装研究时，可核对新增配电变压器是否按GB 20052-2020标注损耗值，据此修正配网线损率假设。",
+ "locator": "通知正文第二段；附件电力变压器规则1.2、4.3",
+ "keyTerms": [
+  "2021年6月1日",
+  "GB 20052-2020",
+  "空载损耗"
+ ],
+ "relevance": "low",
+ "confidence": "medium",
+ "reviewNote": "发文机关原文标题下标注为“发文机关待复核”，正文落款为国家发展改革委、市场监管总局，请核对。原文附件后半部分（通风机规则第4节之后、平板电视和机顶盒规则）被截断，涉及这两类产品的实施细节未纳入。变压器适用范围转述中的容量和电压等级请对照附件1.2原文核对。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

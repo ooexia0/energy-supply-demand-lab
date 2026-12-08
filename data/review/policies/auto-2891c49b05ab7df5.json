@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-2891c49b05ab7df5",
+ "title": "《水电站大坝运行安全监督管理规定》 2026第47号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202609/t20260928_1407859.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:42+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4658,
+  "completion_tokens": 396,
+  "total_tokens": 5054,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3122
+ },
+ "sourceChars": 5063,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "适用于以发电为主、总装机5万千瓦及以上的大中型水电站大坝；电力企业承担运行安全主体责任，须建立风险分级管控和隐患排查治理机制。",
+   "quote": "本规定适用于以发电为主且总装机容量五万千瓦及以上的大、中型水电站大坝",
+   "locator": "第三条、第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "水库调度和发电运行须以坝体及流域安全为前提，电调服从水调；汛期水库运用服从防汛指挥机构调度，发生影响正常泄洪的情况须及时处置并报大坝中心。",
+   "quote": "遵循电调服从水调、区域服从流域、局部服从全局的原则",
+   "locator": "第十一条",
+   "quoteFound": true
+  },
+  {
+   "text": "大坝安全等级分正常坝、病坝、险坝；评定为险坝后须立即降低运行水位直至放空水库，病坝治理中情况恶化也须降低水位。",
+   "quote": "大坝评定为险坝后，电力企业应当立即降低水库运行水位，直至放空水库。",
+   "locator": "第二十一条、第二十四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "把水电站按大坝安全等级分类，险坝、病坝机组的可调出力和发电量按降水位或放空水库的情景扣减。汛期测算增加“电调服从水调”约束，核对汛期调度运用计划下的出力上限。",
+ "locator": "第十一条、第二十一条、第二十四条",
+ "keyTerms": [
+  "5万千瓦",
+  "电调服从水调",
+  "险坝"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "请复核第十一条“电调服从水调”的转述是否完整，原文还要求执行水资源调度方案和年度调度计划；第二十四条病坝降水位的条件为“情况恶化或者发生重大险情”，转述已作限定。原文附件为PDF，正文条款完整，未见截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

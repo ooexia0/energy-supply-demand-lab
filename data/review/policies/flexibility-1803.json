@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "flexibility-1803",
+ "title": "电力系统调节能力优化专项行动实施方案（2025—2027年）",
+ "url": "https://www.nea.gov.cn/20250106/6a9d8a6e621d495db0ca2ba14196f00f/c.html",
+ "category": "flex",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:06+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 5430,
+  "completion_tokens": 451,
+  "total_tokens": 5881,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3894
+ },
+ "sourceChars": 6379,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2027年，支撑2025—2027年年均新增2亿千瓦以上新能源合理消纳，全国新能源利用率不低于90%。",
+   "quote": "支撑 2025—2027 年年均新增 2 亿千瓦以上新能源的合理消纳利用，全国新能源利用率不低于 90%。",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "各省调节能力建设方案须于2025年6月底前报送国家发展改革委、国家能源局，此后每年年初报送年度进展和滚动修编情况。",
+   "quote": "于 2025 年 6 月底前报送国家发展改革委、国家能源局，并于每年年初结合“十五五”能源电力规划相关工作，报送年度实施进展、滚动修编等情况",
+   "locator": "第二部分",
+   "quoteFound": true
+  },
+  {
+   "text": "2027年存量煤电机组“应改尽改”，探索深度调峰使最小技术出力达到新一代煤电升级指标；现货连续运行地区建立市场化容量补偿机制。",
+   "quote": "按照 2027 年实现存量煤电机组“应改尽改”原则制定灵活性改造推进方案",
+   "locator": "第二部分第（三）项、第四部分第（十七）项",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按附表口径重算调节能力：煤电、气电分供热期与非供热期取最大与最小技术出力之差，抽蓄和新型储能按规模乘2折算。新能源利用率按不低于90%设约束情景，核对本省方案报送时间和存量煤电改造进度。",
+ "locator": "第一部分；第二部分第（三）项；第四部分第（十七）项；附件编制大纲及附表",
+ "keyTerms": [
+  "2亿千瓦",
+  "90%",
+  "应改尽改"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "请核对：附表注7、注8“抽水蓄能调节能力=规模×2”“新型储能调节能力=规模×2”的表述是否与原文一致；容量补偿机制仅适用于现货连续运行地区，转述时不要扩大适用范围。原文附件为PDF，正文中未见其完整内容，仅依据通知正文所附大纲和附表整理。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "green-certificates-1044",
+ "title": "关于做好可再生能源绿色电力证书全覆盖工作促进可再生能源电力消费的通知",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202308/t20230803_1359092_ext.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:20+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3581,
+  "completion_tokens": 447,
+  "total_tokens": 4028,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2045
+ },
+ "sourceChars": 3063,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "绿证核发范围覆盖全国风电、太阳能、常规水电、生物质、地热、海洋能等已建档立卡项目的全部电量，1个绿证对应1000千瓦时。",
+   "quote": "对全国风电（含分散式风电和海上风电）、太阳能发电（含分布式光伏发电和光热发电）、常规水电、生物质发电、地热能发电、海洋能发电等已建档立卡的可再生能源发电项目所生产的全部电量核发绿证",
+   "locator": "第三条第五项",
+   "quoteFound": true
+  },
+  {
+   "text": "存量常规水电暂不核发可交易绿证，绿证随电量无偿划转；2023年1月1日起新投产的完全市场化常规水电项目核发可交易绿证。",
+   "quote": "对存量常规水电项目，暂不核发可交易绿证，相应的绿证随电量直接无偿划转。对2023年1月1日（含）以后新投产的完全市场化常规水电项目，核发可交易绿证。",
+   "locator": "第三条第五项",
+   "quoteFound": true
+  },
+  {
+   "text": "现阶段可交易绿证仅可交易一次，通过中国绿证交易平台及北京、广州电力交易中心交易，方式为双边协商、挂牌、集中竞价。",
+   "quote": "现阶段可交易绿证仅可交易一次。",
+   "locator": "第四条第六项",
+   "quoteFound": true
+  }
+ ],
+ "impact": "绿证与物理电量分开计价，绿电交易测算需把电量价格和绿证价格分列。按项目类型区分可交易与不可交易绿证，核对常规水电存量与2023年后新投产项目的口径，评估绿证收益对新能源项目收益和出力决策的影响有限。",
+ "locator": "第三条第五项、第四条第六至八项、第五条第九项",
+ "keyTerms": [
+  "1000千瓦时",
+  "可交易绿证",
+  "仅可交易一次"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "请核对第三条第五项中存量常规水电与2023年新投产项目的区分表述，以及第四条第六项“仅可交易一次”是否确为现阶段限定；原文完整，无截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

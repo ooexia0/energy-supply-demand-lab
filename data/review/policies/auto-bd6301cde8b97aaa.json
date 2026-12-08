@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-bd6301cde8b97aaa",
+ "title": "关于加快推动新型储能发展的指导意见(发改能源规〔2021〕1051号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202107/t20210723_1291321.html",
+ "category": "flex",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:24+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3986,
+  "completion_tokens": 372,
+  "total_tokens": 4358,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2450
+ },
+ "sourceChars": 3992,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "到2025年，新型储能装机规模达3000万千瓦以上，实现从商业化初期向规模化发展转变。",
+   "quote": "装机规模达3000万千瓦以上",
+   "locator": "第一部分（三）主要目标",
+   "quoteFound": true
+  },
+  {
+   "text": "建立电网侧独立储能电站容量电价机制，推动储能电站参与电力市场；探索将电网替代性储能设施成本收益纳入输配电价回收。",
+   "quote": "建立电网侧独立储能电站容量电价机制，逐步推动储能电站参与电力市场",
+   "locator": "第四部分（十）健全新型储能价格机制",
+   "quoteFound": true
+  },
+  {
+   "text": "明确新型储能独立市场主体地位，可同时参与中长期交易、现货和辅助服务市场；对配套或共享储能的新能源项目，在竞争性配置、并网时序、保障利用小时数等方面给予倾斜。",
+   "quote": "加快推动储能进入并允许同时参与各类电力市场",
+   "locator": "第四部分（九）（十一）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按2025年3000万千瓦装机目标折算各省可用功率和电量，削峰测算需区分电源侧、电网侧、用户侧储能的可调用容量。电网侧容量电价落地后，独立储能报价假设需重设；新能源配储项目按倾斜条款核对保障利用小时数。",
+ "locator": "第一部分（三）；第四部分（九）（十）（十一）",
+ "keyTerms": [
+  "3000万千瓦",
+  "容量电价",
+  "独立市场主体"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "发文机关原文仅列国家发展改革委、国家能源局，平台标注“待复核”需确认；3000万千瓦为2025年目标，测算时注意与后续规划口径的差异；（九）（十一）为转述合并，需回原文核对倾斜条款的具体范围。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

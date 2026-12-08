@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-bb026ce50c3fad6a",
+ "title": "关于印发《“十四五”现代能源体系规划》的通知(发改能源〔2022〕210号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/202203/t20220322_1320016.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:23+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 8726,
+  "completion_tokens": 401,
+  "total_tokens": 9127,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 7190
+ },
+ "sourceChars": 26188,
+ "truncated": true,
+ "highlights": [
+  {
+   "text": "到2025年，发电装机总容量约30亿千瓦，非化石能源发电量比重39%左右，电能占终端用能比重30%左右。",
+   "quote": "发电装机总容量达到约 30 亿千瓦",
+   "locator": "第二章第五条发展目标",
+   "quoteFound": true
+  },
+  {
+   "text": "到2025年，灵活调节电源占比24%左右，电力需求侧响应能力达最大负荷的3%～5%，华东、华中、南方达5%左右。",
+   "quote": "灵活调节电源占比达到 24%左右，电力需求侧响应能力达到最大用电负荷的 3%～5%",
+   "locator": "第二章第五条；第四章第十条",
+   "quoteFound": true
+  },
+  {
+   "text": "到2025年，煤电灵活性改造累计超2亿千瓦，抽水蓄能装机6200万千瓦以上、在建约6000万千瓦；淘汰煤电3000万千瓦。",
+   "quote": "煤电机组灵活性改造规模累计超过 2 亿千瓦，抽水蓄能装机容量达到 6200 万千瓦以上",
+   "locator": "第四章第十条、第十一条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按2025年装机约30亿千瓦、非化石电量39%校准电源结构假设；把灵活调节电源24%、需求响应3%～5%作为平衡参数，分省设置响应能力上下限情景；煤电按改造2亿千瓦、淘汰3000万千瓦调整可用容量。",
+ "locator": "第二章第五条；第四章第十条、第十一条",
+ "keyTerms": [
+  "30亿千瓦",
+  "39%",
+  "3%～5%"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "原文附件在第十一条后截断，第五章及以后条款未见，涉及市场、价格和区域布局的内容无法核对。装机、电量比重、调节能力等目标需回原文核对是否为约束性或预期性指标；华东、华中、南方5%的表述请核对原文范围。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

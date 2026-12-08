@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "market-operation-20",
+ "title": "电力市场运行基本规则",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202405/t20240510_1377245_ext.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:15+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3811,
+  "completion_tokens": 390,
+  "total_tokens": 4201,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2275
+ },
+ "sourceChars": 3820,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "规则自2024年7月1日起施行，同时废止2005年发布的《电力市场运营基本规则》。",
+   "quote": "本规则自 2024 年 7 月 1 日起施行，2005 年 10 月 13 日发布的《电力市场运营基本规则》（原国家电力监管委员会令第 10 号）同时废止。",
+   "locator": "第四十五条",
+   "quoteFound": true
+  },
+  {
+   "text": "交易类型包括电能量、辅助服务和容量交易；容量交易标的为机组、储能等可靠支撑最大负荷的出力能力。",
+   "quote": "容量交易的标的是在未来一定时期内，由发电机组、储能等提供的能够可靠支撑最大负荷的出力能力。",
+   "locator": "第十条、第十三条",
+   "quoteFound": true
+  },
+  {
+   "text": "经营主体含储能企业、虚拟电厂、负荷聚合商；实行注册制，进入或退出市场须办理注册手续。",
+   "quote": "经营主体包括参与电力市场交易的发电企业、售电企业、电力用户和新型经营主体（含储能企业、虚拟电厂、负荷聚合商等）",
+   "locator": "第四条、第五条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "容量充裕度测算可把容量交易标的纳入可用容量口径，储能、虚拟电厂、负荷聚合商按注册主体计入可调节资源。核对本地注册主体清单和容量补偿、容量市场安排，评估对最大负荷支撑能力的影响。",
+ "locator": "第四条、第五条、第十条、第十三条",
+ "keyTerms": [
+  "容量交易",
+  "2024年7月1日"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "附件PDF未提供，正文为规则全文，未见截断。请复核容量交易条款的转述是否超出原文：原文只写标的和探索方向，未规定交易规模或价格。第四条经营主体范围与第五条注册制的合并转述需核对。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

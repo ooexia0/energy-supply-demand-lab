@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-5ad553b6b33fe02e",
+ "title": "关于推进电力源网荷储一体化和多能互补发展的指导意见(发改能源规〔2021〕280号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202103/t20210305_1269046.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:27+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4320,
+  "completion_tokens": 385,
+  "total_tokens": 4705,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2784
+ },
+ "sourceChars": 4404,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "外送输电通道可再生能源电量比例原则上不低于50%，优先规划建设比例更高的通道。",
+   "quote": "外送输电通道可再生能源电量比例原则上不低于50%，优先规划建设比例更高的通道",
+   "locator": "第四部分（三）风光火（储）一体化",
+   "quoteFound": true
+  },
+  {
+   "text": "文件自印发之日起施行，有效期5年。",
+   "quote": "本指导意见由国家发展改革委、国家能源局负责解释，自印发之日起施行，有效期5年。",
+   "locator": "文末施行条款",
+   "quoteFound": true
+  },
+  {
+   "text": "增量风光火（储）一体化严控新增煤电需求，优先利用近区现役及已纳入国家电力发展规划的煤电项目。",
+   "quote": "充分利用近区现役及已纳入国家电力发展规划煤电项目，严控新增煤电需求",
+   "locator": "第四部分（三）风光火（储）一体化",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算跨省区外送通道时，按可再生能源电量占比不低于50%折算送端可送出清洁电量，并核对通道送电曲线。新增煤电按严控处理，存量煤电按灵活性改造后的调节能力计入平衡。文件未给出具体规模数字，量化影响有限。",
+ "locator": "第四部分（三）；文末施行条款",
+ "keyTerms": [
+  "50%",
+  "有效期5年",
+  "严控新增煤电"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "请核对：1）“可再生能源电量比例不低于50%”是否仅适用于增量基地化开发外送项目，原文该句位于风光火（储）一体化段落内；2）施行日期原文落款为2021年2月25日，正文标注日期为2021-03-05，需确认以哪个为准；3）文件未给出装机或消纳量化目标，影响测算的参数有限。原文完整，未被截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

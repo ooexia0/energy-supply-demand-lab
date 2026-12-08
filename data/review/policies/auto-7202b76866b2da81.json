@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-7202b76866b2da81",
+ "title": "《电力企业信息报送规定》 2024年第13号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202403/t20240315_1364964.html",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:15+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3437,
+  "completion_tokens": 431,
+  "total_tokens": 3868,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1901
+ },
+ "sourceChars": 2994,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "规定自2024年4月1日起施行，同时废止2005年原规定。适用于电力企业、电力调度机构、电力交易机构向国家发展改革委、国家能源局及其派出机构、省级政府主管部门报送信息。",
+   "quote": "本规定自 2024 年 4 月 1 日起施行。原 2005 年 11 月 30 日发布的《电力企业信息报送规定》（原国家电力监管委员会令第 13 号）同时废止。",
+   "locator": "第三十一条",
+   "quoteFound": true
+  },
+  {
+   "text": "调度机构须报送电力系统运行情况、电力供需形势情况，以及电力现货市场、电力辅助服务市场运行情况（含跨区跨省交易）。",
+   "quote": "电力调度机构应当报送下列信息：（一）电力系统运行情况；（二）电力供需形势情况",
+   "locator": "第八条",
+   "quoteFound": true
+  },
+  {
+   "text": "报送频次分日报、周报或旬报、月报、季报、年报快报、年报六类，月报次月8日前、季报次季第12日前、年报次年3月20日前报出。",
+   "quote": "（三）月报应当在下一月的 8 日前报出；（四）季报应当在下一季度的第 12 日前报出",
+   "locator": "第十九条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "本规定只涉及信息报送，不改变供需测算参数。可据此核对供需形势、燃料库存、跨区跨省交易等数据的报送口径与时限，把月报、季报时点作为数据更新节点；对保供测算本身影响有限。",
+ "locator": "第五、六、八、九、十九条",
+ "keyTerms": [
+  "2024年4月1日",
+  "电力供需形势",
+  "月报次月8日前"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "reviewNote": "核对第八条调度机构报送事项是否完整覆盖供需形势；第十九条各期限的报出时点需逐项回原文确认。原文附件PDF未给出，仅依据正文条文整理。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

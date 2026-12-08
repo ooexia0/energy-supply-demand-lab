@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-514c1b32c9f675ce",
+ "title": "关于2024年可再生能源电力消纳责任权重及有关事项的通知(发改办能源〔2024〕598号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202408/t20240802_1392176.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:12+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4047,
+  "completion_tokens": 438,
+  "total_tokens": 4485,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 2511
+ },
+ "sourceChars": 3612,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "2024年各省可再生能源电力消纳责任权重为约束性指标，按此考核评估；2025年权重为预期性指标，各省据此开展项目储备。",
+   "quote": "2024年可再生能源电力消纳责任权重为约束性指标，按此对各省（自治区、直辖市）进行考核评估；2025年权重为预期性指标",
+   "locator": "通知第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "新设电解铝行业绿色电力消费比例目标，以绿证核算，2024年只监测不考核；消纳责任权重按实际消纳物理量核算，未完成的按年转移至下一年。",
+   "quote": "电解铝行业企业绿色电力消费比例完成情况以绿证核算，2024年只监测不考核",
+   "locator": "通知第二、三条",
+   "quoteFound": true
+  },
+  {
+   "text": "各省按非水电消纳责任权重安排风电、光伏保障性并网规模；西电东送和跨省跨区通道可再生能源电量占比2024年原则上不低于2023年实际执行情况。",
+   "quote": "严格落实西电东送和跨省跨区输电通道可再生能源电量占比要求，2024年的占比原则上不低于2023年实际执行情况",
+   "locator": "通知第四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "按各省总量与非水电权重分别测算，非水电权重直接约束本地风光保障性并网规模；跨省通道按不低于上年占比核对送电结构。电解铝绿电比例2024年只监测，暂不计入考核缺口，可单列情景。",
+ "locator": "通知第一至四条；附件1、2、3",
+ "keyTerms": [
+  "消纳责任权重",
+  "非水电消纳责任权重"
+ ],
+ "relevance": "high",
+ "confidence": "medium",
+ "reviewNote": "附件1、2、3的表格在原文中排版错乱，省份与数值的对应关系需回原PDF核对，尤其附件3电解铝比例与附件1数值高度接近，疑为排版串行；2024年权重与2025年预期值的对应关系也需逐省核对。正文条款转述较有把握。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

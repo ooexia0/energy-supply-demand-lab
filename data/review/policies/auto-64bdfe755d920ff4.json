@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-64bdfe755d920ff4",
+ "title": "关于印发输配电定价成本监审办法、省级电网输配电价定价办法、区域电网输电价格定价办法和跨省跨区专项工程输电价格定价办法的通知(发改价格规〔2025〕1490号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202511/t20251127_1401964.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:52+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 9762,
+  "completion_tokens": 444,
+  "total_tokens": 10206,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 8226
+ },
+ "sourceChars": 18927,
+ "truncated": true,
+ "highlights": [
+  {
+   "text": "输配电定价成本只含折旧费和运行维护费。抽水蓄能、新型储能电站和电网所属电厂的成本费用不得计入。",
+   "quote": "抽水蓄能电站、新型储能电站、电网所属电厂的成本费用",
+   "locator": "附件《输配电定价成本监审办法》第十条第（二）项",
+   "quoteFound": true
+  },
+  {
+   "text": "新增材料费、修理费两项合计原则上不超过同期新增输配电固定资产原值的2.5%；超过须证明合理性。",
+   "quote": "原则上不得超过本监审期间核定的新增输配电固定资产和使用权资产原值的 2.5%",
+   "locator": "附件《输配电定价成本监审办法》第十六条",
+   "quoteFound": true
+  },
+  {
+   "text": "省级电网准许收入按“准许成本加合理收益”核定，监管周期三年，办法自2026年1月1日起实施。",
+   "quote": "本办法自 2026 年 1 月 1 日起实施，有效期为 10 年。",
+   "locator": "附件《省级电网输配电价定价办法》第二十七条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "输配电价不直接改变电量平衡，但影响跨省送电和抽蓄、储能成本回收的测算口径。研究人员应把抽蓄、新型储能从输配电价回收成本中剔除，另按其他价格机制核算；核对跨省专项工程输电价与省级输配电价的边界，避免重复计入。",
+ "locator": "附件《输配电定价成本监审办法》第十条、第十六条；《省级电网输配电价定价办法》第二十七条",
+ "keyTerms": [
+  "2.5%",
+  "2026年1月1日",
+  "抽水蓄能、新型储能"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "原文在《区域电网输电价格定价办法》第十二条后截断，跨省跨区专项工程定价办法全文缺失，相关条款无法核对。请复核：第十条第（二）项不得计入成本的表述是否完整；第十六条2.5%的适用范围是否仅限新增材料费和修理费；第二十七条施行日期是否确为2026年1月1日。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

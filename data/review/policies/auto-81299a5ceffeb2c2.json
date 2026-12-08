@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-81299a5ceffeb2c2",
+ "title": "《石油天然气基础设施规划建设与运营管理办法》 2025年第35号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202511/t20251113_1401596.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:22:53+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 6517,
+  "completion_tokens": 565,
+  "total_tokens": 7082,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 4981
+ },
+ "sourceChars": 9116,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "办法自2026年1月1日起施行，同时废止2014年第8号令。适用于境内油气基础设施的规划、建设与运营管理，城镇燃气设施、国防军事设施、石油储备设施不适用。",
+   "quote": "本办法自 2026 年 1 月 1 日起实施。《天然气基础设施建设与运营管理办法》（国家发展改革委 2014 年第 8 号令）同时废止。",
+   "locator": "第四十七条",
+   "quoteFound": true
+  },
+  {
+   "text": "供气企业储气能力不低于年供气量5%；干线管道主体企业不低于主要供气企业合计年供气量5%；地方形成不低于本区域5天日均消费量的储气能力；城燃企业不低于年用气量5%。",
+   "quote": "供气企业应形成不低于其年供气量 5%的储气能力。承担国家石油天然气干线管道建设主体责任的企业应形成不低于国内主要供气企业合计年供气量 5%的储气能力。县级以上地方人民政府要建立健全燃气应急储备制度，形成不低于保障本行政区域 5 天日均消费量的储气能力，城镇燃气企业要形成不低于其年用气量 5%的储气能力。",
+   "locator": "第二十六条",
+   "quoteFound": true
+  },
+  {
+   "text": "服务用户须按合同提交年度、月度需求计划及日指定计划；进出资源量日偏差和累计偏差限值按国家规定和合同约定执行，超限且用户不能自主平衡时，运营企业可限制进出资源量。",
+   "quote": "服务用户应当根据国家法规政策及合同约定，按时准确向石油天然气输送管网设施运营企业提交年度、月度等需求计划以及日指定计划。",
+   "locator": "第十七条、第十九条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "气电保供测算按第二十六条核对各省和主要城燃企业储气能力是否达到年用气量5%、地方是否达到5天日均消费量，据此设定冬季高峰可用气量上限。按第十七、十九条把年度、月度和日指定计划作为气量平衡的输入，增加日偏差超限导致供气受限的情景，量化对气电出力的影响。",
+ "locator": "第十七、十九、二十六条",
+ "keyTerms": [
+  "5天日均消费量",
+  "日指定计划"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "第二十六条中“国内主要供气企业合计年供气量5%”的口径需回原文核对，原文未列明主要供气企业范围。第十九条偏差限值的具体数值原文未给出，转述中未填数字，复核时确认是否另有配套规定。附件PDF未提供，条文以文本为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

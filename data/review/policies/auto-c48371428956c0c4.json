@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-c48371428956c0c4",
+ "title": "关于推动车网互动规模化应用试点工作的通知(发改办能源〔2024〕718号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202409/t20240910_1392926.html",
+ "category": "flex",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:10+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4870,
+  "completion_tokens": 455,
+  "total_tokens": 5325,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3334
+ },
+ "sourceChars": 5048,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "试点地区须全面执行充电峰谷分时电价，年度充电电量60%以上集中在低谷时段，其中私人桩充电量80%以上集中在低谷时段。",
+   "quote": "参与试点的地区应全面执行充电峰谷分时电价，力争年度充电电量60%以上集中在低谷时段，其中通过私人桩充电的电量80%以上集中在低谷时段。",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "试点V2G项目放电总功率原则上不低于500千瓦，年度放电量不低于10万千瓦时，西部地区可适当降低。",
+   "quote": "参与试点的V2G项目放电总功率原则上不低于500千瓦，年度放电量不低于10万千瓦时，西部地区可适当降低。",
+   "locator": "第一部分总体要求",
+   "quoteFound": true
+  },
+  {
+   "text": "各省推荐城市不超过1个，长三角、珠三角、京津冀鲁、川渝可放宽至2个；推荐V2G项目不超过5个，换电项目不超过1个；10月31日前报送，最终选取不少于5个城市、不少于50个V2G项目。",
+   "quote": "原则上各省（区、市）推荐的城市不超过1个，长三角、珠三角、京津冀鲁、川渝等条件相对成熟的区域可适当放宽至2个。",
+   "locator": "第三部分组织实施（一）（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在负荷预测中把低谷充电占比作为可调参数，按60%和80%两档设置有序充电情景；V2G按单项目500千瓦、10万千瓦时折算等效削峰容量，并核对2025年底建设目标与本地申报规模。",
+ "locator": "第一部分；第三部分（一）（二）；附件1、2填报说明",
+ "keyTerms": [
+  "60%",
+  "500千瓦",
+  "10万千瓦时"
+ ],
+ "relevance": "medium",
+ "confidence": "medium",
+ "reviewNote": "请回原文核对：低谷时段60%和私人桩80%的表述带“力争”，转述中已保留；500千瓦和10万千瓦时为“原则上”下限，西部可降低。发文机关在原文落款为四部门办公厅，标题中“发文机关待复核”需确认。原文完整，未被截断。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

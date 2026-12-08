@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-23311be03febbcae",
+ "title": "《全额保障性收购可再生能源电量监管办法》 2024年第15号令",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202403/t20240315_1364966.html",
+ "category": "transition",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:16+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 3397,
+  "completion_tokens": 404,
+  "total_tokens": 3801,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 1861
+ },
+ "sourceChars": 3096,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "办法自2024年4月1日起施行，适用于风电、太阳能、生物质能、海洋能、地热能等非水可再生能源发电，水电参照执行。",
+   "quote": "本办法适用于风力发电、太阳能发电、生物质能发电、海洋能发电、地热能发电等非水可再生能源发电。水力发电参照执行。",
+   "locator": "第二条、第二十四条",
+   "quoteFound": true
+  },
+  {
+   "text": "上网电量分为保障性收购电量和市场交易电量：前者由电力市场相关成员按消纳保障机制承担收购义务，后者由售电企业和电力用户共同承担收购责任。",
+   "quote": "保障性收购电量是指按照国家可再生能源消纳保障机制、比重目标等相关规定，应由电力市场相关成员承担收购义务的电量。",
+   "locator": "第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "因发电企业原因、电网安全约束、电网检修、市场报价或不可抗力影响收购的电量，不计入全额保障性收购范围，须记录原因和对应电量。",
+   "quote": "对应电量不计入全额保障性收购范围，电网企业、电力调度机构、电力交易机构应记录具体原因及对应的电量。",
+   "locator": "第六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算可再生能源消纳时，把上网电量拆成保障性收购、市场交易、临时调度和未收购电量四类，未收购电量按第六条列明的原因分类。月度平衡表增加电网检修和报价不成交两种情景，核对每月8日前报送的上月数据。",
+ "locator": "第四、六、十六、十七条",
+ "keyTerms": [
+  "保障性收购电量",
+  "市场交易电量",
+  "2024年4月1日"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "reviewNote": "原文附件PDF未提供，条文以正文为准。第四条保障性收购电量与消纳保障机制的对应关系、第六条不计入范围的具体口径，建议回原文核对；第十六、十七条报送和披露的时点、字段需与原文逐项核对。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}

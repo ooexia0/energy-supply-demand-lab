@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "id": "distribution-59",
+ "title": "配电网高质量发展行动实施方案（2024—2027年）",
+ "url": "https://zfxxgk.nea.gov.cn/2024-08/02/c_1310784260.htm",
+ "category": "planning",
+ "status": "pending",
+ "generatedAt": "2026-12-08T09:23:12+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 4708,
+  "completion_tokens": 378,
+  "total_tokens": 5086,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 3172
+ },
+ "sourceChars": 5181,
+ "truncated": false,
+ "highlights": [
+  {
+   "text": "各省能源主管部门编制本地区配电网发展实施方案，明确目标、任务、项目与资金安排，2024年10月底前报国家能源局，每年年初报上年度进展。",
+   "quote": "于2024年10月底前报送国家能源局，并于每年年初报送上年度实施进展情况。",
+   "locator": "第二部分（二）时间进度安排",
+   "quoteFound": true
+  },
+  {
+   "text": "各省系统开展新能源接网影响分析，评估配电网承载力，建立可开放容量定期发布和预警机制，按季度公布县（市）级不同区域可承载规模。",
+   "quote": "按季度向社会公布县（市）一级电网不同区域可承载规模信息",
+   "locator": "第二部分（四）",
+   "quoteFound": true
+  },
+  {
+   "text": "2025至2027年，国家能源局按配电网发展指标评价体系逐年评估各省和重点城市，督促补齐指标短板。",
+   "quote": "2025—2027年，国家能源局运用配电网发展指标评价体系逐年对各省（区、市）和有关重点城市开展配电网发展评估",
+   "locator": "第二部分（十）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "分布式光伏和充电设施测算改用县级季度可开放容量，按季度更新可接入规模；负荷预测单列充电桩需求；迎峰分析增加配电网受限导致分布式出力无法消纳的情景。",
+ "locator": "第二部分（二）（四）（五）（十）；附件模板第二、六部分",
+ "keyTerms": [
+  "可开放容量",
+  "配电网承载力",
+  "2024年10月底"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "reviewNote": "核对“四个一批”中分布式智能电网、防灾抗灾项目是否需单列测算；原文未给配电网投资规模、承载力阈值等量化指标，无法据此设定参数；可开放容量按季度发布的口径以原文为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
+ ]
+}
