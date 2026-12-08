@@ -12,10 +12,10 @@ on:
         type: boolean
         default: true
       public_research:
-        description: 'Refresh public atlas or fixed-year operator research series'
+        description: 'Refresh public atlas, grid curves, or global country energy datasets'
         type: choice
         default: none
-        options: [none, map, curves, all]
+        options: [none, map, curves, world, all]
       digest:
         description: 'Draft the daily digest with DeepSeek (saved to the review queue, not published)'
         type: boolean
@@ -63,13 +63,18 @@ jobs:
         run: python3 scripts/daily_digest.py
       - name: Validate and assemble browser data
         run: python3 scripts/build_snapshot.py
-      - name: Refresh public atlas and operator research data
+      - name: Refresh public atlas, operator load, and global country energy data
         if: github.event_name == 'workflow_dispatch' && inputs.public_research != 'none'
         env:
           SECTION: ${{ inputs.public_research }}
         run: |
           if [ "$SECTION" = curves ] || [ "$SECTION" = all ]; then python3 -m pip install --disable-pip-version-check openpyxl==3.1.5; fi
-          python3 scripts/public_research_data.py --section "$SECTION"
+          if [ "$SECTION" = map ] || [ "$SECTION" = curves ] || [ "$SECTION" = all ]; then
+            python3 scripts/public_research_data.py --section "$([ "$SECTION" = all ] && echo all || echo "$SECTION")"
+          fi
+          if [ "$SECTION" = world ] || [ "$SECTION" = all ]; then
+            python3 scripts/world_energy_data.py
+          fi
       - name: Check public research datasets
         run: python3 scripts/validate_public_research.py
       - name: Save refreshed observations

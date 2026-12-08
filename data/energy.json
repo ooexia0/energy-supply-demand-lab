@@ -9,7 +9,7 @@
     "sources": [
       {
         "id": "owid",
-        "name": "全球能源产量",
+        "name": "全球及主要资源国煤油气一次产量（EI/OWID 2026）",
         "status": "ok",
         "lastSuccess": "2026-12-08",
         "lastAttempt": "2026-12-08",
@@ -33,7 +33,7 @@
       },
       {
         "id": "worldbank",
-        "name": "澳大利亚动力煤基准价",
+        "name": "国际大宗煤油气基准价（World Bank Pink Sheet）",
         "status": "ok",
         "lastSuccess": "2026-12-08",
         "lastAttempt": "2026-12-08",
@@ -76,83 +76,88 @@
       "unit": "TWh",
       "frequency": "年度",
       "basis": "煤炭生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
-      "sourceName": "Our World in Data（据 Energy Institute 等）",
-      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
       "points": [
         {
           "period": "2010",
-          "value": 41832.457,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 41855.05,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2011",
-          "value": 44787.504,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 44777.793,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2012",
-          "value": 45246.113,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45251.777,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2013",
-          "value": 45969.586,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45971.273,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2014",
-          "value": 45840.074,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45841.26,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2015",
-          "value": 44567.742,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 44567.516,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2016",
-          "value": 42191.59,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 42198.555,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2017",
-          "value": 43193.328,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 43192.855,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2018",
-          "value": 45150.984,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45253.805,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2019",
-          "value": 45802.574,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45588.43,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2020",
-          "value": 43486.125,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 43233.355,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2021",
-          "value": 45359.484,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 45007.402,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2022",
-          "value": 48548.547,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 48115.715,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2023",
-          "value": 50074.297,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 49672.98,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2024",
-          "value": 50618.328,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 50245.008,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 50210.082,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         }
       ]
     },
@@ -166,83 +171,88 @@
       "unit": "TWh",
       "frequency": "年度",
       "basis": "含原油、凝析油及天然气液体等，上游生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
-      "sourceName": "Our World in Data（据 Energy Institute 等）",
-      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
       "points": [
         {
           "period": "2010",
-          "value": 46236.66,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 46225.66,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2011",
-          "value": 46622.32,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 46611.812,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2012",
-          "value": 47892.43,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 47885.32,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2013",
-          "value": 47965.855,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 47959.934,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2014",
-          "value": 49090.754,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 49086.574,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2015",
-          "value": 50735.289,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 50739.492,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2016",
-          "value": 50937.781,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 50943.246,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2017",
-          "value": 51008.156,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 51010.57,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2018",
-          "value": 52229.098,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 52217.19,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2019",
-          "value": 52156.902,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 52177.61,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2020",
-          "value": 48711.66,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 48732.34,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2021",
-          "value": 49280.457,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 49332.04,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2022",
-          "value": 51482.996,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 51576.973,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2023",
-          "value": 52501.914,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 52583.195,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2024",
-          "value": 52831.051,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 52977.074,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 54673.586,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         }
       ]
     },
@@ -256,83 +266,88 @@
       "unit": "TWh",
       "frequency": "年度",
       "basis": "天然气生产按热值折算。单位为太瓦时一次能源热值。世界合计取数据集 World 行。",
-      "sourceName": "Our World in Data（据 Energy Institute 等）",
-      "sourceUrl": "https://github.com/owid/energy-data/blob/master/owid-energy-data.csv",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
       "points": [
         {
           "period": "2010",
-          "value": 31447.281,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 31287.549,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2011",
-          "value": 32640.678,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 32566.057,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2012",
-          "value": 33416.98,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 33449.453,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2013",
-          "value": 33702.988,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 33730.348,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2014",
-          "value": 34451.488,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 34438.457,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2015",
-          "value": 35151.949,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 35146.2,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2016",
-          "value": 35535.949,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 35626.684,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2017",
-          "value": 36843.316,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 36935.62,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2018",
-          "value": 38559.543,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 38667.617,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2019",
-          "value": 39725.438,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 39852.242,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2020",
-          "value": 38669.66,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 38775.457,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2021",
-          "value": 40465.746,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 40482.8,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2022",
-          "value": 40503.566,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 40527.707,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2023",
-          "value": 40642.184,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 40660.945,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         },
         {
           "period": "2024",
-          "value": 41244.516,
-          "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+          "value": 41432.004,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 41964.707,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
         }
       ]
     },
@@ -1777,6 +1792,3581 @@
           "period": "2026-11-30",
           "value": 6165.0,
           "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html"
+        }
+      ]
+    },
+    {
+      "id": "us-coal-production",
+      "scope": "global",
+      "region": "美国",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "美国煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "美国煤炭年度一次能源产量（按热值折算为太瓦时，据 Energy Institute《世界能源统计年鉴》及 EIA）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 6135.828,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 6186.829,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 5756.81,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 5568.713,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 5647.895,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 4996.507,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 4083.575,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 4350.379,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 4277.451,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 3969.054,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 2979.962,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 3228.608,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 3353.036,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 3271.541,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 2945.31,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 3067.021,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "in-coal-production",
+      "scope": "global",
+      "region": "印度",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "印度煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "印度煤炭年度一次能源产量（按热值折算为太瓦时，据 Energy Institute《世界能源统计年鉴》）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 2937.109,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 2915.217,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 2966.211,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 2974.117,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 3133.724,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 3268.103,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 3301.831,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 3329.753,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 3555.345,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 3498.878,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 3497.081,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 3716.606,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 4180.376,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 4674.382,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 4990.176,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 4991.563,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "id-coal-production",
+      "scope": "global",
+      "region": "印度尼西亚",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "印度尼西亚煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "全球最大动力煤出口国印度尼西亚煤炭年度一次能源产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1759.687,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 2203.633,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 2376.853,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 2901.099,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 2820.678,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 2829.951,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 2742.306,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 2691.093,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 3178.207,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 3566.628,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 3271.493,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 3522.277,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 3875.839,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 4370.583,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 4714.16,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 4454.129,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "au-coal-production",
+      "scope": "global",
+      "region": "澳大利亚",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "澳大利亚煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "澳大利亚动力煤与炼焦煤合计年度一次能源产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 2914.79,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 2850.813,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 3091.909,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 3323.743,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 3559.45,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 3555.703,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 3563.056,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 3473.314,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 3716.832,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 3803.651,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 3494.294,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 3406.992,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 3180.448,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 3188.753,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 3252.499,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 3024.478,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "ru-coal-production",
+      "scope": "global",
+      "region": "俄罗斯",
+      "commodity": "煤炭",
+      "kind": "supply",
+      "name": "俄罗斯煤炭产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "俄罗斯煤炭年度一次能源产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1755.281,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1832.539,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 1957.096,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 2013.269,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 2053.974,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 2167.134,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 2255.871,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 2393.454,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 2562.787,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 2563.601,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 2336.467,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 2564.415,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 2593.013,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 2554.274,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 2533.167,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 2545.013,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "us-oil-production",
+      "scope": "global",
+      "region": "美国",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "美国石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "含原油、页岩油及天然气液体（NGLs），按热值折算为太瓦时。美国为当前全球第一大产油国。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 3874.478,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 4028.887,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 4597.08,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 5216.947,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 6095.636,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 6591.239,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 6314.941,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 6679.736,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 7788.324,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 8735.928,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 8306.166,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 8351.302,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 8917.285,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 9652.758,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 10035.543,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 10349.585,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "sa-oil-production",
+      "scope": "global",
+      "region": "沙特阿拉伯",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "沙特阿拉伯石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "沙特阿拉伯原油及凝析油年度产量（按热值折算为太瓦时，OPEC 核心基准产油国）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 5388.186,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 6079.007,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 6387.493,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 6261.744,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 6324.668,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 6606.237,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 6823.463,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 6504.885,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 6708.389,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 6472.84,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 6042.749,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 5989.718,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 6665.569,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 6151.161,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 5933.2,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 6231.614,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "ru-oil-production",
+      "scope": "global",
+      "region": "俄罗斯",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "俄罗斯石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "俄罗斯原油及凝析油年度产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 5958.23,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 6041.363,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 6125.935,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 6189.76,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 6250.202,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 6333.144,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 6495.111,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 6495.898,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 6604.502,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 6668.512,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 6098.446,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 6266.054,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 6379.252,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 6299.022,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 6124.206,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 6085.449,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "ca-oil-production",
+      "scope": "global",
+      "region": "加拿大",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "加拿大石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "加拿大原油、油砂及天然气液体年度产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1868.131,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1978.621,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 2127.278,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 2272.614,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 2439.706,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 2512.946,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 2545.167,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 2751.936,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 2997.575,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 3063.658,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 2930.347,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 3100.773,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 3185.785,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 3229.733,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 3374.626,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 3514.414,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "br-oil-production",
+      "scope": "global",
+      "region": "巴西",
+      "commodity": "石油",
+      "kind": "supply",
+      "name": "巴西石油产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "巴西盐下深水原油及凝析油年度产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1298.374,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1326.135,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 1306.823,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 1281.078,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 1424.148,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 1537.403,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 1589.903,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 1658.924,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 1635.215,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 1758.446,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 1853.181,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 1824.885,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 1898.201,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 2134.958,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 2112.852,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 2367.314,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "us-gas-production",
+      "scope": "global",
+      "region": "美国",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "美国天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "美国干气年度商品化产量（按热值折算为太瓦时，全球最大天然气生产国与 LNG 出口国）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 5751.574,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 6173.585,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 6491.248,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 6556.927,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 7047.265,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 7403.032,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 7273.561,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 7471.073,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 8409.362,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 9281.11,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 9248.13,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 9444.559,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 9907.006,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 10288.885,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 10318.645,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 10737.427,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "ru-gas-production",
+      "scope": "global",
+      "region": "俄罗斯",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "俄罗斯天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "俄罗斯天然气年度商品化产量（按热值折算为太瓦时）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 5983.868,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 6168.277,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 6018.55,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 6144.962,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 5911.552,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 5844.395,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 5892.753,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 6355.609,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 6691.059,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 6790.269,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 6384.466,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 7021.168,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 6183.682,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 5863.822,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 6298.639,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 6093.858,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "ir-gas-production",
+      "scope": "global",
+      "region": "伊朗",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "伊朗天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "伊朗天然气年度商品化产量（按热值折算为太瓦时，中东第一大产气国）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1439.102,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1509.862,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 1569.358,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 1575.281,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 1754.506,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 1835.479,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 1993.419,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 2138.501,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 2201.252,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 2283.14,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 2357.755,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 2428.488,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 2477.058,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 2597.375,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 2622.034,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 2648.254,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "qa-gas-production",
+      "scope": "global",
+      "region": "卡塔尔",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "卡塔尔天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "卡塔尔北方气田年度天然气产量（按热值折算为太瓦时，亚欧 LNG 长协核心供应国）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1231.113,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1503.559,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 1625.463,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 1678.892,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 1694.252,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 1758.645,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 1747.686,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 1705.359,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 1752.029,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 1771.525,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 1749.348,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 1769.804,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 1784.783,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 1809.766,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 1797.034,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 1835.154,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "no-gas-production",
+      "scope": "global",
+      "region": "挪威",
+      "commodity": "天然气",
+      "kind": "supply",
+      "name": "挪威天然气产量",
+      "unit": "TWh",
+      "frequency": "年度",
+      "basis": "挪威大陆架管道气与 LNG 年度产量（按热值折算为太瓦时，当前欧盟第一大管道气供应国）。",
+      "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+      "sourceUrl": "https://catalog.ourworldindata.org/energy/owid_energy/",
+      "points": [
+        {
+          "period": "2010",
+          "value": 1045.637,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2011",
+          "value": 1003.043,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2012",
+          "value": 1130.595,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2013",
+          "value": 1070.332,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2014",
+          "value": 1062.727,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2015",
+          "value": 1148.438,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2016",
+          "value": 1146.649,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2017",
+          "value": 1223.723,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2018",
+          "value": 1199.527,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2019",
+          "value": 1131.178,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2020",
+          "value": 1101.077,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2021",
+          "value": 1130.99,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2022",
+          "value": 1228.441,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2023",
+          "value": 1160.313,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2024",
+          "value": 1242.605,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        },
+        {
+          "period": "2025",
+          "value": 1205.605,
+          "url": "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+        }
+      ]
+    },
+    {
+      "id": "intl-coal-za",
+      "scope": "global",
+      "region": "全球",
+      "commodity": "煤炭",
+      "kind": "price",
+      "name": "南非理查兹湾动力煤价",
+      "unit": "美元/吨",
+      "frequency": "月度",
+      "basis": "南非理查兹湾港动力煤离岸出口月均价，大西洋与印度洋海运电煤贸易核心基准。",
+      "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2020-01",
+          "value": 82.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-02",
+          "value": 80.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-03",
+          "value": 67.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-04",
+          "value": 56.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-05",
+          "value": 57.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-06",
+          "value": 56.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-07",
+          "value": 56.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-08",
+          "value": 57.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-09",
+          "value": 57.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-10",
+          "value": 61.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-11",
+          "value": 69.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-12",
+          "value": 85.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-01",
+          "value": 86.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-02",
+          "value": 82.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-03",
+          "value": 90.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-04",
+          "value": 89.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-05",
+          "value": 99.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-06",
+          "value": 112.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-07",
+          "value": 122.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-08",
+          "value": 137.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-09",
+          "value": 146.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-10",
+          "value": 199.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-11",
+          "value": 128.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-12",
+          "value": 142.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-01",
+          "value": 168.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-02",
+          "value": 196.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-03",
+          "value": 294.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-04",
+          "value": 302.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-05",
+          "value": 280.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-06",
+          "value": 291.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-07",
+          "value": 269.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-08",
+          "value": 274.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-09",
+          "value": 235.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-10",
+          "value": 191.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-11",
+          "value": 169.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-12",
+          "value": 215.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-01",
+          "value": 172.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-02",
+          "value": 144.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-03",
+          "value": 136.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-04",
+          "value": 133.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-05",
+          "value": 103.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-06",
+          "value": 98.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-07",
+          "value": 96.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-08",
+          "value": 97.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-09",
+          "value": 99.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-10",
+          "value": 128.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-11",
+          "value": 109.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-12",
+          "value": 108.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-01",
+          "value": 106.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-02",
+          "value": 105.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-03",
+          "value": 104.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-04",
+          "value": 104.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-05",
+          "value": 105.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-06",
+          "value": 105.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-07",
+          "value": 105.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-08",
+          "value": 106.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-09",
+          "value": 106.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-10",
+          "value": 106.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-11",
+          "value": 106.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-12",
+          "value": 105.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-01",
+          "value": 103.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-02",
+          "value": 100.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-03",
+          "value": 98.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-04",
+          "value": 95.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-05",
+          "value": 94.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-06",
+          "value": 93.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-07",
+          "value": 93.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-08",
+          "value": 93.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-09",
+          "value": 92.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-10",
+          "value": 91.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-11",
+          "value": 91.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-12",
+          "value": 90.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-01",
+          "value": 90.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-02",
+          "value": 91.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-03",
+          "value": 93.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-04",
+          "value": 94.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-05",
+          "value": 95.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-06",
+          "value": 96.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-07",
+          "value": 96.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-08",
+          "value": 96.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-09",
+          "value": 98.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-10",
+          "value": 100.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-11",
+          "value": 100.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "intl-wti",
+      "scope": "global",
+      "region": "北美",
+      "commodity": "石油",
+      "kind": "price",
+      "name": "美国 WTI 原油现货价",
+      "unit": "美元/桶",
+      "frequency": "月度",
+      "basis": "美国西得克萨斯中质原油（WTI，库欣交割）现货月均价，北美原油定价基准。",
+      "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2020-01",
+          "value": 57.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-02",
+          "value": 50.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-03",
+          "value": 29.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-04",
+          "value": 16.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-05",
+          "value": 28.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-06",
+          "value": 38.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-07",
+          "value": 40.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-08",
+          "value": 42.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-09",
+          "value": 39.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-10",
+          "value": 39.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-11",
+          "value": 41.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-12",
+          "value": 47.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-01",
+          "value": 52.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-02",
+          "value": 59.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-03",
+          "value": 62.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-04",
+          "value": 61.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-05",
+          "value": 65.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-06",
+          "value": 71.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-07",
+          "value": 72.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-08",
+          "value": 67.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-09",
+          "value": 71.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-10",
+          "value": 81.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-11",
+          "value": 79.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-12",
+          "value": 71.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-01",
+          "value": 83.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-02",
+          "value": 91.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-03",
+          "value": 108.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-04",
+          "value": 101.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-05",
+          "value": 109.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-06",
+          "value": 114.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-07",
+          "value": 99.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-08",
+          "value": 91.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-09",
+          "value": 83.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-10",
+          "value": 87.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-11",
+          "value": 84.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-12",
+          "value": 76.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-01",
+          "value": 78.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-02",
+          "value": 76.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-03",
+          "value": 73.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-04",
+          "value": 79.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-05",
+          "value": 71.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-06",
+          "value": 70.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-07",
+          "value": 76.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-08",
+          "value": 81.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-09",
+          "value": 89.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-10",
+          "value": 85.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-11",
+          "value": 77.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-12",
+          "value": 72.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-01",
+          "value": 73.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-02",
+          "value": 76.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-03",
+          "value": 80.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-04",
+          "value": 84.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-05",
+          "value": 78.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-06",
+          "value": 78.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-07",
+          "value": 80.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-08",
+          "value": 75.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-09",
+          "value": 69.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-10",
+          "value": 71.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-11",
+          "value": 69.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-12",
+          "value": 69.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-01",
+          "value": 75.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-02",
+          "value": 71.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-03",
+          "value": 67.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-04",
+          "value": 63.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-05",
+          "value": 61.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-06",
+          "value": 67.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-07",
+          "value": 67.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-08",
+          "value": 64.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-09",
+          "value": 63.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-10",
+          "value": 60.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-11",
+          "value": 59.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-12",
+          "value": 57.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-01",
+          "value": 60.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-02",
+          "value": 64.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-03",
+          "value": 91.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-04",
+          "value": 98.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-05",
+          "value": 99.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-06",
+          "value": 81.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-07",
+          "value": 79.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-08",
+          "value": 82.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-09",
+          "value": 96.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-10",
+          "value": 97.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-11",
+          "value": 86.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "intl-dubai",
+      "scope": "global",
+      "region": "中东与亚太",
+      "commodity": "石油",
+      "kind": "price",
+      "name": "中东迪拜原油现货价",
+      "unit": "美元/桶",
+      "frequency": "月度",
+      "basis": "阿联酋迪拜中质含硫原油离岸现货月均价，中东销往中国及东亚炼厂原油的核心计价基准。",
+      "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2020-01",
+          "value": 63.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-02",
+          "value": 54.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-03",
+          "value": 33.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-04",
+          "value": 23.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-05",
+          "value": 31.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-06",
+          "value": 40.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-07",
+          "value": 42.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-08",
+          "value": 43.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-09",
+          "value": 41.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-10",
+          "value": 39.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-11",
+          "value": 42.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-12",
+          "value": 49.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-01",
+          "value": 54.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-02",
+          "value": 60.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-03",
+          "value": 64.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-04",
+          "value": 62.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-05",
+          "value": 66.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-06",
+          "value": 71.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-07",
+          "value": 73.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-08",
+          "value": 68.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-09",
+          "value": 72.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-10",
+          "value": 81.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-11",
+          "value": 79.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-12",
+          "value": 72.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-01",
+          "value": 83.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-02",
+          "value": 93.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-03",
+          "value": 113.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-04",
+          "value": 102.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-05",
+          "value": 108.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-06",
+          "value": 115.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-07",
+          "value": 106.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-08",
+          "value": 97.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-09",
+          "value": 90.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-10",
+          "value": 90.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-11",
+          "value": 86.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-12",
+          "value": 76.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-01",
+          "value": 80.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-02",
+          "value": 81.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-03",
+          "value": 77.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-04",
+          "value": 83.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-05",
+          "value": 75.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-06",
+          "value": 74.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-07",
+          "value": 80.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-08",
+          "value": 86.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-09",
+          "value": 93.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-10",
+          "value": 90.6,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-11",
+          "value": 83.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-12",
+          "value": 77.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-01",
+          "value": 78.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-02",
+          "value": 81.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-03",
+          "value": 84.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-04",
+          "value": 89.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-05",
+          "value": 83.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-06",
+          "value": 82.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-07",
+          "value": 83.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-08",
+          "value": 78.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-09",
+          "value": 73.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-10",
+          "value": 74.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-11",
+          "value": 72.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-12",
+          "value": 73.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-01",
+          "value": 80.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-02",
+          "value": 75.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-03",
+          "value": 71.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-04",
+          "value": 66.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-05",
+          "value": 63.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-06",
+          "value": 68.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-07",
+          "value": 69.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-08",
+          "value": 67.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-09",
+          "value": 67.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-10",
+          "value": 64.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-11",
+          "value": 63.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-12",
+          "value": 62.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-01",
+          "value": 63.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-02",
+          "value": 68.4,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-03",
+          "value": 91.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-04",
+          "value": 92.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-05",
+          "value": 94.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-06",
+          "value": 77.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-07",
+          "value": 76.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-08",
+          "value": 79.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-09",
+          "value": 93.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-10",
+          "value": 102.7,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-11",
+          "value": 90.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "intl-gas-eu",
+      "scope": "global",
+      "region": "欧洲",
+      "commodity": "天然气",
+      "kind": "price",
+      "name": "欧洲天然气基准价（TTF）",
+      "unit": "美元/百万英热单位",
+      "frequency": "月度",
+      "basis": "荷兰所有权转让中心（TTF）欧洲大陆基准天然气现货月均价（由世界银行统一折算为美元/百万英热单位）。",
+      "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2020-01",
+          "value": 3.63,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-02",
+          "value": 2.91,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-03",
+          "value": 2.72,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-04",
+          "value": 2.12,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-05",
+          "value": 1.58,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-06",
+          "value": 1.75,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-07",
+          "value": 1.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-08",
+          "value": 2.86,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-09",
+          "value": 3.95,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-10",
+          "value": 4.89,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-11",
+          "value": 4.84,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-12",
+          "value": 5.86,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-01",
+          "value": 7.27,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-02",
+          "value": 6.16,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-03",
+          "value": 6.13,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-04",
+          "value": 7.15,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-05",
+          "value": 8.91,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-06",
+          "value": 10.3,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-07",
+          "value": 12.51,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-08",
+          "value": 15.43,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-09",
+          "value": 22.84,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-10",
+          "value": 31.05,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-11",
+          "value": 27.62,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-12",
+          "value": 38.03,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-01",
+          "value": 28.26,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-02",
+          "value": 27.23,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-03",
+          "value": 42.39,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-04",
+          "value": 32.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-05",
+          "value": 29.17,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-06",
+          "value": 33.56,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-07",
+          "value": 51.33,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-08",
+          "value": 70.04,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-09",
+          "value": 59.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-10",
+          "value": 39.02,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-11",
+          "value": 35.72,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-12",
+          "value": 36.04,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-01",
+          "value": 20.18,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-02",
+          "value": 16.54,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-03",
+          "value": 13.81,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-04",
+          "value": 13.52,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-05",
+          "value": 10.11,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-06",
+          "value": 10.35,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-07",
+          "value": 9.55,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-08",
+          "value": 11.19,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-09",
+          "value": 11.55,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-10",
+          "value": 14.57,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-11",
+          "value": 14.49,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-12",
+          "value": 11.51,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-01",
+          "value": 9.56,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-02",
+          "value": 8.15,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-03",
+          "value": 8.55,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-04",
+          "value": 9.09,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-05",
+          "value": 10.12,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-06",
+          "value": 10.87,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-07",
+          "value": 10.35,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-08",
+          "value": 12.37,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-09",
+          "value": 11.78,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-10",
+          "value": 12.92,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-11",
+          "value": 13.93,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-12",
+          "value": 13.86,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-01",
+          "value": 14.66,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-02",
+          "value": 15.34,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-03",
+          "value": 13.24,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-04",
+          "value": 11.59,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-05",
+          "value": 11.66,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-06",
+          "value": 12.37,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-07",
+          "value": 11.62,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-08",
+          "value": 11.15,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-09",
+          "value": 11.12,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-10",
+          "value": 10.89,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-11",
+          "value": 10.42,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-12",
+          "value": 9.48,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-01",
+          "value": 11.76,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-02",
+          "value": 11.24,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-03",
+          "value": 17.91,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-04",
+          "value": 15.41,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-05",
+          "value": 16.17,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-06",
+          "value": 15.17,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-07",
+          "value": 18.06,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-08",
+          "value": 21.11,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-09",
+          "value": 25.42,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-10",
+          "value": 28.5,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-11",
+          "value": 28.37,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "intl-lng-jp",
+      "scope": "global",
+      "region": "东亚",
+      "commodity": "天然气",
+      "kind": "price",
+      "name": "日本 LNG 进口到岸均价",
+      "unit": "美元/百万英热单位",
+      "frequency": "月度",
+      "basis": "日本进口液化天然气（LNG）海关到岸月度综合均价（CIF），反映东亚油价挂钩长协与现货综合气价水平。",
+      "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "points": [
+        {
+          "period": "2020-01",
+          "value": 9.89,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-02",
+          "value": 9.89,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-03",
+          "value": 10.21,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-04",
+          "value": 10.01,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-05",
+          "value": 10.08,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-06",
+          "value": 8.97,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-07",
+          "value": 7.79,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-08",
+          "value": 6.34,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-09",
+          "value": 5.88,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-10",
+          "value": 6.18,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-11",
+          "value": 6.86,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2020-12",
+          "value": 7.66,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-01",
+          "value": 9.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-02",
+          "value": 9.88,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-03",
+          "value": 7.9,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-04",
+          "value": 8.28,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-05",
+          "value": 8.92,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-06",
+          "value": 9.62,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-07",
+          "value": 10.36,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-08",
+          "value": 10.8,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-09",
+          "value": 11.44,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-10",
+          "value": 12.38,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-11",
+          "value": 15.25,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2021-12",
+          "value": 15.32,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-01",
+          "value": 14.69,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-02",
+          "value": 17.0,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-03",
+          "value": 15.11,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-04",
+          "value": 16.29,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-05",
+          "value": 16.68,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-06",
+          "value": 15.53,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-07",
+          "value": 18.88,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-08",
+          "value": 21.21,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-09",
+          "value": 23.73,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-10",
+          "value": 21.84,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-11",
+          "value": 19.59,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2022-12",
+          "value": 20.58,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-01",
+          "value": 20.19,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-02",
+          "value": 18.42,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-03",
+          "value": 16.03,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-04",
+          "value": 14.37,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-05",
+          "value": 13.43,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-06",
+          "value": 12.68,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-07",
+          "value": 12.99,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-08",
+          "value": 12.54,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-09",
+          "value": 12.21,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-10",
+          "value": 12.62,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-11",
+          "value": 12.72,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2023-12",
+          "value": 14.44,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-01",
+          "value": 14.34,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-02",
+          "value": 13.64,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-03",
+          "value": 13.19,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-04",
+          "value": 11.88,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-05",
+          "value": 12.16,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-06",
+          "value": 12.13,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-07",
+          "value": 12.49,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-08",
+          "value": 13.32,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-09",
+          "value": 12.97,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-10",
+          "value": 12.54,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-11",
+          "value": 12.82,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2024-12",
+          "value": 12.64,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-01",
+          "value": 13.19,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-02",
+          "value": 12.78,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-03",
+          "value": 12.55,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-04",
+          "value": 12.68,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-05",
+          "value": 12.32,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-06",
+          "value": 12.17,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-07",
+          "value": 11.91,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-08",
+          "value": 11.79,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-09",
+          "value": 11.47,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-10",
+          "value": 11.1,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-11",
+          "value": 11.15,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2025-12",
+          "value": 11.32,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-01",
+          "value": 11.49,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-02",
+          "value": 11.32,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-03",
+          "value": 11.42,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-04",
+          "value": 15.65,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-05",
+          "value": 12.88,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-06",
+          "value": 11.79,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-07",
+          "value": 13.85,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-08",
+          "value": 15.27,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-09",
+          "value": 16.26,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-10",
+          "value": 16.2,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+        },
+        {
+          "period": "2026-11",
+          "value": 16.66,
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
         }
       ]
     }

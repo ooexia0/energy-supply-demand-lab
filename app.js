@@ -27,13 +27,13 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判'},
-    data: {label:'数据', tabs:[['data','目录与检索'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
-  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', energy:'data', atlas:'data', load:'data', series:'data',
+  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', world:'data', energy:'data', atlas:'data', load:'data', series:'data',
     policy:'policy', views:'views', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
@@ -41,7 +41,8 @@
     return [
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
-      ['energy/intl-brent','国际燃料价格如何变化？比较全球、中国及省区数据。'],
+      ['world/CHN','全球主要国家一次能源结构、煤油气自给率与电力装机如何演变？支持双国同图对标。'],
+      ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/pjm_dom','欧美与亚太电网及数据中心负荷如何演变？支持跨年同比与算力分项拆解。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
@@ -181,14 +182,20 @@
       if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
       const viewCount = (data().views?.views || []).length;
       return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集燃料量价、分省发电、18 个国际电网与算力走廊负荷曲线、全球数据中心负荷库、Wind 历史序列及各方量化观点，可在下方统一检索。',
-        facts:[['燃料量价',allSeries().length,'组'],['电网与算力','18+9','组'],['Wind 序列','<span data-fact="wind">180</span>','项'], ...(viewCount?[['各方观点',viewCount,'条']]:[['分省发电','31','省']])],
+        lead:priceLead()+'平台汇集全球 35 个主要经济体能源与电力全景、燃料量价、31 省发电、18 个国际电网负荷、9 组数据中心负荷曲线、Wind 历史序列及各方量化观点，可在下方统一检索。',
+        facts:[['全球经济体','35','个'],['燃料量价',allSeries().length,'组'],['电网与算力','18+9','组'], ...(viewCount?[['各方观点',viewCount,'条']]:[['Wind 序列','<span data-fact="wind">180</span>','项']])],
         run:m => { window.LabDataHub.render(m); seriesFacts(); }};
+    },
+    world(focus) {
+      return {kicker:'数据 · 全球各国能源', title:'全球主要国家能源与电力数据',
+        lead:'整合 Energy Institute《世界能源统计年鉴 2026》（OWID 汇编）与 Ember 全球电力数据库，覆盖亚太、东南亚、北美、欧洲、中东欧亚等 31 个主要国家及全球、G20、欧盟、东盟 4 大基准（2010—2025 一次能源消费、煤油气自给率、分电源发电与装机容量 GW，及 2024—2026 年 11 月高频月度电力序列）。',
+        facts:[['主要国家','31','国'],['区域基准','4','组'],['时间跨度','2010–2026']],
+        run:m => window.WorldEnergy.render(m, focus)};
     },
     energy(focus) {
       const synced = [data().energy, data().provinces].map(d => d?.sync?.lastSuccess || d?.asOf || '').filter(Boolean).sort().at(-1) || '';
       return {kicker:'数据 · 燃料与价格', title:'一次能源供给与价格',
-        lead:priceLead()+'本页收录全球、全国和南方五省区 '+allSeries().length+' 组燃料产量与价格序列，每天 07:37 检查更新。',
+        lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 07:37 检查更新。',
         facts:[['指标序列',allSeries().length,'组'],['最近同步',esc(synced.slice(5,10) || '—')]],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'energy',id); }};
     },

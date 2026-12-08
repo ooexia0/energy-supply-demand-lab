@@ -17,8 +17,8 @@
   function priority(s) {
     const title=s.name.toLowerCase();
     if(/布伦特|brent/.test(title)) return 0;
-    if(/henry|亨利/.test(title))return 1;
-    if(/动力煤|普通混煤|液化天然气|原煤|原油/.test(title))return 2;
+    if(/henry|亨利|ttf/.test(title))return 1;
+    if(/动力煤|普通混煤|液化天然气|原煤|原油|全球石油|全球煤炭/.test(title))return 2;
     return 3;
   }
   function featured(series) {
@@ -87,14 +87,14 @@
     const dates=[data.policies,data.energy,data.provinces].map(d=>d.sync?.lastSuccess||d.asOf||'').filter(Boolean).sort();
     if(data.views?.updated) dates.push(data.views.updated);
     dates.sort();
-    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据研究</div><h1>能源电力供需<em>研究平台</em></h1><p>跟踪全国分省发电、燃料价格、国家政策与各方观点，研判能源事件与战略转型对电力供需的影响。</p><nav class="public-shortcuts" aria-label="常用入口"><a href="#overview/south">南方五省区 ↗</a><a href="#views/compare">预测对照 ↗</a><a href="#load">国际电网负荷 ↗</a><a href="#load/dc">数据中心负荷 ↗</a><a href="#data">数据检索 ↗</a><a href="#tools/fuel">燃料成本测算 ↗</a></nav></div><div class="db-asof"><span>数据截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions/workflows/observatory.yml" target="_blank" rel="noopener noreferrer">每日 07:37（北京）检查更新 ↗</a></div></header>'+
+    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据研究</div><h1>能源电力供需<em>研究平台</em></h1><p>跟踪全球主要国家能源电力、全国分省发电、燃料量价、国家政策与各方观点，研判能源事件与战略转型对电力供需的影响。</p><nav class="public-shortcuts" aria-label="常用入口"><a href="#world">全球各国能源 ↗</a><a href="#overview/south">南方五省区 ↗</a><a href="#views/compare">预测对照 ↗</a><a href="#load">国际电网负荷 ↗</a><a href="#load/dc">数据中心负荷 ↗</a><a href="#tools/fuel">燃料成本测算 ↗</a></nav></div><div class="db-asof"><span>数据截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions/workflows/observatory.yml" target="_blank" rel="noopener noreferrer">每日 07:37（北京）检查更新 ↗</a></div></header>'+
       todayStrip(data)+
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
       '<div class="db-wrap db-paper"><div class="db-row">'+topicCard(data)+'</div>'+
       (window.LabViews?.homeSection ? window.LabViews.homeSection(data.views) : '')+
       '<section class="db-briefs"><div class="section-head"><div><h2>政策更新</h2><p>最近整理了研究要点的国家政策，每份列明对供需测算假设的影响。</p></div><a class="textlink" href="#policy">全部 '+(data.policies.items||[]).length+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
       '<section class="db-models"><div class="section-head"><div><h2>研究工具</h2><p>四个工具都直接读取平台的实测数据计算，结果随数据更新。</p></div><a class="textlink" href="#tools">工具说明 ↗</a></div><div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div></section>'+
-      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据与观点检索</div><h3>公开数据与机构预测，一处检索</h3><p>燃料量价、31 个省级地区发电、18 个国际电力系统负荷、9 组全球数据中心与智算负荷曲线、180 项 Wind 序列及各方量化观点，可按指标、地区或机构统一查找。</p><div class="db-pick-links"><a href="#load/dc">打开全球数据中心负荷专区 →</a><a href="#data">打开数据目录与检索 →</a></div></section></div></div>';
+      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据与观点检索</div><h3>全球与国内能源电力数据，一处检索</h3><p>35 个主要国家与区域能源电力全景、62 组全球及国内煤油气量价序列、31 省发电、18 个国际电网与 9 组数据中心负荷曲线、180 项 Wind 序列及各方量化观点，统一检索对照。</p><div class="db-pick-links"><a href="#world">浏览全球主要国家能源全景 →</a><a href="#data">打开数据目录与检索 →</a></div></section></div></div>';
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);
     const stats=main.querySelector('.db-topic-stats');

@@ -5,16 +5,17 @@
   const clean = v => String(v ?? '').normalize('NFKC').toLowerCase();
   const aliases = [
     ['液化天然气', 'lng'], ['液化石油气', 'lpg'], ['布伦特', 'brent'], ['brent', '布伦特'],
-    ['lng', '液化天然气'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
+    ['lng', '液化天然气'], ['ttf', '欧洲天然气'], ['wti', '西得克萨斯 美国原油'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
     ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署'],
     ['算力', '数据中心 aidc 算电协同 智算'], ['数据中心', '算力 aidc 智算 pue'], ['固态变压器', 'sst 800v'],
     ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
     ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
-    ['东南亚', '新加坡 马来西亚 柔佛 johor singapore'],
+    ['东南亚', '东盟 asean 新加坡 马来西亚 印尼 越南 泰国 菲律宾'],
+    ['全球能源', '各国能源 一次能源 装机 发电结构 自给率'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['数据中心 负荷', '东南亚', 'CAISO', 'PJM', '券商', '算力 用电', '欧洲 负荷', '特高压', '新型储能', '800V'];
+  const quick = ['全球各国能源', '美国', '东南亚', '欧盟', '数据中心 负荷', 'TTF', 'CAISO', 'PJM', '券商', '算力 用电'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -28,6 +29,24 @@
       const last = (s.points || []).at(-1);
       rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});
     }
+    try {
+      const world = await (await fetch('./assets/public-data/world-energy.json')).json();
+      for (const e of world.economies || []) {
+        const s = e.snapshot || {};
+        const peStr = Number.isFinite(s.totalEnergyTWh) ? '一次能源 '+Math.round(s.totalEnergyTWh).toLocaleString('zh-CN')+' TWh · ' : '';
+        rows.push({
+          kind:'全球各国能源',
+          name:e.name+'（'+e.id+'）一次能源与电力装机全景',
+          region:e.region,
+          freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2010—2025）',
+          value:peStr+'发电 '+Math.round(s.genTWh || 0).toLocaleString('zh-CN')+' TWh（清洁 '+(s.cleanElecSharePct ?? '—')+'%）',
+          period:'2010—'+(s.latestMonth || s.elecYear || '2025'),
+          source:'Energy Institute / OWID & Ember',
+          href:'#world/'+encodeURIComponent(e.id),
+          extra:['全球各国能源 一次能源 发电量 装机容量 煤油气自给率 清洁电力', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+        });
+      }
+    } catch { /* World energy panorama is optional when unavailable. */ }
     for (const [key, label] of generation) rows.push({kind:'分省发电', name:label, region:'31 个省级地区', freq:'月度 · 年度', value:'', period:'2016 年起', source:'Ember', href:'#atlas', extra:'发电量 电源结构 省 分省 地图 '+key});
     const findings = new Map(Object.entries(window.LabKnowledgeFindings || {}).map(([key, [n, heading]]) => [n, {key, heading}]));
     for (const [tag, n, period, indicator, unit, note, values] of window.LabKnowledgeMeasurements || []) {
@@ -95,7 +114,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全部数据、电网与数据中心负荷曲线、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入指标、电网、数据中心、东南亚、券商或代码，例如 数据中心负荷、新加坡、柔佛、阿里云、PJM-DOM、CAISO"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力、燃料量价、电网与算力负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入国家、能源品种、电网、数据中心或券商，例如 美国、德国、越南、沙特、TTF、日本LNG、数据中心负荷、CAISO"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

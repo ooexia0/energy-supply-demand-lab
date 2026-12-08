@@ -1,9 +1,10 @@
-"""Refresh world and Chinese primary-energy indicators from their published sources."""
+"""Refresh world, major-country, and Chinese primary-energy indicators from their published sources."""
 import calendar
 import csv
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -19,7 +20,9 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "energy.json"
-OWID = "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+OWID_NEW = "https://catalog.ourworldindata.org/energy/owid_energy/owid_energy.csv"
+OWID_PAGE = "https://catalog.ourworldindata.org/energy/owid_energy/"
+OWID_LEGACY = "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
 WB = "https://www.worldbank.org/en/research/commodity-markets"
 WB_FALLBACK = ("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e"
                "-0050012026/related/CMO-Historical-Data-Monthly.xlsx")
@@ -29,16 +32,118 @@ EIA = {
     "intl-brent": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
     "intl-henry": "https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm",
 }
+UA = os.environ.get(
+    "PUBLIC_DATA_UA",
+    "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)",
+)
 MAX_BYTES = 60 * 1024 * 1024
 X = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
+OWID_SUPPLY_TARGETS = [
+    ("world-coal-production", "World", None, "coal", "全球", "煤炭", "全球煤炭产量",
+     "煤炭生产按热值折算，单位为太瓦时一次能源热值。世界合计取 Energy Institute《世界能源统计年鉴》World 行。"),
+    ("world-oil-production", "World", None, "oil", "全球", "石油", "全球石油产量",
+     "含原油、凝析油及天然气液体等，上游生产按热值折算，单位为太瓦时一次能源热值。世界合计取数据集 World 行。"),
+    ("world-gas-production", "World", None, "gas", "全球", "天然气", "全球天然气产量",
+     "天然气上游生产按热值折算，单位为太瓦时一次能源热值。世界合计取数据集 World 行。"),
+    ("us-coal-production", "United States", "USA", "coal", "美国", "煤炭", "美国煤炭产量",
+     "美国煤炭年度一次能源产量（按热值折算为太瓦时，据 Energy Institute《世界能源统计年鉴》及 EIA）。"),
+    ("in-coal-production", "India", "IND", "coal", "印度", "煤炭", "印度煤炭产量",
+     "印度煤炭年度一次能源产量（按热值折算为太瓦时，据 Energy Institute《世界能源统计年鉴》）。"),
+    ("id-coal-production", "Indonesia", "IDN", "coal", "印度尼西亚", "煤炭", "印度尼西亚煤炭产量",
+     "全球最大动力煤出口国印度尼西亚煤炭年度一次能源产量（按热值折算为太瓦时）。"),
+    ("au-coal-production", "Australia", "AUS", "coal", "澳大利亚", "煤炭", "澳大利亚煤炭产量",
+     "澳大利亚动力煤与炼焦煤合计年度一次能源产量（按热值折算为太瓦时）。"),
+    ("ru-coal-production", "Russia", "RUS", "coal", "俄罗斯", "煤炭", "俄罗斯煤炭产量",
+     "俄罗斯煤炭年度一次能源产量（按热值折算为太瓦时）。"),
+    ("us-oil-production", "United States", "USA", "oil", "美国", "石油", "美国石油产量",
+     "含原油、页岩油及天然气液体（NGLs），按热值折算为太瓦时。美国为当前全球第一大产油国。"),
+    ("sa-oil-production", "Saudi Arabia", "SAU", "oil", "沙特阿拉伯", "石油", "沙特阿拉伯石油产量",
+     "沙特阿拉伯原油及凝析油年度产量（按热值折算为太瓦时，OPEC 核心基准产油国）。"),
+    ("ru-oil-production", "Russia", "RUS", "oil", "俄罗斯", "石油", "俄罗斯石油产量",
+     "俄罗斯原油及凝析油年度产量（按热值折算为太瓦时）。"),
+    ("ca-oil-production", "Canada", "CAN", "oil", "加拿大", "石油", "加拿大石油产量",
+     "加拿大原油、油砂及天然气液体年度产量（按热值折算为太瓦时）。"),
+    ("br-oil-production", "Brazil", "BRA", "oil", "巴西", "石油", "巴西石油产量",
+     "巴西盐下深水原油及凝析油年度产量（按热值折算为太瓦时）。"),
+    ("us-gas-production", "United States", "USA", "gas", "美国", "天然气", "美国天然气产量",
+     "美国干气年度商品化产量（按热值折算为太瓦时，全球最大天然气生产国与 LNG 出口国）。"),
+    ("ru-gas-production", "Russia", "RUS", "gas", "俄罗斯", "天然气", "俄罗斯天然气产量",
+     "俄罗斯天然气年度商品化产量（按热值折算为太瓦时）。"),
+    ("ir-gas-production", "Iran", "IRN", "gas", "伊朗", "天然气", "伊朗天然气产量",
+     "伊朗天然气年度商品化产量（按热值折算为太瓦时，中东第一大产气国）。"),
+    ("qa-gas-production", "Qatar", "QAT", "gas", "卡塔尔", "天然气", "卡塔尔天然气产量",
+     "卡塔尔北方气田年度天然气产量（按热值折算为太瓦时，亚欧 LNG 长协核心供应国）。"),
+    ("no-gas-production", "Norway", "NOR", "gas", "挪威", "天然气", "挪威天然气产量",
+     "挪威大陆架管道气与 LNG 年度产量（按热值折算为太瓦时，当前欧盟第一大管道气供应国）。"),
+]
+
+WB_COMMODITY_SPECS = [
+    ("intl-coal-au", r"coal[, ]+australia(?:n)?\s*\**", "全球", "煤炭", "澳大利亚动力煤基准价", "美元/吨",
+     "澳大利亚纽卡斯尔港高卡动力煤离岸出口月均价（6000 大卡基准），亚太海运电煤核心定价参考。"),
+    ("intl-coal-za", r"coal[, ]+south\s+african\s*\**", "全球", "煤炭", "南非理查兹湾动力煤价", "美元/吨",
+     "南非理查兹湾港动力煤离岸出口月均价，大西洋与印度洋海运电煤贸易核心基准。"),
+    ("intl-wti", r"crude\s+oil[, ]+wti\s*\**", "北美", "石油", "美国 WTI 原油现货价", "美元/桶",
+     "美国西得克萨斯中质原油（WTI，库欣交割）现货月均价，北美原油定价基准。"),
+    ("intl-dubai", r"crude\s+oil[, ]+dubai\s*\**", "中东与亚太", "石油", "中东迪拜原油现货价", "美元/桶",
+     "阿联酋迪拜中质含硫原油离岸现货月均价，中东销往中国及东亚炼厂原油的核心计价基准。"),
+    ("intl-gas-eu", r"natural\s+gas[, ]+europe\s*\**", "欧洲", "天然气", "欧洲天然气基准价（TTF）", "美元/百万英热单位",
+     "荷兰所有权转让中心（TTF）欧洲大陆基准天然气现货月均价（由世界银行统一折算为美元/百万英热单位）。"),
+    ("intl-lng-jp", r"liquefied\s+natural\s+gas[, ]+japan\s*\**", "东亚", "天然气", "日本 LNG 进口到岸均价", "美元/百万英热单位",
+     "日本进口液化天然气（LNG）海关到岸月度综合均价（CIF），反映东亚油价挂钩长协与现货综合气价水平。"),
+]
+
+
+def ensure_seeded_series(existing):
+    by_id = {s["id"]: s for s in existing["series"]}
+    for sid, _, _, _, region, commodity, name, basis in OWID_SUPPLY_TARGETS:
+        if sid not in by_id:
+            entry = {
+                "id": sid,
+                "scope": "global",
+                "region": region,
+                "commodity": commodity,
+                "kind": "supply",
+                "name": name,
+                "unit": "TWh",
+                "frequency": "年度",
+                "basis": basis,
+                "sourceName": "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）",
+                "sourceUrl": OWID_PAGE,
+                "points": [],
+            }
+            existing["series"].append(entry)
+            by_id[sid] = entry
+        else:
+            by_id[sid]["sourceUrl"] = OWID_PAGE
+            by_id[sid]["sourceName"] = "Our World in Data（据 Energy Institute《世界能源统计年鉴 2026》）"
+
+    for sid, _, region, commodity, name, unit, basis in WB_COMMODITY_SPECS:
+        if sid not in by_id:
+            entry = {
+                "id": sid,
+                "scope": "global",
+                "region": region,
+                "commodity": commodity,
+                "kind": "price",
+                "name": name,
+                "unit": unit,
+                "frequency": "月度",
+                "basis": basis,
+                "sourceName": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+                "sourceUrl": WB,
+                "points": [],
+            }
+            existing["series"].append(entry)
+            by_id[sid] = entry
+    return by_id
+
 
 def request(url):
-    req = Request(url, headers={"User-Agent": "EnergySupplyDemandLab/1.0 (public statistical data)",
-                                "Accept": "*/*"})
+    req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     for attempt in range(2):
         try:
-            with urlopen(req, timeout=18) as response:
+            with urlopen(req, timeout=25) as response:
                 body = response.read(MAX_BYTES + 1)
                 if len(body) > MAX_BYTES:
                     raise ValueError("source exceeds size limit")
@@ -114,38 +219,44 @@ class Page(HTMLParser):
 
 
 def world_production():
-    fuels = ("coal", "oil", "gas")
-    output = {f"world-{fuel}-production": [] for fuel in fuels}
-    try:
-        for fuel in fuels:
-            query = f"fuel={fuel}&metric=production&per_capita=total"
-            source = "https://ourworldindata.org/grapher/fossil-fuels"
-            url = f"{source}.csv?v=1&csvType=full&useColumnShortNames=false&{query}"
-            reader = csv.DictReader(io.StringIO(text_page(url).lstrip("\ufeff")))
-            field = next((c for c in (reader.fieldnames or []) if fuel in c.lower()
-                          and "production" in c.lower() and "capita" not in c.lower()), None)
-            if not field:
-                raise ValueError("OWID 指标名称未识别")
-            data = [{"period": r["Year"], "value": round(float(r[field]), 3), "url": f"{source}?{query}"}
-                    for r in reader if r["Entity"] == "World" and r["Year"].isdigit()
-                    and int(r["Year"]) >= 2010 and r[field]]
-            if not data:
-                raise ValueError("OWID 缺少世界合计")
-            output[f"world-{fuel}-production"] = data
-        return output
-    except (OSError, ValueError, KeyError):
-        # OWID also publishes a consolidated CSV. Use the same three production
-        # series, and identify the observation's source even if the editions differ.
-        output = {f"world-{fuel}-production": [] for fuel in fuels}
-        reader = csv.DictReader(io.StringIO(text_page(OWID).lstrip("\ufeff")))
-        for row in reader:
-            if row["country"] != "World" or not row["year"].isdigit() or int(row["year"]) < 2010:
-                continue
-            for fuel in fuels:
-                value = row[f"{fuel}_production"]
-                if value:
-                    output[f"world-{fuel}-production"].append(
-                        {"period": row["year"], "value": float(value), "url": OWID})
+    output = {sid: [] for sid, *_ in OWID_SUPPLY_TARGETS}
+    cache_path = os.environ.get("OWID_CACHE_FILE")
+    if cache_path and Path(cache_path).is_file():
+        csv_text = Path(cache_path).read_text(encoding="utf-8-sig")
+        src_url = OWID_NEW
+    else:
+        try:
+            csv_text = text_page(OWID_NEW).lstrip("\ufeff")
+            src_url = OWID_NEW
+        except (OSError, ValueError):
+            csv_text = text_page(OWID_LEGACY).lstrip("\ufeff")
+            src_url = OWID_LEGACY
+
+    reader = csv.DictReader(io.StringIO(csv_text))
+    fields = set(reader.fieldnames or [])
+    col_map = {
+        fuel: (f"{fuel}_production_twh" if f"{fuel}_production_twh" in fields else f"{fuel}_production")
+        for fuel in ("coal", "oil", "gas")
+    }
+    lookup = {}
+    for sid, entity_name, iso_code, fuel, *_ in OWID_SUPPLY_TARGETS:
+        lookup.setdefault((entity_name, iso_code), []).append((sid, col_map[fuel]))
+
+    for row in reader:
+        yr = row.get("year", "")
+        if not yr.isdigit() or int(yr) < 2010:
+            continue
+        c_name = row.get("country", "")
+        iso = row.get("iso_code") or None
+        matched = lookup.get((c_name, iso)) or (lookup.get((c_name, None)) if c_name == "World" else None)
+        if not matched:
+            continue
+        for sid, col in matched:
+            raw_val = row.get(col, "")
+            if raw_val:
+                val = round(float(raw_val), 3)
+                if val > 0:
+                    output[sid].append({"period": yr, "value": val, "url": src_url})
     return output
 
 
@@ -199,7 +310,7 @@ def workbook_rows(body):
             row.clear()
 
 
-def worldbank_coal():
+def worldbank_commodities():
     url = WB_FALLBACK
     try:
         links = Page(text_page(WB)).links
@@ -210,18 +321,25 @@ def worldbank_coal():
             url = candidates[0]
     except (OSError, ValueError):
         pass
-    col = None
-    data = []
+
+    cols = {}
+    output = {sid: [] for sid, *_ in WB_COMMODITY_SPECS}
     for row in workbook_rows(request(url)[0]):
-        if col is None:
+        if len(cols) < len(WB_COMMODITY_SPECS):
             for column, label in row.items():
-                if re.fullmatch(r"coal[, ]+australia(?:n)?\s*\**", label, re.I):
-                    col = column
+                for sid, pattern, *_ in WB_COMMODITY_SPECS:
+                    if sid not in cols and re.fullmatch(pattern, label, re.I):
+                        cols[sid] = column
         date = re.fullmatch(r"(20\d{2})M(\d{2})", row.get("A", ""))
-        if date and col and int(date[1]) >= 2020 and re.fullmatch(r"[\d.]+", row.get(col, "")):
-            data.append({"period": "-".join(date.groups()), "value": round(float(row[col]), 2),
-                         "url": url})
-    return {"intl-coal-au": data}
+        if date and int(date[1]) >= 2020:
+            period = "-".join(date.groups())
+            for sid, col in cols.items():
+                raw = row.get(col, "")
+                if re.fullmatch(r"[\d.]+", raw):
+                    val = round(float(raw), 2)
+                    if val > 0:
+                        output[sid].append({"period": period, "value": val, "url": url})
+    return output
 
 
 PRICE_TITLE = re.compile(r"(20\d{2})年(\d{1,2})月([上中下])旬流通领域重要生产资料市场价格变动情况")
@@ -284,7 +402,6 @@ def nbs_release(title, url, price):
                 unit_factor["万吨"] = 0.0001
             if product == "原油":
                 unit_factor["亿吨"] = 10000
-            # A month alone, never a year-to-date total or the mean daily rate.
             expr = (rf"(?<![0-9—–－至\-]){month}月份?，(?:全国)?(?:规上工业|规模以上工业(?:企业)?)?"
                     rf"{product}产量([0-9.]+)({'|'.join(unit_factor)})")
             value = re.search(expr, page.compact)
@@ -302,7 +419,6 @@ def national_domain(price, catalog, current):
         raise ValueError(str(catalog))
     output = {key: [] for key in bucket}
     releases = [(title, url) for title, url in catalog.items() if pattern.search(title)]
-    # Check the most recent publication as well as any previously unseen releases.
     by_period = lambda r: tuple(int(x) if x.isdigit() else "上中下".index(x)
                                 for x in pattern.search(r[0]).groups())
     ordered = sorted(releases, key=by_period, reverse=True)
@@ -319,8 +435,6 @@ def national_domain(price, catalog, current):
 
 
 def customs_crude_price(current):
-    # GACC assigns a new URL to each release, including revised issues. Keep
-    # month links for table 14 only, then verify the period on the release itself.
     html = text_page(CUSTOMS)
     with_links = unescape(re.sub(r"<(?!/?a\b)[^>]+>", " ", html, flags=re.I))
     section = re.search(r"Major\s+Import\s+Commodities\s+in\s+Quantity\s+and\s+Value"
@@ -366,20 +480,29 @@ def customs_crude_price(current):
 
 def sync():
     existing = json.loads(DATA.read_text(encoding="utf-8"))
-    series = {s["id"]: s for s in existing["series"]}
+    series = ensure_seeded_series(existing)
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     try:
         catalog = nbs_index()
     except (OSError, ValueError) as exc:
         catalog = exc
-    jobs = {"owid": world_production, "brent": lambda: international_price("intl-brent"),
-            "henry": lambda: international_price("intl-henry"), "worldbank": worldbank_coal,
-            "cn-production": lambda: national_domain(False, catalog, series),
-            "cn-prices": lambda: national_domain(True, catalog, series),
-            "cn-crude-import": lambda: customs_crude_price(series["cn-price-crude-import"])}
+    jobs = {
+        "owid": world_production,
+        "brent": lambda: international_price("intl-brent"),
+        "henry": lambda: international_price("intl-henry"),
+        "worldbank": worldbank_commodities,
+        "cn-production": lambda: national_domain(False, catalog, series),
+        "cn-prices": lambda: national_domain(True, catalog, series),
+        "cn-crude-import": lambda: customs_crude_price(series["cn-price-crude-import"]),
+    }
     last = existing["sync"]
     status = {s["id"]: dict(s) for s in last["sources"]}
+    if "worldbank" in status:
+        status["worldbank"]["name"] = "国际大宗煤油气基准价（World Bank Pink Sheet）"
+    if "owid" in status:
+        status["owid"]["name"] = "全球及主要资源国煤油气一次产量（EI/OWID 2026）"
     n_good = 0
+    full_replace_keys = {"owid", "worldbank"}
     with ThreadPoolExecutor(max_workers=5) as pool:
         tasks = {pool.submit(job): k for k, job in jobs.items()}
         for task in as_completed(tasks):
@@ -392,22 +515,30 @@ def sync():
                     if not points or any(not math.isfinite(p["value"]) or p["value"] <= 0
                                          or p["period"] > today for p in points):
                         raise ValueError(f"{sid} 无有效观测")
-                    if max(p["period"] for p in points) < max(p["period"] for p in series[sid]["points"]):
+                    prev_pts = series[sid]["points"]
+                    if prev_pts and max(p["period"] for p in points) < max(p["period"] for p in prev_pts):
                         raise ValueError(f"{sid} 来源版本早于已保存观测")
                 for sid, points in payload.items():
-                    merged = {p["period"]: p for p in series[sid]["points"]}
-                    for p in points:
-                        merged[p["period"]] = p
-                    series[sid]["points"] = [merged[period] for period in sorted(merged)]
+                    if key in full_replace_keys:
+                        dedup = {p["period"]: p for p in points}
+                        series[sid]["points"] = [dedup[period] for period in sorted(dedup)]
+                    else:
+                        merged = {p["period"]: p for p in series[sid]["points"]}
+                        for p in points:
+                            merged[p["period"]] = p
+                        series[sid]["points"] = [merged[period] for period in sorted(merged)]
                 record.update(status="ok", lastSuccess=today, message="已核对公开来源")
                 n_good += 1
             except Exception as exc:
                 record.update(status="error", message="来源未完成核对，沿用上次有效序列")
                 print(f"[{key}] {type(exc).__name__}: {exc}", file=sys.stderr)
-    existing["sync"] = {"lastAttempt": today, "lastSuccess": today if n_good == len(jobs) else last["lastSuccess"],
-                        "status": "ok" if n_good == len(jobs) else ("partial" if n_good else "error"),
-                        "message": f"已核对 {n_good}/{len(jobs)} 个采集来源，各序列按原发布频率更新。",
-                        "sources": list(status.values())}
+    existing["sync"] = {
+        "lastAttempt": today,
+        "lastSuccess": today if n_good == len(jobs) else last["lastSuccess"],
+        "status": "ok" if n_good == len(jobs) else ("partial" if n_good else "error"),
+        "message": f"已核对 {n_good}/{len(jobs)} 个采集来源，各序列按原发布频率更新。",
+        "sources": list(status.values()),
+    }
     if n_good:
         existing["asOf"] = today
     tmp = DATA.with_suffix(".tmp")

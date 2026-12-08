@@ -1,4 +1,4 @@
-"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, and global Data Center load datasets."""
+"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, global Data Center load, and World Energy datasets."""
 import csv
 import io
 import json
@@ -118,7 +118,33 @@ def datacenters():
     print(f"datacenters: {len(profiles)} profiles, {len(dc['irelandCSO']['quarters'])} Ireland CSO quarters, {len(dc['openDatasets'])} open repositories verified")
 
 
+def world_energy():
+    we = read("world-energy.json")
+    years = we.get("years", [])
+    assert years == list(range(2010, 2026)), f"Unexpected years: {years}"
+    econs = we.get("economies", [])
+    assert len(econs) == 35, f"Expected 35 economies, got {len(econs)}"
+    ids = {e["id"] for e in econs}
+    assert {"CHN", "USA", "IND", "JPN", "DEU", "FRA", "GBR", "RUS", "SAU", "IDN", "VNM", "MYS", "SGP", "WRL", "EU", "ASEAN"} <= ids
+    n_primary_2025 = 0
+    n_monthly_2026 = 0
+    for e in econs:
+        snap = e["snapshot"]
+        assert snap["genTWh"] is not None and snap["genTWh"] > 0, f"{e['id']} missing genTWh"
+        assert len(e["elecAnnual"]["gen"]) == len(years)
+        assert len(e["primaryAnnual"]["total"]) == len(years)
+        if snap["primaryYear"] == 2025 and snap["totalEnergyTWh"]:
+            n_primary_2025 += 1
+        if snap["latestMonth"] and snap["latestMonth"].startswith("2026-"):
+            n_monthly_2026 += 1
+    assert n_primary_2025 >= 30, f"Only {n_primary_2025} economies have 2025 primary energy"
+    assert n_monthly_2026 >= 28, f"Only {n_monthly_2026} economies have 2026 monthly electricity"
+    assert (DATA / "world-energy-summary.csv").is_file()
+    print(f"world-energy: {len(econs)} economies ({n_primary_2025} with 2025 primary energy, {n_monthly_2026} with 2026 monthly electricity)")
+
+
 if __name__ == "__main__":
     atlas()
     curves()
     datacenters()
+    world_energy()

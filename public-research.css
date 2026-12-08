@@ -52,3 +52,20 @@ province-energy-map{display:block;min-width:0;color:#e2eef0}
 @media(min-width:721px) and (max-width:980px){.top-inner{flex-wrap:wrap;row-gap:0}.nav{order:3;width:100%;justify-content:space-between}.tour-start{margin-left:auto}}
 @media(max-width:720px){.at-work{grid-template-columns:minmax(0,1fr) minmax(96px,25%);gap:5px}.at-main{height:230px}.at-detail{padding-left:8px}.at-filters{gap:5px}.at-notes{align-items:start}.pl-modes{grid-template-columns:1fr}.pl-bottom{grid-template-columns:1fr}.pl-sources{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pl-sources button{padding:8px}.pl-sources strong{font-size:12.5px}.pl-sources span{font-size:10.5px}.pl-controls{gap:8px 10px}.pl-charthead h2{font-size:17px}.pl-key small{margin-left:0}.pl-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pl-chart svg{min-height:145px}.pl-grid text,.pl-ticks text{font-size:15px}}
 @media(max-width:490px){.at-work{grid-template-columns:1fr}.at-main{height:250px}.at-detail{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;border-left:0;border-top:1px solid #41616b;padding:7px 0 0}.at-meta{grid-column:1/-1}.at-detail h3{grid-column:1;margin:0}.at-number{grid-column:1;grid-row:3}.at-unit{grid-column:1;grid-row:4}.at-yoy{grid-column:1;grid-row:5;margin:1px 0}.at-history{grid-column:2;grid-row:2/span 4;align-self:center;margin:0}.at-coverage{grid-column:1/-1}.at-filters{display:grid;grid-template-columns:1.2fr .72fr 1fr 1fr}.at-inset{right:3%}.at-seg button{padding:4px 8px}}
+/* World major countries energy panorama */
+.we-swatches{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#465f56;margin-top:6px}
+.we-swatches span{display:inline-flex;align-items:center;gap:5px}
+.we-swatches i{display:inline-block;width:11px;height:11px;border-radius:2px}
+.we-kpis-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.we-suff-list{display:grid;gap:10px;margin:12px 0}
+.we-suff-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:4px}
+.we-suff-head span{font-size:12px;color:#4e665d;font-variant-numeric:tabular-nums}
+.we-suff-head b{color:#154b3f}
+.we-suff-track{height:8px;border-radius:999px;background:#e4ede7;overflow:hidden}
+.we-suff-track i{display:block;height:100%;border-radius:999px;background:#3a8976}
+.we-suff-track i.is-export{background:#c57b2a}
+.we-table-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;width:100%;margin-bottom:8px}
+.we-sort-label{font-size:12px;font-weight:600;color:#425b52;display:inline-flex;align-items:center;gap:6px}
+.we-sort-label select{height:32px;border:1px solid #a6beb0;border-radius:4px;background:#fff;color:#1d3f36;padding:2px 7px;font-size:13px}
+@media(min-width:1020px){.we-kpis-6{grid-template-columns:repeat(6,minmax(0,1fr))}.we-kpis-6 strong{font-size:clamp(16px,1.45vw,22px)}}
+@media(max-width:720px){.we-kpis-6{grid-template-columns:repeat(2,minmax(0,1fr))}.we-suff-head{flex-direction:column;gap:2px}}
