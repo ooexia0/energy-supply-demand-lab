@@ -172,9 +172,42 @@ def world_energy():
     print(f"world-energy: {len(econs)} economies ({n_tfec_2025}/35 with 2000–2025 TFEC electrification, {len(we['sectoralBenchmarks'])} sectoral benchmarks)")
 
 
+def electricity_demand():
+    ed = read("electricity-demand.json")
+    g = ed["global"]
+    cn = ed["china"]
+    assert g["years"] == list(range(2000, 2026))
+    assert len(g["economies"]) == 35
+    n_m26 = 0
+    for e in g["economies"]:
+        s = e["snapshot"]
+        assert s["demandTWh"] and s["demandTWh"] > 0, f"{e['id']} missing demandTWh"
+        assert len(e["annual"]["demand"]) == 26
+        if (s.get("latestMonth") or "").startswith("2026-"):
+            n_m26 += 1
+    assert n_m26 >= 30, f"Only {n_m26} economies have 2026 monthly demand"
+    assert len(g["sectoralStructure"]) >= 10
+
+    assert cn["annualYears"] == list(range(2007, 2026))
+    assert len(cn["monthlyPeriods2006_2023"]) == 214
+    provs = cn["provinces"]
+    assert len(provs) == 31
+    sum_2025 = sum(p["snapshot"]["demand2025"] for p in provs)
+    assert abs(sum_2025 - 103682.0) < 1.0, f"31-province 2025 sum {sum_2025} != 103682"
+    for p in provs:
+        assert len(p["annualDemand"]) == 19
+        assert len(p["monthly2006_2023"]) == 214
+        assert p["snapshot"]["perCapitaKWh"] > 1000
+        assert p["snapshot"]["cagr14thFypPct"] is not None
+    assert (DATA / "world-electricity-demand.csv").is_file()
+    assert (DATA / "china-provincial-demand.csv").is_file()
+    print(f"electricity-demand: 35 global economies ({n_m26} with 2026 monthly), 31 China provinces (2025 sum={sum_2025:.2f} 亿kWh) verified")
+
+
 if __name__ == "__main__":
     atlas()
     curves()
     datacenters()
     hvac_loads()
     world_energy()
+    electricity_demand()

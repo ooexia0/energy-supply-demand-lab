@@ -166,6 +166,7 @@
 
   function projectCatalog() {
     const entries = libraries().filter(csvPath);
+    const demandCard = '<article class="lr-card"><div class="lr-kicker">Ember · 国家能源局 · 中电联 · Power-Lab · 2000—2026</div><h3>全球 35 国与国内 31 省区用电需求及发用平衡库</h3><p class="lr-intro">涵盖全球 35 个主要经济体 2000—2026-11 用电总需求、人均用电与中美欧分部门结构，以及中国全国（2025 首破 10 万亿千瓦时、2026 年 1—10 月四部门明细）与 31 省区 2006—2026 全社会用电量及“西电东送”净受入/净外送对账。</p><div class="lr-dataset-refs"><a href="#demand">全球各国用电 →</a><a href="#demand/cn">国内 31 省用电 →</a><a download href="./assets/public-data/world-electricity-demand.csv">全球 CSV ↓</a><a download href="./assets/public-data/china-provincial-demand.csv">31 省 CSV ↓</a></div></article>';
     const worldCard = '<article class="lr-card"><div class="lr-kicker">Energy Institute / OWID &amp; Ember · 2010—2026</div><h3>全球 31 个主要国家与 4 大区域能源电力全景库</h3><p class="lr-intro">覆盖亚太、东南亚、北美、欧洲、中东欧亚等主要国家一次能源消费结构、煤油气自给率、分电源装机容量（GW）与发电量（TWh）及 2026 年最新月度电力序列。</p><div class="lr-dataset-refs"><a href="#world">浏览各国能源全景 →</a><a download href="./assets/public-data/world-energy-summary.csv">下载 35 国总表 CSV ↓</a></div></article>';
     const elecRateCard = '<article class="lr-card"><div class="lr-kicker">IEA/Enerdata · 中电联 2026 · Eurostat · 2000—2026</div><h3>全球主要国家电气化率与分部门演进数据库</h3><p class="lr-intro">收录 35 个主要经济体 2000—2025 年终端能源消费电气化率、中电联与欧盟多口径对照、工业/建筑/交通分部门电气化率及 2015—2026 新车电动化渗透率。</p><div class="lr-dataset-refs"><a href="#world/elec">打开各国电气化率专题 →</a><a download href="./assets/public-data/world-electrification.csv">下载电气化率 CSV ↓</a></div></article>';
     const monitoring = '<article class="lr-card"><div class="lr-kicker">公开发布与获准公开的 Wind 摘取 · 多频率历史序列</div><h3>能源电力与经济监测数据</h3>'+
@@ -183,7 +184,7 @@
         (entry.description?'<p class="lr-intro">'+escapeCatalog(entry.description)+'</p>':'')+
         '<div class="lr-dataset-refs">'+(source?'<span>出处　'+source+'</span>':'')+view+csvDownload(entry)+'</div></article>';
     }).join("");
-    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+worldCard+elecRateCard+geography+curves+dcCard+hvacCard+monitoring+cards+'</div></section>';
+    return '<section class="lr-datasets"><h2>研究数据集</h2><div class="lr-catalog">'+demandCard+worldCard+elecRateCard+geography+curves+dcCard+hvacCard+monitoring+cards+'</div></section>';
   }
 
   function observationsTable(rows) {

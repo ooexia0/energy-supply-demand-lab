@@ -12,10 +12,10 @@ on:
         type: boolean
         default: true
       public_research:
-        description: 'Refresh public atlas, grid curves, HVAC load, or global country energy datasets'
+        description: 'Refresh public atlas, grid curves, HVAC load, global energy, or electricity demand datasets'
         type: choice
         default: none
-        options: [none, map, curves, hvac, world, all]
+        options: [none, map, curves, hvac, world, demand, all]
       digest:
         description: 'Draft the daily digest with DeepSeek (saved to the review queue, not published)'
         type: boolean
@@ -77,6 +77,9 @@ jobs:
           fi
           if [ "$SECTION" = world ] || [ "$SECTION" = all ]; then
             python3 scripts/world_energy_data.py
+          fi
+          if [ "$SECTION" = demand ] || [ "$SECTION" = all ]; then
+            python3 scripts/electricity_demand_data.py
           fi
       - name: Check public research datasets
         run: python3 scripts/validate_public_research.py

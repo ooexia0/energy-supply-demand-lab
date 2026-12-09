@@ -27,13 +27,13 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判'},
-    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
-  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', world:'data', energy:'data', atlas:'data', load:'data', series:'data',
+  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', atlas:'data', load:'data', series:'data',
     policy:'policy', views:'views', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
@@ -41,6 +41,7 @@
     return [
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
+      ['demand/cn','中国全年用电首破 10 万亿千瓦时，31 省区谁在净受入、谁在净外送？对比全球 35 国与国内分省用电。'],
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
@@ -174,9 +175,21 @@
         lead:'按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。',
         run:m => window.LabResources.dataset(m, focus)};
       return {kicker:'数据', title:'数据目录与统一检索',
-        lead:'一处检索站内的全球主要国家能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及机构/券商量化观点；下方列出站内全部数据集及出处。',
-        facts:[['数据板块','9','类'],['全球经济体','35','个']],
+        lead:'一处检索站内的全球 35 个主要经济体与国内 31 省区用电需求、全球能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及机构/券商量化观点；下方列出站内全部数据集及出处。',
+        facts:[['数据板块','11','类'],['全球/分省','35国·31省']],
         run:m => window.LabDataHub.render(m)};
+    },
+    demand(focus) {
+      if (typeof focus === 'string' && (focus === 'cn' || focus.startsWith('cn-'))) {
+        return {kicker:'数据 · 国内分省用电', title:'中国全国及 31 省区全社会用电量与发用电平衡',
+          lead:'融合国家能源局（2025年全国全社会用电量 103,682 亿千瓦时首破 10 万亿大关，2026年 1—10 月累计 89,442 亿千瓦时）、中电联供需报告、各省统计公报与 Power-Lab 2006—2023 年 214 期分省月度全序列（广东、海南延伸至 2026 年 10 月），系统呈现一二三产与居民消费结构、31 省区“西电东送·北电南供”发用电差额、人均用电量及“十四五”增速格局。',
+          facts:[['覆盖省区','31','个'],['年度序列','2007–2025'],['最新高频至','2026-10']],
+          run:m => window.ElectricityDemand.render(m, focus)};
+      }
+      return {kicker:'数据 · 全球与分省用电', title:'全球主要国家与国内各省区用电需求全景',
+        lead:'整合 Ember 全球电力年度/月度需求数据库（2000—2026-11）、OWID/Energy Institute 人均用电与跨境净输入序列、美国 EIA 与欧盟 Eurostat 终端分部门售电表，以及中国国家能源局与 31 个省级行政区全社会用电量，支持全球 35 个主要经济体与国内 31 省区一键切换对标。',
+        facts:[['全球经济体','35','个'],['国内省区','31','个'],['月度追踪至','2026-11']],
+        run:m => window.ElectricityDemand.render(m, focus)};
     },
     world(focus) {
       if (typeof focus === 'string' && (focus === 'elec' || focus.startsWith('elec-'))) {
@@ -322,6 +335,7 @@
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
       : page==='load'&&focus&&(focus==='hvac'||focus.startsWith('hvac-')) ? 'load/hvac'
+      : page==='demand'&&focus&&(focus==='cn'||focus.startsWith('cn-')) ? 'demand/cn'
       : page==='world'&&focus&&(focus==='elec'||focus.startsWith('elec-')) ? 'world/elec'
       : page;
     renderSubbar(group, subCurrent);

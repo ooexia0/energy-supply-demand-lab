@@ -15,10 +15,12 @@
     ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
     ['东南亚', '东盟 asean 新加坡 马来西亚 印尼 越南 泰国 菲律宾 曼谷'],
     ['电气化率', '终端用能电气化 电能占终端能源消费比重 工业电气化 建筑电气化 交通电气化 电动化 中电联'],
+    ['用电量', '全社会用电量 用电需求 电力消费 人均用电 西电东送 净受入 净外送 分省用电 全球用电'],
+    ['全社会用电', '用电量 电力消费 分省用电 一产 二产 三产 居民用电 10万亿'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['空调 降温', '采暖 热泵', '电气化率', '全球各国能源', '东南亚', '数据中心 负荷', '美国', '欧盟', 'TTF', '券商'];
+  const quick = ['全社会用电', '分省用电', '全球用电', '空调 降温', '电气化率', '东南亚', '数据中心 负荷', '美国', 'TTF', '券商'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -32,6 +34,51 @@
       const last = (s.points || []).at(-1);
       rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});
     }
+    try {
+      const ed = await (await fetch('./assets/public-data/electricity-demand.json')).json();
+      for (const e of ed.global?.economies || []) {
+        const s = e.snapshot || {};
+        rows.push({
+          kind:'全球各国用电',
+          name:e.name+'（'+e.id+'）用电需求与人均用电序列',
+          region:e.region,
+          freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2000—2025）',
+          value:'2025 用电 '+fmt(s.demandTWh)+' TWh（人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh）',
+          period:'2000—'+(s.latestMonth || s.demandYear || '2025'),
+          source:'Ember & OWID / Energy Institute',
+          href:'#demand/'+encodeURIComponent(e.id),
+          extra:['全球用电 用电量 电力需求 人均用电 净受入', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+        });
+      }
+      for (const sp of ed.china?.national?.sectoralPeriods || []) {
+        rows.push({
+          kind:'国内分省用电',
+          name:'中国全国全社会用电量及四部门结构（'+sp.period+'）',
+          region:'全国',
+          freq:'国家能源局统计发布',
+          value:fmt(sp.totalYiKWh)+' 亿千瓦时（+'+sp.yoyPct+'%）',
+          period:sp.period,
+          source:'国家能源局（NEA）',
+          href:'#demand/cn',
+          extra:'全国 全社会用电量 第一产业 第二产业 第三产业 城乡居民 充换电 算力 10万亿 '+sp.highlights,
+        });
+      }
+      for (const p of ed.china?.provinces || []) {
+        const s = p.snapshot || {};
+        const bal = (s.netImport2025 || 0) >= 0 ? '净受入 +'+Math.round(s.netImport2025)+' 亿' : '净外送 '+Math.round(Math.abs(s.netImport2025))+' 亿';
+        rows.push({
+          kind:'国内分省用电',
+          name:p.name+'全社会用电量与发用电平衡（全国第 '+s.rank2025+' 位）',
+          region:p.region,
+          freq:p.monthly2024_2026 ? '年度（2007—2025）+ 月度至 2026-10' : '年度（2007—2025）+ 214期月度',
+          value:'2025 用电 '+fmt(s.demand2025)+' 亿kWh · '+bal+' · 人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh',
+          period:'2006—'+(p.monthly2024_2026 ? '2026-10' : '2025'),
+          source:s.sourceName || '统计公报 / Power-Lab',
+          href:'#demand/cn-'+encodeURIComponent(p.code),
+          extra:['国内分省用电 全社会用电量 发用电平衡 西电东送 人均用电', p.name, p.nameEn, p.region, s.balanceRole, s.note || ''].join(' '),
+        });
+      }
+    } catch {}
     try {
       const world = await (await fetch('./assets/public-data/world-energy.json')).json();
       for (const e of world.economies || []) {
