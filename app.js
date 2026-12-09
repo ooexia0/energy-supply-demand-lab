@@ -27,14 +27,14 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判', tabs:[['hotspot','全部专题'],['hotspot/aidc-power-2026','算力中心与用电'],['hotspot/hormuz-2026','霍尔木兹海峡'],['hotspot/daily','每日动态']]},
-    data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['supply','保供与气象水文'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/press','电力报·能源报'],['views/broker','券商与投行'],['views/reports','定期报告'],['views/compare','预测对照']]},
-    study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
+    study: {label:'研究', tabs:[['knowledge','研究专题'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
-  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', views:'views', knowledge:'study', research:'study', briefs:'study', tools:'tools'};
+  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
+    policy:'policy', views:'views', knowledge:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
@@ -177,7 +177,7 @@
         run:m => window.LabResources.dataset(m, focus)};
       return {kicker:'数据', title:'数据目录与统一检索',
         lead:'一处检索站内的全球 35 个主要经济体与国内 31 省区用电需求、全球能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及机构/券商量化观点；下方列出站内全部数据集及出处。',
-        facts:[['数据板块','11','类'],['全球/分省','35国·31省']],
+        facts:[['数据板块','15','类'],['全球/分省','35国·31省']],
         run:m => window.LabDataHub.render(m)};
     },
     demand(focus) {
@@ -207,9 +207,27 @@
     energy(focus) {
       const synced = [data().energy, data().provinces].map(d => d?.sync?.lastSuccess || d?.asOf || '').filter(Boolean).sort().at(-1) || '';
       return {kicker:'数据 · 燃料与价格', title:'一次能源供给与价格',
-        lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 07:37 检查更新。',
+        lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 07:37 检查更新。另可前往 <a href="#supply/coal-lng">保供与气象水文专区 ↗</a> 查看电煤库存可用天数、秦广海运运价、广东三大接收站 LNG 挂牌价与冷暖度日数联动监测。',
         facts:[['指标序列',allSeries().length,'组'],['最近同步',esc(synced.slice(5,10) || '—')]],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'energy',id); }};
+    },
+    supply(focus) {
+      return {kicker:'数据 · 保供与气象水文', title:'气象水文度日数、燃料库存运价与南方五省电经监测', badge:'real',
+        lead:'每日 06:40 自动衔接 Open-Meteo ERA5 历史定版、近期实况与未来 14 天预报，计算 10 大负荷中心冷暖度日数（CDD/HDD）及澜沧江、金沙江、红水河、乌江四大水电流域降水距平；同步盘活站内 180 条存量序列中的电煤日耗与库存可用天数、秦广线海运运价、供粤三大接收站 LNG 挂牌价、南方五省区经济与分电源实绩，并附 12 组常用统计口径说明。',
+        facts:[['气象与流域站','14','个'],['存量联动序列','180','项'],['口径对照','12','组']],
+        run:m => window.LabSupplyMonitor.render(m, focus)};
+    },
+    literature(focus) {
+      return {kicker:'研究 · 文献与参数库', title:'学术文献题录跟踪与关键技术经济参数库',
+        lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，标注软硬科学方向与研究方法标签，辅助研究人员核对全文后按标准模板录入参数；同步收录经核对公开报告与政策原文的首批技术经济基准参数表及 data/ingest 准入红线规范。',
+        facts:[['期刊与预印本','自动跟踪'],['已核录基准参数','12','项'],['更新机制','待审把关']],
+        run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
+    },
+    ontology() {
+      return {kicker:'研究 · 图谱实体词表', title:'能源电力供需领域知识图谱标准实体词表',
+        lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。',
+        facts:[['标准实体大类','7','类'],['规范编码实体','460','项'],['一期确定性关系','4','类']],
+        run:m => window.LabLiteratureHub.renderOntology(m)};
     },
     atlas(focus) {
       return {kicker:'数据 · 分省发电', title:'分省发电量与电源结构',

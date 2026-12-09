@@ -1,0 +1,46 @@
+name: Academic literature metadata tracking
+on:
+  schedule:
+    # 22:20 UTC Monday & Thursday = 06:20 Tuesday & Friday Beijing time (staggered ahead of all daily jobs).
+    - cron: '20 22 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      from_date:
+        description: 'Earliest publication date (YYYY-MM-DD)'
+        type: string
+        default: '2024-06-01'
+
+concurrency:
+  group: literature-metadata-tracking
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Track OpenAlex, Crossref core power journals, and arXiv preprints
+        run: python3 scripts/sync_literature.py --from-date "${{ inputs.from_date || '2024-06-01' }}"
+      - name: Validate data/ingest guardrails
+        run: python3 scripts/validate_ingest.py
+      - name: Commit updated literature metadata catalog
+        run: |
+          git add -- data/literature/catalog.json data/review/literature/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh academic literature metadata catalog and review hints"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 8
+            done
+          fi

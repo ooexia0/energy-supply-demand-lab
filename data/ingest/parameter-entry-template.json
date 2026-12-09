@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "templateNote": "公开学术文献与权威机构报告技术经济参数人工核录标准模板。录入前请确认来源公开发表且原文依据句（evidenceQuote）包含所录数值。",
+  "entries": [
+    {
+      "paramId": "PARAM-TEMPLATE-001",
+      "entityId": "TECH-DC-TRAIN",
+      "name": "AI大模型预训练算力集群液冷系统年均PUE",
+      "category": "新型负荷特性参数",
+      "recommendedBase": 1.18,
+      "valueRange": [1.12, 1.25],
+      "unit": "无量纲（总能耗/IT设备能耗）",
+      "region": "中国南方湿热气候区 / 通用基准",
+      "scenarioCondition": "冷板式液冷为主，机架单柜功率 >= 20kW，年均负载率 65%—85%",
+      "sourceType": "公开研究报告",
+      "sourceTitle": "2024 United States Data Center Energy Usage Report",
+      "sourceOrgOrJournal": "Lawrence Berkeley National Laboratory (LBNL)",
+      "year": 2024,
+      "doiOrUrl": "https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+      "evidenceQuote": "Liquid-cooled high-density AI clusters achieve annual average PUE values typically ranging from 1.12 to 1.25 depending on ambient wet-bulb conditions.",
+      "verifiedStatus": "template_example"
+    }
+  ]
+}

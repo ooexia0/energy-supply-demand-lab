@@ -1,0 +1,2 @@
+series_code,series_name,topic,region,frequency,unit,statistical_basis,source_name,source_url,period,value
+EXAMPLE_PUBLIC_001,江苏:全社会用电量:当月值,用电与行业,江苏,月,亿千瓦时,全社会口径（公开发布统计月报）,江苏省统计局公开统计月报,https://tj.jiangsu.gov.cn/,2025-12,758.4

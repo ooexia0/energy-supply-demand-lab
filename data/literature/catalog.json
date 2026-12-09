@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09T21:57:58+08:00",
+  "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
+  "paperCount": 51,
+  "oaCount": 29,
+  "papers": [
+    {
+      "id": "cr-10.1016/j.joule.2026.102783",
+      "title": "A glocalized battery circular economy amidst the EU black mass export ban",
+      "authors": [
+        "Yang Yuyao",
+        "Zhou Haiwei",
+        "Li Wen",
+        "Shi Xunpeng"
+      ],
+      "journal": "Joule",
+      "pubDate": "2026-12-08",
+      "year": 2026,
+      "doi": "10.1016/j.joule.2026.102783",
+      "url": "https://doi.org/10.1016/j.joule.2026.102783",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.12773v1",
+      "title": "Identification of stability prone electric power system conditions with a dynamic security assessment tool",
+      "authors": [
+        "Matjaz Skrlec",
+        "Jernej Lasnik",
+        "Urban Rudez"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-08",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.12773v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.12773v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "System operators play a key role in maintaining the secure and reliable operation of modern power systems. However, increasing electricity demand, the integration of renewable energy sources, and changes in electricity market structures have gradually reduced system resilience to contingencies. As a result, the need for online monitoring of dynamic stability has increased, since conventional offline studies based on assumed worst case scenarios may fail to identify the actual most critical operating states. This pa…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.12768v1",
+      "title": "Dynamic Security Assessment of the Slovenian Electric Power System",
+      "authors": [
+        "Matjaz Skrlec",
+        "Jernej Lasnik",
+        "Urban Rudez"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-08",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.12768v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.12768v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "The increasing penetration of dispersed and often unpredictable renewable energy sources, combined with the stochastic behaviour of electricity markets, poses daily challenges to the stability of modern electric power systems. This paper addresses this issue by presenting a dynamic security assessment of the Slovenian electric power system, with a focus on its dynamic stability properties. The proposed tool gathers information about arbitrary, including real-time, operational states of the power system and feeds th…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.12400v1",
+      "title": "Data Center Flexibility Mitigates Costs and Emissions Across Coal Policy Pathways: Evidence from the U.S. Midwest",
+      "authors": [
+        "Dipanjan Ghose",
+        "Wangbo Tang",
+        "Jun He",
+        "Haixiang Sun"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-08",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.12400v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.12400v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Rapid data center (DC) growth strains electricity systems, but the resulting costs and emissions depend on how demand is served. Using the U.S. Midwest as a case study, a region historically reliant on coal, we investigate how intraday DC demand flexibility influences long-term generation investment, system costs, and emissions under contrasting coal-policy pathways. Through multiperiod capacity expansion modeling, we find that flexible DC demand shifts generation investment from natural gas toward solar power by a…",
+      "candidateHint": "Under high data center growth, 50% hourly demand flexibility increases solar capacity by 18.7 GW and reduces natural gas capacity by 16.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.10678v1",
+      "title": "VOLT: A Foundation Model for Universal Time-Series Forecasting of Power Systems",
+      "authors": [
+        "Yanshuo Ge",
+        "Yanzhen Zhou",
+        "Qinglai Guo"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-07",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.10678v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.10678v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "The rapid deployment of renewable energy resources and the evolving characteristics of load demand have created increasing zero-shot and few-shot forecasting requirements in modern power systems. These scenarios are challenging for conventional end-to-end supervised models, which usually rely on sufficient task-specific historical data. To address this issue, this paper proposes VOLT, a covariate-informed foundation model for universal time-series forecasting of power systems. VOLT supports zero-shot forecasting fo…",
+      "candidateHint": "Compared with the second-best foundation model, VOLT reduces the RMSE by 32.6%, 13.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.10376v1",
+      "title": "Impact of Renewable Energy Penetration on Data Center Reliability: A Coupled Electrical and Thermal Simulation Framework",
+      "authors": [
+        "Mariamawit Gashahun Arega",
+        "Jesse Thornburg",
+        "Chisom Ogbogu"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-07",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.10376v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.10376v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "As power grids displace synchronous generation with inverter-based renewables, system inertia falls and frequency becomes harder to regulate, posing a reliability risk to mission-critical infrastructure such as data centers whose cooling depends on uninterrupted supply. This paper presents a unified MATLAB/Simulink framework that couples an inertia-dependent grid model to an actively-managed data center, linking grid-side frequency dynamics to facility-side electrical backup logic and first-order cooling thermal dy…",
+      "candidateHint": "The framework is exercised deterministically and then through a Monte Carlo sensitivity analysis of 50 independent stochastic realizations at each of nine penetration levels from 5% to 90%, over a 300-second horizon.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.10084v1",
+      "title": "Synchrophasor Data-Driven Investigation of Real-World Unstable Controller Dynamics",
+      "authors": [
+        "Chetan Mishra",
+        "Bikal Pudasaini",
+        "Luigi Vanfretti",
+        "Jaime Delaree"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-06",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.10084v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.10084v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Rapid grid decarbonization and the deployment of Inverter-Based Resources (IBRs) have given rise to unforeseen and unwanted dynamics that conventional simulation fails to predict due to a lack of adequate asset models. This work applies measurement-driven analysis techniques, spectral analysis and system identification, to synchrophasor data to diagnose root causes of unforeseen dynamic behaviour across three specific cases. Case 1: Data Center UPS Instability (14.7 Hz). Following the decommissioning of a hydro pow…",
+      "candidateHint": "A 105 MW PV facility showed recurring abnormal dynamic response during sunrise and sunset (low active power operation).",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115760",
+      "title": "Geopolitical risk and renewable energy in Europe: Institutions, shocks, and energy security",
+      "authors": [
+        "Falcone Pasquale Marcello",
+        "Errichiello Grazia",
+        "Giganti Patrizio"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-05",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115760",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115760",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.09039v1",
+      "title": "A Training-Free LLM-based Agentic System for Natural-Language-Guided Customized Power Grid Model Generation",
+      "authors": [
+        "Zhenghao Zhou",
+        "Yiyan Li",
+        "Yike Guo",
+        "Xinyi Ma"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-05",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.09039v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.09039v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Power system studies often require grid models with prescribed network properties and operating conditions. This paper presents a training-free agentic system that combines a Large Language Model (LLM) with engineering tools for customized power grid model generation and revision. The LLM agent interprets natural-language requests to establish structured engineering requirements, which guide task planning and tool selection for model construction and evaluation. Throughout execution, the agent uses validation feedb…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.08659v1",
+      "title": "ReCALL: Re-Certified Affine Lagrangian Lower Bounds on ACOPF Across Load Profiles",
+      "authors": [
+        "Saba Rafiei",
+        "Samuel Chevalier"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-05",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.08659v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.08659v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Power system studies solve ACOPF at thousands of operating points. The second-order cone relaxation gives a lower bound that shows how far a dispatch can be from optimal and is used in branch-and-bound, bound tightening, and many other applications. This bound needs a solve at every point, which is slow on large networks, and the value a solver reports may be unattainable even when it flags optimality. This paper makes the bound certified and reusable. We propose a closed-form certificate that turns any dual multip…",
+      "candidateHint": "On a year of real hourly loads on large networks, pools built from other sampled loads bound every hour with mean gaps of at most 0.0045%.",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115749",
+      "title": "Mind the gap: A retrospective assessment of cost projections and demand assumptions for solar hybrid mini-grids in Sub-Saharan Africa",
+      "authors": [
+        "Yang Qinyou",
+        "Zhu Niwei",
+        "Wang Xinran",
+        "Zhang Wulin"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-04",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115749",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115749",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.gloei.2026.09.003",
+      "title": "An improved control method for active-power and frequency response of grid-forming VSG grid-connected system based on lead correction",
+      "authors": [
+        "Peng Xinyu",
+        "Shi Rongliang",
+        "Li Meishu",
+        "Li Junhui"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-03",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.09.003",
+      "url": "https://doi.org/10.1016/j.gloei.2026.09.003",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.09.003",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1038/s41560-026-02165-9",
+      "title": "Texture engineering of layered dielectrics via mixed stackings for high-efficiency capacitive energy storage",
+      "authors": [
+        "Gong Chengzhuan",
+        "Peng Dingyu",
+        "Liu Yiqian",
+        "Yang Bingbing"
+      ],
+      "journal": "Nature Energy",
+      "pubDate": "2026-12-02",
+      "year": 2026,
+      "doi": "10.1038/s41560-026-02165-9",
+      "url": "https://doi.org/10.1038/s41560-026-02165-9",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.joule.2026.102751",
+      "title": "Two-step pure-phase perovskite crystallization guided by hard-soft-acid-base theory for efficient HTL-free carbon-based perovskite solar cells",
+      "authors": [
+        "Li Ziwei",
+        "Wu Zhujie",
+        "Li Xijie",
+        "Mai Xueyun"
+      ],
+      "journal": "Joule",
+      "pubDate": "2026-12-01",
+      "year": 2026,
+      "doi": "10.1016/j.joule.2026.102751",
+      "url": "https://doi.org/10.1016/j.joule.2026.102751",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.joule.2026.102753",
+      "title": "Solar cell efficiency tables: Version 69",
+      "authors": [
+        "Green Martin A.",
+        "Dunlop Ewan D.",
+        "Yoshita Masahiro",
+        "Kopidakis Nikos"
+      ],
+      "journal": "Joule",
+      "pubDate": "2026-12-01",
+      "year": 2026,
+      "doi": "10.1016/j.joule.2026.102753",
+      "url": "https://doi.org/10.1016/j.joule.2026.102753",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129365",
+      "title": "Electro-thermal feasibility-aware SafeSAC for battery energy storage participation in the imbalance settlement market",
+      "authors": [
+        "Tong Bingsong",
+        "Zhu Xiang",
+        "Su Boman",
+        "Wang Chao"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-01",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129365",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129365",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115751",
+      "title": "Socio-economic implications of South Africa's transition to renewable energy: A just transition perspective",
+      "authors": [
+        "Nkosi Sicelo Hezekiel",
+        "Oviroh Peter Ozaveshe",
+        "Jen Tien-Chien"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-01",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115751",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115751",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129307",
+      "title": "Unlocking public EV charging flexibility for grid balancing: A year-long empirical assessment of unidirectional and bidirectional smart charging in Prague",
+      "authors": [
+        "Štogl Ondřej",
+        "Miltner Marek",
+        "Zíka Jakub",
+        "Tichý Martin"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-11-23",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129307",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129307",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.gloei.2026.05.014",
+      "title": "An integrated forecasting method for distributed photovoltaic and load considering demand response based on information exergy",
+      "authors": [
+        "Chi Jialu",
+        "Wang Han",
+        "Yan Jie",
+        "Zhang Ziyun"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-11-19",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.05.014",
+      "url": "https://doi.org/10.1016/j.gloei.2026.05.014",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.05.014",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 1
+    },
+    {
+      "id": "cr-10.1016/j.eneco.2026.109688",
+      "title": "Flow-based market coupling and market integration in the Nordic electricity market: Evidence from price convergence and transmission",
+      "authors": [
+        "Tselika Kyriaki",
+        "Tselika Maria",
+        "Demetriades Elias"
+      ],
+      "journal": "Energy Economics",
+      "pubDate": "2026-11-12",
+      "year": 2026,
+      "doi": "10.1016/j.eneco.2026.109688",
+      "url": "https://doi.org/10.1016/j.eneco.2026.109688",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.23919/pcmp.2025.000228",
+      "title": "Global-Local Feature Fusion Network for Drone-Captured Power Grid Inspection Image Retrieval",
+      "authors": [
+        "Chen Zhenyu",
+        "Lü Hongwei",
+        "Du Jianguang",
+        "Li Jiwei"
+      ],
+      "journal": "Protection and Control of Modern Power Systems (电力系统保护与控制英文版)",
+      "pubDate": "2026-11-03",
+      "year": 2026,
+      "doi": "10.23919/pcmp.2025.000228",
+      "url": "https://doi.org/10.23919/pcmp.2025.000228",
+      "oaUrl": "https://doi.org/10.23919/pcmp.2025.000228",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oa-10.1016/j.ynexs.2026.100162",
+      "title": "Electricity demand and grid impacts of AI data centers: Challenges and prospects",
+      "authors": [
+        "Xin Chen",
+        "Xiaoyang Wang",
+        "Ana Colacelli",
+        "Matt Lee"
+      ],
+      "journal": "Nexus",
+      "pubDate": "2026-08-17",
+      "year": 2026,
+      "doi": "10.1016/j.ynexs.2026.100162",
+      "url": "https://doi.org/10.1016/j.ynexs.2026.100162",
+      "oaUrl": "https://doi.org/10.1016/j.ynexs.2026.100162",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The rapid growth of artificial intelligence (AI) is driving an unprecedented increase in the electricity demand of AI data centers, raising emerging challenges for electric power grids. Understanding the characteristics of AI data-center loads and their interactions with the grid is therefore critical for ensuring both reliable power-system operation and sustainable AI development. This paper provides a comprehensive review and vision of this evolving landscape. Specifically, this paper (1) presents an overview of …",
+      "candidateHint": "",
+      "citedBy": 204
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3702854",
+      "title": "Frequency-Domain Characterization of Load Demand From Electrified Highways",
+      "authors": [
+        "Gupta Ashutossh",
+        "Kekatos Vassilis",
+        "Yang Ruoyu",
+        "Aliprantis Dionysios"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-06-11",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3702854",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3702854",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 1
+    },
+    {
+      "id": "cr-10.1109/tsg.2026.3700490",
+      "title": "A Spatiotemporal Information Extraction-Based FDI Attack Detection and Data Recovery Architecture for Wind Power Prediction Systems",
+      "authors": [
+        "Jiao Xuguo",
+        "Zhao Xinxin",
+        "Deng Ruilong",
+        "Zhao Shiyi"
+      ],
+      "journal": "IEEE Transactions on Smart Grid",
+      "pubDate": "2026-06-05",
+      "year": 2026,
+      "doi": "10.1109/tsg.2026.3700490",
+      "url": "https://doi.org/10.1109/tsg.2026.3700490",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tsg.2026.3699332",
+      "title": "Robust Observer-Enhanced Resilient Control of Grid-Following LCL Inverters Under Cyber Sensor Attacks",
+      "authors": [
+        "Khah Mahdi Bahrami",
+        "Mahdian Dehkordi Nima",
+        "Daneshmehr Amin",
+        "Hamzeh Mohsen"
+      ],
+      "journal": "IEEE Transactions on Smart Grid",
+      "pubDate": "2026-06-02",
+      "year": 2026,
+      "doi": "10.1109/tsg.2026.3699332",
+      "url": "https://doi.org/10.1109/tsg.2026.3699332",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.23919/pcmp.2025.000342",
+      "title": "Distributed Cooperative Control Strategy for Voltage Regulation and Load Balancing in Flexible Interconnected Distribution Networks",
+      "authors": [
+        "Zhang Yumin",
+        "Zhang Nianshang",
+        "Ji Xingquan",
+        "Wen Fushuan"
+      ],
+      "journal": "Protection and Control of Modern Power Systems (电力系统保护与控制英文版)",
+      "pubDate": "2026-04-09",
+      "year": 2026,
+      "doi": "10.23919/pcmp.2025.000342",
+      "url": "https://doi.org/10.23919/pcmp.2025.000342",
+      "oaUrl": "https://doi.org/10.23919/pcmp.2025.000342",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.17775/cseejpes.2022.02620",
+      "title": "Three-Stage Coordinated Operation of Electric and Natural Gas Systems with High Penetration of Renewables",
+      "authors": [],
+      "journal": "CSEE Journal of Power and Energy Systems (中国电机工程学会学报英文版)",
+      "pubDate": "2026",
+      "year": 2026,
+      "doi": "10.17775/cseejpes.2022.02620",
+      "url": "https://doi.org/10.17775/cseejpes.2022.02620",
+      "oaUrl": "https://doi.org/10.17775/cseejpes.2022.02620",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.17775/cseejpes.2024.06300",
+      "title": "Online Probabilistic Load Forecasts Considering Data Gaps",
+      "authors": [],
+      "journal": "CSEE Journal of Power and Energy Systems (中国电机工程学会学报英文版)",
+      "pubDate": "2026",
+      "year": 2026,
+      "doi": "10.17775/cseejpes.2024.06300",
+      "url": "https://doi.org/10.17775/cseejpes.2024.06300",
+      "oaUrl": "https://doi.org/10.17775/cseejpes.2024.06300",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.17775/cseejpes.2022.08430",
+      "title": "Decentralized Robust Co-Optimization of P2P Energy Trading and Integrated Electricity-Heat-Gas-Hydrogen System Planning",
+      "authors": [],
+      "journal": "CSEE Journal of Power and Energy Systems (中国电机工程学会学报英文版)",
+      "pubDate": "2026",
+      "year": 2026,
+      "doi": "10.17775/cseejpes.2022.08430",
+      "url": "https://doi.org/10.17775/cseejpes.2022.08430",
+      "oaUrl": "https://doi.org/10.17775/cseejpes.2022.08430",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.17775/cseejpes.2023.00400",
+      "title": "Forecasting Multi-Timescale Demand Response Potential Using Characteristic Maps",
+      "authors": [],
+      "journal": "CSEE Journal of Power and Energy Systems (中国电机工程学会学报英文版)",
+      "pubDate": "2026",
+      "year": 2026,
+      "doi": "10.17775/cseejpes.2023.00400",
+      "url": "https://doi.org/10.17775/cseejpes.2023.00400",
+      "oaUrl": "https://doi.org/10.17775/cseejpes.2023.00400",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oa-10.1038/s41560-025-01704-0",
+      "title": "Power price stability and the insurance value of renewable technologies",
+      "authors": [
+        "Daniel Navia Simon",
+        "Laura Díaz Anadón"
+      ],
+      "journal": "Nature Energy",
+      "pubDate": "2025-01-28",
+      "year": 2025,
+      "doi": "10.1038/s41560-025-01704-0",
+      "url": "https://doi.org/10.1038/s41560-025-01704-0",
+      "oaUrl": "https://www.nature.com/articles/s41560-025-01704-0.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "To understand if renewables stabilize or destabilize electricity prices, we simulate European power markets as projected by the National Energy and Climate Plans for 2030 but replicating the historical variability in electricity demand, the prices of fossil fuels and weather. We propose a β -sensitivity metric, defined as the projected increase in the average annual price of electricity when the price of natural gas increases by 1 euro. We show that annual power prices spikes would be more moderate because the β -s…",
+      "candidateHint": "Deployment of solar photovoltaic and wind technologies exceeding 30% of the 2030 target would lower it further, below 0.",
+      "citedBy": 91
+    },
+    {
+      "id": "oa-10.1016/j.apenergy.2025.125287",
+      "title": "Toward net zero: Assessing the decarbonization impact of global commercial building electrification",
+      "authors": [
+        "Tianyi Wang",
+        "Minda Ma",
+        "Nan Zhou",
+        "Zhili Ma"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2025-01-18",
+      "year": 2025,
+      "doi": "10.1016/j.apenergy.2025.125287",
+      "url": "https://doi.org/10.1016/j.apenergy.2025.125287",
+      "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0306261925000170/pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软科学",
+      "topics": [
+        "电力经济耦合与行业分解",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "计量回归与因素分解"
+      ],
+      "abstract": "Electrification is expected to accelerate the low-carbon transition in building operations globally. However, the extent to which building electrification reduces carbon emissions depends on the decarbonization of electricity. This study is the first to evaluate how the operational carbon intensity of commercial buildings has changed since 2000 and to assess the decarbonization impact of building electrification across different countries via the decomposing structural decomposition method. The key findings indicat…",
+      "candidateHint": "The key findings indicate that (1) the operational carbon intensity of commercial buildings showed a decreasing trend, with a sharper decline after 2011 (average annual decrease across 16 countries: −3.8 % per year).",
+      "citedBy": 60
+    },
+    {
+      "id": "oa-10.1016/j.joule.2024.11.016",
+      "title": "System impacts of wind energy developments: Key research challenges and opportunities",
+      "authors": [
+        "Russell McKenna",
+        "Johan Lilliestam",
+        "Heidi Heinrichs",
+        "Jann Michael Weinand"
+      ],
+      "journal": "Joule",
+      "pubDate": "2025-01-01",
+      "year": 2025,
+      "doi": "10.1016/j.joule.2024.11.016",
+      "url": "https://doi.org/10.1016/j.joule.2024.11.016",
+      "oaUrl": "https://www.cell.com/joule/pdf/S2542-4351(24)00513-0.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity. Although fully commercial, many challenges remain in achieving the required scale-up, relating to integrating wind farms into wider technical, economic, social, and natural systems. We review the main challenges, outline existing solutions, and propose future research needed to overcome existing problems. Although the techno-economic challenges of grid and market integration are seen as s…",
+      "candidateHint": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity.",
+      "citedBy": 180
+    },
+    {
+      "id": "oa-10.1038/s41467-024-54853-3",
+      "title": "Designing a sector-coupled European energy system robust to 60 years of historical weather data",
+      "authors": [
+        "Ebbe Kyhl Gøtske",
+        "Gorm Bruun Andresen",
+        "Fabian Neumann",
+        "Marta Victoria"
+      ],
+      "journal": "Nature Communications",
+      "pubDate": "2024-12-16",
+      "year": 2024,
+      "doi": "10.1038/s41467-024-54853-3",
+      "url": "https://doi.org/10.1038/s41467-024-54853-3",
+      "oaUrl": "https://www.nature.com/articles/s41467-024-54853-3.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软硬交叉",
+      "topics": [
+        "负荷预测与气象水文耦合",
+        "电力电量平衡与保供充裕度",
+        "电力经济耦合与行业分解"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "As energy systems transform to rely on renewable energy and electrification to mitigate climate change, they encounter stronger year-to-year variability in energy supply and demand. Yet, most infrastructure planning relies on a single weather year, risking a potential lack of robustness. In this paper, we optimize capacity layouts for a European energy system under net-zero CO2 emissions for 62 different weather years. Subsequently, we fix the layouts and optimize their operation in every other weather year to asse…",
+      "candidateHint": "Our analysis shows a variation of ± 10% in total system costs across weather years.",
+      "citedBy": 126
+    },
+    {
+      "id": "oa-10.1093/biosci/biae087",
+      "title": "The 2024 state of the climate report: Perilous times on planet Earth",
+      "authors": [
+        "William J. Ripple",
+        "Christopher Wolf",
+        "Jillian W. Gregg",
+        "Johan Rockström"
+      ],
+      "journal": "BioScience",
+      "pubDate": "2024-10-08",
+      "year": 2024,
+      "doi": "10.1093/biosci/biae087",
+      "url": "https://doi.org/10.1093/biosci/biae087",
+      "oaUrl": "https://doi.org/10.1093/biosci/biae087",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软硬交叉",
+      "topics": [
+        "负荷预测与气象水文耦合",
+        "电力经济耦合与行业分解",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "计量回归与因素分解",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "We are on the brink of an irreversible climate disaster. This is a global emergency beyond any doubt. Much of the very fabric of life on Earth is imperiled. We are stepping into a critical and unpredictable new phase of the climate crisis. For many years, scientists, including a group of more than 15,000, have sounded the alarm about the impending dangers of climate change driven by increasing greenhouse gas emissions and ecosystem change (Ripple et al. 2020). For half a century, global warming has been correctly p…",
+      "candidateHint": "As of 2022, global fossil fuel combustion and industrial processes account for approximately 90% of these emissions, whereas land-use change, primarily deforestation, accounts for approximately 10% (supplemental figure S2).",
+      "citedBy": 653
+    },
+    {
+      "id": "oa-10.1038/s41558-024-02104-0",
+      "title": "Feasible deployment of carbon capture and storage and the requirements of climate targets",
+      "authors": [
+        "Tsimafei Kazlou",
+        "Aleh Cherp",
+        "Jessica Jewell"
+      ],
+      "journal": "Nature Climate Change",
+      "pubDate": "2024-09-25",
+      "year": 2024,
+      "doi": "10.1038/s41558-024-02104-0",
+      "url": "https://doi.org/10.1038/s41558-024-02104-0",
+      "oaUrl": "https://www.nature.com/articles/s41558-024-02104-0.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Climate change mitigation requires the large-scale deployment of carbon capture and storage (CCS). Recent plans indicate an eight-fold increase in CCS capacity by 2030, yet the feasibility of CCS expansion is debated. Using historical growth of CCS and other policy-driven technologies, we show that if plans double between 2023 and 2025 and their failure rates decrease by half, CCS could reach 0.37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways. Staying on-track to 2 °C would r…",
+      "candidateHint": "37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways.",
+      "citedBy": 257
+    },
+    {
+      "id": "oa-10.51594/estj.v5i8.1460",
+      "title": "Policy and regulatory framework supporting renewable energy microgrids and energy storage systems",
+      "authors": [
+        "Chijioke Paul Agupugo",
+        "Abidemi Obatoyinbo Ajayi",
+        "Chinonso Nwanevu",
+        "Segun Samuel Oladipo"
+      ],
+      "journal": "Engineering Science & Technology Journal",
+      "pubDate": "2024-08-24",
+      "year": 2024,
+      "doi": "10.51594/estj.v5i8.1460",
+      "url": "https://doi.org/10.51594/estj.v5i8.1460",
+      "oaUrl": "https://fepbl.com/index.php/estj/article/download/1460/1698",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "The transition towards sustainable energy systems necessitates robust policy and regulatory frameworks to support the deployment of renewable energy microgrids and energy storage systems. This paper provides an overview of the critical components and benefits of these frameworks in facilitating the integration of renewable energy technologies. Renewable energy microgrids, which can operate independently or in conjunction with the main power grid, offer significant advantages in enhancing energy security, resilience…",
+      "candidateHint": "",
+      "citedBy": 145
+    },
+    {
+      "id": "oa-10.1016/j.adapen.2024.100185",
+      "title": "Planning reliable wind- and solar-based electricity systems",
+      "authors": [
+        "Tyler Ruggles",
+        "Edgar Virgüez",
+        "Natasha D. Reich",
+        "Jacqueline A. Dowling"
+      ],
+      "journal": "Advances in Applied Energy",
+      "pubDate": "2024-08-10",
+      "year": 2024,
+      "doi": "10.1016/j.adapen.2024.100185",
+      "url": "https://doi.org/10.1016/j.adapen.2024.100185",
+      "oaUrl": "https://doi.org/10.1016/j.adapen.2024.100185",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "负荷预测与气象水文耦合",
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Resource adequacy, or ensuring that electricity supply reliably meets demand, is more challenging for wind- and solar-based electricity systems than fossil-fuel-based ones. Here, we investigate how the number of years of past weather data used in designing least-cost systems relying on wind, solar, and energy storage affects resource adequacy. We find that nearly 40 years of weather data are required to plan highly reliable systems (e.g., zero lost load over a decade). In comparison, this same adequacy could be att…",
+      "candidateHint": "In comparison, this same adequacy could be attained with 15 years of weather data when additionally allowing traditional dispatchable generation to supply 5 % of electricity demand.",
+      "citedBy": 95
+    },
+    {
+      "id": "oa-10.1049/stg2.12185",
+      "title": "Charting the UK's path to net zero emissions by 2050: Challenges, strategies, and future directions",
+      "authors": [
+        "Sulman Shahzad",
+        "Muhammad Faheem",
+        "Hafiz Abdul Muqeet",
+        "Muhammad Waseem"
+      ],
+      "journal": "IET Smart Grid",
+      "pubDate": "2024-08-08",
+      "year": 2024,
+      "doi": "10.1049/stg2.12185",
+      "url": "https://doi.org/10.1049/stg2.12185",
+      "oaUrl": "https://doi.org/10.1049/stg2.12185",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The authors explore the various obstacles and possible approaches that the UK may take to fulfil its goal of having net‐zero greenhouse gas emissions by 2050. The paper thoroughly examines several aspects of this project, such as the modernisation of infrastructure, the energy transition, the economic effects, the obstacles to research and development, changes in behaviour, and the frameworks for policy and regulation. With a 44% decrease from 1990 levels by 2021, it showcases the UK's noteworthy achievement in low…",
+      "candidateHint": "With a 44% decrease from 1990 levels by 2021, it showcases the UK's noteworthy achievement in lowering emissions and its ambitious initiatives, such as the £12 billion Ten Point Plan, to accelerate this development.",
+      "citedBy": 76
+    },
+    {
+      "id": "oa-10.1016/j.apenergy.2024.123749",
+      "title": "Integrating system dynamics and agent-based modeling: A data-driven framework for predicting electric vehicle market penetration and GHG emissions reduction under various incentives scenarios",
+      "authors": [
+        "Weipeng Zhan",
+        "Zhenpo Wang",
+        "Junjun Deng",
+        "Peng Liu"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2024-06-27",
+      "year": 2024,
+      "doi": "10.1016/j.apenergy.2024.123749",
+      "url": "https://doi.org/10.1016/j.apenergy.2024.123749",
+      "oaUrl": "https://eprints.whiterose.ac.uk/id/eprint/224170/1/Integrating%20System%20Dynamics%20and%20Agent-Based%20Modeling.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 55
+    },
+    {
+      "id": "oa-10.1016/j.eneco.2024.107721",
+      "title": "Environmental policy stringency and ecological footprint linkage: Mitigation measures of renewable energy and innovation",
+      "authors": [
+        "Kazi Sohag",
+        "Shaiara Husain",
+        "Uğur Soytaş"
+      ],
+      "journal": "Energy Economics",
+      "pubDate": "2024-06-18",
+      "year": 2024,
+      "doi": "10.1016/j.eneco.2024.107721",
+      "url": "https://doi.org/10.1016/j.eneco.2024.107721",
+      "oaUrl": "https://doi.org/10.1016/j.eneco.2024.107721",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软科学",
+      "topics": [
+        "电力经济耦合与行业分解"
+      ],
+      "methods": [
+        "计量回归与因素分解"
+      ],
+      "abstract": "We scrutinize the environmental policies' efficacy in reducing ecological footprint by interweaving two other vibrant parameters of environmental degradation mitigation, i.e., renewable energy sources and innovation. To this end, we apply a Cross-Sectional Autoregressive Distributed Lags (CS-ARDL) approach to analyze panel time-series data (1990–2018) in the context of OECD countries. Our analysis shows that environmental policy significantly reduces ecological footprint through renewable energy and innovation chan…",
+      "candidateHint": "",
+      "citedBy": 108
+    },
+    {
+      "id": "oa-10.1016/j.scs.2024.105570",
+      "title": "Investigating the impact of data normalization methods on predicting electricity consumption in a building using different artificial neural network models",
+      "authors": [
+        "Yang‐Seon Kim",
+        "Moon Keun Kim",
+        "Nuodi Fu",
+        "Jiying Liu"
+      ],
+      "journal": "Sustainable Cities and Society",
+      "pubDate": "2024-06-03",
+      "year": 2024,
+      "doi": "10.1016/j.scs.2024.105570",
+      "url": "https://doi.org/10.1016/j.scs.2024.105570",
+      "oaUrl": "https://doi.org/10.1016/j.scs.2024.105570",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "计量回归与因素分解",
+        "时序建模与机器学习"
+      ],
+      "abstract": "The study investigates the impact of data normalization on the prediction of electricity consumption in buildings using four multilayer Artificial Neural Networks (ANN) algorithms: Long Short-Term Memory Networks (LSTM), Levenberg–Marquardt Back-propagation (LMBP), Recurrent Neural Networks (RNN), and General Regression Neural Network (GRNN). Four data normalization approaches, Min-Max Scaling, Mean, Z-score, and Gaussian function were assessed on experimental datasets. The LSTM algorithm, when combined with Min-Ma…",
+      "candidateHint": "",
+      "citedBy": 401
+    },
+    {
+      "id": "oazh-W3205653965",
+      "title": "考虑风电-光伏功率相关性的因子分析-极限学习机聚合方法",
+      "authors": [
+        "叶林",
+        "马明顺",
+        "靳晶新",
+        "Li Zhuo"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-11-23",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3205653965",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3207802493",
+      "title": "计及碳排放的风-光-抽水蓄能系统容量优化配置方法",
+      "authors": [
+        "刘忠",
+        "陈星宇",
+        "邹淑云",
+        "潘宜桦"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-11-09",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3207802493",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3208695808",
+      "title": "机组协同-分布卸荷的风电场-柔直并网系统故障穿越方法",
+      "authors": [
+        "杨仁炘",
+        "王霄鹤",
+        "陈晴",
+        "施刚"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-11-03",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3208695808",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3193243554",
+      "title": "南方（以广东起步）调频辅助服务市场卡特尔形成机理分析",
+      "authors": [
+        "Liang Yanjie",
+        "Chen Han Xing",
+        "娄素华",
+        "刘起兴"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-08-05",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3193243554",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3159081732",
+      "title": "“6⋅21”日环食对光伏发电及电网运行影响分析",
+      "authors": [
+        "Zhifeng Liang",
+        "秦放",
+        "Fang Cui"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-04-25",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3159081732",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 1
+    },
+    {
+      "id": "oazh-W3136060857",
+      "title": "南方（以广东起步）电力现货市场试运行分析体系与实例",
+      "authors": [
+        "陈中飞",
+        "于鹏",
+        "白杨",
+        "张轩"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-03-19",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3136060857",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3138742532",
+      "title": "支撑云-群-端协同调度的多能园区虚拟电厂：研发与应用",
+      "authors": [
+        "Zhao Haotian",
+        "Bin Wang",
+        "Zhaoguang Pan",
+        "Hongbin Sun"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-03-08",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3138742532",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3194966645",
+      "title": "Time-Frequency Domain Location Method for Forced Oscillation Source in Power System",
+      "authors": [
+        "Tao Jiang",
+        "Menghao Li",
+        "Xue Li",
+        "Guoqing Li"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-01-01",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3194966645",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "快速、准确定位电力系统强迫振荡源,对于预防由强迫振荡引起的电力系统大停电事故意义重大,但目前的强迫振荡源时域定位方法计算过程较为复杂,计算效率有待提升.为此,文中提出一种基于广域量测信息的电力系统强迫振荡源的时频域定位方法,该方法首先将电力系统广域量测数据进行连续小波变换,计算各小波系数矩阵的小波相对能量,进而甄别出电力系统强迫振荡模式对应的关键小波系数.基于所得关键小波系数,计算各发电机基于小波变换的耗散能量流;在此基础上,借鉴传统耗散能量流的定位方法,定位电力系统强迫振荡源,并通过振荡源定位量化指标直观地展示强迫振荡源定位结果.最后,将所提方法应用到WECC 179节点测试系统和中国辽宁电网的实测数据中进行分析、验证,结果验证了所提方法的正确性和有效性.",
+      "candidateHint": "",
+      "citedBy": 7
+    },
+    {
+      "id": "oazh-W3211285328",
+      "title": "Charging and Discharging Strategy of Cloud Energy Storage Based on GRU Multi-step Prediction Technology",
+      "authors": [
+        "Feng Bin",
+        "Yizong Guo",
+        "Chen Ye",
+        "Guo Chuangxin"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-01-01",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3211285328",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 4
+    }
+  ]
+}

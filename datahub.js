@@ -20,7 +20,7 @@
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['全社会用电', '分省用电', '全球用电', '空调 降温', '电气化率', '东南亚', '数据中心 负荷', '美国', 'TTF', '券商'];
+  const quick = ['全社会用电', '度日数 气象', '库存可用天数', '技术经济参数', '统计口径', '电气化率', '数据中心 负荷', '学术文献', 'TTF', '券商'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -206,6 +206,71 @@
       const table = await window.LabSeriesBrowser.catalog();
       for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
     } catch { /* The Wind catalogue is optional for the index. */ }
+    try {
+      const wx = await (await fetch('./data/weather/latest.json')).json();
+      for (const st of wx.stations || []) {
+        const fc = st.forecast14dSummary || {};
+        rows.push({
+          kind:'气象与度日数',
+          name:st.province+' · '+st.name+'逐日气温、冷暖度日数(CDD/HDD)与降水距平',
+          region:st.province,
+          freq:'日度 + 月度（含未来14天预报）',
+          value:'实况 '+(st.latestObsTemp ?? '—')+'℃ · 14天预报 '+(fc.minTemp ?? '—')+'~'+(fc.maxTemp ?? '—')+'℃（'+fc.alertTag+'）',
+          period:'2021 至 '+wx.referenceToday+' (+14d)',
+          source:'Open-Meteo ERA5 & Forecast',
+          href:'#supply/weather',
+          extra:['气象 气温 降温 采暖 度日数 cdd hdd 降水 来水 流域 高温 寒潮', st.name, st.province, st.role].join(' '),
+        });
+      }
+    } catch {}
+    try {
+      const vp = await (await fetch('./data/literature/verified-parameters.json')).json();
+      for (const pm of vp.entries || []) {
+        rows.push({
+          kind:'技术经济参数',
+          name:pm.name,
+          region:pm.region,
+          freq:pm.category,
+          value:'基准 '+(pm.recommendedBase ?? '—')+' ['+(pm.valueRange || []).join('~')+'] '+pm.unit,
+          period:String(pm.year)+' 年基准',
+          source:pm.sourceOrgOrJournal,
+          href:'#literature/params',
+          extra:['技术经济参数 基准 文献 pue 容量电价 储能 同时率 置信出力', pm.paramId, pm.entityId, pm.scenarioCondition].join(' '),
+        });
+      }
+    } catch {}
+    try {
+      const gl = await (await fetch('./data/literature/statistical-glossary.json')).json();
+      for (const g of gl.entries || []) {
+        rows.push({
+          kind:'统计口径说明',
+          name:g.term,
+          region:g.category,
+          freq:'口径对照词典',
+          value:g.id,
+          period:'长期规范',
+          source:'本平台统计口径词典',
+          href:'#supply/glossary',
+          extra:['统计口径 口径差异 全社会 统调 网供 蒙西 度日数', g.definition, g.usageRule].join(' '),
+        });
+      }
+    } catch {}
+    try {
+      const lit = await (await fetch('./data/literature/catalog.json')).json();
+      for (const p of (lit.papers || []).slice(0, 60)) {
+        rows.push({
+          kind:'学术文献跟踪',
+          name:p.title,
+          region:p.domain+' · '+(p.topics || []).join('/'),
+          freq:(p.isOpenAccess ? 'OA开放获取 · ' : '')+(p.methods || []).join('/'),
+          value:p.journal,
+          period:p.pubDate,
+          source:p.channel,
+          href:'#literature',
+          extra:['文献 期刊 论文 arxiv openalex', ...(p.authors || []), p.abstract || ''].join(' '),
+        });
+      }
+    } catch {}
     for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
     index = rows;
     return rows;
