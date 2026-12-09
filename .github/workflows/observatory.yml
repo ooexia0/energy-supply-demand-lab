@@ -12,10 +12,10 @@ on:
         type: boolean
         default: true
       public_research:
-        description: 'Refresh public atlas, grid curves, HVAC load, global energy, or electricity demand datasets'
+        description: 'Refresh public atlas, grid curves, HVAC/DC load, global energy, or electricity demand datasets'
         type: choice
         default: none
-        options: [none, map, curves, hvac, world, demand, all]
+        options: [none, map, curves, hvac, datacenter, world, demand, all]
       digest:
         description: 'Draft the daily digest with DeepSeek (saved to the review queue, not published)'
         type: boolean
@@ -53,6 +53,9 @@ jobs:
           fi
       - name: Retrieve official policy texts and attachments
         run: python3 scripts/sync_policy_text.py
+      - name: Discover official briefings and multi-party expert interpretations
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+        run: python3 scripts/sync_policy_interpretations.py
       - name: Draft daily digest for review
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
         continue-on-error: true
@@ -63,23 +66,16 @@ jobs:
         run: python3 scripts/daily_digest.py
       - name: Validate and assemble browser data
         run: python3 scripts/build_snapshot.py
-      - name: Refresh public atlas, operator load, HVAC curves, and global country energy data
+      - name: Refresh public atlas, operator load, HVAC/DC curves, global energy, and electricity demand
         if: github.event_name == 'workflow_dispatch' && inputs.public_research != 'none'
         env:
           SECTION: ${{ inputs.public_research }}
         run: |
           if [ "$SECTION" = curves ] || [ "$SECTION" = all ]; then python3 -m pip install --disable-pip-version-check openpyxl==3.1.5; fi
-          if [ "$SECTION" = map ] || [ "$SECTION" = curves ] || [ "$SECTION" = all ]; then
-            python3 scripts/public_research_data.py --section "$([ "$SECTION" = all ] && echo all || echo "$SECTION")"
-          fi
-          if [ "$SECTION" = hvac ] || [ "$SECTION" = all ]; then
-            python3 scripts/hvac_load_data.py
-          fi
-          if [ "$SECTION" = world ] || [ "$SECTION" = all ]; then
-            python3 scripts/world_energy_data.py
-          fi
-          if [ "$SECTION" = demand ] || [ "$SECTION" = all ]; then
-            python3 scripts/electricity_demand_data.py
+          if [ "$SECTION" = all ]; then
+            python3 scripts/refresh_public_datasets.py --tier all
+          else
+            python3 scripts/refresh_public_datasets.py --only "$SECTION"
           fi
       - name: Check public research datasets
         run: python3 scripts/validate_public_research.py
@@ -91,7 +87,10 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m "Refresh energy and policy observations"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 8
+            done
           fi
       - name: Prepare public website
         run: |

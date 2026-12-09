@@ -1,0 +1,92 @@
+name: Public research datasets
+on:
+  schedule:
+    # Weekly refresh: Every Monday 00:15 UTC = 08:15 Beijing time (18-grid curves, provincial atlas, global/China demand, Ireland CSO & APAC DC buildout)
+    - cron: '15 0 * * 1'
+    # Semi-monthly refresh: 1st & 15th of each month 00:45 UTC = 08:45 Beijing time (global primary energy, TFEC/EV electrification rates, HVAC cooling/heating)
+    - cron: '45 0 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: 'Dataset group to refresh'
+        type: choice
+        default: weekly
+        options: [weekly, semimonthly, all, map, curves, demand, datacenter, world, hvac]
+
+concurrency:
+  group: observatory-production
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  refresh-public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install spreadsheet reader for US ISO load workbooks
+        run: python3 -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Refresh scheduled public research datasets
+        env:
+          CRON_EXPR: ${{ github.event.schedule }}
+          MANUAL_TIER: ${{ inputs.tier }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            case "$MANUAL_TIER" in
+              weekly|semimonthly|all)
+                python3 scripts/refresh_public_datasets.py --tier "$MANUAL_TIER"
+                ;;
+              *)
+                python3 scripts/refresh_public_datasets.py --only "$MANUAL_TIER"
+                ;;
+            esac
+          elif [ "$CRON_EXPR" = "45 0 1,15 * *" ]; then
+            python3 scripts/refresh_public_datasets.py --tier semimonthly
+          else
+            python3 scripts/refresh_public_datasets.py --tier weekly
+          fi
+      - name: Validate public research & browser snapshot
+        run: |
+          python3 scripts/validate_public_research.py
+          python3 scripts/build_snapshot.py
+      - name: Commit updated public datasets
+        run: |
+          git add -- assets/public-data/ data/snapshot.js
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh scheduled public research datasets"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 8
+            done
+          fi
+      - name: Prepare public website
+        run: |
+          python3 scripts/package_site.py
+          cp -- data/energy-statistics.csv _site/data/energy-statistics.csv
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: refresh-public
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish refreshed public datasets
+        id: pages
+        uses: actions/deploy-pages@v4

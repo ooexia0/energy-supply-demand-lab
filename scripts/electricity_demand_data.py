@@ -5,6 +5,7 @@ import io
 import json
 import math
 import os
+import re
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -911,6 +912,7 @@ def build_china_demand(demand_cache_dir):
         ],
     }
 
+    national["sectoralPeriods"] = sync_nea_national_bulletins(national["sectoralPeriods"])
     return {
         "unit": "亿千瓦时",
         "annualYears": CN_PROV_YEARS,
@@ -921,6 +923,90 @@ def build_china_demand(demand_cache_dir):
         "provinces": provinces_out,
         "subgrids": subgrids,
     }
+
+
+
+def sync_nea_national_bulletins(sectoral_periods):
+    """Discover newly published NEA monthly/annual national electricity consumption bulletins."""
+    known_periods = {p["period"] for p in sectoral_periods}
+    known_urls = {p.get("sourceUrl") for p in sectoral_periods}
+    ds_url = "https://www.nea.gov.cn/xwzx/ds_8839d76f7cb542ca8cbaab7122cc9b83.json"
+    try:
+        req = Request(ds_url, headers={"User-Agent": UA})
+        with urlopen(req, timeout=20) as resp:
+            items = json.loads(resp.read().decode("utf-8", errors="ignore")).get("datasource", [])
+    except Exception as exc:
+        print(f"::warning::NEA national bulletin check skipped ({exc})")
+        return sectoral_periods
+
+    for row in items[:120]:
+        title = re.sub(r"<[^>]+>", "", str(row.get("showTitle") or "")).strip()
+        if "全社会用电量" not in title or "发布" not in title:
+            continue
+        pub_url = str(row.get("publishUrl") or "").strip()
+        if pub_url.startswith("../"):
+            full_url = "https://www.nea.gov.cn/" + pub_url[3:]
+        elif pub_url.startswith("http"):
+            full_url = pub_url.replace("http://www.nea.gov.cn/", "https://www.nea.gov.cn/")
+        else:
+            continue
+        if full_url in known_urls:
+            continue
+
+        pub_year_m = re.search(r"(20\d{2})", str(row.get("publishTime") or full_url))
+        pub_year = int(pub_year_m.group(1)) if pub_year_m else 2026
+        m_range = re.search(r"(?:(20\d{2})年)?\s*1[-—~～至](\d{1,2})月", title)
+        m_full = re.search(r"(20\d{2})年全社会用电量", title)
+        if m_range:
+            yr = int(m_range.group(1)) if m_range.group(1) else pub_year
+            end_m = int(m_range.group(2))
+            period_label = f"{yr}年1—{end_m}月"
+        elif m_full:
+            yr = int(m_full.group(1))
+            period_label = f"{yr}全年"
+        else:
+            continue
+        if period_label in known_periods:
+            continue
+
+        try:
+            art_req = Request(full_url, headers={"User-Agent": UA})
+            with urlopen(art_req, timeout=15) as r:
+                html = r.read().decode("utf-8", errors="ignore")
+            plain = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", html))
+            m_tot = re.search(r"(?:累计|全社会用电量)(\d{4,7}(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
+            m_p1 = re.search(r"第一产业用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
+            m_p2 = re.search(r"第二产业用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
+            m_p3 = re.search(r"第三产业用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
+            m_res = re.search(r"城乡居民生活用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
+            if not (m_tot and m_p1 and m_p2 and m_p3 and m_res):
+                continue
+            def val_yoy(mm):
+                v = float(mm.group(1))
+                v = int(v) if v.is_integer() else round(v, 1)
+                y = round(float(mm.group(3)) * (-1.0 if mm.group(2) == "下降" else 1.0), 1)
+                return v, y
+            tot_v, tot_y = val_yoy(m_tot)
+            p1_v, p1_y = val_yoy(m_p1)
+            p2_v, p2_y = val_yoy(m_p2)
+            p3_v, p3_y = val_yoy(m_p3)
+            res_v, res_y = val_yoy(m_res)
+            sectoral_periods.append({
+                "period": period_label,
+                "totalYiKWh": tot_v, "yoyPct": tot_y,
+                "primaryYiKWh": p1_v, "primaryYoYPct": p1_y,
+                "secondaryYiKWh": p2_v, "secondaryYoYPct": p2_y,
+                "tertiaryYiKWh": p3_v, "tertiaryYoYPct": p3_y,
+                "residentialYiKWh": res_v, "residentialYoYPct": res_y,
+                "highlights": f"国家能源局自动同步公报（{title}）。",
+                "sourceUrl": full_url,
+            })
+            known_periods.add(period_label)
+            known_urls.add(full_url)
+            print(f"  [+NEA Bulletin] Added {period_label}: {tot_v} 亿千瓦时 ({tot_y:+.1f}%)")
+        except Exception:
+            continue
+    return sectoral_periods
 
 
 def write_csv_exports(payload):

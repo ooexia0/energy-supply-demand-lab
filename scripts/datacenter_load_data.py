@@ -1,4 +1,5 @@
 """Build reproducible global Data Center & AI Compute load datasets (US, Europe, Southeast Asia, China)."""
+import argparse
 import csv
 import io
 import json
@@ -557,8 +558,37 @@ def parse_arusgrid_asean_china():
     )
 
 
+def refresh_dynamic_only():
+    out_json = DEST / "datacenter-load.json"
+    if not out_json.is_file():
+        return False
+    bundle = json.loads(out_json.read_text(encoding="utf-8"))
+    print("Refreshing dynamic Data Center telemetry: Ireland CSO MEC02 & ArusGrid ASEAN+China buildout...")
+    try:
+        ireland = parse_ireland_cso()
+        if len(ireland.get("quarters", [])) >= 40:
+            bundle["irelandCSO"] = ireland
+    except Exception as exc:
+        print(f"::warning::Ireland CSO refresh skipped ({exc})")
+    try:
+        arusgrid = parse_arusgrid_asean_china()
+        if len(arusgrid.get("markets", [])) == 7:
+            bundle["regionalBuildout"] = arusgrid
+    except Exception as exc:
+        print(f"::warning::ArusGrid refresh skipped ({exc})")
+    bundle["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out_json.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Refreshed datacenter-load.json: {len(bundle['irelandCSO']['quarters'])} Ireland CSO quarters, {len(bundle['regionalBuildout']['markets'])} APAC/CN markets.")
+    return True
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-dynamic", action="store_true", help="Refresh Ireland CSO quarterly metered consumption & APAC buildout registry without rebuilding static academic curves")
+    args = parser.parse_args()
     DEST.mkdir(parents=True, exist_ok=True)
+    if args.refresh_dynamic and refresh_dynamic_only():
+        return
     print("1. Fetching Open-Meteo 2025 ERA5 hourly weather for 6 global computing hubs...")
     weather_all = fetch_hub_weather()
 
