@@ -292,35 +292,97 @@
       '<div class="li-file-links">' + links + '</div></section>';
   }
 
-  function renderInterpretationsSection(item, standalone) {
+  const ORG_TYPES = [
+    ["国家级规划院与智库", "li-badge-thinktank", "规划院与智库"],
+    ["高校与科研院所", "li-badge-univ", "高校与科研院所"],
+    ["电网与交易机构", "li-badge-grid", "电网与交易机构"],
+    ["发电与能源企业", "li-badge-enterprise", "发电与能源企业"],
+    ["行业协会与监管机构", "li-badge-assoc", "行业协会与监管机构"]
+  ];
+  const ORG_TYPE_MAP = Object.fromEntries(ORG_TYPES.map(([k, cls, short]) => [k, {cls, short}]));
+
+  function classifyExpertOrg(ex) {
+    const explicit = text(ex?.orgType);
+    if (ORG_TYPE_MAP[explicit]) return explicit;
+    const probe = [ex?.org, ex?.speaker, ex?.author, ex?.role].map(text).join(" ");
+    if (/大学|学院|高校|中国科学院|中国工程院|社科院|社会科学院|法学/.test(probe)) return "高校与科研院所";
+    if (/国家电网|南方电网|内蒙古电力|蒙西电网|电力交易中心|调度控制中心|电网有限公司|供电/.test(probe) && !/研究院|经研院|能源院/.test(probe)) return "电网与交易机构";
+    if (/规划设计总院|电规总院|水电总院|能源研究所|研究院|经研院|能源院|研究中心|宏观经济|发展研究中心|智库/.test(probe)) return "国家级规划院与智库";
+    if (/联合会|中电联|协会|联盟|促进会|专委会|监管办|监管局|负荷管理中心/.test(probe)) return "行业协会与监管机构";
+    if (/国家能源集团|国家能源投资|华能|华电|大唐|国家电投|三峡|中核|中广核|国家管网|中国石油|中石油|中国石化|中石化|中国海油|中海油|协鑫|集团|公司|企业/.test(probe)) return "发电与能源企业";
+    return "国家级规划院与智库";
+  }
+
+  function renderInterpretationsSection(item, standalone, activeFilter = "all") {
     const interps = item.interpretations || {};
     const officials = list(interps.official);
-    const experts = list(interps.expert);
+    const experts = list(interps.expert).map(ex => ({...ex, _orgType: classifyExpertOrg(ex)}));
     if (!officials.length && !experts.length) {
       return standalone ? '<div class="li-empty">该政策的官方解读与权威解读正在补充核校。</div>' : '';
     }
-    const offCards = officials.map(o =>
-      '<article class="li-interp-card li-interp-official">' +
-        '<div class="li-interp-top"><span class="li-interp-badge">' + esc(o.kind || "官方政策解读") + '</span><span class="li-interp-org">' + esc(o.source || item.issuer || "发文机关") + '</span>' + (o.date ? '<time>' + esc(o.date) + '</time>' : '') + '</div>' +
+    const countsByType = {};
+    for (const ex of experts) countsByType[ex._orgType] = (countsByType[ex._orgType] || 0) + 1;
+    const validFilter = activeFilter === "official"
+      ? (officials.length ? "official" : "all")
+      : (ORG_TYPE_MAP[activeFilter] && countsByType[activeFilter] ? activeFilter : "all");
+
+    const filterButtons = [
+      trigger("interp-filter", "all", "全部（" + (officials.length + experts.length) + "）", validFilter === "all", "li-chip li-interp-chip"),
+      officials.length ? trigger("interp-filter", "official", "官方解读（" + officials.length + "）", validFilter === "official", "li-chip li-interp-chip") : "",
+      ...ORG_TYPES.map(([key, , short]) => countsByType[key]
+        ? trigger("interp-filter", key, short + "（" + countsByType[key] + "）", validFilter === key, "li-chip li-interp-chip")
+        : "")
+    ].filter(Boolean).join("");
+
+    const showOfficial = validFilter === "all" || validFilter === "official";
+    const visibleExperts = validFilter === "official" ? [] : (validFilter === "all" ? experts : experts.filter(ex => ex._orgType === validFilter));
+
+    const offCards = showOfficial ? officials.map(o => {
+      const kind = text(o.kind || o.type) || "官方政策解读";
+      const src = text(o.source) || item.issuer || "发文机关";
+      const linkText = kind.includes("答记者问") ? "阅读官方答记者问原文" : kind.includes("一图") ? "查看官方一图读懂原文" : kind.includes("发布会") ? "查看新闻发布会实录" : "阅读官方政策解读原文";
+      return '<article class="li-interp-card li-interp-official">' +
+        '<div class="li-interp-top"><span class="li-interp-badge">' + esc(kind) + '</span><span class="li-interp-org">' + esc(src) + '</span>' + (o.date ? '<time>' + esc(o.date) + '</time>' : '') + '</div>' +
         '<h4>' + esc(o.title) + '</h4>' +
         '<p>' + esc(o.summary) + '</p>' +
-        (o.url ? '<div class="li-interp-foot">' + link(o.url, (o.kind && o.kind.includes("答记者问") ? "阅读官方答记者问原文" : "前往官方政策发布与解读页"), "li-interp-link") + '</div>' : '') +
-      '</article>'
-    ).join("");
+        (o.url ? '<div class="li-interp-foot">' + link(o.url, linkText + (src ? "（" + src.split(/[\/、]/)[0].trim() + "）" : ""), "li-interp-link") + '</div>' : '') +
+      '</article>';
+    }).join("") : "";
 
-    const expCards = experts.map(ex =>
-      '<article class="li-interp-card li-interp-expert">' +
-        '<div class="li-interp-top"><span class="li-interp-badge li-badge-expert">权威解读</span><strong class="li-interp-speaker">' + esc(ex.speaker) + '</strong><span class="li-interp-role">' + esc(ex.role) + '</span>' + (ex.date ? '<time>' + esc(ex.date) + '</time>' : '') + '</div>' +
+    const expCards = visibleExperts.map(ex => {
+      const meta = ORG_TYPE_MAP[ex._orgType] || {cls: "li-badge-expert", short: "权威解读"};
+      const org = text(ex.org);
+      const author = text(ex.author);
+      const speaker = text(ex.speaker);
+      const role = text(ex.role);
+      const primaryOrg = org || speaker || "受邀权威机构";
+      let personText = author || (org && speaker && speaker !== org ? speaker.replace(org, "").replace(/^[·\s—-]+/, "") : "") || role;
+      if (personText === primaryOrg) personText = "";
+      const platform = text(ex.source);
+      const rightMeta = [platform && ('来源：' + platform), ex.date].filter(Boolean).join(" · ");
+      return '<article class="li-interp-card li-interp-expert">' +
+        '<div class="li-interp-top">' +
+          '<span class="li-interp-badge ' + meta.cls + '">' + esc(meta.short) + '</span>' +
+          '<strong class="li-interp-speaker">' + esc(primaryOrg) + '</strong>' +
+          (personText ? '<span class="li-interp-role">' + esc(personText) + '</span>' : '') +
+          (rightMeta ? '<time>' + esc(rightMeta) + '</time>' : '') +
+        '</div>' +
         '<h4>' + esc(ex.title) + '</h4>' +
         '<p>' + esc(ex.summary) + '</p>' +
-        (ex.url ? '<div class="li-interp-foot">' + link(ex.url, "查看专家与机构解读出处", "li-interp-link") + '</div>' : '') +
-      '</article>'
-    ).join("");
+        (ex.url ? '<div class="li-interp-foot">' + link(ex.url, "阅读专家解读原文" + (platform ? "（" + platform + "）" : ""), "li-interp-link") + '</div>' : '') +
+      '</article>';
+    }).join("");
+
+    const summaryBar = '<div class="li-interp-summary">' +
+      '<div class="li-interp-counts">共收录 <strong>' + (officials.length + experts.length) + '</strong> 篇配套解读：官方发布/答记者问 <strong>' + officials.length + '</strong> 篇 · 受邀高校、规划院、电网与能源企业等权威解读 <strong>' + experts.length + '</strong> 篇</div>' +
+      '<div class="li-interp-filters" role="group" aria-label="按机构类型筛选解读">' + filterButtons + '</div>' +
+    '</div>';
 
     return '<section class="li-interp-wrap' + (standalone ? ' li-interp-standalone' : '') + '" aria-label="官方解读与权威专家解读">' +
-      (standalone ? '' : '<div class="li-sec-head"><h3>五、官方解读与权威专家/央国企解读</h3><span>政策出台背景 · 核心制度阐释 · 行业智库与国企实践</span></div>') +
-      (officials.length ? '<div class="li-interp-group">' + (standalone ? '<h3 class="li-group-label">官方解读 · 发布会 / 答记者问 / 政策背景阐释</h3>' : '') + offCards + '</div>' : '') +
-      (experts.length ? '<div class="li-interp-group">' + (standalone ? '<h3 class="li-group-label">权威解读 · 特邀专家 / 能源智库 / 电网发电央国企</h3>' : '') + expCards + '</div>' : '') +
+      (standalone ? '' : '<div class="li-sec-head"><h3>五、官方解读与受邀高校 / 智库 / 央国企专家系列解读</h3><span>新闻发布会与答记者问 · 规划总院 · 高校学者 · 电网与发电油气企业多元视角</span></div>') +
+      summaryBar +
+      (offCards ? '<div class="li-interp-group">' + (standalone ? '<h3 class="li-group-label">官方解读 · 新闻发布会 / 答记者问 / 司局解读（' + officials.length + ' 篇）</h3>' : '') + offCards + '</div>' : '') +
+      (expCards ? '<div class="li-interp-group">' + (standalone ? '<h3 class="li-group-label">受邀权威解读 · 高校学者 / 国家级规划院与智库 / 电网与能源企业 / 行业协会（' + visibleExperts.length + ' 篇）</h3>' : '') + expCards + '</div>' : '') +
       '</section>';
   }
 
@@ -330,7 +392,7 @@
     const categoryLabel = id => categories.find(c => c.id === id)?.label || id || "未分类";
     const years = [...new Set(items.map(p => String(p.date || "").slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
     let category = "all", year = "", search = "", selected = items.find(p => p.id === focus)?.id;
-    let corpus, searchIndex = new Map(), failed = false, view = items.find(p => p.id === selected)?.reviewStatus === "reviewed" ? "research" : "document", attachment = 0, hitPosition = -1;
+    let corpus, searchIndex = new Map(), failed = false, view = items.find(p => p.id === selected)?.reviewStatus === "reviewed" ? "research" : "document", attachment = 0, interpFilter = "all", hitPosition = -1;
     if (!selected && categories.some(c => c.id === focus)) category = focus;
     root.classList.add("li-policy-view");
     root.innerHTML = '<div class="li-policy-controls"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div>' +
@@ -406,7 +468,7 @@
         (related ? '<a class="li-research-link" href="' + related[0] + '">' + related[1] + ' →</a>' : '') +
         '</section>';
 
-      const interpBlock = renderInterpretationsSection(item, false);
+      const interpBlock = renderInterpretationsSection(item, false, interpFilter);
 
       const footer = (item.locator || item.reviewedOn)
         ? '<div class="li-source">' +
@@ -445,6 +507,7 @@
       if (selected !== item?.id) {
         view = item?.reviewStatus === "reviewed" && !search.trim() ? "research" : (search.trim() ? "document" : "research");
         attachment = 0;
+        interpFilter = "all";
       }
       selected = item?.id;
       feed.querySelectorAll('[data-policy-id]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.policyId === selected)));
@@ -463,7 +526,7 @@
       const panelHtml = view === "document"
         ? officialPanel(item)
         : view === "interp"
-          ? renderInterpretationsSection(item, true)
+          ? renderInterpretationsSection(item, true, interpFilter)
           : researchPanel(item);
 
       detail.innerHTML = '<div class="li-date">' + esc(categoryLabel(item.category)) + '</div><h2>' + esc(item.title) + '</h2>' +
@@ -489,8 +552,8 @@
         ...list(p.highlights), p.impact, categoryLabel(p.category),
         ...list(ana.targets), ...list(ana.newExpressions).flatMap(e => [e?.term, e?.note]),
         ana.macro, ana.micro, ana.supplyDemandImpact,
-        ...list(interps.official).flatMap(o => [o?.title, o?.source, o?.summary]),
-        ...list(interps.expert).flatMap(ex => [ex?.speaker, ex?.role, ex?.title, ex?.summary])
+        ...list(interps.official).flatMap(o => [o?.title, o?.source, o?.kind, o?.type, o?.summary]),
+        ...list(interps.expert).flatMap(ex => [ex?.org, ex?.orgType, ex?.author, ex?.speaker, ex?.role, ex?.source, ex?.title, ex?.summary])
       ].filter(Boolean).join(" ").toLowerCase();
     }
 
@@ -499,12 +562,13 @@
       const visible = items.filter(p => (category === "all" || p.category === category) && (!year || String(p.date).startsWith(year)) &&
         (!wanted || itemMetaSearchText(p).includes(wanted) || searchIndex.get(p.id)?.includes(wanted)));
       root.querySelector(".li-list-title").textContent = "政策目录 · " + visible.length + " 份";
-      feed.innerHTML = visible.map(p =>
-        '<button type="button" class="li-record" data-policy-id="' + esc(p.id) + '">' +
-          '<small>' + esc(p.date || "日期待核") + ' · ' + esc(categoryLabel(p.category)) + (p.number ? ' · ' + esc(p.number) : '') + '</small>' +
+      feed.innerHTML = visible.map(p => {
+        const ic = list(p.interpretations?.official).length + list(p.interpretations?.expert).length;
+        return '<button type="button" class="li-record" data-policy-id="' + esc(p.id) + '">' +
+          '<small>' + esc(p.date || "日期待核") + ' · ' + esc(categoryLabel(p.category)) + (p.number ? ' · ' + esc(p.number) : '') + (ic ? ' · 解读 ' + ic + '篇' : '') + '</small>' +
           '<span>' + markMatches(p.title, search.trim()) + '</span>' +
-        '</button>'
-      ).join('');
+        '</button>';
+      }).join('');
       selectPolicy(visible.find(p => p.id === selected) || visible[0], true);
     }
 
@@ -549,6 +613,11 @@
         detail.querySelector(".li-match-bar span").textContent = "第 " + (hitPosition + 1) + " / " + hits.length + " 处";
       }
       else if (b.hasAttribute("data-goto-attachments")) { detail.querySelector(".li-attachments")?.scrollIntoView({block: "start"}); }
+      else if (b.dataset.interpFilter) {
+        interpFilter = b.dataset.interpFilter;
+        selectPolicy(items.find(p => p.id === selected));
+        detail.querySelector('[data-interp-filter="' + CSS.escape(interpFilter) + '"]')?.focus({preventScroll: true});
+      }
       else if (b.dataset.reading || b.dataset.attachment !== undefined) {
         if (b.dataset.reading) view = b.dataset.reading;
         else attachment = Number(b.dataset.attachment);

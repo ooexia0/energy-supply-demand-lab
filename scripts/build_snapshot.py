@@ -76,7 +76,8 @@ def validate(key, data):
                 for off in interps.get("official", []):
                     check(text_ok(off.get("title")) and text_ok(off.get("summary")) and link(off.get("url", "")), f"{item['id']}: official interp")
                 for exp in interps.get("expert", []):
-                    check(text_ok(exp.get("speaker")) and text_ok(exp.get("title")) and text_ok(exp.get("summary")) and link(exp.get("url", "")), f"{item['id']}: expert interp")
+                    has_who = text_ok(exp.get("speaker")) or text_ok(exp.get("org")) or text_ok(exp.get("author"))
+                    check(has_who and text_ok(exp.get("title")) and text_ok(exp.get("summary")) and link(exp.get("url", "")), f"{item['id']}: expert interp")
         return
     series = data["series"]
     check(len(series) == len({s["id"] for s in series}) and bool(series), key)

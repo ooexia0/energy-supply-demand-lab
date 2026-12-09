@@ -244,12 +244,14 @@
     policy(focus) {
       const items = data().policies?.items || [];
       const reviewed = items.filter(p => p.reviewStatus === 'reviewed').length;
-      const interpTotal = items.reduce((n, p) => n + (p.interpretations?.official?.length || 0) + (p.interpretations?.expert?.length || 0), 0);
+      const offTotal = items.reduce((n, p) => n + (p.interpretations?.official?.length || 0), 0);
+      const expTotal = items.reduce((n, p) => n + (p.interpretations?.expert?.length || 0), 0);
+      const interpTotal = offTotal + expTotal;
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
       return {kicker:'政策', title:'国家能源电力政策',
-        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，并附部委答记者问等官方解读及智库、央国企权威专家阐释。',
-        facts:[['收录政策',items.length,'份'],['五维研判',reviewed,'份'],['官方与权威解读',interpTotal || reviewed,'篇']],
+        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，系统汇集部委新闻发布会/答记者问官方解读，以及受邀高校学者、电规总院/水电总院等国家级智库、电网与发电油气央国企、行业协会多方权威系列解读。',
+        facts:[['收录政策',items.length,'份'],['官方解读',offTotal,'篇'],['专家与机构解读',expTotal,'篇']],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
     },
     views(focus) {
