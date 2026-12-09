@@ -9,7 +9,7 @@
 | 栏目 | 页面与地址 | 内容 |
 | --- | --- | --- |
 | 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、各方观点摘要、政策更新、工具入口 |
-| 热点研判 | `#hotspot`、`#hotspot/<专题id>`、`#hotspot/daily` | 专题研判与每日动态 |
+| 热点研判 | `#hotspot`、`#hotspot/aidc-power-2026`、`#hotspot/hormuz-2026`、`#hotspot/daily` | 算力中心建设与“算电协同”用电研判、霍尔木兹海峡局势研判、参数化情景测算工具及每日动态 |
 | 数据 | `#data`（目录与统一检索）、`#demand`、`#demand/cn`、`#world`、`#world/elec`、`#energy`、`#atlas`、`#load`、`#load/dc`、`#load/hvac`、`#series` | 全球 35 个经济体与国内 31 省区用电需求及发用电平衡（2000—2026）、全球能源电力全景、各国电气化率专题、62 组煤油气量价、31 省发电、18 个国际电网负荷、9 组数据中心负荷库、10 组全球空调降温与电采暖负荷库、Wind 历史序列 |
 | 政策 | `#policy`、`#policy/<id>` | 政策库，已整理要点的文件默认显示研究要点 |
 | 观点 | `#views`、`#views/broker`、`#views/reports`、`#views/compare` | 最新观点（按八大研究维度、券商/投行研报及七类发言主体筛选）、定期报告与券商年度策略登记表、十一组多机构与券商预测对照 |

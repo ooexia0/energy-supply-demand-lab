@@ -116,9 +116,11 @@ def validate_hotspots(data):
         missing = sorted(set(cited) - sources.keys())
         check(not missing, f"hotspots: unknown sources {missing} in {tid}")
         for chart in topic.get("charts", []):
-            check(chart["type"] in {"line", "yoy"} and chart.get("series"), f"hotspots: chart {chart.get('id')}")
+            check(chart["type"] in {"line", "yoy", "bar"} and chart.get("series"), f"hotspots: chart {chart.get('id')}")
             for series in chart["series"]:
-                check(re.fullmatch(r"(lab:[A-Z]\d{7}|intel:[a-z0-9-]+)", series["src"]), series["src"])
+                check(re.fullmatch(r"(lab:[A-Z]\d{7}|intel:[a-z0-9-]+|dc:[a-z0-9_-]+|inline)", series["src"]), series["src"])
+                if series["src"] == "inline":
+                    check(isinstance(series.get("points"), list) and len(series["points"]) >= 2, f"hotspots: inline points {chart.get('id')}")
 
 
 def validate_digest(data):

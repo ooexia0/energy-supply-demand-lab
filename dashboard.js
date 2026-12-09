@@ -68,12 +68,16 @@
       (day?'<a class="db-today-news" href="#hotspot/daily"><span class="db-today-label">每日动态 · '+escape(dayLabel(day.date))+' · '+day.items.length+' 条</span><strong>'+escape(day.items[0]?.title||'')+'</strong></a>':'')+
       (topic?'<a class="db-today-topic" href="#hotspot/'+escape(topic.id)+'"><span class="db-today-label">正在跟踪</span><strong>'+escape(topic.short||topic.title)+'</strong><i aria-hidden="true">→</i></a>':'')+'</div>';
   }
+  function renderTopicBody(topic, topics, idx) {
+    const lead=String(topic.dek||'').split('。').slice(0,2).join('。').trim()+'。';
+    const tabs=topics.length>1?'<div class="db-topic-tabs" role="tablist" aria-label="切换热点研判专题">'+topics.map((t,i)=>'<button type="button" data-home-topic="'+i+'" aria-pressed="'+(i===idx)+'">'+escape(t.short||t.title)+'</button>').join('')+'</div>':'';
+    return '<div class="db-topic-copy">'+tabs+'<div class="db-topic-kicker">热点研判 · '+escape(topic.status)+' · 更新于 '+escape(topic.updated)+'</div><h2><a href="#hotspot/'+escape(topic.id)+'">'+escape(topic.title)+'</a></h2><p>'+escape(lead)+'</p>'+
+      '<ol class="db-topic-points">'+(topic.judgments||[]).map(j=>'<li>'+escape(j.head)+'</li>').join('')+'</ol><a class="db-topic-more" href="#hotspot/'+escape(topic.id)+'">阅读专题研判与情景测算 →</a></div><div class="hs-stats db-topic-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div>';
+  }
   function topicCard(data) {
-    const topic=(data.hotspots?.topics||[])[0];
-    if(!topic) return '';
-    const lead=String(topic.dek||'').split('。').slice(-3).join('。').trim();
-    return '<section class="db-topic"><div class="db-topic-copy"><div class="db-topic-kicker">热点研判 · '+escape(topic.status)+' · 更新于 '+escape(topic.updated)+'</div><h2><a href="#hotspot/'+escape(topic.id)+'">'+escape(topic.title)+'</a></h2><p>'+escape(lead)+'</p>'+
-      '<ol class="db-topic-points">'+(topic.judgments||[]).map(j=>'<li>'+escape(j.head)+'</li>').join('')+'</ol><a class="db-topic-more" href="#hotspot/'+escape(topic.id)+'">阅读专题研判 →</a></div><div class="hs-stats db-topic-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></section>';
+    const topics=data.hotspots?.topics||[];
+    if(!topics.length) return '';
+    return '<section class="db-topic" id="home-hotspot">'+renderTopicBody(topics[0],topics,0)+'</section>';
   }
   function researchPick() {
     const count=window.LabKnowledgeSources?.items?.length||0;
@@ -97,8 +101,19 @@
       '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据与观点检索</div><h3>全球 35 国与国内 31 省发用电、能源及多维负荷曲线，一处检索</h3><p>全球 35 个经济体与国内 31 省区用电需求及发用电平衡、各国能源电力与终端电气化率、62 组煤油气量价、18 个国际电网、9 组数据中心算力与 10 组空调降温/电采暖负荷曲线、180 项 Wind 序列及各方观点。</p><div class="db-pick-links"><a href="#demand/cn">浏览全球与国内31省用电专区 →</a><a href="#data">打开数据目录与检索 →</a></div></section></div></div>';
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);
-    const stats=main.querySelector('.db-topic-stats');
-    if(stats&&window.LabHotspot?.stats) window.LabHotspot.stats(stats);
+    const hsBox=main.querySelector('#home-hotspot');
+    const topics=data.hotspots?.topics||[];
+    if(hsBox&&topics.length){
+      if(window.LabHotspot?.stats) window.LabHotspot.stats(hsBox.querySelector('.db-topic-stats'), topics[0].id);
+      hsBox.addEventListener('click', e=>{
+        const btn=e.target.closest('[data-home-topic]');
+        if(!btn) return;
+        const idx=Number(btn.dataset.homeTopic)||0;
+        const t=topics[idx]||topics[0];
+        hsBox.innerHTML=renderTopicBody(t,topics,idx);
+        if(window.LabHotspot?.stats) window.LabHotspot.stats(hsBox.querySelector('.db-topic-stats'), t.id);
+      });
+    }
   }
   window.LabDashboard={render};
 })();

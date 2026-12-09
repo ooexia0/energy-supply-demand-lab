@@ -2,6 +2,7 @@
   'use strict';
   const LAB = './assets/lab-series/points/';
   const GENERATION = './assets/public-data/generation.json';
+  const DC_DATA = './assets/public-data/datacenter-load.json';
   const COLORS = ['#0b7d70', '#c27716', '#3f6e9e', '#8a6aa8'];
   const LNG_M3_PER_TONNE = 1380;
   const COAL_FACTOR = 7000 / 5500;
@@ -45,6 +46,31 @@
         .filter(row => row[0] && row[1] !== '' && Number.isFinite(Number(row[1])))
         .map(row => ({date: row[0], value: Number(row[1])}))
         .sort((a, b) => a.date.localeCompare(b.date)));
+    } else if (src.startsWith('dc:')) {
+      const key = src.slice(3);
+      request = fetch(DC_DATA).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(dc => {
+        if (key === 'ireland_share' || key === 'ireland_gwh') {
+          const qMap = {Q1: '03', Q2: '06', Q3: '09', Q4: '12'};
+          return (dc.irelandCSO?.quarters || []).map(q => ({
+            date: q.quarter.slice(0, 4) + '-' + (qMap[q.quarter.slice(4)] || '12'),
+            value: key === 'ireland_share' ? Number(q.sharePct) : Number(q.dcGWh),
+          }));
+        }
+        if (key === 'apac_buildout') {
+          return (dc.regionalBuildout?.markets || []).map(m => ({
+            market: m.market.replace(/（.*）/, ''),
+            fullMarket: m.market,
+            op: Number(m.operationalMW || 0),
+            pipe: Number((m.constructionMW || 0) + (m.plannedMW || 0)),
+            total: Number(m.totalTrackedMW || 0),
+            count: m.projectCount,
+          })).sort((a, b) => b.total - a.total);
+        }
+        throw new Error('Unknown dc key ' + key);
+      });
     } else {
       const id = src.slice(6);
       const data = window.LabIntelData || {};
@@ -163,11 +189,35 @@
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(spec.title) + '">' + out + '</svg>';
   }
 
+  function barChart(items) {
+    if (!items || !items.length) return '<p class="hs-chart-empty">数据不足，暂不能绘图。</p>';
+    const W = 560, rowH = 31, L = 112, R = 64, T = 10, B = 18;
+    const H = T + B + items.length * rowH;
+    const maxV = Math.max(...items.map(d => d.total)) * 1.05 || 1;
+    const scale = v => (v / maxV) * (W - L - R);
+    let out = '';
+    items.forEach((d, i) => {
+      const y = T + i * rowH;
+      const wOp = scale(d.op), wPipe = scale(d.pipe);
+      out += '<text x="' + (L - 8) + '" y="' + (y + 18) + '" text-anchor="end" class="hs-axis" style="font-weight:600;fill:#1b3f36">' + esc(d.market) + '</text>';
+      out += '<rect x="' + L + '" y="' + (y + 5) + '" width="' + Math.max(1.5, wOp).toFixed(1) + '" height="16" rx="2" fill="#0b7d70"><title>' + esc(d.fullMarket) + ' 已投运：' + fmtInt(d.op) + ' MW（共 ' + d.count + ' 个项目）</title></rect>';
+      out += '<rect x="' + (L + wOp).toFixed(1) + '" y="' + (y + 5) + '" width="' + Math.max(0, wPipe).toFixed(1) + '" height="16" rx="2" fill="#d99b43" opacity="0.88"><title>' + esc(d.fullMarket) + ' 在建与规划扩容：' + fmtInt(d.pipe) + ' MW</title></rect>';
+      out += '<text x="' + (L + wOp + wPipe + 6).toFixed(1) + '" y="' + (y + 17) + '" class="hs-axis" style="font-weight:600;fill:#183d34">' + fmtInt(d.total) + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="亚太算力市场容量对比">' + out + '</svg>';
+  }
+
   async function drawChart(figure, spec) {
     const host = figure.querySelector('.hs-plot');
     try {
+      if (spec.type === 'bar') {
+        const items = await load(spec.series[0].src);
+        host.innerHTML = barChart(items);
+        return;
+      }
       const rows = await Promise.all(spec.series.map(async s => {
-        const values = monthly(await load(s.src));
+        const rawPts = s.src === 'inline' ? (s.points || []) : await load(s.src);
+        const values = monthly(rawPts);
         if (spec.index) {
           const base = values.get(spec.index);
           for (const [k, v] of values) values.set(k, v / base * 100);
@@ -182,12 +232,17 @@
 
   function legend(spec) {
     if (spec.type === 'yoy') return '<span><i class="sw prev"></i>' + spec.years[0] + '年</span><span><i class="sw curr"></i>' + spec.years[1] + '年（标注为同比）</span>';
+    if (spec.type === 'bar') return '<span><i class="sw" style="background:#0b7d70"></i>已投运容量（MW）</span><span><i class="sw" style="background:#d99b43"></i>在建与规划扩容（MW）</span>';
     return spec.series.map((s, i) => '<span><i class="sw" style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(s.label) + '</span>').join('');
   }
 
   function chartCard(spec) {
-    const codes = spec.series.map(s => s.src.replace(/^(lab|intel):/, '')).join('、');
-    return '<figure class="hs-chart" data-chart="' + esc(spec.id) + '"><figcaption><strong>' + esc(spec.title) + '</strong><span>' + esc(spec.unit) + '</span></figcaption><div class="hs-legend">' + legend(spec) + '</div><div class="hs-plot"><div class="hs-loading">正在读取数据…</div></div><p class="hs-chart-note">' + esc(spec.note || '') + ' 数据：本平台历史观测 ' + esc(codes) + '。<a href="#resources/observations">查看原始序列</a></p></figure>';
+    const isDc = spec.series.some(s => s.src === 'inline' || s.src.startsWith('dc:'));
+    const codes = spec.series.map(s => s.src.replace(/^(lab|intel|dc):/, '')).join('、');
+    const tail = isDc
+      ? ' <a href="#load/dc">查看数据中心负荷专区 →</a>'
+      : ' 数据：本平台历史观测 ' + esc(codes) + '。<a href="#resources/observations">查看原始序列</a>';
+    return '<figure class="hs-chart" data-chart="' + esc(spec.id) + '"><figcaption><strong>' + esc(spec.title) + '</strong><span>' + esc(spec.unit) + '</span></figcaption><div class="hs-legend">' + legend(spec) + '</div><div class="hs-plot"><div class="hs-loading">正在读取数据…</div></div><p class="hs-chart-note">' + esc(spec.note || '') + tail + '</p></figure>';
   }
 
   function digestItems(items, topics) {
@@ -224,7 +279,14 @@
     return '<div class="hs-stat"><span>' + label + '</span><strong>' + value + '</strong><em>' + note + '</em></div>';
   }
 
-  async function fillStats(host) {
+  async function fillStats(host, topicId) {
+    if (!host) return;
+    const topics = window.LabIntelData?.hotspots?.topics || [];
+    const topic = (topicId && topics.find(t => t.id === topicId)) || (!topicId && topics[0]) || null;
+    if (topic && Array.isArray(topic.stats) && topic.stats.length) {
+      host.innerHTML = topic.stats.map(s => stat(esc(s.label), esc(s.value) + (s.unit ? '<small>' + esc(s.unit) + '</small>' : ''), esc(s.note))).join('');
+      return;
+    }
     const tasks = [
       load('lab:S5111905').then(p => { const l = p[p.length - 1]; return stat('布伦特原油现货', fmt(l.value, 1) + '<small>美元/桶</small>', dayLabel(l.date) + '，Wind S5111905'); }),
       load('lab:S5122457').then(p => { const l = p[p.length - 1]; const base = monthly(p).get('2026-02'); return stat('广州 LNG 到货价', fmtInt(l.value) + '<small>元/吨</small>', dayLabel(l.date) + '，较2月均值 ' + pct((l.value / base - 1) * 100)); }),
@@ -245,9 +307,9 @@
     mount.innerHTML = '<article class="hs hs-article" aria-label="' + esc(topic.title) + '"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>' + esc(topic.short || topic.title) + '</nav>' +
       '<header class="hs-mast hs-mast-topic"><div class="hs-mastcopy"><div class="hs-kicker">' + esc(topic.kicker) + '</div><h1>' + esc(topic.title) + '</h1><p>' + esc(topic.dek) + '</p><div class="hs-meta"><span class="hs-status">' + esc(topic.status) + '</span><span>更新于 ' + esc(topic.updated) + '</span><span>' + topic.sources.length + ' 项参考资料</span></div></div><div class="hs-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></header>' +
       '<section class="hs-block"><h2 class="hs-h2">核心判断</h2><div class="hs-judgments">' + topic.judgments.map((j, i) => '<div class="hs-judgment"><span class="hs-num">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(j.head) + '</h3><p>' + r(j.body) + '</p></div>').join('') + '</div></section>' +
-      '<section class="hs-block"><h2 class="hs-h2">冲击如何传到电力系统</h2><ol class="hs-chain">' + topic.chain.map(c => '<li><strong>' + esc(c.stage) + '</strong><p>' + r(c.text) + '</p></li>').join('') + '</ol></section>' +
+      '<section class="hs-block"><h2 class="hs-h2">' + esc(topic.id === 'aidc-power-2026' ? '算力建设如何传导至电力供需' : '冲击如何传到电力系统') + '</h2><ol class="hs-chain">' + topic.chain.map(c => '<li><strong>' + esc(c.stage) + '</strong><p>' + r(c.text) + '</p></li>').join('') + '</ol></section>' +
       '<section class="hs-block"><h2 class="hs-h2">数据观察</h2><div class="hs-charts">' + topic.charts.map(chartCard).join('') + '</div></section>' +
-      (topic.model?.type === 'fuel-cost' ? '<section class="hs-block" id="hs-tool"><h2 class="hs-h2">情景测算：' + esc(topic.model.title) + '</h2><div class="hs-tool"><div class="hs-loading">正在读取燃料价格…</div></div></section>' : '') +
+      (topic.model?.type ? '<section class="hs-block" id="hs-tool"><h2 class="hs-h2">情景测算：' + esc(topic.model.title) + '</h2><div class="hs-tool"><div class="hs-loading">正在初始化测算参数…</div></div></section>' : '') +
       '<div class="hs-two"><section class="hs-block"><h2 class="hs-h2">局势脉络</h2><ol class="hs-timeline">' + topic.timeline.map(e => '<li><time>' + esc(e.date) + '</time><p>' + esc(e.text) + e.src.map(id => r('[' + id + ']')).join('') + '</p></li>').join('') + '</ol></section>' +
       '<div><section class="hs-block">' + (topic.sections || []).map(s => '<h2 class="hs-h2">' + esc(s.head) + '</h2>' + s.paras.map(p => '<p class="hs-para">' + r(p) + '</p>').join('')).join('') + '</section>' +
       '<section class="hs-block"><h2 class="hs-h2">后续关注</h2><ul class="hs-watch">' + topic.watch.map(w => '<li>' + r(w) + '</li>').join('') + '</ul></section></div></div>' +
@@ -255,7 +317,7 @@
       '<section class="hs-block hs-sources" id="hs-sources"><h2 class="hs-h2">参考资料</h2><ol>' + topic.sources.map(s => '<li id="hs-src-' + esc(s.id) + '"><a href="' + esc(s.url) + '"' + (s.kind === 'data' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(s.title) + '</a><span>' + esc(s.publisher) + ' · ' + esc(s.date) + '</span></li>').join('') + '</ol>' +
       '<p class="hs-disclaimer">本专题由平台研究人员整理，大模型参与资料检索和初稿撰写，所有事实均已对照原文。情景测算用于说明传导机理，不代表对价格或电价的预测。</p></section></article>';
     mount.querySelectorAll('.hs-chart').forEach((figure, i) => drawChart(figure, topic.charts[i]));
-    fillStats(mount.querySelector('.hs-stats'));
+    fillStats(mount.querySelector('.hs-stats'), topic.id);
     mount.addEventListener('click', event => {
       const link = event.target.closest('[data-ref]');
       if (!link) return;
@@ -264,6 +326,7 @@
       if (target) { target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); target.classList.remove('hs-flash'); void target.offsetWidth; target.classList.add('hs-flash'); }
     });
     if (topic.model?.type === 'fuel-cost') fuelTool(mount.querySelector('.hs-tool'), topic, r);
+    else if (topic.model?.type === 'aidc-demand') aidcTool(mount.querySelector('.hs-tool'), topic, r);
   }
 
   async function provinceMix(code) {
@@ -334,6 +397,84 @@
       const preset = presets.find(p => p.id === button.dataset.preset);
       state.lng = preset.lng; state.coal = preset.coal;
       host.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      update();
+    });
+    update();
+  }
+
+  function aidcTool(host, topic, r) {
+    const spec = topic.model;
+    const presets = [
+      {id: 'shaoguan', label: '粤港澳韶关集群扩容', note: '约20万标准机架 · 混合液冷', itMW: 420, util: 68, pue: 1.22, greenPct: 80, flexPct: 12},
+      {id: 'west', label: '西部零碳枢纽基地', note: '中卫/庆阳/和林格尔吉瓦级', itMW: 1000, util: 80, pue: 1.15, greenPct: 85, flexPct: 20},
+      {id: 'cluster10k', label: '单体万卡级智算园区', note: '百兆瓦高密全液冷训练集群', itMW: 120, util: 84, pue: 1.16, greenPct: 80, flexPct: 15},
+      {id: 'national', label: '全国年均新增基准', note: '对应能源局“年增千亿度”量级', itMW: 13200, util: 71, pue: 1.24, greenPct: 80, flexPct: 15},
+    ];
+    const state = {...presets[0]};
+    const slider = (key, label, min, max, step, unit, digits = 0) =>
+      '<label class="hs-field"><span>' + label + '<output data-out="' + key + '"></output><small>' + unit + '</small></span><input type="range" data-key="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + state[key] + '" data-digits="' + digits + '"></label>';
+
+    host.innerHTML = '<div class="hs-tool-grid"><div class="hs-tool-inputs"><div class="hs-presets" role="group" aria-label="典型算力园区情景">' +
+      presets.map(p => '<button type="button" data-preset="' + p.id + '" aria-pressed="' + (p.id === state.id) + '"><strong>' + esc(p.label) + '</strong><span>' + esc(p.note) + '</span></button>').join('') + '</div>' +
+      slider('itMW', 'IT 算力设备额定装机功率', 50, 15000, 10, 'MW') +
+      slider('util', '综合运行负载率与同时率', 40, 95, 1, '%') +
+      slider('pue', '园区综合电能利用效率（PUE）', 1.08, 1.52, 0.01, '倍', 2) +
+      '<details class="hs-params" open><summary>绿电目标与柔性调节参数</summary>' +
+      slider('greenPct', '新建枢纽绿电消费比例目标', 30, 100, 5, '%') +
+      slider('flexPct', '可错峰/跨区迁移批处理负荷占比', 0, 35, 1, '%') +
+      '</details></div><div class="hs-tool-out" aria-live="polite"></div></div>' +
+      '<p class="hs-method">测算口径：最大供电负荷需求 ≈ IT额定功率 × 运行同时率 × PUE（按南方电网韶关集群经验参数，通用与智算混合口径每1万标准机架约折合 25 MW 供电负荷）；全年耗电量 = 平均供电负荷 × 8760 小时 ÷ 10⁵（亿千瓦时），非IT耗电含制冷空调、UPS与园区变配电损耗。传统风冷参照基准取 PUE = 1.42。本工具严格聚焦负荷侧提出的供电功率需求、年电量与绿电配套规模测算；具体片区接入方案与供电裕度需另行结合网架与电源投产时序开展专项复核。</p>';
+
+    const out = host.querySelector('.hs-tool-out');
+    function update() {
+      host.querySelectorAll('input[type=range]').forEach(inp => {
+        inp.value = state[inp.dataset.key];
+        host.querySelector('[data-out="' + inp.dataset.key + '"]').textContent = fmt(state[inp.dataset.key], Number(inp.dataset.digits));
+      });
+      const avgItMW = state.itMW * (state.util / 100);
+      const totalLoadMW = avgItMW * state.pue;
+      const peakLoadMW = Math.min(state.itMW * state.pue, totalLoadMW * 1.08);
+      const annualYiKWh = totalLoadMW * 8760 / 100000; // 1 MW * 8760h = 8760 MWh = 0.0876 亿kWh
+      const itYiKWh = avgItMW * 8760 / 100000;
+      const coolLossYiKWh = annualYiKWh - itYiKWh;
+      const airRefYiKWh = avgItMW * 1.42 * 8760 / 100000;
+      const savedYiKWh = airRefYiKWh - annualYiKWh;
+      const greenYiKWh = annualYiKWh * (state.greenPct / 100);
+      const flexMW = totalLoadMW * (state.flexPct / 100);
+      const eqRacksWan = totalLoadMW / 25.0;
+
+      const refsList = spec.references || [];
+      const barMax = Math.max(annualYiKWh, greenYiKWh, ...refsList.map(x => x.value)) * 1.08 || 1;
+      const bar = (label, val, cls) => '<div class="hs-bar ' + cls + '"><span>' + label + '</span><div><i style="width:' + Math.min(100, val / barMax * 100).toFixed(1) + '%"></i></div><b>' + fmt(val, 1) + '</b></div>';
+
+      out.innerHTML = '<div class="hs-kpis">' +
+        '<div><span>供电负荷需求（均值/峰值）</span><strong>' + fmtInt(totalLoadMW) + '<small>MW</small></strong><em>峰值约 ' + fmtInt(peakLoadMW) + ' MW（折合 ' + fmt(eqRacksWan, 1) + ' 万标准机架）</em></div>' +
+        '<div><span>全年全口径用电需求</span><strong>' + fmt(annualYiKWh, 1) + '<small>亿千瓦时</small></strong><em>IT算力 ' + fmt(itYiKWh, 1) + ' 亿 + 制冷损耗 ' + fmt(coolLossYiKWh, 1) + ' 亿</em></div>' +
+        '<div><span>年度绿电需求与虚拟电厂潜力</span><strong>' + fmt(greenYiKWh, 1) + '<small>亿千瓦时</small></strong><em>绿电占比 ' + state.greenPct + '% · 可错峰负荷约 ' + fmtInt(flexMW) + ' MW</em></div>' +
+        '</div>' +
+        '<div class="hs-bars">' +
+        bar('本情景全年总用电需求', annualYiKWh, 'coal') +
+        bar('本情景配套绿电需求（' + state.greenPct + '%）', greenYiKWh, 'gas') +
+        refsList.map(x => bar(esc(x.label) + r('[' + x.src + ']'), x.value, 'ref')).join('') +
+        '<p class="hs-bars-unit">单位：亿千瓦时/年。点击下方链接可进一步核对算力日内负荷曲线与分省电量平衡。</p></div>' +
+        '<p class="hs-annual">较传统风冷机房（PUE 1.42），当前 PUE ' + fmt(state.pue, 2) + ' 方案每年可' + (savedYiKWh >= 0 ? '少用非IT制冷电量 <b>' + fmt(savedYiKWh, 1) + '</b> 亿千瓦时' : '多耗电 <b>' + fmt(Math.abs(savedYiKWh), 1) + '</b> 亿千瓦时') +
+        '；若按风光综合年利用 1800 小时粗略折算，满足 <b>' + fmt(greenYiKWh, 1) + '</b> 亿千瓦时绿电消费约需匹配 <b>' + fmt(greenYiKWh * 10 / 1.8, 0) + '</b> MW 新能源发电量（绿电物理直连或跨省双边绿电交易）。 <a href="#load/dc">查看9组算力负荷曲线 →</a> · <a href="#demand/cn">对照31省发用平衡 →</a></p>';
+    }
+
+    host.addEventListener('input', event => {
+      const key = event.target.dataset.key;
+      if (!key) return;
+      state[key] = Number(event.target.value);
+      host.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      update();
+    });
+    host.addEventListener('click', event => {
+      const btn = event.target.closest('[data-preset]');
+      if (!btn) return;
+      const p = presets.find(x => x.id === btn.dataset.preset);
+      if (!p) return;
+      Object.assign(state, p);
+      host.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       update();
     });
     update();

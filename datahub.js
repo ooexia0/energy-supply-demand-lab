@@ -30,6 +30,19 @@
     if (index) return index;
     const data = window.LabIntelData || {};
     const rows = [];
+    for (const t of data.hotspots?.topics || []) {
+      rows.push({
+        kind:'热点研判',
+        name:t.title,
+        region:(t.tags || []).join(' · ') || '全国与国际',
+        freq:t.status || '专题研判',
+        value:(t.sources?.length || 0)+' 项权威出处 · 含情景测算模型',
+        period:'更新于 '+(t.updated || ''),
+        source:'本平台热点研判',
+        href:'#hotspot/'+encodeURIComponent(t.id),
+        extra:[t.short, t.kicker, t.dek, ...(t.tags || [])].join(' '),
+      });
+    }
     for (const s of [...(data.energy?.series || []), ...(data.provinces?.series || [])]) {
       const last = (s.points || []).at(-1);
       rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});

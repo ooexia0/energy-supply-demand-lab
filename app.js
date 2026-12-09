@@ -26,7 +26,7 @@
   const toolIds = tools.map(t => t.id);
   const groups = {
     overview: {label:'总览'},
-    hotspot: {label:'热点研判'},
+    hotspot: {label:'热点研判', tabs:[['hotspot','全部专题'],['hotspot/aidc-power-2026','算力中心与用电'],['hotspot/hormuz-2026','霍尔木兹海峡'],['hotspot/daily','每日动态']]},
     data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
@@ -40,6 +40,7 @@
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
     return [
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
+      ['hotspot/aidc-power-2026','全国算力用电迈向年增千亿度，“算电协同”如何化解东西部错配与高密负荷？'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['demand/cn','中国全年用电首破 10 万亿千瓦时，31 省区谁在净受入、谁在净外送？对比全球 35 国与国内分省用电。'],
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
@@ -332,6 +333,7 @@
     document.body.dataset.page=page;
     document.body.dataset.group=group;
     const subCurrent = page==='tools'&&focus ? 'tools/'+focus
+      : page==='hotspot'&&focus ? 'hotspot/'+focus
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
       : page==='load'&&focus&&(focus==='hvac'||focus.startsWith('hvac-')) ? 'load/hvac'

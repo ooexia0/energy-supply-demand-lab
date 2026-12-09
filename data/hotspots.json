@@ -2,13 +2,585 @@
   "schemaVersion": 1,
   "topics": [
     {
+      "id": "aidc-power-2026",
+      "title": "算力中心建设与“算电协同”对电力供需的影响",
+      "short": "算力中心建设与用电",
+      "kicker": "热点研判 · 数字新基建与算电协同",
+      "status": "重点跟踪",
+      "updated": "2026-12-08",
+      "tags": [
+        "智算中心",
+        "算电协同",
+        "八大枢纽",
+        "绿电消纳",
+        "南方区域"
+      ],
+      "dek": "2026年“算电协同”首次写入政府工作报告并纳入“十五五”规划纲要，全国日均大模型词元（Token）调用量两年内增长逾千倍至140万亿以上。2025年全国算力中心总用电量达1700亿千瓦时（占全社会用电1.6%），2026年前10个月互联网数据服务用电同比增长40.8%；国家能源局预计“十五五”期间算力用电年均新增1000亿千瓦时以上，2030年达8000亿千瓦时。算力负荷兼具高密度、近基荷刚性与空间高度集聚特征，核心矛盾不在全国总量缺口，而在东西部空间错配、热点集群高密度增量及绿电时序匹配。",
+      "stats": [
+        {
+          "label": "全国算力中心年用电",
+          "value": "1,700",
+          "unit": "亿千瓦时",
+          "note": "2025占全社会1.6%，2030预计8,000亿"
+        },
+        {
+          "label": "数据服务用电累计同比",
+          "value": "+40.8%",
+          "unit": "",
+          "note": "2026年1—10月达892亿千瓦时（能源局）"
+        },
+        {
+          "label": "北弗吉尼亚走廊实测峰值",
+          "value": "25,413",
+          "unit": "MW",
+          "note": "PJM-DOM 2026实测，8月均荷同比+17.6%"
+        }
+      ],
+      "judgments": [
+        {
+          "head": "算力用电迈入“年增千亿度”通道，八大枢纽成为绝对增量主力",
+          "body": "国家能源局披露，2025年我国已建成42个万卡级智算集群，算力中心用电量达1700亿千瓦时（同比约+30%），八大枢纽节点近3年平均增速达39.5%[rmrb-may][people-nov]。截至2026年9月底全国智能算力达2592 EFLOPS（+146%），1—10月互联网数据服务用电892亿千瓦时（+40.8%）[people-nov][nea-oct]。官方预计“十五五”年均新增超1000亿千瓦时，2030年达8000亿千瓦时（占比约6%），与IEA全球2030年翻倍至945 TWh的趋势一致[people-nov][iea-ai]。"
+        },
+        {
+          "head": "矛盾不在全国电量总额，而在局部高密度集聚与东西部绿电错配",
+          "body": "年均千亿度增量约占我国超10万亿千瓦时全社会用电的1%，全国总量可承载；但大型智算园区单体功率已升至百兆瓦级，空间集聚效应极强[fudan-jul][people-nov]。国际实测印证了局部冲击：爱尔兰数据中心独立抄表电量占全国比重已从2015年4.4%升至2025年三季度的25.3%[cso-mec02]；美国北弗吉尼亚走廊（PJM-DOM）2026年8月均荷同比跃升17.6%；东南亚因新加坡限批外溢，马来西亚柔佛州在建及规划容量已超5400兆瓦[dc-load]。"
+        },
+        {
+          "head": "“算电协同”转向源荷双向互动，西部绿电直连与东部虚拟电厂并进",
+          "body": "传统“电网单向供电、机房刚性耗电”难以匹配间歇性风光出力[nea-jul]。2026年5月宁夏中卫200万千瓦算电协同项目投运，以“50万千瓦光伏物理直供+150万千瓦风电公网双边交易”覆盖园区绿电，和林格尔、庆阳新建中心绿电占比已超80%[nx-oct][rmrb-may]。受端则挖掘时空调节弹性：安徽完成合肥至淮北3分钟跨城算力迁移填谷测试[stcn-oct]，广东将韶关、广州、湛江集群接入省级虚拟电厂参与现货削峰填谷[stdaily-gd]。"
+        },
+        {
+          "head": "南方区域呈“韶关暴增、贵安集聚”双核态势，液冷改造显著压降PUE",
+          "body": "2026年上半年广东309家数据中心用电59.74亿千瓦时（+21.15%），其中大湾区唯一集群韶关用电同比暴增409.10%（每扩容1万标准机架约新增2.5万千瓦负荷），区域算力用电均价同比下降32.2%[stdaily-gd]；贵州贵安集群拉动全省2025年用电增长7.72%居全国前列[cn-demand]。随着单柜功率向20—100千瓦演进，液冷技术可将PUE从风冷1.42压降至1.15—1.22，节约近两成全口径供电需求[dc-load]。"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-02",
+          "text": "国家四部门启动“东数西算”工程，布局京津冀、长三角、粤港澳、成渝、内蒙古、贵州、甘肃、宁夏八大国家算力枢纽节点与10个数据中心集群。",
+          "src": [
+            "nea-jul"
+          ]
+        },
+        {
+          "date": "2025-04",
+          "text": "国际能源署发布《Energy and AI》，测算全球数据中心用电将由约415 TWh增至2030年945 TWh，AI驱动近半数增量。",
+          "src": [
+            "iea-ai"
+          ]
+        },
+        {
+          "date": "2025-09",
+          "text": "全国算力中心标准机架突破1250万架；年底建成42个万卡级智算集群，全年算力中心总用电量达1700亿千瓦时。",
+          "src": [
+            "fudan-jul",
+            "rmrb-may"
+          ]
+        },
+        {
+          "date": "2026-03",
+          "text": "“算电协同”首次写入国务院《政府工作报告》并纳入“十五五”规划纲要；全国日均Token调用量突破140万亿，较2024年初增长逾千倍。",
+          "src": [
+            "nea-jul"
+          ]
+        },
+        {
+          "date": "2026-04 至 05",
+          "text": "国家发改委、国家能源局等四部门联合印发《关于促进人工智能与能源双向赋能的行动方案》，系统部署算电协同十项重点任务。",
+          "src": [
+            "people-nov",
+            "nea-jul"
+          ]
+        },
+        {
+          "date": "2026-05-02",
+          "text": "我国首个大规模算电协同绿电直供项目在宁夏中卫云基地投运，配套150万千瓦风电与50万千瓦专线直供光伏，年供绿电22.9亿千瓦时。",
+          "src": [
+            "nx-oct"
+          ]
+        },
+        {
+          "date": "2026-07",
+          "text": "广东电网披露上半年全省309家数据中心用电59.74亿千瓦时（+21.15%），韶关集群同比增409.10%，并落地大型数据中心虚拟电厂现货交易。",
+          "src": [
+            "stdaily-gd"
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "text": "安徽完成算电协同跨城填谷调度实测，3分钟内将合肥高新智算任务平稳迁移至淮北中心；全国智能算力规模达2592 EFLOPS（+146%）。",
+          "src": [
+            "stcn-oct",
+            "people-nov"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "text": "国家能源局例行发布会预计“十五五”时期全国算力用电年均新增1000亿千瓦时以上，2030年达8000亿千瓦时（占全社会约6%）。",
+          "src": [
+            "people-nov"
+          ]
+        },
+        {
+          "date": "2026-11 至 12",
+          "text": "1—10月全国互联网数据服务用电同比增长40.8%；八大算力枢纽初步实现20毫秒低时延互联，西北—华东首笔两级绿电联合交易成交62亿千瓦时。",
+          "src": [
+            "nea-oct",
+            "szzg-dec"
+          ]
+        }
+      ],
+      "chain": [
+        {
+          "stage": "Token爆发",
+          "text": "大模型推理与训练普及，全国日均词元调用量两年增长超1000倍至140万亿以上[nea-jul]。"
+        },
+        {
+          "stage": "高密集群",
+          "text": "全国标准机架破1250万架、建成42个万卡集群，单园区供电需求迈入百兆瓦级[fudan-jul][rmrb-may]。"
+        },
+        {
+          "stage": "刚性负荷",
+          "text": "预训练昼夜负荷率超85%，在线推理呈双峰叠加常年冷机基荷，峰谷差远小于传统商业负荷[dc-load]。"
+        },
+        {
+          "stage": "区域集聚",
+          "text": "八大枢纽近3年用电年均增39.5%，韶关上半年增409%，天津前三季度算力用电增86.8%[people-nov][stdaily-gd][cpem-tj]。"
+        },
+        {
+          "stage": "绿电匹配",
+          "text": "新建枢纽绿电目标超80%，催生中卫物理直供、冀北绿电聚合及跨区多年期绿电交易[nx-oct][nea-oct23]。"
+        },
+        {
+          "stage": "柔性互动",
+          "text": "液冷将PUE压至1.15—1.22，非实时训练与跨城迁移接入虚拟电厂参与现货填谷[stdaily-gd][stcn-oct]。"
+        }
+      ],
+      "charts": [
+        {
+          "id": "cn-aidc-outlook",
+          "title": "全国算力中心年用电量将在“十五五”迈向7000—8000亿千瓦时",
+          "type": "line",
+          "unit": "亿千瓦时",
+          "from": "2021-12",
+          "marker": {
+            "after": "2025-12",
+            "label": "2026“算电协同”入政府工作报告"
+          },
+          "series": [
+            {
+              "label": "国家能源局“十五五”预测路径（年增超千亿）",
+              "src": "inline",
+              "points": [
+                {
+                  "date": "2021-12",
+                  "value": 937
+                },
+                {
+                  "date": "2022-12",
+                  "value": 1150
+                },
+                {
+                  "date": "2023-12",
+                  "value": 1500
+                },
+                {
+                  "date": "2024-12",
+                  "value": 1660
+                },
+                {
+                  "date": "2025-12",
+                  "value": 1700
+                },
+                {
+                  "date": "2026-12",
+                  "value": 2750
+                },
+                {
+                  "date": "2027-12",
+                  "value": 3950
+                },
+                {
+                  "date": "2028-12",
+                  "value": 5250
+                },
+                {
+                  "date": "2029-12",
+                  "value": 6600
+                },
+                {
+                  "date": "2030-12",
+                  "value": 8000
+                }
+              ]
+            },
+            {
+              "label": "券商稳健基准路径（银河证券等测算）",
+              "src": "inline",
+              "points": [
+                {
+                  "date": "2021-12",
+                  "value": 937
+                },
+                {
+                  "date": "2022-12",
+                  "value": 1150
+                },
+                {
+                  "date": "2023-12",
+                  "value": 1500
+                },
+                {
+                  "date": "2024-12",
+                  "value": 1660
+                },
+                {
+                  "date": "2025-12",
+                  "value": 1700
+                },
+                {
+                  "date": "2026-12",
+                  "value": 2500
+                },
+                {
+                  "date": "2027-12",
+                  "value": 3500
+                },
+                {
+                  "date": "2028-12",
+                  "value": 4600
+                },
+                {
+                  "date": "2029-12",
+                  "value": 5800
+                },
+                {
+                  "date": "2030-12",
+                  "value": 7000
+                }
+              ]
+            }
+          ],
+          "note": "2024—2025年为复旦经院及国家能源局公布实测值，2026—2030年为国家能源局电力司与券商研报预测路径。"
+        },
+        {
+          "id": "pjm-dom-yoy",
+          "title": "全球最大算力集群北弗吉尼亚（PJM-DOM）2026年月均负荷同比跃升12%—18%",
+          "type": "yoy",
+          "unit": "MW",
+          "years": [
+            2025,
+            2026
+          ],
+          "series": [
+            {
+              "label": "PJM-DOM 算力走廊月均负荷",
+              "src": "inline",
+              "points": [
+                {
+                  "date": "2025-01",
+                  "value": 17615.4
+                },
+                {
+                  "date": "2025-02",
+                  "value": 15913.8
+                },
+                {
+                  "date": "2025-03",
+                  "value": 13625.2
+                },
+                {
+                  "date": "2025-04",
+                  "value": 13300.0
+                },
+                {
+                  "date": "2025-05",
+                  "value": 13693.7
+                },
+                {
+                  "date": "2025-06",
+                  "value": 16655.9
+                },
+                {
+                  "date": "2025-07",
+                  "value": 18090.8
+                },
+                {
+                  "date": "2025-08",
+                  "value": 15812.2
+                },
+                {
+                  "date": "2025-09",
+                  "value": 14796.5
+                },
+                {
+                  "date": "2025-10",
+                  "value": 13554.8
+                },
+                {
+                  "date": "2025-11",
+                  "value": 14489.3
+                },
+                {
+                  "date": "2025-12",
+                  "value": 17243.1
+                },
+                {
+                  "date": "2026-01",
+                  "value": 18059.8
+                },
+                {
+                  "date": "2026-02",
+                  "value": 17716.5
+                },
+                {
+                  "date": "2026-03",
+                  "value": 14715.2
+                },
+                {
+                  "date": "2026-04",
+                  "value": 14384.6
+                },
+                {
+                  "date": "2026-05",
+                  "value": 14873.7
+                },
+                {
+                  "date": "2026-06",
+                  "value": 17249.4
+                },
+                {
+                  "date": "2026-07",
+                  "value": 18774.2
+                },
+                {
+                  "date": "2026-08",
+                  "value": 18597.6
+                },
+                {
+                  "date": "2026-09",
+                  "value": 17072.7
+                },
+                {
+                  "date": "2026-10",
+                  "value": 15213.3
+                },
+                {
+                  "date": "2026-11",
+                  "value": 15708.1
+                }
+              ]
+            }
+          ],
+          "note": "美国 EIA-930 弗吉尼亚 Dominion 分区小时级实测折算月均负荷（阿什本数据中心走廊所在地）。"
+        },
+        {
+          "id": "ireland-cso-share",
+          "title": "爱尔兰独立电表实测：数据中心用电占全国比重十年由4.4%升至25%",
+          "type": "line",
+          "unit": "占全国总用电比重（%）",
+          "from": "2015-03",
+          "series": [
+            {
+              "label": "爱尔兰数据中心占全国用电比重",
+              "src": "dc:ireland_share"
+            }
+          ],
+          "note": "爱尔兰中央统计局（CSO）Table MEC02 独立抄表季度实测（2015Q1—2025Q4 共44个季度）。"
+        },
+        {
+          "id": "apac-buildout-bar",
+          "title": "中国八大枢纽与东南亚新兴算力走廊项目容量对比（已投运 vs 在建规划）",
+          "type": "bar",
+          "unit": "MW（兆瓦）",
+          "series": [
+            {
+              "label": "亚太主要算力市场容量台账",
+              "src": "dc:apac_buildout"
+            }
+          ],
+          "note": "ArusGrid 亚太 532 座数据中心项目级开源台账（截至 2026 年 10 月），展示新加坡外溢至柔佛及国内枢纽规模。"
+        }
+      ],
+      "model": {
+        "type": "aidc-demand",
+        "title": "智算集群扩容对供电负荷、年耗电量与绿电配套的需求测算",
+        "references": [
+          {
+            "label": "广东2025年307家数据中心用电量",
+            "value": 109.0,
+            "src": "cn-demand"
+          },
+          {
+            "label": "宁夏2026年1—8月算力企业用电量",
+            "value": 16.4,
+            "src": "nx-oct"
+          },
+          {
+            "label": "天津2025年并网数据中心用电量",
+            "value": 25.0,
+            "src": "cpem-tj"
+          },
+          {
+            "label": "中卫200万千瓦算电协同项目年供绿电",
+            "value": 22.9,
+            "src": "nx-oct"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "head": "东西部协同模式分化：西部重在“物理直供+多年期绿电”，东部重在“虚拟电厂+跨区受电”",
+          "paras": [
+            "西部枢纽风光富集、土地充裕，已率先跑通源网荷储就地消纳闭环。宁夏中卫通过50万千瓦光伏110千伏专线直供加150万千瓦风电公网双边交易，2025年数据中心绿电占比达87.6%，到户电价每度同比下降约0.03元，2026年前8个月再降0.012元[nx-oct]；内蒙古和林格尔、甘肃庆阳新建数据中心绿电占比均超80%[rmrb-may]。",
+            "东部及沿海负荷中心则聚焦低时延推理与算力负荷柔性调节。广东将韶关、广州、湛江集群接入省级虚拟电厂参与现货市场削峰填谷，韶关集群用电均价同比下降32.2%[stdaily-gd]；长三角与西北五省区于2026年11月落地首笔省间、省内两级绿电联合交易（成交62亿千瓦时），叠加模型训练夜间错峰与跨城任务迁移，缓解局部迎峰度夏顶峰压力[stcn-oct]。"
+          ]
+        },
+        {
+          "head": "负荷需求测算边界：把握“高同时率、液冷降PUE、分期投产爬坡”三大核心参数",
+          "paras": [
+            "在电力供需平衡与需求预测中，智算中心与传统商业楼宇存在显著差异：一是IT负载率与集群同时率明显偏高（大模型预训练集群常在75%—90%区间平稳运行，推理集群随业务呈日内双峰）[dc-load]；二是南方电网韶关集群实测表明，按当前通用与智算混合口径，每扩容1万标准机架约新增2.5万千瓦供电负荷需求[stdaily-gd]。",
+            "三是制冷能效直接决定非IT电量增幅，热带及华南地区传统风冷PUE常达1.38—1.50，采用冷板或浸没式液冷后可压降至1.15—1.22[dc-load]。开展区域电量平衡时，宜结合园区上架爬坡节奏分档测算供电功率与绿电电量需求，并识别高集中度片区提请开展专项供电能力复核。"
+          ]
+        }
+      ],
+      "watch": [
+        "全国月度“互联网数据服务”用电增速：2026年1—10月累计达892亿千瓦时（+40.8%），是观测算力上架率最直接的官方高频指标[nea-oct]。",
+        "八大枢纽新建集群绿电结算比例与到户电价：跟踪绿电直连政策（发改能源〔2026〕688号）在宁夏、内蒙、冀北、甘肃的落地规模及跨省绿电溢价[nx-oct]。",
+        "粤港澳韶关与贵州贵安集群上架进度：关注韶关单月用电增幅及虚拟电厂现货响应容量对南方区域峰段平衡的贡献[stdaily-gd]。",
+        "单机柜功率密度与液冷渗透率：新一代万卡集群向单柜40—100千瓦演进，跟踪实测PUE压降对总耗电弹性系数的修正[dc-load]。",
+        "海外高占比电网的准入与气电/核电配套信号：跟踪北弗吉尼亚（PJM-DOM）、爱尔兰及马来西亚柔佛州负荷增速与并网排队机制变化[dc-load][cso-mec02]。"
+      ],
+      "sources": [
+        {
+          "id": "people-nov",
+          "title": "算力用电年均新增一千亿度以上，怎么接住？（国家能源局电力司发布会解读）",
+          "publisher": "人民网财经",
+          "date": "2026-11-03",
+          "url": "https://finance.people.com.cn/n1/2026/1103/c1004-40826671.html"
+        },
+        {
+          "id": "nea-jul",
+          "title": "算电协同：从“概念”到“落地”的加速跑",
+          "publisher": "国家能源局",
+          "date": "2026-07-10",
+          "url": "https://www.nea.gov.cn/20260710/082757047b114b2798fcdeec42673e18/c.html"
+        },
+        {
+          "id": "rmrb-may",
+          "title": "去年全国算力中心总用电量1700亿千瓦时 占全社会用电量的1.6%",
+          "publisher": "人民日报海外版",
+          "date": "2026-05-27",
+          "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202605/27/content_30159359.html"
+        },
+        {
+          "id": "nea-oct",
+          "title": "2026年1-10月份全社会用电量同比增长3.7%（互联网数据服务用电增长40.8%）",
+          "publisher": "国家能源局",
+          "date": "2026-11-23",
+          "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+        },
+        {
+          "id": "nea-oct23",
+          "title": "算电协同为何越来越重要",
+          "publisher": "国家能源局",
+          "date": "2026-10-23",
+          "url": "https://www.nea.gov.cn/20261023/975015cebc4c41cfb1171e8c4e5945f4/c.html"
+        },
+        {
+          "id": "stdaily-gd",
+          "title": "算电协同强支撑，护航广东“智能经济”提质奋进（韶关算力用电增409.10%）",
+          "publisher": "科技日报",
+          "date": "2026-07-23",
+          "url": "https://www.stdaily.com/web/gdxw/2026-07/23/content_552199.html"
+        },
+        {
+          "id": "nx-oct",
+          "title": "算力与绿电共舞（宁夏中卫200万千瓦算电协同绿电直供项目实测）",
+          "publisher": "人民网宁夏频道",
+          "date": "2026-10-09",
+          "url": "http://nx.people.com.cn/n2/2026/1009/c192482-41716715.html"
+        },
+        {
+          "id": "stcn-oct",
+          "title": "算电协同为何越来越重要？（安徽合肥至淮北算力跨城填谷调度测试）",
+          "publisher": "证券时报",
+          "date": "2026-10-20",
+          "url": "https://www.stcn.com/article/detail/4227090.html"
+        },
+        {
+          "id": "chinadaily-hb",
+          "title": "算力“冠军”，何以“胜算”？（张家口怀来集群与553万千瓦风光协同）",
+          "publisher": "中国日报网",
+          "date": "2026-09-21",
+          "url": "https://cn.chinadaily.com.cn/a/202609/21/WS6ab0dac3e4b09a165c78b97a.html"
+        },
+        {
+          "id": "cpem-tj",
+          "title": "天津：用电量“风向标”勾勒一张算力版图（前三季度新兴算力用电增86.8%）",
+          "publisher": "CPEM数智电力",
+          "date": "2026-11-26",
+          "url": "https://www.cpem.org.cn/list5/120633.html"
+        },
+        {
+          "id": "fudan-jul",
+          "title": "怎么理解算电协同的战略意义？（全国标准机架突破1250万架）",
+          "publisher": "复旦大学经济学院",
+          "date": "2026-07-29",
+          "url": "https://econ.fudan.edu.cn/info/1025/48159.htm"
+        },
+        {
+          "id": "szzg-dec",
+          "title": "算网共生：算力网络从概念走向落地（八大枢纽20毫秒互联）",
+          "publisher": "数字中国建设峰会",
+          "date": "2026-12-03",
+          "url": "https://www.szzg.gov.cn/2026/xwzx/szkx/202612/t20261204_5399821.htm"
+        },
+        {
+          "id": "iea-ai",
+          "title": "Energy and AI — Executive Summary (Global data centre demand to reach 945 TWh by 2030)",
+          "publisher": "国际能源署（IEA）",
+          "date": "2025-04",
+          "url": "https://www.iea.org/reports/energy-and-ai/executive-summary"
+        },
+        {
+          "id": "cso-mec02",
+          "title": "Data Centres Metered Electricity Consumption (Table MEC02, 2015Q1–2025Q4)",
+          "publisher": "爱尔兰中央统计局（CSO）",
+          "date": "2026",
+          "url": "https://data.gov.ie/dataset/mec02-data-centres-metered-electricity-consumption"
+        },
+        {
+          "id": "dc-load",
+          "title": "全球数据中心与智算集群负荷曲线库（PJM-DOM、LBNL液冷与亚太532个项目台账）",
+          "publisher": "本平台公开数据专区",
+          "date": "截至2026-12",
+          "url": "#load/dc",
+          "kind": "data"
+        },
+        {
+          "id": "cn-demand",
+          "title": "全国及31省区全社会用电量与发用电平衡数据库（含广东、贵州、宁夏、天津）",
+          "publisher": "本平台公开数据专区",
+          "date": "截至2026-11",
+          "url": "#demand/cn",
+          "kind": "data"
+        }
+      ]
+    },
+    {
       "id": "hormuz-2026",
       "title": "霍尔木兹海峡局势对能源电力供需的影响",
       "short": "霍尔木兹海峡局势",
       "kicker": "热点研判 · 地缘冲突与燃料供应",
       "status": "持续跟踪",
       "updated": "2026-12-07",
-      "tags": ["原油", "液化天然气", "气电", "南方区域"],
+      "tags": [
+        "原油",
+        "液化天然气",
+        "气电",
+        "南方区域"
+      ],
       "dek": "2月28日冲突爆发以来，霍尔木兹海峡先后经历断航、双重封锁和受控通行。到12月初，海湾原油出口已恢复到战前八成左右，液化天然气供应仍明显偏紧。对我国而言，这次冲击的压力主要落在燃料成本上，电力电量平衡总体可控。南方区域需要重点关注沿海气电的成本和冬季顶峰能力。",
       "judgments": [
         {
@@ -29,28 +601,131 @@
         }
       ],
       "timeline": [
-        {"date": "2026-02-28", "text": "美国和以色列对伊朗发动军事打击，伊朗革命卫队宣布关闭霍尔木兹海峡。", "src": ["chinareports"]},
-        {"date": "2026-03-04", "text": "卡塔尔能源公司宣布不可抗力，依赖卡塔尔长协的亚洲买家转向现货市场。", "src": ["eia-lng"]},
-        {"date": "2026-03 上旬", "text": "海峡船舶通行量比正常水平下降约95%，两万余名船员滞留波斯湾。", "src": ["unctad"]},
-        {"date": "2026-03-19", "text": "拉斯拉凡工业城遇袭，两条液化生产线受损，涉及年产能1280万吨。", "src": ["jogmec"]},
-        {"date": "2026-04-08", "text": "美伊宣布停火，大型班轮公司仍未恢复经海峡的航线。", "src": ["cnstock"]},
-        {"date": "2026-04-13", "text": "美国宣布封锁海峡及阿曼湾，海峡进入“双重封锁”状态。", "src": ["chinareports"]},
-        {"date": "2026-05-04", "text": "伊朗设立“波斯湾海峡管理局”，船舶须提交申请、获得许可后方可通行。", "src": ["chinareports"]},
-        {"date": "2026-06 中旬", "text": "美伊传出达成和平协议的消息，航运和能源市场一度缓和。", "src": ["huanqiu"]},
-        {"date": "2026-07 下旬", "text": "胡塞武装袭击沙特油轮，航运风险扩大到曼德海峡；Kpler转向“危机长期化”判断。", "src": ["reuters-jul"]},
-        {"date": "2026-08", "text": "伊朗公布首批“不合规”船舶名单，涉及45艘油轮，此后名单持续扩大。", "src": ["ft-sohu"]},
-        {"date": "2026-10 上旬", "text": "北海布伦特现货一度升至每桶136美元，随后随海湾出口恢复回落。", "src": ["iea-omr"]},
-        {"date": "2026-11-13", "text": "国际能源署月报预计四季度全球石油供应过剩每日170万桶。", "src": ["iea-omr"]},
-        {"date": "2026-11-19", "text": "国际能源署《世界能源展望2026》估计，截至10月底中东石油、天然气累计供应损失分别为28亿桶和600亿立方米。", "src": ["ce"]},
-        {"date": "2026-12-01 至 06", "text": "海峡附近多艘油轮触雷或遇袭；伊朗议会议长表示，美国不解除海上封锁，伊朗不会开放海峡。", "src": ["gzjk", "stheadline"]}
+        {
+          "date": "2026-02-28",
+          "text": "美国和以色列对伊朗发动军事打击，伊朗革命卫队宣布关闭霍尔木兹海峡。",
+          "src": [
+            "chinareports"
+          ]
+        },
+        {
+          "date": "2026-03-04",
+          "text": "卡塔尔能源公司宣布不可抗力，依赖卡塔尔长协的亚洲买家转向现货市场。",
+          "src": [
+            "eia-lng"
+          ]
+        },
+        {
+          "date": "2026-03 上旬",
+          "text": "海峡船舶通行量比正常水平下降约95%，两万余名船员滞留波斯湾。",
+          "src": [
+            "unctad"
+          ]
+        },
+        {
+          "date": "2026-03-19",
+          "text": "拉斯拉凡工业城遇袭，两条液化生产线受损，涉及年产能1280万吨。",
+          "src": [
+            "jogmec"
+          ]
+        },
+        {
+          "date": "2026-04-08",
+          "text": "美伊宣布停火，大型班轮公司仍未恢复经海峡的航线。",
+          "src": [
+            "cnstock"
+          ]
+        },
+        {
+          "date": "2026-04-13",
+          "text": "美国宣布封锁海峡及阿曼湾，海峡进入“双重封锁”状态。",
+          "src": [
+            "chinareports"
+          ]
+        },
+        {
+          "date": "2026-05-04",
+          "text": "伊朗设立“波斯湾海峡管理局”，船舶须提交申请、获得许可后方可通行。",
+          "src": [
+            "chinareports"
+          ]
+        },
+        {
+          "date": "2026-06 中旬",
+          "text": "美伊传出达成和平协议的消息，航运和能源市场一度缓和。",
+          "src": [
+            "huanqiu"
+          ]
+        },
+        {
+          "date": "2026-07 下旬",
+          "text": "胡塞武装袭击沙特油轮，航运风险扩大到曼德海峡；Kpler转向“危机长期化”判断。",
+          "src": [
+            "reuters-jul"
+          ]
+        },
+        {
+          "date": "2026-08",
+          "text": "伊朗公布首批“不合规”船舶名单，涉及45艘油轮，此后名单持续扩大。",
+          "src": [
+            "ft-sohu"
+          ]
+        },
+        {
+          "date": "2026-10 上旬",
+          "text": "北海布伦特现货一度升至每桶136美元，随后随海湾出口恢复回落。",
+          "src": [
+            "iea-omr"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "text": "国际能源署月报预计四季度全球石油供应过剩每日170万桶。",
+          "src": [
+            "iea-omr"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "text": "国际能源署《世界能源展望2026》估计，截至10月底中东石油、天然气累计供应损失分别为28亿桶和600亿立方米。",
+          "src": [
+            "ce"
+          ]
+        },
+        {
+          "date": "2026-12-01 至 06",
+          "text": "海峡附近多艘油轮触雷或遇袭；伊朗议会议长表示，美国不解除海上封锁，伊朗不会开放海峡。",
+          "src": [
+            "gzjk",
+            "stheadline"
+          ]
+        }
       ],
       "chain": [
-        {"stage": "通道受限", "text": "正常年份经由海峡的石油约每日2000万桶[ce]，约九成石油和86%的LNG运往亚洲[spglobal]。"},
-        {"stage": "国际价格", "text": "冲突后10天内，布伦特上涨26%，东北亚LNG现货价格（JKM）上涨48%[spglobal]。"},
-        {"stage": "进口量价", "text": "我国原油进口量下降，LNG进口量3—4月同比减少两成左右，进口均价持续上行[wind-lng]。"},
-        {"stage": "国内燃料", "text": "广州LNG到货价和进口动力煤到岸价分别比2月上涨84%和39%[wind-lng][wind-coal]。"},
-        {"stage": "发电成本", "text": "气电成为高峰时段的边际定价机组，燃料涨价推高现货价格[dfzq]。"},
-        {"stage": "用户电价", "text": "广东工业用户约八成电量通过年度合同锁定[bt]，现货价格对用户电价的直接影响有限[nfnews]。"}
+        {
+          "stage": "通道受限",
+          "text": "正常年份经由海峡的石油约每日2000万桶[ce]，约九成石油和86%的LNG运往亚洲[spglobal]。"
+        },
+        {
+          "stage": "国际价格",
+          "text": "冲突后10天内，布伦特上涨26%，东北亚LNG现货价格（JKM）上涨48%[spglobal]。"
+        },
+        {
+          "stage": "进口量价",
+          "text": "我国原油进口量下降，LNG进口量3—4月同比减少两成左右，进口均价持续上行[wind-lng]。"
+        },
+        {
+          "stage": "国内燃料",
+          "text": "广州LNG到货价和进口动力煤到岸价分别比2月上涨84%和39%[wind-lng][wind-coal]。"
+        },
+        {
+          "stage": "发电成本",
+          "text": "气电成为高峰时段的边际定价机组，燃料涨价推高现货价格[dfzq]。"
+        },
+        {
+          "stage": "用户电价",
+          "text": "广东工业用户约八成电量通过年度合同锁定[bt]，现货价格对用户电价的直接影响有限[nfnews]。"
+        }
       ],
       "charts": [
         {
@@ -60,11 +735,23 @@
           "unit": "指数，2026年2月=100",
           "from": "2025-06",
           "index": "2026-02",
-          "marker": {"after": "2026-02", "label": "2月28日冲突爆发"},
+          "marker": {
+            "after": "2026-02",
+            "label": "2月28日冲突爆发"
+          },
           "series": [
-            {"label": "布伦特原油现货", "src": "lab:S5111905"},
-            {"label": "广州 LNG 到货价", "src": "lab:S5122457"},
-            {"label": "广州港进口动力煤到岸价", "src": "lab:S5134474"}
+            {
+              "label": "布伦特原油现货",
+              "src": "lab:S5111905"
+            },
+            {
+              "label": "广州 LNG 到货价",
+              "src": "lab:S5122457"
+            },
+            {
+              "label": "广州港进口动力煤到岸价",
+              "src": "lab:S5134474"
+            }
           ],
           "note": "月均值。12月为截至当月最新观测的均值。"
         },
@@ -73,8 +760,16 @@
           "title": "原油进口6月同比下降四成，10月降幅收窄到13%",
           "type": "yoy",
           "unit": "万吨",
-          "years": [2025, 2026],
-          "series": [{"label": "中国原油进口量", "src": "lab:S0027235"}],
+          "years": [
+            2025,
+            2026
+          ],
+          "series": [
+            {
+              "label": "中国原油进口量",
+              "src": "lab:S0027235"
+            }
+          ],
           "note": "海关总署月度数据。"
         },
         {
@@ -82,8 +777,16 @@
           "title": "LNG进口量已接近上年，缺口集中在3—4月",
           "type": "yoy",
           "unit": "万吨",
-          "years": [2025, 2026],
-          "series": [{"label": "中国LNG进口量", "src": "lab:S0071174"}],
+          "years": [
+            2025,
+            2026
+          ],
+          "series": [
+            {
+              "label": "中国LNG进口量",
+              "src": "lab:S0071174"
+            }
+          ],
           "note": "海关总署月度数据。"
         },
         {
@@ -92,8 +795,16 @@
           "type": "line",
           "unit": "美元/吨",
           "from": "2024-01",
-          "marker": {"after": "2026-02", "label": "2月28日冲突爆发"},
-          "series": [{"label": "中国LNG进口平均单价", "src": "lab:S0117127"}],
+          "marker": {
+            "after": "2026-02",
+            "label": "2月28日冲突爆发"
+          },
+          "series": [
+            {
+              "label": "中国LNG进口平均单价",
+              "src": "lab:S0117127"
+            }
+          ],
           "note": "海关进口金额除以进口数量。"
         }
       ],
@@ -106,8 +817,16 @@
         "province": "44",
         "provinceName": "广东",
         "references": [
-          {"label": "2025年广东现货实时加权均价", "value": 0.314, "src": "21jj"},
-          {"label": "2025年全国现货市场气电结算均价", "value": 0.682, "src": "cec"}
+          {
+            "label": "2025年广东现货实时加权均价",
+            "value": 0.314,
+            "src": "21jj"
+          },
+          {
+            "label": "2025年全国现货市场气电结算均价",
+            "value": 0.682,
+            "src": "cec"
+          }
         ]
       },
       "sections": [
@@ -132,31 +851,185 @@
         "明年汛前时段：西南枯水、机组检修和需求增长叠加的时段，是现货价格再次走高的高发期[nfnews]。"
       ],
       "sources": [
-        {"id": "iea-omr", "title": "IEA sees oil market swing to 1.7 million bpd Q4 surplus as Gulf exports rebound（转引国际能源署11月《石油市场报告》）", "publisher": "Economy Middle East", "date": "2026-11-13", "url": "https://economymiddleeast.com/news/iea-sees-oil-market-swing-to-1-7-million-bpd-q4-surplus-as-gulf-exports-rebound/"},
-        {"id": "ce", "title": "中东冲突改写全球能源市场格局（国际能源署《世界能源展望2026》）", "publisher": "经济日报", "date": "2026-12-05", "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261205_3320637.shtml"},
-        {"id": "gzjk", "title": "地缘溢价与供应过剩博弈，油价走势震荡", "publisher": "广州金控期货研究中心", "date": "2026-12-07", "url": "http://www.gzjkqh.com/col24/14301"},
-        {"id": "stheadline", "title": "大行晨报：国际油价年底前料区间上落", "publisher": "星岛头条（光大证券国际）", "date": "2026-12-03", "url": "https://www.stheadline.com/zh-hans/opinion/3643653/%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5-%e5%9b%bd%e9%99%85%e6%b2%b9%e4%bb%b7%e5%b9%b4%e5%ba%95%e5%89%8d%e6%96%99%e5%8c%ba%e9%97%b4%e4%b8%8a%e8%90%bd%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5"},
-        {"id": "lloyds", "title": "Strait of Hormuz Brief: 03 December 2026", "publisher": "Lloyd's List Intelligence", "date": "2026-12-03", "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"},
-        {"id": "cnenergy", "title": "进口量下降 炼化端调整：国内原油市场如何做到新均衡", "publisher": "中国能源报（国家管网集团网站转载）", "date": "2026-12-07", "url": "https://www.pipechina.com.cn/front/news/3006582.html"},
-        {"id": "xinhua", "title": "当前中国经济问答⑤：国际“油荒”下，中国为何不慌？", "publisher": "新华社（中国经济周刊网转载）", "date": "2026-12-07", "url": "https://www.ceweekly.cn/news/important/2026/1207/504103.html"},
-        {"id": "ft-sohu", "title": "为规避伊朗袭击，原油运输被迫采取“双重转运”模式（转引《金融时报》）", "publisher": "航贸瞭望塔（搜狐转载）", "date": "2026-12-04", "url": "https://www.sohu.com/a/1110129666_122014422"},
-        {"id": "unctad", "title": "Review of Maritime Transport 2026", "publisher": "联合国贸易和发展会议（UNCTAD）", "date": "2026-11-26", "url": "https://unctad.org/publication/review-maritime-transport-2026"},
-        {"id": "reuters-jul", "title": "Asia spot LNG hits four-month high on fears of wider ME shipping disruption（路透社）", "publisher": "The Financial Express 转载", "date": "2026-07-27", "url": "https://today.thefinancialexpress.com.bd/trade-commodities/asia-spot-lng-hits-four-month-high-on-fears-of-wider-me-shipping-disruption-1785084287"},
-        {"id": "huanqiu", "title": "国际贸易仍将承压前行", "publisher": "环球时报（网易转载）", "date": "2026-06-16", "url": "https://www.163.com/dy/article/KVHKAF4L05504DOQ.html"},
-        {"id": "chinareports", "title": "开了又关，这场海峡对峙对全球经济影响几何？", "publisher": "中国报道", "date": "2026-05-12", "url": "http://new.chinareports.org.cn/index/news/96112.html"},
-        {"id": "eia-lng", "title": "International LNG prices rise amid Strait of Hormuz closure", "publisher": "美国能源信息署（EIA）", "date": "2026-04-28", "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=67604"},
-        {"id": "cnstock", "title": "地缘冲突形势多变 航运航空业波动加剧", "publisher": "上海证券报", "date": "2026-04-10", "url": "https://paper.cnstock.com/html/2026-04/10/content_2198360.htm"},
-        {"id": "jogmec", "title": "Natural gas and LNG related information, March 2026", "publisher": "日本能源金属矿物资源机构（JOGMEC）", "date": "2026-03", "url": "https://journal.jogmec.go.jp/oilgas/nglng-en/previous-articles/202603.html"},
-        {"id": "spglobal", "title": "Asia-Pacific Utilities Could Feel The Pinch Of Higher Prices", "publisher": "标普全球评级（S&P Global Ratings）", "date": "2026-03-12", "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101674617"},
-        {"id": "dfzq", "title": "公用事业行业周报：能源价格传导初现，广东现货电价走高", "publisher": "东方证券（同花顺转载）", "date": "2026-04-13", "url": "http://field.10jqka.com.cn/20260413/c675926148.shtml"},
-        {"id": "21jj", "title": "最高实时均价逼近1元/度，广东电力现货价格为何大涨？", "publisher": "21世纪经济报道", "date": "2026-04-16", "url": "https://www.21jingji.com/article/20260416/herald/70deb3259df2b57258b3d205ccb7576d.html"},
-        {"id": "cec", "title": "地缘变局下，气电保供调峰再思辨", "publisher": "电联新媒", "date": "2026-06-18", "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTAzMjc3MA==&mid=2650747305&idx=1&sn=45ae9d4421bcb071fa22c1b08d9b4723"},
-        {"id": "nfnews", "title": "广东现货电价站上历史高位，电费会涨吗？", "publisher": "南方+", "date": "2026-04-27", "url": "https://static.nfnews.com/content/202604/27/c12378775.html"},
-        {"id": "bt", "title": "China's Guangdong industrial hub faces gas price shock as Iran war tightens supply（彭博社）", "publisher": "The Business Times 转载", "date": "2026-04-23", "url": "https://www.businesstimes.com.sg/international/chinas-guangdong-industrial-hub-faces-gas-price-shock-iran-war-tightens-supply"},
-        {"id": "wind-brent", "title": "全球：现货价：原油（英国布伦特Dtd），S5111905", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-12-04", "url": "#resources/observations", "kind": "data"},
-        {"id": "wind-lng", "title": "广州LNG到货价 S5122457；中国LNG进口数量 S0071174、进口平均单价 S0117127", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-12-04", "url": "#resources/observations", "kind": "data"},
-        {"id": "wind-coal", "title": "广州港进口动力煤（Q5500）到岸价，S5134474", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-11-27", "url": "#resources/observations", "kind": "data"},
-        {"id": "wind-coalstock", "title": "南方电厂煤炭库存可用天数，H6006939", "publisher": "本平台历史观测（Wind 经济数据库摘取）", "date": "截至2026-11-30", "url": "#resources/observations", "kind": "data"}
+        {
+          "id": "iea-omr",
+          "title": "IEA sees oil market swing to 1.7 million bpd Q4 surplus as Gulf exports rebound（转引国际能源署11月《石油市场报告》）",
+          "publisher": "Economy Middle East",
+          "date": "2026-11-13",
+          "url": "https://economymiddleeast.com/news/iea-sees-oil-market-swing-to-1-7-million-bpd-q4-surplus-as-gulf-exports-rebound/"
+        },
+        {
+          "id": "ce",
+          "title": "中东冲突改写全球能源市场格局（国际能源署《世界能源展望2026》）",
+          "publisher": "经济日报",
+          "date": "2026-12-05",
+          "url": "http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261205_3320637.shtml"
+        },
+        {
+          "id": "gzjk",
+          "title": "地缘溢价与供应过剩博弈，油价走势震荡",
+          "publisher": "广州金控期货研究中心",
+          "date": "2026-12-07",
+          "url": "http://www.gzjkqh.com/col24/14301"
+        },
+        {
+          "id": "stheadline",
+          "title": "大行晨报：国际油价年底前料区间上落",
+          "publisher": "星岛头条（光大证券国际）",
+          "date": "2026-12-03",
+          "url": "https://www.stheadline.com/zh-hans/opinion/3643653/%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5-%e5%9b%bd%e9%99%85%e6%b2%b9%e4%bb%b7%e5%b9%b4%e5%ba%95%e5%89%8d%e6%96%99%e5%8c%ba%e9%97%b4%e4%b8%8a%e8%90%bd%e5%a4%a7%e8%a1%8c%e6%99%a8%e6%8a%a5"
+        },
+        {
+          "id": "lloyds",
+          "title": "Strait of Hormuz Brief: 03 December 2026",
+          "publisher": "Lloyd's List Intelligence",
+          "date": "2026-12-03",
+          "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+        },
+        {
+          "id": "cnenergy",
+          "title": "进口量下降 炼化端调整：国内原油市场如何做到新均衡",
+          "publisher": "中国能源报（国家管网集团网站转载）",
+          "date": "2026-12-07",
+          "url": "https://www.pipechina.com.cn/front/news/3006582.html"
+        },
+        {
+          "id": "xinhua",
+          "title": "当前中国经济问答⑤：国际“油荒”下，中国为何不慌？",
+          "publisher": "新华社（中国经济周刊网转载）",
+          "date": "2026-12-07",
+          "url": "https://www.ceweekly.cn/news/important/2026/1207/504103.html"
+        },
+        {
+          "id": "ft-sohu",
+          "title": "为规避伊朗袭击，原油运输被迫采取“双重转运”模式（转引《金融时报》）",
+          "publisher": "航贸瞭望塔（搜狐转载）",
+          "date": "2026-12-04",
+          "url": "https://www.sohu.com/a/1110129666_122014422"
+        },
+        {
+          "id": "unctad",
+          "title": "Review of Maritime Transport 2026",
+          "publisher": "联合国贸易和发展会议（UNCTAD）",
+          "date": "2026-11-26",
+          "url": "https://unctad.org/publication/review-maritime-transport-2026"
+        },
+        {
+          "id": "reuters-jul",
+          "title": "Asia spot LNG hits four-month high on fears of wider ME shipping disruption（路透社）",
+          "publisher": "The Financial Express 转载",
+          "date": "2026-07-27",
+          "url": "https://today.thefinancialexpress.com.bd/trade-commodities/asia-spot-lng-hits-four-month-high-on-fears-of-wider-me-shipping-disruption-1785084287"
+        },
+        {
+          "id": "huanqiu",
+          "title": "国际贸易仍将承压前行",
+          "publisher": "环球时报（网易转载）",
+          "date": "2026-06-16",
+          "url": "https://www.163.com/dy/article/KVHKAF4L05504DOQ.html"
+        },
+        {
+          "id": "chinareports",
+          "title": "开了又关，这场海峡对峙对全球经济影响几何？",
+          "publisher": "中国报道",
+          "date": "2026-05-12",
+          "url": "http://new.chinareports.org.cn/index/news/96112.html"
+        },
+        {
+          "id": "eia-lng",
+          "title": "International LNG prices rise amid Strait of Hormuz closure",
+          "publisher": "美国能源信息署（EIA）",
+          "date": "2026-04-28",
+          "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=67604"
+        },
+        {
+          "id": "cnstock",
+          "title": "地缘冲突形势多变 航运航空业波动加剧",
+          "publisher": "上海证券报",
+          "date": "2026-04-10",
+          "url": "https://paper.cnstock.com/html/2026-04/10/content_2198360.htm"
+        },
+        {
+          "id": "jogmec",
+          "title": "Natural gas and LNG related information, March 2026",
+          "publisher": "日本能源金属矿物资源机构（JOGMEC）",
+          "date": "2026-03",
+          "url": "https://journal.jogmec.go.jp/oilgas/nglng-en/previous-articles/202603.html"
+        },
+        {
+          "id": "spglobal",
+          "title": "Asia-Pacific Utilities Could Feel The Pinch Of Higher Prices",
+          "publisher": "标普全球评级（S&P Global Ratings）",
+          "date": "2026-03-12",
+          "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101674617"
+        },
+        {
+          "id": "dfzq",
+          "title": "公用事业行业周报：能源价格传导初现，广东现货电价走高",
+          "publisher": "东方证券（同花顺转载）",
+          "date": "2026-04-13",
+          "url": "http://field.10jqka.com.cn/20260413/c675926148.shtml"
+        },
+        {
+          "id": "21jj",
+          "title": "最高实时均价逼近1元/度，广东电力现货价格为何大涨？",
+          "publisher": "21世纪经济报道",
+          "date": "2026-04-16",
+          "url": "https://www.21jingji.com/article/20260416/herald/70deb3259df2b57258b3d205ccb7576d.html"
+        },
+        {
+          "id": "cec",
+          "title": "地缘变局下，气电保供调峰再思辨",
+          "publisher": "电联新媒",
+          "date": "2026-06-18",
+          "url": "http://mp.weixin.qq.com/s?__biz=MzA5NTAzMjc3MA==&mid=2650747305&idx=1&sn=45ae9d4421bcb071fa22c1b08d9b4723"
+        },
+        {
+          "id": "nfnews",
+          "title": "广东现货电价站上历史高位，电费会涨吗？",
+          "publisher": "南方+",
+          "date": "2026-04-27",
+          "url": "https://static.nfnews.com/content/202604/27/c12378775.html"
+        },
+        {
+          "id": "bt",
+          "title": "China's Guangdong industrial hub faces gas price shock as Iran war tightens supply（彭博社）",
+          "publisher": "The Business Times 转载",
+          "date": "2026-04-23",
+          "url": "https://www.businesstimes.com.sg/international/chinas-guangdong-industrial-hub-faces-gas-price-shock-iran-war-tightens-supply"
+        },
+        {
+          "id": "wind-brent",
+          "title": "全球：现货价：原油（英国布伦特Dtd），S5111905",
+          "publisher": "本平台历史观测（Wind 经济数据库摘取）",
+          "date": "截至2026-12-04",
+          "url": "#resources/observations",
+          "kind": "data"
+        },
+        {
+          "id": "wind-lng",
+          "title": "广州LNG到货价 S5122457；中国LNG进口数量 S0071174、进口平均单价 S0117127",
+          "publisher": "本平台历史观测（Wind 经济数据库摘取）",
+          "date": "截至2026-12-04",
+          "url": "#resources/observations",
+          "kind": "data"
+        },
+        {
+          "id": "wind-coal",
+          "title": "广州港进口动力煤（Q5500）到岸价，S5134474",
+          "publisher": "本平台历史观测（Wind 经济数据库摘取）",
+          "date": "截至2026-11-27",
+          "url": "#resources/observations",
+          "kind": "data"
+        },
+        {
+          "id": "wind-coalstock",
+          "title": "南方电厂煤炭库存可用天数，H6006939",
+          "publisher": "本平台历史观测（Wind 经济数据库摘取）",
+          "date": "截至2026-11-30",
+          "url": "#resources/observations",
+          "kind": "data"
+        }
       ]
     }
   ]
