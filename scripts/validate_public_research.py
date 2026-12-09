@@ -1,4 +1,4 @@
-"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, global Data Center load, and World Energy & Electrification datasets."""
+"""Check the packaged atlas, 18 multi-year (2025–2026) grid curves, global Data Center load, global HVAC cooling/heating load, and World Energy & Electrification datasets."""
 import csv
 import io
 import json
@@ -118,6 +118,26 @@ def datacenters():
     print(f"datacenters: {len(profiles)} profiles, {len(dc['irelandCSO']['quarters'])} Ireland CSO quarters, {len(dc['openDatasets'])} open repositories verified")
 
 
+def hvac_loads():
+    hv = read("hvac-load.json")
+    profiles = hv.get("profiles", [])
+    assert len(profiles) == 10, f"Expected 10 HVAC profiles, got {len(profiles)}"
+    assert {p["region"] for p in profiles} == {"国内", "东南亚", "欧美"}
+    for p in profiles:
+        for sk in ("summer", "winter"):
+            sv = p["seasons"][sk]
+            assert len(sv["points"]) == 168, f"{p['id']} {sk} has {len(sv['points'])} points"
+            assert len(sv["diurnal24"]) == 24
+            assert sv["peakTotal"] >= sv["avgTotal"] >= sv["minTotal"] > 0
+            assert sv["peakHvac"] >= sv["avgHvac"] >= 0
+    vcurves = hv.get("gridSensitivity", [])
+    assert {v["id"] for v in vcurves} == {"ercot", "rte", "tepco", "caiso"}
+    assert len(hv.get("chinaBenchmarks", [])) >= 5
+    assert len(hv.get("openDatasets", [])) >= 14
+    assert (DATA / "hvac-profiles.csv").is_file()
+    print(f"hvac-load: {len(profiles)} profiles, {len(vcurves)} empirical V-curves, {len(hv['openDatasets'])} open repositories verified")
+
+
 def world_energy():
     we = read("world-energy.json")
     years = we.get("years", [])
@@ -156,4 +176,5 @@ if __name__ == "__main__":
     atlas()
     curves()
     datacenters()
+    hvac_loads()
     world_energy()

@@ -7,6 +7,7 @@
   const formatters = new Map(), cache = new Map();
   const REGIONS = ['全部', '北美', '欧洲', '亚太'];
   const DC_REGIONS = ['全部', '国内', '东南亚', '欧美'];
+  const HVAC_REGIONS = ['全部', '国内', '东南亚', '欧美'];
 
   const formatter = (zone, kind) => {
     const key = zone + kind;
@@ -67,7 +68,10 @@
           '<strong>国际电网实测负荷</strong><span>18 个电力系统 · 2025—2026（含北弗吉尼亚算力走廊 PJM-DOM）</span>' +
         '</a>' +
         '<a href="#load/dc" class="pl-mode-tab' + (activeTab === 'dc' ? ' is-active' : '') + '">' +
-          '<strong>全球数据中心与算力负荷</strong><span>国内 · 东南亚 · 欧美 9 组曲线 + 爱尔兰电网抄表 + 亚太算力台账</span>' +
+          '<strong>全球数据中心与算力负荷</strong><span>国内 · 东南亚 · 欧美 9 组算力曲线 + 爱尔兰抄表 + 亚太台账</span>' +
+        '</a>' +
+        '<a href="#load/hvac" class="pl-mode-tab' + (activeTab === 'hvac' ? ' is-active' : '') + '">' +
+          '<strong>全球空调降温与采暖负荷</strong><span>国内 · 东南亚 · 欧美 10 组冷热曲线 + 四大电网气温弹性 + 15 套开源库</span>' +
         '</a>' +
       '</nav>'
     );
@@ -300,6 +304,505 @@
         '<g class="pl-ticks">' + labels + '</g>' +
       '</svg>'
     );
+  }
+
+  function svgHvacWeekChart(pts, altPts, peerPts, viewMode) {
+    const hasTempAxis = viewMode === 'temp';
+    const w = 840, h = 262, l = 64, r = hasTempAxis ? 50 : 22, top = 20, bottom = 216;
+    if (!pts || !pts.length) return '<p class="pl-empty">暂无有效降温/采暖负荷序列。</p>';
+    const n = pts.length;
+    const xPos = (i, len) => l + ((w - r - l) * i) / Math.max(1, len - 1);
+
+    const field = viewMode === 'split' ? 'totalVal' : 'hvacVal';
+    const maxMain = Math.max(1e-3, ...pts.map(p => p[field]));
+    const altMax = altPts.length ? Math.max(1e-3, ...altPts.map(p => p[field])) : 1;
+    const peerMax = peerPts.length ? Math.max(1e-3, ...peerPts.map(p => p[field])) : 1;
+
+    const valOf = (p, mx, f) => (viewMode === 'index' ? (mx ? (p[f] * 100) / mx : 0) : p[f]);
+
+    const allVals = [];
+    pts.forEach(p => {
+      allVals.push(valOf(p, maxMain, field));
+      if (viewMode === 'split') allVals.push(p.baseVal);
+    });
+    if (!hasTempAxis) {
+      altPts.forEach(p => allVals.push(valOf(p, altMax, field)));
+      peerPts.forEach(p => allVals.push(valOf(p, peerMax, field)));
+    }
+
+    const lo = Math.min(...allVals), hi = Math.max(...allVals);
+    const pad = Math.max((hi - lo) * 0.14, hi * 0.02, 0.05);
+    const ymin = Math.max(0, lo - pad), ymax = hi + pad;
+    const yPos = v => bottom - ((v - ymin) * (bottom - top)) / Math.max(1e-6, ymax - ymin);
+
+    let grid = '', ticks = '';
+    for (let i = 0; i <= 4; i++) {
+      const val = ymin + ((ymax - ymin) * i) / 4, py = yPos(val);
+      const txt = viewMode === 'index'
+        ? val.toFixed(0) + '%'
+        : (ymax <= 25 ? val.toFixed(1) : Math.round(val).toLocaleString('en-US'));
+      grid += '<path d="M' + l + ' ' + py.toFixed(1) + 'H' + (w - r) + '"/><text x="' + (l - 9) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + txt + '</text>';
+    }
+
+    for (let d = 0; d < 7; d++) {
+      const samplePt = pts[Math.min(n - 1, d * 24)];
+      const dayText = samplePt && samplePt.t ? samplePt.t.split(' ')[0].slice(-5) : ('第' + (d + 1) + '日');
+      const frac = (d + 0.5) / 7;
+      const xp = l + (w - r - l) * frac;
+      if (d > 0) {
+        const sepX = l + (w - r - l) * (d / 7);
+        grid += '<path d="M' + sepX.toFixed(1) + ' ' + top + 'V' + bottom + '" stroke-opacity=".55"/>';
+      }
+      ticks += '<text x="' + xp.toFixed(1) + '" y="240" text-anchor="middle">' + esc(dayText) + '</text>';
+    }
+
+    const buildPath = (seq, mx, f) =>
+      seq.map((p, i) => (i ? 'L' : 'M') + xPos(i, seq.length).toFixed(2) + ' ' + yPos(valOf(p, mx, f)).toFixed(2)).join('');
+
+    let hvacArea = '', baseLine = '', tempLine = '';
+    if (viewMode === 'split') {
+      const topPath = pts.map((p, i) => (i ? 'L' : 'M') + xPos(i, n).toFixed(2) + ' ' + yPos(p.totalVal).toFixed(2)).join('');
+      const botPath = [...pts].reverse().map((p, k) => 'L' + xPos(n - 1 - k, n).toFixed(2) + ' ' + yPos(p.baseVal).toFixed(2)).join('');
+      hvacArea = '<path d="' + topPath + botPath + 'Z" fill="#3aa394" fill-opacity=".25"/>';
+      baseLine = '<g class="pl-dc-it"><path d="' + buildPath(pts, maxMain, 'baseVal') + '" fill="none" vector-effect="non-scaling-stroke"/></g>';
+    } else if (hasTempAxis) {
+      const temps = pts.map(p => Number.isFinite(p.tempC) ? p.tempC : 20);
+      const tLo = Math.min(...temps), tHi = Math.max(...temps);
+      const tPad = Math.max((tHi - tLo) * 0.16, 1.5);
+      const tMin = tLo - tPad, tMax = tHi + tPad;
+      const yTemp = tv => bottom - ((tv - tMin) * (bottom - top)) / Math.max(1e-6, tMax - tMin);
+      for (let i = 0; i <= 4; i++) {
+        const tv = tMin + ((tMax - tMin) * i) / 4, py = yTemp(tv);
+        grid += '<text x="' + (w - r + 7) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="start" fill="#b44318">' + tv.toFixed(1) + '℃</text>';
+      }
+      const tPath = temps.map((tv, i) => (i ? 'L' : 'M') + xPos(i, n).toFixed(2) + ' ' + yTemp(tv).toFixed(2)).join('');
+      tempLine = '<g class="pl-temp-line"><path d="' + tPath + '" fill="none" vector-effect="non-scaling-stroke"/></g>';
+    }
+
+    const altLine = !hasTempAxis && altPts.length
+      ? '<g class="pl-yoy"><path d="' + buildPath(altPts, altMax, field) + '" fill="none" vector-effect="non-scaling-stroke"/></g>'
+      : '';
+    const peerLine = !hasTempAxis && peerPts.length
+      ? '<g class="pl-peer"><path d="' + buildPath(peerPts, peerMax, field) + '" fill="none" vector-effect="non-scaling-stroke"/></g>'
+      : '';
+    const mainLine = '<g class="pl-current"><path d="' + buildPath(pts, maxMain, field) + '" fill="none" vector-effect="non-scaling-stroke"/></g>';
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="连续168小时降温与采暖负荷时序曲线">' +
+        '<g class="pl-grid">' + grid + '</g>' +
+        '<g class="pl-ticks">' + ticks + '</g>' +
+        hvacArea +
+        baseLine +
+        altLine +
+        peerLine +
+        mainLine +
+        tempLine +
+      '</svg>'
+    );
+  }
+
+  function svgHvacDiurnalChart(dMain, dAlt, dPeer) {
+    const w = 840, h = 258, l = 62, r = 22, top = 20, bottom = 214;
+    if (!dMain || dMain.length !== 24) return '<p class="pl-empty">暂无 24 小时日内典型曲线。</p>';
+    const xPos = i => l + ((w - r - l) * i) / 23;
+    const yPos = v => bottom - (Math.max(0, Math.min(108, v)) / 108) * (bottom - top);
+
+    let grid = '', ticks = '';
+    [0, 25, 50, 75, 100].forEach(val => {
+      const py = yPos(val);
+      grid += '<path d="M' + l + ' ' + py.toFixed(1) + 'H' + (w - r) + '"/><text x="' + (l - 9) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + val + '%</text>';
+    });
+    [0, 4, 8, 12, 16, 20, 23].forEach(hr => {
+      ticks += '<text x="' + xPos(hr).toFixed(1) + '" y="240" text-anchor="middle">' + String(hr).padStart(2, '0') + ':00</text>';
+    });
+
+    const mkLine = (arr, cls) => {
+      if (!arr || arr.length !== 24) return '';
+      const d = arr.map((v, i) => (i ? 'L' : 'M') + xPos(i).toFixed(2) + ' ' + yPos(v).toFixed(2)).join('');
+      const dots = arr.map((v, i) => '<circle cx="' + xPos(i).toFixed(2) + '" cy="' + yPos(v).toFixed(2) + '" r="2.3"/>').join('');
+      return '<g class="' + cls + '"><path d="' + d + '" fill="none" vector-effect="non-scaling-stroke"/>' + dots + '</g>';
+    };
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="24小时日内归一化降温与采暖负荷曲线">' +
+        '<g class="pl-grid">' + grid + '</g>' +
+        '<g class="pl-ticks">' + ticks + '</g>' +
+        mkLine(dAlt, 'pl-yoy') +
+        mkLine(dPeer, 'pl-peer') +
+        mkLine(dMain, 'pl-current') +
+      '</svg>'
+    );
+  }
+
+  function svgGridVCurveChart(vc) {
+    if (!vc || !vc.scatter || !vc.scatter.length) return '';
+    const w = 780, h = 215, l = 58, r = 20, top = 18, bottom = 180;
+    const pts = vc.scatter;
+    const tVals = pts.map(p => p.t), mVals = pts.map(p => p.mw);
+    const tMin = Math.floor(Math.min(...tVals) - 2), tMax = Math.ceil(Math.max(...tVals) + 2);
+    const mMin = Math.max(0, Math.min(...mVals) * 0.9), mMax = Math.max(...mVals) * 1.07;
+    const xPos = tv => l + ((tv - tMin) / Math.max(1, tMax - tMin)) * (w - r - l);
+    const yPos = mv => bottom - ((mv - mMin) / Math.max(1, mMax - mMin)) * (bottom - top);
+
+    let grid = '', ticks = '', dots = '', line = '';
+    for (let i = 0; i <= 3; i++) {
+      const mv = mMin + ((mMax - mMin) * i) / 3, py = yPos(mv);
+      grid += '<path d="M' + l + ' ' + py.toFixed(1) + 'H' + (w - r) + '"/><text x="' + (l - 7) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end">' + Math.round(mv / 1000) + 'k</text>';
+    }
+    for (let i = 0; i <= 5; i++) {
+      const tv = tMin + ((tMax - tMin) * i) / 5;
+      ticks += '<text x="' + xPos(tv).toFixed(1) + '" y="199" text-anchor="middle">' + tv.toFixed(0) + '℃</text>';
+    }
+
+    // Comfort deadband highlight (14.5C to 20.5C)
+    const x14 = Math.max(l, Math.min(w - r, xPos(14.5)));
+    const x20 = Math.max(l, Math.min(w - r, xPos(20.5)));
+    const band = x20 > x14 ? '<rect x="' + x14.toFixed(1) + '" y="' + top + '" width="' + (x20 - x14).toFixed(1) + '" height="' + (bottom - top) + '" fill="#92c9b1" fill-opacity=".15"/>' : '';
+
+    pts.forEach(p => {
+      const col = p.t >= 21 ? '#c95624' : p.t <= 13 ? '#1f62a6' : '#528775';
+      dots += '<circle cx="' + xPos(p.t).toFixed(1) + '" cy="' + yPos(p.mw).toFixed(1) + '" r="2.7" fill="' + col + '" fill-opacity=".55"><title>' + esc(p.d + '：日均温 ' + p.t + '℃，日最高负荷 ' + fmtInt(p.mw) + ' MW') + '</title></circle>';
+    });
+    (vc.curve || []).forEach((c, idx) => {
+      line += (idx ? 'L' : 'M') + xPos(c.t).toFixed(1) + ' ' + yPos(c.mw).toFixed(1);
+    });
+
+    return (
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="电网工作日最高负荷与日均气温V型散点关系">' +
+        band +
+        '<g class="pl-grid">' + grid + '</g>' +
+        '<g>' + dots + '</g>' +
+        (line ? '<path d="' + line + '" fill="none" stroke="#124a3f" stroke-width="2.6"/>' : '') +
+        '<g class="pl-ticks">' + ticks + '</g>' +
+      '</svg>'
+    );
+  }
+
+  async function renderHvac(host, root, focusId) {
+    let hvData;
+    try {
+      hvData = await read('hvac-load.json');
+    } catch {
+      root.innerHTML = modeSwitchHTML('hvac') + '<p class="pl-empty">全球降温与采暖负荷库暂时无法读取。<button class="pl-retry">重试</button></p>';
+      root.querySelector('button').onclick = () => render(host, 'hvac');
+      return;
+    }
+    if (!host.isConnected) return;
+
+    const profiles = hvData.profiles || [];
+    const cleanFocus = (focusId || '').replace(/^hvac-?/, '');
+    let profile = profiles.find(p => p.id === cleanFocus) || profiles[0];
+    let region = '全部';
+    let season = profile.defaultSeason || 'summer';
+    let viewMode = 'split';
+    let seasonCompare = false;
+    let peerId = '';
+    const vCurves = hvData.gridSensitivity || [];
+    let activeVId = (vCurves[0] && vCurves[0].id) || 'ercot';
+
+    const regionCounts = Object.fromEntries(
+      HVAC_REGIONS.map(r => [r, r === '全部' ? profiles.length : profiles.filter(p => p.region === r).length])
+    );
+
+    const peerOpts = () =>
+      '<option value="">不叠加其他区域曲线</option>' +
+      ['国内', '东南亚', '欧美']
+        .map(
+          reg =>
+            '<optgroup label="' + reg + '">' +
+            profiles
+              .filter(p => p.region === reg)
+              .map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>')
+              .join('') +
+            '</optgroup>'
+        )
+        .join('');
+
+    const cnBench = hvData.chinaBenchmarks || [];
+    const openList = hvData.openDatasets || [];
+
+    root.innerHTML =
+      modeSwitchHTML('hvac') +
+      '<div class="pl-toolbar">' +
+        '<div class="pl-regions" role="group" aria-label="按区域筛选降温与采暖样本">' +
+          HVAC_REGIONS.map(
+            r =>
+              '<button type="button" data-hvregion="' + r + '" aria-pressed="' + (r === region) + '">' +
+              (r === '全部' ? '全部冷热样本' : r + '降温/采暖') +
+              ' <small>' + regionCounts[r] + '</small></button>'
+          ).join('') +
+        '</div>' +
+        '<div class="pl-summary"><a href="#load/ercot" class="pl-gridjump">对照得州 ERCOT / 法国 RTE 2025—2026 逐日电网曲线 →</a></div>' +
+      '</div>' +
+      '<div class="pl-sources" role="group" aria-label="选择降温或电采暖负荷序列"></div>' +
+      '<div class="pl-controls">' +
+        '<label>典型季节 / 工况<select data-hv="season"></select></label>' +
+        '<label>展示维度<select data-hv="mode">' +
+          '<option value="split">总负荷 + 基荷与冷热拆解（168h）</option>' +
+          '<option value="hvac">纯降温 / 电采暖负荷（168h）</option>' +
+          '<option value="diurnal">24 小时典型日归一化曲线（%）</option>' +
+          '<option value="temp">冷热负荷 × 室外气温双轴耦合</option>' +
+          '<option value="index">周峰值归一化对比（%）</option>' +
+        '</select></label>' +
+        '<label>跨区域曲线对比<select data-hv="peer">' + peerOpts() + '</select></label>' +
+        '<label class="pl-check"><input type="checkbox" data-hv="seasonCompare">同图叠加冬/夏对照</label>' +
+      '</div>' +
+      '<div class="pl-results" aria-live="polite"></div>' +
+      '<div class="pl-bottom">' +
+        '<section id="pl-vcurve-panel">' +
+          '<h3>四大国际电网“日最高负荷—日均气温”V 型实测弹性（2025—2026）</h3>' +
+          '<p>提取本站 2025—2026 年全部工作日实测最高负荷（MW）与负荷中心日均温（℃）：绿色带（14.5—20.5℃）为无冷热需求温和基荷区，右侧橙点为夏季空调降温爬坡，左侧蓝点为冬季电采暖爬坡。</p>' +
+          '<div class="pl-vtabs" role="group" aria-label="选择电网查看气温敏感度"></div>' +
+          '<div class="pl-vbody"></div>' +
+        '</section>' +
+        '<section>' +
+          '<h3>国内省级与重点城市电网降温 / 采暖负荷实证台账</h3>' +
+          '<p>汇总国家电网、南方电网与国家发改委能源研究所公开披露的省级及特大城市电网夏季空调占比、温度弹性与保供紧平衡窗口：</p>' +
+          '<div class="pl-overview-scroll">' +
+            '<table class="pl-overview-table">' +
+              '<thead><tr><th>电网 / 区域</th><th>峰值冷热占比</th><th>气温敏感度与调节潜力</th><th>高峰窗口</th><th>官方出处</th></tr></thead>' +
+              '<tbody>' +
+                cnBench.map(b =>
+                  '<tr>' +
+                    '<td><strong>' + esc(b.grid) + '</strong><small>' + esc(b.peakNote) + '</small></td>' +
+                    '<td><b>' + esc(b.sharePct) + '</b></td>' +
+                    '<td style="text-align:left;white-space:normal;min-width:190px">' + esc(b.sensitivity) + '</td>' +
+                    '<td>' + esc(b.peakWindow) + '</td>' +
+                    '<td>' + link(b.sourceUrl, b.sourceName) + '</td>' +
+                  '</tr>'
+                ).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<p class="pl-origin"><a download href="' + base + 'hvac-profiles.csv">下载全球 10 组降温与电采暖逐时曲线合集 CSV ↓</a></p>' +
+        '</section>' +
+      '</div>' +
+      '<section class="pl-overview">' +
+        '<div class="pl-overview-head"><div><h3>全球 15 套开源空调降温、热泵采暖负荷与建筑终端能耗数据集索引（GitHub / OEDI / OPSD / Figshare / Zenodo）</h3><p>涵盖微观分项空调 1 分钟级智能电表、全美 90 万栋建筑终端拆分、欧洲 28 国热泵动态 COP 及中国五大气候区建筑暖通开源门户。</p></div></div>' +
+        '<div class="pl-overview-scroll">' +
+          '<table class="pl-overview-table">' +
+            '<thead><tr><th>数据集与开源仓库</th><th>覆盖区域</th><th>冷热指标与口径</th><th>时间粒度</th><th>开源入口</th></tr></thead>' +
+            '<tbody>' +
+              openList.map(d =>
+                '<tr>' +
+                  '<td><strong>' + esc(d.name) + '</strong></td>' +
+                  '<td>' + esc(d.region) + '</td>' +
+                  '<td style="text-align:left;white-space:normal;min-width:210px">' + esc(d.kind) + '</td>' +
+                  '<td>' + esc(d.granularity) + '</td>' +
+                  '<td>' + link(d.url, '打开仓库') + '</td>' +
+                '</tr>'
+              ).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</section>';
+
+    const sourcesBox = root.querySelector('.pl-sources');
+    const seasonSelect = root.querySelector('[data-hv="season"]');
+    const modeSelect = root.querySelector('[data-hv="mode"]');
+    const peerSelect = root.querySelector('[data-hv="peer"]');
+    const results = root.querySelector('.pl-results');
+    const vTabs = root.querySelector('.pl-vtabs');
+    const vBody = root.querySelector('.pl-vbody');
+
+    function drawVCurve() {
+      const vc = vCurves.find(v => v.id === activeVId) || vCurves[0];
+      if (!vc) return;
+      vTabs.innerHTML = vCurves.map(v =>
+        '<button type="button" data-vid="' + esc(v.id) + '" aria-pressed="' + (v.id === vc.id) + '">' + esc(v.name) + '</button>'
+      ).join('');
+      vBody.innerHTML =
+        '<div class="pl-vstats">' +
+          '<div><span>温和日基准峰值（15—20℃）</span><strong>' + fmtInt(vc.mildBaseMW) + ' MW</strong><small>' + esc(vc.weatherAnchor) + ' · ' + vc.weekdayCount + ' 个工作日</small></div>' +
+          '<div><span>夏季升温边际弹性（≥21℃）</span><strong>+' + fmtInt(vc.coolSlopeMWPerC) + ' MW / ℃</strong><small>约 +' + vc.coolPctPerC + '% 基准负荷 / +1℃</small></div>' +
+          '<div><span>冬季降温边际弹性（≤13℃）</span><strong>' + (vc.heatSlopeMWPerDropC > 0 ? '+' + fmtInt(vc.heatSlopeMWPerDropC) + ' MW / -1℃' : '无显著电采暖斜率') + '</strong><small>' + (vc.heatPctPerDropC > 0 ? '约 +' + vc.heatPctPerDropC + '% 基准负荷 / -1℃' : '以天然气采暖或温和冬季为主') + '</small></div>' +
+        '</div>' +
+        '<div class="pl-chart">' + svgGridVCurveChart(vc) + '</div>' +
+        '<div class="pl-key"><span>分温区工作日均值折线（MW，纵轴单位千 MW）</span><small><a href="#load/' + esc(vc.id) + '" class="pl-gridjump">打开 ' + esc(vc.id.toUpperCase()) + ' 逐日曲线 →</a></small></div>';
+    }
+
+    function drawHvac() {
+      root.querySelectorAll('[data-hvregion]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hvregion === region)));
+      const visible = region === '全部' ? profiles : profiles.filter(p => p.region === region);
+      sourcesBox.innerHTML = visible
+        .map(p => {
+          const u = p.unit || 'MW';
+          const defKey = p.defaultSeason === 'winter' ? 'winter' : 'summer';
+          const s = p.seasons[defKey] || p.seasons.summer;
+          const tag = defKey === 'winter' ? '冬峰冷热 ' : '夏峰降温 ';
+          return (
+            '<button type="button" data-hvid="' + esc(p.id) + '" aria-pressed="' + (p.id === profile.id) + '">' +
+              '<small class="pl-card-tag"><i>' + esc(p.region) + '</i><b>' + esc(p.badge) + '</b></small>' +
+              '<strong>' + esc(p.name) + '</strong>' +
+              '<span>' + tag + fmt(s.peakHvac) + ' ' + u + ' · 占总峰 ' + s.hvacShareAtPeakPct + '%</span>' +
+            '</button>'
+          );
+        })
+        .join('');
+
+      seasonSelect.innerHTML =
+        '<option value="summer">' + esc(profile.seasons.summer.label) + '</option>' +
+        '<option value="winter">' + esc(profile.seasons.winter.label) + '</option>';
+      seasonSelect.value = season;
+      modeSelect.value = viewMode;
+      if (peerId === profile.id) peerId = '';
+      peerSelect.value = peerId;
+      Array.from(peerSelect.options).forEach(opt => {
+        if (opt.value) opt.disabled = opt.value === profile.id;
+      });
+
+      const u = profile.unit || 'MW';
+      const curS = profile.seasons[season] || profile.seasons.summer;
+      const otherKey = season === 'summer' ? 'winter' : 'summer';
+      const altS = profile.seasons[otherKey];
+      const peerProf = peerId ? profiles.find(p => p.id === peerId) : null;
+      const peerS = peerProf ? (peerProf.seasons[season] || peerProf.seasons.summer) : null;
+
+      let effectiveMode = viewMode;
+      let scaleHint = '';
+      if (peerProf && (effectiveMode === 'split' || effectiveMode === 'hvac') && ((peerProf.unit || 'MW') !== u || Math.max(curS.peakHvac, peerS.peakHvac) / Math.max(1, Math.min(curS.peakHvac, peerS.peakHvac)) > 5)) {
+        effectiveMode = 'index';
+        scaleHint = '<p class="pl-notice">所选两套曲线量纲或体量差异较大，已自动按周峰值归一化（%）对齐比较日内与周内波形。</p>';
+      }
+
+      const pts = curS.points || [];
+      const altPts = seasonCompare && altS ? altS.points : [];
+      const peerPts = peerS ? peerS.points : [];
+      const subBaseLabel = (profile.subLabels && profile.subLabels[0]) || '非气象敏感基荷';
+      const subHvacLabel = (profile.subLabels && profile.subLabels[1]) || '降温/采暖电负荷';
+      const hasCop = pts.some(p => Number.isFinite(p.cop));
+
+      const chartSvg = effectiveMode === 'diurnal'
+        ? svgHvacDiurnalChart(curS.diurnal24, seasonCompare && altS ? altS.diurnal24 : null, peerS ? peerS.diurnal24 : null)
+        : svgHvacWeekChart(pts, altPts, peerPts, effectiveMode);
+
+      const unitBadge = effectiveMode === 'diurnal'
+        ? '日内平均峰值 = 100%'
+        : effectiveMode === 'index'
+          ? '周峰值 = 100%'
+          : effectiveMode === 'temp'
+            ? '左轴：' + u + ' · 右轴：℃'
+            : '单位：' + u;
+
+      const kpi = (label, val, note) => '<div><span>' + label + '</span><strong>' + val + '</strong><small>' + note + '</small></div>';
+
+      results.innerHTML =
+        '<div class="pl-sheet">' +
+          '<div class="pl-charthead">' +
+            '<div><span>' + esc(profile.region + ' · ' + profile.location + ' · ' + profile.badge) + '</span><h2>' + esc(profile.name) + ' · ' + esc(curS.label) + '</h2></div>' +
+            '<b>' + esc(unitBadge) + '</b>' +
+          '</div>' +
+          '<div class="pl-chart">' + chartSvg + '</div>' +
+          '<div class="pl-key">' +
+            '<span>' + esc(effectiveMode === 'split' ? '总负荷（基荷 + 冷热负荷）' : subHvacLabel) + '</span>' +
+            (effectiveMode === 'split' ? '<span class="pl-it-key">' + esc(subBaseLabel) + '</span><span class="pl-hvac-cool-key">青色填充带：' + esc(subHvacLabel) + '</span>' : '') +
+            (effectiveMode === 'temp' ? '<span class="pl-temp-key">室外干球气温（℃）</span>' : '') +
+            (effectiveMode !== 'temp' && (altPts.length || (effectiveMode === 'diurnal' && seasonCompare && altS)) ? '<span class="pl-yoy-key">' + esc(altS.label) + '</span>' : '') +
+            (effectiveMode !== 'temp' && peerProf && (peerPts.length || effectiveMode === 'diurnal') ? '<span class="pl-peer-key">' + esc(peerProf.name) + '</span>' : '') +
+            '<small>' + (effectiveMode === 'diurnal' ? '7 天逐时均值折算 24 小时典型日曲线' : '连续 168 个小时采样点') + '</small>' +
+          '</div>' +
+          scaleHint +
+          '<div class="pl-kpis">' +
+            kpi('周最高总负荷', fmt(curS.peakTotal) + ' <em>' + u + '</em>', '周平均总负荷 ' + fmt(curS.avgTotal) + ' ' + u) +
+            kpi('最高降温/采暖负荷', fmt(curS.peakHvac) + ' <em>' + u + '</em>', '周均冷热负荷 ' + fmt(curS.avgHvac) + ' ' + u + ' · 负荷率 ' + curS.loadFactorPct + '%') +
+            kpi('总峰值时刻冷热占比', curS.hvacShareAtPeakPct + '<em>%</em>', '总最低负荷 ' + fmt(curS.minTotal) + ' ' + u) +
+            kpi('周内室外气温区间', (curS.minTempC ?? '—') + ' ~ ' + (curS.maxTempC ?? '—') + ' <em>℃</em>',
+                '周均气温 ' + (curS.avgTempC ?? '—') + '℃' + (curS.avgCop ? ' · 均 COP/EER ' + curS.avgCop : '')) +
+          '</div>' +
+        '</div>' +
+        '<div class="pl-bottom">' +
+          '<section>' +
+            '<h3>数据来源与剥离/测量口径</h3>' +
+            '<p>' + esc(profile.basis) + '</p>' +
+            '<dl>' +
+              '<dt>数据性质</dt><dd><span class="pg-badge ' + (profile.isReal ? 'is-real' : 'is-demo') + '">' + esc(profile.badge) + '</span></dd>' +
+              '<dt>发布来源</dt><dd>' + esc(profile.operator) + '</dd>' +
+              '<dt>覆盖节点</dt><dd>' + esc(profile.location) + '</dd>' +
+            '</dl>' +
+            '<p class="pl-origin">' +
+              link(profile.sourceUrl, '主数据集 / 开源仓库') +
+              (profile.secondaryUrl ? ' · ' + link(profile.secondaryUrl, '配套气象 / 参考文献') : '') +
+            '</p>' +
+          '</section>' +
+          '<section>' +
+            '<h3>时序导出与 168 小时逐点明细</h3>' +
+            '<p>单套 CSV 同时导出该样本在夏季与冬季两套典型周下的非气象基荷、降温/采暖电负荷、总负荷、冷热占比及逐时室外气温。</p>' +
+            '<div class="pl-download">' +
+              '<button type="button" data-hv-csv>下载当前冷热序列 CSV ↓</button>' +
+              '<a download href="' + base + 'hvac-profiles.csv">下载全球 10 组合集 CSV ↓</a>' +
+            '</div>' +
+            '<details class="pl-table">' +
+              '<summary>查看当前工况全部 ' + pts.length + ' 个小时时点明细</summary>' +
+              '<div><table><thead><tr><th>当地时刻</th><th>基荷（' + u + '）</th><th>冷热负荷</th><th>总负荷</th><th>冷热占比</th><th>气温</th>' + (hasCop ? '<th>COP</th>' : '') + '</tr></thead><tbody>' +
+                pts.map(pt =>
+                  '<tr><td>' + esc(pt.t) + '</td><td>' + fmt(pt.baseVal) + '</td><td><b>' + fmt(pt.hvacVal) + '</b></td><td>' + fmt(pt.totalVal) + '</td><td>' + pt.hvacSharePct + '%</td><td>' + pt.tempC + '℃</td>' + (hasCop ? '<td>' + (pt.cop ?? '—') + '</td>' : '') + '</tr>'
+                ).join('') +
+              '</tbody></table></div>' +
+            '</details>' +
+          '</section>' +
+        '</div>';
+
+      results.querySelector('[data-hv-csv]').onclick = () => {
+        const rowsOut = [['profile_id', 'name', 'season', 'timestamp_local', 'base_' + u, 'hvac_' + u, 'total_' + u, 'hvac_share_pct', 'temp_C', 'cop_or_eer', 'source_url']];
+        for (const [sk, sv] of Object.entries(profile.seasons)) {
+          for (const pt of sv.points) {
+            rowsOut.push([profile.id, profile.name, sk, pt.t, pt.baseVal, pt.hvacVal, pt.totalVal, pt.hvacSharePct, pt.tempC ?? '', pt.cop ?? '', profile.sourceUrl]);
+          }
+        }
+        const blob = new Blob(['\ufeff' + rowsOut.map(r => r.join(',')).join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'});
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url;
+        a.download = 'hvac-' + profile.id + '.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      };
+    }
+
+    root.querySelector('.pl-regions').onclick = e => {
+      const b = e.target.closest('button[data-hvregion]');
+      if (!b) return;
+      region = b.dataset.hvregion;
+      if (region !== '全部' && profile.region !== region) {
+        const first = profiles.find(p => p.region === region);
+        if (first) {
+          profile = first;
+          season = profile.defaultSeason || 'summer';
+          history.replaceState(null, '', '#load/hvac-' + profile.id);
+        }
+      }
+      drawHvac();
+    };
+
+    sourcesBox.onclick = e => {
+      const b = e.target.closest('button[data-hvid]');
+      if (!b) return;
+      const picked = profiles.find(p => p.id === b.dataset.hvid);
+      if (!picked) return;
+      profile = picked;
+      season = profile.defaultSeason || 'summer';
+      history.replaceState(null, '', '#load/hvac-' + profile.id);
+      drawHvac();
+    };
+
+    root.querySelector('.pl-controls').onchange = e => {
+      const k = e.target.dataset.hv;
+      if (!k) return;
+      if (k === 'season') season = e.target.value;
+      else if (k === 'mode') viewMode = e.target.value;
+      else if (k === 'peer') peerId = e.target.value;
+      else if (k === 'seasonCompare') seasonCompare = e.target.checked;
+      drawHvac();
+    };
+
+    vTabs.onclick = e => {
+      const b = e.target.closest('button[data-vid]');
+      if (!b) return;
+      activeVId = b.dataset.vid;
+      drawVCurve();
+    };
+
+    drawHvac();
+    drawVCurve();
   }
 
   async function renderDataCenters(host, root, focusId) {
@@ -593,12 +1096,17 @@
 
   async function render(host, focus) {
     const isDC = typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'));
+    const isHvac = typeof focus === 'string' && (focus === 'hvac' || focus.startsWith('hvac-'));
     host.innerHTML = '<section class="pl-view"><div class="pl-main" aria-live="polite">正在读取负荷曲线数据目录…</div></section>';
     const root = host.querySelector('.pl-main');
     root.removeAttribute('aria-live');
 
     if (isDC) {
       await renderDataCenters(host, root, focus);
+      return;
+    }
+    if (isHvac) {
+      await renderHvac(host, root, focus);
       return;
     }
 

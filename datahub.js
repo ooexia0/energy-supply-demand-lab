@@ -8,14 +8,17 @@
     ['lng', '液化天然气'], ['ttf', '欧洲天然气'], ['wti', '西得克萨斯 美国原油'], ['电煤', '燃煤 电厂'], ['气温', '温度'], ['温度', '气温'],
     ['国际能源署', 'iea'], ['iea', '国际能源署'], ['美国能源信息署', 'eia'], ['eia', '美国能源信息署'],
     ['算力', '数据中心 aidc 算电协同 智算'], ['数据中心', '算力 aidc 智算 pue'], ['固态变压器', 'sst 800v'],
+    ['空调', '降温负荷 制冷 冷负荷 采暖 热泵 hvac 供暖 迎峰度夏'],
+    ['降温', '空调 制冷 冷负荷 高温 热浪 迎峰度夏'],
+    ['采暖', '供暖 热泵 电采暖 煤改电 when2heat 寒潮'],
     ['高盛', 'goldman sachs'], ['摩根士丹利', 'morgan stanley'], ['瑞银', 'ubs'], ['彭博新能源财经', 'bnef'],
     ['caiso', 'casio 加州 加利福尼亚'], ['casio', 'caiso 加州'], ['ercot', 'erco 得州 德州'],
-    ['东南亚', '东盟 asean 新加坡 马来西亚 印尼 越南 泰国 菲律宾'],
+    ['东南亚', '东盟 asean 新加坡 马来西亚 印尼 越南 泰国 菲律宾 曼谷'],
     ['电气化率', '终端用能电气化 电能占终端能源消费比重 工业电气化 建筑电气化 交通电气化 电动化 中电联'],
   ];
   const expand = text => text + ' ' + aliases.filter(([a]) => text.includes(a)).map(([, b]) => b).join(' ');
   const PAGE = 40;
-  const quick = ['电气化率', '全球各国能源', '美国', '东南亚', '欧盟', '数据中心 负荷', 'TTF', 'CAISO', 'PJM', '券商'];
+  const quick = ['空调 降温', '采暖 热泵', '电气化率', '全球各国能源', '东南亚', '数据中心 负荷', '美国', '欧盟', 'TTF', '券商'];
   const generation = [['total','总发电量'],['coalpower','煤电发电量'],['hydro','水力发电量'],['wind','风力发电量'],['solar','太阳能发电量'],['nuclear','核能发电量']];
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
@@ -120,6 +123,26 @@
       }
     } catch { /* Data center curves are optional when unavailable. */ }
     try {
+      const hvac = await (await fetch('./assets/public-data/hvac-load.json')).json();
+      for (const p of hvac.profiles || []) {
+        const defKey = p.defaultSeason === 'winter' ? 'winter' : 'summer';
+        const s = p.seasons?.[defKey] || p.seasons?.summer;
+        const u = p.unit || 'MW';
+        const tag = defKey === 'winter' ? '冬峰冷热 ' : '夏峰降温 ';
+        rows.push({
+          kind:'降温采暖负荷',
+          name:'冷热负荷 · '+p.name,
+          region:p.region+' · '+(p.location || ''),
+          freq:p.stepMinutes+' 分钟 · '+p.badge,
+          value:s ? tag+fmt(s.peakHvac)+' '+u+'（占总峰值 '+s.hvacShareAtPeakPct+'%）' : '',
+          period:'冬夏典型周（168h）',
+          source:p.operator,
+          href:'#load/hvac-'+encodeURIComponent(p.id),
+          extra:['空调 降温负荷 采暖负荷 热泵 制冷 供暖 煤改电 hvac github', p.id, p.region, p.location, p.basis].join(' '),
+        });
+      }
+    } catch { /* HVAC cooling and heating curves are optional when unavailable. */ }
+    try {
       const table = await window.LabSeriesBrowser.catalog();
       for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
     } catch { /* The Wind catalogue is optional for the index. */ }
@@ -129,7 +152,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网与算力负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入国家、电气化率、能源品种、电网、数据中心或券商，例如 电气化率、挪威、越南、美国、TTF、数据中心负荷"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

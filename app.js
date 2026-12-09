@@ -27,7 +27,7 @@
   const groups = {
     overview: {label:'总览'},
     hotspot: {label:'热点研判'},
-    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['series','历史序列']]},
+    data: {label:'数据', tabs:[['data','目录与检索'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
@@ -43,7 +43,7 @@
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
-      ['load/pjm_dom','欧美与亚太电网及数据中心负荷如何演变？支持跨年同比与算力分项拆解。'],
+      ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
@@ -160,42 +160,34 @@
   async function seriesFacts() {
     try {
       const table = await window.LabSeriesBrowser.catalog();
-      const topics = [...new Set(table.series.map(s => s.topic))];
-      setText('[data-fact="count"]', fmt(table.seriesCount,0));
-      setText('[data-fact="obs"]', fmt(table.observationCount/10000)+'万');
-      setText('[data-fact="wind"]', fmt(table.seriesCount,0));
-      const earliest = table.series.map(s => s.start).sort()[0] || '';
-      setText('[data-lead]', '公开发布和获准公开的 Wind 摘取数据，共 '+fmt(table.seriesCount,0)+' 项指标、'+fmt(table.observationCount,0)+' 条观测，分 '+topics.length+' 个主题，最早的序列从 '+earliest.slice(0,4)+' 年开始。');
-    } catch { /* Counts stay at their packaged defaults. */ }
+      setText('[data-fact="count"]', fmt(table.seriesCount, 0));
+      setText('[data-fact="obs"]', fmt(table.observationCount/10000, 1)+'万');
+    } catch { /* Keep static rounded counts when the catalogue is unavailable. */ }
   }
-
   function toolIndex(mount) {
-    const planned = (window.LabResources?.models || []).filter(a => a[3] === '建议建设');
-    mount.innerHTML = '<div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div>'+
-      '<section class="tool-plans"><h2>各工具使用的数据</h2><ul>'+tools.map(t => '<li><strong>'+t.tab+'</strong>'+badge(t.real)+'<span>'+t.data+'</span></li>').join('')+'</ul></section>'+
-      (planned.length?'<section class="tool-plans"><h2>规划中的工具</h2><ul>'+planned.map(([kind,name,detail]) => '<li><strong>'+esc(name)+'</strong><span class="pg-badge is-plan">'+esc(kind)+'</span><span>'+esc(detail.replace(/^拟/, ''))+'</span></li>').join('')+'</ul></section>':'');
+    mount.innerHTML = '<div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div>';
   }
 
   const views = {
     data(focus) {
-      const entry = focus && window.LabResources.datasetInfo(focus);
-      if (entry) return {kicker:'数据 · 数据集', title:entry.title, lead:esc(entry.description || ''), run:m => window.LabResources.dataset(m, focus)};
-      const viewCount = (data().views?.views || []).length;
-      return {kicker:'数据', title:'数据目录与检索',
-        lead:priceLead()+'平台汇集全球 35 个主要经济体能源电力与终端电气化率、62 组燃料量价、31 省发电、18 个国际电网与 9 组数据中心负荷曲线、Wind 历史序列及各方量化观点，可在下方统一检索。',
-        facts:[['全球经济体','35','个'],['燃料量价',allSeries().length,'组'],['电网与算力','18+9','组'], ...(viewCount?[['各方观点',viewCount,'条']]:[['Wind 序列','<span data-fact="wind">180</span>','项']])],
-        run:m => { window.LabDataHub.render(m); seriesFacts(); }};
+      if (focus) return {kicker:'数据', title:'统计数据表',
+        lead:'按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。',
+        run:m => window.LabResources.dataset(m, focus)};
+      return {kicker:'数据', title:'数据目录与统一检索',
+        lead:'一处检索站内的全球主要国家能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及机构/券商量化观点；下方列出站内全部数据集及出处。',
+        facts:[['数据板块','9','类'],['全球经济体','35','个']],
+        run:m => window.LabDataHub.render(m)};
     },
     world(focus) {
       if (typeof focus === 'string' && (focus === 'elec' || focus.startsWith('elec-'))) {
-        return {kicker:'数据 · 各国电气化率', title:'全球主要国家电气化率专题',
-          lead:'整合 IEA/联合国能源平衡表（Enerdata 2026 年鉴）、中电联《中国电气化年度发展报告 2026》、欧盟 Eurostat/Ember 分部门库、美国 EIA 终端表及全球新车电动化高频库，系统呈现 35 个主要经济体 2000—2025 年终端能源消费电气化率、工业/建筑/交通分部门横比、清洁终端电气化率与 2026 新车电动化渗透率。',
-          facts:[['覆盖经济体','35','个'],['终端序列','2000–2025'],['中国2025','29.5%','中电联']],
+        return {kicker:'数据 · 各国电气化率', title:'全球主要国家电气化率与分部门演进',
+          lead:'融合 IEA/Enerdata 全球终端能源平衡表（2000—2025）、中电联《中国电气化年度发展报告 2026》（中国 2025 年终端用能电气化率达 29.5%，超越欧美主要经济体）、欧盟 Eurostat/Ember 分部门电气化库与美国 EIA 终端能源表，系统横比全球 35 个主要经济体的终端电气化率、工业/建筑/交通三大部门电气化水平、清洁终端电气化率及 2015—2026 新车电动化渗透率。',
+          facts:[['覆盖经济体','35','个'],['时间跨度','2000–2026'],['终端部门','工·建·交']],
           run:m => window.WorldEnergy.render(m, focus)};
       }
-      return {kicker:'数据 · 全球各国能源', title:'全球主要国家能源与电力数据',
-        lead:'整合 Energy Institute《世界能源统计年鉴 2026》（OWID 汇编）、Ember 全球电力数据库与国际终端电气化率序列，覆盖亚太、东南亚、北美、欧洲、中东欧亚等 31 个主要国家及全球、G20、欧盟、东盟 4 大基准（一次能源结构、终端电气化率、煤油气自给率、分电源装机 GW 与 2026 月度电力）。',
-        facts:[['主要国家','31','国'],['区域基准','4','组'],['时间跨度','2000–2026']],
+      return {kicker:'数据 · 全球各国能源', title:'全球主要国家能源与电力全景',
+        lead:'融合 Energy Institute《世界能源统计年鉴 2026》（OWID 新版目录）与 Ember 全球电力月度/年度数据库，系统跟踪亚太、东南亚（新、马、泰、印尼、越、菲）、北美、欧洲、中东欧亚与新兴市场共 31 个主要国家及全球、G20、欧盟、东盟 4 大基准的一次能源消费结构、煤油气自给率、电力装机容量（GW）、发电结构（TWh）及 2026 年最新月度电力动态。',
+        facts:[['国家与基准','35','个'],['年度跨度','2010–2025'],['月度电力至','2026-11']],
         run:m => window.WorldEnergy.render(m, focus)};
     },
     energy(focus) {
@@ -218,8 +210,14 @@
           facts:[['算力曲线','9','组'],['覆盖区域','国内·东南亚·欧美'],['开源数据源','14','套']],
           run:m => window.PublicLoad.render(m, focus)};
       }
+      if (typeof focus === 'string' && (focus === 'hvac' || focus.startsWith('hvac-'))) {
+        return {kicker:'数据 · 降温采暖负荷', title:'全球空调降温与电采暖负荷曲线',
+          lead:'整合国内（多朝向办公房间实测、粤港澳大湾区广东电网、京津冀夏冷冬暖双峰）、东南亚（泰国曼谷 CU-BEMS 31 台独立空调分项电表实测、新加坡 NUS 热带校舍与公寓实测）及欧美（美国 NREL/CityLearn 湿热区与加州 ResStock 户用拆分、得州 ERCOT 与法国 RTE 2025—2026 电网基线剥离、德国 OPSD When2Heat 热泵电采暖与动态 COP）共 10 组逐时曲线，另附四大电网气温 V 型弹性散点与 15 套 GitHub 开源仓库索引。',
+          facts:[['冷热曲线','10','组'],['覆盖区域','国内·东南亚·欧美'],['开源数据源','15','套']],
+          run:m => window.PublicLoad.render(m, focus)};
+      }
       return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
-        lead:'收录北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）及亚太（日本东京、澳大利亚 NSW1 与 VIC1）共 18 个电力系统 2025 至 2026 年最新实测负荷。支持跨年同日同比、跨电网对比及切换查看全球数据中心负荷专区。',
+        lead:'收录北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）及亚太（日本东京、澳大利亚 NSW1 与 VIC1）共 18 个电力系统 2025 至 2026 年最新实测负荷。支持跨年同日同比、跨电网对比及切换查看全球数据中心与空调降温采暖负荷专区。',
         facts:[['电力系统','18','个'],['时间跨度','2025–2026'],['采样间隔','5–60','分钟']],
         run:m => window.PublicLoad.render(m, focus)};
     },
@@ -323,6 +321,7 @@
     const subCurrent = page==='tools'&&focus ? 'tools/'+focus
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
+      : page==='load'&&focus&&(focus==='hvac'||focus.startsWith('hvac-')) ? 'load/hvac'
       : page==='world'&&focus&&(focus==='elec'||focus.startsWith('elec-')) ? 'world/elec'
       : page;
     renderSubbar(group, subCurrent);
