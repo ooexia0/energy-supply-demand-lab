@@ -1,0 +1,1414 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-09",
+ "status": "pending",
+ "generatedAt": "2026-12-09T15:38:18+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 46576,
+  "completion_tokens": 5433,
+  "total_tokens": 52009,
+  "prompt_cache_hit_tokens": 5632,
+  "prompt_cache_miss_tokens": 40944
+ },
+ "window": {
+  "days": 2,
+  "byCategory": {
+   "cn-research": 7,
+   "intl-org": 14,
+   "cn-official": 2,
+   "cn-broker": 8,
+   "cn-media": 1,
+   "intl-media": 2
+  }
+ },
+ "process": "大模型抽取起草，核对原文后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对发言主体（含券商研究所/分析师）、研究维度（theme）、引语和数值与原文一致",
+  "quoteCheck 不是 exact 的条目，必须在原文中找到连续引语替换，找不到则 rejected",
+  "外文引语须核对 quoteZh 中文译文准确无误；删去只是转述事实、没有行业或供需判断的条目",
+  "聚合链接换成原始报道链接；每条 decision 改为 approved 或 rejected",
+  "全部处理后将 status 改为 approved，再运行 python scripts/publish_views.py"
+ ],
+ "views": [
+  {
+   "id": "2026-12-09-001",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国官方能源统计与预测机构",
+   "relay": "Gotrade",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2027年布伦特均价85美元/桶，低于2026年的96美元，因全球库存持续累积。",
+   "quote": "The EIA sees the Brent oil price averaging $85 a barrel in 2027, down from $96 in 2026, as global inventories build.",
+   "quoteZh": "EIA预计2027年布伦特原油均价为每桶85美元，低于2026年的96美元，原因是全球库存持续累积。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "布伦特原油均价",
+    "value": "85",
+    "unit": "美元/桶",
+    "period": "2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "同文另有2027年一季度库存累积340万桶/日、四季度均价77美元的路径预测，可按需补充。",
+   "source": {
+    "title": "Oil Price Seen Averaging $85 in 2027 as Inventories Build",
+    "publisher": "Gotrade",
+    "date": "2026-12-09 14:00",
+    "url": "https://www.heygotrade.com/en/news/oil-price-eia-forecast-2027-inventories-build/"
+   },
+   "sourceId": "a4"
+  },
+  {
+   "id": "2026-12-09-002",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国官方能源统计与预测机构",
+   "relay": "Gotrade",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2026年全球液体燃料消费降至1.025亿桶/日，2027年回升至1.044亿桶/日。",
+   "quote": "the EIA estimates global liquid fuels consumption falls by 2.3 million b/d in 2026 to 102.5 million b/d, mainly from lower use in China and reduced air travel and economic activity in the Middle East. It expects demand to rise by 1.9 million b/d to 104.4 million b/d in 2027.",
+   "quoteZh": "EIA估计2026年全球液体燃料消费下降230万桶/日至1.025亿桶/日，主要因中国用量减少以及中东航空出行和经济活动收缩；预计2027年需求回升190万桶/日至1.044亿桶/日。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "全球液体燃料消费量",
+    "value": "102.5→104.4",
+    "unit": "百万桶/日",
+    "period": "2026—2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "需求侧判断与价格预测同源，可合并使用。",
+   "source": {
+    "title": "Oil Price Seen Averaging $85 in 2027 as Inventories Build",
+    "publisher": "Gotrade",
+    "date": "2026-12-09 14:00",
+    "url": "https://www.heygotrade.com/en/news/oil-price-eia-forecast-2027-inventories-build/"
+   },
+   "sourceId": "a4"
+  },
+  {
+   "id": "2026-12-09-003",
+   "decision": "pending",
+   "theme": "电网投资与电力装备",
+   "speaker": "郝英杰",
+   "speakerRole": "中国电力企业联合会秘书长",
+   "relay": "财新网（新浪微博转载）",
+   "category": "cn-official",
+   "kind": "assessment",
+   "topics": [
+    "电网与电力装备"
+   ],
+   "judgement": "中电联称中国已形成垂直整合的变压器产业集群，产能约占全球六成，为全球第一大生产国。",
+   "quote": "中国已构建起垂直整合、高效协同的变压器产业集群，产能约占全球六成，是全球第一大变压器生产国。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "变压器产能全球占比",
+    "value": "约六成",
+    "unit": "%",
+    "period": "2026年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "原文为财新报道转述，未给出统计口径与年份，收录时需注明。",
+   "source": {
+    "title": "新浪网·",
+    "publisher": "新浪网",
+    "date": "2026-12-09 12:53",
+    "url": "https://www.sina.cn/news/detail/5374197484491060.html"
+   },
+   "sourceId": "a7"
+  },
+  {
+   "id": "2026-12-09-004",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国能源信息署",
+   "relay": "Energy Intelligence",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2026年末起全球石油库存转为加快回补，前提是2027年中东（除伊朗外）原油供应恢复正常。",
+   "quote": "The US Energy Information Administration (EIA) sees global oil inventories poised to start building back faster than previously anticipated as 2026 comes to a close, with 2027 allowing for significant rebuilding so long as Mideast crude oil supplies excluding Iran can normalize by midyear.",
+   "quoteZh": "美国能源信息署（EIA）预计，随着2026年接近尾声，全球石油库存将比此前预期更快开始回补；只要中东（除伊朗外）原油供应能在2027年年中恢复正常，2027年就有望实现大幅补库。",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "预测含明确前提条件，未给出库存数值，metric留空。",
+   "source": {
+    "title": "EIA Sees Robust Oil Inventory Restocking Accelerating in 2027",
+    "publisher": "Energy Intelligence",
+    "date": "2026-12-09 11:59",
+    "url": "https://www.energyintel.com/000001a2-5741-d299-a7e3-d7e5262f0000"
+   },
+   "sourceId": "a11"
+  },
+  {
+   "id": "2026-12-09-005",
+   "decision": "pending",
+   "theme": "电力市场与电碳机制",
+   "speaker": "国家发展改革委、国家能源局、市场监管总局",
+   "speakerRole": "三部委联合印发文件",
+   "relay": "证券之星",
+   "category": "cn-official",
+   "kind": "advice",
+   "topics": [
+    "电力市场与价格"
+   ],
+   "judgement": "三部委印发《售电公司管理办法》，要求售电公司直接与零售用户签约，提高履约保障额度并按日监测预警。",
+   "quote": "规范市场交易和公平竞争，明确售电公司应当直接与零售用户签订合同推动售电公司从“规模扩张”转向“专业提质”。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "政策文件，属监管要求，归为政策建议类。",
+   "source": {
+    "title": "12月9日证券之星午间消息汇总：11月全球投资者净买入67亿美元中国股票_证券要闻",
+    "publisher": "证券之星",
+    "date": "2026-12-09 11:34",
+    "url": "http://stock.stockstar.com/SS2026120900015718.shtml"
+   },
+   "sourceId": "a12"
+  },
+  {
+   "id": "2026-12-09-006",
+   "decision": "pending",
+   "theme": "电力市场与电碳机制",
+   "speaker": "中信证券",
+   "speakerRole": "券商研究所",
+   "relay": "东方财富网",
+   "category": "cn-broker",
+   "kind": "assessment",
+   "topics": [
+    "电力市场与价格"
+   ],
+   "judgement": "中信证券认为南向资金对银行红利配置已处高位，2026年下半年红利板块净流出72.3亿港元并扩散至机械、电力等行业。",
+   "quote": "2026年下半年以来，红利板块南向资金整体转为净流出72.3亿港元，且正向机械、电力、食品饮料等细分行业扩散。",
+   "quoteZh": "",
+   "quoteCheck": "missing",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "资金流向判断，与电力行业关联较弱，仅作电力板块资金面参考。",
+   "source": {
+    "title": "12月9日证券之星午间消息汇总：11月全球投资者净买入67亿美元中国股票_证券要闻",
+    "publisher": "证券之星",
+    "date": "2026-12-09 11:34",
+    "url": "http://stock.stockstar.com/SS2026120900015718.shtml"
+   },
+   "sourceId": "a12"
+  },
+  {
+   "id": "2026-12-09-007",
+   "decision": "pending",
+   "theme": "算力电力与数字基建",
+   "speaker": "华泰证券",
+   "speakerRole": "券商研究所",
+   "relay": "搜狐",
+   "category": "cn-broker",
+   "kind": "assessment",
+   "topics": [
+    "算力与AI用电"
+   ],
+   "judgement": "戴尔AI服务器订单积压1323亿美元，全年AI服务器收入指引上调至780亿美元，订单审核已覆盖客户电力条件。",
+   "quote": "戴尔FY27Q3收入549亿美元，同比增长103%；AI优化服务器收入同比增长291%，新增订单602亿美元、积压订单1323亿美元，并将全年AI服务器收入指引由740亿美元上调至780亿美元。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "戴尔全年AI服务器收入指引",
+    "value": "780",
+    "unit": "亿美元",
+    "period": "FY27"
+   },
+   "lengthWarning": false,
+   "reviewNote": "华泰引用戴尔财报数据并作订单质量判断，属券商对算力基建需求的评估。",
+   "source": {
+    "title": "华泰证券：服务器订单仍强，国产训练与推理加快验证",
+    "publisher": "Sohu",
+    "date": "2026-12-09 09:11",
+    "url": "https://m.sohu.com/a/1112231812_121157270?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+   },
+   "sourceId": "a21"
+  },
+  {
+   "id": "2026-12-09-008",
+   "decision": "pending",
+   "theme": "宏观能源电力战略",
+   "speaker": "国际能源署（IEA）",
+   "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
+   "relay": "自然エネルギー財団",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "电力供需",
+    "新能源与转型"
+   ],
+   "judgement": "IEA现行政策与承诺政策情景下，2035年电力占全球终端能耗28%—29%，可再生能源占发电47%—50%，均无法2050年净零。",
+   "quote": "electricity is projected to account for 28–29% of global final energy consumption and renewables for 47–50% of global electricity generation by 2035",
+   "quoteZh": "预计到2035年，电力将占全球终端能源消费的28%—29%，可再生能源将占全球发电量的47%—50%。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "2035年可再生能源占全球发电比重",
+    "value": "47–50",
+    "unit": "%",
+    "period": "2035年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "IEA《世界能源展望2026》核心情景数据，由日本可再生能源研究所专栏转述。",
+   "source": {
+    "title": "Electrification and Renewables Advance but Not Fast Enough: Key Findings from the IEA's World Energy Outlook 2026 | Column | Renewable Energy Institute",
+    "publisher": "自然エネルギー財団",
+    "date": "2026-12-09 09:00",
+    "url": "https://www.renewable-ei.org/en/activities/column/REupdate/20261209.php"
+   },
+   "sourceId": "a22"
+  },
+  {
+   "id": "2026-12-09-009",
+   "decision": "pending",
+   "theme": "电力需求与终端电气化",
+   "speaker": "国际能源署（IEA）",
+   "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
+   "relay": "自然エネルギー財団",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "电力供需",
+    "新能源与转型"
+   ],
+   "judgement": "2025—2035年全球电力需求增加10500—10600太瓦时，增量主要来自工业、家电、制冷，其次为电动车和数据中心。",
+   "quote": "global electricity demand is projected to increase by 10,500–10,600 TWh between 2025 and 2035, with the share of electricity in total final energy consumption rising from 23% to 28–29%",
+   "quoteZh": "预计2025年至2035年间全球电力需求将增加10500—10600太瓦时，电力占终端能源消费的比重将从23%升至28%—29%。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "2025—2035年全球电力需求增量",
+    "value": "10500–10600",
+    "unit": "太瓦时",
+    "period": "2025—2035年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "同一文章最多抽取3条，此处取IEA电力需求预测，与上条战略判断分列。",
+   "source": {
+    "title": "Electrification and Renewables Advance but Not Fast Enough: Key Findings from the IEA's World Energy Outlook 2026 | Column | Renewable Energy Institute",
+    "publisher": "自然エネルギー財団",
+    "date": "2026-12-09 09:00",
+    "url": "https://www.renewable-ei.org/en/activities/column/REupdate/20261209.php"
+   },
+   "sourceId": "a22"
+  },
+  {
+   "id": "2026-12-09-010",
+   "decision": "pending",
+   "theme": "新能源产业链与氢储",
+   "speaker": "中信证券",
+   "speakerRole": "券商研究所",
+   "relay": "第一财经",
+   "category": "cn-broker",
+   "kind": "forecast",
+   "topics": [
+    "新能源与转型",
+    "储能与氢能"
+   ],
+   "judgement": "中信证券预计“十五五”零碳园区绿电直连将带动风光储与输变电设备新增投资近1万亿元，构网型储能新增55GW/220GWh。",
+   "quote": "测算“十五五”期间风光储与输变电设备共计新增投资规模接近1万亿元，其中风光设备占比约73%，但或难以形成行业系统性重估。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "风光储与输变电设备新增投资",
+    "value": "接近1万亿",
+    "unit": "元",
+    "period": "十五五"
+   },
+   "lengthWarning": false,
+   "reviewNote": "同一研报另见a31，合并为一条；构网型储能55GW/220GWh数据可另作一条，受单篇上限约束未重复抽取。",
+   "source": {
+    "title": "券商晨会观点速递",
+    "publisher": "第一财经",
+    "date": "2026-12-09 08:28",
+    "url": "https://m.yicai.com/news/103473997.html"
+   },
+   "sourceId": "a30"
+  },
+  {
+   "id": "2026-12-09-011",
+   "decision": "pending",
+   "theme": "新能源产业链与氢储",
+   "speaker": "中信证券",
+   "speakerRole": "券商研究所",
+   "relay": "凤凰网财经",
+   "category": "cn-broker",
+   "kind": "forecast",
+   "topics": [
+    "储能与氢能",
+    "新能源与转型"
+   ],
+   "judgement": "中信证券测算零碳园区构网型储能“十五五”新增55GW/220GWh，占全国新型储能新增装机三成以上。",
+   "quote": "适配园区用电需求的构网型储能设备预计新增装机55GW /220GWh，占“十五五”全国新型储能新增装机量超30%，具备高Beta。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "构网型储能新增装机",
+    "value": "55GW/220GWh",
+    "unit": "",
+    "period": "十五五"
+   },
+   "lengthWarning": false,
+   "reviewNote": "与a30为同一研报的不同数据点，分别收录；占比“超30%”为原文表述。",
+   "source": {
+    "title": "中信证券：预计零碳园区将大规模落地绿电直连项目 撬动近万亿设备投资",
+    "publisher": "凤凰网财经",
+    "date": "2026-12-09 08:16",
+    "url": "https://finance.ifeng.com/c/8yhxkplyo3R"
+   },
+   "sourceId": "a31"
+  },
+  {
+   "id": "2026-12-09-012",
+   "decision": "pending",
+   "theme": "算力电力与数字基建",
+   "speaker": "中信建投",
+   "speakerRole": "券商研究所",
+   "relay": "大河财立方",
+   "category": "cn-broker",
+   "kind": "assessment",
+   "topics": [
+    "算力与AI用电"
+   ],
+   "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
+   "quote": "长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "研报主体为算力产业链，未直接给出数据中心耗电量或电力需求数值。",
+   "source": {
+    "title": "中信建投：持续看好国产大模型与国产算力产业链",
+    "publisher": "大河财立方",
+    "date": "2026-12-09 08:28",
+    "url": "https://www.dahecube.com/live/906098.html"
+   },
+   "sourceId": "a29"
+  },
+  {
+   "id": "2026-12-09-013",
+   "decision": "pending",
+   "theme": "电力市场与电碳机制",
+   "speaker": "开源证券",
+   "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
+   "relay": "证券之星",
+   "category": "cn-broker",
+   "kind": "assessment",
+   "topics": [
+    "电碳与绿证",
+    "电力市场与价格"
+   ],
+   "judgement": "11月CEA价格因电力、钢铁、水泥行业盈利承压、控排企业出售盈余配额而下跌，但配额收紧的长期稀缺趋势未变。",
+   "quote": "11月CEA价格下行，主要受电力、钢铁、水泥行业盈利承压，控排企业出售盈余配额意愿增强影响。但从中长期看，配额分配逐步收紧、CCER供给相对有限及历史盈余配额持续消耗等因素，配额稀缺的长期趋势仍未改变。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "券商对碳价短期承压、长期稀缺的判断，含明确归因。",
+   "source": {
+    "title": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升_趋势策略_研报",
+    "publisher": "证券之星",
+    "date": "2026-12-09 07:55",
+    "url": "https://stock.stockstar.com/JC2026120900006929.shtml"
+   },
+   "sourceId": "a34"
+  },
+  {
+   "id": "2026-12-09-014",
+   "decision": "pending",
+   "theme": "电力市场与电碳机制",
+   "speaker": "开源证券",
+   "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
+   "relay": "证券之星",
+   "category": "cn-broker",
+   "kind": "forecast",
+   "topics": [
+    "电碳与绿证"
+   ],
+   "judgement": "12月末CEA价格通常阶段性回升，大型集团12月上旬集中履约，短期成交量将维持高位。",
+   "quote": "从历史交易情况看，12月末CEA价格通常出现阶段性回升；同时，部分大型集团仍在12月上旬集中履约，短期内市场成交量有望维持在相对高位。",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "对CEA价格的季节性预测，无具体数值。",
+   "source": {
+    "title": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升_趋势策略_研报",
+    "publisher": "证券之星",
+    "date": "2026-12-09 07:55",
+    "url": "https://stock.stockstar.com/JC2026120900006929.shtml"
+   },
+   "sourceId": "a34"
+  },
+  {
+   "id": "2026-12-09-015",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "IEA",
+   "speakerRole": "国际能源署",
+   "relay": "Energy News Beat",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "IEA预计2027年全球石油供应1.081亿桶/日、需求1.043亿桶/日，过剩约380万桶/日。",
+   "quote": "The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million.",
+   "quoteZh": "国际能源署11月报告显示，2027年供应为每日1.081亿桶，需求为每日1.043亿桶，过剩约380万桶。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "全球石油过剩量",
+    "value": "约380",
+    "unit": "万桶/日",
+    "period": "2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "IEA与OPEC对需求判断分歧约400万桶/日，文中已注明。",
+   "source": {
+    "title": "Who Gets Paid When Energy Rebalances? A Big-Picture Look at Oil, Gas and LNG in 2027",
+    "publisher": "Energy News Beat",
+    "date": "2026-12-09 06:12",
+    "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/"
+   },
+   "sourceId": "a38"
+  },
+  {
+   "id": "2026-12-09-016",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "EIA",
+   "speakerRole": "美国能源信息署",
+   "relay": "globaloilshock.com",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2027年布伦特均价由2026年12月约95美元/桶逐步降至四季度约77美元/桶。",
+   "quote": "the EIA expects Brent to average around $95 a barrel in December 2026 and to fall gradually to about $77 in the last quarter of 2027.",
+   "quoteZh": "EIA预计布伦特原油2026年12月均价约为每桶95美元，并在2027年最后一个季度逐步降至约每桶77美元。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "布伦特原油均价",
+    "value": "约77",
+    "unit": "美元/桶",
+    "period": "2027年四季度"
+   },
+   "lengthWarning": false,
+   "reviewNote": "预测前提是中东（伊朗以外）产量在2027年6月底前恢复至冲突前水平。",
+   "source": {
+    "title": "Gas prices 2027: what the EIA forecasts for gasoline, diesel and heating oil",
+    "publisher": "globaloilshock.com",
+    "date": "2026-12-09 06:09",
+    "url": "https://globaloilshock.com/en/gas-prices-2027/"
+   },
+   "sourceId": "a39"
+  },
+  {
+   "id": "2026-12-09-017",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "EIA",
+   "speakerRole": "美国能源信息署",
+   "relay": "Coinpaper",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2027年上半年全球石油库存增加约340万桶/日，油价回落或减轻通胀压力。",
+   "quote": "The agency projects global inventories will increase by approximately 3.4 million barrels per day during the first half of 2027.",
+   "quoteZh": "该机构预计，2027年上半年全球库存将增加约每日340万桶。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "全球石油库存增量",
+    "value": "约340",
+    "unit": "万桶/日",
+    "period": "2027年上半年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "转述EIA 12月8日展望，与a38、a39同源，按不同维度分别收录。",
+   "source": {
+    "title": "Falling Oil Prices Could Complicate the Fed's Interest Rate Outlook",
+    "publisher": "Coinpaper",
+    "date": "2026-12-09 05:08",
+    "url": "https://coinpaper.com/40103/falling-oil-prices-could-complicate-the-fed-s-interest-rate-outlook"
+   },
+   "sourceId": "a40"
+  },
+  {
+   "id": "2026-12-09-018",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国能源信息署",
+   "relay": "",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2027年布伦特原油均价85美元/桶，全球液体燃料需求增长190万桶/日。",
+   "quote": "leading to a forecast Brent crude oil spot price average of $85 per barrel in 2027",
+   "quoteZh": "预计2027年布伦特原油现货均价为每桶85美元。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "布伦特原油现货均价",
+    "value": "85",
+    "unit": "美元/桶",
+    "period": "2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "EIA月度短期能源展望，属机构预测，含明确数值。",
+   "source": {
+    "title": "EIA expects global crude oil to drop to average $85",
+    "publisher": "Oklahoma Energy Today",
+    "date": "2026-12-09 04:36",
+    "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
+   },
+   "sourceId": "a42"
+  },
+  {
+   "id": "2026-12-09-019",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国能源信息署",
+   "relay": "",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA估计今年全球液体燃料消费减少230万桶/日，2027年回升190万桶/日。",
+   "quote": "EIA estimates global liquid-fuels consumption is 2.3 million b/d lower this year, driven largely by lower consumption in China and reduced economic activity and air travel in the Middle East. We expect global demand to increase by 1.9 million b/d in 2027.",
+   "quoteZh": "EIA估计今年全球液体燃料消费减少230万桶/日，主要因中国消费下降以及中东经济活动和航空出行减少。预计2027年全球需求增加190万桶/日。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "全球液体燃料消费变化",
+    "value": "-230万（今年）/ +190万（2027年）",
+    "unit": "桶/日",
+    "period": "2026—2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "同一机构第二条，需求侧预测，与价格预测并列。",
+   "source": {
+    "title": "EIA expects global crude oil to drop to average $85",
+    "publisher": "Oklahoma Energy Today",
+    "date": "2026-12-09 04:36",
+    "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
+   },
+   "sourceId": "a42"
+  },
+  {
+   "id": "2026-12-09-020",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "Emily Ashford",
+   "speakerRole": "渣打银行能源研究主管",
+   "relay": "Rigzone",
+   "category": "intl-broker",
+   "kind": "assessment",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "年末避险情绪压制油价方向性交易，即便地缘风险升级，市场参与度仍偏低。",
+   "quote": "Year-end risk aversion is tempering directional conviction, despite an escalation in geopolitical risk",
+   "quoteZh": "尽管地缘政治风险升级，年末避险情绪仍在削弱市场的方向性判断。",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "署名分析师观点，经Rigzone转述，属机构判断。",
+   "source": {
+    "title": "Oil Snaps Losing Streak Amid Gulf Tensions",
+    "publisher": "Rigzone",
+    "date": "2026-12-09 04:50",
+    "url": "https://www.rigzone.com/news/wire/oil_snaps_losing_streak_amid_gulf_tensions-08-dec-2026-185266-article/?rss=true"
+   },
+   "sourceId": "a41"
+  },
+  {
+   "id": "2026-12-09-021",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国能源信息署",
+   "relay": "BOE Report",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘",
+    "煤炭"
+   ],
+   "judgement": "EIA预计美国干气产量与国内消费在2026、2027年连创纪录，LNG出口同步升至19.2十亿立方英尺/日。",
+   "quote": "The EIA projected dry gas production will rise from a record 108.4 billion cubic feet per day (bcfd) in 2025 to 113.2 bcfd in 2026 and 118.7 bcfd in 2027.",
+   "quoteZh": "EIA预计，美国干气产量将从2025年创纪录的1084亿立方英尺/日升至2026年的1132亿立方英尺/日和2027年的1187亿立方英尺/日。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "美国干气产量",
+    "value": "113.2",
+    "unit": "十亿立方英尺/日",
+    "period": "2026年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "EIA短期能源展望，含产量、消费、LNG出口与煤炭产量预测",
+   "source": {
+    "title": "US natural gas output and demand to hit record highs in 2026 and 2027, EIA says",
+    "publisher": "BOE Report",
+    "date": "2026-12-09 03:45",
+    "url": "https://boereport.com/2026/12/08/us-natural-gas-output-and-demand-to-hit-record-highs-in-2026-and-2027-eia-says/"
+   },
+   "sourceId": "a51"
+  },
+  {
+   "id": "2026-12-09-022",
+   "decision": "pending",
+   "theme": "一次能源与燃料市场",
+   "speaker": "美国能源信息署（EIA）",
+   "speakerRole": "美国能源信息署",
+   "relay": "Oil & Gas Journal",
+   "category": "intl-org",
+   "kind": "forecast",
+   "topics": [
+    "油气与地缘"
+   ],
+   "judgement": "EIA预计2027年布伦特均价回落至85美元/桶，因全球库存重建且中东产量恢复。",
+   "quote": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026",
+   "quoteZh": "尽管中东生产持续中断，全球石油库存仍在重建；预计该地区产量恢复将推动布伦特原油现货均价从2026年的96美元/桶降至2027年的85美元/桶。",
+   "quoteCheck": "exact",
+   "metric": {
+    "name": "布伦特原油均价",
+    "value": "85",
+    "unit": "美元/桶",
+    "period": "2027年"
+   },
+   "lengthWarning": false,
+   "reviewNote": "EIA 12月短期能源展望，含库存、中东减产与需求修正",
+   "source": {
+    "title": "EIA: Brent to average $85/bbl in 2027 as global oil inventories build",
+    "publisher": "Oil & Gas Journal",
+    "date": "2026-12-09 03:29",
+    "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+   },
+   "sourceId": "a52"
+  },
+  {
+   "id": "2026-12-09-023",
+   "decision": "pending",
+   "theme": "新能源产业链与氢储",
+   "speaker": "Li Xing、Li Xuan",
+   "speakerRole": "《中国日报》撰稿人",
+   "relay": "cwibc.co.id",
+   "category": "intl-media",
+   "kind": "assessment",
+   "topics": [
+    "新能源与转型"
+   ],
+   "judgement": "《中国日报》撰稿人认为中国绿色技术产能反映的是全球需求尚未释放，而非结构性过剩。",
+   "quote": "They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand.",
+   "quoteZh": "",
+   "quoteCheck": "exact",
+   "metric": null,
+   "lengthWarning": false,
+   "reviewNote": "署名评论，属观点文章；同文引OECD对补贴的判断未单独抽取",
+   "source": {
+    "title": "China Green Technology Expansion Fuels Global Trade Dispute",
+    "publisher": "cwibc.co.id",
+    "date": "2026-12-09 03:53",
+    "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
+   },
+   "sourceId": "a49"
+  }
+ ],
+ "skipped": [
+  "a1为越南地方供电与电网改造报道，主体为地方电力公司，无明确行业级判断；a3为世行对贝宁SBEE财务与线损的评估，属国别配电公司财务问题，与八大维度关联弱；a6为MIT基于卫星数据的单一数据中心NOx排放估算，属环境监测方法讨论，非能源电力供需判断。",
+  "a13为园区碳年报，主体为开发区自身，非明确研究机构判断；a14为越南地方电力公司经营数据，无机构预测或政策判断；a16其余券商观点为红利资产配置，与能源电力供需关联弱，仅收录一条。",
+  "a17为概念股行情与板块异动报道，仅转述华泰后量子密码研报，与八大能源维度无关；a18为国家电网迎峰度冬保供工作动态，属应急措施陈述，无明确机构预测或判断；a19为ETF申赎与个股持仓统计，国金证券关于北美数据中心发电设备的表述为个股推荐依据，未构成独立行业判断。",
+  "a24为国网永州供电公司项目报道，属企业实践描述，无明确机构预测或风险判断；a26为媒体评论，未署名具体机构或个人，且无量化判断，均不收录。",
+  "a32为广西碳足迹管理体系实施方案，属政策文件，无明确机构对能源电力供需或价格的判断，未收录；a38中Glencore、Rystad、高盛、OPEC等观点因单篇最多抽取3条且已选IEA，其余未收录。",
+  "a45为RMI关于印度社区充电的倡议性文章，无明确量化预测或行业判断；a47、a48为围绕中国绿色技术产能与贸易规则的评论转述，主体为媒体评论作者，且内容重复，未达机构判断收录标准。",
+  "a50与a49为同一组评论文章的重复报道，未重复抽取；其余内容为转述性描述，无新增明确机构判断。"
+ ],
+ "modelFailures": [],
+ "feedWarnings": [
+  "牛津能源研究所: HTTP Error 403: Forbidden",
+  "IEA: HTTP Error 403: Forbidden",
+  "Ember: HTTP Error 403: Forbidden"
+ ],
+ "candidates": [
+  {
+   "id": "a1",
+   "category": "cn-research",
+   "title": "稳定的电力供应是强劲增长的保障。",
+   "publisher": "Vietnam.vn",
+   "date": "2026-12-09 15:17",
+   "url": "https://www.vietnam.vn/zh-cn/vung-nguon-dien-vung-da-tang-truong",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rSjZfX2pZV3dQMnJORjZKNDlIOWRHSzlyVUx6UktXN1ExYUVHZ05Cc25zdThzcEF5em1DbmZSTEFnOTFnNHIzM25UNGdGWnJBd01ZNDIwVjgySWVUUGRzdEpUZ3FMTkNNRUNic3o5Rk5QQQ?oc=5",
+   "enrichError": "",
+   "text": "工业园区、经济园区和城区快速发展，导致电力需求不断增长，对供电能力和电能质量提出了更高的要求。电力行业通过积极投资和升级电网基础设施、创新管理运营方式、加强与用户的协调配合，逐步提升供电能力，为实现经济增长目标奠定了重要基础。 0 南发造船海运股份公司的工人们正在操作生产设备和机器。 满足日益增长的负荷需求。 由于南发造船海运股份公司（广安省）的生产活动涉及众多重型工业设备，从焊接机到铸造和机械加工设备，因此对电力供应质量的要求很高。众多大功率设备的同步运行不仅需要稳定持续的电力供应，而且电力成本在生产成本中也占有相当大的比例。因此，除了电网供电外，该公司还投资建设了屋顶太阳能发电系统，以直接支持其生产运营。 南发造船海运股份公司副厂长阮文富先生表示：“我们的太阳能发电系统总装机容量约为2700千瓦，目前可满足整个系统约40%的用电需求。为了最大限度地利用这一能源，我们还积极安排大功率电器设备在白天运行，以便同时使用电网电力和太阳能。通过这种方式，公司能够更主动地保障生产用电，同时降低电力成本，减轻电网压力。” 原广安地区如今已成为北京市发展最快的工业区之一。随着工业园区内企业逐步投产并扩大生产规模，住宅区及配套服务的发展也导致电力需求持续增长。 广安省电力公司总经理阮全胜先生表示：“为满足电力需求，本单位定期审查并实施变压器负载平衡，以满足不同时段的负荷需求。我们积极与客户协调，按小时调整负荷，并鼓励企业合理安排生产时间，以减轻电力供应系统的压力，尤其是在用电高峰时段。” 不断增加的负荷压力不仅影响广安省地区，也存在于许多工业和城市快速发展的地区。今年前11个月，该市商业用电总量超过69.19亿千瓦时，预计全年将达到75.5亿千瓦时，比2025年增长11.17%。截至11月底，记录到的峰值负荷容量达到1307兆瓦，比2025年增长10.2%。 值得注意的是，德宏海河、阿玛塔、德宏蒙街等许多大型工业生产设施的负荷仍然很高，对电力传输和分配能力提出了越来越大的要求。 针对这一情况，广宁电力公司积极采取了一系列综合解决方案，包括预测负荷需求、制定灵活的运行方式、加强电网系统的技术管理、巡检和维护。该公司正在推进 数字化转型 ，实现配电网自动化，提升远程监控能力，并及时发现和处理运行中的异常情况。 尽管电力需求旺盛，但该市的电力供应质量持续提升。2026年前10个月，因事故造成的平均停电时长较2025年同期下降19.2%；中低压输电线路事故数量减少了206起。 11月29日，东迈工业园区110kV变电站T1变压器容量升级改造项目正式投入运行。该项目将变压器容量由25MVA提升至63MVA，新增装机容量38MVA，有助于减轻现有电网系统的负荷压力，并提高电网冗余度。 此前，11月9日，110千伏庄白变电站T1变压器容量升级改造项目也已投入运行，提升了东潮-汪碧地区的电力供应能力。该地区拥有众多工业生产设施、煤矿开采作业和正在发展中的城区。该项目不仅满足了当前的电力需求，降低了变压器过载的风险，也为未来几年新增负荷预留了空间。 这是电力行业在2026年需要完成的两项重点项目，旨在提升电力供应能力，满足城市 社会经济 发展需求。2026年，广宁电力公司获得超过3600亿越南盾的拨款，用于建设项目，重点在于防止过载、提升变压器容量、提高110千伏输电线路的输电能力，以及加强输电线路间的连接，从而提高系统运行的冗余度。 此外，该公司已在下龙、锦普、芒街、海河、潭河和平寮等地区实施了多项中低压电网升级改造项目，逐步解决了电压偏低的问题，降低了电力损耗，提高了供电质量。目前，全市共有36座110千伏变电站，配备61台变压器，总装机容量为3211兆伏安。 然而，鉴于工业区、经济区和城区快速发展，电力行业不仅需要满足当前的用电需求，还需要积极做好基础设施建设，以适应新的投资项目。据 广宁 电力公司预测，到2027年，该市商业用电总量将达到约85.19亿千瓦时；峰值负荷预计将达到1445.5兆瓦，比2026年11月底的水平增长10.56%。 为满足这一需求，2027年广宁电力公司将继续与北方电力公司及相关单位协调，在广宁市实施33个110千伏电网建设投资项目，总投资额约为23200亿越南盾。这些项目将重点建设110千伏南和、东潮2、高胜和巴车输电线路及变电站；110千伏共和-云屯2输电线路；以及提升海河-天安和广河-芒街地区110千伏输电线路输电能力的项目。 广宁电力公司副总经理黎伯权先生表示：“未来，公司将继续提升负荷预测的准确性，推进电网管理和运营的数字化转型和自动化。公司将从规划阶段开始，加强与各部门、地方政府和投资方的协调合作，解决土地征用工作中的障碍，确保电力基础设施与工业园区、经济特区、城区和城市重点项目同步发展。我们的目标不仅是充分满足当前的电力需求，还要积极预测发展过程中可能出现的负荷需求。”"
+  },
+  {
+   "id": "a2",
+   "category": "intl-org",
+   "title": "Natural Gas and Oil Forecast: WTI Stalls Below $82.65 as EIA Sees Oil Stocks Building",
+   "publisher": "FXEmpire",
+   "date": "2026-12-09 14:38",
+   "url": "https://www.fxempire.com/forecasts/article/natural-gas-and-oil-forecast-wti-stalls-below-82-65-as-eia-sees-oil-stocks-building-1650847",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbDJsSDU2MWZwREFEdGsyMmpRRmdQaDRpRDdsU2d1aFA5Z2hEOW5BbTdIRGVxUVY2QVNWQ0Vpbk1DejNhRnQ5dGdqM2g4dF93VWt1ZDVoejBTelVKb1JkT3JaUGZsVmRPQ1NDb2tnV1BGeDVWeWVnNENnLU1mSFkzZVdBVmpBa0lUM1UzNHRrMm9XR0dFWlhpbjVSU05uazN4NEJUTDliN3BYelhTRHhHYnZELVBDM0ctMkw0S2ZVdDZsMjNneEhjeXdYT0otWGc?oc=5",
+   "enrichError": "",
+   "text": ""
+  },
+  {
+   "id": "a3",
+   "category": "intl-org",
+   "title": "Electricity in Benin The SBEE struggles to finance its investments from its own revenues",
+   "publisher": "beninwebtv.com",
+   "date": "2026-12-09 14:06",
+   "url": "https://beninwebtv.com/en/electricity-in-benin-the-sbee-struggles-to-finance-its-investments-from-its-own-revenues/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQc2JHTzdkdF9QYWRORk1JZ1dON3k2SjJpUFo2bGVRZGoyVmxza1QtUlFmVGhsdWtXU1N3UWV5ZzNIbEFub1ltdmlhSFpnY2QxMV9aRUp4d3Z6ZXFWSXBzbld5RTBMSFNpTXk1NlprNUxVZHZnZW1mbk1CYmQ5VmNobVFBcGlUYm5OSUR3VW9mTXB5cGotS3R0czRDdFJkaG03OVlOTGV4bnpLRktkNFBQOERnRmg4dw?oc=5",
+   "enrichError": "",
+   "text": "Sales growth has not been enough to meet the network renewal needs. A World Bank assessment puts the gap between cash flow and annual investment requirements at 13 billion FCFA. Share Add Bénin Web TV to your preferred sources SUMMARY The recovery weighs on investment capacity The electricity supply difficulties affecting Benin highlight the need to strengthen the country’s infrastructure. But the Société béninoise d’énergie électrique (SBEE), responsible for distribution, does not have internal resources sufficient to meet its investment needs, according to the Economic Outlook for Benin presented by the World Bank on November 9, 2026. In its 2024 assessment, the donor estimates operating cash flows at around 27 billion FCFA, with annual investment needs of 40 billion. The gap represents 32.5% of these needs. Internal resources would thus cover only a little more than two thirds of the amount required for network expansion and equipment replacement. This constraint persists even though SBEE’s turnover increased from 126 billion FCFA in 2018 to around 220 billion in 2024. Over the same period, the company’s debt rose from about 100 to 157 billion FCFA. Equity, which became positive in 2021, notably benefited from public financial support. For a distribution company, billing for electricity and collecting the amounts owed are not the same. The average collection period for SBEE’s receivables reached 226 days in the World Bank’s assessment. Part of the amounts recorded as revenue is therefore not immediately available to finance works or pay suppliers. Added to this cash flow constraint are electricity losses, estimated by the World Bank at 24.7% in 2024. The country diagnostic note published in April 2026 by the AfDB also reports a level close to 25%. These losses reduce the volume of energy capable of generating revenue compared to the amount the operator must purchase and deliver. Temporary export restrictions announced in Ghana in early December therefore occur in a context where network modernization must mobilize funding beyond operating cash flow. The BEAS project , supported by the World Bank, provides an example with contracts aimed at densifying networks in several departments. The government has included in its National Energy Compact a target to reduce losses to 15 percent by 2030, compared with 24.62 percent in 2024 in the reference document. This level appears in the National Compact published by the World Bank ."
+  },
+  {
+   "id": "a4",
+   "category": "intl-org",
+   "title": "Oil Price Seen Averaging $85 in 2027 as Inventories Build",
+   "publisher": "Gotrade",
+   "date": "2026-12-09 14:00",
+   "url": "https://www.heygotrade.com/en/news/oil-price-eia-forecast-2027-inventories-build/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNkVVa0dHMS16bEEtaWtPaDB5SzNMYWVqbTVIYXZSUjZsUi1oRjVsRXFQYUU3RFFSU2RWRmpXOFk4ZWZudEUwLXNGTHZOU2xoQkpHWFVGZE1NbkR0VVBoUzBlVlRBb2R2UGZTaHlfMkZ0UVpnTGJKRm5VVm5hc0dTNHhpZWtaZkJm?oc=5",
+   "enrichError": "",
+   "text": "AI-powered content Some parts of this article are powered by AI. Share this article Summary The EIA sees the Brent oil price averaging $85 a barrel in 2027, down from $96 in 2026, as global inventories build. The EIA lowered its 2027 U.S. retail gasoline forecast to $3.52 a gallon from $3.73 a month earlier, Seeking Alpha reported. The API reported a 2.2 million-barrel build in U.S. commercial crude stocks for the week ending Dec. 4. Kinder Morgan (KMI) expects 2027 adjusted EPS of $1.50, down 4%, and an annualized dividend of $1.21 per share. Table of Contents Gotrade News - The U.S. Energy Information Administration (EIA) sees the Brent oil price averaging $85 a barrel in 2027, down from $96 in 2026, as inventories build. In its December Short-Term Energy Outlook, released Tuesday, the agency said global oil stocks keep building as Middle East oil production recovers. The same report lowered the 2027 U.S. retail gasoline forecast to $3.52 a gallon from $3.73 a month earlier, as reported by Seeking Alpha . Tuesday also brought an industry estimate of rising U.S. crude stocks and Kinder Morgan's 2027 budget. According to the EIA's global oil markets outlook , global oil inventories are building at more than 1.2 million barrels per day (b/d) in the fourth quarter of 2026, after falling by an average of more than 2.0 million b/d over the previous two quarters. The agency expects inventories to build by 3.4 million b/d in the first half of 2027, pushing Brent below $90 a barrel in the second quarter. It sees prices gradually falling to an average of $77 in the fourth quarter of 2027. The forecast rests on Middle East supply. Production shut-ins averaged 3.2 million b/d in November, up from 1.8 million b/d in October but below the 10.9 million b/d peak in May, the EIA said. It expects Middle East production outside Iran to return to pre-conflict averages by the end of the second quarter of 2027, while exports from Iran stay constrained through the forecast period. In the near term, Brent spot averaged $96 in November, $28 lower than in October, per the EIA. Constrained flows through the Strait of Hormuz pushed spot prices back above the November average in the first week of December, and the agency expects Brent to average around $95 during December. It added that flows will likely remain susceptible to disruption, so short-term prices may be more volatile than its monthly forecast shows. On demand, the EIA estimates global liquid fuels consumption falls by 2.3 million b/d in 2026 to 102.5 million b/d, mainly from lower use in China and reduced air travel and economic activity in the Middle East. It expects demand to rise by 1.9 million b/d to 104.4 million b/d in 2027. The agency finalized its model inputs on Dec. 3, so the forecast does not reflect later events. U.S. crude oil production rises to 14.3 million b/d in 2027 from 13.9 million b/d in 2026 in the EIA's forecast, a total that includes large U.S. producers such as Exxon Mobil (XOM) and Chevron (CVX) . Seeking Alpha reported that the EIA lowered its 2027 retail gasoline forecast to $3.52 a gallon from the $3.73 it projected last month, citing declining crude oil prices. The agency puts the 2026 average at $3.84 and expects the retail price to decline through February 2027, though it forecasts the price to stay above its 2021 to 2025 average until late 2027. Per Seeking Alpha , the American Petroleum Institute (API) reported a build of 2.2 million barrels in U.S. commercial crude stockpiles for the week ending Dec. 4, after inventories fell by 1.2 million barrels in the previous week. The API figures are an industry estimate, separate from the EIA's official weekly inventory data. Kinder Morgan (KMI) expects 2027 adjusted EPS of $1.50, down 4% from its 2026 forecast, and adjusted EBITDA of nearly $9.2 billion, up 1%, according to the company's 2027 financial outlook released Tuesday. The company attributed the softer headline figures to about $335 million of 2026 benefits it does not expect to recur, including Winter Storm Fern in the first quarter of 2026, higher commodity prices driven by the Iran war, and other items. The budget includes $4.4 billion of discretionary capital expenditures and an annualized dividend of $1.21 per share, which Dang described as the tenth consecutive year of dividend increases. Kinder Morgan expects to end 2027 with a net debt-to-adjusted EBITDA ratio of 3.7 times, at the low end of its 3.5 to 4.5 times target range. Its project backlog of about $14.4 billion, mainly long-haul natural gas pipelines and storage, is expected to generate about $2.5 billion in annual EBITDA, with a capital-weighted in-service date in the first half of 2029, according to the company. The board will take formal action on the budget at its January meeting. Gotrade is the trading name of Gotrade Securities Inc., which is registered with and supervised by the Labuan Financial Services Authority (LFSA). This content is for educational purposes only and does not constitute financial advice. Always do your own research (DYOR) before investing."
+  },
+  {
+   "id": "a5",
+   "category": "intl-media",
+   "title": "Ohio could get new power plant for massive OpenAI data center",
+   "publisher": "Lexington Herald Leader",
+   "date": "2026-12-09 13:57",
+   "url": "https://www.kentucky.com/news/nation-world/national/article318466099.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9OMWc2TmxXZ1hNcXNqUmhTRk1WMHFENElaY01XSFd5MkR6UlhJMGhabk9TRTR1QkRvM1l4ZEdwMVpFZVoyV0ZpZzJXZFBLVmJIQ0Nvd1lQZHlYZUpTekl5YTRURkhSY3I4dkk4MmdRcndWT0ZlV1VteUtkOS1TQQ?oc=5",
+   "enrichError": "The read operation timed out",
+   "text": ""
+  },
+  {
+   "id": "a6",
+   "category": "cn-research",
+   "title": "卫星探测到 Colossus 2 排放的污染物",
+   "publisher": "remio",
+   "date": "2026-12-09 12:59",
+   "url": "https://www.remio.ai/zh/post/colossus-2-emissions-detected-from-space-zh",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBzM2pmUHBXdktXTkRDRnY0UFNGTHF1OHBTa1JXSzhqVlgwZ0xLNXVoZXUyZmhDX1ZtQmFWU09wVUxCU1dEZ0JSZE5nMjl1akFsaVBMYzNBbmFsNldYd0Nva29sSzVLeFF1UkttYmJyNWcwYkl1U1d4d3AwSjg?oc=5",
+   "enrichError": "",
+   "text": "Illustrative photograph. Photo: Tanhauser Vázquez R. / Pexels. MIT 研究人员根据卫星观测数据估算，Colossus 2 平均每小时排放约 870 千克氮氧化物；这一数字并非来自烟囱的直接测量。随着各方竞相扩大 AI 算力，研究结果提出了一个可以量化的污染问题：运营商投入发电设备的速度，与有效污染控制措施开始发挥作用的时间，可能并不同步。 这份 2026 年 12 月 9 日的报告研究了为孟菲斯大都会区数据中心供电的发电设施。氮氧化物简称 NOx，是与空气质量有关的燃烧污染物，不同于二氧化碳。研究关注的是供电设备，而非计算机芯片本身释放的污染物。 Google 的核能协议为更广泛的基础设施讨论提供了一个参考，但不能用于直接比较排放。为未来 AI 扩张承诺的电力，与目前供应运营中设施的电力，涉及不同的时间阶段。MIT 的研究将目光投向两者之间的过渡期：临时发电设施在这段时间内成为日常计算基础设施的一部分。 这项新闻的核心是一项基于卫星数据的数据中心发电污染估算，其影响超出了电力需求预测的范畴。 MIT 的 卫星排放分析 使用了 2025 年 8 月至 2026 年 8 月的观测数据，研究人员借此考察设施投运前后的变化。据 MIT 称，该数据中心于 2026 年 1 月开始运营，其大部分电力由临时燃气轮机供应。 这一时间点之所以重要，是因为设施投入运营后，需要回答的责任问题不同于项目规划阶段。预测描述的是设备、容量和预期表现；观测则考察设备运转后的大气状况，让研究人员能够检验实际污染是否符合预期。 研究人员估计，NOx 平均排放速率约为每小时 870 千克。最高估算值出现在 2026 年 8 月，达到每小时 1,250 千克。这两个数字都是通过大气分析推算出的排放速率，而非在设施排气设备内部直接读取的测量值。 无论是在新闻标题、采购讨论还是社区会议中引用这些数字，都应说明这些区别。平均值不能说明每个运营小时的排放速率都相同；分析中 8 月的最高估算值，也不意味着研究人员测得该排放速率在整个月内持续不变。 地理范围同样需要谨慎表述。该分析针对孟菲斯大都会区及与 Colossus 2 相关的发电基础设施，并不意味着附近所有污染源都属于该设施，也不意味着每位居民面临的环境状况完全相同。 更准确的解读是：研究人员发现了一个与可明确识别的发电规模扩张相关的污染信号，并使用一种旨在估算该排放源排放量的方法，为后续审视提供了外部参照。 这一参照改变了人们讨论临时供电的方式。运营商建设永久基础设施期间，被称为过渡性设备的设施仍可能产生排放。“临时”说明的是设备的预定使用期限，并不能说明它在使用期间的污染水平。 对关注 AI 发展的读者而言，这也让支撑性基础设施成为产品报道的一部分。计算设施扩张不仅需要服务器和冷却设备，还需要及时获得电力；其环境影响则部分取决于由哪类发电设备满足这一需求，以及这些设备如何运行。 研究结果并不能说明 AI 存在一个通用的排放速率。它针对的是特定设施、时段、供电配置和估算方法。其更广泛的意义在于监测方法及其带来的调查问题，而不是将一个地点视为所有运营商的代表。 在同一扩建项目中，电力投入供应与发电污染得到控制，是两个独立的里程碑。 从运营商的角度看，第一个里程碑很直接：服务器需要足以支撑预定工作负载的电力供应。能够更快投入使用的发电设备，可以帮助设施在其他基础设施尚未完工时开始运营。 第二个里程碑涉及设备启动后的实际表现。污染控制设施需要完成安装和调试，并在实际运行条件下正常发挥作用。日后改善发电设备的计划，无法说明过渡期间的排放情况。 因此，运营商需要用证据解释过渡过程。一份有参考价值的说明应将设备变更、运行日期、发电量和污染测量结果联系起来。如果缺少这些关联，读者就无法区分已经完成的改进和未来的承诺。 公众监督也面临同样的问题。审查规划中的配置，可以回答有关项目拟定最终状态的问题；了解正在运营的场所，则需要掌握目前实际供电的配置，包括与最终设计不同的过渡性安排。 这种区别本身并不能证明存在违规行为。仅凭卫星研究结果，无法判断某台燃气轮机是否符合适用要求。是否合规取决于相关许可、设备规格、运行条件，以及依据这些要求评估的证据。 不过，研究结果为政府部门和社区提供了更具体的问题：有记录的运行配置能否解释大气中观测到的信号？有哪些证据支持这一解释？基于设备记录的回应，将比笼统谈论未来可持续性的声明更有参考价值。 企业采购方也面临类似的信息问题。他们通常根据模型性能、可用性、安全性和合同条款评估 AI 服务。如果基础设施方面的说法将未来能源安排与当前运营情况混在一起，却不解释两者的区别，就更难评估。 因此，比较供应商时，采购方应区分当前电力来源与计划新增的供应。污染控制的实际表现也应如此区分：设备规格说明预期能力，而运行证据才能显示这些能力是否达到了预期效果。 假设一家公司通过外部计算服务商扩展 AI 服务。采购团队可能同时收到有关未来更清洁电力的说明，以及有关即时算力的保证。这些说法回答的是不同问题，需要分别提供支持材料，才能用于环境评估。 这只是一个分析示例，并非针对某份具体客户合同的陈述。它说明了这项研究为何不仅与设施周边居民有关：部署 AI 的决策越来越多地涉及基础设施信息，而软件采购方可能缺乏评估这类信息的经验。 整理相关证据，有助于团队区分标有承诺日期的计划与实际观测结果。可搜索的 工程知识库 可以支持这项记录工作，但最终判断仍取决于所收集证据的质量、范围和时间。 因此，眼前的要求很具体：运营商需要解释目前是什么在为设施供电，采购方和政府部门则需要评估这一解释。未来的设施配置仍然重要，但过渡期间的情况也需要单独核查。 这项研究的核心贡献，是提供了一种从设施围墙之外审视其运行情况的方法。 研究人员使用了 TEMPO，这是一台从太空观测北美上空大气污染的仪器。NASA 关于 每小时污染监测 的介绍说明了它如何在白天对北美进行重复观测。这些观测为研究污染随时间的变化及其受天气影响的移动提供了机会。 重复观测很有用，因为排放羽流不会始终停留在排放源正上方。风会改变污染物的传播方向，大气条件也会影响信号的呈现方式。因此，单张图像提供的信息，少于经过仔细分析的连续观测。 在对 Colossus 2 的分析中，研究人员结合观测数据，计算了根据风向调整的两周平均值。这种汇总方式旨在让排放源的信号更容易从噪声较大的单次观测中区分出来。所得结果是分析重建，而非一张显示精确排放速率的照片。 该方法还包括与美国七座受监测发电厂的比较。研究人员利用这些设施，将卫星估算结果与在排气流中直接测得的排放量联系起来。这一校准为将该方法应用于 Colossus 2 提供了实证基础。 校准很重要，因为探测到羽流和计算排放速率是两回事。大气中污染物浓度出现明显升高，可以提供有关排放源的线索；要估算每小时排放多少千克，还需要进一步分析观测结果与排放量之间的关系。 因此，准确理解这项研究，需要同时看到两个方面：它既提供了存在可探测信号的证据，也给出了经过校准的信号规模估算。不能将其中任何一部分简单理解为卫星直接读取了燃气轮机的排气计量表。 其他独立大气研究也提醒人们谨慎解读。一项 卫星比较研究 考察了不同环境下卫星二氧化氮观测结果与地面监测数据之间的关系。研究结果支持将这两类测量系统互补使用，而不是假定它们捕捉到的是完全相同的状况。 当讨论从污染源排放转向社区居民的暴露情况时，这一区别尤其重要。描述整个大气柱中气体状况的测量结果，并不能直接说明人体呼吸高度的污染物浓度。要将这两个问题联系起来，还需要进一步分析和适当的本地观测。 尽管如此，来自外部的测量方法改变了各方掌握信息的局面。运营商拥有关于设备和工作负载的详细信息；研究人员则可以建立独立的大气观测记录，帮助检验对该场所污染变化情况的解释。 这类记录也为运营方提供了一种证明改善成效的途径。如果污染控制设施开始有效运行，后续观测就能帮助评估大气信号是否随之发生变化。独立审查既能揭示尚未解决的问题，也能为有据可查的运营改善提供支持。 NASA 公开提供 TEMPO 数据产品 ，并在文档中说明其格式和成熟度。数据公开有助于进一步研究，但仅仅能够获取数据，并不意味着所有解读都可靠。严谨分析仍然需要采用适当的方法、进行质量检查，并明确说明所依据的假设。 因此，真正的变化体现在实际监督能力上。对于外界往往难以评估的基础设施，天基监测增加了一个证据来源。当研究人员将观测结果与设备记录、本地测量数据和运营变化进行对照时，这些证据的价值会进一步提高。 需要比较的是目前实际使用的电力与污染控制设施，以及未来承诺采用的配置。 讨论 Colossus 2 的环境影响时，应当明确区分这两个时间阶段。一个设施可以拥有可信的能源供应调整计划，同时仍在现有供电方式下产生污染。评估这一转型，需要同时审视两方面的信息，不能让其中任何一方掩盖另一方。 Google 对未来电力供应的描述提供了一个对照案例。2025 年 8 月，Google 公布了一项涉及 Kairos Power 和 Tennessee Valley Authority 的 先进核能项目 。公告称，该项目计划从 2030 年开始供电，以满足数据中心的电力需求。 这一时间表说明，承诺获得电力与实际获得电力之间存在时间差。它既不能证明 Google 当前设施的污染表现，也不能为 Colossus 2 提供可以直接对比的运营测量数据。 这一对照的价值在于，它突出了不同证据的作用。未来购电协议描述的是预期的开发和交付安排；大气研究考察的则是观测期间的状况，以及当时已经存在的设备配置。 两类文件不能相互替代。评估计算需求未来将如何获得电力供应时，长期供电规划很重要；评估设施在规划实施期间的实际表现时，当前运营证据同样重要。 同样的道理也适用于燃气轮机机组。安装污染控制设施会改变发电系统的预期排放表现，但要证明其效果，还需要了解设施何时投入使用、覆盖哪些设备，以及这些设备此后如何运行。 MIT 报告称，截至 2026 年 7 月，69 台燃气轮机中有 14 台配备了选择性催化还原设备。选择性催化还原，即 SCR，是一种减少氮氧化物排放的尾气处理工艺。这一带有时间标记的设备数量提供了背景，但不能据此确定机组在 12 月的当前配置。 这一数字本身也无法证明整个场址实现了多少污染减排。不同燃气轮机的运行时间和供电量可能不同。因此，已安装设备与总排放量之间的关系，不仅取决于硬件，还取决于运行情况。 研究人员将该机组与采用标准控制设施的机组进行比较时，应将其结果视为一种情景分析。它描述的是在既定假设下预计出现的另一种情况，并不意味着该设施已经实现了所暗示的改善，也不意味着研究人员观测到了同等幅度的减排。 这项研究揭示的主要权衡正在于此：加快供电可能使计算设施在预期的最终电力配置到位之前就投入运行。因此，转型期间的环境表现需要另行评估，并由整个运营期的证据加以检验。 这样的分析可以避免将问题简单归结为公司之间或能源技术之间的竞争。不同项目的交付安排、运营条件和时间表各不相同。共同的问责标准是：公开说明是否准确区分了当前表现与预期中的未来改善。 对于 AI 用户来说，这一区别比供应商是否发布过能源公告更值得关注：公告中有多少内容描述的是正在运行的基础设施，又有多少描述的是未来状态？答案决定了哪些说法可以在今天接受检验。 可信的污染估算都有适用边界，所有基于估算得出的结论都应受到这些边界约束。 通过卫星分析得到的 Colossus 2 污染数据，仍然只是对污染源排放量的估算，并不是每台燃气轮机尾气排放的直接记录。在评估精度、比较单台设备，或将变化归因于特定设备时，这一区别尤为重要。 观测时间范围也是一项限制。分析覆盖 2025 年 8 月至 2026 年 8 月，而报告发表于 2026 年 12 月。读者不应假定，观测结束时的设备配置在此后至报告发布前的几个月里一直没有变化。 后续设备调整可能改变场址的排放量，但这种可能性并不否定此前的记录。这意味着，历史发现和关于当前状况的说法，都需要各自对应时段的证据支持。 研究关注的也是氮氧化物，而不是气候核算中常用的温室气体二氧化碳。针对 NOx 的污染控制措施不会自动消除燃烧燃料带来的气候影响；反过来，气候承诺也不能证明本地 NOx 排放表现良好。 这些不同问题经常被笼统地归入“清洁”一词。但除非说明具体污染物、测量指标、时间范围和比较对象，否则这个词的分析价值有限。针对某一环境结果的准确表述，不应被扩大为对其他所有环境结果都缺乏依据的判断。 解读健康影响时尤其需要谨慎。对污染源排放速率的估算，不能证明某个人的污染暴露程度或健康结果。评估这些问题，还需要了解污染物输送、地面浓度、暴露模式等相关因素。 恰当的做法是继续研究这些尚不清楚的关联。关注空气污染，并不需要在缺乏证据的情况下将某种具体疾病归因于某一设施。同样，个人暴露程度存在不确定性，也不意味着有记录可查的污染源信号无关紧要。 报告提到的校准提高了结果的可信度，但并未消除所有不确定性。将基于受监测电厂建立的关系应用于另一处场址，需要作出一些假设。读者需要查看具体方法和不确定性分析，才能判断这些假设如何影响估算结果。 因此，要评估公开摘要之外的方法细节，应查阅完整研究。研究如何处理不确定性，与其核心估算值同样重要。一个数字不会因为在公众讨论中被反复引用，就变得更加精确。 没有检测到信号也需要谨慎解读。能否检测到信号取决于污染源、观测数据、大气条件和分析灵敏度。某种方法未能检出排放，并不自动证明排放不存在。 最后，这项研究不应被当作衡量 AI 产品环境影响的通用评分。它没有将污染归因于某一次请求、某个模型、某项订阅或某位客户。要做到这一点，还需要有关用电量、工作负载、基础设施共享情况和计算边界的更多信息。 这些限制让研究发现更有用：它们保留了具体、可检验的结论，也指出了哪些问题还需要更多证据。读者可以认真对待报告中的排放数据，同时避免将其延伸为研究无法证实的说法。 接下来要检验的是，有记录可查的基础设施变化，能否带来观测污染水平的相应改善。 第一个信号是新增污染控制设施投入运行的证据。更新后的设备数量会有所帮助，而投运日期和覆盖范围能提供更有价值的信息。关键问题是：哪些发电机组在供电时实际使用了有效的污染控制设施。 经核实的进展将更有力地说明，临时配置正在向预期安排过渡。如果只有公告，"
+  },
+  {
+   "id": "a7",
+   "category": "cn-official",
+   "title": "新浪网·",
+   "publisher": "新浪网",
+   "date": "2026-12-09 12:53",
+   "url": "https://www.sina.cn/news/detail/5374197484491060.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE96YU9KSmJYWWVmRng0RExMQXZhOHozTk5IZGZnSEphb09GVXlEY2l1YmpJTFlrdDdIUkdMVGYyaFlSYUxsenM2OFhGa2ZsX1Z6MUNsbUY4SHRxUXJQRG8yVi0xUQ?oc=5",
+   "enrichError": "",
+   "text": "26-12-09 12:53 微博认证：财新网官方微博 中国电力企业联合会秘书长郝英杰表示，中国已构建起垂直整合、高效协同的变压器产业集群，产能约占全球六成，是全球第一大变压器生产国。 财新网12月8日报道，特斯拉（NASDAQ：TSLA）已经终止与SpaceX的潜在合并谈判，双方未能就包括估值在内的条款达成共识。当地时间2026年12月7日，特斯拉在向美国证券交易委员会提交文件中，披露上述信息。"
+  },
+  {
+   "id": "a8",
+   "category": "cn-media",
+   "title": "本版责编：陈 凌 李洪兴 陈艺娴",
+   "publisher": "人民日报",
+   "date": "2026-12-09 12:38",
+   "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195501.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQR0VFa1A5c2czZGE2UjJhY1VyRjEzV3JnZktSOERDeHBISW1mZTBiSUltUGFXZl9BdHk3VG0tTGZURXFUOHFCcmYxYWJWTkRzcGU3alJobUs4dDFWVVFjS2x2dkt6cHNiak82cGFMQnFVZUNYYUZNM0M2cU54VmctLQ?oc=5",
+   "enrichError": "",
+   "text": ""
+  },
+  {
+   "id": "a9",
+   "category": "cn-media",
+   "title": "爱种菜，种出了什么（暖闻热评）",
+   "publisher": "人民日报",
+   "date": "2026-12-09 12:38",
+   "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195496.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbFZRVi1QSnJPLVdhMFBsUzdqMVlMQnp4RGtRVDM5NENNRExiUW5ySkxxVGQteUlkbkNmcGpMQ1FfNllIeHhEU3A4bmotZkFodzN6cGRUZWtQZlhUN1FVeTNvWm4tejRRNW9ESUJ4empxOGtWUUVldnhPMS1ZdC1QXw?oc=5",
+   "enrichError": "",
+   "text": "【事件】数百斤重的南瓜、和人一般高的丝瓜、比碗口还大的土豆——近期，许多网友晒出家里人种出的巨型蔬菜，一句“老辈子种菜真是没轻没重的”，把评论区变成了大型“凡尔赛现场”。另一边，不少职场年轻人开始在工位种起了菜，办公桌上摆满小番茄、黄瓜、辣椒等蔬菜盆栽。种菜从个人爱好成为受到追捧的社交热点，带动相关“种菜神器”销量大幅增长。 中国人有多爱种菜？想起家中一位长辈，从农村搬到城里生活，家住顶楼，在自家露台区域种满了辣椒、茄子等蔬菜。大家好奇那么多用于种菜的土怎么弄到6楼，得到的回答是“一担一担挑上来的”。对种菜的执着，可见一斑。 这样的感情并非独有。从以前被贴上“老年爱好”的标签，到如今成为越来越多年轻人的心头好，这是受众的扩大。从以前多在农村出现，到如今阳台种菜蓬勃兴起、“共享菜园”在许多城市铺开，这是地域的扩围。从线上“城市种菜人”标签浏览量过亿，到“天上”中国空间站里生菜、樱桃、番茄轮番成熟，这是空间的持续拓展。 时代的车轮滚滚向前，人们与土地的联结非但没有被磨灭，反而以超乎想象的方式在不同群体中不断“进阶”。院子里、阳台上、地砖缝隙里，海滩上、沙漠里、太空中……中国人种菜的“征途”，可谓“未有穷期”。 为什么喜欢种菜？很多人在回答中都谈到确定性、踏实感。 的确，与自然联结、与土壤接触，本就能涵养身心。翻土、播种、浇水、施肥，一分耕耘、一分收获，能给快节奏生活中的人以稳定的预期和期待。在阳台细心打理一盆番茄，带来喜悦的不只是收获的那一刻，更是“把一件事从无到有做成”的过程。由此来看，种菜在一定意义上是一种典型的“生产型爱好”，既带来乐趣，又能留下“成果”；既蕴藏情绪价值，也能转化为实际效用。 确定性不来自被动等待，而源于事在人为、主动作为。空间不够就把犄角旮旯利用起来，水热不足可以盖大棚，依靠无土栽培也可收获瓜果满筐……抓住一切有利时机，利用一切有利条件，没有条件就努力创造条件，这是几千年来流传的朴素农耕智慧，更是技术进步打开的想象空间。 正是有了这种开拓进取、锐意创新的精神，才有了内蒙古四子王旗戍边牧民的“鲜菜自由”，才有了西藏阿里地区海拔4600米乡村的果蔬飘香，才有了海南三沙市永兴岛驻岛居民日益丰富的蔬菜选择，才有了中国南极中山站温室大棚里的绿意盎然。 种菜的小逻辑，发展的大逻辑。2023年才实现直接出口零的突破，2025年即出口破万吨，青海冷凉蔬菜发展画出陡峭曲线，得益于因地制宜“筑长板”、变原本的“短板”“劣势”为独特优势。过去从未栽种过玫瑰的高原，摇身一变成为玫瑰鲜切花产业的高地，甘肃临夏回族自治州靠的是科技的创新驱动、精准的市场定位、主动的进取作为。神舟二十四号乘组执行任务期间，第二代“太空水稻”将迎来成熟期，“从地面种子到太空种子再到太空种子”的空间水稻研究有望迈出重要步伐。不等、不靠、不要，敢想、敢闯、敢为，时间不会辜负人，进阶发展天地宽。 变乱交织中，中国为动荡世界提供的宝贵确定性从何而来？从把每一块潜在“土地”变成“菜地”的创新创造中，从深空远海、天上地下每位奋斗者的耕耘拼搏中，或许可以找到答案。"
+  },
+  {
+   "id": "a10",
+   "category": "cn-media",
+   "title": "图片报道",
+   "publisher": "人民日报",
+   "date": "2026-12-09 12:38",
+   "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195498.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNkV2ZWZ2VVRKaUVCcEdHMVYyc1NsVldKODd2QlN1b2NaVm0yZU9paHYzUmNCdC10TC1rWExGRnBDbzZDQTRWd0xFWmJjdm56WWlYR1pLLWk5MnVka0Jja1lLQWZfREQyMmw4UnpFc0p6NFhEcFpCdUl5ak1CUmtWaw?oc=5",
+   "enrichError": "",
+   "text": "河湖长制是我国河湖保护治理领域的重大制度创新，今年是我国全面推行河长制的第十年。10年来，全国累计清理整治河湖“四乱”问题31.5万个，地表水Ⅰ—Ⅲ类断面比例从2016年的67.8%提升至2025年的91.4%。2027年，我国将开展首轮全国河湖普查，持续提升河湖精准监管水平，巩固水生态保护治理成效。"
+  },
+  {
+   "id": "a11",
+   "category": "intl-org",
+   "title": "EIA Sees Robust Oil Inventory Restocking Accelerating in 2027",
+   "publisher": "Energy Intelligence",
+   "date": "2026-12-09 11:59",
+   "url": "https://www.energyintel.com/000001a2-5741-d299-a7e3-d7e5262f0000",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iOWFzb0tsdU03M0ZjdnF2SG1vU2RIdzNlc1NTSDkxcEJDdjRSTlo5REQ0Wkd0Y0RQdUUza1psMVRCVHhib0ZqSVJ4UDhXSXBQNzBQRXczYk9jOXdiR2lDNUpTb0ZJUDF0cmU3S3NMT3dHdw?oc=5",
+   "enrichError": "",
+   "text": "Save for later Print Download Share LinkedIn Twitter The US Energy Information Administration (EIA) sees global oil inventories poised to start building back faster than previously anticipated as 2026 comes to a close, with 2027 allowing for significant rebuilding so long as Mideast crude oil supplies excluding Iran can normalize by midyear."
+  },
+  {
+   "id": "a12",
+   "category": "cn-broker",
+   "title": "12月9日证券之星午间消息汇总：11月全球投资者净买入67亿美元中国股票_证券要闻",
+   "publisher": "证券之星",
+   "date": "2026-12-09 11:34",
+   "url": "http://stock.stockstar.com/SS2026120900015718.shtml",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54WnR6UTFCVDB0NDU1dmlHUTRvQXVYRTJWdGtmRWlDSWxWUW9yRl9IdlJpZlZRX2NCem45SU1fNjQzMDl6dzNXZlUyQzVsZXJNdjZLWGo3UmQ5RGZOQmE0QQ?oc=5",
+   "enrichError": "",
+   "text": "1、国家统计局：11月份居民消费价格同比上涨0.6% 国家统计局数据显示，2026年11月份，全国居民消费价格同比上涨0.6%。其中，城市上涨0.7%，农村上涨0.6%；食品价格下降3.7%，非食品价格上涨1.6%；消费品价格上涨0.4%，服务价格上涨1.0%。1—11月平均，全国居民消费价格比上年同期上涨0.9%。 11月份，全国居民消费价格环比下降0.2%。其中，城市下降0.2%，农村下降0.1%；食品价格下降0.6%，非食品价格下降0.1%；消费品价格下降0.3%，服务价格下降0.1%。 2、国家统计局：11月份工业生产者出厂价格同比上涨5.3% 环比下降0.3% 国家统计局数据显示，2026年11月份，全国工业生产者出厂价格同比上涨5.3%，环比下降0.3%。工业生产者购进价格同比上涨8.4%，环比上涨0.4%。1—11月平均，工业生产者出厂价格比上年同期上涨2.9%，工业生产者购进价格上涨4.4%。 据上证报消息，国际金融协会(IIF)当地时间12月7日发布的报告显示：11月，全球投资者从新兴市场股票和债券中净撤资228亿美元，为连续第四个月净流出；同期，中国股票市场获得67亿美元净买入，为8月以来首次转为资金净流入。 尽管外部“逆风”未歇——美联储加息预期升温，市场对AI产业链投资回报的疑虑仍在发酵，但专家认为，在估值处于低位、政策预期转暖、人民币韧性凸显三重支撑之下，中国资产的性价比正被重新定价。 国家发展改革委、国家能源局、市场监管总局近日联合印发《售电公司管理办法》。《办法》着力强化监督管理、防范市场风险、激发市场活力，推动电力零售市场高质量发展。 一是强化管理职责。明确省级能源主管部门监督管理主体责任，以及发展改革、市场监管部门和国家能源局派出机构的监管职责，建立健全售电公司管理和电力零售市场协同监管机制。 二是加强运营管理。规范市场交易和公平竞争，明确售电公司应当直接与零售用户签订合同推动售电公司从“规模扩张”转向“专业提质”。 三是强化风险管控。提高履约保障缴纳额度，建立按日监测履约保障剩余额度的预警机制，严格防控市场风险敞口。 四是加强信用评价管理。探索建立评价结果与履约保障缴纳额度等相挂钩的激励惩戒机制。 据财联社消息，从接近中科曙光的人士处获悉，中科曙光即将发布搭载国产全新GPU的系列超节点产品。其中，旗舰产品在峰值算力、HBM带宽等核心维度上，可部分对标英伟达GB300 NVL72。相关产品的具体规格及性能表现尚待正式发布。 据财联社消息，根据监管申报文件，三星电子将以144.6亿美元收购总部位于美国威斯康星州的冷却系统制造商Modexus Solutions。交易预计于2027年第三季度完成。 1、山西证券研报认为，三季报煤化工业绩兑现亮眼，油煤价差红利持续落地，一体化龙头盈利韧性得到验证。煤化工新增产能管控偏严，供给扩张节奏放缓，产品价差具备支撑，优先看好上游煤炭自给、装置稳定运行、下游多品类布局的煤化工标的，业绩兑现确定性较强，后续盈利仍有修复空间。 2、华泰证券发布2027年度汽车行业展望，2027年乘用车内需处于恢复期，出口仍然是主要增量来源，但需要更重点关注本地化产能带来的边际利润影响；商用车板块建议关注新兴市场尤其是中南美市场的出口，出口链龙头有望持续受益。 3、中信证券研报指出，量子纠错(QEC)迎来海内外多点突破，量子计算行业正加速跨越从“堆砌物理比特”向“有效逻辑比特扩张”的核心拐点，工程化加速信号明确，商用进程实质性前移。 在技术路线尚未收敛的窗口期，建议遵循“先上游高壁垒共性设备、后中游整机平台”原则，沿两条主线配置：①全栈整机平台龙头。②分路线高价值量核心供应链：超导路线聚焦测控与制冷环节；离子阱与中性原子路线聚焦精准激光系统。"
+  },
+  {
+   "id": "a13",
+   "category": "cn-research",
+   "title": "以“含绿量”提升“含金量”，《上海闵行经济技术开发区碳排放报告（2026）》正式发布",
+   "publisher": "中国碳排放交易网",
+   "date": "2026-12-09 11:08",
+   "url": "http://www.tanpaifang.com/tanguwen/2026/1209/122724.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tTHM0bE1jYTB5UFJ6STNGTTJpcVJGY3p0SEVnSHhfSTlXV3RqMmJ4TWtTOFFaV0NFbFdybmFhZXhERFh1SXpSRlF0ZnZOZXhpd1JXNGE4eVNTWmNlSWVjaFdQTWR2MVU?oc=5",
+   "enrichError": "",
+   "text": "2026年7月，国务院印发《“十五五”碳达峰行动方案》，明确“十五五”时期部署建设100个左右国家级零碳园区。同年8月15日，《中华人民共和国生态环境法典》施行，专设 绿色 低碳发展编。在“十五五”开局与顶层法治框架落地的双重节点下，12月8日，上海闵行经济技术开发区（以下简称“闵行开发区”）正式发布《上海闵行经济技术开发区 碳排放 报告（2026）》（以下简称《报告》）。这已是闵行开发区连续第三年发布碳年报。 夲呅內傛莱源亍：ф啯碳*排*放^鲛*易-網 τā ńｐāīｆāńɡ.ｃōｍ 内-容-来-自；中_国_碳_0排放￥交-易=网 t an pa i fa ng . c om 《上海闵行经济技术开发区碳排放报告（2026）》发布。 本/文-内/容/来/自:中-国-碳-排-放-网-tan pai fang . com 2026年恰逢闵行开发区获批国家级经济技术开发区40周年。从1986年获批设立，到以“尺寸之地”集聚18家世界500强投资企业、实现“投入1个，产出104个”的高效能比，再到如今构建起常态化的“碳账本”，这份《报告》既是园区绿色转型的阶段性答卷，更是国家级经开区以产业积淀为底座，以常态化 碳管理 为支点，向绿而兴、向新而行的实践注脚。 本文@内/容/来/自:中-国-碳^排-放-交易&*网-tan pai fang . com 经济“含金量”与生态“含绿量”齐升 本%文$内-容-来-自；中_国_碳|排 放_交-易^网^t an pa i fang . c om 2025年是闵行开发区零碳园区创建“三步走”战略中“稳步下降期”的起步之年。《报告》系统披露了园区2025年碳排放的“全景图”，一组组翔实的数据勾勒出园区在经济增长与碳排放脱钩道路上的坚实步伐。 内/容/来/自:中-国-碳-排-放*交…易-网-tan pai fang . com 2025年，园区实现销售收入655.57亿元、利润63.82亿元，人均劳动生产率高达297.66万元，每平方公里工业用地销售收入达273.15亿元。这组亮眼的经济数据，构成了园区高质量发展的坚实底座。 本+文`内.容.来.自：中`国`碳`排*放*交*易^网 t a np ai fan g.com 夲呅內傛莱源亍：ф啯碳*排*放^鲛*易-網 τā ńｐāīｆāńɡ.ｃōｍ 闵行开发区全口径碳排放情况。 禸*嫆唻@洎：狆國湠棑倣茭昜蛧 τāńｐāīｆāńɡ.ｃōｍ 在经济效益持续攀升的同时，园区的碳排放却坚定下行。 2025年，闵行开发区全口径碳排放总量与综合能耗实现“双降”——与2024年相比，能耗总量下降0.7%，碳排放总量下降1.1%，均创历史新低。从排放结构看，园区碳排放主要来源于企业能源活动，占园区碳排放的94.3%，这与园区以高端装备制造、生物医药、新材料为主导的产业特征高度吻合。 本`文-内.容.来.自：中`国^碳`排*放*交^易^网 ta np ai fan g.com 这种“一升一降”并非偶然。《报告》指出，面对“十四五”期间产业发展的新契机，园区通过聚焦产业结构系统优化调整和能效提升，努力压低波动峰值。这种在经济发展需求与绿色低碳约束间寻找最优解的战略定力，为稳步减排及深度脱碳打下良好基础。 本/文-内/容/来/自:中-国-碳-排-放-网-tan pai fang . com 核算方法创新：两套口径更全面、更科学 本%文$内-容-来-自；中_国_碳|排 放_交-易^网^t an pa i fang . c om 与往年报告相比，今年《报告》的一大亮点是碳排放核算采用两套口径，这也是今年报告的重要制度创新。 本+文+内/容/来/自:中-国-碳-排-放（交—易^网-tan pai fang . com 一套是“原口径”，即核算范围、排放因子均与2024、2025年发布的报告保持一致，充分反映园区通过自身努力产生的 碳减排 成效，保证年度间核算结果的可比性与延续性。 本`文内.容.来.自：中`国`碳`排*放*交*易^网 t a npai fan g.com 另一套是“新口径”，依据2026年1月上海市生态环境局与上海市统计局发布的《2020-2024年度上海市公共电网电力、热力二氧化碳排放因子》（沪环气候〔2026〕5号），对2021—2025年园区电力和热力消费的碳排放按文件更新后的排放因子计算。新口径的核算结果，反映了园区自身碳减排努力与城市电网、热网清洁化发展的综合成效。 本@文$内.容.来.自：中`国`碳`排*放^交*易^网 t a np ai fan g.c om “采用两套口径，既保持了历史数据的连贯性，也让园区减碳成效的呈现更加科学、完整。”闵行开发区相关负责人表示，这不仅是核算技术上的完善，更是园区碳管理体系走向成熟的标志。 本*文`内/容/来/自:中-国-碳^排-放“交|易^网-tan pai fang . c o m 本@文$内.容.来.自：中`国`碳`排*放^交*易^网 t a np ai fan g.c om 核算范围示意图。 禸*嫆唻@洎：狆國湠棑倣茭昜蛧 τāńｐāīｆāńɡ.ｃōｍ 《报告》的核算工作严格借鉴《省级温室气体清单编制指南》《上海市温室气体排放核算与报告指南（试行）》等 方法学 ，结合园区现状及特点开展。2025年，共有57家企业纳入统计范围，其中规模以上工业企业53家、研发型企业4家。核算范围聚焦企业能源活动产生的碳排放、企业其他活动产生的碳排放、园区公共服务设施产生的碳排放/ 碳汇 三方面。经摸排调研，园区不存在工业生产过程排放。 本文`内-容-来-自；中_国_碳_交^易=网 tan pa i fa ng . c om 从“首创”到“常态化”：制度创新构筑零碳底座 本`文内.容.来.自：中`国`碳`排*放*交*易^网 t a npai fan g.com 《报告》显示，闵行开发区的零碳园区创建已从初期的探索迈向制度化、常态化。目前，《闵行开发区零碳示范园区创建行动方案》中，超过95%的零碳园区行动任务已被园区和企业付诸实施。 本+文内.容.来.自：中`国`碳`排*放*交*易^网 ta np ai fan g.com 在制度层面，园区持续优化绿色低碳“领跑者”制度，并于2025年完成修订，以更科学、合理的评选标准进一步激发企业内生动力和创新活力；同时，积极开展产品 碳足迹 管理体系等前瞻性研究，帮助园区企业应对出口外销可能面临的碳边境调节机制、 碳标签 等严苛的绿色贸易壁垒。 本`文@内-容-来-自；中_国_碳排0放_交-易=网 t an pa ifa ng . c om 在 平台 层面，绿色共建联盟发挥共治作用，2025年完成宣传教育、污染物减排、节能降耗等160余个环保共治项目。同时，投入环保及零碳园区创建资金约750万元，11个主要建设项目环保总投资额约747万元。 內/容/來/自:中-國/碳-排*放^交%易#網-tan p a i fang . com 能源结构重塑：从“传统供能”向“多元绿电”的跨越 本*文@内-容-来-自；中_国_碳^排-放*交-易^网 t an pa i fa ng . c om 如果说产业结构的优化是做“减法”，那么能源结构的重塑就是做“加法”与“乘法”。 本文`内-容-来-自；中_国_碳_交^易=网 tan pa i fa ng . c om 禸嫆@唻洎：狆國湠棑倣茭昜蛧 τāńｐāīｆāńɡ.ｃōｍ 分布式光伏进一步推进。 本`文内.容.来.自：中`国`碳`排*放*交*易^网 t a npai fan g.com 2025年，园区分布式光伏建设进入“快车道”，新增装机容量约6MW。三菱电梯、吉田拉链、恒瑞医药等企业在已建光伏的基础上连续加码。截至2025年底，园区已有26家企业建成分布式光伏电站，总装机规模约39MW，累计发电超1.1亿度。仅2025年一年，全口径光伏发电量就达约3600万度，企业自用光伏电量已占园区总电量的5.1%左右，绿电正加速向“主力能源”转变。 本+文内.容.来.自：中`国`碳`排*放*交*易^网 ta np ai fan g.com 在热力供应上，园区集中供热的“朋友圈”进一步扩容。2025年百事可乐正式接入，园区集中供热覆盖企业增至13家，能源利用效率进一步提升。在储能项目建设上，2025年10月，上海西门子能源高压开关有限公司500kW锂电池储能项目正式投用，为园区新型电力系统建设提供了示范。 夲呅內傛莱源亍：ф啯碳*排*放^鲛*易-網 τā ńｐāīｆāńɡ.ｃōｍ 企业绿色行动纵深推进：从减污降碳到全员参与 本+文+内/容/来/自:中-国-碳-排-放（交—易^网-tan pai fang . com 零碳园区目标的实现，离不开每一家企业的具体行动。2025年园区企业在减污降碳、生态环境管理、零碳创新实践等方面“百花齐放”，为可持续发展贡献力量。 本+文`内/容/来/自:中-国-碳-排-放-网-tan pai fang . com 在减污降碳方面，2025年，科赴健康护理将减污降碳融入生产全流程，将李施德林经典瓶身升级为100%PCR材料，该项目累计减少原生塑料使用超过2000吨；西门子开关将厂区室外照明全部改造为太阳能照明，每年减少碳排放约12.6t；圣戈班高新材料推动新空压机持续降耗、落地余热回收专项项目等，全年减少天然气消耗约4224立方米。在“循碳溯源 绿创未来”宣贯会上，三菱电梯、西门子开关等龙头企业毫无保留地分享了产品碳足迹核算、低碳产品设计及供应链碳管理的经验与挑战。 夲呅內傛莱源亍：ф啯碳*排*放^鲛*易-網 τā ńｐāīｆāńɡ.ｃōｍ 2025年，园区绿色标杆竞相涌现。ABB高压电机、上海强生制药、上海凯士比泵等凭借扎实的绿色制造功底，成功获评2025年度上海市绿色工厂；ABB电机、博朗更上一层楼，斩获2025年度国家级绿色工厂荣誉，跻身全国绿色制造第一梯队。在园区年度评选中，三菱电梯和上海凯士比泵凭借卓越的能效管理与减碳实践，荣膺获评园区2025年度“绿色低碳领跑者”，成为引领产业链绿色升级的标杆力量。 本`文-内.容.来.自：中`国^碳`排*放*交^易^网 ta np ai fan g.com 园区“零碳先锋”志愿服务队成立。 本`文-内.容.来.自：中`国^碳`排*放*交^易^网 ta np ai fan g.com 在园区，绿色文化蔚然成风。2026年6月，闵行开发区“零碳先锋”志愿服务队成立，这标志着园区的绿色行动已从企业端延伸至员工端，形成了全员参与、共建共享的零碳文化氛围。 内-容-来-自；中_国_碳_0排放￥交-易=网 t an pa i fa ng . c om 连续三年的碳年报，在闵行开发区看来，记录的不只是数据，更是一套正在成型的机制。 本`文@内/容/来/自:中-国^碳-排-放^*交*易^网-tan pai fang. com 从“国家生态工业示范园区”到“上海市零碳创建园区”，再到“国家绿色工业园区”，一项项重磅荣誉背后，是闵行开发区以“三步走”战略为顶层牵引、以碳年报常态化发布为数据底座、以“绿色共建联盟”为共治平台、以“领跑者”制度为内生激励的一整套制度体系在持续运转。 内-容-来-自；中_国_碳_0排放￥交-易=网 t an pa i fa ng . c om 这套体系推动零碳建设从“单边管理”走向园企“共建共享共治”，也为“十五五”时期的系统性、全链条 碳中和 转型夯实了机制基础。 本@文$内.容.来.自：中`国`碳`排*放^交*易^网 t a np ai fan g.c om 从“全国首创”到“常态化发布”，闵行开发区用三年时间摸清了碳家底、找准了减碳点，探索出“政府引导、企业主体、市场驱动”的协同路径，以及在“尺寸之地”上兼顾经济高产出与碳排放低增长的实践路径，为上海乃至全国落实“双碳”目标、建设美丽中国注入强劲绿色动能。（闵行开发区供图） 本*文@内-容-来-自；中_国_碳^排-放*交-易^网 t an pa i fa ng . c om"
+  },
+  {
+   "id": "a14",
+   "category": "cn-research",
+   "title": "岘港电力公司商业用电量突破70亿千瓦时——这是2026年增长的一个里程碑。",
+   "publisher": "Vietnam.vn",
+   "date": "2026-12-09 10:56",
+   "url": "https://www.vietnam.vn/zh-cn/cong-ty-dien-luc-da-nang-vuot-moc-7-ty-kwh-dien-thuong-pham-dau-an-tang-truong-trong-nam-2026",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcHF4MjNicmVuZlNQcDlITVAzYWxuV3VaWG1iZnI4dzFRd1JpY1BYTllaaDJ4OWhRZGM2OEdBQVNHVU0xMy0ycVpOak9Xb3dBVm9jZUI2Y21NVC11ZXZDcTZ2WnNjSHFycDRVVENoNWJiTlZVb2xrcEliWG9saUM1dFZaWmo1a2FuckliLTZvLVQ4M212bzNfM2xGNzlLWm1oQ24zWERSeGZnQ0Jvak9xeWNHbmF1UjBrV19ORWJROA?oc=5",
+   "enrichError": "",
+   "text": "2026年前11个月，岘港电力公司（PC Da Nang）的商业用电量超过70亿千瓦时，预计全年总用电量将达到76亿千瓦时。这一成绩标志着公司业务运营和客户服务迈上了一个新的里程碑，既体现了岘港市的社会经济发展，也肯定了岘港电力公司为满足该地区人民生产、商业和日常生活用电需求所做出的努力。 经过 50 多年的建设和发展（1976-2026 年）， 岘港 电力行业在电力业务规模、客户数量和服务质量方面发生了重大变化。 1976年商业发电量仅约2870万千瓦时，到1996年已超过3.05亿千瓦时。1997年广南省和岘港市分离后，两地电力行业继续发展，满足了日益增长的电力需求，并为两地的 社会经济 发展做出了积极贡献。 2006年，这两个地区的商业用电总量接近13亿千瓦时；2016年，接近39亿千瓦时；2021年，超过49亿千瓦时；预计到2025年将超过67亿千瓦时。 2026年是岘港电力公司合并后首次在岘港市全年开展业务活动。随着业务规模的扩大、客户群体的多元化以及电力需求的不断增长，该公司致力于实施电力业务管理的综合解决方案，提升客户服务质量，并提高业务效率。 2026 年前 11 个月，该公司商业发电总量达到 70.37 亿千瓦时，比 2025 年同期增长 14.36%，达到中央电力公司 (EVNCPC) 年度计划的 97%。 预计岘港电力公司（PC Da Nang）2026 年全年商业发电量将达到 76 亿千瓦时，比 2025 年增长近 14%，相当于新增发电量近 9.3 亿千瓦时。 图表显示了 1976 年至 2026 年商业电力生产的增长情况。 今年前 11 个月发电量突破 70 亿千瓦时大关，不仅是电力业务规模上的一个里程碑，而且在今年是岘港电力公司成立和发展 50 周年之际，也具有特殊的意义。 电力是经济的关键投入要素之一。商业电力生产的增长部分反映了经济部门和领域的发展速度，以及城市居民日益增长的电力需求。 到 2026 年 11 月，岘港电力公司的电力分配结构将继续反映岘港市的经济发展特点，包括工业建设、商业酒店餐饮、居民管理消费、 农业 和其他活动。 其中，工业和建筑业用电量为24.79亿千瓦时，占商业用电量的35.23%，比2025年同期增长7.78%。工业园区、经济特区、高新技术产业园区的发展以及企业的生产活动是影响该行业电力需求的因素。 商业、酒店和餐饮业发电量达12.31亿千瓦时，较去年同期增长19.24%，占商业总发电量的17.49%。这一结果与该市商业、服务、 旅游 、住宿和娱乐活动的蓬勃发展密切相关。 居民用电方面，商业用电量达到28.49亿千瓦时，同比增长16.69%，占商业用电量总量的40.49%。城镇化进程、新住宅区和城区的发展，以及人们对生活质量提高的需求，持续影响着居民用电需求。 农业部门和其他活动分别产生了7400万千瓦时和4.04亿千瓦时的商业电力产量，与去年同期相比分别增长了10.33%和29.24%。 图 5 显示了 2026 年前 11 个月的负荷组成部分。 值得注意的是，在 2026 年前 11 个月中，住宅消费管理集团是商业电力产量增长的最大贡献者，增长了 4.08 亿千瓦时，占整个公司总产量增长的 46.13%。 监测和分析按负荷组成部分、地理区域和客户群体划分的商业用电趋势，是岘港电力公司提高电力需求预测质量、制定贴近实际情况的业务计划以及协调实施符合城市社会经济发展方向的电力供应计划的重要基础。 为实现 2026 年的生产和业务计划目标，岘港电力公司正着力提高业务管理质量，加强对电力业务目标实施情况的监测、分析和评估。 岘港电力公司正在加强对电力计量系统的管理，检查电价的执行情况，管理电力购销合同，并提高抄表、计费和电费收取的质量。 随着商业电力生产的增长，该公司的客户群体也持续扩大。1997年，岘港和广南两省的电力客户总数略高于4.9万户，到2016年已超过66.9万户，预计到2025年底将超过88.5万户。 截至2026年11月底，岘港电力公司管理和服务着91万电力用户，比2025年底增加了2.5万用户。预计到2026年底，该公司电力用户总数将达到近91.1万。 客户群体的不断扩大对企业管理和服务质量提出了更高的要求。为此，公司持续改进运营流程，规范客户数据，加强信息技术应用，并有效利用数字化平台进行电力业务管理。 岘港电力公司始终将客户服务放在首位，积极了解客户的用电需求，并及时提供支持和解决用电过程中出现的任何问题。 对于制造企业客户，特别是大型电力用户，公司致力于协调和了解生产计划、负荷发展需求和投资项目进展；支持客户开展与电力供应相关的各项手续，为企业稳定和扩大生产经营活动创造有利条件。 2026年前11个月，该公司为35,681户客户提供了新的电力连接，其中包括6,183户非住宅用户和292户通过中压电网接入的用户。中压电力连接的平均办理时间为2天，这有助于改善电力供应，并提升城市的投资和营商环境。 通过客户服务平台和远程电表系统，客户可以主动监控用电量，查询电费信息，接收电力部门的通知，并通过 EVN 客户服务网站、EVN 客户服务应用程序、客户服务热线 1558、VNeID 等方式提出电力服务请求，而无需直接前往交易点。 此外，该公司还致力于提高接收和解决客户投诉的质量，创新沟通方式，并加强对电力定价政策以及安全、经济、高效用电的信息提供。 通过客户关怀和感谢计划以及社会福利活动，岘港电力公司不断与客户建立牢固的关系，提高服务质量，并传播专业、负责、敬业的电力行业形象。 岘港电力公司在短短 11 个月内商业用电量突破 70 亿千瓦时大关，预计到 2026 年全年将达到 76 亿千瓦时，这得益于公司全体员工齐心协力完成生产经营任务，地方政府的配合以及电力用户的支持。 岘港电力公司在历经50年建设和发展所取得的成就基础上，致力于提高商业用电销量，同时提高生产和经营效率，高效利用能源，提升客户满意度；继续与工商界和人民携手合作，为岘港市的社会经济发展做出积极贡献。"
+  },
+  {
+   "id": "a15",
+   "category": "cn-broker",
+   "title": "2026-12-09 上证早知道 （星期三）",
+   "publisher": "金股讯",
+   "date": "2026-12-09 10:51",
+   "url": "https://www.jinguxun.com/article/community/1000017226",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE82bndVeWdkWVVETzhXOFBQbWFPZ0hySnM3RDktck90bVRwX25TdWpCM09LbFRQV3A4SE5idjVuNkNfZXhWM2VpODZ0c1NxeGJiNG9EeGFxalZjbWtybElEV2hsZw?oc=5",
+   "enrichError": "HTTP Error 520: Response Reset by Origin Server",
+   "text": ""
+  },
+  {
+   "id": "a16",
+   "category": "cn-broker",
+   "title": "南向资金“缩圈”背后！股息率6.24%，港股红利低波ETF招商连续8日获资金净申购",
+   "publisher": "东方财富网",
+   "date": "2026-12-09 10:45",
+   "url": "https://finance.eastmoney.com/a/202612093950980533.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FeHNvODRPblJtbmNHMXE2Y2N1UVdFamRpbHh6bEdhRmFFTjd5SWtqazRwalBKTWxrNW5DMmFzY2E3Rmd0a0VuR2tHZk9Tb0x1VlZ0cHlpcElvYkhwTlNQX3otNS0yUQ?oc=5",
+   "enrichError": "",
+   "text": "12月以来，港股红利资产内部出现分化。截至12月8日，港股红利低波ETF招商（520550）已 连续8个交易日获资金净申购 ，区间累计净流入3936万元，份额升至13.59亿份，创 历史新高 。 中信证券 12月6日发布研报指出，2024年以来南向资金在多轮市场波动中大幅增配港股红利方向， 银行 始终是持仓主力；但当前南向资金持有 银行 板块仓位已处高位，叠加 银行 股息率相较其他行业已不具显著吸引力， 2026年8月 以来南向资金流入银行趋势明显放缓甚至阶段性流出 。 该机构表示， 2026年下半年 以来，红利板块南向资金整体转为净流出72.3亿港元，且正向机械、 电力 、 食品饮料 等细分行业扩散。 中长期看，长钱增配红利逻辑未变。根据 华泰证券 测算，保险资金 红利股 欠配规模较大，未来保险公司 红利股 仓位应提升至总投资资产的8%以上，到2028年底全行业预计仍有 约1.9万亿元的 红利股 欠配规模 。该报告认为，其配置必要性并非来自短期股息率的高低，而是来自负债端成本刚性与资产端收益率下行之间的长期结构性缺口。 展望后市， 兴业证券 观点认为，内地低利率及资产荒环境继续，内地财富向优质红利资产配置趋势方兴未艾。尤其是政策支持下，红利资产有望获得以内地保险资金为代表的配置型资金的持续流入，或可关注银行、保险、能源、 公用事业 、香港本地股、物管、 餐饮 酒店 等 行业龙头 公司机会。 资料显示，港股红利低波ETF招商（520550）跟踪恒生港股通红利低波动指数，成分股集中于 航运 、 电力 、金融 租赁 等板块。该指数在股息率因子之外增设低波动过滤条件，剔除波动较大的标的，因此在震荡行情中弹性相对有限、回撤也相对较小。票息端方面，截至12月8日，该指数 股息率为6.24% ，同日10年期国债收益率为1.55%，两者利差约4.69个百分点，且前者为后者的4.05倍，息差持续扩大，港股高股息资产配置价值凸显。"
+  },
+  {
+   "id": "a17",
+   "category": "cn-broker",
+   "title": "抗量子密码概念股活跃，电力设备板块走强，多股直线涨停",
+   "publisher": "中国基金报",
+   "date": "2026-12-09 10:28",
+   "url": "https://www.chnfund.com/article/AR0a47fa42-17e9-762e-fa23-3a256ab69562",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5OZ19ZMFlfNDFSaGd6Q2Fta1hMMF9hV1RWc2Jwei1ERWwxbFo2YnNqanVaSnVWVExmaGtmamxlQkZrM18xTnlqZy12X05wc3ZlWWNTRm9UZHV5cFRCZ21CbVV4RW50S2JZVE9kQkNYZDFTemg4VElscGtn?oc=5",
+   "enrichError": "",
+   "text": "12月9日，A股主要指数早间集体低开。截至发稿，上证指数跌0.3%，深证成指跌0.36%，创业板指跌0.46%；科创综指拉升翻红，涨1%。 科创50指数逆市走强，摩尔线程涨超10%，海光信息、盛科通信、国博电子等成份股纷纷大涨。 盘面上，机械设备、汽车、计算机、电力设备等板块走强，光刻机、白色家电、网络安全、人形机器人等概念股活跃，商贸零售、有色金属等板块回调，乳业、房地产等概念股走低。 12月9日，A股抗量子密码概念股活跃，电科网安盘初涨停，吉大正元、三未信安、国盾量子等纷纷走强。 华泰证券 研报表示，AI算法持续突破，重塑传统密码体系安全预期，叠加海外监管密集发声与头部科技企业集体提速，全球RSA体系向后量子密码（PQC）体系迁移窗口或由产业此前普遍预期的2030年—2035年大幅前置至2027年。国内量子信息标准化体系进入实质推进阶段，关键基础设施密码改造从远期技术储备转向前置落地，行业需求逻辑由单点产品替换升级为全链路基础设施重构。后量子密码产业已进入加速验证窗口期，全链路升级打开行业成长空间。后续催化因素包括国内标准正式落地、金融政务试点启动、海外头部企业迁移订单释放。 12月9日上午，A股电力设备板块大幅拉升，新能泰山、积成电子直线拉升涨停，杭州柯林、森源电气、新特电气、金盘科技、安靠智电跟涨。 数据显示，今年前10个月，我国变压器出口总值为642亿元，同比增长23%。中国电力企业联合会秘书长郝英杰介绍，我国已构建起垂直整合、高效协同的变压器产业集群，产能约占全球六成，是全球第一大变压器生产国。 《中国基金报》对本平台所刊载的原创内容享有著作权，未经授权禁止转载，否则将追究法律责任。 授权转载合作联系人：于先生（电话：0755-82468670）"
+  },
+  {
+   "id": "a18",
+   "category": "cn-official",
+   "title": "【迎峰度冬 能源保供】国家电网全力做好灾害预防和供电保障",
+   "publisher": "国有资产监督管理委员会",
+   "date": "2026-12-09 10:00",
+   "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFBhdVVaZFkzYi0wTUUyRnR3LVdXZmZDY2dpUXB5M3Vta1lUazZJOWRMS2lQZnJnUXp3NWFYSU5INDhzSDJNZ3VHZzZlM1lGell0aG4yVklpSlI5RFQ1d3NlZ3NlQU84VzNIM0UwY1lRZEpfZw?oc=5",
+   "enrichError": "",
+   "text": "文章来源：国家电网有限公司 发布时间：2026-12-09 12月5日至8日，我国北方多地出现大范围降雪降温，部分地区有同期少见的强降雪和强降雨。国家电网有限公司发布雨雪冰冻黄色预警，统筹所属单位加强与当地气象、能源等部门联系，及时发布预警信息和启动应急响应，滚动研判分析天气对电网、设备、供电、人员的影响，全力做好灾害预防和电力保供工作。 12月6日上午至7日凌晨，北京市普降暴雪，全市平均降雪量12.0毫米。国网北京电力动态调整电网运行方式，部署368支抢修队伍、83台套中低压发电车和1127辆抢修车，组织运维人员对重点变电站、配电室等加强特巡，确保电力可靠供应。 国网河南省电力公司于12月6日11时发布雨雪冰冻蓝色预警，利用河南电力气象台每日滚动发布至少2期详细预测信息，加大设备巡检和运行监控力度，强化输电线路“三跨”运维，提前在微地形、微气象等区域布置观冰哨，安排人员24小时值守、每2小时报告观冰情况，保障电网安全稳定运行。 国网山东济南供电公司员工在110千伏李家埠变电站开展雪后特巡。 12月6日至7日，山东出现大范围雨雪、大风降温天气，全省大部过程降温幅度达8至12摄氏度。国网山东电力综合运用可视化监拍、无人机巡检和护线员观冰等手段，实行24小时线路覆冰监控，重点线路监拍间隔缩短至15分钟以内；配备大载重无人机、导地线除冰机器人和机械振动除冰装置，全力保障电网安全稳定运行和电力可靠供应。 国网内蒙古东部电力有限公司加大供电设备巡检和运行监控力度，落实防雨雪冰冻、防舞动措施，强化重要输电通道安全管理；在民生保障方面强化城市基础设施和医院等重要客户的供电保障，提前在风险点安排抢修队伍，备好应急发电车、发电机等装备。 针对雨雪降温天气，国网新疆电力有限公司加密风口、山区、牧区等区域线路、变电设备的特巡特护，运用无人机、红外测温等手段排查设备缺陷隐患；备足抢修物资，安排应急队伍24小时在岗值守，动态优化电网运行方式，优先保障供热、民生及重要客户用电，全力守护电网平稳运行，保障群众采暖、生产生活用电稳定。"
+  },
+  {
+   "id": "a19",
+   "category": "cn-broker",
+   "title": "南方财经全媒体集团",
+   "publisher": "南方财经",
+   "date": "2026-12-09 09:29",
+   "url": "https://m.sfccn.com/2026/12-9/3OMDE1MjBfMjMzMTg3OA.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE42TzNhWU9tVmFqbnVOaVppMjFXWVlCOG84N3pvNVNFdWcwU1BSVUhzcGJQZ252QVlJcE1rNXhhUTZJb2prbmZ0WktBdmR5SHRMeW5STXRqazNuaTRXZGI3bl9qUC1BZw?oc=5",
+   "enrichError": "",
+   "text": "据21财经雷达统计，12月9日，共18只主动ETF披露申购赎回清单（PCF）。根据上述ETF申赎清单整理，12月8日，主动ETF十大重仓股较上期未变，贵州茅台获大额增持；增减持个股中，87只获增持、11只新进、775只遭减持。 据21财经雷达统计， 主动ETF十大重仓股名单较上期未变，贵州茅台获大额增持。持股市值前三位是贵州茅台、美的集团、招商银行，估算市值分别为5.09亿元、3.47亿元、2.81亿元。 贵州茅台是白酒行业龙头，主业为茅台酒及系列酒的生产销售。中邮证券研报指出，2026年前三季度公司营收同比增长1.96%，净利润同比下降0.25%，毛利率与归母净利率有所回落；费用端分化，税金、管理费用率下行，销售、研发、财务费用率小幅抬升。单季度看，第三季度营收同比增长3.08%、净利润同比增长3.78%，归母净利率小幅抬升0.36个百分点，毛利率下行预计与系列酒高增长有关。 据21财经雷达统计， 最新获主动ETF增持的个股共87只，包括潍柴动力、世纪华通、鼎胜新材、紫金矿业、中国船舶、银轮股份、中芯国际、中国神华、浪潮信息、帝尔激光等。 加仓力度居首的潍柴动力增持数量为98.31万股，目前共有10只主动ETF持有该股。世纪华通、鼎胜新材紧随其后，分别获增持35.21万股、34.09万股。 潍柴动力主业涵盖动力系统、商用车、智能物流等板块。国金证券研报指出，北美人工智能数据中心建设加剧电力消耗，公司发电设备收入有望加速提升；燃气轮机是北美主要发电设备，但全球头部厂商扩产较慢，订单排期已超过5年，固体氧化物燃料电池、燃气内燃机等设备凭借交期短等优势快速承接外溢需求。 新进个股共11只，包括滨江集团、盐田港、汉朔科技、三安光电、威腾电气、明阳智能、美利信、晶晨股份、淳中科技、江海股份等。 买入数量最高的是滨江集团，买入179.40万股。 滨江集团是深耕杭州的房地产企业。招商证券研报指出，2026年前三季度公司实现归母净利润19亿元，同比下降20.5%，主要受结转规模同比下降影响；销售目标完成率超时间进度，投资端拿地力度高于年初经营计划，9月末于上海参股获取2宗地块，重返上海市场。 据21财经雷达统计， 本期遭主动ETF减持的个股共775只，包括海油发展、京东方A、中国中冶、中国石化、分众传媒、指南针、华峰化学、广信股份、国投资本、唐山港等。 减仓力度居首的海油发展遭减持131.63万股。 海油发展是聚焦于油气生产环节的综合服务商。广发证券研报指出，公司是优质的红利资产，供需格局塑造利润表和现金流；海油体系油服公司侧重点不同，公司将资源集中于油气生产环节的服务业务。 本内容基于交易所ETF申购赎回清单整理，ETF申购赎回清单股票数量换算成ETF持股数量存在一定误差，持股数量以基金定期报告为准。 声明：文章内容仅供参考，不构成投资建议。投资者据此操作，风险自担。"
+  },
+  {
+   "id": "a20",
+   "category": "cn-official",
+   "title": "山西新型能源体系建设“十五五”规划：推动氢氨醇全产业链发展，有序发展可再生能源制氢",
+   "publisher": "国际氢能网",
+   "date": "2026-12-09 09:11",
+   "url": "https://h2.in-en.com/html/h2-2447692.shtml",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBXVjlfcEdhcUJ6ZzNyU0VsYVNpNjZ1OFZ1al9pMnBTMUttSkRQMUM5Tm1PaS1SdDVPRUNBZ1FBYWZIZDR4ZUJMMm5CU29fTkN1S1gycQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a21",
+   "category": "cn-broker",
+   "title": "华泰证券：服务器订单仍强，国产训练与推理加快验证",
+   "publisher": "Sohu",
+   "date": "2026-12-09 09:11",
+   "url": "https://m.sohu.com/a/1112231812_121157270?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONEhGS2tUeGRyRWNXSU9XblM1eFJTdWxDRkZ5d3RIQmVQR2tQN2xaQlhvTm41eUhma0F2ZG1JSldrRXdwSjJCSE5ZZnhyYTNLSFVRN3ZKaXVIckstVVZKcmRMZXhsZTM0TkYxd0Vlbzg4QTVzRTVVN2RxalV1cW1xQjNWWHA1UC1udjJtLQ?oc=5",
+   "enrichError": "",
+   "text": "12月9日，华泰证券最新研报指出，AI服务器需求继续向收入与现金流传导，订单质量与交付条件仍需同步关注。戴尔FY27Q3收入549亿美元，同比增长103%；AI优化服务器收入同比增长291%，新增订单602亿美元、积压订单1323亿美元，并将全年AI服务器收入指引由740亿美元上调至780亿美元。当季经营现金流45亿美元，公司强调订单审核覆盖客户资质及资金、土地和电力条件。积压订单支撑后续增长，整机架交付能力则有助于缩短收入兑现周期。 美国AI出口监管约束持续，国产算力验证覆盖训练与线上推理。BIS于12月1日更新远程算力访问规则问答，许可执行仍影响境外供给。国内方面，中国电信开源的Xing4.1-Preview采用8192张昇腾910C及MindSpore框架训练，总参数2850亿；DeepSeek公开适配昇腾950的生产推理核心代码，已承载部分线上流量。国产算力训练与推理验证案例增加，竞争由单卡性能延伸至集群利用率、稳定性与单位任务成本。"
+  },
+  {
+   "id": "a22",
+   "category": "intl-org",
+   "title": "Electrification and Renewables Advance but Not Fast Enough: Key Findings from the IEA's World Energy Outlook 2026 | Column | Renewable Energy Institute",
+   "publisher": "自然エネルギー財団",
+   "date": "2026-12-09 09:00",
+   "url": "https://www.renewable-ei.org/en/activities/column/REupdate/20261209.php",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5iTEVDZlp4aVlaSDVYZ2xlejNEaTlVZWR1OGI4cHBXTWhPUEJFV1pGYkN3WGpQa0RJcUk2d1BsRlRFMEJSYWhkd3VIS0hqQjJpLWtuWGhVVEthc3Jyb0c1ZzJUUkxQZE9LMGtWNFJlVzRSbjd2bFM0SGRXUQ?oc=5",
+   "enrichError": "",
+   "text": "In its latest World Energy Outlook (WEO), published in November 2026, the International Energy Agency (IEA) highlights how disruptions to energy flows through the Strait of Hormuz have triggered the largest energy supply shock in history, exposing the vulnerability of oil- and gas-importing countries such as Japan. Energy security and economic considerations are increasingly reinforcing the global energy transition. Under the Current Policies Scenario (CPS), reflecting existing policies, and the Stated Policies Scenario (STEPS), also incorporating concrete policy proposals and taking a more dynamic view of technology and market developments, electricity is projected to account for 28–29% of global final energy consumption and renewables for 47–50% of global electricity generation by 2035. These developments reduce dependence on imported fossil fuels but also reshape energy security challenges. Despite this progress, neither scenario achieves net-zero carbon dioxide emissions by 2050, with projected global warming of 2.9°C in the CPS and 2.5°C in the STEPS by 2100 relative to pre-industrial levels, well above the temperature goals of the Paris Agreement. This underscores the urgent need to accelerate electrification and renewable power deployment further over the coming decade. In both the CPS and STEPS, global electricity demand is projected to increase by 10,500–10,600 TWh between 2025 and 2035, with the share of electricity in total final energy consumption rising from 23% to 28–29%. Most of this additional demand is expected to come from industry, appliances and space cooling in buildings, followed by electric vehicles (EVs) and data centers. For comparison, the global electrification rate reaches 35% by 2035 in the Net Zero Emissions by 2050 (NZE) Scenario. The momentum behind electrification is being reinforced by energy security concerns. The IEA highlights that in response to the 2026 energy crisis, 25 countries have announced new electrification-related policies since February 2026. Notable examples include France’s electrification plan (April 2026), Canada’s National Strategy for an Electrified Economy (May 2026), and the European Commission’s Electrification Action Plan (July 2026). Improving technology economics are also driving electrification. The IEA notes that government support per electric car has steadily declined over the past decade despite increasing sales, reflecting structural cost reductions in most regions. The energy security benefits of transport electrification are already tangible: China’s EV fleet alone is estimated to have avoided the consumption of around 1.5 million barrels of oil per day in 2026. Renewables strengthen energy security by reducing dependence on imported fossil fuels and exposure to international fuel price volatility. The cost competitiveness of solar photovoltaic (PV) and wind power and relatively short development lead times for renewable power projects (1–5 years) make renewables particularly attractive as countries seek affordable and timely responses to the energy crisis. In both the CPS and STEPS, the share of renewables in global electricity generation is projected to increase from 33% in 2025 to 47–50% by 2035 [Figure 1]. Solar PV accounts for the largest increase in electricity generation, followed by wind power. Coal-fired electricity generation decreases in both scenarios, while gas-fired generation continues to grow. By comparison, in the NZE Scenario, renewables account for 75% of global electricity generation in 2035. Figure 1: Global Electricity Generation Mix, 2025 (Historical) and 2035 (Projected) The expansion of solar PV is supported by abundant manufacturing capacity and low equipment costs. Global annual solar PV module manufacturing capacity is currently approximately twice the volume deployed in 2025 (around 635 GW). Against the backdrop of an energy crisis particularly affecting fuel-importing developing economies, the IEA highlights strong year-on-year growth in the value of solar PV imports from China into Africa and Southeast Asia between March and June 2026. The energy crisis is also reinforcing interest in nuclear power. As of mid-2026, nearly 90 GW of nuclear power capacity was under construction worldwide, the highest level in more than 35 years. In both the CPS and STEPS, China alone accounts for around 45% of the projected increase in global nuclear power generation between 2025 and 2035, with India and the United States also making significant contributions. However, the share of nuclear power in global electricity generation is projected to increase only modestly, from 8.8% in 2025 to 9.4% in the CPS, 9.6% in the STEPS, and 11.1% in the NZE Scenario by 2035. While electrification and the expansion of renewables reduce dependence on internationally traded fossil fuels, they also reshape energy security challenges. The IEA highlights the growing importance of power system adequacy and flexibility, electricity grids, critical mineral supply chains, and energy infrastructure resilience. Ensuring power system adequacy and flexibility will become increasingly important as electricity demand grows and wind and solar account for a larger share of generation. In both the CPS and STEPS, peak electricity demand across the world’s power systems is projected to increase by around 40% by 2035, from 4,700 GW in 2025. Maintaining sufficient resources during periods of high demand and low wind and solar output will be essential. Meanwhile, the need to adjust electricity supply and demand from hour to hour is projected to more than double globally by 2035. Batteries are projected to provide around 30% of these power adjustments in the CPS and 40% in the STEPS, with demand response providing approximately 20% in both scenarios. Electricity grid development must also keep pace with electrification and renewable power deployment. However, major transmission projects can require 5–15 years for planning, permitting, and constru"
+  },
+  {
+   "id": "a23",
+   "category": "intl-org",
+   "title": "EIA sees global oil stocks rising, lowers forecast for 2027 U.S. retail gasoline prices",
+   "publisher": "Seeking Alpha",
+   "date": "2026-12-09 08:57",
+   "url": "https://seekingalpha.com/news/4680581-eia-sees-global-oil-stocks-rising-lowers-forecast-for-2027-u-s-retail-gasoline-prices",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWGFpdVdRNzlQdG1ucDFROEVPbFhIbFd0XzlON09FRWF2M3o5T0JEZ1ZiNHdoVU9zeHJWb0lic2dNdW1oNUUxS3h4VF8wSHhnYThrMHJWdVUxdjY2OW90R3kxZndwcHBMazJKaEh6MG9vRXRrckNuX3BZa0d3R0h2QURFaVp2VUVVLVZFblMwN3c1cjNaanM5X0htOHhIWjA3RGhGRnBzWUV3UkpTX0lLLVlIZ1ctNGNhczhfRTVJM0Q?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a24",
+   "category": "cn-research",
+   "title": "追风逐绿赋新能——国网永州供电公司服务全省首个绿电直连项目推进算电协同发展速写",
+   "publisher": "华声在线",
+   "date": "2026-12-09 08:50",
+   "url": "https://hunan.voc.com.cn/news/202612/34465733.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBPMURHMkhzWS03Q3RzOUR2QXpBNUJ6Y2VoRWsxRDB0ZG1CSUJoVlFMTXlBci1TOGRyckI3TEFROG5PZE4wWHBrbHlLS0Qycjk5bk8zUTZWSGp4c0xKa0hB?oc=5",
+   "enrichError": "",
+   "text": "初冬时节，在永州市道县的群山之间，风机叶片随风转动。山下，湖南紫金锂业生产厂区内，生产线轰鸣不息，国网永州供电公司运维人员对厂区高低压配电设备逐台巡检，为这条百亿元级锂电生产线筑牢供电防线。厂区外，一条17公里的110千伏专用输电线路，正在加紧铺展。作为全省首个落地的绿电直连项目，这条专线，是绿电就近消纳、直达厂区的快速通道，也是新型电网全程托举、拥抱绿色转型的创新实践。 立足湘南“风光”富集的资源禀赋，国网永州供电公司对标全省能源转型布局，以新型电力系统建设为抓手，率先探索绿电直连改革试点，纵深推进算电协同融合发展，把电网保障贯穿产业培育全链条，推动绿色资源优势持续转化为新质生产力竞争优势，为全省新能源消纳、产业低碳升级提供可复制、可推广的“永州样板”。 湖南紫金锂业500万吨采选冶一体化项目是湖南省重点产业项目，总投资超百亿元，生产线用电负荷大、连续生产要求高，产品出口面临欧盟碳关税、碳足迹溯源等刚性约束。此前企业全部从公共电网购电，绿电溯源认证难以满足外贸标准，市场拓展受到制约。产业痛点，就是电力服务的攻坚方向。 在湖南推动工商业电价普惠下降、优化营商环境的整体布局下，国网永州供电公司主动对接重点产业需求，依托新型电网灵活配置、精准调控的技术优势，探索绿电直连新模式。风电等新能源电源不经公共电网中转，通过专用线路点对点直供用户，实现绿电全流程可追溯、可认证，又实现新能源电量就地消纳利用。 绿电直连属于电力改革新业态，接入校核、安全管控、计量边界，没有成熟经验参照，项目推进初期面临多重技术难题。国网永州供电公司组建专项工作专班，落实“本位、高位、换位”服务理念。发展部新能源管理专责张平天牵头对接项目申报、方案审查，全程跟进试点项目。针对风电出力随机性、波动性带来的电网安全风险，专班联合企业技术团队反复开展负荷曲线模拟、系统稳定校核，最终确定“风电+储能”协同调节方案，配套加装动态稳定监测装置，在守住大电网安全底线前提下，厘清直供计量边界。 道县供电公司落实“说到做到、服务周到、随叫随到”服务机制，项目前期一周内完成双回路供电方案批复，安排技术人员驻场指导，助力企业提前1个月实现项目前期送电投产。 紫金锂业绿电直连项目总投资3.29亿元，装机容量50兆瓦，计划安装7台风力发电机组，配套建设储能设施与专用直连输电线路，将风电场绿色电力直接接入企业专属变电站，预计2027年12月建成投产。项目建成后，年发电量可达8600万千瓦时，直供电量占企业总用电量三成以上。投运后，企业每年节约用电成本约400万元，综合用电成本下降10%，出口产品碳关税负担降低约30%，绿电全流程可追溯、可认证。电碳协同的价值，在欧盟碳边境调节机制（CBAM）进入实质性征收阶段后更加凸显，依托国网湖南经研院分时分区电碳因子，对下网电量形成了边界清晰、可追溯、可认证的碳排放核算，相比全国电碳因子计算模式减少碳排放量50%，让永州电力的绿色溢价真正转化为国际市场竞争力。 目前，该项目已完成电网接入系统方案批复，进入建设实施阶段。另外湖南紫金锂多新材料、中泰科技两个绿电直连项目同步获得省发改委立项，“试点先行、梯队推进”格局已初步形成。国网永州供电公司同步梳理形成标准化流程，编制新业态服务工作手册，把试点经验固化为制度规范，支撑全省绿电直连规模化推开。 绿电直连不是脱离公共电网独立运行，恰恰依靠电网的安全调控、计量监测、应急保障能力，才能让间歇式新能源稳定直达负荷端。在试点破题的同时，国网永州供电公司持续强化前瞻研究，同步布局车网互动、新能源消纳等创新场景，为各类新能源新业态落地筑牢底层支撑。 国网永州经济技术研究所综合室主管贾菲长期扎根新能源研究一线，全程深度参与绿电直连方案论证。她牵头开展多维度经济性测算、边界条件比对，梳理项目风险清单，形成成套研究成果，为省内各地同类项目提供技术参照。她同步提炼江华全时全域全绿电运行示范区建设经验，受邀参与国网内部刊物编审，持续向外输出永州电力改革实践经验。 跳出单一项目，公司把创新视野延伸到配网保供、源网荷储协同等更广领域。针对台区短时重过载、高峰保供压力大的现实难题，贾菲、张平天协同推进车网互动V2G试点，创新构建“电网投入、车主响应、按效付费”的商业模式，破解以往推广中车主参与意愿低、设备价值难以释放的堵点。2026年春节保供期间，试点选取6个高风险台区开展实战验证，引导电动汽车在用电高峰有序反向送电，依靠柔性资源实现削峰填谷，试点台区未出现重过载情况，这条实践路径得到省公司肯定。 新能源装机快速增长，接网服务、公平开放监管压力同步上升。公司严格落实能源监管整改要求，倒排工期、专人督办，集中开展新能源项目接网协议补签、资料复核归档，累计完成105个项目资料闭环，整改质量和进度位居全省前列。在电网规划层面，坚持风光储一体化统筹，科学排布新能源并网时序、配套储能规模、送出线路通道，动态优化调度策略，持续提升区域新能源消纳空间，减少弃风弃光，同步提高新能源场站整体效益。 技术攻关、场景试点、规范管理一体推进，永州电网接纳、调节、监测新能源的能力稳步抬升。目前，永州市电源总装机1224万千瓦，风光新能源装机768万千瓦，储能83.06万千瓦，全省近三分之一的风光电资源集中在永州，为算电协同、产业绿色转型打下坚实硬件基础。 算电协同纳入国家新基建工程，也是湖南省“十五五”规划明确的重点方向。永州毗邻粤港澳大湾区，具备低时延传输、大规模绿电供给叠加优势，是承接湾区推理、渲染、AI 短剧等算力外溢业务的重要节点。国网永州供电公司主动对接算力产业布局，把绿电直连模式延伸至算力场景，支撑全省绿能智算先行区建设。 永州现已建成T3+标准潇湘算力中心，落地全省首个国产千卡智算集群，粤港澳大湾区（永州）推理智算中心、国产万卡集群正在加快建设。算力产业属于高载能行业，稳定、低价、可溯源的绿电，是产业竞争力核心要素。依托绿电资源，永州算力综合用电成本控制在0.45至0.5元每度，较常规工业电价明显下降。 围绕算力项目用电需求，国网永州供电公司提前介入规划，同步推进电网配套，优先支持算力设施申报绿电直连。公司配合当地政府，推动康都算力中心、潇湘算力中心绿电直连项目申报纳入全省新开工项目清单，拓展绿电直连在算力、人工智能领域的应用场景。依托400G超高速干线布局，永州实现大湾区5毫秒、东盟15毫秒低时延传输。 产业生态同步培育，永州在全省率先出台OPC开源社区扶持政策，为AI创业团队提供算力补贴、办公场地。OPC社区入驻经营主体年内有望突破200家。算力入股、基金直投等培育模式落地，吸引一批AIGC、具身智能企业集聚。供电部门持续跟进算力集群、芯片制造、机器人配套项目用电需求，“一项目一方案”保障供电可靠性与绿色用电认证。 面向“十五五”，永州规划新能源装机突破1200万千瓦、调节储能达到380万千瓦，持续为算力集群提供稳定零碳电力。国网永州供电公司将持续完善绿电直连全流程管控，配合推进算力互联互通节点申报、省际算力错峰调度，做强“以电强算、以算促电”的良性循环，助力永州打造对接粤港澳大湾区的绿能智算先行区，为湖南培育新质生产力、推进能源绿色低碳转型贡献电力力量。"
+  },
+  {
+   "id": "a25",
+   "category": "cn-media",
+   "title": "人民日报图文数据库（1946-2026）",
+   "publisher": "人民日报",
+   "date": "2026-12-09 08:44",
+   "url": "https://paper.people.com.cn/rmrb/pc/layout/202612/09/node_05.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1LdnZtZUNHLU5sdC00X3JUTTdzVGRfSVlLLWJMMndZMWFmLWxRT0IyZFJlcy1FOU9STERMOFZ2LThYd1hJdlBVNjdnQXdvOG9idHo3QUZEelgwNFlUb1hNZm41dVFaRlhnQkM5NHhaM0o1TmM?oc=5",
+   "enrichError": "",
+   "text": "《人民日报》（电子版）的一切内容(包括但不限于文字、图片、PDF、图表、标志、标识、商标、版面设计、专栏目录与名称、内容分类标准以及为读者提供的任何信息)仅供人民网读者阅读、学习研究使用，未经人民网股份有限公司及/或相关权利人书面授权，任何单位及个人不得将《人民日报》（电子版）所登载、发布的内容用于商业性目的，包括但不限于转载、复制、发行、制作光盘、数据库、触摸展示等行为方式，或将之在非本站所属的服务器上作镜像。否则，人民网股份有限公司将采取包括但不限于网上公示、向有关部门举报、诉讼等一切合法手段，追究侵权者的法律责任。"
+  },
+  {
+   "id": "a26",
+   "category": "cn-media",
+   "title": "把握好电力市场化改革的节奏（微观）",
+   "publisher": "人民日报",
+   "date": "2026-12-09 08:42",
+   "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195500.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaGdJYTVwS0ZZSng4SDE5RHlURlljb21fVDVfQlBYQ0xPcmJwUmdmOUx5NjNjNjhBV2xIZ0w5amxCZFFGY21MZTlVRUJOX0FSRDB6aEh2SkdmQl9SeExQMVFQYklTV0tpNVBSR010QzJvUjQtS01CT0lyam82cTNQYQ?oc=5",
+   "enrichError": "",
+   "text": "不久前，南方区域电力市场正式运行，这是国内第一个区域一体化电力市场。 或许有人会问，南方五省区本就归南方电网统一调度，现在正式运行的区域一体化电力市场，差别在哪儿？ 过去，省与省之间的电力互济，长期依赖“一线一议”“一事一议”的政府间协议和应急调度。如今，供需和价格成为引导电力流向的重要信号。超过29万家经营主体、全电源类型同台竞价，基于统一的规则，在更大范围内寻找最优资源配置。今年1至9月，南方区域电力市场交易累计电量近9000亿千瓦时，占全网售电量比例超七成。 从模拟试运行到正式落地，南方区域电力市场的十年探路，为全国统一电力市场建设提供了一份“在奔跑中调整呼吸、转换跑道”的经验样本。 电网的特殊性在于，千家万户的灯火和大厂小店的生产线，都系在这张网上。电网运行要求瞬时平衡，断不得、乱不得。这意味着，改革不能简单用市场价格取代统筹调度，而要在做好电力安全保供的基础上，用好价格这盏信号灯，逐步突破市场壁垒。 电力市场化改革牵一发而动全身，需要合理把握节奏，先装好安全阀，再一点点放开市场化空间。不急于求成，不指望一步到位，保持小步快跑，反而能避免反复。 南方区域电力市场就是这么探索过来的。从模拟试运、调电试运，到周结算、连续结算，每推进一步，先把风险摸清楚，再把配套补上；经营主体、交易品种、结算周期，一步一个脚印往外扩……筑牢安全防护屏障，合理腾出市场化空间，让每个环节的风险都处于可控范围内，改革才能蹄疾步稳。 电力市场化改革，仅凭一个“稳”字不足以打开局面，还需要挖好新规则、新机制的“沟渠”，不断扩容“引水”。持续推动增量突破，带动存量调整，才能有序转换跑道。 南方五省区电源负荷逆向分布，广东负荷集中，广西、云南、贵州清洁能源富集，彼此存在诉求与利益的差异，也有天然的互补空间，恰恰需要一套统一的市场规则来弥合分歧、促成互惠。 比如，电力跨区跨省余缺互济，就需要把“各算各的账”变成“共算一笔账”，以降低交易的制度成本。统一政策框架、交易规则、出清标准等，既能更好发挥市场配置资源的作用，也有助于挖掘区域能源潜力，提升保供水平。 跑道想要换得顺，入口就得先打通。一方面，要为市场化交易提供更多制度接口，推动跨电网经营区常态化交易、中长期交易按自然日连续开市，让价格信号在更大范围内引导供需。另一方面，要逐步收缩省间利益平衡调节机制的适用，减少行政性利益调节对市场出清的影响。 这个过程，是不断校准价格机制、优化市场功能的过程。边界一点点拓宽，大大小小的经营主体，就能跟着统一大市场的建设节奏一起成长。 统一大市场建设，并不是简单地把分割的市场合并在一起。它真正要做的，是用规则打通堵点，用底线筑牢安全，以市场化交易促进资源要素跨区域有序流动、高效配置。统筹新旧转换，做好衔接保障，让市场活力在安全边界内迸发，让改革的破与立像齿轮一样咬合着向前走，定能更好保障生产生活需要，让电力发挥更大的效益。"
+  },
+  {
+   "id": "a27",
+   "category": "cn-media",
+   "title": "从“两个时间”看开放中国吸引力（评论员观察）",
+   "publisher": "人民日报",
+   "date": "2026-12-09 08:42",
+   "url": "https://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195495.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMjJXZkhfOG1fWFVOaEpxYU1jblZnLWtuNVlRYVJxRDdaOFE2T2JPS0wzQm1QSzhCVnFPQkl0WVpRMTl0OHBSbEFQYWlnMDYySjhna01yd2hCdGpPNWZISk9vc0d6Yk1mN3EwUnRiZWUwN3RZaFdDY0Q5LWE1R29UOQ?oc=5",
+   "enrichError": "",
+   "text": "黄浦江畔，超300家世界500强和行业龙头企业，相约“进博时间”，全球首发、亚洲首展、中国首秀的代表性展品数量创历史新高。“超级买家”释放超强磁吸力。 南海之滨，相会“APEC（亚太经合组织）时间”，来自21个APEC经济体和英国、法国、德国、瑞士等13个域外经济体的2000余位政商界代表出席APEC工商领导人峰会。中国方案，备受称道。 采访时，笔者发现不少企业忙着“赶场”，进博会展完，下一站赶赴深圳。行程满满当当，只因机会难得。 来自巴布亚新几内亚的豌豆蛋白等特色产品，不是传统意义上的大品牌。如何跨越几千公里走向中国货架？当地农户、企业负责原料种植和初级加工，新加坡承担亚太国际物流中转，澳大利亚提供区域质检仓储配套，中国则是终端消费市场。产品展销背后，是一条跨越APEC多个经济体的合作链。 今年，《出口中国能力发展报告》首次发布，为各国所优更好对接中国所需提供指南。搭平台、畅机制、促对接，开放合作的蓝图变成看得见、摸得着的实景，路越走越宽。 国际汽车零部件企业安波福，2024年第一次走进进博会。两年后的展台上，除了自己的产品，还有两台合作伙伴的机器人。扎根中国本土的安波福智能化工厂供应关键零部件，中国企业提供具身机器人，合作开展技术验证与方案优化，彼此携手成长、相互反哺。 技术共创、成果共享，今天中国的开放，不仅是市场的开放，更是创新生态的开放。越来越多外国企业深度融入中国创新链、产业链，实现从首发、首展到首产、首创的跃迁。 由此看，开放中国的吸引力，不仅在于机遇的持续供给，也在于政策的不断完善。 有外国行业协会负责人表示，APEC搭框架、搭舞台，让成员之间的贸易得以发生；而进博会则更多是人与人、企业与企业在面对面的接触中创造机会。 为“最不发达国家”扩容免费展位，与15个APEC经济体签署自贸协定……从商品和要素的流动型开放，到规则、标准等制度型开放，坚持互联互通、普惠包容，越办越好的进博会，时隔12年的APEC“中国年”，成为开放中国的新刻度。 人形机器人加速进化，低碳技术形成领先优势……今天的中国，创新创造活跃，不仅是“超级买家”，也是创新策源地。各国企业都能在这里快捷找到从研发、试制到量产的全流程合作伙伴，在这里经受最真实、最高效的市场检验。广大创新主体在同台竞技、同题共答中碰撞出更多火花，又拓展出新的机遇。 习近平总书记强调：“与中国同行就是与机遇同行，相信中国就是相信明天，投资中国就是投资未来。”今天的“中国机遇2.0”，是开放红利叠加市场红利、创新红利的世界新机遇，也是持续向新向优向好的发展复利。 与中国市场双向奔赴、与中国制造共同成长、与中国创新相互赋能，这是正在发生的历史，加速奔向现代化的中国将继续成为各国企业的必选、优选。你中有我、我中有你的经济格局，在一个个订单、一次次合作中不断强化。在开放中相互成就、在合作中共同发展，“中国时间”也是“世界时刻”。 “孤举者难起，众行者易趋。”以开放纾发展之困、汇合作之力、聚创新之势、谋共享之福，高质量发展、高水平开放的中国，必将带给世界更大机遇。"
+  },
+  {
+   "id": "a28",
+   "category": "cn-media",
+   "title": "文博展陈切莫“以假混真”（纵横）",
+   "publisher": "人民日报",
+   "date": "2026-12-09 08:42",
+   "url": "http://paper.people.com.cn/rmrb/pc/content/202612/09/content_30195499.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kbDV4TDlRX0lJQ1RZZHN0bDhkWk95Z0FyZ2VLWWQ1M0hXNk43U3JRT0hQdUVDNVMwRExhV0NQbWZUazhPekRxUTlhX0F3MVRqdFlwNFBFSEstbFhNTU9qTEVqaWxIY1dtdVFsNlYzSUJuRXFaUG9nVUlZT0ZxaHM?oc=5",
+   "enrichError": "",
+   "text": "前不久，有网友发现，在辽宁某博物馆举办的民俗展展厅内，一件标注为清朝的“双喜蜡烛”颜色鲜亮，疑为现代工艺品。此后，该博物馆工作人员表示，“已经更换成真的了”。 按照《博物馆条例》，展品以原件为主，使用复制品、仿制品应当明示。该博物馆将现代仿品不加说明直接标注成清代文物，属于“以假混真”。这忽视了观众知情权，也在一定程度上有损博物馆公信力。 当然，由于原件保存条件苛刻，使用复制品辅助场景叙事，本是合理的展陈手段。但是“可以用仿品”不等于“把仿品当真品”。复制品有复制品的价值，它可以用来还原生活场景、弥补文物缺失，但其价值是建立在如实告知之上的，一旦抹去标注、混淆身份，科普就可能变成误导，场景复原就可能滑向虚假陈设。 近些年，类似的展品争议并不鲜见。陕西一博物馆曾被曝出陈列的编钟为树脂仿制品，没有清晰标识，馆方事后承认展陈调整疏漏、仿制品标注不规范，随即换回原件并全面排查标牌。湖北一博物馆也曾遭遇展品断代、钱币真伪争议，网友质疑部分展品定名、年代标注混乱，后来馆方下架争议展品、启动专家核查。 类似争议事件出现的原因，往往不是刻意造假牟利，而是展陈流程松散、审核把关虚化，将展示仿制品、复原道具当成“凑展品”的权宜之计，把标注规范当成可有可无的小事。更重要的是，每一次展品的入库、审核、布展，都应有一套严谨、规范、可追溯的流程，而对于复制品、仿制品的展示，则必须明确标识，不能与原件混为一谈。 博物馆是连接过去与未来的桥梁，是传承文明的重要载体。唯有以敬畏之心对待每一件展品，以严谨态度对待每一次展陈，才能赢得观众的信任与尊重。"
+  },
+  {
+   "id": "a29",
+   "category": "cn-broker",
+   "title": "中信建投：持续看好国产大模型与国产算力产业链",
+   "publisher": "大河财立方",
+   "date": "2026-12-09 08:28",
+   "url": "https://www.dahecube.com/live/906098.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBlTUZfWFJKSXF1dDE4VHFxelYybGdtLU1VcmhHdUxMa0N2WElGRFNMVnJYd25Gd0JlU1RuZlBnMXV6ME11UEFXRGFKX0lyRzYzdC1F?oc=5",
+   "enrichError": "",
+   "text": "中信建投研报表示，12月1日，DeepSeek开源DeepInfer昇腾推理代码。昇腾950DT已承接V4.1 Flash大规模线上流量，在平均输入9.8万Token、缓存命中率97.2%时，首个Token输出时延中位数为277毫秒。12月3日，MiniMax发布M4，总参数达2.74万亿，支持百万Token上下文，已适配昇腾950DT和真武M890超节点。Marvell、Credo季度营收分别为31.55亿和5.40亿美元，同比分别增长52%和101.5%，均创历史新高。长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。 12月1日，上汽通用五菱与宁德时代、时代电服签署全面换电战略合作协议。三方将围绕换电车型开发、换电网络建设、用户服务保障开展合作，共建百万辆级全民换电生态，为民 中信建投：稳市政策提振市场信心 布局跨年结构性机会 中信建投：AI科研取得突破 办公Agent需求增长 11月24日，中信建投证券研报称，AI能力向科研与实际工作持续拓展，继续看好模型领先、拥有应用入口的头部平台。Claude辅助数学家证明黎曼猜想，获Lean与M 12月8日午后，算力芯片概念震荡走强，摩尔线程、旋极信息涨超10%，云天励飞、海光信息、大胜达、艾布鲁等跟涨。消息面上，财联社记者从接近海光信息人士处获悉，海光 11月27日，中信建投研报称，船舶行业正处于十年维度的上行景气周期，存量运力迭代更新、环保政策趋严叠加吨海里运距拉长，为行业需求侧核心支撑逻辑。受到外部事件影响 11月24日，东风风行与京东汽车在北京举行战略合作签约仪式。双方正式确立全面战略合作伙伴关系，将围绕汽车数字化营销、供应链协同、用户服务体验三大方向开展深度合作 一条“空中丝路”：从枢纽策源，到产业高地 | 财观航空港⑪ 2026-12-08 16:34:23 联合资信李云：多层次REITs工具已就位，底层资产是产品成败关键 2026-12-08 21:54:46 大河财立方是河南日报社旗下智慧财经全媒体平台，于2017年12月16日上线，以“财媒+金融”为战略指引，以“链接世界 赋能中原”为愿景，全力打造具有全国影响力的新型财经媒体，努力构建国内财媒界领先的金融服务链接商。 友情链接： 河南日报网 | 大河网 | 大河报网 | 河南一百度 | 期货日报网 | 新浪财经 | 立方招采通 违法和不良信息举报电话：0371-67125858 举报邮箱： jubao@dahecube.com 互联网违法和不良信息举报"
+  },
+  {
+   "id": "a30",
+   "category": "cn-broker",
+   "title": "券商晨会观点速递",
+   "publisher": "第一财经",
+   "date": "2026-12-09 08:28",
+   "url": "https://m.yicai.com/news/103473997.html",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA0OC1Uc1MzT0hTcy1WN3JtSHNXY2RPWkV1T1JwQUlWcDYtdGstWUJMZnlKZXdDUm1OS2lkaHl5RTNiWlY4c2l4RHdiWFhFQmpl?oc=5",
+   "enrichError": "",
+   "text": "①华泰证券：后量子密码产业已进入加速验证窗口期，全链路升级打开行业成长空间 华泰证券研报表示，AI算法持续突破，重塑传统密码体系安全预期，叠加海外监管密集发声与头部科技企业集体提速，全球RSA体系向后量子密码（PQC）体系迁移窗口或由产业此前普遍预期的2030-2035年大幅前置至2027年。国内量子信息标准化体系进入实质推进阶段，关键基础设施密码改造从远期技术储备转向前置落地，行业需求逻辑由单点产品替换升级为全链路基础设施重构。后量子密码产业已进入加速验证窗口期，全链路升级打开行业成长空间。后续催化包括国内标准正式落地、金融政务试点启动、海外头部企业迁移订单释放。 ②中信建投：持续看好国产大模型与国产算力产业链 中信建投研报表示，12月1日，DeepSeek开源DeepInfer昇腾推理代码。昇腾950DT已承接V4.1 Flash大规模线上流量，在平均输入9.8万Token、缓存命中率97.2%时，首个Token输出时延中位数为277毫秒。12月3日，MiniMax发布M4，总参数达2.74万亿，支持百万Token上下文，已适配昇腾950DT和真武M890超节点。Marvell、Credo季度营收分别为31.55亿和5.40亿美元，同比分别增长52%和101.5%，均创历史新高。长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。 ③中信证券：预计零碳园区将大规模落地绿电直连项目，撬动近万亿设备投资 中信证券研报表示，绿电直连已成为零碳园区的“必选项”。预计零碳园区将大规模落地直连项目，其中设备端订单具备高确定性，但工程端与运营端订单受项目主导方影响较为分散。测算“十五五”期间风光储与输变电设备共计新增投资规模接近1万亿元，其中风光设备占比约73%，但或难以形成行业系统性重估。适配园区用电需求的构网型储能设备预计新增装机55GW /220GWh，占“十五五”全国新型储能新增装机量超30%，具备高Beta。建议优先关注具备构网型技术储备与园区项目落地经验的储能设备龙头。"
+  },
+  {
+   "id": "a31",
+   "category": "cn-broker",
+   "title": "中信证券：预计零碳园区将大规模落地绿电直连项目 撬动近万亿设备投资",
+   "publisher": "凤凰网财经",
+   "date": "2026-12-09 08:16",
+   "url": "https://finance.ifeng.com/c/8yhxkplyo3R",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBJN1pIN0doY1VRLUpOV0xFeFpYWmJQcW1XZHhPNVRiR1JWQzEwV2RnbXRfdFI2RW5CelhNYWRSRzY1UkZJSXpVS3R5R0xxc1ND?oc=5",
+   "enrichError": "",
+   "text": "人民财讯12月9日电，中信证券研报指出，绿电直连已成为零碳园区的“必选项”。项目模型显示绿电直连可为零碳园区节省电费近25%，园区自建直连项目税前IRR可达15%。预计零碳园区将大规模落地直连项目，其中设备端订单具备高确定性，但工程端与运营端订单受项目主导方影响较为分散。研报测算“十五五”时期风光储与输变电设备共计新增投资规模接近1万亿元，其中风光设备占比约73%，但或难以形成行业系统性重估。适配园区用电需求的构网型储能设备预计新增装机55GW /220GWh，占“十五五”全国新型储能新增装机量超30%，具备高Beta。建议优先关注具备构网型技术储备与园区项目落地经验的储能设备龙头。 “特别声明：以上作品内容(包括在内的视频、图片或音频)为凤凰网旗下自媒体平台“大风号”用户上传并发布，本平台仅提供信息存储空间服务。 Notice: The content above (including the videos, pictures and audios if any) is uploaded and posted by the user of Dafeng Hao, which is a social media platform and merely provides information storage space services.”"
+  },
+  {
+   "id": "a32",
+   "category": "cn-research",
+   "title": "广西15部门印发《加快建立以特色优势产业为引领的广西产品碳足迹管理体系实施方案》",
+   "publisher": "碳道app",
+   "date": "2026-12-09 08:12",
+   "url": "https://www.ideacarbon.org/news_free/69278/?pc=pc",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9CanRxTmk3SDlrdUxrMksxZXI4QjRDZ1BtUmFDNHE0U2ZYb21GSXcwR3VqUm0zeXEtWHdtR0hYR3hjOE0tVGlGYnY3TGhURzhNOE1lU1UtWmx5UkRvcGc?oc=5",
+   "enrichError": "",
+   "text": "摘要：《加快建立以特色优势产业为引领的广西产品碳足迹管理体系实施方案》 为贯彻落实生态环境部等15部门《关于建立碳足迹管理体系的实施方案》《中共广西壮族自治区委员会 广西壮族自治区人民政府关于完整准确全面贯彻新发展理念做好碳达峰碳中和工作的实施意见》等部署要求，加快构建广西产品碳足迹管理体系，促进绿色低碳产业链供应链建设，提升出口产品绿色竞争力，推动经济高质量发展，我们制定了《加快建立以特色优势产业为引领的广西产品碳足迹管理体系实施方案》。现印发给你们，请结合实际组织落实。 为贯彻落实生态环境部等15部门《关于建立碳足迹管理体系的实施方案》《中共广西壮族自治区委员会 广西壮族自治区人民政府关于完整准确全面贯彻新发展理念做好碳达峰碳中和工作的实施意见》等部署要求，加快构建广西产品碳足迹管理体系，促进绿色低碳产业链供应链建设，提升出口产品绿色竞争力，推动经济高质量发展，制定本方案。 以习近平新时代中国特色社会主义思想为指导，完整准确全面贯彻新发展理念，坚持政府引导、市场主导，整体推进、急用先行的工作原则，围绕管理体系、核算认证、能力建设、推广应用等重点，构建符合广西实际、服务绿色制造和绿色消费、衔接国际经贸规则的产品碳足迹管理体系，推动打造中国—东盟绿色低碳产业链供应链，为美丽广西建设提供坚实支撑。 到2030年，基本建成具有广西特色的产品碳足迹管理体系。机械及高端装备制造、新能源汽车及电池、先进钢铁材料、有色金属及关键金属材料、林产加工及纸业等重点产业产品碳足迹核算规则应用更加广泛，本地化产品碳足迹因子数据库不断完善，产品碳足迹标识认证和信息披露机制逐步健全，产品碳足迹在绿色贸易、绿色金融、政府采购和绿色消费等领域的应用更加深入，与粤港澳大湾区及国际规则衔接程度不断提高，提升出口产品绿色竞争力，有效支撑广西产业绿色低碳转型。 1.建立重点行业产品碳足迹管理清单。围绕应对国际贸易涉碳政策和市场准入规则要求，系统梳理广西重点外贸行业碳足迹管理需求。优先聚焦机械及高端装备制造、新能源汽车及电池、先进钢铁材料等出口优势突出、碳足迹管理需求迫切的重点行业，研究制定广西重点行业产品碳足迹管理清单，根据国家产品碳足迹政策和产业发展情况实行动态更新。 2.健全产品碳足迹核算规则标准。落实国家产品碳足迹核算通则和重点产品核算规则标准，围绕机械及高端装备制造、新能源汽车及电池、先进钢铁材料、有色金属及关键金属材料、林产加工及纸业等优势行业产品，推动科研机构、行业协会和龙头企业开展产品碳足迹核算方法、边界划定和数据规范研究，推动形成团体标准或技术指南，鼓励参与国家以及行业标准研制。对国家已出台标准的相关产品，不再出台相同地方标准。 3.建设广西产品碳足迹因子数据库。依托国家温室气体排放因子数据库，探索建设本地化产品碳足迹因子数据库，按照急用先行原则，支持研究机构、行业协会、行业龙头企业等优先围绕出口导向明显、市场需求迫切的重点领域开展本地产品碳足迹因子研究，形成具有地方特色、技术规范、来源明晰的因子数据，积极衔接与补充国家产品碳足迹数据库。建立健全数据采集、溯源核验和专家评审机制，制定数据质量控制规范，强化数据质量控制和动态更新，为产品碳足迹核算、标识认证及绿色贸易提供基础支撑。 4.推动建设广西产品碳足迹公共服务平台。统筹建设广西产品碳足迹公共服务平台，统一开展全区产品碳足迹数据归集、监测和管理，为企业提供在线核算、数据报送、标识申请、技术咨询等一站式服务。开发产品碳足迹核算工具和标准化模块，依托平台搭建因子数据库并推动接入国家平台，拓展绿色贸易、金融和供应链管理等功能，提升平台持续服务能力。 5.推动重点产业产品碳足迹核算。根据广西重点产业出口贸易及绿色转型需求，支持一批链主企业按照国家以及行业核算规则标准开展产品碳足迹核算，带动产业链上下游企业共同参与产品碳足迹核算。鼓励国家级零碳园区、自治区级零碳园区及重点产业园区结合产业基础及发展需要开展产品碳足迹核算试点，促进产业链、供应链绿色低碳化发展。 6.推进产品碳足迹标识认证及试点建设。积极对接国家产品碳标识认证制度，以百色电解铝国家产品碳足迹标识认证试点为引领，推动铝及铝加工全产业链产品碳足迹标识认证工作。聚焦机械及高端装备制造、新能源汽车及电池、先进钢铁材料、有色金属及关键金属材料、林产加工及纸业等重点出口行业，探索开展自治区级产品碳足迹标识认证试点。支持产品碳足迹标识在产品包装、电商平台、展会推介等场景的应用展示，提升广西产品绿色品牌影响力。 7.建立产品碳足迹信息披露机制。鼓励上市公司、大型国有企业、重点外贸企业在保障数据安全和知识产权的前提下，主动在环境、社会和治理（ESG）报告或可持续发展报告中披露重点产品碳足迹信息。探索建立基于自愿的产品碳足迹信息披露制度，支持企业通过广西产品碳足迹公共服务平台发布产品碳足迹核算结果。 8.强化政策支持与协同。推动碳足迹管理纳入全区制造业十大现代化支柱产业发展、绿色低碳交通运输等相关政策支持范围，形成产品碳足迹管理体系建设的政策合力。支持将产品碳足迹纳入零碳园区、绿色供应链、绿色工厂等评价指标体系，推广应用低碳技术、实施低碳改造，促进全产业链绿色转型升级。 9.加强金融领域创新应用。鼓励金融机构在依法合规、风险可控前提下，将产品碳足迹信息作为绿色金融、转型金融、气候投融资等业务或产品的重要采信来源，开发符合企业产品碳足迹管理需求的绿色信贷、绿色债券等金融产品和服务。推动金融机构将产品碳足迹信息纳入投融资决策和风险管理，支持投资机构和评级机构将产品碳足迹纳入ESG评价体系，引导金融资源为绿色低碳产业提供精准有效支持。 10.引导绿色低碳消费。落实政府采购支持绿色产品有关政策，鼓励政府和国有企业加大碳足迹较低产品的采购和推广力度。支持公众消费、绿色出行和碳普惠场景中优先采购和使用碳足迹较低的产品。有序推进产品碳标识在电子产品、家用电器、汽车、装饰装修材料、纺织服装、食品等消费品领域的推广应用。支持商场、超市、电商平台等消费场景主动展示产品碳标识，设置低碳产品专区。探索建立消费端碳普惠机制，鼓励消费者购买和使用低碳产品，通过积分奖励、优惠券等方式引导绿色消费行为。加强绿色低碳消费宣传教育，培育绿色低碳生活方式。 11.稳妥应对国际涉碳贸易政策。持续跟踪欧盟碳边境调节机制（CBAM）、美国清洁竞争法案及东盟国家涉碳贸易规则等国际涉碳贸易政策，加强对我区重点行业企业的风险与影响研判，为相关企业提供应对指导。面向重点出口外贸企业组织开展国际涉碳贸易规则专题培训，指导企业积极应对国际绿色贸易规则，提升产品国际市场竞争力。 12.深化区域与国际合作。推动与粤港澳大湾区在产品碳足迹核算规则、因子数据、标识认证等方面的数据共享与衔接互认，支持区内企业、行业协会、技术服务机构等加入粤港澳大湾区碳足迹联盟。加强与云南、湖南等周边省份在电解铝、钢铁等重点产品碳足迹核算标准制定、因子数据互通等方面的协作。鼓励研究机构、科研院所积极参与东盟等共建“一带一路”国家产品碳足迹标准衔接交流与规则制定，探索建立互认互信机制，支持第三方碳服务机构开拓东盟市场。 13.培育专业服务机构。支持符合条件的检测认证机构按照国家认证认可有关规定申请产品碳足迹核算评价和认证资质，培育一批具有区域影响力的专业服务机构。加强第三方碳服务机构与外贸企业对接，向外贸企业提供国际认可的产品碳足迹服务。推动建立第三方服务机构管理制度，加强行业自律和信用监管，严厉打击弄虚作假和虚标滥标行为。 14.强化专业人才培养。鼓励高等学校和职业学校开设产品碳足迹管理相关课程，搭建“政校企”共建的产品碳足迹人才培养机制。支持行业协会、专业机构面向企业开展产品碳足迹管理培训，提升从业人员专业能力。 15.强化数据质量与安全保障能力。建立健全产品碳足迹数据质量管理制度，明确数据采集、报送、审核和发布等环节质量控制要求，推动与碳市场、排污许可、能源统计等数据交叉校验。支持开展碳足迹核算数据采集与溯源核验等关键技术研发，推动大数据、人工智能、物联网等技术应用，提升数据监测、监管、存储和校验能力。严格落实数据安全和知识产权保护相关法律法规要求，提升企业数据安全意识。 16.强化宣传引导与培训。利用全国生态日、全国节能宣传周、全国低碳日等主题宣传活动，加大产品碳足迹政策解读和科普宣传，提升全社会对产品碳足迹的认知度。定期组织产品碳足迹政策解读、技术培训、经验交流等活动，提升部门、行业、企业产品碳足迹管理体系建设工作能力。 建立自治区有关部门协同推进机制，加强部门间沟通协作和数据共享，统筹推进产品碳足迹管理体系建设。各部门结合实际工作抓好落实，强化能力建设，推动重点行业和企业有序开展产品碳足迹相关工作。 统筹利用财政、产业、金融等政策工具，加大对产品碳足迹管理体系建设的支持力度，推动相关工作与绿色低碳产业发展、绿色制造体系建设等衔接，引导各类资源要素向绿色低碳领域集聚。 健全工作推进和支撑机制，加强调查研究和工作调度，及时总结经验做法。强化技术支撑和能力建设，推动形成一批可复制推广的实践经验，营造有利于产品碳足迹管理体系建设的良好环境。 北京：关于对《温室气体 产品碳足迹量化方法与要求 液晶显示器件（征求意见稿）》等7项产品和服务碳足迹核算技术规范公开征集意见的公告"
+  },
+  {
+   "id": "a33",
+   "category": "intl-broker",
+   "title": "US Data Centers Set to Burn More Natural Gas Than Most Nations",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 08:09",
+   "url": "https://energynow.com/2026/09/us-data-centers-set-to-burn-more-natural-gas-than-most-nations/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeWtkc0ZTX3F1NDFOeXdJUXpFQ2ZkVDlibjVzYUxUczczS3c4RHQyMWtUVk9EcFAzaG9fMEM5eE5RWkNNUlNWRFR4ODhmR01UWS1xWHZ2Smtkem16RGRteUUxejBjYlNFcWs3dVFzQ190VzVtQlltRG02UDBYbUltU080M2VGUUtZYlBPT0d5VTUxRGljQ0RrRw?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a34",
+   "category": "cn-research",
+   "title": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升_趋势策略_研报",
+   "publisher": "证券之星",
+   "date": "2026-12-09 07:55",
+   "url": "https://stock.stockstar.com/JC2026120900006929.shtml",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA5UVBZZ1R5alhHOHctbl9yTUNpY0xKWVptV1YwbFRTQUpnX292SXFEWFJpTkwzaE03YmczNE5lSzBxby15NGxkTlZfMFFQY2I5ZU9MRTZ6WWhaZ2FVUFNGamNn?oc=5",
+   "enrichError": "",
+   "text": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升 作者： 周佳,李慧祥,周林琦 2026-12-09 07:55:00 （以下内容从开源证券《中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升》研报附件原文摘录） 11月全国碳市场成交量维持高位，CEA价格承压下行。电力、钢铁、水泥行业盈利承压，部分控排企业出售盈余配额的意愿增强，短期市场供给增加对CEA价格形成压制。CCER成交量显著放大，价格有所回落，累计签发规模继续增长；地方碳市场价格整体小幅下降；欧盟碳市场呈现量升价跌态势。 11月CEA价格下行，主要受电力、钢铁、水泥行业盈利承压，控排企业出售盈余配额意愿增强影响。但从中长期看，配额分配逐步收紧、CCER供给相对有限及历史盈余配额持续消耗等因素，配额稀缺的长期趋势仍未改变。从历史交易情况看，12月末CEA价格通常出现阶段性回升；同时，部分大型集团仍在12月上旬集中履约，短期内市场成交量有望维持在相对高位。 1.2026年11月16日，欧盟委员会公布《实施条例（EU）2026/2498》，明确碳边境调节机制（CBAM）下第三国已实际支付碳价的抵扣方式、证明材料及独立核证等要求。 2.2026年11月10日至11日，国管局召开《“十五五”公共机构节能降碳工作方案》实施暨碳达峰碳中和考核评价座谈会，部署“十五五”时期公共机构节能降碳重点工作，研究落实碳达峰碳中和综合评价考核有关要求。 3.2026年11月13日，国家发展改革委、国家能源局印发《“十五五”新型储能实施方案》，提出到2030年全国新型储能装机规模达到3亿千瓦、平均储能时长达到3小时左右的目标。 1.2026年11月全国碳市场CEA成交量为5243.70万吨，环比增长0.18%；成交量加权均价为91.33元/吨，环比下降3.61%。 2.11月上海、广东和湖北碳市场成交量分别为19.38万吨、1.97万吨和29.35万吨；成交量加权均价分别为55.97元/吨、38.06元/吨和35.58元/吨，环比均小幅下降。 3.11月CCER成交量为792.22万吨，环比上升286.56%；成交量加权均价为90.90元/吨，环比下降5.28%。 4.2026年11月EUA期货成交量为8.90亿吨，环比上升49.51%；11月30日结算价为83.97欧元/吨，较10月30日下降5.74%。 郑重声明： 以上内容与证券之星立场无关。证券之星发布此内容的目的在于传播更多信息，证券之星对其观点、判断保持中立，不保证该内容（包括但不限于文字、数据及图表）全部或者部分内容的准确性、真实性、完整性、有效性、及时性、原创性等。相关内容不对各位读者构成任何投资建议，据此操作，风险自担。股市有风险，投资需谨慎。如对该内容存在异议，或发现违法及不良信息，请发送邮件至jubao@stockstar.com，我们将安排核实处理。如该文标记为算法生成，算法公示请见 网信算备310104345710301240019号。"
+  },
+  {
+   "id": "a35",
+   "category": "intl-org",
+   "title": "EIA Cuts Oil Price Forecast: Brent Seen Sliding to $77 in Q4 Next Year, U.S. Gasoline Average to Fall to $3.52",
+   "publisher": "BigGo Finance",
+   "date": "2026-12-09 07:55",
+   "url": "https://finance.biggo.com/news/45d88b32-c1a4-434d-9079-e9a1278fc317",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9aTnFiOU1CUlZrS0RTVWFseTM4MXZ2TnBNek5vaWsweFJwaDlzMDlkQ1F2aG1FUFBUQk9UczRtMTRfQ0VXcXVHenBrcjg1NnpnRmd5VEtOVUNxcHh1RDRqOUY4RWs1R1NVUDlxcWRYdW5QdWl2OEE?oc=5",
+   "enrichError": "<urlopen error timed out>",
+   "text": ""
+  },
+  {
+   "id": "a36",
+   "category": "intl-media",
+   "title": "US Has More Natural Gas Than It Can Use as War Chokes Global Supply",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 07:53",
+   "url": "https://energynow.com/2026/05/us-has-more-natural-gas-than-it-can-use-as-war-chokes-global-supply/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOaW9YckZKR1BkZFJLdDZ1bERpSzllSjlmUkV1anV5WXZXRlhaeFJER0NkWmJ2Tm9BeG9SSjUwVjhhV2sxQW4yNFVjQmh1bGZwQk5xSTZUR2M4THBEM0dhQjExSW9IU3BKR3lRb2EtMS0xWklobTF2RzN1SGhBYmJkWUJJc1lqN0Vzcy1iOTdZdnA5T3N6OHk5V2JnLUktYU0?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a37",
+   "category": "intl-broker",
+   "title": "THE BIG BURN: US Data Centers Set to Burn More Natural Gas Than Most Nations",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 07:37",
+   "url": "https://energynow.com/2026/09/us-data-centers-set-to-burn-more-natural-gas-than-most-nations-2/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaW9tTFZMZG95TEVIbzNUT3JVQ1E0NnBob1ZXc1hfWUpjbVFzRDJINFBCTlpBakp0MW9NTmV1dnI1MVlkTENycFdNdUJyeHR5b3BzUk0waUZVaWlVUFo2dF96ZEY4NWFaZlBzeFloWGRiX2QtQlZSS1huWmR2ekdfNUFnWnBQM3AyQTUxZ2cxLTBVN1JzZWVPajBtRQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a38",
+   "category": "intl-org",
+   "title": "Who Gets Paid When Energy Rebalances? A Big-Picture Look at Oil, Gas and LNG in 2027",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-09 06:12",
+   "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPN29fOUZPMlZkT3poazgxX2FMSzdIQzg2d3Iyd01FTlppRjI3VDRfWllPd2kzdXRpZTlzejFKdF9DMy14OWdQYWNjYks2QkhaUkxmcHZGQ2c5dE5URS1uS3AxRkFVYzFPMHFaNVhNcmk2Q1Y0WjNrVFlhRUtDX2tGN1BRMDhyY2xvZXZHWTNGbWYtai16X2FOWTFBMDh5QkY5dVl4bFRBZmdzV09udnk1Y3B2NkRMLXZZXy0w?oc=5",
+   "enrichError": "",
+   "text": "Forecasters see Brent sliding toward the high $70s by late 2027 and European gas easing as new LNG arrives. Empty tanks, thin spare capacity and a refining squeeze say the rebalance will be slower and bumpier than the surplus spreadsheets suggest. When a commodity trader raises its profit goal twice in two months, listen. On December 7, Glencore said its marketing and trading arm should earn more than $5.5 billion in adjusted EBIT this year, up from $2.9 billion in 2025 and above the $5 billion it guided to in October. Its own explanation: “Materially disrupted energy, freight and other markets have created significant dislocations and trading opportunities.” The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million. Rystad’s Lin Ye told Bloomberg Television on December 1 it could reach 5 million, with Brent near $80. Goldman Sachs sees about 2 million. OPEC tells a different story. Its November report puts 2027 demand at 108.3 million, about 4 million above the IEA, and says the world will need 43.9 million barrels a day of OPEC+ crude. The group pumped 41.23 million in October, a total that, like the 43.9, still counts the UAE, which left in May. Most of the “glut” is a disagreement about demand, and it starts with today: the two agencies are already about 3.4 million apart on 2026. Now the tanks. The IEA says observed global stocks have fallen 462 million barrels since the war began, and on-land stocks are at their lowest since at least 2016. In the U.S., commercial crude was 422.2 million barrels on November 27, and the Strategic Petroleum Reserve fell to 267.1 million on December 4, the lowest in EIA’s weekly records, as we reported on the SPR . China is soaking up barrels. Kpler shows imports jumped to 11.5 million barrels a day in November, but visible onshore stocks rose only about 12 million barrels. Kpler’s unexplained balance of about 1.9 million barrels a day points to storage satellites cannot see. Refilling reserves is where a paper surplus goes to hide. The IEA lists effective OPEC+ spare capacity at just 0.45 million barrels a day. About 44 million barrels of Iranian crude and condensate sit on tankers inside the blockade, per Kpler. Russia’s seaborne crude exports climbed to 3.9 million barrels a day in the four weeks to November 15 because Ukrainian drones idled its refineries, which means more crude and less diesel. Oil rigs sit at 470, yet Permian growth has slowed to about 130,000 barrels a day year on year. And on December 7, Qatar accused Iran of striking its LNG carrier Umm Salal in Hormuz, as we covered in our Hormuz piece . On the bearish side, Saudi Aramco just cut its January price to Asia to the lowest since at least 2003, a sign sellers are fighting for buyers. Lower crude in 2027 is the consensus; a tank-topping glut is not proven, as we argued in our December 3 glut piece . On December 7, the EIA put on-highway diesel at $5.286 a gallon, $1.62 above a year ago, while regular gasoline was $3.464. EIA’s December outlook, released today, has diesel averaging $4.66 in 2027. Goldman Sachs expects diesel and jet cracks of $30 to $50 a barrel into 2027, against a typical $15 to $17. It sees about 500,000 barrels a day of new refining capacity next year against normal demand growth near 1 million. S&P Global’s CERA counts 16 refineries in the U.S. and Europe, more than 3 million barrels a day, that pushed maintenance into 2027. Deloitte’s 2027 outlook, based on data from before November, says U.S. crude distillation capacity has declined by approximately 0.8 million barrels per day since 2020, while the refinery count has fallen by five. It estimates 6 to 8 million barrels per day of global refining capacity (up to 10%) remains affected by outages and reduced refinery runs. American LNG exports hit a record 12.06 million tonnes in November, and feedgas set a daily record of 21.2 billion cubic feet on November 27. Corpus Christi Stage 3 was completed in August and Plaquemines Phase 1 began commercial operations October 31. Golden Pass Train 2’s mechanical completion slipped to the end of March 2027, and RBN expects Golden Pass, CP2, Rio Grande and Port Arthur trains to take feedgas in 2027. The EIA sees exports reaching 19.2 billion cubic feet a day in 2027, up 27% from 2025. Does that raise prices at home? Not in 2027, on current forecasts. January Henry Hub settled at $3.477 on December 7, yet the EIA has 2027 averaging $2.91. UBS sees $2.80 by March, rising to $3.50 by year end. Enverus expects Haynesville and Permian supply to outrun new LNG demand by about 1.3 billion cubic feet a day by late 2027. The squeeze on American gas looks more like a 2028 story, as we noted in why gas stays cheap . Overseas, the wave lowers prices from crisis levels but leaves a gap. QatarEnergy says Trains 4 and 6, 17% of its output, will not return until mid to end of 2029, and North Field East’s first train slipped to mid-2027. EU storage was 61.9% full on December 4, 24 points below the five-year average. Timera sees Western Europe ending March near 16% full, a record low, if withdrawals run at average rates, and the IEA warns refilling could keep markets tight well into 2027. Goldman sees European gas falling from 85 to an average of 45 euros per megawatt hour in 2027. ABN AMRO sees 80 euros in the first quarter, about 45 during the summer refill and 55 by year end. Gasoline already tracks crude closely. Diesel does not, and that hits truckers, farmers and anyone buying goods that ride on a truck. Expect diesel relief to lag crude relief by months. This is information, not investment advice. Volatility pays traders like Glencore, and refiners earn wide diesel margins while capacity stays short. American gas producers face a soft 2027 before LNG demand catches up. Watch the OPEC+ decision due by June 6, Golden Pass and CP2 start dates, and Europe’s March storage low. Forecasts age fast. The EIA’s Decem"
+  },
+  {
+   "id": "a39",
+   "category": "intl-org",
+   "title": "Gas prices 2027: what the EIA forecasts for gasoline, diesel and heating oil",
+   "publisher": "globaloilshock.com",
+   "date": "2026-12-09 06:09",
+   "url": "https://globaloilshock.com/en/gas-prices-2027/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfR3U2bjNnUGlHWTA1enVvVmJRMHYwVnY4cm8ybHBPY2tjVm5NdG1XX3pVQ3VDbVZPSzR2RHhRR3doeFFfcVBiMHZZSFQyNVMzaGFneTNsWVk4UQ?oc=5",
+   "enrichError": "",
+   "text": "The EIA expects both gasoline and diesel to cost less in 2027 than in 2026, and in December it lowered both numbers: gasoline from $3.73 to $3.52 and diesel from $5.03 to $4.66. The agency now estimates that global oil inventories are building by more than 1.2 million barrels a day in the fourth quarter of 2026 and expects the build to continue as production in the Middle East recovers, which takes Brent below $90 a barrel in the second quarter of 2027. The forecast was completed on December 3 and published on December 8, 2026. All rows except the last column are annual averages from the same EIA outlook. A yearly average hides the path: the EIA expects Brent to average around $95 a barrel in December 2026 and to fall gradually to about $77 in the last quarter of 2027. In its December 2026 outlook the EIA expects regular gasoline at $3.41 a gallon in January 2027, a high of $3.80 in June 2027 and $3.03 in December 2027; the monthly average is already below $3.50 in December 2026: Global Oil Shock, own calculation from the EIA Short-Term Energy Outlook. The forecast is a monthly average for the whole country; the price at a station depends on the state, its taxes and the week. This week's prices by state are on gas prices by state . Regular gasoline: EIA forecast (December 2026) and actual monthly averages, $ per gallon Source: EIA Short-Term Energy Outlook and weekly retail prices, own calculation by Global Oil Shock, as of 8 Dec 2026 Monthly values of the EIA Short-Term Energy Outlook (December 2026), retail prices including taxes; for months before the outlook the EIA table shows its own estimate. The actual column is the average of the EIA weekly survey. The EIA's forecast for the 2027 average moved from $2.95 in its January 2026 outlook to $3.52 in December 2026. For 2026, the EIA expected $2.92 in January 2026 and GasBuddy $2.97 (published in January 2026); the weekly EIA prices have averaged $3.85 so far this year. The war that began on 28 February 2026 was not in any January forecast. Diesel and the gap to gasoline are on when will diesel prices go down , and every month since 1990 on gas price history since 1990 . Source: EIA Short-Term Energy Outlook, monthly editions, own calculation by Global Oil Shock, as of 8 Dec 2026 Download all values as CSV (UTF-8, raw values and calculation per row, stable URL; CC BY 4.0 for our calculation, raw data under the source's terms) Illustrative image, AI-generated 2. Where prices stand now Gasoline has kept falling. The EIA's weekly survey put regular at $3.464 a gallon on December 7, 2026, down from $3.505 a week earlier. That is still about 52 cents above the $2.94 of a year earlier. The highest Thanksgiving Day average on record is $3.58, set in 2022, according to AAA; this year's Thanksgiving Day average on AAA's price page, $3.56 on November 26, came in just below it. Put next to the forecast, this is the important point: at $3.464, regular gasoline is about 6 cents below the average the EIA expects for the whole of 2027. The EIA expects the national average to keep falling through February 2027 and to stay below $4.00 a gallon over the coming year, with refinery margins rising in the summer driving season; over the year that comes out a little above this week's price, not below it. Diesel is the other story. The EIA's weekly survey put it at $5.286 on December 7, 2026, down 19 cents in a week and 19% below the record of $6.53 set on September 21, but about $1.82 a gallon above regular gasoline in the same survey ($3.464). To reach the 2027 forecast average of $4.66, diesel would have to fall by a further 12% or so. Diesel and heating oil are priced off the same part of the barrel, the middle distillates, and that is where the shortage is. The EIA writes that global distillate markets were still tight in November, which kept diesel margins high and U.S. refineries running at 96% of capacity, the highest for any November on record. It expects those high distillate margins to keep refineries busy through the winter (November to March); the margin between crude oil and diesel is tracked weekly on our diesel crack spread chart . For households that heat with oil this matters more than the gasoline number. Residential heating oil averaged $5.271 a gallon in the week of November 30, 2026, before taxes. The EIA's December outlook has heating oil at about $4.51 a gallon on average in 2027 after $5.08 in 2026: lower, but well above the $3.62 average of 2025. The outlook figure includes taxes and the weekly survey does not, so the two are not directly comparable. The regional picture is on our pages for Northeast heating oil and heating oil price predictions ; the supply side is explained in Diesel shortage, winter 2026-27 . See what Brent at 80, 100 or 120 dollars does to your own fuel and heating costs. The forecast rests on one assumption above all: that Middle East production outside Iran returns to pre-conflict averages by the end of June 2027. The EIA itself notes that oil flows from the region, through the Strait of Hormuz and alternative routes, will likely remain susceptible to disruption, so short-term prices may swing more than its monthly forecast shows. If the recovery comes later, crude stays higher for longer and the pump follows; if it comes sooner, prices fall faster than the table above suggests. One detail makes the picture less comfortable than the averages: the market has not settled. According to the EIA, attacks on oil infrastructure and constrained flows through the Strait of Hormuz pushed Brent spot prices back above the November average of $96 a barrel during the first week of December. The forecast is updated every month. The crude side, with bank estimates, is on our oil price forecast 2027 page. These rows are our own arithmetic: gallons multiplied by the EIA's annual average prices for 2026 and 2027. They show the size of the relief the forecast implies, about 8% for gasoline and 11% for diesel and heating oil, not a "
+  },
+  {
+   "id": "a40",
+   "category": "intl-org",
+   "title": "Falling Oil Prices Could Complicate the Fed's Interest Rate Outlook",
+   "publisher": "Coinpaper",
+   "date": "2026-12-09 05:08",
+   "url": "https://coinpaper.com/40103/falling-oil-prices-could-complicate-the-fed-s-interest-rate-outlook",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOV25wTHQ2czBUNnBpUE1uaW9aRUg5blByY2RIQi1GM1FmVFg2WWVWdWpGbkpTU0Iyb0w4N09kU0RYWjRHb0lQNnBvT3F3b1BHaXhFZmdyemdUMUk0c1NEOEpSX21WVXVHZXdUcDNZVFFpaURNaDVDSmtYOEUtaUZMT2lsVjM2M1Q3VUZvazdkM0ZlQzg3YXQxMUR5Yw?oc=5",
+   "enrichError": "",
+   "text": "Key takeaways Brent crude prices fell 22.6% between October and November EIA forecasts further declines in oil prices throughout 2027 Cheaper energy could ease inflation despite persistent economic uncertainty Falling crude oil prices could complicate the Federal Reserve's monetary policy outlook as policymakers assess whether inflationary pressures justify keeping interest rates elevated heading into 2027. According to the US Energy Information Administration's December 8 energy outlook , Brent crude averaged $96 per barrel in November, down from $124 in October, representing a decline of approximately 22.6%. The agency expects oil prices to decline further next year as global inventories recover, potentially reducing one of the major sources of inflationary pressure during 2026. The EIA forecasts Brent crude to average approximately $95 per barrel in December before falling below $90 during the second quarter of 2027. By the final quarter of 2027, Brent could average $77 per barrel, approximately 38% below its October 2026 average. Recovering oil production and increasing inventories are expected to contribute to the decline. The agency projects global inventories will increase by approximately 3.4 million barrels per day during the first half of 2027. However, ongoing geopolitical tensions and transportation constraints in the Middle East could continue generating short-term price volatility. Lower crude oil prices can reduce transportation, manufacturing and household energy expenses, potentially easing broader consumer price pressures. According to the EIA's latest projections , US retail gasoline prices are expected to average $3.52 per gallon in 2027, down from $3.84 in 2026. The projected 8.3% decline could provide households with additional disposable income while reducing operating expenses for businesses dependent on transportation. The improvement would follow a period of elevated energy inflation. According to the Bureau of Labor Statistics , gasoline prices increased 1% in October, while overall consumer prices rose 0.4%. However, cheaper energy does not necessarily translate into an equivalent decline in underlying inflation. Housing expenses, wages and service-sector prices could remain elevated even as fuel costs decrease. The Federal Reserve's December 9 interest rate decision comes as policymakers confront competing inflation and economic growth signals. Declining oil prices driven by recovering supply could support economic activity while easing inflation. Conversely, falling prices caused by deteriorating global demand could indicate weakening economic conditions. The EIA estimates global petroleum consumption will decline by 2.3 million barrels per day in 2026 before recovering by 1.9 million barrels per day in 2027. Adrian Cole has spent more than 6 years covering financial markets, with a focus on crypto, equities, and macroeconomic trends. He follows Bitcoin, major altcoins, U.S. stocks, interest rates, commodities, and the data points that move markets. Over the years, he has written hundreds of market updates and analysis pieces, with an emphasis on price action, investor sentiment, and the link between traditional finance and digital assets."
+  },
+  {
+   "id": "a41",
+   "category": "intl-media",
+   "title": "Oil Snaps Losing Streak Amid Gulf Tensions",
+   "publisher": "Rigzone",
+   "date": "2026-12-09 04:50",
+   "url": "https://www.rigzone.com/news/wire/oil_snaps_losing_streak_amid_gulf_tensions-08-dec-2026-185266-article/?rss=true",
+   "aggregatorUrl": "",
+   "enrichError": "",
+   "text": "Crude prices rose as mounting Middle East shipping risks and stronger Chinese imports supported the market. Image by Maximusnd via iStock Oil swung as scant market participation limited buying appetite despite a fresh wave of attacks on vessels around the Persian Gulf. West Texas Intermediate futures edged 0.9% higher to settle near $82 a barrel following three sessions of declines. Futures trading looks thin as traders book profits ahead of year-end. Open interest, a measure of outstanding contracts in the global benchmark, recently touched a two-year low. \"Year-end risk aversion is tempering directional conviction, despite an escalation in geopolitical risk,\" said Emily Ashford, head of energy research at Standard Chartered Plc. \"Nobody wants to lose money in December.\" That's kept price action subdued even as strikes on ships near Fujairah threaten the recovery of Middle East flows, with some supertankers opting to turn away from the key United Arab Emirates shipping hub. A Qatari liquefied natural gas tanker caught fire in the Strait of Hormuz after being hit late Monday. Chevron Corp. Chief Executive Officer Mike Wirth noted the increase in attacks in the key waterway during a Bloomberg Television interview on Tuesday, adding that oil market balances are \"fragile.\" In another bullish development, China's crude imports topped 50 million tons in November, rising above prewar levels as refiners resumed stockpiling, according to customs data. The nation is seeking to expand its storage capacity, which could help absorb an imminent supply glut. Fujairah's importance to the global oil trade has grown in recent months as it became a key site for the ship-to-ship transfers that have helped keep Middle Eastern oil flowing. Two Japanese-controlled supertankers heading to the port paused in the Arabian Sea, a sign that some shipowners may be becoming wary of picking up crude in the trans-shipment area. Qatar's Ministry of Foreign Affairs condemned the targeting of its tanker and called the attack a serious escalation of hostilities in the Middle East. Wariness about lifting energy products around Fujairah could lift freight rates by tightening availability of vessels, potentially raising product prices. The simmering conflict in the Middle East caused OPEC production to slip from a wartime high in November, though crude shipments from the Persian Gulf have remained broadly resilient, prompting Wall Street banks to forecast a surplus next year. \"Markets have shown flexibility and resilience but the workarounds have come at a cost, in the form of demand destruction in oil and tightness in metals,\" Saad Rahim, chief economist at Trafigura Group, said in the trading firm's annual report. For its part, Iran has also been feeling the strain. The country declared Wednesday a national holiday to conserve fuel as the US blockade of its ports squeezes supplies. Conditions stand to deteriorate: US Treasury Secretary Scott Bessent laid out the next phase of a sanctions campaign against Iran, saying that the country's leadership \"should brace for its intensity.\" In the US, the Energy Information Administration lowered its projection for retail gasoline prices in 2027, walking back earlier expectations of higher costs for consumers as oil markets normalize. Global liquid fuels consumption was approximately 2.3 million barrels a day lower this year than in 2025. Oil Prices What do you think? We’d love to hear from you, join the conversation on the Rigzone Energy Network. The Rigzone Energy Network is a new social experience created for you and all energy professionals to Speak Up about our industry, share knowledge, connect with peers and industry insiders and engage in a professional community that will empower your career in energy."
+  },
+  {
+   "id": "a42",
+   "category": "intl-org",
+   "title": "EIA expects global crude oil to drop to average $85",
+   "publisher": "Oklahoma Energy Today",
+   "date": "2026-12-09 04:36",
+   "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5XSThGRElNdWJBeF92M1dVdTF1V2VsOFNQOEx2RS14R05WOGljUkdyYmZwZ1hVbVlhQ1B0RTVxa3Q3M0NkQTRJOUxNUllIZUp0elVxMjh5NWV3d1Y2MVh6NFBRLUUzM3dGdWpjOXl0eTc?oc=5",
+   "enrichError": "",
+   "text": "Despite ongoing production outages in the Middle East, the Energy Information Administration (EIA) estimates global oil stocks are building as Middle East barrels find alternative routes to international markets. If this persists, we expect inventories will continue building through next year as Middle East oil production recovers, leading to a forecast Brent crude oil spot price average of $85 per barrel in 2027. “Our final outlook for 2026 closes one of the most extraordinary years in the history of energy forecasting,” EIA Administrator Tristan Abbey said. “I could not be prouder of EIA’s talented market analysts for navigating the unpredictable and making sense of the unprecedented, while upholding this agency’s commitment to transparency and timeliness.” EIA estimates global liquid-fuels consumption is 2.3 million b/d lower this year, driven largely by lower consumption in China and reduced economic activity and air travel in the Middle East. We expect global demand to increase by 1.9 million b/d in 2027. Other key takeaways from the December STEO below. Gasoline prices . EIA forecasts that falling crude oil prices will help reduce gasoline prices. In the December forecast, U.S. regular gasoline prices average $3.52 per gallon in 2027, down from $3.84 in 2026. Wholesale electricity prices. Average U.S. wholesale prices are set to fall 6% this winter, particularly in the northeast, led by a 38% drop in New York and 30% decrease in New England compared with last winter. Lower prices primarily reflect lower natural gas prices. However, regional differences mean that the western part of the country could see prices move in the other direction. Winter refers to November 2026 through March 2027. EIA expects residential retail prices, which take into consideration components such as transmission and distribution costs, will increase by about 3% nationwide. Natural gas heating. EIA expects lower residential natural gas prices and slightly milder weather to reduce natural gas bills this winter compared with last winter. Household prices are expected to fall less than wholesale prices. Utilities buy gas over several months, and household bills also include transportation and delivery charges. LNG exports. EIA forecasts that U.S. LNG exports will average about 19 billion cubic feet per day in 2027, up 27% from 2025. Three Gulf Coast export facilities are expected to begin producing LNG next year, adding export capacity. The full December 2026 Short-Term Energy Outlook is available on the EIA website. About the Author Jerry Bohnen Jerry Bohnen is the founder and creator of OK Energy Today, which began in 2012. He is an Edward R. Murrow Investigative award winner and has been recognized by other national, regional and state institutions during his 50 years as a broadcast journalist. Contact Jerry at editor@okenergytoday.com"
+  },
+  {
+   "id": "a43",
+   "category": "intl-media",
+   "title": "Analysts: Czech energy group ČEZ's new strategy responds to realities of the European energy market",
+   "publisher": "oEnergetice.cz",
+   "date": "2026-12-09 04:34",
+   "url": "https://oenergetice.cz/en/czech-energy-sector/analysts-czech-energy-group-cezs-new-strategy-responds-to-realities-of-the-european-energy-market",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSXI0ajhuUnZ2T3lNYXRsT2JhcWFTY05oVTRFWlBRakRpWTktU1B3RTZqVDFjZVRxNHJmRU1QaC1MNVpHQ0lfaXVnckJGTjFSNzZ1U3ltc2lOODdUQktMU3M0b0FoWXFaSy1IdUg0Y05nYU5KMU9vLW1RU2NGWklFSWx2cVJLYl9nTzlwejd5NE5RMTFBcy1DS1JyMUs1cHBQU0NDV1p5OWg3d3d3LThieWlhal9ldzVZTG41ZWh2UjV5MWs5ck5QR21kMi1Cem1XeEFJSjRJTjAwb2s?oc=5",
+   "enrichError": "",
+   "text": ""
+  },
+  {
+   "id": "a44",
+   "category": "intl-broker",
+   "title": "Canada’s Pembina Advances Gas-Fired Data Center Project",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 04:31",
+   "url": "https://energynow.com/2026/07/canadas-pembina-advances-gas-fired-data-center-project/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNOWhUODk4R0FKYWFkRGlrQTN0STlUdTFFUlRrQjJwcEtMOUNCNGRDXzhjaHkwdm1SYWp2Zk4wVnVxSG1CbUhYczFSUkVQN2E0Nkl2cm04QVBxMUdsN185RFpqbnN2NTFSbGNSYkNabjdhZFdzWWFJZXdBX1ZKcjhkeWtoQU4ydlduQjItZExR?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "text": ""
+  },
+  {
+   "id": "a45",
+   "category": "intl-media",
+   "title": "Community Charging for an Inclusive EV Future in India",
+   "publisher": "RMI",
+   "date": "2026-12-09 04:16",
+   "url": "https://rmi.org/resources/community-charging-for-an-inclusive-ev-future-in-india/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQN2Z6cGd1VXZ3VGoxblY2UF9lWXdJRDF6ekhIR0RDblRHU2RtQWpTSUhlWUk4WERYV1N5VWNXS2xESGFOOE9DdlR2ODhyYXVETV9RaklaUUdmQ3hrTEVucHdxaHdQeDJxUGFfNkt5YnJiQXkxN1psaVZheUZjVGQzRW1HMTFZOEhp?oc=5",
+   "enrichError": "",
+   "text": "As India expands its EV charging network, shared infrastructure can benefit EV users and other stakeholders. RMI is an independent nonprofit working to accelerate the clean energy transition. We publish research like this to inform decision-makers and drive real-world impact. Our work is supported by philanthropy as well as partnerships, including fee-for-service engagements. This support makes it possible for us to share our independent insights for free. Stay up to date with the latest research, analysis, and tools from RMI by opting in to receive occasional emails below. You’ll get new reports, event invitations, and practical insights to help us all accelerate the clean energy transition. This work is made possible by philanthropy RMI is a nonprofit supported by donors and partners. Philanthropy enables us to produce independent research and make resources like this freely available. If you find this report valuable, please consider supporting our work. You can also explore how we partner with organizations to drive impact. Community charging is the use of shared charging infrastructure for electric vehicles (EVs) in or near residential, workplace, and other long-dwell parking environments. It is designed to serve users who do not have access to private home charging by providing charging infrastructure close to where people live, work, or routinely park their vehicles. Not every EV user can install a dedicated private charger, and public charging is designed for top-ups and intercity travel, not daily reliance. Thus, an EV ecosystem with only private and public charging can be inequitable and inefficient, serving only those with private charging access and forcing others into costly, inconvenient alternatives. Community charging is the missing middle : it complements private and public charging networks by enabling routine, destination-based charging without requiring every user to install their own charger. Across India’s vehicle markets, EVs are becoming more affordable for users and EV adoption is growing. Policies like FAME-I, FAME-II, and PM E-DRIVE, coupled with state interventions, have accelerated both EV adoption and the rollout of charging infrastructure. EV penetration in vehicle sales reached 8.3% in FY2025-26, with a record 2.66 million EVs sold. As of July 2026, India has over 52,000 active public chargers (charge points), of which nearly 17,000 are fast chargers, equipped for cars. 1 Crisil Intelligence reports that this translates to 50 electric four-wheeled vehicles per public charger, 2 about one-third of the charging density in leading markets: China has eight electric four-wheelers per public charger while Europe averages around 18. 3 Thus India will need to rapidly increase charging points to keep up with the next phase of scaled EV growth. Infrastructure needs to be rolled out in locations that align with users’ everyday parking behaviour . Globally and in India, 80%–90% of personal EVs are charged where vehicles are parked for long durations — primarily at home or work. 4 But, as India’s economic growth is increasingly driven by cities, users are becoming concentrated in dense urban housing where dedicated home charging can be difficult. Urban areas already account for 36% of India’s population and almost 70% of GDP, underscoring the growing concentration of vehicle ownership and travel demand in cities. 5 Several characteristics of urban residents’ housing and parking arrangements make it difficult for them to access the dominant model of home charging: With compelling economics, it is evident that EV uptake is increasing and the user base is expanding. At the same time, there is an emerging conversation defining a right-to-charge — the principle that all EV users should be able to access charging at or near their homes. This recognises the charging access gap and emphasises that the next wave of EV growth must ensure that all urban users can access affordable, convenient charging where they live or work. Otherwise, the country’s EV transition risks becoming uneven and limited, with the ability to adopt an EV dependant on housing type. 6 Addressing the charging access gap is central to keeping EV adoption scalable, economically viable, and inclusive. Community charging is uniquely positioned to close this access gap for urban users, by creating home-like access in shared environments. The case for community charging extends beyond EV users. It is supported by a broader value proposition that benefits original equipment manufacturers (OEMs), charge point operators (CPOs), real estate owners (site hosts), city governments, and distribution companies (DISCOMs) too. It can help OEMs expand EV adoption to new user bases, give CPOs access to concentrated and recurring demand, and create new revenue opportunities for site hosts. At a system level, it can be an efficient infrastructure pathway for cities and utilities: it aggregates demand without creating massive peaks, 7 and by moving EV charging from isolated, uncontrolled connections toward a coordinated, shared pool of loads, it enables efficient charger buildout and creates a foundation for managed charging. This makes community charging an ecosystem opportunity rather than a user-centric solution alone. Exhibit 2 gives an overview of the benefits that community charging provides for stakeholders across the EV ecosystem. This section describes the specific use cases where community charging is beginning to show up in India. The residential sector is the most widespread use case of community charging in India today. Residents are the primary users, with charging typically taking place overnight using AC or low-power DC chargers. This segment is the most important for solving the home-charging access gap but can be complicated due to challenges around RWA approvals and shared parking. Business models can include RWA-CPO arrangements, subscriptions, and pay-per-use charging. The workplace use case is emerging orga"
+  },
+  {
+   "id": "a46",
+   "category": "intl-org",
+   "title": "EIA Sees Soaring LNG Exports, Lower Natural Gas Prices in 2027",
+   "publisher": "Natural Gas Intelligence",
+   "date": "2026-12-09 04:11",
+   "url": "https://naturalgasintel.com/news/eia-sees-soaring-lng-exports-lower-natural-gas-prices-in-2027/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPd2dEcmJDU0tieHdqMXE3cmtMc0RwVXh3dWNxMXRiZG0wVV9mVWd3Umk0Y1hlRTBhRjZfcjd0Z2paNVc3UFczOC1YX3VlTmRLeDhiZllvVkpmWnJnMEw1OWd3anBydVFGMjdVTWpZWGo2eS1vVG91c2pQeGhSZHdmRElhUmMzTk9PdjhXRmg1b19TejR6czU3TWxFUQ?oc=5",
+   "enrichError": "HTTP Error 405: Not Allowed",
+   "text": ""
+  },
+  {
+   "id": "a47",
+   "category": "intl-org",
+   "title": "China Green Tech Expansion Challenges Global Trade Rules",
+   "publisher": "bsinews.id",
+   "date": "2026-12-09 03:56",
+   "url": "https://bsinews.id/en/china-green-tech-trade",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5rT3NmM19CRFR0Wl9udEtVWlBBZ01xcDRBbU5jaGhZX05idWRSMjJ1WDM0QW56cWxiNjNkVU9xUG9KSU4yV0xubUw3c2FqcE9Vek1oSXIydw?oc=5",
+   "enrichError": "",
+   "text": "Bsinews.id, Jakarta , China's growing dominance in green technology manufacturing has intensified disagreements over international trade fairness, industrial subsidies and global economic competition. Two analyses published on December 8, 2026, present contrasting assessments of whether China's manufacturing expansion represents excessive production or a competitive challenge shaped by substantial government support. The debate centers on electric vehicles, solar panels and batteries, industries in which Chinese manufacturers have expanded their international market presence. One analysis argues that accusations of industrial overcapacity overlook substantial unmet global demand for clean energy technologies. A contrasting assessment highlights the role of government assistance in strengthening Chinese manufacturers. According to the Organization for Economic Cooperation and Development (OECD), companies in favored Chinese sectors receive three to eight times more measurable state support than competitors from OECD countries. China Daily Global's analysis, written by Li Xing and Li Xuan, argues that measuring manufacturing capacity solely against domestic consumption provides an incomplete picture of global industrial demand. The authors point to international climate commitments that require significantly greater renewable energy deployment. The COP28 target calls for tripling global renewable energy capacity by 2030. However, the International Energy Agency (IEA) estimates that existing policies would deliver only approximately 2.6 to 2.7 times the 2022 capacity by the end of the decade. Manufacturing expansion in China has also coincided with substantial reductions in clean energy technology costs. According to the International Renewable Energy Agency, the global weighted-average cost of utility-scale photovoltaic power declined by 90 percent between 2010 and 2024. The same organization reported that crystalline silicon solar module costs fell by approximately 97 percent over that period. Meanwhile, the IEA estimated that lithium-ion battery prices dropped by around 90 percent between 2010 and 2023. Li and Li attribute these developments partly to large-scale manufacturing, technological innovation, integrated supply chains and economies of scale. They also identify decades of industrial investment, infrastructure development and cooperation among businesses, universities and research institutions as contributors to China's competitive position. The analysis distinguishes temporary supply imbalances from structural industrial overcapacity. It argues that production exceeding current demand does not necessarily indicate that manufacturing capacity will remain permanently excessive, particularly in industries experiencing rapid technological adoption. According to the IEA, global renewable electricity capacity is projected to increase by approximately 4,600 gigawatts between 2025 and 2030. Solar photovoltaic technology is expected to account for nearly 80 percent of that expansion, although the projected growth would still fall short of the international target. Battery storage presents another significant demand challenge. Under the IEA's Net Zero Emissions Scenario, global battery storage capacity needs to increase approximately 14-fold from its 2023 level to reach 1,200 GW by 2030. However, the alternative assessment published by RealClearMarkets emphasizes the economic implications of China's state-directed industrial development. It argues that government assistance has contributed substantially to the country's growing international manufacturing market share. The OECD's assessment, cited in that analysis, identifies a significant difference in measurable state support between Chinese companies operating in favored industries and their competitors from OECD economies. The reported difference ranges from three to eight times. These competing assessments place industrial policy and international market access at the center of the dispute. While one perspective emphasizes global demand and manufacturing efficiency, the other highlights government intervention and differences in competitive conditions. China Daily Global also points to China's efforts to expand access to its domestic market through the China International Import Expo, established in 2018 as the world's first national-level import-focused exhibition. The expo's intended deal value increased from $57.83 billion in 2018 to a record $83.49 billion in 2025. Its 2025 edition attracted 4,108 companies from 138 countries and regions."
+  },
+  {
+   "id": "a48",
+   "category": "intl-org",
+   "title": "China Expands Green Technology Capacity Amid Trade Dispute",
+   "publisher": "SuaraGarut.ID",
+   "date": "2026-12-09 03:56",
+   "url": "https://suaragarut.id/en/china-green-technology-trade-dispute",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04T0VobDN5ZU03VjJXdFhpRGZ3eG1RaDRFN21ra3RONHN3bHZ1cTJpdVgxal9QY0FYaDJERDBBczl5XzNLV2JxNzVDUkpxOTJrb3dKc2RrejRpR2VHTkZtTFFudHBhMEx1T1hFS0Rn?oc=5",
+   "enrichError": "",
+   "text": "1 Reads Last Update Dec 9, 2026 - 02:56 Share WhatsApp Ma Jun for China Daily. Smallest Font Largest Font China's growing influence in global green technology manufacturing has intensified disagreements over industrial competition, government support and international trade. In two commentaries published on December 8, 2026, China Daily and RealClearMarkets presented contrasting assessments of Chinese manufacturing capacity, examining its effects on renewable energy markets and competitors in developed economies. China Daily contributors Li Xing and Li Xuan argued that describing China's industrial expansion as excessive production overlooks substantial unmet international demand for clean energy technologies. They maintained that manufacturing capacity should be evaluated against global consumption needs rather than domestic demand alone. The authors pointed to the COP28 commitment to triple global renewable energy capacity by 2030. However, the International Energy Agency (IEA) estimates that existing policies would deliver only approximately 2.6 to 2.7 times the 2022 capacity by the end of the decade. China's manufacturing scale, technological development and integrated supply chains have contributed to lower clean energy costs, according to the China Daily commentary. The International Renewable Energy Agency reported that the global weighted-average cost of utility-scale photovoltaic power declined by 90 percent between 2010 and 2024. Crystalline silicon solar module costs fell by approximately 97 percent over the same period. The IEA also estimated that lithium-ion battery prices decreased by around 90 percent between 2010 and 2023. These reductions have helped make renewable energy technologies more accessible to international markets. The China Daily contributors argued that large production volumes do not automatically demonstrate unfair competition. They attributed China's competitive position in electric vehicles, solar panels and batteries to decades of industrial investment, technological development, infrastructure construction and cooperation among businesses, universities, research institutions, investors and government agencies. They also distinguished temporary supply imbalances from structural overcapacity, arguing that production exceeding current demand can reflect investment cycles, changing consumption patterns and technological transitions rather than permanent market distortions. IEA projections indicate that global renewable electricity capacity could increase by approximately 4,600 gigawatts between 2025 and 2030, with solar photovoltaic technology accounting for nearly 80 percent of the expansion. Nevertheless, the projected increase would remain insufficient to fulfill the international target. Battery storage requirements present another challenge. Under the IEA's Net Zero Emissions Scenario, global battery storage capacity needs to increase approximately 14-fold from its 2023 level to reach 1,200 gigawatts by 2030. RealClearMarkets presented a contrasting assessment, emphasizing the competitive consequences of China's extensive government assistance to manufacturers. Its December 8 commentary cited the Organization for Economic Cooperation and Development (OECD), an intergovernmental organization comprising 38 market-based democracies, including the United States. According to the OECD assessment cited by RealClearMarkets, Chinese companies operating in favored sectors receive between three and eight times the measurable state support available to competitors from OECD countries. The commentary attributed a substantial portion of China's increased global market share in recent decades to this difference in government assistance. The competing assessments highlight different explanations for China's manufacturing advantage. While China Daily emphasized industrial development, economies of scale and unmet global demand, RealClearMarkets focused on the influence of state support and its implications for international competition. China Daily also highlighted China's efforts to expand access to its domestic market through the China International Import Expo, established in 2018 as the world's first national-level exhibition dedicated to imports. The value of intended deals increased from $57.83 billion in 2018 to a record $83.49 billion in 2025. The 2025 exhibition attracted 4,108 companies from 138 countries and regions, according to China Daily. The figures were presented as evidence of China's efforts to strengthen international commercial connections alongside its manufacturing and export activities."
+  },
+  {
+   "id": "a49",
+   "category": "intl-org",
+   "title": "China Green Technology Expansion Fuels Global Trade Dispute",
+   "publisher": "cwibc.co.id",
+   "date": "2026-12-09 03:53",
+   "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Md2YweEpVMzloelRLWmtqMk5zeU9KTTYwRE1PNi1YNURJdnVTRlZyZ2dpTmlBczlMODUyb2U3SVVKQ0NwWUxpTFFLdktCa3ZZYlpfZE5CUWtwWWpabHhhSVBQYw?oc=5",
+   "enrichError": "",
+   "text": "0 Reads Last Update Dec 9, 2026 - 02:53 Share WhatsApp MA JUN FOR CHINA DAILY Smallest Font Largest Font China's growing manufacturing influence has intensified disagreements with Western economies over international trade , industrial subsidies and market competition. The debate, highlighted in separate publications on December 8, 2026, centers on whether China's expanding green technology production represents excessive capacity or a competitive challenge to established industrial powers. The dispute particularly affects electric vehicles, solar panels, lithium-ion batteries and other clean energy technologies. China Daily contributors Li Xing and Li Xuan argue that assessments based primarily on domestic consumption overlook substantial unmet international demand for renewable energy products. However, an analysis published by RealClearMarkets presents a contrasting perspective, highlighting the scale of government assistance available to Chinese manufacturers and its potential impact on international competition. According to the International Renewable Energy Agency, the global weighted-average cost of utility-scale photovoltaic electricity declined by 90 percent between 2010 and 2024. Crystalline silicon solar module costs fell approximately 97 percent during the same period. The International Energy Agency also estimates that lithium-ion battery prices dropped approximately 90 percent between 2010 and 2023. These reductions have helped make clean energy technologies more affordable across international markets. Li Xing and Li Xuan argue that China's manufacturing advantages reflect decades of industrial investment, technological development, infrastructure construction and integrated supply chains. They also identify cooperation among businesses, universities, research institutions, investors and government agencies as an important contributor to industrial competitiveness. The contributors distinguish temporary supply imbalances from structural industrial overcapacity. They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand. According to the IEA, global renewable electricity capacity is projected to increase by approximately 4,600 gigawatts between 2025 and 2030. Solar photovoltaic technology is expected to account for nearly 80 percent of that expansion. Nevertheless, existing renewable energy development plans are projected to deliver only approximately 2.6 to 2.7 times the world's 2022 renewable energy capacity by 2030, below the COP28 commitment to triple global renewable energy capacity. Battery storage requirements also remain substantial. Under the IEA's Net Zero Emissions Scenario, global battery storage capacity must increase approximately 14-fold from its 2023 level to reach 1,200 gigawatts by 2030. These projections underpin the argument that current manufacturing surpluses could reflect delayed deployment rather than permanently excessive production. Developing economies, in particular, represent an important market for affordable renewable energy equipment. RealClearMarkets offers a different assessment of China's industrial expansion, emphasizing the role of government support in strengthening domestic manufacturers. The publication cites an assessment by the Organization for Economic Cooperation and Development, which includes 38 market-based democracies. According to the OECD assessment cited by RealClearMarkets, Chinese companies in favored industries receive three to eight times the measurable state support available to competitors from OECD countries. The analysis argues that this assistance has contributed substantially to China's growing share of international markets. The disagreement reflects competing assessments of the relationship between industrial policy, manufacturing efficiency and international market fairness. While the China Daily contributors emphasize global demand and production competitiveness, the RealClearMarkets analysis focuses on differences in government support. China has also expanded initiatives intended to strengthen international commercial relationships. The China International Import Expo, established in 2018, provides a platform for international suppliers seeking access to Chinese consumers. According to China Daily, the expo's intended deal value increased from $57.83 billion in 2018 to a record $83.49 billion in 2025. Its 2025 edition attracted 4,108 companies from 138 countries and regions."
+  },
+  {
+   "id": "a50",
+   "category": "intl-org",
+   "title": "China’s Green Tech Capacity Fuels Dispute Over Global Trade",
+   "publisher": "Peradaban.id",
+   "date": "2026-12-09 03:53",
+   "url": "https://peradaban.id/en/china-green-tech-trade-dispute",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5aZE0ydHFGUUtGTTZSTFk0cjg4aHdqR1JmcWF1TUVnTHNpVmJ2NWdzajY2S0RtakFyT2J5c3BtVUJmX0otNHAxVTZ1NmVLVU13SVZSR3NueXpfY2xic1BuMFIxVXE?oc=5",
+   "enrichError": "",
+   "text": "3 Reads Last Update Dec 9, 2026 - 02:53 Share WhatsApp MA JUN / FOR CHINA DAILY Smallest Font Largest Font Growing tensions over China's manufacturing dominance are exposing competing views of global industrial competition, with Chinese commentators defending the country's green technology expansion while international critics point to extensive government support. The debate, highlighted in two opinion articles published on December 8, 2026, centers on electric vehicles, solar panels, batteries and their effects on international markets. In China Daily, Li Xing and Li Xuan argue that measuring industrial capacity exclusively against domestic consumption overlooks the growing international demand for clean energy products. They contend that China's manufacturing expansion helps make renewable energy technologies more affordable and accessible worldwide. The authors cite International Renewable Energy Agency data showing that the global weighted-average cost of utility-scale photovoltaic power declined by 90 percent between 2010 and 2024. Crystalline silicon solar module costs fell approximately 97 percent over the same period. The International Energy Agency also estimates that lithium-ion battery prices dropped around 90 percent between 2010 and 2023. According to the China Daily contributors, manufacturing scale, technological development, integrated supply chains and industrial investment have contributed to these reductions. Global demand projections provide another argument in their assessment. The IEA projects that renewable electricity capacity will increase by approximately 4,600 gigawatts between 2025 and 2030, with solar photovoltaic technology accounting for nearly 80 percent of the expansion. However, the projected growth would still fall short of the international commitment to triple renewable energy capacity by 2030. The IEA's Net Zero Emissions Scenario also indicates that global battery storage capacity must increase approximately 14-fold from its 2023 level to reach 1,200 GW by 2030. Li Xing and Li Xuan distinguish between temporary supply imbalances and structural industrial overcapacity. They argue that production exceeding immediate demand does not automatically demonstrate unfair competition, particularly when international markets have substantial projected demand that has yet to materialize. A contrasting assessment appeared in RealClearMarkets on December 8. Its article highlights concerns about China's long-standing government support for manufacturers, including businesses that are state-owned or operate under state direction. The publication cites an assessment by the Organization for Economic Cooperation and Development, which comprises 38 market-based democracies, including the United States. According to the OECD assessment referenced by RealClearMarkets, Chinese companies in favored industries receive three to eight times as much measurable state support as competitors from OECD countries. This assessment challenges the argument that China's manufacturing competitiveness can primarily be explained by technological progress, productivity and economies of scale. It places government involvement and differences in industrial support at the center of the international competition debate. The China Daily contributors also point to China's efforts to expand international trade through the China International Import Expo, established in 2018. The event's intended deal value increased from $57.83 billion in its inaugural year to a record $83.49 billion in 2025. The 2025 exhibition attracted 4,108 companies from 138 countries and regions, according to China Daily. The figures were presented as evidence of China's efforts to expand its role as a market for international suppliers alongside its manufacturing and export activities."
+  },
+  {
+   "id": "a51",
+   "category": "intl-org",
+   "title": "US natural gas output and demand to hit record highs in 2026 and 2027, EIA says",
+   "publisher": "BOE Report",
+   "date": "2026-12-09 03:45",
+   "url": "https://boereport.com/2026/12/08/us-natural-gas-output-and-demand-to-hit-record-highs-in-2026-and-2027-eia-says/",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMkZTTEpGNGw3bGpWdnpoZXNRNV9ib3ZPampLN2JZU2Q3eUZudnp2bGswQmFpUFZ6UVl0djhtQm44UXVUYW9wdWpBLVc2NlZDU05ZRXU1ckJZd01DSWk4X1BRMzhBcjdaM2JfNS1lSE1hYW1HUk9xS0xRVml4ZHlQV3pHVlRIM0xncFBkbEpVbDVtc2hPS0RnajMya2N3alZvQTRQTTVmN0tWSGphdmN5UGVB0gG3AUFVX3lxTFBwMWcyRHdGNGVGUmlXeGxhblZIQzB0RXZPdXYydDhxRUwxcGdjdjFWX19jRndYWlh1bWJxU3JuNDNRLTZXRnExYVRYekFlUWwtdTFIZ3ZjNk5POXlkQUl6dVN4S0Rkd0N1T2ROaTBiQ2RXVW5xeWtkTDREWU4wYUpJSmNsckZ4cS1LUlRsZVFaVTAtVFJnTENONFR4eThScnBmcnl4QVRZdXp2cU5Tbzczdm5BQVNtNA?oc=5",
+   "enrichError": "",
+   "text": "US natural gas supply and demand will both rise to record highs in 2026 and 2027, the US Energy Information Administration said in its Short-Term Energy Outlook on Tuesday. The EIA projected dry gas production will rise from a record 108.4 billion cubic feet per day (bcfd) in 2025 to 113.2 bcfd in 2026 and 118.7 bcfd in 2027. If correct, 2026 would be the second year in a row of record output. The agency also projected domestic gas consumption will rise from a record 93.0 bcfd in 2025 to 93.8 bcfd in 2026 and 96.2 bcfd in 2027. If correct, 2026 would be the fifth year in a row of record demand. The December projections for 2026 were higher than the EIA’s forecast in November of 113.0 bcfd for production and 92.3 bcfd for demand. The agency forecast average US liquefied natural gas exports would rise from a record 15.1 bcfd in 2025 to 17.7 bcfd in 2026 and 19.2 bcfd in 2027. With power generators expected to burn less coal in coming years, the EIA projected US coal production would drop from a two-year high of 528.4 million short tons in 2025 to 518.2 million tons in 2026 and 499.5 million tons in 2027, the lowest since 1963. The agency projected carbon dioxide emissions from fossil fuels would decline from a three-year high of 4.917 billion metric tons in 2025 to 4.847 billion tons in 2026 as oil and coal use decreases, before rising to 4.874 billion tons in 2027 as oil and gas use increases."
+  },
+  {
+   "id": "a52",
+   "category": "intl-org",
+   "title": "EIA: Brent to average $85/bbl in 2027 as global oil inventories build",
+   "publisher": "Oil & Gas Journal",
+   "date": "2026-12-09 03:29",
+   "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNkh1UWEtYko1SDFlNXFhU24tSjd5UUpFV0xKNVBOWWNadndDdHJTeWgwd1JWa0pjZTJ1UEVFOUNEMzE1OUhqOEpMampmQTJpVDlLX2poSHB0QWZmaVVyTW4yVXhQQkxibElQcEVnRkIteU9EMW5LTnhUenljTlpqVy1tN1lTeTRSbl9OV0pYaFR6TnZOeXJheUFKS1hyWmtsQkN6X0xaNEpZbkhpRnh6THFaZHNwY2RJd25GcFFFSG5wdkhmX0g1d2xsMHZYLWtvWlE?oc=5",
+   "enrichError": "",
+   "text": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026, according to the US Energy Information Administration’s (EIA) December Short-Term Energy Outlook (STEO). Brent spot prices averaged $96/bbl in November, down $28/bbl from October, partly reflecting increased Middle East crude oil exports in October. Attacks on regional oil infrastructure and constrained oil flows through the Strait of Hormuz pushed Brent prices back above the November average during the first week of December. EIA estimates Middle East crude oil production shut-ins averaged 3.2 million b/d in November, up from 1.8 million b/d in October but below the peak of 10.9 million b/d in May. Saudi Arabia and Iran accounted for 1.3 million b/d and 1.1 million b/d, respectively, of November shut-ins. Despite continued constraints on Middle East oil exports, EIA estimates global oil inventories are building at a rate of more than 1.2 million b/d in fourth-quarter 2026 following average withdrawals of more than 2.0 million b/d over the previous two quarters. The risk of supply disruptions and longer shipping routes, however, will limit the near-term impact of inventory builds on oil prices. EIA expects Brent to average around $95/bbl in December. EIA expects overland bypass routes, ship-to-ship transfers, and new UAE pipeline capacity scheduled to come online in 2027 to support a recovery in Middle East oil production. Regional production outside Iran is expected to return to pre-conflict averages by the end of second-quarter 2027, while Iranian exports remain constrained throughout the forecast period. Global oil inventories are forecast to build by 3.4 million b/d in first-half 2027, pushing Brent prices below $90/bbl in the second quarter. Continued inventory builds are expected to bring Brent prices down to an average of $77/bbl in fourth-quarter 2027. EIA cautioned, however, that Middle East crude oil flows through both the Strait of Hormuz and alternative routes will likely remain susceptible to disruption, contributing to short-term price volatility. EIA also revised its historical global oil demand estimates upward to better account for refined petroleum product consumption in non-OECD countries, particularly in Asia. The agency now estimates global petroleum consumption was almost 1 million b/d higher on average in 2022–2024 than previously estimated and has raised its estimate of 2025 global oil consumption by 0.4 million b/d. With its 2026 demand forecast unchanged from November, EIA now estimates global liquid fuels consumption will decline by 2.3 million b/d this year, largely reflecting lower consumption in China and reduced economic activity and air travel in the Middle East. Global demand is forecast to increase by 1.9 million b/d in 2027. US crude oil production is forecast to average 13.9 million b/d in 2026 and 14.3 million b/d in 2027. Continued tightness in global distillate markets and high distillate prices drove US refinery utilization to 96% in November, the highest for any November on record. EIA expects high distillate margins to sustain high refinery utilization during the 2026-2027 winter season, contributing to increasing gasoline inventories in December and January. US retail gasoline prices are expected to continue declining through February 2027 and remain below $4.00/gal over the coming year. EIA forecasts gasoline prices to average $3.52/gal in 2027, down from $3.84/gal in 2026. US gasoline consumption is forecast to average 8.77 million b/d in 2026, down just under 2% year-over-year, before remaining largely unchanged in 2027. EIA attributed lower gasoline consumption primarily to increasing vehicle fleet fuel efficiency. EIA forecasts Henry Hub natural gas spot prices to average $2.91/MMbtu in 2027, down from $3.42/MMbtu in 2026. US domestic natural gas consumption is expected to increase by almost 3% in 2027 following growth of almost 1% in 2026. Residential and commercial consumption will drive growth in 2027 as temperatures turn colder, while consumption for power generation is forecast to remain flat. EIA raised its forecasts for industrial natural gas consumption by 4.3% for 2026 and 4.2% for 2027 following upward revisions to historical consumption data reported in its Natural Gas Annual. Industrial consumption is forecast to reach 25.5 bcfd in 2027, up 3% from 2025. US LNG exports are forecast to increase to 19.2 bcfd in 2027 from 17.7 bcfd in 2026, representing a 27% increase from 2025. Three new US Gulf Coast LNG export terminals are expected to start up in 2027. NextDecade Corp. expects its first train at Rio Grande LNG to begin production in second-quarter 2027. Venture Global Inc. expects first production at CP2 LNG around July 2027, while Sempra expects its first train at Port Arthur LNG in Texas to begin production near yearend 2027."
+  },
+  {
+   "id": "a53",
+   "category": "intl-org",
+   "title": "EIA lowers forecasts for 2027 gasoline prices",
+   "publisher": "Transport Topics",
+   "date": "2026-12-09 03:23",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8xVTJDVDZoczRtWWphX3BzS21JLWd5WHgwdGdOOV9XR1VYa3FNakV2MlZhVE1oekdBQ0ItdnZrT3RZVHVTc3V0VVZYbDI0cWZDSmUzZlNkX0Zpdjc1d0NCQTVONVFDZG5JMXdVZg?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (429)",
+   "text": ""
+  },
+  {
+   "id": "a54",
+   "category": "intl-org",
+   "title": "EIA Sees US Crude Oil Output At A Record 13.9M Barrels Per Day In 2026",
+   "publisher": "Forbes Middle East",
+   "date": "2026-12-09 02:51",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOS2tON1g0VkVSVWl3elNDel92cUt6ZmlfcjZyYi1nUTlGTFNBdnQ1OGVQYzdQT3o5U0FuZjF5aVhXbjBTSFdvZUhza09sdmJfZ3A2VmZGcGVPNUVYMjk1bWxzWUFLb0loTHRVR096MWwyaVExb185X0tQX0l4cjNiN2JqWDNtb01lZTd3SXE5Q3dveThxM1RuLVcxZE92X1daaDB0NG9kU1MwUVNGNFhXakxoY1FGcllOYUE?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (429)",
+   "text": ""
+  },
+  {
+   "id": "a55",
+   "category": "intl-broker",
+   "title": "A Transformer Shortage Threatens the Age of Electricity",
+   "publisher": "Carnegie Endowment for International Peace",
+   "date": "2026-12-09 02:32",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMTRja01vXy1sQVUtUWxGczB6RS1wdTZLeWJ4N3JoX3ZyNUR1Zy1vY0hVRWNGQkYtTkYwMk1fWDV4SGcyZHZ6YkV2T3JvSW13MUZEUWNvSjVOS1NCUjRBcUZjWGQ4WTRaLUQ0dlpPX2RSQlVuX0pONXljZFJMcUJyQ2cybExxaEV2eG9yUFRYVEVXeDNqWG5aTGpwNURsN2lwQjFCUw?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (429)",
+   "text": ""
+  },
+  {
+   "id": "a56",
+   "category": "intl-org",
+   "title": "EIA is lowering its 2027 gasoline price forecast as crude oil prices fall",
+   "publisher": "Quartz",
+   "date": "2026-12-09 02:25",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9id1pEUWJfUl91cUwtV1RETGp4YnhXZ3Z3a2oxSm1pcmMwTGVvY3J3ajhic29Hd3hReGFGTlZMWTdyZk8wQVdhaV9Ia2lIMjI3c1AwQzJ2akJxMTJqckZzV1lUd0M4amt6elhuYzRCeHVicnplbVBhZHZlaw?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (rate limited)",
+   "text": ""
+  },
+  {
+   "id": "a57",
+   "category": "intl-broker",
+   "title": "Data Center Developers Shift Toward MISO Grid Network",
+   "publisher": "Wisevoter",
+   "date": "2026-12-09 02:05",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMEY4dmJpVzFWbDc0WEE1SWM2azRwOUoxbUdBUVk0UEplTjNvZTEycXF2THVuYzNlSmcxcTFSaXFRNWRUbWQ2TnF4YmFDSkxSS3NRYmw0bUxfejVPbnM5RVNIUmNsREVlMzY4WFR2dV9ZX3pjME5TbXBFLTc5QUhOTS14VjVTcnM?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (rate limited)",
+   "text": ""
+  },
+  {
+   "id": "a58",
+   "category": "intl-media",
+   "title": "A Large Load Power Framework for PJM States",
+   "publisher": "RMI",
+   "date": "2026-12-09 01:49",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBPWHMwWW5qc3JUeTJPZ3lQb25DLVNtQmVqcHBUZ21PUmhuRmZoX3ZHakgwVFhyVjJ1cEFzREtxOEpBVkdNN3FTYk9BTS1oM0xQdXFCUUd6VlR4MnpTX0RjdV8wRTJSM1hwNk1HQ2tRNmRacWFUV2FkTEFn?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (rate limited)",
+   "text": ""
+  },
+  {
+   "id": "a59",
+   "category": "intl-media",
+   "title": "Climate experts expect energy security concerns to accelerate China’s transition",
+   "publisher": "Sustainable Views",
+   "date": "2026-12-09 01:35",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSEl1ckVIZ2NnZXNJZnV3QjkwSlBIZjlYQlh6OEM5eUxPZzFQbXZjTXRyVVdBeks0OXpwaDRIUWZ2VWN2TjBNcklrTk13V295aExTR2tKS3RIcHB2QTdyRkxzRUJqT3R0czFEcEM0Nk04X3Z6OXJBb2FfTDU1RGhiUHc5VQ?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (rate limited)",
+   "text": ""
+  },
+  {
+   "id": "a60",
+   "category": "intl-media",
+   "title": "Eco Wave Power Lands Letter of Intent for 329 MW Wave Energy Project in Micronesia",
+   "publisher": "eco magazine",
+   "date": "2026-12-09 01:01",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOOHdCVmU1b0doRGRieVhIUWRwNXpyNDhxTUo4MmpMUGk0TG5hR1VXQXpURFlHMUpZd0xxM3F2bC1oU0ptazA5QlJmZVIwNkVRcnZmd2haYnJVSkdmdGZmZ1QyY2JxODUyeWNPNjA2bGxJQ0dyVEt5VlFmbUdjaDVHYkRhUjNfV3ZWcDI0SkhqcEgxWU51WVZudGZUazBVZFJSb0FwaHV2RUJldUJMckhEXzZ1M0o3OU4zS0xNMkhB?oc=5",
+   "aggregatorUrl": "",
+   "enrichError": "link not resolved (rate limited)",
+   "text": ""
+  }
+ ]
+}
