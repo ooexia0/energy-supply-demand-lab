@@ -4,12 +4,14 @@ Sources cover 8 research dimensions — macro energy-power strategy, AI computin
 power & digital infrastructure, electricity demand & end-use electrification,
 installed generation capacity & mix, grid investment & power equipment, new
 energy supply chains & hydrogen/storage, power markets & carbon mechanisms, and
-primary energy & fuel markets — across official briefings, domestic brokerages,
-research institutes, industry associations, media commentary, international
-organisations and global investment banks (see FEEDS). For every article whose
-text can be read, DeepSeek extracts explicit judgements, research theme, speaker
-and a verbatim quote (plus Chinese translation for foreign quotes). Drafts are
-saved to data/review/views/YYYY-MM-DD.json with status "pending" for human review.
+primary energy & fuel markets — across official briefings, flagship industry
+newspapers (China Electric Power News / 中国电力报 & China Energy News / 中国能源报),
+domestic brokerages, research institutes, industry associations, media commentary,
+international organisations and global investment banks (see FEEDS, LISTS and
+collect_zgnyb_epaper). For every article whose text can be read, DeepSeek extracts
+explicit judgements, research theme, speaker and a verbatim quote (plus Chinese
+translation for foreign quotes). Drafts are saved to data/review/views/YYYY-MM-DD.json
+with status "pending" for human review.
 
 Environment: DEEPSEEK_API_KEY (required unless --dry-run), DEEPSEEK_MODEL,
 DEEPSEEK_BASE_URL. Python 3.10+, standard library only.
@@ -94,7 +96,9 @@ FEEDS = [
     ('cn-research', '发电装机与电源转型', '"发电装机" OR "电源结构" OR "置信出力" OR "小型堆" OR "煤电转型" 预测 OR 2030', False),
     ('cn-research', '电碳耦合与绿电直连', '"全国碳市场" OR "绿电直连" OR "绿证" OR "碳足迹" OR "CBAM" 电力 OR 电解铝 OR 钢铁 研究 OR 报告', False),
     ('cn-research', '宏观战略与院士观点', '中国电机工程学会 OR 国家气候战略中心 OR 院士 "新型电力系统" OR "碳排放双控" OR "长时储能"', False),
-    # 国内媒体与专家评论
+    # 行业权威两报（《中国电力报》、《中国能源报》）与中央媒体评论专栏
+    ('cn-media', '中国电力报', 'site:cpnn.com.cn "中国电力报" OR "中能观察" OR "中国能源观察" OR "评论" OR "专家" OR "院士" 电力 OR 电网 OR 新能源 OR 储能 OR 算电协同 OR 电力市场', False),
+    ('cn-media', '中国能源报', 'site:paper.people.com.cn/zgnyb OR "中国能源报" 评论 OR 观察 OR 专家 OR 院士 OR 专访 能源 OR 电力 OR 电网 OR 储能 OR 算力 OR 氢能', False),
     ('cn-media', '中央媒体评论', '人民日报 OR 新华社 OR 经济日报 OR 求是 能源 OR 电力 OR 算电协同 评论 OR 观察', False),
     ('cn-media', '行业媒体与专家', '中国能源报 OR 中国电力报 OR 上海证券报 OR 证券时报 专家 OR 院士 电力供需 OR 电网投资 OR 储能', False),
     ('cn-media', '市场与燃料观点', '专家 认为 OR 预计 电力市场 OR 现货电价 OR 动力煤 OR LNG', False),
@@ -122,13 +126,22 @@ FEEDS = [
 LISTS = [
     ('cn-official', '国家能源局', 'https://www.nea.gov.cn/xwzx/', r'/(20\d{6})/[0-9a-f]{32}/c\.html', False),
     ('cn-official', '国家发展改革委', 'https://www.ndrc.gov.cn/xwdt/xwfb/', r't(20\d{6})_\d+\.html$', False),
-    ('cn-media', '中国电力新闻网', 'https://www.cpnn.com.cn/', r'/t(20\d{6})_\d+\.html$', False),
+    # 《中国电力报》/中能传媒（中国能源新闻网）核心观点、观察与深度评论专栏直采
+    ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/baogao2023/', r'/t(20\d{6})_\d+\.html$', False),
+    ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/zngc/', r'/t(20\d{6})_\d+\.html$', False),
+    ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/nytt/', r'/t(20\d{6})_\d+\.html$', False),
+    ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/', r'/t(20\d{6})_\d+\.html$', False),
     ('cn-media', '中国电力网', 'http://www.chinapower.com.cn/', r'/(?:xw|zx|dl|gd|sj)[\w/]*/(20\d{6})/\d+\.html', False),
     ('cn-media', '新华网能源', 'http://www.news.cn/energy/', r'/(20\d{6})/[0-9a-f]{32}/c\.html$', False),
     ('cn-media', '中国经济网能源', 'http://www.ce.cn/cysc/ny/', r'/t(20\d{6})_\d+\.shtml$', False),
     ('intl-org', 'IEA', 'https://www.iea.org/news', r'^/(?:news|commentaries)/[a-z0-9-]{12,}$', True),
     ('intl-org', 'Ember', 'https://ember-energy.org/latest-insights/', r'/latest-insights/[a-z0-9-]{12,}/?$', True),
 ]
+
+ZGNYB_INDEX = 'http://paper.people.com.cn/zgnyb/pc/layout/index.html'
+ZGNYB_PRIORITY_BOARDS = re.compile(r'评论|观察|能源革命|双碳|科技|装备|高质量发展|专题|年会|圆桌|对话|论坛|要闻|国际')
+ZGNYB_SKIP_TITLES = re.compile(r'^(?:广告|图片新闻|本版责编|报眉|目录|入围企业|创新成果名单)$|一图读懂')
+PRESS_LABELS = {'中国电力报', '中国能源报'}
 
 
 def feed_url(query, english, days):
@@ -176,6 +189,71 @@ def seen_keys(today):
     return titles, urls
 
 
+def collect_zgnyb_epaper(now, days, per_feed):
+    """Collect opinion, observation and feature articles from People's Daily《中国能源报》digital epaper.
+
+    《中国能源报》publishes weekly (typically Mondays), so a minimum 8-day rolling window is used
+    while seen_keys() prevents drafting any article twice across daily runs.
+    """
+    epaper_cutoff = (now - timedelta(days=max(days, 8))).strftime('%Y-%m-%d')
+    items, errors = [], []
+    try:
+        index_html = get_page(ZGNYB_INDEX)
+    except (HTTPError, URLError, TimeoutError, OSError) as error:
+        return [], [f'中国能源报数字报: {error}']
+
+    boards = []
+    seen_nodes = set()
+    for href, raw_label in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*node_\d+\.html)["\'][^>]*>(.*?)</a>', index_html):
+        board_label = clean(raw_label)
+        if '广告' in board_label:
+            continue
+        node_url = urljoin(ZGNYB_INDEX, href)
+        if node_url in seen_nodes:
+            continue
+        seen_nodes.add(node_url)
+        priority = 0 if ZGNYB_PRIORITY_BOARDS.search(board_label) else 1
+        boards.append((priority, board_label, node_url))
+
+    boards.sort(key=lambda b: b[0])
+    seen_articles = set()
+    cap = max(per_feed * 2, 24)
+    for _, board_label, node_url in boards[:16]:
+        try:
+            node_html = get_page(node_url)
+        except (HTTPError, URLError, TimeoutError, OSError) as error:
+            errors.append(f'中国能源报({board_label}): {error}')
+            continue
+        for href, raw_title in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*content_\d+\.html)["\'][^>]*>(.*?)</a>', node_html):
+            title = re.sub(r'^[·•\s]+', '', clean(raw_title))
+            if len(title) < 6 or ZGNYB_SKIP_TITLES.search(title):
+                continue
+            full_url = urljoin(node_url, href)
+            if full_url in seen_articles:
+                continue
+            seen_articles.add(full_url)
+            m = re.search(r'/content/(20\d{2})(\d{2})/(\d{2})/content_\d+\.html', full_url)
+            date = f'{m.group(1)}-{m.group(2)}-{m.group(3)}' if m else ''
+            if date and date < epaper_cutoff:
+                continue
+            items.append({
+                'title': title,
+                'publisher': '中国能源报',
+                'date': date,
+                'url': full_url,
+                'feed': f'中国能源报·{board_label}' if board_label else '中国能源报',
+                'snippet': board_label,
+                'category': 'cn-media',
+                'english': False,
+                'minCutoff': epaper_cutoff,
+                'pressPriority': 'zgnyb',
+            })
+            if len(items) >= cap:
+                return items, errors
+        time.sleep(0.15)
+    return items, errors
+
+
 def collect(now, days, per_feed):
     since = now - timedelta(days=days)
     found, errors = [], []
@@ -187,6 +265,11 @@ def collect(now, days, per_feed):
                 for item in items:
                     item['category'] = category
                     item['english'] = english
+                    pub_blob = label + ' ' + item.get('publisher', '')
+                    if '中国电力报' in pub_blob or '中国能源新闻网' in pub_blob:
+                        item['pressPriority'] = 'cpnn'
+                    elif '中国能源报' in pub_blob:
+                        item['pressPriority'] = 'zgnyb'
                 found += items
                 break
             except (HTTPError, URLError, TimeoutError, ET.ParseError, OSError) as error:
@@ -199,31 +282,57 @@ def collect(now, days, per_feed):
         try:
             page = get_page(url)
         except (HTTPError, URLError, TimeoutError, OSError) as error:
-            errors.append(f'{label}: {error}')
+            errors.append(f'{label}({url}): {error}')
             continue
         links, kept = set(), 0
         for href, text in re.findall(r'(?is)<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', page):
             title = re.sub(r'^(News|Commentary|Press release|Report)\s+', '', clean(text))
             match, full = re.search(pattern, href), urljoin(url, href)
-            if not match or len(title) < 8 or full in links:
+            if not match or len(title) < 8 or '一图读懂' in title or full in links:
                 continue
             links.add(full)
             stamp = ''.join(g for g in match.groups() if g)
             date = f'{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}' if stamp else ''
             if date and date < cutoff:
                 continue
-            found.append({'title': title, 'publisher': label, 'date': date, 'url': full, 'feed': label,
-                          'snippet': '', 'category': category, 'english': english})
+            found.append({
+                'title': title, 'publisher': label, 'date': date, 'url': full, 'feed': label,
+                'snippet': '', 'category': category, 'english': english,
+                'pressPriority': 'cpnn' if label == '中国电力报' else '',
+            })
             kept += 1
             if kept >= per_feed:
                 break
+    epaper_items, epaper_errors = collect_zgnyb_epaper(now, days, per_feed)
+    found += epaper_items
+    errors += epaper_errors
+
+    # Normalise date key to YYYY-MM-DD so same-day RSS items ('YYYY-MM-DD HH:MM') do not crowd out direct scrapes ('YYYY-MM-DD')
     unique, keys = [], set()
-    for item in sorted(found, key=lambda i: i['date'] or '9999', reverse=True):
+    for item in sorted(found, key=lambda i: ((i['date'] or '')[:10] or '0000-00-00', 1 if i.get('pressPriority') else 0, i['date'] or ''), reverse=True):
         key = normal(item['title'])
         if key and key not in keys:
             keys.add(key)
             unique.append(item)
     return unique, errors
+
+
+def select_candidates(collected, titles, urls, limit):
+    """Ensure both《中国电力报》and《中国能源报》get balanced guaranteed slots alongside general feeds."""
+    unseen = [c for c in collected if normal(c['title']) not in titles and c['url'] not in urls]
+    cpnn = [c for c in unseen if c.get('pressPriority') == 'cpnn']
+    zgnyb = [c for c in unseen if c.get('pressPriority') == 'zgnyb']
+    other = [c for c in unseen if not c.get('pressPriority')]
+    press_total = max(6, int(limit * 0.4))
+    q_cpnn = min(len(cpnn), press_total // 2)
+    q_zgnyb = min(len(zgnyb), press_total - q_cpnn)
+    chosen = cpnn[:q_cpnn] + zgnyb[:q_zgnyb]
+    rem = max(0, limit - len(chosen))
+    chosen += other[:rem]
+    if len(chosen) < limit:
+        leftover_press = cpnn[q_cpnn:] + zgnyb[q_zgnyb:]
+        chosen += leftover_press[:limit - len(chosen)]
+    return chosen[:limit]
 
 
 ENERGY = re.compile(
@@ -234,7 +343,7 @@ ENERGY = re.compile(
 )
 NOISE = re.compile(
     r'sign in|sign up|subscribe|newsletter|cookie|javascript|skip to|view all|log in|all rights reserved|you are connecting|'
-    r'版权所有|责任编辑|免责声明|扫一扫|分享到|查看余下全文|当前位置|https?://',
+    r'版权所有|版权归中国能源传媒|国务院新闻办公室批准|京ICP备|责任编辑|免责声明|扫一扫|分享到|查看余下全文|当前位置|未经书面授权禁止使用|https?://',
     re.I,
 )
 
@@ -253,6 +362,20 @@ def get_page(url, limit=2_000_000):
         return raw.decode('utf-8', 'replace')
 
 
+def infer_url_date(url, page=''):
+    """Extract YYYY-MM-DD from common newspaper URL patterns or People's Daily epaper datelines."""
+    m = (re.search(r'/content/(20\d{2})(\d{2})/(\d{2})/content_\d+\.html', url)
+         or re.search(r'/t(20\d{2})(\d{2})(\d{2})_\d+\.[a-z]+', url)
+         or re.search(r'/(20\d{2})/(\d{2})(\d{2})/c\d+-\d+\.html', url)
+         or re.search(r'/(20\d{2})(\d{2})(\d{2})/[0-9a-f]{32}/c\.html', url))
+    if m:
+        return f'{m.group(1)}-{m.group(2)}-{m.group(3)}'
+    m2 = re.search(r'《\s*中国能源报\s*》\s*[（(]\s*(20\d{2})年(\d{2})月(\d{2})日', page)
+    if m2:
+        return f'{m2.group(1)}-{m2.group(2)}-{m2.group(3)}'
+    return ''
+
+
 def page_text(url, limit=6000):
     """Article paragraphs without navigation, sign-up prompts or footers."""
     response = urlopen(Request(url, headers={'User-Agent': BROWSER}), timeout=20)
@@ -267,7 +390,7 @@ def page_text(url, limit=6000):
         page = raw.decode('utf-8', 'replace')
     found = (re.search(r'(?is)(?:article:published_time|datePublished|pubdate|publishdate)["\']?\s*(?:content=|:)\s*["\']?(20\d{2}-\d{2}-\d{2})', page)
              or re.search(r'(?is)<time[^>]+datetime=["\'](20\d{2}-\d{2}-\d{2})', page))
-    published = found.group(1) if found else ''
+    published = found.group(1) if found else infer_url_date(url, page)
     best = ''
     for strip in ('script|style|nav|footer|header|aside|form', 'script|style|nav|footer|aside'):
         cleaned = re.sub(rf'(?is)<({strip})[^>]*>.*?</\1>', ' ', page)
@@ -275,7 +398,10 @@ def page_text(url, limit=6000):
         if len(text) >= 200:
             return text[:limit], published
         best = max(best, text, key=len)
-    box = re.search(r'(?is)<div[^>]+class=["\'][^"\']*(?:TRS_Editor|article-content|article_con|detail|zw|content)[^"\']*["\'][^>]*>(.*)', page)
+    box = re.search(
+        r'(?is)<div[^>]+(?:id=["\']ozoom["\']|class=["\'][^"\']*(?:TRS_Editor|article-content|article_con|detail|zw|content|rm_txt_con)[^"\']*["\'])[^>]*>(.*)',
+        page,
+    )
     if box:
         body = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', box.group(1)[:60000])
         text = ' '.join(keep_paragraphs(re.split(r'(?i)</div>|<br\s*/?>|</p>', body)))
@@ -283,8 +409,22 @@ def page_text(url, limit=6000):
     return best[:limit], published
 
 
+def normalize_press_publisher(candidate):
+    """Canonicalise publisher names for《中国电力报》and《中国能源报》articles."""
+    url = candidate.get('url', '')
+    pub = candidate.get('publisher', '')
+    text = candidate.get('text', '')[:600]
+    if 'paper.people.com.cn/zgnyb' in url or '《中国能源报》' in text or '中国能源报' in pub:
+        candidate['publisher'] = '中国能源报'
+    elif 'cpnn.com.cn' in url or '中国电力报' in pub or '中国电力新闻网' in pub or '中国能源新闻网' in pub:
+        candidate['publisher'] = '中国电力报'
+
+
 def focus(page):
-    """Narrow to the <article> or <main> block when it holds the body."""
+    """Narrow to the <article>, <div id="ozoom"> or <main> block when it holds the body."""
+    ozoom = re.search(r'(?is)<div[^>]+id=["\']ozoom["\'][^>]*>(.*?)</div>\s*</div>', page)
+    if ozoom and len(ozoom.group(1)) > 400:
+        return ozoom.group(1)
     for tag in ('article', 'main'):
         block = re.search(rf'(?is)<{tag}[^>]*>(.*)</{tag}>', page)
         if block and len(block.group(1)) > 2000:
@@ -311,6 +451,7 @@ def read_article(candidate):
         candidate['text'], published = page_text(candidate['url'])
         if published and not candidate.get('date'):
             candidate['date'] = published
+        normalize_press_publisher(candidate)
     except Exception as error:  # noqa: BLE001
         candidate['enrichError'] = str(error)[:120]
     head = candidate['title'] + ' ' + candidate.get('text', '')[:1500]
@@ -354,8 +495,12 @@ def system_prompt():
         '3. 电力需求与终端电气化（全社会用电量、充换电、电动重卡、车网互动V2G、虚拟电厂、高载能绿电转型）；4. 发电装机与电源结构；\n'
         '5. 电网投资与电力装备（两网投资、特高压、配电网、变压器与电力设备出海）；6. 新能源产业链与氢储（光伏反内卷、新型储能、构网型大储、固态电池、绿氢氨醇）；\n'
         '7. 电力市场与电碳机制（现货/长协电价、容量与机制电价、绿电直连、全国碳市场、CBAM）；8. 一次能源与燃料市场。\n'
-        '收录标准：必须是明确机构（含政府部门、行业组织、国内外券商研究所、国际投行、咨询智库）或署名个人作出的判断、预测、风险提示或政策建议'
+        '收录标准：必须是明确机构（含政府部门、行业组织、《中国电力报》《中国能源报》等权威行业报刊评论员/专栏、国内外券商研究所、国际投行、咨询智库）'
+        '或署名个人（院士、高校学者、规划院/研究院专家、能源电力企业负责人、专栏作者）作出的判断、预测、风险提示或政策建议'
         '（拒绝“业内”“机构研报”等未指明具体机构名称的匿名主体，拒绝纯个股买卖评级无行业供需/产业判断的内容）；同一篇文章最多抽取3条。\n'
+        '对于《中国电力报》（中国能源新闻网）和《中国能源报》刊发的文章：\n'
+        '  - 若为本报社论/评论员/观察专栏（如中能观察、中国能源观察、能聊能说），speaker 写具体专栏署名作者或“《中国电力报》评论员”/“《中国能源报》评论员”，category 归 cn-media；\n'
+        '  - 若为受邀专家署名撰稿或记者专访引述，speaker 写原发言专家姓名（speakerRole 写其单位与职务）或具体机构名称，category 按专家所属机构归入 cn-research / cn-official / cn-media 等，并在 relay 填写“中国电力报”或“中国能源报”。\n'
         '引语 quote 必须从正文逐字复制一段连续原文（中文15–120字，英文一到两句），不得改写、拼接或加省略号。\n'
         '若 quote 为英文或其他外文，必须同时在 quoteZh 给出准确平实的中文译文；中文引语则 quoteZh 设为空字符串。\n'
         '媒体转述他人或券商研报观点时，speaker 写原发言人或具体券商/机构名称（若有署名分析师则在 speakerRole 注明），relay 写转述媒体。\n'
@@ -390,11 +535,14 @@ def build_views(result, by_id):
         topics = [t for t in raw.get('topics', []) if t in TOPICS][:3]
         theme = raw.get('theme') if raw.get('theme') in THEMES else infer_theme(topics, judgement + ' ' + quote)
         metric = raw.get('metric') if isinstance(raw.get('metric'), dict) and raw['metric'].get('name') else None
+        relay = str(raw.get('relay') or '').strip()
+        if not relay and c.get('publisher') in ('中国电力报', '中国能源报') and c.get('publisher') not in speaker:
+            relay = c['publisher']
         views.append({
             'id': '', 'decision': 'pending',
             'theme': theme,
             'speaker': speaker, 'speakerRole': str(raw.get('speakerRole') or '').strip(),
-            'relay': str(raw.get('relay') or '').strip(),
+            'relay': relay,
             'category': category, 'kind': raw.get('kind') if raw.get('kind') in KINDS else 'assessment',
             'topics': topics,
             'judgement': judgement, 'quote': quote,
@@ -440,7 +588,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--days', type=int, default=2, help='look-back window in days')
     parser.add_argument('--per-feed', type=int, default=12, help='items kept from each feed')
-    parser.add_argument('--limit', type=int, default=75, help='maximum new articles per run')
+    parser.add_argument('--limit', type=int, default=85, help='maximum new articles per run')
     parser.add_argument('--batch', type=int, default=5, help='articles per model request')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--name', default='', help='draft file name, defaults to today')
@@ -460,7 +608,7 @@ def main():
 
     collected, errors = collect(now, args.days, args.per_feed)
     titles, urls = seen_keys(name)
-    candidates = [c for c in collected if normal(c['title']) not in titles and c['url'] not in urls][:args.limit]
+    candidates = select_candidates(collected, titles, urls, args.limit)
     resolve_all(candidates)
     candidates = [c for c in candidates if c['url'] not in urls]
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -468,16 +616,23 @@ def main():
     for n, c in enumerate(candidates, 1):
         c['id'] = f'a{n}'
     cutoff = (now - timedelta(days=args.days)).strftime('%Y-%m-%d')
-    readable = [c for c in candidates if len(c.get('text', '')) >= 200 and c.get('relevant') and c.get('date', '')[:10] >= cutoff]
+    readable = [
+        c for c in candidates
+        if len(c.get('text', '')) >= 200
+        and c.get('relevant')
+        and c.get('date', '')[:10] >= (c.get('minCutoff') or cutoff)
+    ]
     by_category = {}
     for c in readable:
         by_category[c['category']] = by_category.get(c['category'], 0) + 1
-    print(f'{len(collected)} items collected, {len(candidates)} new, {len(readable)} with readable text; by category {by_category}.')
+    press_count = sum(1 for c in readable if c.get('publisher') in ('中国电力报', '中国能源报'))
+    print(f'{len(collected)} items collected, {len(candidates)} new, {len(readable)} with readable text '
+          f'({press_count} from 中国电力报/中国能源报); by category {by_category}.')
     for error in errors:
         print('feed warning:', error)
     if args.dry_run:
-        sample = [{k: c.get(k) for k in ('category', 'title', 'publisher', 'url', 'enrichError', 'relevant')} | {'text': (c.get('text') or '')[:160]}
-                  for c in candidates[:8]]
+        sample = [{k: c.get(k) for k in ('category', 'title', 'publisher', 'date', 'url', 'enrichError', 'relevant')} | {'text': (c.get('text') or '')[:160]}
+                  for c in candidates[:10]]
         print(json.dumps(sample, ensure_ascii=False, indent=1))
         return
     if not readable:
@@ -493,10 +648,10 @@ def main():
     draft = {
         'schemaVersion': 1, 'date': name, 'status': 'pending',
         'generatedAt': now.isoformat(timespec='seconds'), 'model': model, 'usage': usage,
-        'window': {'days': args.days, 'byCategory': by_category},
+        'window': {'days': args.days, 'byCategory': by_category, 'pressReadable': press_count},
         'process': '大模型抽取起草，核对原文后发布',
         'reviewChecklist': [
-            '逐条打开来源，核对发言主体（含券商研究所/分析师）、研究维度（theme）、引语和数值与原文一致',
+            '逐条打开来源，核对发言主体（含《中国电力报》《中国能源报》受访专家/专栏作者及券商分析师）、研究维度（theme）、引语和数值与原文一致',
             'quoteCheck 不是 exact 的条目，必须在原文中找到连续引语替换，找不到则 rejected',
             '外文引语须核对 quoteZh 中文译文准确无误；删去只是转述事实、没有行业或供需判断的条目',
             '聚合链接换成原始报道链接；每条 decision 改为 approved 或 rejected',

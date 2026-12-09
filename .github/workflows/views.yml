@@ -12,7 +12,7 @@ on:
       limit:
         description: 'Maximum new articles in this run'
         type: number
-        default: 60
+        default: 85
       name:
         description: 'Draft file name (defaults to today)'
         type: string
@@ -42,7 +42,7 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DAYS: ${{ inputs.days || 2 }}
-          LIMIT: ${{ inputs.limit || 60 }}
+          LIMIT: ${{ inputs.limit || 85 }}
           NAME: ${{ inputs.name }}
         run: python3 scripts/views_collect.py --days "$DAYS" --limit "$LIMIT" --per-feed 15 --name "$NAME"
       - name: Save drafts for review

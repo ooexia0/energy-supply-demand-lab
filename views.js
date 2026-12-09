@@ -15,6 +15,16 @@
     'intl-media': '国际智库与媒体',
   };
   const isBroker = cat => cat === 'cn-broker' || cat === 'intl-broker';
+  const isCpnn = v => {
+    const blob = [v.source?.publisher, v.relay, v.speaker, v.speakerRole, v.source?.url].filter(Boolean).join(' ');
+    return /中国电力报|中国能源新闻网|中国电力新闻网|中能传媒|中能观察|cpnn\.com\.cn/i.test(blob);
+  };
+  const isZgnyb = v => {
+    const blob = [v.source?.publisher, v.relay, v.speaker, v.speakerRole, v.source?.url].filter(Boolean).join(' ');
+    return /中国能源报|paper\.people\.com\.cn\/zgnyb|cnenergynews\.cn/i.test(blob);
+  };
+  const isPress = v => isCpnn(v) || isZgnyb(v);
+  const pressPaper = v => isCpnn(v) ? '中国电力报' : (isZgnyb(v) ? '中国能源报' : '');
 
   const KINDS = {
     forecast: '预测',
@@ -83,14 +93,16 @@
   function renderCard(v) {
     const src = v.source || {};
     const hasBilingual = Boolean(v.quoteZh);
+    const paper = pressPaper(v);
     const catClass = isBroker(v.category) ? 'vw-tag is-cat is-cat-broker' : 'vw-tag is-cat';
     const quoteHtml = hasBilingual
       ? '<span class="vw-q-label">原文引语（中文转述与外文原句对照）</span><p class="vw-q-zh">「' + esc(v.quoteZh) + '」</p><p class="vw-q-en" lang="en">“' + esc(v.quote) + '”</p>'
       : '<span class="vw-q-label">原文连续引语</span><p class="vw-q-zh">「' + esc(v.quote) + '」</p>';
-    return '<article class="vw-card" id="' + esc(v.id) + '" data-kind="' + esc(v.kind) + '">' +
+    return '<article class="vw-card" id="' + esc(v.id) + '" data-kind="' + esc(v.kind) + '"' + (paper ? ' data-press="' + esc(paper) + '"' : '') + '>' +
       '<div class="vw-head"><div class="vw-who"><strong class="vw-speaker">' + esc(v.speaker) + '</strong>' +
       (v.speakerRole ? '<span class="vw-role">' + esc(v.speakerRole) + '</span>' : '') + '</div>' +
       '<div class="vw-meta">' +
+      (paper ? '<span class="vw-tag is-press">《' + esc(paper) + '》观点</span>' : '') +
       (v.theme ? '<span class="vw-tag is-theme">' + esc(v.theme) + '</span>' : '') +
       '<span class="vw-tag is-kind-' + esc(v.kind) + '">' + esc(KINDS[v.kind] || v.kind) + '</span>' +
       '<span class="' + catClass + '">' + esc(CATEGORIES[v.category] || v.category) + '</span>' +
@@ -101,21 +113,26 @@
       '<div class="vw-quote">' + quoteHtml + '</div>' +
       '<footer class="vw-foot"><a href="' + esc(src.url || '#') + '" target="_blank" rel="noopener noreferrer">出处：' +
       esc(src.title || src.publisher || '查看原文') + (src.publisher ? '（' + esc(src.publisher) + '）' : '') + ' ↗</a>' +
-      (v.relay ? '<span class="vw-relay">转述媒体：' + esc(v.relay) + '</span>' : '') + '</footer></article>';
+      (v.relay ? '<span class="vw-relay">刊载/转述媒体：' + esc(v.relay) + '</span>' : '') + '</footer></article>';
   }
 
   function renderLatest(mount, focus) {
     const data = store();
-    const items = (data.views || []).map(v => ({
-      ...v,
-      _search: clean([
-        v.speaker, v.speakerRole, v.relay, v.theme, CATEGORIES[v.category], KINDS[v.kind],
-        isBroker(v.category) ? '券商 投行 研报 卖方' : '',
-        ...(v.topics || []), v.judgement, v.quote, v.quoteZh,
-        v.metric?.name, v.metric?.value, v.metric?.period,
-        v.source?.title, v.source?.publisher, v.source?.date,
-      ].join(' ')),
-    }));
+    const items = (data.views || []).map(v => {
+      const paper = pressPaper(v);
+      return {
+        ...v,
+        _paper: paper,
+        _search: clean([
+          v.speaker, v.speakerRole, v.relay, paper, v.theme, CATEGORIES[v.category], KINDS[v.kind],
+          isBroker(v.category) ? '券商 投行 研报 卖方' : '',
+          paper ? '两报 行业报刊 评论 专栏 ' + paper : '',
+          ...(v.topics || []), v.judgement, v.quote, v.quoteZh,
+          v.metric?.name, v.metric?.value, v.metric?.period,
+          v.source?.title, v.source?.publisher, v.source?.date,
+        ].join(' ')),
+      };
+    });
 
     let theme = '';
     let catScope = '';
@@ -130,6 +147,9 @@
       let decoded = focus;
       try { decoded = decodeURIComponent(focus); } catch { decoded = focus; }
       if (decoded === 'broker') catScope = 'broker';
+      else if (decoded === 'press') catScope = 'press';
+      else if (decoded === 'cpnn') catScope = 'cpnn';
+      else if (decoded === 'zgnyb') catScope = 'zgnyb';
       else if (decoded.startsWith('q-')) query = decoded.slice(2);
       else if (decoded.startsWith('theme-')) {
         const candidate = decoded.slice(6);
@@ -141,9 +161,15 @@
 
     const themeCounts = Object.fromEntries(THEMES.map(([t]) => [t, items.filter(v => v.theme === t).length]));
     const brokerCount = items.filter(v => isBroker(v.category)).length;
+    const cpnnCount = items.filter(isCpnn).length;
+    const zgnybCount = items.filter(isZgnyb).length;
+    const pressCount = items.filter(isPress).length;
 
     const catButtons = [
       ['', '全部主体', ''],
+      ['press', '两报观点 · 电力报/能源报 (' + pressCount + ')', 'is-press-pill'],
+      ['cpnn', '《中国电力报》 (' + cpnnCount + ')', 'is-press-subpill'],
+      ['zgnyb', '《中国能源报》 (' + zgnybCount + ')', 'is-press-subpill'],
       ['broker', '券商与投行研报 (' + brokerCount + ')', 'is-broker-pill'],
       ['cn', '国内主体', ''],
       ['intl', '国际主体', ''],
@@ -156,9 +182,9 @@
       THEMES.map(([t, desc]) => '<button type="button" class="vw-theme-btn" data-theme="' + esc(t) + '" aria-pressed="' + (theme === t) + '"><strong>' + esc(t) + '</strong><span><span>' + esc(desc) + '</span><b>' + (themeCounts[t] || 0) + '</b></span></button>').join('') +
       '</div>' +
       '<section class="vw-toolbar" aria-label="检索与筛选">' +
-      '<div class="vw-search-row"><div class="vw-searchbox"><input id="vw-q" type="search" autocomplete="off" value="' + esc(query) + '" placeholder="检索券商、机构、发言人或产业关键词，例如 中信证券、中金、算电协同、800V、固态变压器、特高压、储能、高盛"><span class="vw-count" id="vw-count" aria-live="polite"></span></div>' +
+      '<div class="vw-search-row"><div class="vw-searchbox"><input id="vw-q" type="search" autocomplete="off" value="' + esc(query) + '" placeholder="检索中国电力报、中国能源报、券商、专家或关键词，例如 中国电力报、中国能源报、算电协同、特高压、构网型储能、容量电价"><span class="vw-count" id="vw-count" aria-live="polite"></span></div>' +
       '<button type="button" class="vw-reset" id="vw-reset" hidden>重置筛选</button></div>' +
-      '<div class="vw-filter-row"><div class="vw-cats" role="group" aria-label="按发言主体筛选">' +
+      '<div class="vw-filter-row"><div class="vw-cats" role="group" aria-label="按发言主体与权威报刊筛选">' +
       catButtons.map(([k, label, cls]) =>
         '<button type="button"' + (cls ? ' class="' + cls + '"' : '') + ' data-cat="' + esc(k) + '" aria-pressed="' + (catScope === k) + '">' + esc(label) + '</button>'
       ).join('') +
@@ -178,7 +204,22 @@
     const resetEl = mount.querySelector('#vw-reset');
 
     function syncControls() {
-      mount.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
+      const scopedList = items.filter(v => {
+        if (catScope === 'press') return isPress(v);
+        if (catScope === 'cpnn') return isCpnn(v);
+        if (catScope === 'zgnyb') return isZgnyb(v);
+        if (catScope === 'broker') return isBroker(v.category);
+        if (catScope === 'cn') return String(v.category).startsWith('cn-');
+        if (catScope === 'intl') return String(v.category).startsWith('intl-');
+        if (catScope) return v.category === catScope;
+        return true;
+      });
+      mount.querySelectorAll('[data-theme]').forEach(b => {
+        const t = b.dataset.theme;
+        b.setAttribute('aria-pressed', String(t === theme));
+        const numEl = b.querySelector('b');
+        if (numEl) numEl.textContent = String(t ? scopedList.filter(v => v.theme === t).length : scopedList.length);
+      });
       mount.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === catScope)));
       resetEl.hidden = !(theme || catScope || topic || kind || onlyMetric || query.trim());
     }
@@ -188,10 +229,13 @@
       const terms = clean(query).trim().split(/\s+/).filter(Boolean);
       const filtered = items.filter(v => {
         if (theme && v.theme !== theme) return false;
-        if (catScope === 'broker' && !isBroker(v.category)) return false;
+        if (catScope === 'press' && !isPress(v)) return false;
+        else if (catScope === 'cpnn' && !isCpnn(v)) return false;
+        else if (catScope === 'zgnyb' && !isZgnyb(v)) return false;
+        else if (catScope === 'broker' && !isBroker(v.category)) return false;
         else if (catScope === 'cn' && !String(v.category).startsWith('cn-')) return false;
         else if (catScope === 'intl' && !String(v.category).startsWith('intl-')) return false;
-        else if (catScope && !['broker', 'cn', 'intl'].includes(catScope) && v.category !== catScope) return false;
+        else if (catScope && !['press', 'cpnn', 'zgnyb', 'broker', 'cn', 'intl'].includes(catScope) && v.category !== catScope) return false;
         if (topic && !(v.topics || []).includes(topic)) return false;
         if (kind && v.kind !== kind) return false;
         if (onlyMetric && !v.metric) return false;
@@ -343,6 +387,9 @@
     const reports = d.reports || [];
     const comparisons = d.comparisons || [];
     const brokerCount = views.filter(v => isBroker(v.category)).length;
+    const pressViews = views.filter(isPress);
+    const cpnnCount = views.filter(isCpnn).length;
+    const zgnybCount = views.filter(isZgnyb).length;
 
     if (focus === 'reports') {
       const cnCount = reports.filter(r => String(r.category).startsWith('cn-')).length;
@@ -363,6 +410,24 @@
         run: renderCompare,
       };
     }
+    if (focus === 'press' || focus === 'cpnn' || focus === 'zgnyb') {
+      const latestPress = pressViews[0];
+      const latestPressNote = latestPress
+        ? '最新一期收录为 ' + dateLabel(latestPress.source?.date) + '《' + esc(pressPaper(latestPress)) + '》刊载的 ' + esc(latestPress.speaker) + ' 观点。'
+        : '';
+      return {
+        kicker: '观点 · 行业权威两报',
+        title: '《中国电力报》《中国能源报》观点与评论精选',
+        lead: '定向跟踪国家能源局主管《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏）与人民日报社主管《中国能源报》（数字报“能源革命”“双碳·绿色”“科技·装备”“行业观察”等版面），收录本报评论员、受邀两院院士、规划院与电网/发电央企专家署名观点 ' + pressViews.length + ' 条（《中国电力报》' + cpnnCount + ' 条、《中国能源报》' + zgnybCount + ' 条），每日 07:05 自动巡检增量。' + latestPressNote,
+        facts: [
+          ['两报观点', pressViews.length, '条'],
+          ['中国电力报', cpnnCount, '条'],
+          ['中国能源报', zgnybCount, '条'],
+          ['覆盖维度', THEMES.length, '类'],
+        ],
+        run: m => renderLatest(m, focus),
+      };
+    }
 
     const latest = views[0];
     const metricCount = views.filter(v => v.metric).length;
@@ -372,26 +437,27 @@
     return {
       kicker: '观点 · 最新观点',
       title: '能源电力与关联产业发展观点',
-      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、国内外各大券商投行与科研智库判断 ' + views.length + ' 条（其中券商与投行研报 ' + brokerCount + ' 条），均附一手连续原文引语。' + latestSentence,
+      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均附一手连续原文引语。' + latestSentence,
       facts: [
         ['收录观点', views.length, '条'],
+        ['电力报·能源报', pressViews.length, '条'],
         ['券商与投行', brokerCount, '条'],
-        ['研究维度', THEMES.length, '类'],
         ['量化预测', metricCount, '项'],
       ],
       run: m => renderLatest(m, focus),
     };
   }
 
-  // Pick 3 representative latest views (including official/strategic, brokerage AI/grid/power, and industry/fuel) for homepage summary.
+  // Pick 3 representative latest views (flagship press commentary, brokerage AI/grid/power, and official/strategic) for homepage summary.
   function homeSection(viewsData) {
     const list = viewsData?.views || [];
     if (!list.length) return '';
     const brokerCount = list.filter(v => isBroker(v.category)).length;
+    const pressCount = list.filter(isPress).length;
     const buckets = [
+      v => isPress(v),
       v => isBroker(v.category) && (v.theme === '算力电力与数字基建' || v.theme === '电网投资与电力装备'),
-      v => v.theme === '宏观能源电力战略' || v.theme === '电力需求与终端电气化' || v.theme === '发电装机与电源结构',
-      v => v.theme === '新能源产业链与氢储' || v.theme === '电力市场与电碳机制' || v.theme === '一次能源与燃料市场',
+      v => v.theme === '宏观能源电力战略' || v.theme === '电力需求与终端电气化' || v.theme === '电力市场与电碳机制',
     ];
     const picked = [];
     for (const match of buckets) {
@@ -405,19 +471,22 @@
     const cards = picked.map(v => {
       const q = v.quoteZh || v.quote || '';
       const shortQ = q.length > 68 ? q.slice(0, 67) + '…' : q;
-      return '<a class="db-policy db-view" data-kind="' + esc(v.kind) + '" data-broker="' + isBroker(v.category) + '" href="#views/' + encodeURIComponent(v.id) + '">' +
-        '<div><span>' + esc(v.theme || CATEGORIES[v.category] || '各方观点') + ' · ' + esc(KINDS[v.kind] || '') + '</span><time>' + esc(v.source?.date || '') + '</time></div>' +
+      const paper = pressPaper(v);
+      const badge = paper ? '《' + paper + '》 · ' + (v.theme || KINDS[v.kind] || '') : (v.theme || CATEGORIES[v.category] || '各方观点') + ' · ' + (KINDS[v.kind] || '');
+      return '<a class="db-policy db-view" data-kind="' + esc(v.kind) + '" data-broker="' + isBroker(v.category) + '"' + (paper ? ' data-press="' + esc(paper) + '"' : '') + ' href="#views/' + encodeURIComponent(v.id) + '">' +
+        '<div><span>' + esc(badge) + '</span><time>' + esc(v.source?.date || '') + '</time></div>' +
         '<div class="db-view-who">' + esc(v.speaker) + (v.speakerRole ? '<small>' + esc(v.speakerRole) + '</small>' : '') + '</div>' +
         '<h3>' + esc(v.judgement) + '</h3>' +
         '<blockquote>「' + esc(shortQ) + '」</blockquote>' +
         '<b>核对原文引语 <i>↗</i></b></a>';
     }).join('');
-    return '<section class="db-views"><div class="section-head"><div><h2>各方观点</h2><p>官方部门、头部券商投行与科研智库围绕算力电力、电网装备、风光储氢、电力市场与能源战略的最新研判。</p></div>' +
-      '<div class="db-views-links"><a class="textlink" href="#views/broker">券商与投行研判（' + brokerCount + '） ↗</a>' +
+    return '<section class="db-views"><div class="section-head"><div><h2>各方观点</h2><p>官方部门、《中国电力报》《中国能源报》评论专栏、头部券商投行与科研智库围绕算力电力、电网装备、风光储氢、电力市场与能源战略的最新研判。</p></div>' +
+      '<div class="db-views-links"><a class="textlink" href="#views/press">电力报·能源报（' + pressCount + '） ↗</a>' +
+      '<a class="textlink" href="#views/broker">券商与投行研判（' + brokerCount + '） ↗</a>' +
       '<a class="textlink" href="#views/compare">多机构预测对照（' + (viewsData?.comparisons?.length || 0) + '） ↗</a>' +
       '<a class="textlink" href="#views">全部 ' + list.length + ' 条观点 ↗</a></div></div>' +
       '<div class="db-policy-grid">' + cards + '</div></section>';
   }
 
-  window.LabViews = {page, render: renderLatest, homeSection, CATEGORIES, KINDS, THEMES};
+  window.LabViews = {page, render: renderLatest, homeSection, CATEGORIES, KINDS, THEMES, isPress};
 })();

@@ -29,7 +29,7 @@
     hotspot: {label:'热点研判', tabs:[['hotspot','全部专题'],['hotspot/aidc-power-2026','算力中心与用电'],['hotspot/hormuz-2026','霍尔木兹海峡'],['hotspot/daily','每日动态']]},
     data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
-    views: {label:'观点', tabs:[['views','最新观点'],['views/reports','定期报告'],['views/compare','预测对照']]},
+    views: {label:'观点', tabs:[['views','最新观点'],['views/press','电力报·能源报'],['views/broker','券商与投行'],['views/reports','定期报告'],['views/compare','预测对照']]},
     study: {label:'研究', tabs:[['knowledge','研究专题'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
@@ -337,6 +337,8 @@
     document.body.dataset.group=group;
     const subCurrent = page==='tools'&&focus ? 'tools/'+focus
       : page==='hotspot'&&focus ? 'hotspot/'+focus
+      : page==='views'&&(focus==='press'||focus==='cpnn'||focus==='zgnyb') ? 'views/press'
+      : page==='views'&&focus==='broker' ? 'views/broker'
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
       : page==='load'&&focus&&(focus==='hvac'||focus.startsWith('hvac-')) ? 'load/hvac'
