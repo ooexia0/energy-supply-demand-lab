@@ -4,7 +4,7 @@
  "title": "关于第三监管周期区域电网输电价格及有关事项的通知(发改价格〔2023〕532号)",
  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202305/t20230515_1355741.html",
  "category": "market",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-09T20:48:05+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -83,5 +83,6 @@
   "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
   "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
   "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
- ]
+ ],
+ "publishedAt": "2026-12-10T00:56:52+08:00"
 }

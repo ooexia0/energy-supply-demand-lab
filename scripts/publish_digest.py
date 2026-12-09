@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIGEST = ROOT / "data" / "digest.json"
 CHINA = timezone(timedelta(hours=8))
 AGGREGATORS = {"news.google.com", "news.yahoo.com", "www.msn.com"}
-KEEP_DAYS = 120
+KEEP_DAYS = 400
 
 
 def fail(message):
@@ -28,9 +28,9 @@ def fail(message):
 
 def clean_item(item):
     title, summary = item.get("title", "").strip(), item.get("summary", "").strip()
-    if not title or len(title) > 40:
+    if not title or len(title) > 58:
         fail(f"title missing or longer than 40 characters: {title!r}")
-    if not summary or len(summary) > 220:
+    if not summary or len(summary) > 380:
         fail(f"summary missing or longer than 220 characters for {title!r}")
     sources = []
     for source in item.get("sources", []):

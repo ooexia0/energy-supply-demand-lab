@@ -11,19 +11,19 @@
   const byId = id => allSeries().find(s => s.id === id);
 
   const tools = [
-    {id:'weather-norm', tier:'step2', tab:'电量气象与日历还原', type:'气象还原与滚动回测', real:true,
+    {id:'weather-norm', tier:'step2', tab:'气象与日历还原', type:'气象还原与滚动回测', real:true,
       title:'剔除气温与春节错期后，真实内生用电增速是多少？',
       body:'联动 10 个重点省区月度电量、Open-Meteo 十年期逐月 CDD/HDD 度日数与法定春节停工窗口，输出常温同日历内生增速与过去 24 个月样本外滚动回测误差。',
       action:'运行气象日历还原',
       lead:'自动匹配 10 个重点负荷省区月度全社会用电量、ERA5 逐月降温/采暖度日数（CDD24/CDD26/HDD18）及 2016—2026 年法定春节停工复工落月权重与有效工作日表，执行透明分段回归，同屏对比表观同比、常温同日历内生增速与过去 24 个月严格样本外滚动回测 WAPE；支持本地非公开序列浏览器内存零留存即时还原。',
       data:'10省区月度全社会用电量，Open-Meteo ERA5 2017—2026 逐月度日数，法定春节日历表。'},
-    {id:'lmdi-econ', tier:'step2', tab:'LMDI分解与产电传导', type:'结构分解与投入产出', real:true,
+    {id:'lmdi-econ', tier:'step2', tab:'LMDI与产电传导', type:'结构分解与投入产出', real:true,
       title:'用电增长来自经济规模、产业结构还是单耗变化？',
       body:'提供全国、南方五省区与苏浙鲁川 10 地标准 LMDI 规模/结构/单耗无残差分解、重点工业品产电背离扫描及国家投入产出表 16 部门上下游用电拉动速算。',
       action:'运行 LMDI 与产业链分解',
       lead:'集成三项电力经济定量诊断模型：① 基于 2020 年不变价分产业增加值与分行业用电量的标准加法 LMDI（Ang 2005）规模、结构、单耗无残差分解；② 重点工业品实物产量与行业用电增速背离自动扫描；③ 基于国家统计局非竞争型投入产出表的 16 归并部门直接与完全电耗拉动速算（区分长期完全消耗与短期边际弹性）。',
       data:'国家统计局投入产出表（16归并部门），全国、南方五省区及苏浙鲁川 2020—2025 分产业不变价增加值与行业用电整编库。'},
-    {id:'load-balance', tier:'step2', tab:'负荷叠加与极端校核', type:'8760h曲线与尖峰LDC', real:true,
+    {id:'load-balance', tier:'step2', tab:'8760h负荷与尖峰校核', type:'8760h曲线与尖峰LDC', real:true,
       title:'算力、空调与充电叠加后，晚峰爬坡与尖峰 50 小时有多大？',
       body:'调用南方受端基准及 18 个国际电网全年逐时曲线，叠加算力、暖通与无序/有序充电实测曲线，计算净负荷 3 小时最大爬坡、LDC 尖峰前 50/300 小时规模及枯水高温顶峰裕度。',
       action:'叠加曲线与校核极端平衡',
@@ -35,31 +35,118 @@
       action:'检索对比技术经济参数',
       lead:'整合经人工核对原文出处的 6 大类 36 项国内外权威技术经济参数（新型负荷 PUE 与同时率、源荷储调节成本、风光储水电容量可信度 ELCC、主要机构中长期需求预测增速、气象水文弹性、容量与分时电价机制）及站内分省实证观测指标，提供推荐基准值与上下限区间对比图及标准 CSV 导出。',
       data:'IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联及国家发改委/能源局公开报告与政策原文。'},
-    {id:'fuel', tier:'classic', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
+    {id:'fuel', tier:'classic', tab:'气煤燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
       lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。',
       data:'广州 LNG 到货价、广州港进口动力煤到岸价（日度、周度），Ember 广东分电源发电量。'},
-    {id:'econ', tier:'classic', tab:'分省月度拉动', type:'电力与经济耦合', real:true, title:'谁在拉动粤琼黔月度用电增长？', body:'按广东、海南、贵州的分行业实际月度用电，计算各行业对当月用电增长的贡献，并与工业增加值增速对照。', action:'分解月度拉动',
+    {id:'econ', tier:'classic', tab:'分省行业月度拉动', type:'电力与经济耦合', real:true, title:'谁在拉动粤琼黔月度用电增长？', body:'按广东、海南、贵州的分行业实际月度用电，计算各行业对当月用电增长的贡献，并与工业增加值增速对照。', action:'分解月度拉动',
       lead:'用省统计局公布的分行业用电量，计算各行业对用电增长的贡献，并与同月规上工业增加值增速对照。广东、海南为月度工业与非工业用电，贵州为分产业和分行业月度用电，另有广东制造业分行业年度数据。',
       data:'广东、海南月度全社会与工业用电量，贵州分产业和分行业月度用电（至2023年3月），广东制造业分行业年度用电，各省规上工业增加值同比。'},
-    {id:'forecast', tier:'classic', tab:'月度用电预测', type:'需求预测与平衡', real:true, title:'未来一年广东海南每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算未来12月用电',
+    {id:'forecast', tier:'classic', tab:'粤琼未来12月预测', type:'需求预测与平衡', real:true, title:'未来一年广东海南每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算未来12月用电',
       lead:'以上年同月实际用电量为基础，按最近6个月同比增速推算未来12个月，并用历年夏季气温与用电的关系修正高温影响。滚动回测只使用每个月之前已公布的数据。',
       data:'广东、海南月度用电量，广州、海口月平均气温（至2025年12月）。'},
-    {id:'security', tier:'classic', tab:'广东月度电量校核', type:'保供与供需预警', real:true, title:'明年同月广东火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核广东月度平衡',
+    {id:'security', tier:'classic', tab:'广东月度火电校核', type:'保供与供需预警', real:true, title:'明年同月广东火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核广东月度平衡',
       lead:'用广东实际用电量、分电源发电量和火电装机，按用电增速、外来电、来水和新能源情景推算下一年同月火电需发电量，并与2019年以来同月最高利用小时比较，判断月度电量是否偏紧。',
       data:'广东月度用电量、发电量及火电、水电、核电、风电、光伏分电源发电量，火电、风电、光伏装机。'}
   ];
   const toolIds = tools.map(t => t.id);
+  const classicToolIds = ['fuel', 'econ', 'forecast', 'security'];
+
+  // Governance-streamlined secondary navigation: orthogonal, zero duplicate sub-tabs
   const groups = {
     overview: {label:'总览'},
-    hotspot: {label:'热点研判', tabs:[['hotspot','全部专题'],['hotspot/aidc-power-2026','算力中心与用电'],['hotspot/hormuz-2026','霍尔木兹海峡'],['hotspot/daily','每日动态']]},
-    data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['supply','保供与气象水文'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
+    hotspot: {label:'热点研判', tabs:[
+      ['hotspot','热点总览'],
+      ['hotspot/daily','每日动态 (全年归档)'],
+      ['hotspot/aidc-power-2026','算力中心与用电'],
+      ['hotspot/hormuz-2026','霍尔木兹海峡']
+    ]},
+    data: {label:'数据体系', tabs:[
+      ['data','目录与检索'],
+      ['demand','全球与31省用电'],
+      ['world','各国能源与电气化'],
+      ['atlas','分省发电地图'],
+      ['energy','燃料供给与价格'],
+      ['supply','保供与气象水文'],
+      ['load','多维负荷曲线'],
+      ['series','Wind历史序列']
+    ]},
     policy: {label:'政策'},
-    views: {label:'观点', tabs:[['views','最新观点'],['views/press','电力报·能源报'],['views/broker','券商与投行'],['views/reports','定期报告'],['views/compare','预测对照']]},
-    study: {label:'研究', tabs:[['trends','现状与趋势综论'],['knowledge','研究专题'],['graph','领域知识图谱'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
-    tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
+    views: {label:'观点', tabs:[
+      ['views','最新观点'],
+      ['views/press','电力报·能源报'],
+      ['views/broker','券商与投行'],
+      ['views/reports','定期旗舰报告'],
+      ['views/compare','多机构预测对照']
+    ]},
+    study: {label:'深度研究', tabs:[
+      ['trends','现状与趋势专论'],
+      ['knowledge','实证研究专题'],
+      ['graph','领域知识图谱'],
+      ['literature','文献与基准参数'],
+      ['research','研究方法与简报']
+    ]},
+    tools: {label:'定量工具', tabs:[
+      ['tools','工具工作台'],
+      ['tools/weather-norm','气象与日历还原'],
+      ['tools/lmdi-econ','LMDI与产电传导'],
+      ['tools/load-balance','8760h负荷与尖峰校核'],
+      ['tools/params','技术经济参数对比'],
+      ['tools/fuel','专题快捷测算 (4套)']
+    ]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
     policy:'policy', views:'views', trends:'study', knowledge:'study', graph:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
+
+  function contextSwitchBar(page, focus) {
+    let items = null;
+    let current = page;
+    let label = '子视图切换';
+    if (page === 'demand') {
+      label = '需求统计层级';
+      current = (typeof focus === 'string' && (focus === 'cn' || focus.startsWith('cn-'))) ? 'demand/cn' : 'demand';
+      items = [['demand', '全球 35 个主要经济体用电对标'], ['demand/cn', '中国全国及 31 省区全社会用电与发用平衡']];
+    } else if (page === 'world') {
+      label = '能源与电气化视角';
+      current = (typeof focus === 'string' && (focus === 'elec' || focus.startsWith('elec-'))) ? 'world/elec' : 'world';
+      items = [['world', '全球 35 国一次能源结构与发电装机'], ['world/elec', '各国终端用能电气化率与工·建·交分部门演进']];
+    } else if (page === 'load') {
+      label = '负荷实测数据集';
+      current = (typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'))) ? 'load/dc'
+        : (typeof focus === 'string' && (focus === 'hvac' || focus.startsWith('hvac-'))) ? 'load/hvac' : 'load';
+      items = [
+        ['load', '18 个国际电网实测逐时负荷'],
+        ['load/dc', '全球数据中心与智算负荷曲线 (9组)'],
+        ['load/hvac', '全球空调降温与电采暖负荷曲线 (10组)']
+      ];
+    } else if (page === 'graph' || page === 'ontology') {
+      label = '图谱与规范词表';
+      current = page;
+      items = [
+        ['graph', '1—2 跳交互关联子图与传导路径追踪 (600节点·806边)'],
+        ['ontology', '七大类标准实体词表与一期确定性映射规则']
+      ];
+    } else if (page === 'research' || page === 'briefs') {
+      label = '研究方法与样例';
+      current = page;
+      items = [
+        ['research', '13 个核心研究方向与 6 类前沿方法框架'],
+        ['briefs', '研究简报成果写作样例 (3份合成算例)']
+      ];
+    } else if (page === 'tools' && classicToolIds.includes(focus)) {
+      label = '专题快捷测算器';
+      current = 'tools/' + focus;
+      items = [
+        ['tools/fuel', '气电与煤电燃料成本价差'],
+        ['tools/econ', '粤琼黔分行业月度用电拉动'],
+        ['tools/forecast', '粤琼未来 12 个月用电推算'],
+        ['tools/security', '广东月度火电电量平衡校核']
+      ];
+    }
+    if (!items) return '';
+    return '<nav class="gov-subview-bar" aria-label="' + esc(label) + '"><span class="gov-subview-label">' + esc(label) + '：</span>' +
+      items.map(([href, text]) => '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + esc(text) + '</a>').join('') +
+      '</nav>';
+  }
 
   function tourSteps() {
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
@@ -67,13 +154,14 @@
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/aidc-power-2026','全国算力用电迈向年增千亿度，“算电协同”如何化解东西部错配与高密负荷？'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
+      ['hotspot/daily','2026 全年 113 个发布日、220 条能源电力供需动态如何按月与按主题回溯检索？'],
       ['demand/cn','中国全年用电首破 10 万亿千瓦时，31 省区谁在净受入、谁在净外送？对比全球 35 国与国内分省用电。'],
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
-      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看五维研判与官方权威解读。'],
-      ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
-      ['trends/CHN-demand','全球与中美欧在能源发展、电力需求、电源建设与规划上的现状与中长期趋势如何？'],
+      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看 116 份已核验政策五维研判与官方解读。'],
+      ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？查阅 501 条机构原始引语与预测对照。'],
+      ['trends/CHN-demand','全球与中美欧日印东盟在七大核心领域的现状与 2030/2035 中长期趋势如何？阅读 49 篇六维深度专论。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/weather-norm','剔除高温冷冬与春节错期后，重点省区真实内生用电增速是多少？'],
       ['tools/lmdi-econ','“十四五”各省用电增长来自经济规模、产业结构还是单耗变化？'],
@@ -207,14 +295,14 @@
       const yoy = before ? (now/before-1)*100 : NaN;
       setText('[data-lead]', last.slice(0,4)+'年'+Number(last.slice(5))+'月，'+count+' 个省级地区总发电量合计 '+fmt(total,0)+' 亿千瓦时'+
         (Number.isFinite(yoy)?'，同比'+(yoy>=0?'增长':'下降')+fmt(Math.abs(yoy))+'%':'')+'；风电和太阳能发电量合计占 '+fmt(renew/total*100)+'%。');
-    } catch { /* The lead keeps its static wording when the file cannot be read. */ }
+    } catch { /* Keep static wording when offline */ }
   }
   async function seriesFacts() {
     try {
       const table = await window.LabSeriesBrowser.catalog();
       setText('[data-fact="count"]', fmt(table.seriesCount, 0));
       setText('[data-fact="obs"]', fmt(table.observationCount/10000, 1)+'万');
-    } catch { /* Keep static rounded counts when the catalogue is unavailable. */ }
+    } catch { /* Keep static rounded counts when unavailable */ }
   }
   function toolIndex(mount) {
     const core = tools.filter(t => t.tier === 'step2');
@@ -228,103 +316,103 @@
 
   const views = {
     data(focus) {
-      if (focus) return {kicker:'数据', title:'统计数据表',
+      if (focus) return {kicker:'数据体系', title:'统计数据表',
         lead:'按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。',
         run:m => window.LabResources.dataset(m, focus)};
-      return {kicker:'数据', title:'数据目录与统一检索',
-        lead:'一处检索站内的全球 35 个主要经济体与国内 31 省区用电需求、全球能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及机构/券商量化观点；下方列出站内全部数据集及出处。',
+      return {kicker:'数据体系', title:'全站数据目录与统一检索',
+        lead:'一处检索站内的全球 35 个主要经济体与国内 31 省区用电需求、全球能源与电气化率、燃料量价、分省发电、国际电网与数据中心/空调采暖负荷曲线、Wind 历史序列、研究专题数值及 501 条机构/券商量化观点；下方列出站内全部数据集及出处。',
         facts:[['数据板块','15','类'],['全球/分省','35国·31省']],
         run:m => window.LabDataHub.render(m)};
     },
     demand(focus) {
       if (typeof focus === 'string' && (focus === 'cn' || focus.startsWith('cn-'))) {
-        return {kicker:'数据 · 国内分省用电', title:'中国全国及 31 省区全社会用电量与发用电平衡',
+        return {kicker:'数据体系 · 国内分省用电', title:'中国全国及 31 省区全社会用电量与发用电平衡',
           lead:'融合国家能源局（2025年全国全社会用电量 103,682 亿千瓦时首破 10 万亿大关，2026年 1—10 月累计 89,442 亿千瓦时）、中电联供需报告、各省统计公报与 Power-Lab 2006—2023 年 214 期分省月度全序列（广东、海南延伸至 2026 年 10 月），系统呈现一二三产与居民消费结构、31 省区“西电东送·北电南供”发用电差额、人均用电量及“十四五”增速格局。',
           facts:[['覆盖省区','31','个'],['年度序列','2007–2025'],['最新高频至','2026-10']],
           run:m => window.ElectricityDemand.render(m, focus)};
       }
-      return {kicker:'数据 · 全球与分省用电', title:'全球主要国家与国内各省区用电需求全景',
+      return {kicker:'数据体系 · 全球与31省用电', title:'全球主要国家与国内各省区用电需求全景',
         lead:'整合 Ember 全球电力年度/月度需求数据库（2000—2026-11）、OWID/Energy Institute 人均用电与跨境净输入序列、美国 EIA 与欧盟 Eurostat 终端分部门售电表，以及中国国家能源局与 31 个省级行政区全社会用电量，支持全球 35 个主要经济体与国内 31 省区一键切换对标。',
         facts:[['全球经济体','35','个'],['国内省区','31','个'],['月度追踪至','2026-11']],
         run:m => window.ElectricityDemand.render(m, focus)};
     },
     world(focus) {
       if (typeof focus === 'string' && (focus === 'elec' || focus.startsWith('elec-'))) {
-        return {kicker:'数据 · 各国电气化率', title:'全球主要国家电气化率与分部门演进',
+        return {kicker:'数据体系 · 各国电气化率', title:'全球主要国家电气化率与分部门演进',
           lead:'融合 IEA/Enerdata 全球终端能源平衡表（2000—2025）、中电联《中国电气化年度发展报告 2026》（中国 2025 年终端用能电气化率达 29.5%，超越欧美主要经济体）、欧盟 Eurostat/Ember 分部门电气化库与美国 EIA 终端能源表，系统横比全球 35 个主要经济体的终端电气化率、工业/建筑/交通三大部门电气化水平、清洁终端电气化率及 2015—2026 新车电动化渗透率。',
           facts:[['覆盖经济体','35','个'],['时间跨度','2000–2026'],['终端部门','工·建·交']],
           run:m => window.WorldEnergy.render(m, focus)};
       }
-      return {kicker:'数据 · 全球各国能源', title:'全球主要国家能源与电力全景',
+      return {kicker:'数据体系 · 各国能源与电气化', title:'全球主要国家能源与电力全景',
         lead:'融合 Energy Institute《世界能源统计年鉴 2026》（OWID 新版目录）与 Ember 全球电力月度/年度数据库，系统跟踪亚太、东南亚（新、马、泰、印尼、越、菲）、北美、欧洲、中东欧亚与新兴市场共 31 个主要国家及全球、G20、欧盟、东盟 4 大基准的一次能源消费结构、煤油气自给率、电力装机容量（GW）、发电结构（TWh）及 2026 年最新月度电力动态。',
         facts:[['国家与基准','35','个'],['年度跨度','2010–2025'],['月度电力至','2026-11']],
         run:m => window.WorldEnergy.render(m, focus)};
     },
     energy(focus) {
       const synced = [data().energy, data().provinces].map(d => d?.sync?.lastSuccess || d?.asOf || '').filter(Boolean).sort().at(-1) || '';
-      return {kicker:'数据 · 燃料与价格', title:'一次能源供给与价格',
+      return {kicker:'数据体系 · 燃料供给与价格', title:'一次能源供给与价格',
         lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 07:37 检查更新。另可前往 <a href="#supply/coal-lng">保供与气象水文专区 ↗</a> 查看电煤库存可用天数、秦广海运运价、广东三大接收站 LNG 挂牌价与冷暖度日数联动监测。',
         facts:[['指标序列',allSeries().length,'组'],['最近同步',esc(synced.slice(5,10) || '—')]],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'energy',id); }};
     },
     supply(focus) {
-      return {kicker:'数据 · 保供与气象水文', title:'气象水文度日数、燃料库存运价与南方五省电经监测', badge:'real',
+      return {kicker:'数据体系 · 保供与气象水文', title:'气象水文度日数、燃料库存运价与南方五省电经监测', badge:'real',
         lead:'每日 06:40 自动衔接 Open-Meteo ERA5 十年期历史定版（2017—至今）、近期实况与未来 14 天预报，计算 10 大负荷中心冷暖度日数（CDD/HDD）及澜沧江、金沙江、红水河、乌江四大水电流域降水距平；同步盘活站内 180 条存量序列中的电煤日耗与库存可用天数、秦广线海运运价、供粤三大接收站 LNG 挂牌价、南方五省区经济与分电源实绩，并附 12 组常用统计口径说明。',
         facts:[['气象与流域站','14','个'],['存量联动序列','180','项'],['口径对照','12','组']],
         run:m => window.LabSupplyMonitor.render(m, focus)};
     },
     literature(focus) {
-      return {kicker:'研究 · 文献与参数库', title:'学术文献题录跟踪与关键技术经济参数库',
-        lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，并定期归集 IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA 与国内权威机构公开报告附表；收录经核对公开报告与政策原文的 6 大类 36 项技术经济基准参数表及 data/ingest 准入红线规范。另可前往 <a href="#tools/params">工具 · 技术经济参数对比 ↗</a> 执行区间可视化横比与导出。',
+      return {kicker:'深度研究 · 文献与基准参数', title:'学术文献题录跟踪与关键技术经济参数库',
+        lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，并定期归集 IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA 与国内权威机构公开报告附表；收录经核对公开报告与政策原文的 6 大类 36 项技术经济基准参数表及 data/ingest 准入红线规范。另可前往 <a href="#tools/params">定量工具 · 技术经济参数对比 ↗</a> 执行区间可视化横比与导出。',
         facts:[['期刊与权威报告','10+','套'],['已核录基准参数','36','项'],['更新机制','待审把关']],
         run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
     },
     trends(focus) {
-      return {kicker:'研究 · 现状与趋势综论', title:'全球及主要国家分领域现状与趋势综论', badge:'real',
-        lead:'建立在全站统计实绩、权威公开报告与定量回测工具信任底座之上，采取“Python 统计锚点预计算 + 站内图谱实体 ID 硬性绑定校验 + 季度/年度及四大旗舰报告白名单局部更新”机制，全面覆盖全球总览、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 组四段式定论与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 机构原始观点引语严格区分。',
-        facts:[['全景覆盖矩阵','7×7','组'],['白底导出图表','6','套'],['溯源绑定','100%','核验']],
+      return {kicker:'深度研究 · 现状与趋势专论', title:'全球及主要国家分领域现状与趋势六维深度专论', badge:'real',
+        lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-v4-pro / reasoning_effort=max）云端合成 + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 1,620+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
+        facts:[['六维专论矩阵','7×7','篇'],['篇均深度篇幅','1,620+','字'],['白底导出图表','6','套']],
         run:m => window.LabDomainTrends.render(m, focus)};
     },
     graph(focus) {
       let nodeId = '';
       try { nodeId = decodeURIComponent(focus || ''); } catch { nodeId = ''; }
-      return {kicker:'研究 · 领域知识图谱', title:'能源电力供需领域知识图谱与传导路径穿透', badge:'real',
+      return {kicker:'深度研究 · 领域知识图谱', title:'能源电力供需领域知识图谱与传导路径穿透', badge:'real',
         lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、36 项权威技术经济参数、118 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 600 个规范实体与 806 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
         facts:[['规范实体节点','600','个'],['确定性有向边','806','条'],['单视图渲染上限','28','节点']],
         run:m => window.LabKnowledgeGraph.renderExplorer(m, nodeId)};
     },
     ontology() {
-      return {kicker:'研究 · 图谱实体词表', title:'能源电力供需领域知识图谱标准实体词表',
-        lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。可前往 <a href="#graph">研究 · 领域知识图谱 ↗</a> 交互查看 1—2 跳局部关联子图与跨层级传导路径。',
+      return {kicker:'深度研究 · 图谱标准词表', title:'能源电力供需领域知识图谱标准实体词表',
+        lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。',
         facts:[['标准实体大类','7','类'],['规范编码实体','600','项'],['确定性有向边','806','条']],
         run:m => window.LabLiteratureHub.renderOntology(m)};
     },
     atlas(focus) {
-      return {kicker:'数据 · 分省发电', title:'分省发电量与电源结构',
+      return {kicker:'数据体系 · 分省发电地图', title:'分省发电量与电源结构',
         lead:'<span data-lead>内地 31 个省级地区的月度和年度发电量，分总量、煤电、水电、核电、风电和太阳能六项。</span>数据来自 Ember 对国家统计局等公开资料的整理。切换到南方五省区专题后，可另查原煤、原油和天然气产量。',
         facts:[['省级地区','31','个'],['电源类别','6','类'],['月度数据起始','2016','年']],
         run:m => { m.innerHTML='<div class="pg-dark"><section class="db-map" id="atlas-map" aria-label="全国分省发电与南方五省区专题地图"></section></div>'; window.LabMap.render(m.querySelector('#atlas-map'), focus); atlasLead(); }};
     },
     load(focus) {
       if (typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'))) {
-        return {kicker:'数据 · 数据中心负荷', title:'全球数据中心与算力负荷曲线',
+        return {kicker:'数据体系 · 数据中心负荷', title:'全球数据中心与算力负荷曲线',
           lead:'整合国内（长三角、广东韶关、河北张家口）、东南亚（新加坡、马来西亚柔佛）与欧美（北弗吉尼亚、LBNL 国家实验室标定及丹麦机房电表实测）共 9 组算力中心总负荷、IT 设备功率与制冷 PUE 时序，另附爱尔兰全国数据中心 44 个季度独立抄表序列与 532 座亚太算力项目台账。',
           facts:[['算力曲线','9','组'],['覆盖区域','国内·东南亚·欧美'],['开源数据源','14','套']],
           run:m => window.PublicLoad.render(m, focus)};
       }
       if (typeof focus === 'string' && (focus === 'hvac' || focus.startsWith('hvac-'))) {
-        return {kicker:'数据 · 降温采暖负荷', title:'全球空调降温与电采暖负荷曲线',
+        return {kicker:'数据体系 · 降温采暖负荷', title:'全球空调降温与电采暖负荷曲线',
           lead:'整合国内（多朝向办公房间实测、粤港澳大湾区广东电网、京津冀夏冷冬暖双峰）、东南亚（泰国曼谷 CU-BEMS 31 台独立空调分项电表实测、新加坡 NUS 热带校舍与公寓实测）及欧美（美国 NREL/CityLearn 湿热区与加州 ResStock 户用拆分、得州 ERCOT 与法国 RTE 2025—2026 电网基线剥离、德国 OPSD When2Heat 热泵电采暖与动态 COP）共 10 组逐时曲线，另附四大电网气温 V 型弹性散点与 15 套 GitHub 开源仓库索引。',
           facts:[['冷热曲线','10','组'],['覆盖区域','国内·东南亚·欧美'],['开源数据源','15','套']],
           run:m => window.PublicLoad.render(m, focus)};
       }
-      return {kicker:'数据 · 负荷曲线', title:'国际负荷曲线',
-        lead:'收录北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）及亚太（日本东京、澳大利亚 NSW1 与 VIC1）共 18 个电力系统 2025 至 2026 年最新实测负荷。支持跨年同日同比、跨电网对比及切换查看全球数据中心与空调降温采暖负荷专区。',
+      return {kicker:'数据体系 · 多维负荷曲线', title:'国际电网与新型负荷实测曲线',
+        lead:'收录北美（含北弗吉尼亚算力走廊 PJM-DOM、CAISO、PJM、ERCOT、MISO、ISO-NE、NYISO、BPA）、欧洲（德、法、英、西、意、比、瑞）及亚太（日本东京、澳大利亚 NSW1 与 VIC1）共 18 个电力系统 2025 至 2026 年最新实测负荷。支持一键切换查看全球数据中心算力负荷与空调降温/电采暖负荷专区。',
         facts:[['电力系统','18','个'],['时间跨度','2025–2026'],['采样间隔','5–60','分钟']],
         run:m => window.PublicLoad.render(m, focus)};
     },
     series(focus) {
-      return {kicker:'数据 · 历史序列', title:'Wind 历史序列',
+      return {kicker:'数据体系 · Wind历史序列', title:'Wind 历史统计序列库',
         lead:'<span data-lead>公开发布和获准公开的 Wind 摘取数据，覆盖用电与行业、发电量、经济活动、气象、电源装机、电煤库存和燃料价格等主题。</span>可按主题、地区和关键词筛选，查看走势，按日期查询并逐项下载 CSV。',
         facts:[['指标','<span data-fact="count">180</span>','项'],['观测','<span data-fact="obs">9.5万</span>','条']],
         run:m => { window.LabResources.series(m, focus); seriesFacts(); }};
@@ -333,13 +421,14 @@
       const pol = data().policies || {};
       const items = pol.items || [];
       const totalCount = pol._isStub ? (pol.stats?.total ?? items.length) : items.length;
+      const reviewedCount = pol._isStub ? (pol.stats?.reviewed ?? items.filter(p => p.reviewStatus === 'reviewed').length) : items.filter(p => p.reviewStatus === 'reviewed').length;
       const offTotal = pol._isStub ? (pol.stats?.offTotal ?? 0) : items.reduce((n, p) => n + (p.interpretations?.official?.length || 0), 0);
       const expTotal = pol._isStub ? (pol.stats?.expTotal ?? 0) : items.reduce((n, p) => n + (p.interpretations?.expert?.length || 0), 0);
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
-      return {kicker:'政策', title:'国家能源电力政策',
-        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+totalCount+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，系统汇集部委新闻发布会/答记者问官方解读，以及受邀高校学者、电规总院/水电总院等国家级智库、电网与发电油气央国企、行业协会多方权威系列解读。',
-        facts:[['收录政策',totalCount,'份'],['官方解读',offTotal,'篇'],['专家与机构解读',expTotal,'篇']],
+      return {kicker:'政策', title:'国家能源电力政策与五维研判库',
+        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+totalCount+' 份（已完成逐字核验五维研判 '+reviewedCount+' 份）'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，系统汇集部委官方解读及国家级智库、央国企与高校专家系列解读。',
+        facts:[['收录/已研判',reviewedCount+'/'+totalCount,'份'],['官方解读',offTotal,'篇'],['专家与机构解读',expTotal,'篇']],
         run:m => {
           let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; }
           if (data().policies?._isStub) {
@@ -359,23 +448,23 @@
       return window.LabViews.page(focus);
     },
     research(focus) {
-      return {kicker:'研究 · 方法与前沿', title:'研究方向与前沿方法',
-        lead:'宏观经济、能源供需及两者交叉的 13 个研究方向，6 类前沿方法，以及平台的 6 个模型工具模块。每个方向写明研究问题、所需数据、方法和检验方式，并附国内外文献。',
-        facts:[['研究方向','13','个'],['前沿方法','6','类'],['模型模块','6','个']],
+      return {kicker:'深度研究 · 方法与前沿', title:'研究方向与前沿方法',
+        lead:'宏观经济、能源供需及两者交叉的 13 个研究方向，6 类前沿方法，以及平台的定量模型工具体系。每个方向写明研究问题、所需数据、方法和检验方式，并附国内外核心文献。',
+        facts:[['研究方向','13','个'],['前沿方法','6','类'],['模型模块','8','个']],
         run:m => window.LabResearch.render(m, focus)};
     },
     briefs() {
-      return {kicker:'研究 · 成果样例', title:'研究简报样例', badge:'demo',
+      return {kicker:'深度研究 · 成果样例', title:'研究简报样例', badge:'demo',
         lead:'三份样例展示把测算结果写成研究简报的过程，分别对应行业用电贡献、月度电量平衡和晚峰保供缺口。样例使用合成数据，数字不对应任何真实地区。',
         facts:[['样例','3','份']],
         run:m => window.LabResources.products(m)};
     },
     tools(focus) {
       const t = tools.find(x => x.id === focus);
-      if (!t) return {kicker:'工具', title:'定量分析与回测研究工具',
+      if (!t) return {kicker:'定量工具', title:'定量分析与回测研究工具工作台',
         lead:'全部八个定量工具均在浏览器端直接调用平台实测统计序列、Open-Meteo 十年期逐月度日数、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表及 36 项权威技术经济基准参数即时运算。核心工作台全面附带样本外滚动回测误差检验及浏览器内存零留存本地文件读取保护。',
         facts:[['核心回测模型','4','套'],['专题快捷测算','4','套'],['覆盖范围','10省·18电网']], run:toolIndex};
-      return {kicker:'工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
+      return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
           if (t.id === 'weather-norm') { window.LabStep2Tools.weatherNorm(m); return; }
           if (t.id === 'lmdi-econ') { window.LabStep2Tools.lmdiEcon(m); return; }
@@ -396,7 +485,7 @@
         }};
     }
   };
-  const titles = {overview:'研究总览', knowledge:'研究专题'};
+  const titles = {overview:'研究总览', knowledge:'实证研究专题'};
 
   function moved(page, focus) {
     if (page === 'resources') {
@@ -440,15 +529,13 @@
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
     document.body.dataset.group=group;
-    const subCurrent = page==='tools'&&focus ? 'tools/'+focus
+    const subCurrent = page==='tools'&&focus ? (classicToolIds.includes(focus) ? 'tools/fuel' : 'tools/'+focus)
       : page==='hotspot'&&focus ? 'hotspot/'+focus
       : page==='views'&&(focus==='press'||focus==='cpnn'||focus==='zgnyb') ? 'views/press'
       : page==='views'&&focus==='broker' ? 'views/broker'
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
-      : page==='load'&&focus&&(focus==='dc'||focus.startsWith('dc-')) ? 'load/dc'
-      : page==='load'&&focus&&(focus==='hvac'||focus.startsWith('hvac-')) ? 'load/hvac'
-      : page==='demand'&&focus&&(focus==='cn'||focus.startsWith('cn-')) ? 'demand/cn'
-      : page==='world'&&focus&&(focus==='elec'||focus.startsWith('elec-')) ? 'world/elec'
+      : page==='ontology' ? 'graph'
+      : page==='briefs' ? 'research'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);
@@ -461,7 +548,8 @@
       else window.LabKnowledge.render(mount,focus);
     } else {
       const view=views[page](focus);
-      main.innerHTML='<div class="bodywrap page-section">'+mast(view)+'<div id="model-mount"></div></div>';
+      const switchHtml = contextSwitchBar(page, focus);
+      main.innerHTML='<div class="bodywrap page-section">'+mast(view)+switchHtml+'<div id="model-mount"></div></div>';
       view.run(main.querySelector('#model-mount'));
       title=view.title;
     }

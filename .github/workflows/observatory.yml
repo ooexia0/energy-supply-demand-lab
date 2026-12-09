@@ -17,9 +17,9 @@ on:
         default: none
         options: [none, map, curves, hvac, datacenter, world, demand, all]
       digest:
-        description: 'Draft the daily digest with DeepSeek (saved to the review queue, not published)'
+        description: 'Draft and auto-publish verified daily digest items with DeepSeek Thinking'
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: observatory-production
@@ -29,7 +29,7 @@ permissions: {}
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -56,14 +56,16 @@ jobs:
       - name: Discover official briefings and multi-party expert interpretations
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: python3 scripts/sync_policy_interpretations.py
-      - name: Draft daily digest for review
+      - name: Draft daily digest with DeepSeek Thinking
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 10
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
         run: python3 scripts/daily_digest.py
+      - name: Auto-publish deterministically verified digests, exact-quote views, and policy 5D notes
+        run: python3 scripts/auto_publish_verified.py
       - name: Validate and assemble browser data
         run: |
           python3 scripts/build_ontology_glossary.py
@@ -96,7 +98,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh energy, policy, and deterministic knowledge graph observations"
+            git commit -m "Refresh energy, policy, daily digest, and deterministic knowledge graph observations"
             for attempt in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 8

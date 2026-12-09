@@ -17,27 +17,38 @@ on:
           - china_five_year_plan_policy
           - us_eu_adequacy_release
       target_scope:
-        description: 'Observation object to recalculate (supports partial single-country refresh across all 7 objects)'
+        description: 'Observation object to synthesize with DeepSeek Max Thinking'
         required: true
         type: choice
         default: CHN
         options: [ALL, WRL, CHN, USA, EU, JPN, IND, ASEAN]
       domain_scope:
-        description: 'Domain to recalculate (supports partial single-domain refresh across all 7 domains)'
+        description: 'Domain to synthesize (supports single-card, single-country, or full-matrix refresh)'
         required: true
         type: choice
-        default: demand
+        default: ALL
         options: [ALL, energy, demand, generation, planning, industry, forecast, business]
+      reasoning_effort:
+        description: 'DeepSeek thinking mode effort level (max = deepest reasoning)'
+        required: true
+        type: choice
+        default: max
+        options: [max, high]
+      auto_publish:
+        description: 'Automatically publish cards passing 100% statistical anchor & KG provenance checks'
+        required: true
+        type: boolean
+        default: true
 
 concurrency:
-  group: domain-trends-synthesis
+  group: observatory-production
   cancel-in-progress: false
 
 permissions: {}
 jobs:
-  synthesize_review_draft:
+  synthesize_and_publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     permissions:
       contents: write
     steps:
@@ -47,25 +58,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Pre-compute statistical anchors, run DeepSeek synthesis, and enforce hard ID/numeric validation
+      - name: Run DeepSeek Max-Thinking 6D monograph synthesis and hard anchor/KG validation
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
         run: |
           TRIG="${{ inputs.trigger_event || 'quarterly_routine' }}"
-          TGT="${{ inputs.target_scope || 'ALL' }}"
+          TGT="${{ inputs.target_scope || 'CHN' }}"
           DOM="${{ inputs.domain_scope || 'ALL' }}"
-          python3 scripts/synthesize_domain_trends.py --mode draft-deepseek --trigger "$TRIG" --target "$TGT" --domain "$DOM"
+          EFF="${{ inputs.reasoning_effort || 'max' }}"
+          PUB_FLAG=""
+          if [ "${{ inputs.auto_publish }}" != "false" ]; then PUB_FLAG="--auto-publish"; fi
+          python3 scripts/synthesize_domain_trends.py --mode draft-deepseek --trigger "$TRIG" --target "$TGT" --domain "$DOM" --effort "$EFF" --workers 4 $PUB_FLAG
           python3 scripts/validate_domain_trends.py
-      - name: Commit verified draft strictly to data/review/trends/ queue
+      - name: Commit verified DeepSeek synthesis and audit log
         run: |
-          git add -- data/review/trends/
+          git add -- data/trends/domain-trends.json data/review/trends/
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Draft anchor-verified domain trend synthesis for human review"
+            git commit -m "Synthesize and publish anchor-verified DeepSeek Max-Thinking domain monographs"
             for attempt in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 8
             done
           fi
+      - name: Package website for immediate GitHub Pages release
+        run: |
+          python3 scripts/build_snapshot.py
+          python3 scripts/package_site.py
+          cp -- data/energy-statistics.csv _site/data/energy-statistics.csv
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: synthesize_and_publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish updated monographs to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4

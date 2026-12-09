@@ -13,7 +13,7 @@
   const fmtInt = value => Math.round(value).toLocaleString('zh-CN');
   const pct = value => (value >= 0 ? '+' : '−') + fmt(Math.abs(value), 1) + '%';
   const monthLabel = period => Number(period.slice(5, 7)) + '月';
-  const dayLabel = date => date.length >= 10 ? Number(date.slice(5, 7)) + '月' + Number(date.slice(8, 10)) + '日' : date;
+  const dayLabel = date => date.length >= 10 ? date.slice(0, 4) + '年' + Number(date.slice(5, 7)) + '月' + Number(date.slice(8, 10)) + '日' : date;
 
   function parseCSV(text) {
     const rows = [];
@@ -261,18 +261,151 @@
   function renderIndex(mount, data) {
     const topics = data.hotspots?.topics || [];
     const days = data.digest?.days || [];
+    const totalDays = data.digest?.stats?.totalDays || days.length;
+    const totalItems = data.digest?.stats?.totalItems || days.reduce((n, d) => n + (d.items?.length || 0), 0);
     const latest = days[0];
-    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态</div><h1>热点研判</h1><p>针对正在发生的能源事件，结合公开报道、平台数据和测算工具，判断其对国际和国内能源电力供需的影响。每个专题注明出处，测算参数可以调整。</p></div>' +
-      (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态</span><strong>' + dayLabel(latest.date) + ' · ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>查看全部动态 →</em></a>' : '') + '</header>' +
-      '<h2 class="hs-h2">专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>更新于 ' + esc(t.updated) + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
-      '<div class="hs-h2row"><h2 class="hs-h2">每日动态</h2><a href="#hotspot/daily">全部动态 →</a></div><p class="hs-sub">每天由大模型从公开报道中初选并起草，核对原文、修改措辞后发布。未经核对的草稿不会出现在这里。</p>' +
-      (days.length ? digestDays(days.slice(0, 2), topics) : '<p class="hs-sub">暂无已发布的动态。</p>') + '</section>';
+    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态自动化监测</div><h1>热点研判与全年动态归档</h1><p>针对正在发生的能源事件，结合权威公开报道、平台实测数据与情景测算工具，判断其对国际和国内能源电力供需的影响；同时每日自动采集、原文核验并归档全年能源电力供需动态。</p></div>' +
+      (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态 · 全年已归档 ' + totalDays + ' 日 / ' + totalItems + ' 条</span><strong>' + dayLabel(latest.date) + ' · 最新 ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>浏览与按月检索全部动态 →</em></a>' : '') + '</header>' +
+      '<h2 class="hs-h2">深度专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>更新于 ' + esc(t.updated) + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
+      '<div class="hs-h2row"><h2 class="hs-h2">近期每日动态精选</h2><a href="#hotspot/daily">查看 2026 全年 ' + totalItems + ' 条归档动态 →</a></div><p class="hs-sub">每日定时从国家发改委、国家能源局、国家统计局、中国电力报、中国能源报、IEA、EIA、Ember 等一手渠道自动采集，经 DeepSeek 推理初筛与确定性原文校验后自动入库发布。</p>' +
+      (days.length ? digestDays(days.slice(0, 3), topics) : '<p class="hs-sub">暂无已发布的动态。</p>') + '</section>';
+  }
+
+  function renderDailyInteractive(mount, data) {
+    const topics = data.hotspots?.topics || [];
+    const allDays = data.digest?.days || [];
+    const months = [...new Set(allDays.map(d => d.date.slice(0, 7)))].sort().reverse();
+    const topicCounts = new Map();
+    let totalItems = 0;
+    for (const d of allDays) {
+      for (const it of (d.items || [])) {
+        totalItems++;
+        for (const tp of (it.topics || [])) {
+          topicCounts.set(tp, (topicCounts.get(tp) || 0) + 1);
+        }
+      }
+    }
+    const topTopics = [...topicCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
+
+    const state = {
+      month: 'ALL',
+      topic: 'ALL',
+      q: '',
+      limitDays: 25
+    };
+
+    mount.innerHTML =
+      '<section class="hs" aria-label="每日动态">' +
+        '<nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态（2026 全年归档）</nav>' +
+        '<header class="section-intro">' +
+          '<h1>每日动态与历史全量归档</h1>' +
+          '<p>已贯通每日定时采集、原文链接核验与自动入库发布闭环，并系统回溯接入 2026 年 1—12 月全周期国家能源电力政策发布、月度统计快报、国际机构旗舰动态与重大供需事件，每条均附一手出处链接。</p>' +
+        '</header>' +
+        '<div class="gov-digest-toolbar">' +
+          '<div class="gov-digest-stats">' +
+            '<span>累计归档发布日：<strong>' + allDays.length + '</strong> 日</span>' +
+            '<span>已核验动态总计：<strong>' + totalItems + '</strong> 条</span>' +
+            '<span>时间跨度：<strong>' + (months.at(-1) || '2026-01') + ' 至 ' + (months[0] || '2026-12') + '</strong></span>' +
+          '</div>' +
+          '<div class="gov-digest-search-row">' +
+            '<input type="search" class="gov-digest-input" data-dg-q placeholder="输入关键词检索标题、摘要或来源机构（如：用电量、算力、煤电、LNG、EIA、现货）…" aria-label="检索每日动态">' +
+          '</div>' +
+          '<div class="gov-digest-pills" data-dg-months></div>' +
+          '<div class="gov-digest-pills" data-dg-topics></div>' +
+        '</div>' +
+        '<div data-dg-results></div>' +
+      '</section>';
+
+    const qInput = mount.querySelector('[data-dg-q]');
+    const monthsHost = mount.querySelector('[data-dg-months]');
+    const topicsHost = mount.querySelector('[data-dg-topics]');
+    const resultsHost = mount.querySelector('[data-dg-results]');
+
+    function drawResults() {
+      monthsHost.innerHTML = '<span class="gov-pill-label">按月回溯：</span>' +
+        [['ALL', '全部月份 (' + allDays.length + '日)'], ...months.map(m => [m, m.slice(0, 4) + '年' + Number(m.slice(5)) + '月'])].map(([val, lbl]) =>
+          '<button type="button" class="gov-filter-pill" data-m="' + esc(val) + '" aria-pressed="' + (state.month === val) + '">' + esc(lbl) + '</button>'
+        ).join('');
+
+      topicsHost.innerHTML = '<span class="gov-pill-label">主题筛选：</span>' +
+        [['ALL', '全部主题'], ...topTopics.map(t => [t, t + ' (' + topicCounts.get(t) + ')'])].map(([val, lbl]) =>
+          '<button type="button" class="gov-filter-pill" data-tp="' + esc(val) + '" aria-pressed="' + (state.topic === val) + '">' + esc(lbl) + '</button>'
+        ).join('');
+
+      const kw = state.q.trim().toLowerCase();
+      const filteredDays = [];
+      let matchedItemCount = 0;
+
+      for (const d of allDays) {
+        if (state.month !== 'ALL' && !d.date.startsWith(state.month)) continue;
+        const items = (d.items || []).filter(it => {
+          if (state.topic !== 'ALL' && !(it.topics || []).includes(state.topic)) return false;
+          if (kw) {
+            const hay = [it.title, it.summary, ...(it.topics || []), ...(it.sources || []).map(s => s.publisher + ' ' + s.title)].join(' ').toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+        if (items.length) {
+          matchedItemCount += items.length;
+          filteredDays.push({...d, items});
+        }
+      }
+
+      if (!filteredDays.length) {
+        resultsHost.innerHTML = '<p class="hs-sub" style="padding:1.2rem 0">当前筛选条件下暂无匹配动态，请切换月份或清空关键词。</p>';
+        return;
+      }
+
+      const visibleDays = filteredDays.slice(0, state.limitDays);
+      const moreCount = filteredDays.length - visibleDays.length;
+      resultsHost.innerHTML =
+        '<p class="gov-digest-match">当前匹配 <strong>' + filteredDays.length + '</strong> 个发布日、共 <strong>' + matchedItemCount + '</strong> 条动态' +
+        (moreCount > 0 ? '（当前显示前 ' + visibleDays.length + ' 日）' : '') + '：</p>' +
+        digestDays(visibleDays, topics) +
+        (moreCount > 0 ? '<div class="gov-digest-more"><button type="button" class="s2-btn" data-dg-more>展开剩余 ' + moreCount + ' 个发布日归档 ↓</button></div>' : '');
+    }
+
+    qInput.addEventListener('input', () => {
+      state.q = qInput.value;
+      state.limitDays = 30;
+      drawResults();
+    });
+    mount.addEventListener('click', e => {
+      const mBtn = e.target.closest('[data-m]');
+      if (mBtn) {
+        state.month = mBtn.dataset.m;
+        state.limitDays = state.month === 'ALL' ? 25 : 60;
+        drawResults();
+        return;
+      }
+      const tBtn = e.target.closest('[data-tp]');
+      if (tBtn) {
+        state.topic = tBtn.dataset.tp;
+        state.limitDays = 40;
+        drawResults();
+        return;
+      }
+      const moreBtn = e.target.closest('[data-dg-more]');
+      if (moreBtn) {
+        state.limitDays += 90;
+        drawResults();
+      }
+    });
+
+    drawResults();
   }
 
   function renderDaily(mount, data) {
-    const topics = data.hotspots?.topics || [];
-    const days = data.digest?.days || [];
-    mount.innerHTML = '<section class="hs" aria-label="每日动态"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态</nav><header class="section-intro"><h1>每日动态</h1><p>与能源电力供需相关的公开报道，按日整理，每条附原文链接。</p></header>' + digestDays(days, topics) + '</section>';
+    if (data.digest?._isStub && window.LabEnsureChunk) {
+      renderDailyInteractive(mount, data);
+      window.LabEnsureChunk('digest').then(() => {
+        if (!mount.isConnected) return;
+        renderDailyInteractive(mount, window.LabIntelData || data);
+      }).catch(() => {});
+      return;
+    }
+    renderDailyInteractive(mount, data);
   }
 
   function stat(label, value, note) {
@@ -303,7 +436,7 @@
 
   function renderTopic(mount, data, topic) {
     const r = refs(topic);
-    const days = (data.digest?.days || []).map(d => ({...d, items: d.items.filter(i => i.hotspot === topic.id)})).filter(d => d.items.length).slice(0, 2);
+    const days = (data.digest?.days || []).map(d => ({...d, items: d.items.filter(i => i.hotspot === topic.id)})).filter(d => d.items.length).slice(0, 3);
     mount.innerHTML = '<article class="hs hs-article" aria-label="' + esc(topic.title) + '"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>' + esc(topic.short || topic.title) + '</nav>' +
       '<header class="hs-mast hs-mast-topic"><div class="hs-mastcopy"><div class="hs-kicker">' + esc(topic.kicker) + '</div><h1>' + esc(topic.title) + '</h1><p>' + esc(topic.dek) + '</p><div class="hs-meta"><span class="hs-status">' + esc(topic.status) + '</span><span>更新于 ' + esc(topic.updated) + '</span><span>' + topic.sources.length + ' 项参考资料</span></div></div><div class="hs-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></header>' +
       '<section class="hs-block"><h2 class="hs-h2">核心判断</h2><div class="hs-judgments">' + topic.judgments.map((j, i) => '<div class="hs-judgment"><span class="hs-num">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(j.head) + '</h3><p>' + r(j.body) + '</p></div>').join('') + '</div></section>' +
@@ -434,7 +567,7 @@
       const avgItMW = state.itMW * (state.util / 100);
       const totalLoadMW = avgItMW * state.pue;
       const peakLoadMW = Math.min(state.itMW * state.pue, totalLoadMW * 1.08);
-      const annualYiKWh = totalLoadMW * 8760 / 100000; // 1 MW * 8760h = 8760 MWh = 0.0876 亿kWh
+      const annualYiKWh = totalLoadMW * 8760 / 100000;
       const itYiKWh = avgItMW * 8760 / 100000;
       const coolLossYiKWh = annualYiKWh - itYiKWh;
       const airRefYiKWh = avgItMW * 1.42 * 8760 / 100000;
@@ -489,7 +622,6 @@
       else renderIndex(mount, data);
     },
     stats: fillStats,
-    // The fuel-cost model is also offered on its own in the tools section.
     tool(mount, topicId) {
       const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === topicId);
       if (!topic || topic.model?.type !== 'fuel-cost') { mount.innerHTML = '<p class="hs-chart-empty">测算参数暂未载入。</p>'; return; }
@@ -498,7 +630,7 @@
     },
     title(focus) {
       const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === focus);
-      return focus === 'daily' ? '每日动态' : topic ? topic.short || topic.title : '热点研判';
+      return focus === 'daily' ? '每日动态与全年归档' : topic ? topic.short || topic.title : '热点研判';
     }
   };
 })();

@@ -23,8 +23,13 @@ import argparse
 import datetime as dt
 import json
 import os
+import time
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+
+from trends_monograph_expander import enrich_card_to_monograph
 
 ROOT = Path(__file__).resolve().parents[1]
 TRENDS_DIR = ROOT / "data" / "trends"
@@ -1158,51 +1163,112 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             },
         })
 
-    return cards
+    return [enrich_card_to_monograph(c) for c in cards]
 
 
-def call_deepseek_for_card(api_key: str, model: str, base_card: dict) -> dict:
+SECTION_KEYS = (
+    "currentStatus",
+    "historicalTrend",
+    "structuralDivergence",
+    "outlookTrend",
+    "keyBottlenecks",
+    "planningImplications",
+)
+
+
+def call_deepseek_for_card(api_key: str, model: str, base_card: dict, effort: str = "max") -> dict:
     prompt = (
-        "你是能源电力系统规划与宏观电力经济资深研究员。请严格基于以下由平台Python脚本预计算的真实统计锚点底表，"
-        f"为【{base_card['targetName']} · {base_card['domainName']}】撰写四段式现状与趋势研判JSON。\n"
-        "硬性约束：\n"
-        "1. 严禁编造任何不在锚点底表中的具体统计数字；所有引用的核心锚点数值必须与底表数值一致。\n"
-        "2. 用词必须采用规范、沉稳的能源电力规划行业标准术语（禁用互联网夸张词汇，严守宏观供需与规划前端边界）。\n"
-        "3. 返回严格JSON对象，包含 currentStatus, historicalTrend, outlookTrend, keyBottlenecks 四个中文段落字符串字段，以及 boundEntityIds 数组（仅限从输入候选ID中选取）。\n\n"
+        "你是国家级能源电力规划院与电网企业智库的首席研究员。请严格基于以下由平台Python脚本预计算的真实统计锚点底表与参考资料，"
+        f"为【{base_card['targetName']} · {base_card['domainName']}】撰写一篇系统、全面、有深度的六维现状与趋势研究专论（总篇幅须达 1,600—2,400 中文字符，严禁写成简短摘要）。\n\n"
+        "硬性规范与专业边界：\n"
+        "1. 真实锚点硬约束：严禁编造不在统计锚点底表或公开权威口径中的具体数字；底表中的核心预计算数值必须在正文中准确引用（保持小数位或千分位一致，以便通过Python机械数值一致性校验）。\n"
+        "2. 六维深度结构要求（每个维度均须独立成段、论证严密、不少于 220—380 字）：\n"
+        "   - currentStatus（一、核心量价与结构现状全景）：全面刻画最新总量、结构占比、人均水平、全球份额及国际/国内统计口径差异；\n"
+        "   - historicalTrend（二、五至十年演进脉络与驱动分解）：剖析2015—2020—2025年复合增速变化、规模/结构/单耗驱动切换及关键历史拐点；\n"
+        "   - structuralDivergence（三、内部区域/分省与终端部门结构分化）：深入拆解内部空间分化（如中国须重点展开南方五省区粤桂滇黔琼与全国各区域对比；美国展开PJM/ERCOT/CAISO分化；欧盟展开德法北欧南欧分化；日本展开东西异频电网与熊本/北海道半导体算力极核；印度展开各邦配网与农灌/晚峰空调裂变；东盟展开越马印新泰资源与制造业算力分化）及终端部门差异；\n"
+        "   - outlookTrend（四、2026—2030/2035中长期多情景趋势研判）：结合权威规划与旗舰报告给出基准与高情景演进路径及量化里程碑；\n"
+        "   - keyBottlenecks（五、关键物理刚性约束与体制机制瓶颈）：剖析夏冬极端度日数、枯水期水文耦合、高渗透风光ELCC衰减与晚峰3小时爬坡、燃料进口地缘风险及市场价格成本疏导摩擦；\n"
+        "   - planningImplications（六、对电力供需规划前端与量化测算的启示）：给出针对负荷需求预测、气象春节还原、LMDI/投入产出传导、8760h LDC尖峰50/300h切片比选的具体方法论建议（严守宏观供需与规划前端边界，不跨界承诺具体变电站选址或电磁暂态潮流仿真）。\n"
+        "3. 文风沉稳严谨，采用标准电力系统规划与能源经济学术语，禁用夸张口语或空洞套话。\n"
+        "4. 只输出严格合法的 JSON 对象，包含 currentStatus, historicalTrend, structuralDivergence, outlookTrend, keyBottlenecks, planningImplications 六个字符串字段，以及 boundEntityIds 数组（必须从允许绑定的候选实体ID中保留至少3项）。\n\n"
         f"预计算统计锚点底表：{json.dumps(base_card['computedAnchors'], ensure_ascii=False)}\n"
-        f"允许绑定的站内标准实体ID：{json.dumps(base_card['boundEntityIds'], ensure_ascii=False)}\n"
+        f"允许绑定的站内标准图谱实体ID：{json.dumps(base_card['boundEntityIds'], ensure_ascii=False)}\n"
+        f"站内既有结构化基线参考（请在此基础上进一步深化论证与跨维度对比，保留核心锚点数字）：{json.dumps(base_card['sections'], ensure_ascii=False)}\n"
     )
-    payload = {
-        "model": model or "deepseek-chat",
-        "temperature": 0.2,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": "输出严格符合JSON格式的能源电力规划行业结构化综论。"},
-            {"role": "user", "content": prompt},
-        ],
-    }
-    req = urllib.request.Request(
-        "https://api.deepseek.com/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "User-Agent": UA,
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        raw = json.loads(resp.read().decode("utf-8"))
-    content = raw["choices"][0]["message"]["content"]
-    parsed = json.loads(content)
-    updated = dict(base_card)
-    updated["sections"] = {
-        k: str(parsed[k]).strip()
-        for k in ("currentStatus", "historicalTrend", "outlookTrend", "keyBottlenecks")
-    }
-    if isinstance(parsed.get("boundEntityIds"), list) and parsed["boundEntityIds"]:
-        updated["boundEntityIds"] = [str(x) for x in parsed["boundEntityIds"]]
-    return updated
+
+    candidate_models = [model] if model else ["deepseek-v4-pro", "deepseek-flash"]
+    if "deepseek-flash" not in candidate_models:
+        candidate_models.append("deepseek-flash")
+
+    last_err = ""
+    for m_name in candidate_models:
+        payload = {
+            "model": m_name,
+            "max_tokens": 65536,
+            "thinking": {"type": "enabled"},
+            "reasoning_effort": effort,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "你是能源电力系统规划首席研究员，启用最大深度思考模式输出严格符合JSON格式的六维深度研究专论。"},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        for attempt in range(2):
+            req = urllib.request.Request(
+                "https://api.deepseek.com/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "User-Agent": UA,
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=240) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                msg = raw["choices"][0]["message"]
+                content = msg.get("content") or ""
+                reasoning_txt = msg.get("reasoning_content") or msg.get("reasoning") or ""
+                usage = raw.get("usage") or {}
+                r_toks = (
+                    (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+                    or usage.get("reasoning_tokens")
+                    or (len(reasoning_txt) if reasoning_txt else 0)
+                )
+                parsed = json.loads(content)
+                updated = dict(base_card)
+                updated["sections"] = {
+                    k: str(parsed.get(k) or base_card["sections"][k]).strip()
+                    for k in SECTION_KEYS
+                }
+                if isinstance(parsed.get("boundEntityIds"), list):
+                    valid_sub = [str(x) for x in parsed["boundEntityIds"] if str(x) in base_card["boundEntityIds"]]
+                    if len(valid_sub) >= 3:
+                        updated["boundEntityIds"] = valid_sub
+                char_cnt = sum(len(v) for v in updated["sections"].values())
+                updated["synthesisMeta"] = {
+                    "engine": "deepseek-thinking-api",
+                    "model": m_name,
+                    "reasoningEffort": effort,
+                    "reasoningTokens": int(r_toks),
+                    "completionTokens": int(usage.get("completion_tokens") or 0),
+                    "totalTokens": int(usage.get("total_tokens") or 0),
+                    "charCount": char_cnt,
+                }
+                return updated
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", errors="replace")[:320]
+                last_err = f"{m_name} HTTP {exc.code}: {detail}"
+                if exc.code in (400, 404) and m_name != candidate_models[-1]:
+                    break  # try fallback model with thinking enabled
+                if exc.code in (401, 402, 403):
+                    raise RuntimeError(f"DeepSeek API auth/balance error ({exc.code}): {detail}") from None
+                time.sleep(4 * (attempt + 1))
+            except Exception as exc:
+                last_err = f"{m_name}: {exc}"
+                time.sleep(4 * (attempt + 1))
+    raise RuntimeError(f"DeepSeek max-thinking synthesis failed: {last_err}")
 
 
 def validate_single_card(card: dict, valid_kg_ids: set[str]):
@@ -1214,10 +1280,12 @@ def validate_single_card(card: dict, valid_kg_ids: set[str]):
     if len(card.get("boundEntityIds", [])) < 3:
         raise ValueError(f"{card['cardId']}: 绑定的站内溯源实体ID少于3项")
     sec = card.get("sections", {})
-    full_txt = " ".join(str(sec.get(k) or "") for k in ("currentStatus", "historicalTrend", "outlookTrend", "keyBottlenecks"))
-    for k in ("currentStatus", "historicalTrend", "outlookTrend", "keyBottlenecks"):
-        if len(str(sec.get(k) or "").strip()) < 35:
-            raise ValueError(f"{card['cardId']}: 段落 {k} 内容过短或缺失")
+    for k in SECTION_KEYS:
+        if len(str(sec.get(k) or "").strip()) < 140:
+            raise ValueError(f"{card['cardId']}: 六维章节 {k} 深度或篇幅不足（<140字）")
+    full_txt = " ".join(str(sec.get(k) or "") for k in SECTION_KEYS)
+    if len(full_txt) < 1300:
+        raise ValueError(f"{card['cardId']}: 全篇六维综论总字数不足1300字（当前 {len(full_txt)} 字）")
     matched_anchors = 0
     for anc in card.get("computedAnchors", []):
         val = anc["value"]
@@ -1237,11 +1305,14 @@ def validate_single_card(card: dict, valid_kg_ids: set[str]):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Pre-compute statistical anchors and synthesize/validate 7x7 domain trends.")
+    parser = argparse.ArgumentParser(description="Pre-compute statistical anchors and synthesize/validate 7x7 6D domain trends.")
     parser.add_argument("--mode", choices=["seed-verified", "draft-deepseek"], default="seed-verified")
     parser.add_argument("--target", choices=["ALL", *TARGETS.keys()], default="ALL")
     parser.add_argument("--domain", choices=["ALL", *DOMAINS.keys()], default="ALL")
     parser.add_argument("--trigger", choices=list(ALLOWED_TRIGGERS.keys()), default="quarterly_routine")
+    parser.add_argument("--effort", choices=["high", "max"], default="max")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--auto-publish", action="store_true", help="Directly merge verified DeepSeek max-thinking cards into data/trends/domain-trends.json")
     args = parser.parse_args()
 
     src = load_sources()
@@ -1252,6 +1323,19 @@ def main() -> int:
     mtx_bench = build_matrix_benchmarks(src, asean6)
     all_baseline_cards = build_anchors_and_baseline(src, asean6, fc_bench, mtx_bench)
 
+    # Preserve any existing DeepSeek-synthesized cards already in data/trends/domain-trends.json when running seed-verified or partial auto-publish
+    existing_file = TRENDS_DIR / "domain-trends.json"
+    existing_ds_by_id: dict[str, dict] = {}
+    if existing_file.is_file():
+        try:
+            old_payload = json.loads(existing_file.read_text("utf-8"))
+            for oc in old_payload.get("cards", []):
+                if (oc.get("synthesisMeta") or {}).get("engine") == "deepseek-thinking-api":
+                    if all(len(str((oc.get("sections") or {}).get(k) or "")) >= 140 for k in SECTION_KEYS):
+                        existing_ds_by_id[oc["cardId"]] = oc
+        except Exception:
+            pass
+
     selected_cards = [
         c for c in all_baseline_cards
         if (args.target == "ALL" or c["targetId"] == args.target)
@@ -1261,62 +1345,107 @@ def main() -> int:
     today = dt.date.today().isoformat()
     if args.mode == "draft-deepseek":
         api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-        model = os.environ.get("DEEPSEEK_MODEL", "").strip() or "deepseek-chat"
+        model = os.environ.get("DEEPSEEK_MODEL", "").strip() or "deepseek-v4-pro"
         if not api_key:
-            print("DEEPSEEK_API_KEY not set in environment; validating pre-computed anchor draft without remote LLM call.")
+            print("DEEPSEEK_API_KEY not set in environment; validating pre-computed 6D anchor draft without remote LLM call.")
             drafted = selected_cards
         else:
-            drafted = []
-            for card in selected_cards:
-                card["triggerEvent"] = args.trigger
-                cand = call_deepseek_for_card(api_key, model, card)
+            drafted_map: dict[str, dict] = {}
+            def _synth_one(card: dict) -> dict:
+                c_copy = dict(card)
+                c_copy["triggerEvent"] = args.trigger
+                cand = call_deepseek_for_card(api_key, model, c_copy, effort=args.effort)
                 validate_single_card(cand, valid_kg_ids)
-                cand["reviewBadge"] = f"多源数据与报告 AI 综合提炼 · 待人工复核草稿 | 触发：{ALLOWED_TRIGGERS[args.trigger]}"
-                drafted.append(cand)
+                meta = cand.get("synthesisMeta") or {}
+                r_tok = meta.get("reasoningTokens") or 0
+                used_m = meta.get("model") or model
+                status_word = "统计锚点核验定稿" if args.auto_publish else "待人工复核草稿"
+                cand["reviewBadge"] = (
+                    f"DeepSeek 深度思考合成（{used_m} · effort={args.effort}"
+                    + (f" · 思考 {r_tok:,} tokens" if r_tok else "")
+                    + f"） · {status_word} | 2026Q4"
+                )
+                return cand
+
+            with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+                futs = {pool.submit(_synth_one, card): card["cardId"] for card in selected_cards}
+                for fut in as_completed(futs):
+                    cid = futs[fut]
+                    res_card = fut.result()
+                    drafted_map[cid] = res_card
+                    print(f"  [DEEPSEEK-{args.effort.upper()}] {cid}: {res_card['synthesisMeta']['charCount']} chars, reasoning={res_card['synthesisMeta'].get('reasoningTokens')} tokens")
+            drafted = [drafted_map[c["cardId"]] for c in selected_cards]
+
         for c in drafted:
             c["triggerEvent"] = args.trigger
             validate_single_card(c, valid_kg_ids)
+
         REVIEW_DIR.mkdir(parents=True, exist_ok=True)
         out_draft = REVIEW_DIR / f"draft-{today}-{args.trigger}-{args.target}-{args.domain}.json"
         out_draft.write_text(json.dumps({
-            "schemaVersion": 1,
+            "schemaVersion": 2,
             "generatedAt": today,
-            "status": "pending_human_review",
+            "status": "auto_published" if (args.auto_publish and api_key) else "pending_human_review",
             "triggerEvent": args.trigger,
             "triggerLabel": ALLOWED_TRIGGERS[args.trigger],
-            "scope": {"target": args.target, "domain": args.domain},
+            "scope": {"target": args.target, "domain": args.domain, "reasoningEffort": args.effort},
             "cardCount": len(drafted),
             "cards": drafted,
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {len(drafted)} anchor-verified review draft cards to {out_draft.relative_to(ROOT)}")
-        return 0
+        print(f"Wrote {len(drafted)} anchor-verified 6D DeepSeek cards to {out_draft.relative_to(ROOT)}")
 
-    for card in all_baseline_cards:
-        validate_single_card(card, valid_kg_ids)
+        if not (args.auto_publish and api_key):
+            return 0
+        for dc in drafted:
+            existing_ds_by_id[dc["cardId"]] = dc
 
+    merged_cards = []
+    for base_c in all_baseline_cards:
+        cid = base_c["cardId"]
+        if cid in existing_ds_by_id:
+            ds_c = existing_ds_by_id[cid]
+            ds_c["computedAnchors"] = base_c["computedAnchors"]
+            validate_single_card(ds_c, valid_kg_ids)
+            merged_cards.append(ds_c)
+        else:
+            validate_single_card(base_c, valid_kg_ids)
+            merged_cards.append(base_c)
+
+    avg_chars = sum(sum(len(v) for v in c["sections"].values()) for c in merged_cards) // len(merged_cards)
+    ds_cnt = sum(1 for c in merged_cards if (c.get("synthesisMeta") or {}).get("engine") == "deepseek-thinking-api")
     TRENDS_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "updatedAt": today,
         "edition": "2026Q4",
         "synthesisPolicy": {
-            "batch": "完整 7×7 全矩阵（7 个代表性观察对象 × 7 大核心领域 = 49 组深度现状趋势定论与 6 套标志性高清白底交互图表）",
-            "refreshCadence": "底层交互图表随公开源自动同步；文字综论按季度例行刷新、年度深度更新，手动专项触发严格限定于 4 类旗舰报告/规划白名单事件，支持单对象/单领域局部重算并落入 data/review/trends/ 审核队列。",
-            "boundaryNotice": "本专栏每张卡片均为基于站内多源统计实绩与多份权威公开报告的跨来源综合提炼（固定标注 [多源数据与报告 AI 综合提炼 · 人工复核定稿]）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
+            "batch": f"完整 7×7 全矩阵六维深度专论（49 篇，篇均 {avg_chars:,} 字；含 {ds_cnt} 篇 DeepSeek Max 满血思考合成 + 6 套高清白底交互图表）",
+            "refreshCadence": "底层交互图表随公开源自动同步；文字专论采取 Python 统计锚点预计算 + DeepSeek 最大思考强度（deepseek-v4-pro / reasoning_effort=max）合成 + 站内实体 ID 与数值硬性校验自动上线机制。",
+            "boundaryNotice": "本专栏每篇均为跨来源六维结构化深度综论（如实标注 [DeepSeek 深度思考合成 · effort=max] 或 [多源统计锚点与权威报告结构化六维深度综论]）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
             "allowedManualTriggers": ALLOWED_TRIGGERS,
         },
+        "sectionSchema": [
+            {"key": "currentStatus", "title": "一、核心量价与结构现状全景"},
+            {"key": "historicalTrend", "title": "二、五至十年演进脉络与驱动因子分解"},
+            {"key": "structuralDivergence", "title": "三、区域/分省格局与终端部门结构分化"},
+            {"key": "outlookTrend", "title": "四、2026—2030/2035 中长期多情景趋势研判"},
+            {"key": "keyBottlenecks", "title": "五、关键物理刚性约束与体制机制瓶颈"},
+            {"key": "planningImplications", "title": "六、对电力供需规划前端与量化测算的启示"},
+        ],
         "targets": [{"id": k, **v} for k, v in TARGETS.items()],
         "domains": [{"id": k, **v} for k, v in DOMAINS.items()],
         "aseanPrimaryProxy": asean6,
         "planningBenchmarks": build_planning_benchmarks_for_chart(),
         "forecastBenchmarks": fc_bench,
         "matrixBenchmarks": mtx_bench,
-        "cardCount": len(all_baseline_cards),
-        "cards": all_baseline_cards,
+        "cardCount": len(merged_cards),
+        "avgCharCount": avg_chars,
+        "deepseekMaxCardCount": ds_cnt,
+        "cards": merged_cards,
     }
     out_file = TRENDS_DIR / "domain-trends.json"
     out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Compiled & verified {len(all_baseline_cards)} full-matrix (7x7) Domain Status & Trend cards -> {out_file.relative_to(ROOT)}")
+    print(f"Compiled & verified {len(merged_cards)} 6-Dimension Monograph cards (avg {avg_chars} chars/card, DeepSeek-Max={ds_cnt}) -> {out_file.relative_to(ROOT)}")
     return 0
 
 

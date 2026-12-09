@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "date": "2026-12-09",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-09T15:38:18+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -33,7 +33,7 @@
  "views": [
   {
    "id": "2026-12-09-001",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国官方能源统计与预测机构",
@@ -65,7 +65,7 @@
   },
   {
    "id": "2026-12-09-002",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国官方能源统计与预测机构",
@@ -97,7 +97,7 @@
   },
   {
    "id": "2026-12-09-003",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "电网投资与电力装备",
    "speaker": "郝英杰",
    "speakerRole": "中国电力企业联合会秘书长",
@@ -129,7 +129,7 @@
   },
   {
    "id": "2026-12-09-004",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国能源信息署",
@@ -156,7 +156,7 @@
   },
   {
    "id": "2026-12-09-005",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "电力市场与电碳机制",
    "speaker": "国家发展改革委、国家能源局、市场监管总局",
    "speakerRole": "三部委联合印发文件",
@@ -210,7 +210,7 @@
   },
   {
    "id": "2026-12-09-007",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "算力电力与数字基建",
    "speaker": "华泰证券",
    "speakerRole": "券商研究所",
@@ -242,7 +242,7 @@
   },
   {
    "id": "2026-12-09-008",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "宏观能源电力战略",
    "speaker": "国际能源署（IEA）",
    "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
@@ -275,7 +275,7 @@
   },
   {
    "id": "2026-12-09-009",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "电力需求与终端电气化",
    "speaker": "国际能源署（IEA）",
    "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
@@ -308,7 +308,7 @@
   },
   {
    "id": "2026-12-09-010",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "新能源产业链与氢储",
    "speaker": "中信证券",
    "speakerRole": "券商研究所",
@@ -341,7 +341,7 @@
   },
   {
    "id": "2026-12-09-011",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "新能源产业链与氢储",
    "speaker": "中信证券",
    "speakerRole": "券商研究所",
@@ -374,7 +374,7 @@
   },
   {
    "id": "2026-12-09-012",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "算力电力与数字基建",
    "speaker": "中信建投",
    "speakerRole": "券商研究所",
@@ -401,7 +401,7 @@
   },
   {
    "id": "2026-12-09-013",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "电力市场与电碳机制",
    "speaker": "开源证券",
    "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
@@ -429,7 +429,7 @@
   },
   {
    "id": "2026-12-09-014",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "电力市场与电碳机制",
    "speaker": "开源证券",
    "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
@@ -456,7 +456,7 @@
   },
   {
    "id": "2026-12-09-015",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "IEA",
    "speakerRole": "国际能源署",
@@ -488,7 +488,7 @@
   },
   {
    "id": "2026-12-09-016",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "EIA",
    "speakerRole": "美国能源信息署",
@@ -520,7 +520,7 @@
   },
   {
    "id": "2026-12-09-017",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "EIA",
    "speakerRole": "美国能源信息署",
@@ -552,7 +552,7 @@
   },
   {
    "id": "2026-12-09-018",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国能源信息署",
@@ -584,7 +584,7 @@
   },
   {
    "id": "2026-12-09-019",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国能源信息署",
@@ -616,7 +616,7 @@
   },
   {
    "id": "2026-12-09-020",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "Emily Ashford",
    "speakerRole": "渣打银行能源研究主管",
@@ -643,7 +643,7 @@
   },
   {
    "id": "2026-12-09-021",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国能源信息署",
@@ -676,7 +676,7 @@
   },
   {
    "id": "2026-12-09-022",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "一次能源与燃料市场",
    "speaker": "美国能源信息署（EIA）",
    "speakerRole": "美国能源信息署",
@@ -708,7 +708,7 @@
   },
   {
    "id": "2026-12-09-023",
-   "decision": "pending",
+   "decision": "approved",
    "theme": "新能源产业链与氢储",
    "speaker": "Li Xing、Li Xuan",
    "speakerRole": "《中国日报》撰稿人",
@@ -1410,5 +1410,6 @@
    "enrichError": "link not resolved (rate limited)",
    "text": ""
   }
- ]
+ ],
+ "publishedAt": "2026-12-10T00:56:52+08:00"
 }

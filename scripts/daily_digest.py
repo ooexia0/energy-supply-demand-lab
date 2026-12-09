@@ -51,6 +51,9 @@ FEEDS = [
     ("官方发布", gnews("国家能源局 OR 国家发展改革委 能源 OR 电力 when:2d")),
     ("International", gnews("Strait of Hormuz oil OR LNG OR tanker when:2d", english=True)),
     ("International", gnews("IEA OR EIA OR OPEC oil OR gas market when:2d", english=True)),
+    ("算力与新型负荷", gnews("算力中心 OR 数据中心用电 OR 算电协同 OR 虚拟电厂 OR 绿电直连 OR 车网互动 when:3d")),
+    ("统计与规划发布", gnews("全社会用电量 OR 中电联 OR 规上工业发电量 OR 十五五电力规划 OR 新型储能 when:3d")),
+    ("International Grid & Power", gnews("electricity demand OR data center power OR NERC OR Ember OR ENTSO-E when:3d", english=True)),
     ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
 ]
 
@@ -246,13 +249,13 @@ def system_prompt():
         "需要的是能直接用于供需形势分析的事实，而不是新闻导读。\n\n"
         "工作要求：\n"
         "1. 只使用候选材料中给出的标题、摘要和正文摘录（text）里的事实，不补充材料之外的数字、日期、机构或观点。材料信息不足时宁可不写。\n"
-        "2. 从候选材料中选出 4 至 8 条与能源电力供需关系最密切的动态。同一事件合并为一条并列出全部来源编号。\n"
+        "2. 从候选材料中选出 6 至 12 条与能源电力供需关系最密切的动态。同一事件合并为一条并列出全部来源编号。\n"
         "3. 优先选择：官方机构发布、重要数据、能源价格与供应变化、电力供需与市场、南方区域（广东、广西、云南、贵州、海南）相关内容。\n"
         "4. 不收录：股价涨跌、企业宣传、人事任免、与供需无关的社会新闻。\n"
         "5. reviewNote 写给复核人员：指出需要回到原文核对的数字或表述，以及你没有把握的地方。\n"
         "6. 只输出一个 JSON 对象，不要输出任何解释。\n\n"
         "输出格式：\n"
-        '{"items":[{"title":"不超过30字的陈述句","summary":"不超过150字","topics":["从给定主题中选1至3个"],'
+        '{"items":[{"title":"不超过30字的陈述句","summary":"120至280字，完整交代核心统计数字、同比变化、机制规则与供需影响","topics":["从给定主题中选1至3个"],'
         '"region":"全球/全国/南方区域/具体省区","sourceIds":["c1"],"hotspot":"相关热点专题id或null",'
         '"confidence":"high/medium/low","reviewNote":"复核提示"}],"skipped":"简述未收录的主要原因"}\n\n'
         f"可用主题：{'、'.join(TOPICS)}\n\n以下是平台的写作规范，必须遵守：\n\n{style}"
@@ -260,8 +263,8 @@ def system_prompt():
 
 
 def call_deepseek(key, model, base, messages):
-    body = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 4000,
-            "response_format": {"type": "json_object"}, "thinking": {"type": "disabled"}}
+    body = {"model": model, "messages": messages, "max_tokens": 32768,
+            "response_format": {"type": "json_object"}, "thinking": {"type": "enabled"}, "reasoning_effort": "high"}
     last = ""
     for attempt in range(3):
         request = Request(base.rstrip("/") + "/chat/completions", data=json.dumps(body).encode("utf-8"),
@@ -274,8 +277,9 @@ def call_deepseek(key, model, base, messages):
             return json.loads(match.group(0) if match else text), reply.get("usage", {})
         except HTTPError as error:
             detail = error.read().decode("utf-8", "replace")[:300]
-            if error.code == 400 and "thinking" in body:
-                body.pop("thinking")
+            if error.code == 400 and ("thinking" in body or "reasoning_effort" in body):
+                body.pop("thinking", None)
+                body.pop("reasoning_effort", None)
                 continue
             if error.code in (401, 402, 403):
                 raise RuntimeError(f"DeepSeek API refused the request ({error.code}): {detail}")

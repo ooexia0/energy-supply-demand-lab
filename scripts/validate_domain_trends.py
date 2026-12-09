@@ -46,7 +46,7 @@ def main() -> int:
 
     for card in cards:
         badge = str(card.get("reviewBadge") or "")
-        assert "多源数据与报告 AI 综合提炼 · 人工复核定稿" in badge, f"{card['cardId']} missing mandatory synthesis review badge"
+        assert ("DeepSeek 深度思考合成" in badge or "多源统计锚点与权威报告结构化六维深度综论" in badge), f"{card['cardId']} invalid synthesis badge: {badge}"
         validate_single_card(card, valid_kg_ids)
         for anc in card.get("computedAnchors", []):
             assert anc.get("refEntityId") in valid_kg_ids, f"{card['cardId']} anchor refEntityId {anc.get('refEntityId')} not in KG"

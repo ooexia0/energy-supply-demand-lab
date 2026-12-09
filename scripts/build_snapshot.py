@@ -148,7 +148,7 @@ def validate_digest(data):
     for day in data["days"]:
         check(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", day["date"])) and day.get("items"), f"digest: {day.get('date')}")
         for item in day["items"]:
-            check(text_ok(item.get("title"), 40) and text_ok(item.get("summary"), 220), f"digest: item in {day['date']}")
+            check(text_ok(item.get("title"), 58) and text_ok(item.get("summary"), 380), f"digest: item in {day['date']}")
             check(bool(item.get("sources")) and all(source_ok(s) for s in item["sources"]),
                   f"digest: sources for {item['title']}")
 
@@ -392,13 +392,27 @@ def build():
 
     policies_hash = _write_chunk("policies", raw_full["policies"])
     views_hash = _write_chunk("views", views)
+    digest_hash = _write_chunk("digest", digest)
+
+    digest_days = digest.get("days", [])
+    digest_stub = {
+        "schemaVersion": 1,
+        "_isStub": len(digest_days) > 5,
+        "_chunkHash": digest_hash,
+        "stats": {
+            "totalDays": len(digest_days),
+            "totalItems": sum(len(d.get("items", [])) for d in digest_days),
+            "months": sorted({d["date"][:7] for d in digest_days}, reverse=True),
+        },
+        "days": digest_days[:5],
+    }
 
     snapshot_contents = {
         "policies": _build_policies_stub(raw_full["policies"], policies_hash),
         "energy": raw_full["energy"],
         "provinces": raw_full["provinces"],
         "hotspots": hotspots,
-        "digest": digest,
+        "digest": digest_stub,
         "views": _build_views_stub(views, views_hash),
     }
 

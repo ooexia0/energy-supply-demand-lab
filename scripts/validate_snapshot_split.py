@@ -38,7 +38,7 @@ def main() -> None:
     if snap_bytes >= 400 * 1024:
         fail(f"data/snapshot.js is {snap_kb:.1f} KB, expected < 400 KB after chunk splitting")
 
-    for name in ("policies", "views"):
+    for name in ("policies", "views", "digest"):
         for ext in ("json", "js"):
             p = CHUNKS / f"{name}.{ext}"
             if not p.is_file() or p.stat().st_size < 1024:
@@ -406,6 +406,9 @@ async function flushAsync() {
   // 4. Verify policies & views chunks are now hydrated and no longer stubs
   if (sandbox.LabIntelData.policies._isStub) {
     throw new Error('policies chunk failed to hydrate on #policy');
+  }
+  if (sandbox.LabIntelData.digest._isStub) {
+    throw new Error('digest chunk failed to hydrate on #hotspot/daily');
   }
   if (sandbox.LabIntelData.views._isStub) {
     throw new Error('views chunk failed to hydrate on #views');

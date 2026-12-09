@@ -1,0 +1,382 @@
+/* ==========================================================================
+ * Holistic Platform UI & Navigation Governance Stylesheet (governance-ui.css)
+ * Harmonizes secondary navigation, contextual sub-view switchers, homepage
+ * 4-pillar architecture cards, automated pipeline strip, 7x7 monograph
+ * showcase, and full-year Daily Digest archive filtering.
+ * ========================================================================== */
+
+/* 1. Streamlined Secondary Navigation (#subbar) */
+#subbar {
+  background: #f5f9f8;
+  border-bottom: 1px solid rgba(16, 50, 43, 0.12);
+}
+#subbar .subbar-inner {
+  gap: 0.35rem 0.55rem;
+  padding-top: 0.52rem;
+  padding-bottom: 0.52rem;
+}
+#subbar .subbar-label {
+  font-weight: 700;
+  color: #0d5c52;
+  padding-right: 0.45rem;
+  border-right: 1.5px solid rgba(13, 92, 82, 0.22);
+  margin-right: 0.15rem;
+}
+#subbar .subbar-inner a {
+  padding: 0.32rem 0.72rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+#subbar .subbar-inner a[aria-current="page"] {
+  background: #0d5c52;
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+/* 2. In-Page Contextual Sub-View Segmented Switcher (.gov-subview-bar) */
+.gov-subview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: -0.35rem 0 1.25rem;
+  padding: 0.58rem 0.85rem;
+  background: #f3f8f6;
+  border: 1px solid rgba(13, 92, 82, 0.16);
+  border-radius: 9px;
+}
+.gov-subview-label {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #3f5d55;
+  margin-right: 0.2rem;
+}
+.gov-subview-bar a {
+  padding: 0.36rem 0.82rem;
+  border-radius: 6px;
+  border: 1px solid rgba(18, 52, 45, 0.15);
+  background: #ffffff;
+  color: #173831;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+.gov-subview-bar a:hover {
+  border-color: #0d5c52;
+  background: #eaf4f1;
+}
+.gov-subview-bar a[aria-current="page"] {
+  background: #0d5c52;
+  border-color: #0d5c52;
+  color: #ffffff;
+}
+
+/* 3. Homepage 4-Pillar Architecture Grid & Live Automation Pipeline Strip */
+.gov-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.05rem 0 0.8rem;
+}
+@media (max-width: 1080px) {
+  .gov-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .gov-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gov-arch-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.92rem 1rem;
+  background: rgba(16, 45, 53, 0.68);
+  border: 1px solid rgba(130, 210, 192, 0.2);
+  border-radius: 10px;
+}
+.gov-arch-step {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #7ee3cb;
+  margin-bottom: 0.28rem;
+}
+.gov-arch-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: #f2faf7;
+}
+.gov-arch-card p {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.54;
+  color: #bfd3cd;
+}
+.gov-arch-card p strong {
+  color: #ffffff;
+}
+.gov-arch-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+.gov-arch-links a {
+  padding: 0.2rem 0.52rem;
+  border-radius: 5px;
+  background: rgba(126, 227, 203, 0.11);
+  border: 1px solid rgba(126, 227, 203, 0.24);
+  color: #d9f7ef;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+.gov-arch-links a:hover {
+  background: rgba(126, 227, 203, 0.25);
+  color: #ffffff;
+}
+
+.gov-pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.1rem;
+  margin-bottom: 1.05rem;
+  padding: 0.56rem 0.92rem;
+  background: rgba(10, 33, 40, 0.78);
+  border: 1px solid rgba(126, 227, 203, 0.18);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #bdd3cc;
+}
+.gov-pipeline-strip strong {
+  color: #eafaf5;
+}
+.gov-pipe-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-weight: 700;
+  color: #7ee3cb;
+}
+.gov-pipe-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3be3b5;
+  box-shadow: 0 0 6px #3be3b5;
+}
+
+/* 4. Homepage Daily News 2x2 Grid & 7x7 Monograph Showcase */
+.gov-home-digest,
+.gov-home-trends {
+  margin-bottom: 2.1rem;
+}
+
+.gov-digest-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+@media (max-width: 820px) {
+  .gov-digest-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gov-digest-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(18, 52, 45, 0.13);
+  border-radius: 10px;
+}
+.gov-dg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.38rem;
+  font-size: 0.76rem;
+}
+.gov-dg-meta time {
+  font-weight: 700;
+  color: #0d5c52;
+}
+.gov-dg-meta span {
+  padding: 0.1rem 0.45rem;
+  background: #eef6f4;
+  border-radius: 4px;
+  color: #35584f;
+}
+.gov-digest-card h3 {
+  margin: 0 0 0.38rem;
+  font-size: 0.99rem;
+  line-height: 1.4;
+}
+.gov-digest-card h3 a {
+  color: #102e28;
+  text-decoration: none;
+}
+.gov-digest-card h3 a:hover {
+  color: #0d5c52;
+  text-decoration: underline;
+}
+.gov-digest-card p {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: #3a524b;
+}
+.gov-dg-src {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #0d5c52;
+  text-decoration: none;
+}
+
+.gov-trends-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+@media (max-width: 960px) {
+  .gov-trends-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .gov-trends-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gov-trend-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(18, 52, 45, 0.14);
+  border-top: 3px solid #0d5c52;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.gov-trend-tile:hover {
+  transform: translateY(-2px);
+  border-color: #0d5c52;
+  box-shadow: 0 5px 14px rgba(13, 92, 82, 0.08);
+}
+.gov-trend-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0d5c52;
+  margin-bottom: 0.3rem;
+}
+.gov-trend-tile h3 {
+  margin: 0 0 0.38rem;
+  font-size: 1.02rem;
+  color: #102e28;
+}
+.gov-trend-tile p {
+  margin: 0 0 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: #3d564f;
+}
+.gov-trend-tile b {
+  font-size: 0.8rem;
+  color: #0d5c52;
+}
+
+/* 5. Full-Year Daily Digest Archive Filter Bar (#hotspot/daily) */
+.gov-digest-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.15rem;
+  background: #ffffff;
+  border: 1px solid rgba(18, 52, 45, 0.14);
+  border-radius: 10px;
+}
+.gov-digest-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  font-size: 0.85rem;
+  color: #3a564e;
+}
+.gov-digest-stats strong {
+  color: #0d5c52;
+  font-size: 0.96rem;
+}
+.gov-digest-search-row {
+  display: flex;
+}
+.gov-digest-input {
+  width: 100%;
+  padding: 0.54rem 0.82rem;
+  border: 1px solid rgba(18, 52, 45, 0.22);
+  border-radius: 7px;
+  font-size: 0.88rem;
+  background: #fafdfc;
+  color: #102e28;
+}
+.gov-digest-input:focus {
+  outline: 2px solid rgba(13, 92, 82, 0.28);
+  border-color: #0d5c52;
+  background: #ffffff;
+}
+.gov-digest-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+.gov-pill-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4a655e;
+  min-width: 72px;
+}
+.gov-filter-pill {
+  padding: 0.28rem 0.66rem;
+  border-radius: 5px;
+  border: 1px solid rgba(18, 52, 45, 0.16);
+  background: #f8fbfa;
+  color: #1c3b34;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.gov-filter-pill:hover {
+  border-color: #0d5c52;
+  background: #ebf5f2;
+}
+.gov-filter-pill[aria-pressed="true"] {
+  background: #0d5c52;
+  border-color: #0d5c52;
+  color: #ffffff;
+}
+.gov-digest-match {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  color: #46615a;
+}
+.gov-digest-more {
+  margin-top: 1.1rem;
+  text-align: center;
+}

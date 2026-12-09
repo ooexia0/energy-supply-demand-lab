@@ -419,10 +419,10 @@
   function buildForecastFanSvg(fcBench, targetId) {
     const obj = fcBench?.objects?.[targetId] || fcBench?.objects?.CHN;
     if (!obj) return '';
-    const histY = obj.historicalYears; // [2020..2025]
+    const histY = obj.historicalYears;
     const histV = obj.historicalActual;
-    const fcY = obj.forecastYears; // [2026..2030]
-    const allYears = [...histY, ...fcY]; // 11 points (index 0..10, 2025 is index 5)
+    const fcY = obj.forecastYears;
+    const allYears = [...histY, ...fcY];
     const base25 = histV[histV.length - 1];
     const lowPts = [base25, ...obj.fanBands.low];
     const midPts = [base25, ...obj.fanBands.mid];
@@ -447,7 +447,6 @@
         '<text x="' + (L - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.8" fill="#526b65">' + fmt(gv, 0) + '</text>';
     }
 
-    // 2025 actual/forecast vertical divider
     const x25 = X(5);
     svg += '<line x1="' + x25.toFixed(1) + '" y1="' + T + '" x2="' + x25.toFixed(1) + '" y2="' + fanBottom + '" stroke="#6c8780" stroke-dasharray="3 3"/>' +
       '<text x="' + (x25 - 5).toFixed(1) + '" y="' + (T + 11) + '" text-anchor="end" font-size="9.2" fill="#49655e">← 实测序列</text>' +
@@ -459,7 +458,6 @@
       }
     });
 
-    // Shaded fan polygon (2025..2030 high forward, low backward)
     const upperCoords = highPts.map((v, k) => X(5 + k).toFixed(1) + ',' + Y(v).toFixed(1));
     const lowerCoords = [...lowPts].reverse().map((v, k) => X(10 - k).toFixed(1) + ',' + Y(v).toFixed(1));
     svg += '<polygon points="' + [...upperCoords, ...lowerCoords].join(' ') + '" fill="#1c7ed6" fill-opacity="0.14"/>';
@@ -476,7 +474,6 @@
     });
     svg += '<text x="' + (x25 - 6).toFixed(1) + '" y="' + (Y(base25) - 8).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#0d5c52">2025实绩 ' + fmt(base25, 0) + '</text>';
 
-    // Plot individual 2030 institutional forecast markers + staggered right-hand callout labels
     const instColors = ['#d9480f', '#1864ab', '#0ca678', '#7048e8'];
     const sortedInst = [...obj.institutions2030].sort((a, b) => b.val - a.val);
     let lastLabelY = -999;
@@ -494,7 +491,6 @@
       svg += '<text x="' + (cx + 17).toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="9.4" font-weight="600" fill="' + col + '">' + esc(fmt(ins.val, 0) + ' · ' + shortOrg) + '</text>';
     });
 
-    // Lower sub-panel: 2022 -> 2024 -> 2026 consecutive revision bars
     const subTop = 276;
     svg += '<line x1="14" y1="260" x2="' + (W - 14) + '" y2="260" stroke="#dce7e4"/>';
     svg += '<text x="14" y="' + subTop + '" font-size="10.5" font-weight="700" fill="#102e28">近年权威预测连续修正轨迹（2025—2030 中长期年均复合增速预期演变，%/年）</text>';
@@ -643,11 +639,39 @@
     return scored.sort((a, b) => b.sc - a.sc || String(b.v.source?.date || '').localeCompare(String(a.v.source?.date || ''))).slice(0, 4).map(x => x.v);
   }
 
+  const DEFAULT_SECTION_SCHEMA = [
+    {key: 'currentStatus', title: '一、核心量价与结构现状全景'},
+    {key: 'historicalTrend', title: '二、五至十年演进脉络与驱动因子分解'},
+    {key: 'structuralDivergence', title: '三、区域/分省格局与终端部门结构分化'},
+    {key: 'outlookTrend', title: '四、2026—2030/2035 中长期多情景趋势研判'},
+    {key: 'keyBottlenecks', title: '五、关键物理刚性约束与体制机制瓶颈'},
+    {key: 'planningImplications', title: '六、对电力供需规划前端与量化测算的启示'}
+  ];
+
+  function countCardChars(sections) {
+    return Object.values(sections || {}).reduce((acc, s) => acc + String(s || '').length, 0);
+  }
+
+  function renderTelemetryMeta(card) {
+    const meta = card.synthesisMeta || {};
+    const chars = meta.charCount || countCardChars(card.sections);
+    const isDeepSeek = String(meta.engine || '').includes('deepseek') || String(card.reviewBadge || '').includes('DeepSeek');
+    const pills = [
+      '<span class="dt-meta-pill">全文 <strong>' + chars.toLocaleString('zh-CN') + '</strong> 字 · 六维专论</span>'
+    ];
+    if (isDeepSeek) {
+      pills.push('<span class="dt-meta-pill is-ds">模型 <strong>' + esc(meta.model || 'deepseek-v4-pro') + '</strong> · 思考强度 <strong>' + esc(meta.reasoningEffort || 'max') + '</strong>' + (meta.reasoningTokens ? ' · 深度推理 <strong>' + Number(meta.reasoningTokens).toLocaleString('zh-CN') + '</strong> tokens' : '') + '</span>');
+    } else {
+      pills.push('<span class="dt-meta-pill">统计锚点驱动 + 权威报告六维精编底稿（支持 Actions 云端 <code>deepseek-v4-pro · effort=max</code> 满血思考刷新）</span>');
+    }
+    return pills.join('');
+  }
+
   /* =========================================================================
    * MAIN RENDERER (#trends)
    * ========================================================================= */
   async function render(mount, focus) {
-    mount.innerHTML = '<div class="dt-wrap"><p class="rt-empty">正在加载全球与七大代表性经济体 7×7 现状趋势综论库及底层统计序列…</p></div>';
+    mount.innerHTML = '<div class="dt-wrap"><p class="rt-empty">正在加载全球与七大代表性经济体 7×7 六维深度专论库及底层统计序列…</p></div>';
     let trendsData, weData, edData;
     try {
       [trendsData, weData, edData] = await Promise.all([
@@ -661,14 +685,19 @@
       return;
     }
 
+    const sectionSchema = Array.isArray(trendsData.sectionSchema) && trendsData.sectionSchema.length >= 6
+      ? trendsData.sectionSchema
+      : DEFAULT_SECTION_SCHEMA;
+
     let state = {
       targetId: 'CHN',
       domainId: 'demand',
       compareAll: false,
+      compareSecKey: 'ALL',
       bubbleYearIdx: (edData.global.years?.length || 26) - 1,
       bubbleXMode: 'tfec',
       radarOverlayChn: true,
-      heatmapMode: 'auto', // 'auto' | 'industry' | 'business'
+      heatmapMode: 'auto',
       playingTimer: null
     };
 
@@ -694,6 +723,7 @@
       const card = trendsData.cards.find(c => c.targetId === state.targetId && c.domainId === state.domainId) || trendsData.cards[0];
       const weEcon = weData.economies.find(x => x.id === state.targetId) || weData.economies[0];
       const rawQuotes = matchRawViews(state.targetId, state.domainId);
+      const totalViewsCount = window.LabIntelData?.views?.stats?.totalCount || window.LabIntelData?.views?.views?.length || 501;
 
       let chartTitle = '';
       let chartControlsHtml = '';
@@ -744,28 +774,39 @@
       }
 
       const domainCardsAll = trendsData.cards.filter(c => c.domainId === state.domainId);
+      const secClass = key => key === 'keyBottlenecks' ? ' is-bottleneck' : (key === 'planningImplications' ? ' is-implication' : '');
 
       const wrap = document.createElement('div');
       wrap.className = 'dt-wrap';
       wrap.innerHTML =
         '<div class="dt-boundary-banner">' +
-          '<strong>【来源性质与更新机制说明】</strong> ' + esc(trendsData.synthesisPolicy.boundaryNotice) +
-          ' 矩阵覆盖：<strong>7 大代表性对象 × 7 大核心领域（49 组锚点绑定定论 + 6 套可导出高清白底交互图表）</strong>。' +
+          '<strong>【来源溯源、模型思考机制与界面边界说明】</strong> ' + esc(trendsData.synthesisPolicy.boundaryNotice) +
+          ' 当前全景矩阵：<strong>' + esc(trendsData.synthesisPolicy.batch || '7 大代表性对象 × 7 大核心领域 · 49 篇六维深度专论') + '</strong>。' +
         '</div>' +
         '<div class="dt-matrix-nav">' +
           '<div class="dt-nav-row"><span class="dt-nav-label">观察对象</span>' +
             trendsData.targets.map(t => '<button type="button" class="dt-pill" data-tgt="' + t.id + '" aria-pressed="' + (!state.compareAll && t.id === state.targetId) + '">' + esc(t.name) + '</button>').join('') +
-            '<button type="button" class="dt-pill" data-cmp-all aria-pressed="' + state.compareAll + '">同领域七对象并排横比</button>' +
+            '<button type="button" class="dt-pill" data-cmp-all aria-pressed="' + state.compareAll + '">同领域七对象六维横比</button>' +
           '</div>' +
           '<div class="dt-nav-row"><span class="dt-nav-label">七大领域</span>' +
             trendsData.domains.map(d => '<button type="button" class="dt-pill" data-dom="' + d.id + '" aria-pressed="' + (d.id === state.domainId) + '">' + (CIRCLED_NUMS[d.order - 1] || '') + ' ' + esc(d.shortName || d.name) + '</button>').join('') +
           '</div>' +
+          (state.compareAll ? (
+            '<div class="dt-nav-row"><span class="dt-nav-label">横比维度</span>' +
+              '<button type="button" class="dt-pill" data-cmp-sec="ALL" aria-pressed="' + (state.compareSecKey === 'ALL') + '">全部六维展开</button>' +
+              sectionSchema.map((sc, idx) => '<button type="button" class="dt-pill" data-cmp-sec="' + sc.key + '" aria-pressed="' + (state.compareSecKey === sc.key) + '">维度' + CIRCLED_NUMS[idx] + ' ' + esc(sc.title.replace(/^[一二三四五六]、/, '')) + '</button>').join('') +
+            '</div>'
+          ) : '') +
         '</div>' +
         (state.compareAll ? (
           '<div class="dt-compare4-grid">' +
-            domainCardsAll.map(c =>
-              '<article class="dt-card">' +
-                '<span class="dt-ai-badge">[' + esc(c.reviewBadge) + ']</span>' +
+            domainCardsAll.map(c => {
+              const filteredSchema = state.compareSecKey === 'ALL'
+                ? sectionSchema
+                : sectionSchema.filter(s => s.key === state.compareSecKey);
+              return '<article class="dt-card">' +
+                '<div class="dt-badge-row"><span class="dt-ai-badge">[' + esc(c.reviewBadge) + ']</span>' +
+                '<span class="dt-meta-pill">' + (c.synthesisMeta?.charCount || countCardChars(c.sections)).toLocaleString('zh-CN') + ' 字</span></div>' +
                 '<h3 class="dt-card-title">' + esc(c.targetName) + ' · ' + esc(c.domainName) + '</h3>' +
                 '<div class="dt-anchors" aria-label="核心统计锚点">' +
                   c.computedAnchors.slice(0, 2).map(a =>
@@ -773,64 +814,78 @@
                   ).join('') +
                 '</div>' +
                 '<div class="dt-sections">' +
-                  '<div class="dt-sec"><h4>发展现状</h4><p>' + esc(c.sections.currentStatus) + '</p></div>' +
-                  '<div class="dt-sec"><h4>演变脉络</h4><p>' + esc(c.sections.historicalTrend) + '</p></div>' +
-                  '<div class="dt-sec"><h4>中长期趋势</h4><p>' + esc(c.sections.outlookTrend) + '</p></div>' +
-                  '<div class="dt-sec is-bottleneck"><h4>关键约束与规划关注</h4><p>' + esc(c.sections.keyBottlenecks) + '</p></div>' +
+                  filteredSchema.map(sc =>
+                    c.sections[sc.key] ? '<div class="dt-sec' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4><p>' + esc(c.sections[sc.key]) + '</p></div>' : ''
+                  ).join('') +
                 '</div>' +
-              '</article>'
-            ).join('') +
+              '</article>';
+            }).join('') +
           '</div>'
         ) : (
-          '<div class="dt-main-split">' +
-            '<article class="dt-card">' +
-              '<span class="dt-ai-badge">[' + esc(card.reviewBadge) + ']</span>' +
-              '<h2 class="dt-card-title">' + esc(card.targetName) + ' · ' + esc(card.domainName) + '</h2>' +
-              '<div class="dt-anchors" aria-label="预计算统计锚点核验底表">' +
-                card.computedAnchors.map(a =>
-                  '<a class="dt-anchor" href="' + esc(a.route) + '" title="点击核查站内原始序列（绑定实体 ' + esc(a.refEntityId) + '）">' +
-                    '<span>' + esc(a.label) + '</span>' +
-                    '<strong>' + (typeof a.value === 'number' ? a.value.toLocaleString('zh-CN') : esc(a.value)) + '<small>' + esc(a.unit) + '</small></strong>' +
-                  '</a>'
+          '<div class="dt-monograph-layout">' +
+            '<div class="dt-top-deck">' +
+              '<article class="dt-card dt-exec-card">' +
+                '<div class="dt-badge-row">' +
+                  '<span class="dt-ai-badge">[' + esc(card.reviewBadge) + ']</span>' +
+                  renderTelemetryMeta(card) +
+                '</div>' +
+                '<h2 class="dt-card-title">' + esc(card.targetName) + ' · ' + esc(card.domainName) + '</h2>' +
+                '<p class="dt-exec-note">以下 4 项统计锚点均由 Python 脚本从站内实测数据库预先算定并硬性锁定，点击任意指标可直接跳转底层数据表交叉核验：</p>' +
+                '<div class="dt-anchors dt-anchors-2x2" aria-label="预计算统计锚点核验底表">' +
+                  card.computedAnchors.map(a =>
+                    '<a class="dt-anchor" href="' + esc(a.route) + '" title="点击核查站内原始序列（绑定实体 ' + esc(a.refEntityId) + '）">' +
+                      '<span>' + esc(a.label) + '</span>' +
+                      '<strong>' + (typeof a.value === 'number' ? a.value.toLocaleString('zh-CN') : esc(a.value)) + '<small>' + esc(a.unit) + '</small></strong>' +
+                    '</a>'
+                  ).join('') +
+                '</div>' +
+                '<div class="dt-chain-bar" aria-label="四层架构研究穿透链条">' +
+                  '<a href="' + esc(card.penetrationLinks.graph) + '">① 领域知识图谱传导溯源 ↗</a>' +
+                  '<a href="' + esc(card.penetrationLinks.data) + '">② 底层统计曲线与对照核查 ↗</a>' +
+                  '<a href="' + esc(card.penetrationLinks.tool) + '">③ 定量回测分析工具实算 ↗</a>' +
+                '</div>' +
+                '<div class="dt-bound-chips"><span>绑定图谱实体编码：</span>' +
+                  card.boundEntityIds.map(eid => '<a href="#graph/' + encodeURIComponent(eid) + '">' + esc(eid) + '</a>').join('') +
+                '</div>' +
+              '</article>' +
+              '<section class="dt-chart-card">' +
+                '<div class="dt-chart-head">' +
+                  '<h3>' + esc(chartTitle) + '</h3>' +
+                  '<div class="dt-export-btns">' +
+                    '<button type="button" class="s2-btn is-ghost" data-exp="svg">导出白底 SVG</button>' +
+                    '<button type="button" class="s2-btn" data-exp="png">导出高清 PNG</button>' +
+                  '</div>' +
+                '</div>' +
+                chartControlsHtml +
+                chartBodyHtml +
+                '<p class="s2-sub" style="margin:0.6rem 0 0">图表说明：数据直接读取自站内 <code>world-energy.json</code>、<code>electricity-demand.json</code> 与多机构预测对照表，悬停图形节点可查看精确数值，导出白底高清图自动附学术出处底注。</p>' +
+              '</section>' +
+            '</div>' +
+            '<section class="dt-monograph-body" aria-label="六维深度研究专论正文">' +
+              '<div class="dt-monograph-head">' +
+                '<h3>' + esc(card.targetName) + ' · ' + esc(card.domainName) + ' —— 六维结构化深度研判专论</h3>' +
+                '<span>涵盖现状全景、五至十年归因、区域/部门分化、2030/2035多情景展望、刚性瓶颈与规划前端启示</span>' +
+              '</div>' +
+              '<div class="dt-monograph-grid">' +
+                sectionSchema.map(sc =>
+                  card.sections[sc.key]
+                    ? '<article class="dt-sec dt-sec-card' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4><p>' + esc(card.sections[sc.key]) + '</p></article>'
+                    : ''
                 ).join('') +
               '</div>' +
-              '<div class="dt-sections">' +
-                '<div class="dt-sec"><h4>一、发展现状定论</h4><p>' + esc(card.sections.currentStatus) + '</p></div>' +
-                '<div class="dt-sec"><h4>二、近五至十年演变脉络</h4><p>' + esc(card.sections.historicalTrend) + '</p></div>' +
-                '<div class="dt-sec"><h4>三、中长期趋势研判</h4><p>' + esc(card.sections.outlookTrend) + '</p></div>' +
-                '<div class="dt-sec is-bottleneck"><h4>四、关键约束与规划关注点</h4><p>' + esc(card.sections.keyBottlenecks) + '</p></div>' +
-              '</div>' +
-              '<div class="dt-bound-chips"><span>硬性绑定图谱实体/参数溯源：</span>' +
-                card.boundEntityIds.map(eid => '<a href="#graph/' + encodeURIComponent(eid) + '">' + esc(eid) + '</a>').join('') +
-              '</div>' +
-              '<div class="dt-chain-bar" aria-label="四层架构研究穿透链条">' +
-                '<a href="' + esc(card.penetrationLinks.graph) + '">① 领域知识图谱传导溯源 ↗</a>' +
-                '<a href="' + esc(card.penetrationLinks.data) + '">② 底层统计曲线与对照核查 ↗</a>' +
-                '<a href="' + esc(card.penetrationLinks.tool) + '">③ 定量回测分析工具实算 ↗</a>' +
-              '</div>' +
-              '<details class="dt-views-drawer" open>' +
-                '<summary>对照查阅：#views 栏相关单一机构与两报原始观点引语（' + rawQuotes.length + ' 条，严格区分于上方跨源综论）</summary>' +
+            '</section>' +
+            '<details class="dt-views-drawer" open>' +
+              '<summary>对照查阅：#views 栏相关单一机构与两报原始观点引语（匹配 ' + rawQuotes.length + ' 条 / 全库 ' + totalViewsCount + ' 条，严格区分于上方跨源六维综论）</summary>' +
+              '<div class="dt-quotes-grid">' +
                 (rawQuotes.length ? rawQuotes.map(v =>
                   '<div class="dt-view-quote">' +
                     '<div><span class="dt-raw-badge">[机构/报刊原始观点引语]</span> <strong>' + esc(v.speaker || v.source?.publisher || '') + '</strong> <small style="color:#6d5c4b">· ' + esc(v.source?.publisher || '') + ' · ' + esc(v.source?.date || '') + '</small></div>' +
                     '<blockquote>“' + esc(v.quote) + '”</blockquote>' +
-                    (v.source?.url ? '<a href="' + esc(v.source.url) + '" target="_blank" rel="noopener" style="font-size:0.76rem;color:#8b490e">核对原始报道出处 ↗</a>' : '') +
+                    (v.source?.url ? '<a href="' + esc(v.source.url) + '" target="_blank" rel="noopener" style="font-size:0.78rem;color:#8b490e;font-weight:600">核对原始报道出处 ↗</a>' : '') +
                   '</div>'
-                ).join('') : '<p style="margin:0.5rem 0 0;font-size:0.82rem;color:#6d5c4b">可前往 <a href="#views">#views 观点栏</a> 检索全部 479 条原始机构与报刊引语。</p>') +
-              '</details>' +
-            '</article>' +
-            '<section class="dt-chart-card">' +
-              '<div class="dt-chart-head">' +
-                '<h3>' + esc(chartTitle) + '</h3>' +
-                '<div class="dt-export-btns">' +
-                  '<button type="button" class="s2-btn is-ghost" data-exp="svg">导出白底 SVG</button>' +
-                  '<button type="button" class="s2-btn" data-exp="png">导出高清 PNG</button>' +
-                '</div>' +
+                ).join('') : '<p style="margin:0.5rem 0 0;font-size:0.84rem;color:#6d5c4b">可前往 <a href="#views">#views 观点栏</a> 检索全部 ' + totalViewsCount + ' 条原始机构与报刊引语。</p>') +
               '</div>' +
-              chartControlsHtml +
-              chartBodyHtml +
-              '<p class="s2-sub" style="margin:0.65rem 0 0">图表说明：全部数据直接读取自站内 <code>world-energy.json</code>、<code>electricity-demand.json</code>、投入产出/LMDI基准与多机构预测对照表，悬停图形节点或热力格可查看精确数值与口径备注，导出的高清白底图自动附带完整学术出处底注。</p>' +
-            '</section>' +
+            '</details>' +
           '</div>'
         ));
 
@@ -853,6 +908,10 @@
         state.compareAll = !state.compareAll;
         redraw();
       });
+      wrap.querySelectorAll('[data-cmp-sec]').forEach(b => b.addEventListener('click', () => {
+        state.compareSecKey = b.dataset.cmpSec;
+        redraw();
+      }));
 
       wrap.querySelectorAll('[data-hm-mode]').forEach(b => b.addEventListener('click', () => {
         state.heatmapMode = b.dataset.hmMode;

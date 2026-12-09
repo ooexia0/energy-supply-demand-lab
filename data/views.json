@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "process": "全链条定向采集（宏观战略·电力需求·发电装机·电力市场·一次能源），逐条核对原文连续引语后编入",
   "themes": [
     "宏观能源电力战略",
@@ -63,6 +63,553 @@
         "publisher": "中国电力报（中国能源新闻网）",
         "date": "2026-12-09",
         "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932099.html"
+      }
+    },
+    {
+      "id": "2026-12-09-023",
+      "theme": "新能源产业链与氢储",
+      "speaker": "Li Xing、Li Xuan",
+      "speakerRole": "《中国日报》撰稿人",
+      "relay": "cwibc.co.id",
+      "category": "intl-media",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "《中国日报》撰稿人认为中国绿色技术产能反映的是全球需求尚未释放，而非结构性过剩。",
+      "quote": "They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand.",
+      "source": {
+        "title": "China Green Technology Expansion Fuels Global Trade Dispute",
+        "publisher": "cwibc.co.id",
+        "date": "2026-12-09",
+        "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
+      }
+    },
+    {
+      "id": "2026-12-09-022",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "relay": "Oil & Gas Journal",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2027年布伦特均价回落至85美元/桶，因全球库存重建且中东产量恢复。",
+      "quote": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026",
+      "quoteZh": "尽管中东生产持续中断，全球石油库存仍在重建；预计该地区产量恢复将推动布伦特原油现货均价从2026年的96美元/桶降至2027年的85美元/桶。",
+      "metric": {
+        "name": "布伦特原油均价",
+        "value": "85",
+        "unit": "美元/桶",
+        "period": "2027年"
+      },
+      "source": {
+        "title": "EIA: Brent to average $85/bbl in 2027 as global oil inventories build",
+        "publisher": "Oil & Gas Journal",
+        "date": "2026-12-09",
+        "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+      }
+    },
+    {
+      "id": "2026-12-09-021",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "relay": "BOE Report",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘",
+        "煤炭"
+      ],
+      "judgement": "EIA预计美国干气产量与国内消费在2026、2027年连创纪录，LNG出口同步升至19.2十亿立方英尺/日。",
+      "quote": "The EIA projected dry gas production will rise from a record 108.4 billion cubic feet per day (bcfd) in 2025 to 113.2 bcfd in 2026 and 118.7 bcfd in 2027.",
+      "quoteZh": "EIA预计，美国干气产量将从2025年创纪录的1084亿立方英尺/日升至2026年的1132亿立方英尺/日和2027年的1187亿立方英尺/日。",
+      "metric": {
+        "name": "美国干气产量",
+        "value": "113.2",
+        "unit": "十亿立方英尺/日",
+        "period": "2026年"
+      },
+      "source": {
+        "title": "US natural gas output and demand to hit record highs in 2026 and 2027, EIA says",
+        "publisher": "BOE Report",
+        "date": "2026-12-09",
+        "url": "https://boereport.com/2026/12/08/us-natural-gas-output-and-demand-to-hit-record-highs-in-2026-and-2027-eia-says/"
+      }
+    },
+    {
+      "id": "2026-12-09-020",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Emily Ashford",
+      "speakerRole": "渣打银行能源研究主管",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "年末避险情绪压制油价方向性交易，即便地缘风险升级，市场参与度仍偏低。",
+      "quote": "Year-end risk aversion is tempering directional conviction, despite an escalation in geopolitical risk",
+      "quoteZh": "尽管地缘政治风险升级，年末避险情绪仍在削弱市场的方向性判断。",
+      "source": {
+        "title": "Oil Snaps Losing Streak Amid Gulf Tensions",
+        "publisher": "Rigzone",
+        "date": "2026-12-09",
+        "url": "https://www.rigzone.com/news/wire/oil_snaps_losing_streak_amid_gulf_tensions-08-dec-2026-185266-article/?rss=true"
+      }
+    },
+    {
+      "id": "2026-12-09-019",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA估计今年全球液体燃料消费减少230万桶/日，2027年回升190万桶/日。",
+      "quote": "EIA estimates global liquid-fuels consumption is 2.3 million b/d lower this year, driven largely by lower consumption in China and reduced economic activity and air travel in the Middle East. We expect global demand to increase by 1.9 million b/d in 2027.",
+      "quoteZh": "EIA估计今年全球液体燃料消费减少230万桶/日，主要因中国消费下降以及中东经济活动和航空出行减少。预计2027年全球需求增加190万桶/日。",
+      "metric": {
+        "name": "全球液体燃料消费变化",
+        "value": "-230万（今年）/ +190万（2027年）",
+        "unit": "桶/日",
+        "period": "2026—2027年"
+      },
+      "source": {
+        "title": "EIA expects global crude oil to drop to average $85",
+        "publisher": "Oklahoma Energy Today",
+        "date": "2026-12-09",
+        "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
+      }
+    },
+    {
+      "id": "2026-12-09-018",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2027年布伦特原油均价85美元/桶，全球液体燃料需求增长190万桶/日。",
+      "quote": "leading to a forecast Brent crude oil spot price average of $85 per barrel in 2027",
+      "quoteZh": "预计2027年布伦特原油现货均价为每桶85美元。",
+      "metric": {
+        "name": "布伦特原油现货均价",
+        "value": "85",
+        "unit": "美元/桶",
+        "period": "2027年"
+      },
+      "source": {
+        "title": "EIA expects global crude oil to drop to average $85",
+        "publisher": "Oklahoma Energy Today",
+        "date": "2026-12-09",
+        "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
+      }
+    },
+    {
+      "id": "2026-12-09-017",
+      "theme": "一次能源与燃料市场",
+      "speaker": "EIA",
+      "speakerRole": "美国能源信息署",
+      "relay": "Coinpaper",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2027年上半年全球石油库存增加约340万桶/日，油价回落或减轻通胀压力。",
+      "quote": "The agency projects global inventories will increase by approximately 3.4 million barrels per day during the first half of 2027.",
+      "quoteZh": "该机构预计，2027年上半年全球库存将增加约每日340万桶。",
+      "metric": {
+        "name": "全球石油库存增量",
+        "value": "约340",
+        "unit": "万桶/日",
+        "period": "2027年上半年"
+      },
+      "source": {
+        "title": "Falling Oil Prices Could Complicate the Fed's Interest Rate Outlook",
+        "publisher": "Coinpaper",
+        "date": "2026-12-09",
+        "url": "https://coinpaper.com/40103/falling-oil-prices-could-complicate-the-fed-s-interest-rate-outlook"
+      }
+    },
+    {
+      "id": "2026-12-09-016",
+      "theme": "一次能源与燃料市场",
+      "speaker": "EIA",
+      "speakerRole": "美国能源信息署",
+      "relay": "globaloilshock.com",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2027年布伦特均价由2026年12月约95美元/桶逐步降至四季度约77美元/桶。",
+      "quote": "the EIA expects Brent to average around $95 a barrel in December 2026 and to fall gradually to about $77 in the last quarter of 2027.",
+      "quoteZh": "EIA预计布伦特原油2026年12月均价约为每桶95美元，并在2027年最后一个季度逐步降至约每桶77美元。",
+      "metric": {
+        "name": "布伦特原油均价",
+        "value": "约77",
+        "unit": "美元/桶",
+        "period": "2027年四季度"
+      },
+      "source": {
+        "title": "Gas prices 2027: what the EIA forecasts for gasoline, diesel and heating oil",
+        "publisher": "globaloilshock.com",
+        "date": "2026-12-09",
+        "url": "https://globaloilshock.com/en/gas-prices-2027/"
+      }
+    },
+    {
+      "id": "2026-12-09-015",
+      "theme": "一次能源与燃料市场",
+      "speaker": "IEA",
+      "speakerRole": "国际能源署",
+      "relay": "Energy News Beat",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "IEA预计2027年全球石油供应1.081亿桶/日、需求1.043亿桶/日，过剩约380万桶/日。",
+      "quote": "The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million.",
+      "quoteZh": "国际能源署11月报告显示，2027年供应为每日1.081亿桶，需求为每日1.043亿桶，过剩约380万桶。",
+      "metric": {
+        "name": "全球石油过剩量",
+        "value": "约380",
+        "unit": "万桶/日",
+        "period": "2027年"
+      },
+      "source": {
+        "title": "Who Gets Paid When Energy Rebalances? A Big-Picture Look at Oil, Gas and LNG in 2027",
+        "publisher": "Energy News Beat",
+        "date": "2026-12-09",
+        "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/"
+      }
+    },
+    {
+      "id": "2026-12-09-014",
+      "theme": "电力市场与电碳机制",
+      "speaker": "开源证券",
+      "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
+      "relay": "证券之星",
+      "category": "cn-broker",
+      "kind": "forecast",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "12月末CEA价格通常阶段性回升，大型集团12月上旬集中履约，短期成交量将维持高位。",
+      "quote": "从历史交易情况看，12月末CEA价格通常出现阶段性回升；同时，部分大型集团仍在12月上旬集中履约，短期内市场成交量有望维持在相对高位。",
+      "source": {
+        "title": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升_趋势策略_研报",
+        "publisher": "证券之星",
+        "date": "2026-12-09",
+        "url": "https://stock.stockstar.com/JC2026120900006929.shtml"
+      }
+    },
+    {
+      "id": "2026-12-09-013",
+      "theme": "电力市场与电碳机制",
+      "speaker": "开源证券",
+      "speakerRole": "中小盘研究团队（周佳、李慧祥、周林琦）",
+      "relay": "证券之星",
+      "category": "cn-broker",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "电力市场与价格"
+      ],
+      "judgement": "11月CEA价格因电力、钢铁、水泥行业盈利承压、控排企业出售盈余配额而下跌，但配额收紧的长期稀缺趋势未变。",
+      "quote": "11月CEA价格下行，主要受电力、钢铁、水泥行业盈利承压，控排企业出售盈余配额意愿增强影响。但从中长期看，配额分配逐步收紧、CCER供给相对有限及历史盈余配额持续消耗等因素，配额稀缺的长期趋势仍未改变。",
+      "source": {
+        "title": "中小盘主题：碳市场月报：CEA价格短期承压，12月有望回升_趋势策略_研报",
+        "publisher": "证券之星",
+        "date": "2026-12-09",
+        "url": "https://stock.stockstar.com/JC2026120900006929.shtml"
+      }
+    },
+    {
+      "id": "2026-12-09-012",
+      "theme": "算力电力与数字基建",
+      "speaker": "中信建投",
+      "speakerRole": "券商研究所",
+      "relay": "大河财立方",
+      "category": "cn-broker",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电"
+      ],
+      "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
+      "quote": "长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。",
+      "source": {
+        "title": "中信建投：持续看好国产大模型与国产算力产业链",
+        "publisher": "大河财立方",
+        "date": "2026-12-09",
+        "url": "https://www.dahecube.com/live/906098.html"
+      }
+    },
+    {
+      "id": "2026-12-09-011",
+      "theme": "新能源产业链与氢储",
+      "speaker": "中信证券",
+      "speakerRole": "券商研究所",
+      "relay": "凤凰网财经",
+      "category": "cn-broker",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能",
+        "新能源与转型"
+      ],
+      "judgement": "中信证券测算零碳园区构网型储能“十五五”新增55GW/220GWh，占全国新型储能新增装机三成以上。",
+      "quote": "适配园区用电需求的构网型储能设备预计新增装机55GW /220GWh，占“十五五”全国新型储能新增装机量超30%，具备高Beta。",
+      "metric": {
+        "name": "构网型储能新增装机",
+        "value": "55GW/220GWh",
+        "unit": "",
+        "period": "十五五"
+      },
+      "source": {
+        "title": "中信证券：预计零碳园区将大规模落地绿电直连项目 撬动近万亿设备投资",
+        "publisher": "凤凰网财经",
+        "date": "2026-12-09",
+        "url": "https://finance.ifeng.com/c/8yhxkplyo3R"
+      }
+    },
+    {
+      "id": "2026-12-09-010",
+      "theme": "新能源产业链与氢储",
+      "speaker": "中信证券",
+      "speakerRole": "券商研究所",
+      "relay": "第一财经",
+      "category": "cn-broker",
+      "kind": "forecast",
+      "topics": [
+        "新能源与转型",
+        "储能与氢能"
+      ],
+      "judgement": "中信证券预计“十五五”零碳园区绿电直连将带动风光储与输变电设备新增投资近1万亿元，构网型储能新增55GW/220GWh。",
+      "quote": "测算“十五五”期间风光储与输变电设备共计新增投资规模接近1万亿元，其中风光设备占比约73%，但或难以形成行业系统性重估。",
+      "metric": {
+        "name": "风光储与输变电设备新增投资",
+        "value": "接近1万亿",
+        "unit": "元",
+        "period": "十五五"
+      },
+      "source": {
+        "title": "券商晨会观点速递",
+        "publisher": "第一财经",
+        "date": "2026-12-09",
+        "url": "https://m.yicai.com/news/103473997.html"
+      }
+    },
+    {
+      "id": "2026-12-09-009",
+      "theme": "电力需求与终端电气化",
+      "speaker": "国际能源署（IEA）",
+      "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
+      "relay": "自然エネルギー財団",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "电力供需",
+        "新能源与转型"
+      ],
+      "judgement": "2025—2035年全球电力需求增加10500—10600太瓦时，增量主要来自工业、家电、制冷，其次为电动车和数据中心。",
+      "quote": "global electricity demand is projected to increase by 10,500–10,600 TWh between 2025 and 2035, with the share of electricity in total final energy consumption rising from 23% to 28–29%",
+      "quoteZh": "预计2025年至2035年间全球电力需求将增加10500—10600太瓦时，电力占终端能源消费的比重将从23%升至28%—29%。",
+      "metric": {
+        "name": "2025—2035年全球电力需求增量",
+        "value": "10500–10600",
+        "unit": "太瓦时",
+        "period": "2025—2035年"
+      },
+      "source": {
+        "title": "Electrification and Renewables Advance but Not Fast Enough: Key Findings from the IEA's World Energy Outlook 2026 | Column | Renewable Energy Institute",
+        "publisher": "自然エネルギー財団",
+        "date": "2026-12-09",
+        "url": "https://www.renewable-ei.org/en/activities/column/REupdate/20261209.php"
+      }
+    },
+    {
+      "id": "2026-12-09-008",
+      "theme": "宏观能源电力战略",
+      "speaker": "国际能源署（IEA）",
+      "speakerRole": "国际组织，观点由可再生能源研究所专栏转述",
+      "relay": "自然エネルギー財団",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "电力供需",
+        "新能源与转型"
+      ],
+      "judgement": "IEA现行政策与承诺政策情景下，2035年电力占全球终端能耗28%—29%，可再生能源占发电47%—50%，均无法2050年净零。",
+      "quote": "electricity is projected to account for 28–29% of global final energy consumption and renewables for 47–50% of global electricity generation by 2035",
+      "quoteZh": "预计到2035年，电力将占全球终端能源消费的28%—29%，可再生能源将占全球发电量的47%—50%。",
+      "metric": {
+        "name": "2035年可再生能源占全球发电比重",
+        "value": "47–50",
+        "unit": "%",
+        "period": "2035年"
+      },
+      "source": {
+        "title": "Electrification and Renewables Advance but Not Fast Enough: Key Findings from the IEA's World Energy Outlook 2026 | Column | Renewable Energy Institute",
+        "publisher": "自然エネルギー財団",
+        "date": "2026-12-09",
+        "url": "https://www.renewable-ei.org/en/activities/column/REupdate/20261209.php"
+      }
+    },
+    {
+      "id": "2026-12-09-007",
+      "theme": "算力电力与数字基建",
+      "speaker": "华泰证券",
+      "speakerRole": "券商研究所",
+      "relay": "搜狐",
+      "category": "cn-broker",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电"
+      ],
+      "judgement": "戴尔AI服务器订单积压1323亿美元，全年AI服务器收入指引上调至780亿美元，订单审核已覆盖客户电力条件。",
+      "quote": "戴尔FY27Q3收入549亿美元，同比增长103%；AI优化服务器收入同比增长291%，新增订单602亿美元、积压订单1323亿美元，并将全年AI服务器收入指引由740亿美元上调至780亿美元。",
+      "metric": {
+        "name": "戴尔全年AI服务器收入指引",
+        "value": "780",
+        "unit": "亿美元",
+        "period": "FY27"
+      },
+      "source": {
+        "title": "华泰证券：服务器订单仍强，国产训练与推理加快验证",
+        "publisher": "Sohu",
+        "date": "2026-12-09",
+        "url": "https://m.sohu.com/a/1112231812_121157270?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+      }
+    },
+    {
+      "id": "2026-12-09-005",
+      "theme": "电力市场与电碳机制",
+      "speaker": "国家发展改革委、国家能源局、市场监管总局",
+      "speakerRole": "三部委联合印发文件",
+      "relay": "证券之星",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "电力市场与价格"
+      ],
+      "judgement": "三部委印发《售电公司管理办法》，要求售电公司直接与零售用户签约，提高履约保障额度并按日监测预警。",
+      "quote": "规范市场交易和公平竞争，明确售电公司应当直接与零售用户签订合同推动售电公司从“规模扩张”转向“专业提质”。",
+      "source": {
+        "title": "12月9日证券之星午间消息汇总：11月全球投资者净买入67亿美元中国股票_证券要闻",
+        "publisher": "证券之星",
+        "date": "2026-12-09",
+        "url": "http://stock.stockstar.com/SS2026120900015718.shtml"
+      }
+    },
+    {
+      "id": "2026-12-09-004",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "relay": "Energy Intelligence",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2026年末起全球石油库存转为加快回补，前提是2027年中东（除伊朗外）原油供应恢复正常。",
+      "quote": "The US Energy Information Administration (EIA) sees global oil inventories poised to start building back faster than previously anticipated as 2026 comes to a close, with 2027 allowing for significant rebuilding so long as Mideast crude oil supplies excluding Iran can normalize by midyear.",
+      "quoteZh": "美国能源信息署（EIA）预计，随着2026年接近尾声，全球石油库存将比此前预期更快开始回补；只要中东（除伊朗外）原油供应能在2027年年中恢复正常，2027年就有望实现大幅补库。",
+      "source": {
+        "title": "EIA Sees Robust Oil Inventory Restocking Accelerating in 2027",
+        "publisher": "Energy Intelligence",
+        "date": "2026-12-09",
+        "url": "https://www.energyintel.com/000001a2-5741-d299-a7e3-d7e5262f0000"
+      }
+    },
+    {
+      "id": "2026-12-09-003",
+      "theme": "电网投资与电力装备",
+      "speaker": "郝英杰",
+      "speakerRole": "中国电力企业联合会秘书长",
+      "relay": "财新网（新浪微博转载）",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电网与电力装备"
+      ],
+      "judgement": "中电联称中国已形成垂直整合的变压器产业集群，产能约占全球六成，为全球第一大生产国。",
+      "quote": "中国已构建起垂直整合、高效协同的变压器产业集群，产能约占全球六成，是全球第一大变压器生产国。",
+      "metric": {
+        "name": "变压器产能全球占比",
+        "value": "约六成",
+        "unit": "%",
+        "period": "2026年"
+      },
+      "source": {
+        "title": "新浪网·",
+        "publisher": "新浪网",
+        "date": "2026-12-09",
+        "url": "https://www.sina.cn/news/detail/5374197484491060.html"
+      }
+    },
+    {
+      "id": "2026-12-09-002",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国官方能源统计与预测机构",
+      "relay": "Gotrade",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2026年全球液体燃料消费降至1.025亿桶/日，2027年回升至1.044亿桶/日。",
+      "quote": "the EIA estimates global liquid fuels consumption falls by 2.3 million b/d in 2026 to 102.5 million b/d, mainly from lower use in China and reduced air travel and economic activity in the Middle East. It expects demand to rise by 1.9 million b/d to 104.4 million b/d in 2027.",
+      "quoteZh": "EIA估计2026年全球液体燃料消费下降230万桶/日至1.025亿桶/日，主要因中国用量减少以及中东航空出行和经济活动收缩；预计2027年需求回升190万桶/日至1.044亿桶/日。",
+      "metric": {
+        "name": "全球液体燃料消费量",
+        "value": "102.5→104.4",
+        "unit": "百万桶/日",
+        "period": "2026—2027年"
+      },
+      "source": {
+        "title": "Oil Price Seen Averaging $85 in 2027 as Inventories Build",
+        "publisher": "Gotrade",
+        "date": "2026-12-09",
+        "url": "https://www.heygotrade.com/en/news/oil-price-eia-forecast-2027-inventories-build/"
+      }
+    },
+    {
+      "id": "2026-12-09-001",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国官方能源统计与预测机构",
+      "relay": "Gotrade",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "EIA预计2027年布伦特均价85美元/桶，低于2026年的96美元，因全球库存持续累积。",
+      "quote": "The EIA sees the Brent oil price averaging $85 a barrel in 2027, down from $96 in 2026, as global inventories build.",
+      "quoteZh": "EIA预计2027年布伦特原油均价为每桶85美元，低于2026年的96美元，原因是全球库存持续累积。",
+      "metric": {
+        "name": "布伦特原油均价",
+        "value": "85",
+        "unit": "美元/桶",
+        "period": "2027年"
+      },
+      "source": {
+        "title": "Oil Price Seen Averaging $85 in 2027 as Inventories Build",
+        "publisher": "Gotrade",
+        "date": "2026-12-09",
+        "url": "https://www.heygotrade.com/en/news/oil-price-eia-forecast-2027-inventories-build/"
       }
     },
     {
