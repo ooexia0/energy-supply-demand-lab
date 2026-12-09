@@ -10,16 +10,40 @@
   const byId = id => allSeries().find(s => s.id === id);
 
   const tools = [
-    {id:'fuel', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
+    {id:'weather-norm', tier:'step2', tab:'电量气象与日历还原', type:'气象还原与滚动回测', real:true,
+      title:'剔除气温与春节错期后，真实内生用电增速是多少？',
+      body:'联动 10 个重点省区月度电量、Open-Meteo 十年期逐月 CDD/HDD 度日数与法定春节停工窗口，输出常温同日历内生增速与过去 24 个月样本外滚动回测误差。',
+      action:'运行气象日历还原',
+      lead:'自动匹配 10 个重点负荷省区月度全社会用电量、ERA5 逐月降温/采暖度日数（CDD24/CDD26/HDD18）及 2016—2026 年法定春节停工复工落月权重与有效工作日表，执行透明分段回归，同屏对比表观同比、常温同日历内生增速与过去 24 个月严格样本外滚动回测 WAPE；支持本地非公开序列浏览器内存零留存即时还原。',
+      data:'10省区月度全社会用电量，Open-Meteo ERA5 2017—2026 逐月度日数，法定春节日历表。'},
+    {id:'lmdi-econ', tier:'step2', tab:'LMDI分解与产电传导', type:'结构分解与投入产出', real:true,
+      title:'用电增长来自经济规模、产业结构还是单耗变化？',
+      body:'提供全国、南方五省区与苏浙鲁川 10 地标准 LMDI 规模/结构/单耗无残差分解、重点工业品产电背离扫描及国家投入产出表 16 部门上下游用电拉动速算。',
+      action:'运行 LMDI 与产业链分解',
+      lead:'集成三项电力经济定量诊断模型：① 基于 2020 年不变价分产业增加值与分行业用电量的标准加法 LMDI（Ang 2005）规模、结构、单耗无残差分解；② 重点工业品实物产量与行业用电增速背离自动扫描；③ 基于国家统计局非竞争型投入产出表的 16 归并部门直接与完全电耗拉动速算（区分长期完全消耗与短期边际弹性）。',
+      data:'国家统计局投入产出表（16归并部门），全国、南方五省区及苏浙鲁川 2020—2025 分产业不变价增加值与行业用电整编库。'},
+    {id:'load-balance', tier:'step2', tab:'负荷叠加与极端校核', type:'8760h曲线与尖峰LDC', real:true,
+      title:'算力、空调与充电叠加后，晚峰爬坡与尖峰 50 小时有多大？',
+      body:'调用南方受端基准及 18 个国际电网全年逐时曲线，叠加算力、暖通与无序/有序充电实测曲线，计算净负荷 3 小时最大爬坡、LDC 尖峰前 50/300 小时规模及枯水高温顶峰裕度。',
+      action:'叠加曲线与校核极端平衡',
+      lead:'调用南方受端典型省级电网及 18 个国际电网全年 8760 小时实测序列，按用户设定规模叠加智算训练/在线推理、降温采暖与电动汽车无序/分时有序充电曲线，扣除新增风光出力后计算全年净负荷、傍晚 3 小时最大爬坡及负荷持续曲线（LDC 尖峰前 50/100/300 小时容量与电量），并联动比选需求响应、4h 储能与气电顶峰经济性。',
+      data:'18 个国际电网 2025—2026 逐时负荷，9 组算力中心实测曲线，10 组空调与热泵采暖实测曲线，站内已核验 ELCC 与造价基准。'},
+    {id:'params', tier:'step2', tab:'技术经济参数对比', type:'权威基准参数检索', real:true,
+      title:'源荷储造价、PUE、同时率与 ELCC 权威基准区间是多少？',
+      body:'汇集 IEA、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联与国家部委公开文件中的 36 项关键技术经济基准参数与站内分省实证分布，支持区间可视化横比与 CSV 导出。',
+      action:'检索对比技术经济参数',
+      lead:'整合经人工核对原文出处的 6 大类 36 项国内外权威技术经济参数（新型负荷 PUE 与同时率、源荷储调节成本、风光储水电容量可信度 ELCC、主要机构中长期需求预测增速、气象水文弹性、容量与分时电价机制）及站内分省实证观测指标，提供推荐基准值与上下限区间对比图及标准 CSV 导出。',
+      data:'IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联及国家发改委/能源局公开报告与政策原文。'},
+    {id:'fuel', tier:'classic', tab:'燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
       lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。',
       data:'广州 LNG 到货价、广州港进口动力煤到岸价（日度、周度），Ember 广东分电源发电量。'},
-    {id:'econ', tab:'用电增长分解', type:'电力与经济耦合', real:true, title:'谁在拉动用电增长？', body:'按广东、海南、贵州的分行业实际用电，计算各行业对用电增长的贡献，并与工业增加值增速对照。', action:'分解用电增长',
+    {id:'econ', tier:'classic', tab:'分省月度拉动', type:'电力与经济耦合', real:true, title:'谁在拉动粤琼黔月度用电增长？', body:'按广东、海南、贵州的分行业实际月度用电，计算各行业对当月用电增长的贡献，并与工业增加值增速对照。', action:'分解月度拉动',
       lead:'用省统计局公布的分行业用电量，计算各行业对用电增长的贡献，并与同月规上工业增加值增速对照。广东、海南为月度工业与非工业用电，贵州为分产业和分行业月度用电，另有广东制造业分行业年度数据。',
       data:'广东、海南月度全社会与工业用电量，贵州分产业和分行业月度用电（至2023年3月），广东制造业分行业年度用电，各省规上工业增加值同比。'},
-    {id:'forecast', tab:'月度用电预测', type:'需求预测与平衡', real:true, title:'未来一年每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算月度用电',
+    {id:'forecast', tier:'classic', tab:'月度用电预测', type:'需求预测与平衡', real:true, title:'未来一年广东海南每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算未来12月用电',
       lead:'以上年同月实际用电量为基础，按最近6个月同比增速推算未来12个月，并用历年夏季气温与用电的关系修正高温影响。滚动回测只使用每个月之前已公布的数据。',
       data:'广东、海南月度用电量，广州、海口月平均气温（至2025年12月）。'},
-    {id:'security', tab:'电量平衡校核', type:'保供与供需预警', real:true, title:'明年同月火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核电量平衡',
+    {id:'security', tier:'classic', tab:'广东月度电量校核', type:'保供与供需预警', real:true, title:'明年同月广东火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核广东月度平衡',
       lead:'用广东实际用电量、分电源发电量和火电装机，按用电增速、外来电、来水和新能源情景推算下一年同月火电需发电量，并与2019年以来同月最高利用小时比较，判断月度电量是否偏紧。',
       data:'广东月度用电量、发电量及火电、水电、核电、风电、光伏分电源发电量，火电、风电、光伏装机。'}
   ];
@@ -49,10 +73,10 @@
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看五维研判与官方权威解读。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
-      ['tools/fuel','燃料涨价后，气电和煤电的燃料成本相差多少？'],
-      ['tools/econ','广东用电增长主要来自工业还是非工业？'],
-      ['tools/forecast','夏季气温偏高1℃，广东每月多用多少电？'],
-      ['tools/security','明年同月火电需要发多少电，是否超过历史最高水平？']
+      ['tools/weather-norm','剔除高温冷冬与春节错期后，重点省区真实内生用电增速是多少？'],
+      ['tools/lmdi-econ','“十四五”各省用电增长来自经济规模、产业结构还是单耗变化？'],
+      ['tools/load-balance','叠加算力、空调与充电后，晚峰 3 小时爬坡与尖峰 50 小时有多大？'],
+      ['tools/params','国内外权威报告中的 PUE、储能造价与风光 ELCC 基准区间是多少？']
     ];
   }
   let touring = false;
@@ -60,12 +84,36 @@
   const svg = (view,body,attributes='') => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+attributes+'>'+body+'</svg>';
   const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
   function art(id) {
-    const schemes={fuel:['#efeadf','#e5ddcd','#8a6a3a'],econ:['#e2eee2','#d2e6ce','#618c6d'],forecast:['#e6ede5','#d9e5dc','#60837d'],security:['#eeeade','#e9e6d5','#817e5e']};
-    const [bg,grid]=schemes[id];
+    const schemes={
+      'weather-norm':['#e5f0ed','#d4e5e0','#0d5c52'],
+      'lmdi-econ':['#e6efe6','#d4e4d4','#2b6853'],
+      'load-balance':['#eeeae0','#e2dccd','#8c5a2b'],
+      'params':['#e8edf2','#d7e0ea','#2e5c82'],
+      fuel:['#efeadf','#e5ddcd','#8a6a3a'],
+      econ:['#e2eee2','#d2e6ce','#618c6d'],
+      forecast:['#e6ede5','#d9e5dc','#60837d'],
+      security:['#eeeade','#e9e6d5','#817e5e']
+    };
+    const [bg,grid]=schemes[id]||schemes.forecast;
     let shape='<rect width="370" height="112" fill="'+bg+'"/>';
     for(let x=18;x<370;x+=24) shape+='<path d="M'+x+' 10V105" stroke="'+grid+'"/>';
     for(let y=16;y<112;y+=20) shape+='<path d="M0 '+y+'H370" stroke="'+grid+'"/>';
-    if(id==='fuel') {
+    if(id==='weather-norm') {
+      shape+='<path d="M18 78L52 60 86 84 120 44 154 70 188 34 222 65 256 30 290 54 324 28 352 42" fill="none" stroke="#90a8a1" stroke-width="2" stroke-dasharray="4 3"/>';
+      shape+='<path d="M18 72L52 66 86 68 120 58 154 56 188 49 222 50 256 43 290 42 324 37 352 35" fill="none" stroke="#0b7d70" stroke-width="3"/>';
+      [42,120,188,256,324].forEach((x,i)=>{const h=[14,-16,22,18,-12][i];shape+='<rect x="'+(x-5)+'" y="'+(h>0?94-h:94)+'" width="10" height="'+Math.abs(h)+'" fill="'+(h>0?'#d97724':'#3f6e9e')+'" opacity=".8"/>';});
+    } else if(id==='lmdi-econ') {
+      const steps=[[24,38,54,'#1c5c52'],[84,22,16,'#d97724'],[144,16,8,'#d97724'],[204,16,12,'#2e7d9b'],[264,20,8,'#d97724'],[320,20,72,'#1c5c52']];
+      steps.forEach(([x,y,h,c])=>{shape+='<rect x="'+x+'" y="'+y+'" width="28" height="'+h+'" rx="2" fill="'+c+'"/>';});
+    } else if(id==='load-balance') {
+      shape+='<rect x="210" y="14" width="54" height="84" fill="#d97724" opacity=".12"/>';
+      shape+='<path d="M16 82C58 84 94 56 142 52S188 76 216 68 252 24 274 22 318 46 352 66" fill="none" stroke="#0b7d70" stroke-width="3"/>';
+      shape+='<path d="M16 78C58 80 94 46 142 36S196 38 232 34 274 20 292 22 326 48 352 64" fill="none" stroke="#d97724" stroke-width="2" stroke-dasharray="4 3"/>';
+    } else if(id==='params') {
+      [[26,75,185,120],[48,110,255,172],[70,60,210,145],[92,135,315,228]].forEach(([y,x1,x2,xm])=>{
+        shape+='<rect x="24" y="'+(y-3)+'" width="320" height="6" rx="3" fill="#d5dfe8"/><rect x="'+x1+'" y="'+(y-3)+'" width="'+(x2-x1)+'" height="6" rx="3" fill="#6898ba"/><circle cx="'+xm+'" cy="'+y+'" r="5" fill="#1b4d70" stroke="#fff" stroke-width="1.6"/>';
+      });
+    } else if(id==='fuel') {
       const gas=[44,45,44,47,70,84,80,76,70,66,68,69,67], coal=[27,28,27,28,31,33,32,32,33,32,31,32,32];
       gas.forEach((h,i)=>{shape+='<rect x="'+(22+i*26)+'" y="'+(100-h)+'" width="9" height="'+h+'" rx="1.5" fill="'+(i>3?'#cf914a':'#dcb68a')+'"/><rect x="'+(32+i*26)+'" y="'+(100-coal[i])+'" width="9" height="'+coal[i]+'" rx="1.5" fill="#7f9c8d"/>';});
       shape+='<path d="M117 10V105" stroke="#8a6a3a" stroke-dasharray="3 4"/>';
@@ -167,7 +215,13 @@
     } catch { /* Keep static rounded counts when the catalogue is unavailable. */ }
   }
   function toolIndex(mount) {
-    mount.innerHTML = '<div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div>';
+    const core = tools.filter(t => t.tier === 'step2');
+    const classic = tools.filter(t => t.tier !== 'step2');
+    mount.innerHTML =
+      '<h2 class="s2-section-heading" style="margin-top:0">一、核心定量分析与回测检验工作台<small>支持 24 个月样本外滚动回测、跨省 LMDI 无残差分解、8760h 尖峰 LDC 与浏览器内存零留存导入</small></h2>' +
+      '<div class="feature-grid feature-grid-4">'+core.map(toolCard).join('')+'</div>' +
+      '<h2 class="s2-section-heading">二、专题快捷测算器<small>燃料边际价差、分省月度拉动、趋势外推与广东月度火电平衡速算</small></h2>' +
+      '<div class="feature-grid feature-grid-4">'+classic.map(toolCard).join('')+'</div>';
   }
 
   const views = {
@@ -213,14 +267,14 @@
     },
     supply(focus) {
       return {kicker:'数据 · 保供与气象水文', title:'气象水文度日数、燃料库存运价与南方五省电经监测', badge:'real',
-        lead:'每日 06:40 自动衔接 Open-Meteo ERA5 历史定版、近期实况与未来 14 天预报，计算 10 大负荷中心冷暖度日数（CDD/HDD）及澜沧江、金沙江、红水河、乌江四大水电流域降水距平；同步盘活站内 180 条存量序列中的电煤日耗与库存可用天数、秦广线海运运价、供粤三大接收站 LNG 挂牌价、南方五省区经济与分电源实绩，并附 12 组常用统计口径说明。',
+        lead:'每日 06:40 自动衔接 Open-Meteo ERA5 十年期历史定版（2017—至今）、近期实况与未来 14 天预报，计算 10 大负荷中心冷暖度日数（CDD/HDD）及澜沧江、金沙江、红水河、乌江四大水电流域降水距平；同步盘活站内 180 条存量序列中的电煤日耗与库存可用天数、秦广线海运运价、供粤三大接收站 LNG 挂牌价、南方五省区经济与分电源实绩，并附 12 组常用统计口径说明。',
         facts:[['气象与流域站','14','个'],['存量联动序列','180','项'],['口径对照','12','组']],
         run:m => window.LabSupplyMonitor.render(m, focus)};
     },
     literature(focus) {
       return {kicker:'研究 · 文献与参数库', title:'学术文献题录跟踪与关键技术经济参数库',
-        lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，标注软硬科学方向与研究方法标签，辅助研究人员核对全文后按标准模板录入参数；同步收录经核对公开报告与政策原文的首批技术经济基准参数表及 data/ingest 准入红线规范。',
-        facts:[['期刊与预印本','自动跟踪'],['已核录基准参数','12','项'],['更新机制','待审把关']],
+        lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，并定期归集 IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA 与国内权威机构公开报告附表；收录经核对公开报告与政策原文的 6 大类 36 项技术经济基准参数表及 data/ingest 准入红线规范。另可前往 <a href="#tools/params">工具 · 技术经济参数对比 ↗</a> 执行区间可视化横比与导出。',
+        facts:[['期刊与权威报告','10+','套'],['已核录基准参数','36','项'],['更新机制','待审把关']],
         run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
     },
     ontology() {
@@ -261,10 +315,8 @@
     },
     policy(focus) {
       const items = data().policies?.items || [];
-      const reviewed = items.filter(p => p.reviewStatus === 'reviewed').length;
       const offTotal = items.reduce((n, p) => n + (p.interpretations?.official?.length || 0), 0);
       const expTotal = items.reduce((n, p) => n + (p.interpretations?.expert?.length || 0), 0);
-      const interpTotal = offTotal + expTotal;
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
       return {kicker:'政策', title:'国家能源电力政策',
@@ -289,11 +341,15 @@
     },
     tools(focus) {
       const t = tools.find(x => x.id === focus);
-      if (!t) return {kicker:'工具', title:'研究工具',
-        lead:'四个工具都在浏览器里直接读取平台的实测数据计算，结果随数据更新：燃料价格每天更新，用电、发电和装机按月更新。每个工具下方另附原来的合成算例，用于演示测算方法。',
-        facts:[['实测数据工具','4','个'],['覆盖省区','3','个']], run:toolIndex};
+      if (!t) return {kicker:'工具', title:'定量分析与回测研究工具',
+        lead:'全部八个定量工具均在浏览器端直接调用平台实测统计序列、Open-Meteo 十年期逐月度日数、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表及 36 项权威技术经济基准参数即时运算。核心工作台全面附带样本外滚动回测误差检验及浏览器内存零留存本地文件读取保护。',
+        facts:[['核心回测模型','4','套'],['专题快捷测算','4','套'],['覆盖范围','10省·18电网']], run:toolIndex};
       return {kicker:'工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
+          if (t.id === 'weather-norm') { window.LabStep2Tools.weatherNorm(m); return; }
+          if (t.id === 'lmdi-econ') { window.LabStep2Tools.lmdiEcon(m); return; }
+          if (t.id === 'load-balance') { window.LabStep2Tools.loadBalance(m); return; }
+          if (t.id === 'params') { window.LabStep2Tools.params(m); return; }
           if (t.id === 'fuel') { window.LabHotspot.tool(m, 'hormuz-2026'); return; }
           const demo = {econ:['行业贡献分解的方法演示（合成数据）','用一组合成数据说明贡献分解的计算步骤，可以自行调整各部门占比和增速。'],
             forecast:['高温与春节错期的方法演示（合成数据）','用合成样本演示高温增量和春节错期月间转移的计算，以及滚动回测的做法。'],

@@ -49,20 +49,14 @@ if __name__ == "__main__":
     (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
     copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
     package_series(ROOT / "data" / "lab-series", SITE / "assets" / "lab-series")
-    # Copy Step-1 weather (excluding raw daily archive cache), literature/parameters, ontology glossary, and public ingest templates
+    # Copy Step-1 & Step-2 weather (excluding raw daily archive cache), literature/parameters/reports, ontology glossary, and validated public ingest datasets
     weather_site = SITE / "data" / "weather"
     weather_site.mkdir(parents=True, exist_ok=True)
     for fname in ("latest.json", "monthly-degree-days.csv"):
         src_f = ROOT / "data" / "weather" / fname
         if src_f.is_file():
             (weather_site / fname).write_bytes(src_f.read_bytes())
-    for subdir in ("literature", "ontology"):
+    for subdir in ("literature", "ontology", "ingest"):
         src_d = ROOT / "data" / subdir
         if src_d.is_dir():
             copytree(src_d, SITE / "data" / subdir, dirs_exist_ok=True)
-    ingest_site = SITE / "data" / "ingest"
-    ingest_site.mkdir(parents=True, exist_ok=True)
-    for fname in ("README.md", "parameter-entry-template.json", "public-series-template.csv"):
-        src_f = ROOT / "data" / "ingest" / fname
-        if src_f.is_file():
-            (ingest_site / fname).write_bytes(src_f.read_bytes())

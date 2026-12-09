@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "europeGridFeedPolicy": "欧洲实时与逐时电网负荷曲线继续沿用德国 SMARD、法国 RTE、西班牙 REE、意大利 Terna、比利时 Elia 等各国公开直连源，不改接需认证且严格限速的 ENTSO-E 统一实时 API；ENTSO-E 仅归集其公开发布的 ERAA 与 TYNDP 规划报告及结构化基准指标。",
+  "reportCount": 10,
+  "reports": [
+    {
+      "reportId": "REP-IEA-ELEC-2025",
+      "entityId": "SRC-ORG-IEA",
+      "org": "International Energy Agency (IEA)",
+      "orgZh": "国际能源署（IEA）",
+      "title": "Electricity 2025: Analysis and Forecast to 2027",
+      "year": 2025,
+      "region": "全球及主要经济体",
+      "domain": "电力需求发展与电源结构",
+      "updateCycle": "年度旗舰报告（每年一季度）",
+      "url": "https://www.iea.org/reports/electricity-2025",
+      "keyFindings": "2024年全球电力需求增长4.3%，预计2025—2027年全球电力消费年均复合增速保持在3.9%—4.0%（年均净增约1,100 TWh），工业电气化、空调用电、数据中心与电动汽车构成四大主力增量。",
+      "tableMetrics": [
+        "全球及中、美、欧、印、东南亚2025—2027电力需求年均增速",
+        "可再生能源与核电新增发电量覆盖增量比例"
+      ]
+    },
+    {
+      "reportId": "REP-IEA-WEO-2025",
+      "entityId": "SRC-ORG-IEA",
+      "org": "International Energy Agency (IEA)",
+      "orgZh": "国际能源署（IEA）",
+      "title": "World Energy Outlook (WEO) & Energy and AI Special Report",
+      "year": 2025,
+      "region": "全球",
+      "domain": "一次能源转型与算力用电预测",
+      "updateCycle": "年度旗舰报告（每年四季度）",
+      "url": "https://www.iea.org/reports/world-energy-outlook-2024",
+      "keyFindings": "系统对比既定政策情景（STEPS）与承诺目标情景（APS）下一次能源达峰时间窗、终端电气化率爬升斜率以及全球数据中心用电至2030年翻倍情景区间。",
+      "tableMetrics": [
+        "STEPS/APS情景终端用能电气化率",
+        "全球数据中心2030用电基准与上下限情景"
+      ]
+    },
+    {
+      "reportId": "REP-EMBER-GER-2025",
+      "entityId": "SRC-ORG-EMBER",
+      "org": "Ember",
+      "orgZh": "Ember 国际能源智库",
+      "title": "Global Electricity Review 2025 / Open Monthly Electricity Data",
+      "year": 2025,
+      "region": "全球 80+ 国家与欧盟各成员国",
+      "domain": "全球发用电结构与清洁电源占比",
+      "updateCycle": "年度综评 + 月度开放数据库",
+      "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/",
+      "keyFindings": "全球清洁电力（水核风光生）发电占比突破40%，风电与太阳能合计发电占比超过15%，提供各国标准化月度发电与用电平衡序列。",
+      "tableMetrics": [
+        "全球主要经济体分电源发电占比",
+        "风电与光伏度电替代化石燃料节奏"
+      ]
+    },
+    {
+      "reportId": "REP-EIA-AEO-STEO-2025",
+      "entityId": "SRC-ORG-EIA",
+      "org": "U.S. Energy Information Administration (EIA)",
+      "orgZh": "美国能源信息署（EIA）",
+      "title": "Short-Term Energy Outlook (STEO) & Electric Power Monthly",
+      "year": 2025,
+      "region": "美国全国及各普查分区",
+      "domain": "美国商业算力售电、天然气发电与煤电退役",
+      "updateCycle": "月度滚动更新",
+      "url": "https://www.eia.gov/outlooks/steo/",
+      "keyFindings": "受北弗吉尼亚（PJM）、得州（ERCOT）等地区大型数据中心和制造业回流拉动，美国商业部门售电量打破近十五年平台期重拾显著正增长，气电仍占美国发电量逾42%。",
+      "tableMetrics": [
+        "美国居民/商业/工业终端售电增速",
+        "亨利枢纽（Henry Hub）气价与气电煤电边际替代弹性"
+      ]
+    },
+    {
+      "reportId": "REP-NREL-ATB-2024",
+      "entityId": "SRC-ORG-NREL",
+      "org": "National Renewable Energy Laboratory (NREL)",
+      "orgZh": "美国国家可再生能源实验室（NREL）",
+      "title": "2024 Annual Technology Baseline (ATB) — Electricity Data Tables",
+      "year": 2024,
+      "region": "美国（全球技术学习曲线权威参照）",
+      "domain": "源储技术CAPEX、固定运维成本与LCOE基准",
+      "updateCycle": "年度公开结构化数据表",
+      "url": "https://atb.nrel.gov/electricity/2024/data",
+      "keyFindings": "按保守（Conservative）、适中（Moderate）、进取（Advanced）三档给出2024—2050年集中式光伏、陆上/海上风电、2h/4h/8h电化学储能、联合循环气电与抽水蓄能的资本造价及固定/变动运维成本曲线。",
+      "tableMetrics": [
+        "公用事业级光伏/陆风/4h锂电储能单位千瓦造价",
+        "固定运维成本FOM与热耗率"
+      ]
+    },
+    {
+      "reportId": "REP-LBNL-DC-2024",
+      "entityId": "SRC-ORG-LBNL",
+      "org": "Lawrence Berkeley National Laboratory (LBNL)",
+      "orgZh": "美国劳伦斯伯克利国家实验室（LBNL）",
+      "title": "2024 United States Data Center Energy Usage Report",
+      "year": 2024,
+      "region": "美国（含全球AI服务器架构功率标定）",
+      "domain": "算力中心负荷率、液冷/风冷PUE与中长期用电区间",
+      "updateCycle": "专题权威报告（美国能源部委托）",
+      "url": "https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report",
+      "keyFindings": "美国数据中心用电量由2018年76 TWh增至2023年176 TWh（占美国总用电4.4%），预计2028年达325—580 TWh（占美国总用电6.7%—12.0%）；明确标定了AI预训练与推理服务器负载率及液冷PUE实证区间。",
+      "tableMetrics": [
+        "AI训练与在线推理集群平均负载率",
+        "液冷与风冷系统年均PUE",
+        "2028年数据中心用电高/低情景"
+      ]
+    },
+    {
+      "reportId": "REP-NERC-LTRA-2024",
+      "entityId": "SRC-ORG-NERC",
+      "org": "North American Electric Reliability Corporation (NERC)",
+      "orgZh": "北美电力可靠性委员会（NERC）",
+      "title": "2024 Long-Term Reliability Assessment (LTRA)",
+      "year": 2024,
+      "region": "北美各大区域电网（PJM、ERCOT、MISO、WECC、NPCC等）",
+      "domain": "十年期峰值负荷预测上调与资源充裕度ELCC校核",
+      "updateCycle": "年度法定可靠性评估报告（每年12月）",
+      "url": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+      "keyFindings": "北美未来十年夏季峰值负荷累计增量预测高达122 GW（创二十年最高增速），冬季峰值增量预测达132 GW；指出大面积煤气机组退役叠加高比例风光傍晚出力骤降使MISO、PJM、ERCOT面临晚峰容量紧平衡风险。",
+      "tableMetrics": [
+        "北美10年期夏冬峰值负荷年均增速",
+        "风电/光伏/4h储能边际有效承载容量系数（ELCC）"
+      ]
+    },
+    {
+      "reportId": "REP-ENTSOE-ERAA-TYNDP",
+      "entityId": "SRC-ORG-ENTSOE",
+      "org": "ENTSO-E",
+      "orgZh": "欧洲输电系统运营商联盟（ENTSO-E）",
+      "title": "European Resource Adequacy Assessment (ERAA) & TYNDP Scenarios",
+      "year": 2025,
+      "region": "欧盟及欧洲互联电网",
+      "domain": "欧洲中长期资源充裕度、热泵采暖与电解槽柔性负荷",
+      "updateCycle": "年度/双年度公开规划报告与附表（不依赖限速实时API）",
+      "url": "https://www.entsoe.eu/outlooks/eraa/",
+      "keyFindings": "评估极端寒潮少风（Dunkelflaute）多年气象序列下欧洲各国失负荷期望（LOLE <= 3h/yr），量化建筑热泵冬季峰值同时率、电动汽车V1G/V2G与绿氢电解槽价格响应弹性。",
+      "tableMetrics": [
+        "失负荷期望（LOLE）规划充裕度红线",
+        "寒潮热泵电采暖COP衰减与峰值同时率"
+      ]
+    },
+    {
+      "reportId": "REP-CEC-SUPPLY-2026",
+      "entityId": "SRC-ORG-CEC",
+      "org": "China Electricity Council (CEC)",
+      "orgZh": "中国电力企业联合会（中电联）",
+      "title": "全国电力供需形势分析预测报告 & 中国电气化年度发展报告 2026",
+      "year": 2026,
+      "region": "中国全国及华东、南方、华北等区域电网",
+      "domain": "全国全社会用电实绩、终端电气化率与迎峰度夏度冬平衡",
+      "updateCycle": "年度与半年度例行发布",
+      "url": "https://www.cec.org.cn/",
+      "keyFindings": "2025年全国全社会用电量达103,682亿千瓦时（首破10万亿大关，同比+5.0%），终端用能电气化率升至29.5%；高技术及装备制造业、充换电服务业与算力互联网数据服务持续领跑。",
+      "tableMetrics": [
+        "全国全社会用电与三次产业增速",
+        "非化石能源发电装机占比（突破60%）",
+        "终端用能电气化率"
+      ]
+    },
+    {
+      "reportId": "REP-NDRC-NEA-SYS-2024",
+      "entityId": "POL-MECH-CAP-PRICE",
+      "org": "NDRC & NEA of China",
+      "orgZh": "国家发展改革委、国家能源局",
+      "title": "加快构建新型电力系统行动方案（2024—2027年）及煤电容量电价/分时电价系列文件",
+      "year": 2024,
+      "region": "中国全国及各省区",
+      "domain": "算力电力协同、煤电灵活性与容量电价、需求响应目标",
+      "updateCycle": "国家顶层行动方案与价格规章",
+      "url": "https://www.ndrc.gov.cn/",
+      "keyFindings": "明确新建国家枢纽节点数据中心PUE不高于1.25（绿电占比超80%）、2026年起煤电容量电价固定成本回收比例提升至不低于50%（165元/千瓦·年）、系统最大负荷5%左右需求响应能力建设目标。",
+      "tableMetrics": [
+        "煤电容量电价标准",
+        "尖峰/深谷分时电价浮动比例",
+        "需求响应占最大负荷比例目标"
+      ]
+    }
+  ],
+  "openDatasetsZenodo": [
+    {
+      "id": "ZENODO-25014458",
+      "title": "Code, processed data and figure notebooks for \"Solar-Cycle and Storm-History Dependence of NRLMSIS 2.1 Density Errors and the Limits of Correcting Them by Resid",
+      "published": "2026-12-09",
+      "creators": "Panpiboon, Patapong, Yeeram, Thana",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25014458"
+    },
+    {
+      "id": "ZENODO-25015216",
+      "title": "ADAPTIVE TASKS FOR ORGANIZING STUDENTS' INDEPENDENT LEARNING: A PEDAGOGICAL MODEL",
+      "published": "2026-12-09",
+      "creators": "Shukhratjon Turayev, Maftuna Avazxonova",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25015216"
+    },
+    {
+      "id": "ZENODO-25014191",
+      "title": "Probabilistic analysis of a scale-sensitive 2D truss modelled with the space-fractional finite element method",
+      "published": "2026-12-09",
+      "creators": "Stempin, Paulina, Sumelka, Wojciech, Kaminski, Marcin",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25014191"
+    },
+    {
+      "id": "ZENODO-25014994",
+      "title": "UCT-CPCM Database of Sigma-Profiles",
+      "published": "2026-12-09",
+      "creators": "Klajmon, Martin",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25014994"
+    },
+    {
+      "id": "ZENODO-25014354",
+      "title": "When does switching powertrain pay off? A prospective life cycle assessment of road transport options under three decarbonisation policy pathways",
+      "published": "2026-12-09",
+      "creators": "Paulu, Aleš",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25014354"
+    },
+    {
+      "id": "ZENODO-25013076",
+      "title": "Rising humidity nonlinearly amplifies urban building cooling electricity use under climate change",
+      "published": "2026-12-09",
+      "creators": "Ma, Zhongji, Liu, Qinqin, Zhou, Yuyu",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25013076"
+    },
+    {
+      "id": "ZENODO-25013202",
+      "title": "The effect of NBPT urea on greenhouse gas emissions of irrigated rice on a Haplic Gleysol in Goias, Brazil (Rice_Palmital_GHG)",
+      "published": "2026-12-09",
+      "creators": "Ananias Soler da Silva, Mellissa, Serpa Mascarenhas, Yoná, Correchel, Vladia",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.48432/UKAX28"
+    },
+    {
+      "id": "ZENODO-25013472",
+      "title": "Halls River FRP bridge model: B0 verification and evidence tables.",
+      "published": "2026-12-09",
+      "creators": "Ezzat, Aws",
+      "license": "cc-by-4.0",
+      "url": "https://doi.org/10.5281/zenodo.25013472"
+    }
+  ]
+}

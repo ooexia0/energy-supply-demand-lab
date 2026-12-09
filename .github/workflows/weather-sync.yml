@@ -8,7 +8,7 @@ on:
       start_year:
         description: 'Historical baseline start year'
         type: number
-        default: 2021
+        default: 2017
 
 concurrency:
   group: weather-hydrology-sync
@@ -32,12 +32,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/weather/archive-cache
-          key: open-meteo-era5-${{ inputs.start_year || 2021 }}-${{ github.run_id }}
+          key: open-meteo-era5-${{ inputs.start_year || 2017 }}-${{ github.run_id }}
           restore-keys: |
-            open-meteo-era5-${{ inputs.start_year || 2021 }}-
+            open-meteo-era5-${{ inputs.start_year || 2017 }}-
             open-meteo-era5-
       - name: Fetch Open-Meteo ERA5 archive, recent observations, and 14-day forecast
-        run: python3 scripts/sync_weather.py --start-year "${{ inputs.start_year || 2021 }}"
+        run: python3 scripts/sync_weather.py --start-year "${{ inputs.start_year || 2017 }}"
       - name: Commit updated weather and degree-day series
         run: |
           git add -- data/weather/latest.json data/weather/monthly-degree-days.csv

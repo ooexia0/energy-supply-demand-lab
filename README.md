@@ -4,56 +4,42 @@
 
 ## 栏目结构
 
-导航按研究环节分为七个栏目，栏目内用二级导航切换页面（2026 年 12 月重构并接入【全球各国能源】、【各国电气化率】、【观点】栏、18 个国际电网 2025—2026【负荷曲线】、【数据中心负荷】及【降温采暖负荷】专区，方案见 `docs/redesign-plan.md`、`docs/views-plan.md` 与 `docs/next-stage-plan.md`）。
+导航按研究环节分为七个栏目，栏目内用二级导航切换页面（2026 年 12 月重构并接入【全球各国能源】、【各国电气化率】、【观点】栏、18 个国际电网 2025—2026【负荷曲线】、【数据中心负荷】、【降温采暖负荷】专区及下阶段建设【气象保供】、【文献与图谱词表】、【四大定量分析与回测工作台】，方案见 `docs/redesign-plan.md`、`docs/views-plan.md` 与 `docs/next-stage-plan.md`）。
 
 | 栏目 | 页面与地址 | 内容 |
 | --- | --- | --- |
-| 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、各方观点摘要、政策更新、工具入口 |
+| 总览 | `#overview`、`#overview/south` | 分省地图、供给与价格、今日动态条、热点专题、各方观点摘要、政策更新、核心定量回测工具入口 |
 | 热点研判 | `#hotspot`、`#hotspot/aidc-power-2026`、`#hotspot/hormuz-2026`、`#hotspot/daily` | 算力中心建设与“算电协同”用电研判、霍尔木兹海峡局势研判、参数化情景测算工具及每日动态 |
-| 数据 | `#data`（目录与统一检索）、`#demand`、`#demand/cn`、`#world`、`#world/elec`、`#energy`、`#supply`（保供与气象水文）、`#atlas`、`#load`、`#load/dc`、`#load/hvac`、`#series` | 全球 35 个经济体与国内 31 省区用电需求及发用电平衡（2000—2026）、全球能源电力全景、各国电气化率专题、62 组煤油气量价、31 省发电、18 个国际电网负荷、9 组数据中心负荷库、10 组全球空调降温与电采暖负荷库、Wind 历史序列 |
+| 数据 | `#data`（目录与统一检索）、`#demand`、`#demand/cn`、`#world`、`#world/elec`、`#energy`、`#supply`（保供与气象水文）、`#atlas`、`#load`、`#load/dc`、`#load/hvac`、`#series` | 全球 35 个经济体与国内 31 省区用电需求及发用电平衡（2000—2026）、全球能源电力全景、各国电气化率专题、62 组煤油气量价、14 站十年期气象度日数与四大水电流域降水距平、31 省发电、18 个国际电网负荷、9 组数据中心负荷库、10 组全球空调降温与电采暖负荷库、180 项 Wind 历史序列 |
 | 政策 | `#policy`、`#policy/<id>` | 国家政策库：五维研究要点、642篇官方与受邀高校/智库/电网及能源企业系列权威解读（支持五类机构一键筛选）、标准公文版式全文与附表 |
 | 观点 | `#views`、`#views/press`、`#views/broker`、`#views/reports`、`#views/compare` | 479 条最新观点（含《中国电力报》157 条与《中国能源报》156 条共 313 条 2026 年 1—12 月全年专栏评论与专家访谈，支持按八大研究维度、月份、两报单选及券商投行筛选）、定期报告与券商年度策略登记表、十一组多机构与券商预测对照 |
-| 研究 | `#knowledge`、`#literature`、`#ontology`、`#research`、`#briefs` | 研究专题、学术文献题录跟踪与关键技术经济参数库（含 `data/ingest/` 准入红线说明）、领域知识图谱七类标准实体词表（460 项规范实体）、方法与前沿、成果样例 |
-| 工具 | `#tools`、`#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | 燃料成本测算、用电增长分解、月度用电预测、广东电量平衡校核，均读取平台实测数据；各工具下附原合成算例作方法演示 |
+| 研究 | `#knowledge`、`#literature`、`#ontology`、`#research`、`#briefs` | 研究专题、学术文献题录跟踪与关键技术经济参数库（收录 10 套国际国内旗舰报告索引、36 项已核验基准参数及 `data/ingest/` 准入红线说明）、领域知识图谱七类标准实体词表（460 项规范实体）、方法与前沿、成果样例 |
+| 工具 | `#tools`、`#tools/weather-norm`、`#tools/lmdi-econ`、`#tools/load-balance`、`#tools/params` 及 `#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | **四大核心定量分析与回测工具**（月度电量气象还原与春节日历修正[含24个月样本外滚动回测]、10省区标准 LMDI 无残差分解与国家投入产出表16部门产业链拉动速算、8760h多维负荷叠加与LDC尖峰50/300h平衡校核、36项权威技术经济参数区间对比与导出，全部配备本地非公开数据浏览器内存零留存保护）及四项专题快捷测算器 |
 
 旧地址自动跳转：`#resources` → `#data`，`#resources/observations` → `#series`，`#resources/products` → `#briefs`，`#resources/models` → `#tools`，`#resources/<数据集id>` → `#data/<数据集id>`，`#experiment/<id>` → `#tools/<id>`。数据、政策、观点、研究和工具页的页头导语由最新数据生成，随数据更新。
 
 ## 监测与同步
 
-- **全球主要国家与国内 31 省区用电需求专区（`#demand`、`#demand/cn`）**：由 `scripts/electricity_demand_data.py` 融合 Ember 全球电力年度/月度需求数据库（2000—2026-11）、OWID / Energy Institute 人均用电与跨境电量交换序列、美国 EIA 与欧盟 Eurostat 终端分部门用电表、国家能源局（NEA）与中电联（CEC）全国及四部门电力消费统计、各省统计公报及 Power-Lab 开源月度库，生成 `assets/public-data/electricity-demand.json`、`world-electricity-demand.csv` 与 `china-provincial-demand.csv`：
-  - **全球 35 个经济体用电（`#demand`）**：涵盖 31 个主要国家及全球、G20、欧盟、东盟 4 大基准 2000—2025 年用电总需求（TWh）、人均用电量（kWh/人）、跨境净受入与自给率、2023—2026 年 11 月逐月高频追踪，以及中美欧等 12 个代表经济体工业/商业公共/居民家庭/交通农林终端用电结构横比。
-  - **全国及 31 省区全社会用电与发用电平衡（`#demand/cn`）**：收录全国 2025 年首破 10 万亿千瓦时（103,682 亿千瓦时）及 2026 年 1—10 月（89,442 亿千瓦时）分产业结构，31 个省级行政区 2007—2025 年全社会用电量、2025 年“用电 − 规上发电”净受入/净外送平衡格局、常住人口人均用电量、“十四五”复合增速，以及 2006-03 至 2023-12 共 214 期全覆盖月度序列（广东、海南延伸至 2026 年 10 月，含冀北/冀南、蒙西/蒙东分网序列）。
-- **全球主要国家能源全景与电气化率专题（`#world`、`#world/elec`）**：由 `scripts/world_energy_data.py` 融合 Energy Institute《世界能源统计年鉴 2026》（OWID 新版目录）、Enerdata 全球能源统计年鉴（IEA/联合国终端能源平衡表）、中电联《中国电气化年度发展报告 2026》、欧盟 Eurostat/Ember 分部门电气化库、美国 EIA 终端部门用能表及 Ember 全球电力与新车电动化高频库，覆盖亚太、东南亚六国、北美、欧洲十国、中东欧亚与新兴经济体共 **31 个主要国家** 及 **全球、G20、欧盟 27 国、东盟十国 4 大基准**：
-  - **能源与电力全景（`#world`）**：2010—2025 年一次能源消费结构、煤油气产量与自给率、分电源装机容量（GW）与发电量（TWh）、度电碳强度及 2024—2026 年 11 月逐月电力跟踪。
-  - **各国电气化率专题（`#world/elec`）**：2000—2025 年终端能源消费电气化率（TFEC %）、国内/欧盟剔除化工原料口径与发电占一次能源比重三口径对照、中·美·欧工业/建筑/交通三大终端部门电气化率横比、清洁终端电气化率（终端电气化 × 清洁发电占比）、2015—2026 新车电动化渗透率（BEV+PHEV %）及世界银行人口通电率，另导出 `assets/public-data/world-electrification.csv`。
-- **多维电力负荷曲线专区（`#load`、`#load/dc`、`#load/hvac`）**：涵盖北美、欧洲、亚太 18 个国际电力系统 2025—2026 实测负荷曲线、9 组全球数据中心与智算集群负荷/PUE 序列（`scripts/datacenter_load_data.py`），以及由 `scripts/hvac_load_data.py` 构建的 **10 组全球空调降温与电采暖逐时负荷曲线**（国内多房间实测/广东大湾区/京津冀双峰、东南亚曼谷 CU-BEMS 31 台独立空调分项电表/新加坡 NUS 热带校舍与公寓电表、欧美 NREL/CityLearn 湿热社区与加州 ResStock 户用拆分、得州 ERCOT 与法国 RTE 电网基线剥离、德国 OPSD When2Heat 热泵电采暖与动态 COP），配套四大国际电网气温 V 型弹性散点与 15 套开源仓库索引。
-- **一次能源量价监测（`#energy`）**：`scripts/sync_energy.py` 每日自动核对全球及主要资源国煤炭、石油、天然气年度产量（至 2025 年），以及布伦特原油、WTI 原油、迪拜原油、Henry Hub 天然气、欧洲 TTF 天然气、日本 LNG 进口均价、澳大利亚动力煤、南非动力煤（月度至 2026 年 11 月）和全国及南方五省区共 62 组供给与价格序列。
-- **国家政策**按规划与供需平衡、一次能源与保供、电力市场与价格、灵活调节与需求响应、清洁消纳与低碳转型五大专题收录国家能源电力法律、行政法规、部门规章、五年规划与政策文件。已核验文件均完成五维研究要点（面向对象与适用主体、关键新表述与制度突破、宏观制度定位、细面条款机制拆解、能源电力供需研究落脚点），配套 **184 篇**部委答记者问/新闻发布会/一图读懂官方解读及 **458 篇**受邀国家级规划院与智库、高校学者与院士团队、电网与交易机构、发电与油气企业、行业协会与派出监管机构系列权威解读（合计 **642 篇**），并提供GB/T 9704标准公文排版与结构化附表阅读。
-- **空间趋势**按行政区边界和统计期对全国分省发电量着色。Ember 汇编内地 31 个省级地区月度（2016 年起）和年度（2011 年起）发电量。南方五省区专题还可查看公开年鉴中的原煤、原油、天然气产量。未披露值保留为空。
+- **全球主要国家与国内 31 省区用电需求专区（`#demand`、`#demand/cn`）**：由 `scripts/electricity_demand_data.py` 融合 Ember 全球电力年度/月度需求数据库（2000—2026-11）、OWID / Energy Institute 人均用电与跨境电量交换序列、美国 EIA 与欧盟 Eurostat 终端分部门用电表、国家能源局（NEA）与中电联（CEC）全国及四部门电力消费统计、各省统计公报及 Power-Lab 开源月度库，生成 `assets/public-data/electricity-demand.json`、`world-electricity-demand.csv` 与 `china-provincial-demand.csv`。
+- **全球主要国家能源全景与电气化率专题（`#world`、`#world/elec`）**：由 `scripts/world_energy_data.py` 融合 Energy Institute《世界能源统计年鉴 2026》（OWID 新版目录）、Enerdata 全球能源统计年鉴（IEA/联合国终端能源平衡表）、中电联《中国电气化年度发展报告 2026》、欧盟 Eurostat/Ember 分部门电气化库、美国 EIA 终端部门用能表及 Ember 全球电力与新车电动化高频库，覆盖 **31 个主要国家** 及 **全球、G20、欧盟 27 国、东盟十国 4 大基准**。
+- **多维电力负荷曲线专区（`#load`、`#load/dc`、`#load/hvac`）**：涵盖北美、欧洲（保持各国公开源直连，不依赖限速实时统一 API）、亚太 18 个国际电力系统 2025—2026 实测负荷曲线、9 组全球数据中心与智算集群负荷/PUE 序列（`scripts/datacenter_load_data.py`），以及 10 组全球空调降温与电采暖逐时负荷曲线（`scripts/hvac_load_data.py`）。
+- **一次能源量价与保供气象监测（`#energy`、`#supply`）**：每日自动核对 62 组国际国内煤油气量价，衔接 Open-Meteo ERA5 十年期（2017—至今）历史再分析、近况实况与 14 天预报计算 14 站 CDD/HDD 度日数与四大水电流域降水距平，并盘活存量 180 条序列中的电煤日耗/库存可用天数、秦广海运煤运价、供粤三大接收站 LNG 挂牌价与南方五省电经实绩。
+- **定量分析回测工作台与公开对标整编（`#tools`、`data/ingest/`）**：依托经 `validate_ingest.py` 校验入库的国家统计局非竞争型投入产出电力传导矩阵（`china-io-power-linkage-2020.json`）、全国与南方五省区及苏浙鲁川分产业不变价增加值与行业用电整编库（`provincial-sector-benchmarks.json`），以及 `sync_intl_reports.py` 归集的 IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA 与中电联 36 项技术经济基准参数，支撑四套核心定量回测与校核工具运行。
 
-全站通过四套 GitHub Actions 定时流水线按数据源发布频率实行**分级自动更新**（所有定时任务均带原子级回滚保护，上游临时不可用时自动保留上一期已核验快照）：
+全站通过 GitHub Actions 定时流水线按数据源发布频率实行**错峰分级自动更新**：
 
-1. **每日早间自动同步与直接发布（`observatory.yml`，每天北京时间 `07:37`）**：
-   - 自动巡检全球、全国及南方五省区 62 组一次能源产量与基准价格（`sync_energy.py`、`sync_provinces.py`）；
-   - 自动发现国家发改委、国家能源局及国务院新发布政策（`sync_policy.py`），按 GB/T 9704 公文重排规则提取正文、PDF/DOCX 附件与结构化表格（`sync_policy_text.py`）；
-   - 自动巡检国家能源局解读库、国家发改委解读专栏与中国能源新闻网，为新入库及近期政策匹配并挂载**官方答记者问/一图读懂**及**受邀高校、规划总院、电网与能源央企系列专家解读**（`sync_policy_interpretations.py`），同时起草每日动态待审稿（`daily_digest.py`）。
-2. **每日待审队列自动起草与跨月历史回溯（`views.yml` 每天 `07:05`；`policy-notes.yml` 每天 `09:20`）**：
-   - 每日定向采集《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏，支持 `index_N.html` 多页归档回溯）、《中国能源报》（人民网数字报各观察与评论版面，支持 `period.xml` 跨月期次遍历）、国内外权威机构及头部券商投行最新观点，校验连续原文引语后存入 `data/review/views/`；并为新发现政策自动起草五维研究要点存入 `data/review/policies/`（经复核确认后发布上线）。
-3. **每周一高频负荷与发用电自动同步（`public-datasets.yml`，每周一北京时间 `08:15`）**：
-   - 通过 `refresh_public_datasets.py --tier weekly` 自动刷新北美、欧洲、亚太 **18 个电力系统最新实测负荷曲线**（`#load`）、Ember **全国 31 省区分电源月度发电图集**（`#atlas`）、**全球 35 个主要经济体与国内 31 省区用电需求及国家能源局最新月度全社会用电公报**（`#demand`），以及**爱尔兰 CSO 全国数据中心季度抄表电量与亚太算力园区台账**（`#load/dc`），校验通过后自动部署上线。
-4. **每月 1 日与 15 日全球能源与冷热负荷同步（`public-datasets.yml`，每月 1、15 日北京时间 `08:45`）**：
-   - 通过 `refresh_public_datasets.py --tier semimonthly` 自动刷新**全球 35 个主要经济体一次能源平衡、多口径终端电气化率与月度电动车渗透率**（`#world`、`#world/elec`）、算力中心动态指标及**全球空调降温与电采暖负荷库**（`#load/hvac`）。
-
-5. **每日早间气象水文与度日数自动同步（`weather-sync.yml`，每天北京时间 `06:40`）**：
-   - 通过 `scripts/sync_weather.py` 自动衔接 Open-Meteo ERA5 历史再分析定版、近 5 日同化实况与未来 14 天预报，覆盖南方五省区负荷中心、全国对标负荷中心及澜沧江、金沙江、红水河、乌江四大水电流域共 14 个代表站，自动计算降温度日数（CDD24/CDD26）、采暖度日数（HDD18）及月度降水距平，支撑 `#supply` 保供与气象水文监测。
-6. **每周学术文献题录跟踪与参数辅助录入校验（`literature-track.yml`，每周二、五北京时间 `06:20`）**：
-   - 通过 `scripts/sync_literature.py` 自动跟踪 OpenAlex、Crossref 国内外能源电力核心期刊及 arXiv（`eess.SY`）题录摘要与方法标签，配合 `scripts/validate_ingest.py` 与 `scripts/validate_ontology.py` 严控外部公开资料准入红线与七类知识图谱标准实体词表一致性。
+1. **每月 1、15 日国际公开报告与开源负荷集跟踪（`intl-reports-sync.yml`，北京时间 `06:10`）**：更新国际权威机构公开报告元数据、36+ 项技术经济基准参数表与 Zenodo 最新公开电力负荷数据集索引。
+2. **每周二、五学术文献题录跟踪（`literature-track.yml`，北京时间 `06:20`）**：自动跟踪 OpenAlex、Crossref 核心电力/能源经济期刊与 arXiv（`eess.SY`）题录摘要与方法标签。
+3. **每日早间气象水文与度日数同步（`weather-sync.yml`，北京时间 `06:40`）**：更新 14 个代表站 2017 年以来逐月度日数、流域降水距平与未来 14 天预报。
+4. **每日观点与政策五维研判待审起草（`views.yml` `07:05`；`policy-notes.yml` `09:20`）** 及 **主站能源政策自动巡检发布（`observatory.yml` `07:37`）**。
+5. **每周一 / 半月度高频国际负荷与分省发用电刷新（`public-datasets.yml` `08:15` / `08:45`）**。
 
 ```sh
-python scripts/refresh_data.py
-python scripts/world_energy_data.py
-python scripts/hvac_load_data.py
-python scripts/sync_policy_text.py
+python scripts/sync_weather.py --start-year 2017
+python scripts/sync_intl_reports.py
+python scripts/validate_ingest.py
+python scripts/validate_ontology.py
+python scripts/validate_step2.py
 python scripts/build_snapshot.py
 python scripts/package_site.py
 ```

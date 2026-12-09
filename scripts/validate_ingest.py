@@ -32,6 +32,9 @@ REQUIRED_PARAM_KEYS = {
     "paramId", "entityId", "name", "category", "valueRange", "unit",
     "region", "sourceTitle", "sourceOrgOrJournal", "year", "doiOrUrl", "evidenceQuote",
 }
+REQUIRED_DATASET_META = {
+    "schemaType", "title", "statisticalBasis", "sourceName", "sourceUrl", "publishYear",
+}
 
 
 def check_sensitive_text(path: Path, text: str, errors: list[str]):
@@ -40,6 +43,11 @@ def check_sensitive_text(path: Path, text: str, errors: list[str]):
     match = FORBIDDEN_RE.search(text)
     if match:
         errors.append(f"[敏感词阻断] {path.relative_to(ROOT)} 命中禁入特征词 '{match.group(0)}'，禁止提交至公开仓库。")
+
+
+def is_valid_url_or_doi(url: str) -> bool:
+    u = str(url or "").strip()
+    return u.startswith("https://") or u.startswith("http://") or u.startswith("10.")
 
 
 def validate_csv(path: Path, errors: list[str]):
@@ -55,6 +63,8 @@ def validate_csv(path: Path, errors: list[str]):
         for key in ("series_code", "series_name", "unit", "statistical_basis", "source_name", "period"):
             if not str(row.get(key) or "").strip():
                 errors.append(f"[空字段] {path.name} 第 {idx} 行必填字段 '{key}' 为空。")
+        if not is_valid_url_or_doi(row.get("source_url", "")):
+            errors.append(f"[出处链接无效] {path.name} 第 {idx} 行 source_url 必须为有效公开 URL。")
         try:
             float(str(row.get("value", "")).replace(",", ""))
         except ValueError:
@@ -65,20 +75,41 @@ def validate_json(path: Path, errors: list[str]):
     text = path.read_text(encoding="utf-8")
     check_sensitive_text(path, text, errors)
     payload = json.loads(text)
-    entries = payload.get("entries", [])
-    if not isinstance(entries, list) or not entries:
-        errors.append(f"[结构错误] {path.name} 必须包含非空 entries 列表。")
+
+    schema_type = payload.get("schemaType", "parameter_entries")
+    if schema_type == "parameter_entries" or "entries" in payload:
+        entries = payload.get("entries", [])
+        if not isinstance(entries, list) or not entries:
+            errors.append(f"[结构错误] {path.name} 必须包含非空 entries 列表。")
+            return
+        for idx, item in enumerate(entries, start=1):
+            missing = REQUIRED_PARAM_KEYS - set(item.keys())
+            if missing:
+                errors.append(f"[参数元数据缺失] {path.name} 第 {idx} 条缺少必填字段: {sorted(missing)}")
+                continue
+            if not is_valid_url_or_doi(item.get("doiOrUrl", "")):
+                errors.append(f"[出处链接无效] {path.name} 第 {idx} 条 doiOrUrl 必须为有效 URL 或 DOI。")
+            if len(str(item.get("evidenceQuote") or "").strip()) < 10:
+                errors.append(f"[缺少原文依据句] {path.name} 第 {idx} 条 evidenceQuote 过短，必须提供原文核对句。")
         return
-    for idx, item in enumerate(entries, start=1):
-        missing = REQUIRED_PARAM_KEYS - set(item.keys())
-        if missing:
-            errors.append(f"[参数元数据缺失] {path.name} 第 {idx} 条缺少必填字段: {sorted(missing)}")
-            continue
-        url = str(item.get("doiOrUrl") or "").strip()
-        if not (url.startswith("https://") or url.startswith("http://") or url.startswith("10.")):
-            errors.append(f"[出处链接无效] {path.name} 第 {idx} 条 doiOrUrl='{url}' 必须为有效 URL 或 DOI。")
-        if len(str(item.get("evidenceQuote") or "").strip()) < 10:
-            errors.append(f"[缺少原文依据句] {path.name} 第 {idx} 条 evidenceQuote 过短，必须提供原文核对句。")
+
+    # Structured public statistical matrices (e.g., NBS Input-Output power linkage or provincial benchmark tables)
+    missing_meta = REQUIRED_DATASET_META - set(payload.keys())
+    if missing_meta:
+        errors.append(f"[公开整编元数据缺失] {path.name} 缺少必填字段: {sorted(missing_meta)}")
+        return
+    if not is_valid_url_or_doi(payload.get("sourceUrl", "")):
+        errors.append(f"[出处链接无效] {path.name} sourceUrl 必须为有效公开网址。")
+    if schema_type == "io_power_linkage":
+        sectors = payload.get("sectors", [])
+        if not isinstance(sectors, list) or len(sectors) < 10:
+            errors.append(f"[结构错误] {path.name} 投入产出衔接矩阵 sectors 数量不足。")
+    elif schema_type == "provincial_sector_benchmarks":
+        regions = payload.get("regions", [])
+        if not isinstance(regions, list) or len(regions) < 5:
+            errors.append(f"[结构错误] {path.name} 分省对标统计库 regions 数量不足。")
+    else:
+        errors.append(f"[未知 schemaType] {path.name} schemaType='{schema_type}' 未在公开资料准入白名单中注册。")
 
 
 def main() -> int:
@@ -108,7 +139,7 @@ def main() -> int:
         for err in errors:
             print(err, file=sys.stderr)
         return 1
-    print(f"data/ingest/ 校验通过（共核验 {checked} 个标准模板/资料文件，含 README.md 防呆红线）。")
+    print(f"data/ingest/ 校验通过（共核验 {checked} 个公开标准模板与整编资料文件，含 README.md 防呆红线）。")
     return 0
 
 

@@ -2,12 +2,12 @@
 
 Implements the three-segment seamless series without API keys:
 1. Historical finalized segment (<= T-6): Open-Meteo Historical Archive API (ERA5-Land / ERA5 reanalysis).
-2. Recent assimilated observation segment (T-5 .. T-1): Open-Meteo Forecast API (past_days=7).
+2. Recent assimilated observation segment (T-5 .. T-1): Open-Meteo Forecast API (past_days=8).
 3. 14-day operational forecast segment (T .. T+13): Open-Meteo Forecast API (forecast_days=14).
 
 Outputs:
-- data/weather/latest.json: Station metadata, 2021-present monthly CDD/HDD/temp/precipitation anomalies,
-  recent 60-day daily observations + 14-day ahead forecast with explicit tier tags.
+- data/weather/latest.json: Station metadata, 2017-present monthly CDD/HDD/temp/precipitation anomalies,
+  recent 45-day daily observations + 14-day ahead forecast with explicit tier tags.
 - data/weather/monthly-degree-days.csv: UTF-8-BOM researcher-ready monthly table across all 14 stations.
 """
 from __future__ import annotations
@@ -16,10 +16,10 @@ import argparse
 import csv
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -58,16 +58,23 @@ STATIONS = [
 ]
 
 
-def http_get_json(url: str, retries: int = 4) -> dict:
+def http_get_json(url: str, retries: int = 6) -> dict:
     for attempt in range(retries):
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=35) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < retries - 1:
+                time.sleep(6.0 * (attempt + 1))
+                continue
+            if attempt == retries - 1:
+                raise
+            time.sleep(2.0 * (attempt + 1))
         except Exception:
             if attempt == retries - 1:
                 raise
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(2.0 * (attempt + 1))
     return {}
 
 
@@ -104,6 +111,25 @@ def parse_daily_block(payload: dict) -> dict[str, dict]:
     return out
 
 
+def fetch_archive_span(st: dict, span_start: str, span_end: str) -> dict[str, dict]:
+    if span_start > span_end:
+        return {}
+    time.sleep(0.8)
+    params = urllib.parse.urlencode({
+        "latitude": st["lat"],
+        "longitude": st["lon"],
+        "start_date": span_start,
+        "end_date": span_end,
+        "daily": DAILY_VARS,
+        "timezone": "Asia/Shanghai",
+    })
+    arch_data = http_get_json(f"https://archive-api.open-meteo.com/v1/archive?{params}")
+    parsed = parse_daily_block(arch_data)
+    for vals in parsed.values():
+        vals["tier"] = "era5_final"
+    return parsed
+
+
 def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict[str, dict], date]:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file = CACHE_DIR / f"{st['id']}.json"
@@ -116,33 +142,23 @@ def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict
 
     era5_cutoff = cst_today - timedelta(days=6)
     start_date_str = f"{start_year}-01-01"
+
     if cached_days:
-        # Incremental refresh: re-pull only last 25 days up to era5_cutoff so finalized ERA5 overwrites interim values
+        earliest_cached = min(cached_days.keys())
+        if start_date_str < earliest_cached:
+            backfill_end = (date.fromisoformat(earliest_cached) - timedelta(days=1)).isoformat()
+            cached_days.update(fetch_archive_span(st, start_date_str, backfill_end))
         latest_cached = max(cached_days.keys())
-        inc_start = max(date.fromisoformat(start_date_str), min(date.fromisoformat(latest_cached), era5_cutoff) - timedelta(days=20))
-        arch_start = inc_start.isoformat()
+        if latest_cached < era5_cutoff.isoformat():
+            inc_start = max(date.fromisoformat(start_date_str), date.fromisoformat(latest_cached) - timedelta(days=10))
+            cached_days.update(fetch_archive_span(st, inc_start.isoformat(), era5_cutoff.isoformat()))
     else:
-        arch_start = start_date_str
+        cached_days.update(fetch_archive_span(st, start_date_str, era5_cutoff.isoformat()))
 
-    if arch_start <= era5_cutoff.isoformat():
-        params = urllib.parse.urlencode({
-            "latitude": st["lat"],
-            "longitude": st["lon"],
-            "start_date": arch_start,
-            "end_date": era5_cutoff.isoformat(),
-            "daily": DAILY_VARS,
-            "timezone": "Asia/Shanghai",
-        })
-        arch_data = http_get_json(f"https://archive-api.open-meteo.com/v1/archive?{params}")
-        for d_key, vals in parse_daily_block(arch_data).items():
-            vals["tier"] = "era5_final"
-            cached_days[d_key] = vals
-
-    # Save finalized archive cache
-    final_only = {k: v for k, v in sorted(cached_days.items()) if k <= era5_cutoff.isoformat()}
+    final_only = {k: v for k, v in sorted(cached_days.items()) if start_date_str <= k <= era5_cutoff.isoformat()}
     cache_file.write_text(json.dumps(final_only, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # Fetch recent 7 days + 14-day operational forecast
+    time.sleep(0.25)
     fc_params = urllib.parse.urlencode({
         "latitude": st["lat"],
         "longitude": st["lon"],
@@ -154,7 +170,6 @@ def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict
     fc_data = http_get_json(f"https://api.open-meteo.com/v1/forecast?{fc_params}")
     fc_days = parse_daily_block(fc_data)
 
-    # Determine actual "today" from forecast response (past_days=8 -> index 8 is today in Asia/Shanghai)
     fc_dates = sorted(fc_days.keys())
     inferred_today = cst_today
     if len(fc_dates) >= 9:
@@ -172,20 +187,18 @@ def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict
 
 
 def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) -> tuple[dict, list[list]]:
-    # Group observed days (< ref_today or full completed months) into monthly aggregates
     by_ym: dict[str, list[tuple[str, dict]]] = defaultdict(list)
     for d_key, rec in days.items():
         if rec["tier"] == "forecast_14d":
             continue
         by_ym[d_key[:7]].append((d_key, rec))
 
-    # Baseline 2021-2025 monthly climatology for temperature & precipitation anomaly
     clim_temp: dict[str, list[float]] = defaultdict(list)
     clim_prec: dict[str, list[float]] = defaultdict(list)
     for ym, entries in by_ym.items():
         yr = int(ym[:4])
         mm = ym[5:7]
-        if 2021 <= yr <= 2025 and len(entries) >= 25:
+        if 2018 <= yr <= 2025 and len(entries) >= 25:
             clim_temp[mm].append(sum(x[1]["tMean"] for x in entries) / len(entries))
             clim_prec[mm].append(sum(x[1]["precipMm"] for x in entries))
 
@@ -208,7 +221,6 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
         base_t = sum(clim_temp[mm]) / len(clim_temp[mm]) if clim_temp[mm] else t_avg
         base_p = sum(clim_prec[mm]) / len(clim_prec[mm]) if clim_prec[mm] else precip
         t_anom = round(t_avg - base_t, 2)
-        # Scale partial current month precipitation pro-rata by days elapsed for fair anomaly estimate
         days_in_ref = 30.0
         scaled_p = precip * (days_in_ref / n_days) if n_days < 25 else precip
         p_anom_pct = round(((scaled_p - base_p) / base_p) * 100.0, 1) if base_p > 5.0 else 0.0
@@ -233,7 +245,6 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
             t_avg, t_anom, t_max, t_min, cdd24, cdd26, hdd18, precip, p_anom_pct, solar_avg if solar_avg is not None else "",
         ])
 
-    # Extract recent 45 days observation + next 14 days forecast window for daily trajectory chart
     window_start = (ref_today - timedelta(days=45)).isoformat()
     recent_daily = []
     fc_cdd26 = 0.0
@@ -289,7 +300,7 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync Open-Meteo reanalysis + forecast weather and degree days.")
-    parser.add_argument("--start-year", type=int, default=2021)
+    parser.add_argument("--start-year", type=int, default=2017)
     args = parser.parse_args()
 
     cst_now = datetime.now(timezone(timedelta(hours=8)))
@@ -298,12 +309,10 @@ def main() -> int:
 
     results_by_id: dict[str, dict[str, dict]] = {}
     inferred_todays: list[date] = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        futs = {pool.submit(fetch_station, st, args.start_year, cst_today): st for st in STATIONS}
-        for fut in as_completed(futs):
-            sid, merged_days, inf_today = fut.result()
-            results_by_id[sid] = merged_days
-            inferred_todays.append(inf_today)
+    for st in STATIONS:
+        sid, merged_days, inf_today = fetch_station(st, args.start_year, cst_today)
+        results_by_id[sid] = merged_days
+        inferred_todays.append(inf_today)
 
     ref_today = sorted(inferred_todays)[len(inferred_todays) // 2] if inferred_todays else cst_today
     stations_out = []
@@ -312,6 +321,10 @@ def main() -> int:
         st_obj, c_rows = build_station_analytics(st, results_by_id[st["id"]], ref_today)
         stations_out.append(st_obj)
         all_csv_rows.extend(c_rows)
+
+    # Keep latest.json compact: trim station monthly inside latest.json to 2020+ while monthly-degree-days.csv holds full 2017+
+    for st_obj in stations_out:
+        st_obj["monthly"] = [m for m in st_obj["monthly"] if m["ym"] >= "2020-01"]
 
     payload = {
         "schemaVersion": 1,
@@ -324,7 +337,7 @@ def main() -> int:
                 "recent_obs": "T-5日至昨日：数值天气预报零时次同化实况（无缝填补ERA5滞后空窗期，5日后自动覆盖为定版）",
                 "forecast_14d": "今日至未来14天：逐日气象预报值（仅用于迎峰度夏/度冬保供压力预判，不计入历史统计实绩）",
             },
-            "degreeDays": "日均温 T_mean 采暖度日 HDD18 = max(0, 18 - T_mean)；降温度日提供 CDD24 = max(0, T_mean - 24) 与 CDD26 = max(0, T_mean - 26) 双基准；流域降水距平以 2021—2025 同月均值为常年基线。",
+            "degreeDays": "日均温 T_mean 采暖度日 HDD18 = max(0, 18 - T_mean)；降温度日提供 CDD24 = max(0, T_mean - 24) 与 CDD26 = max(0, T_mean - 26) 双基准；流域降水距平以 2018—2025 同月均值为常年基线。",
         },
         "stationCount": len(stations_out),
         "stations": stations_out,
@@ -345,7 +358,7 @@ def main() -> int:
         ])
         writer.writerows(all_csv_rows)
 
-    print(f"Synced {len(stations_out)} weather & basin stations through {ref_today} (+14d forecast). Monthly rows: {len(all_csv_rows)}")
+    print(f"Synced {len(stations_out)} weather & basin stations (2017–{ref_today} + 14d forecast). Monthly rows: {len(all_csv_rows)}")
     return 0
 
 

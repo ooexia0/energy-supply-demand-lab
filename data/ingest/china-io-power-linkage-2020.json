@@ -1,0 +1,268 @@
+{
+  "schemaType": "io_power_linkage",
+  "schemaVersion": 1,
+  "title": "中国国民经济16归并部门非竞争型投入产出电力直接与完全消耗拉动系数矩阵",
+  "publishYear": 2023,
+  "statisticalBasis": "依据国家统计局公开发布《中国投入产出表（2020年）》（153部门/42部门价值型表，剔除进口中间品影响折算国内非竞争型列昂惕夫逆矩阵）并结合中电联2024—2025分行业单位产值电耗校准。长期拉动按完全消耗系数核算，短期冲击按边际产能利用率弹性折算。",
+  "sourceName": "国家统计局国民经济核算司《中国投入产出表（2020年）》公开数据及中电联行业用电统计汇编",
+  "sourceUrl": "https://data.stats.gov.cn/",
+  "unitDirect": "千瓦时/万元总产出",
+  "unitTotal": "千瓦时/万元最终需求（出口/投资/消费）",
+  "sectors": [
+    {
+      "sectorId": "IND-PRI-AGRI",
+      "gbCode": "A (01-05)",
+      "name": "农林牧渔业",
+      "macroSector": "第一产业",
+      "directKwhPerWanYuan": 115.0,
+      "totalKwhPerWanYuan": 348.0,
+      "shortRunMarginalRatio": 0.72,
+      "upstreamDrivers": {
+        "化学原料及化肥": 36.0,
+        "电力热力水自耗": 24.0,
+        "非金属与农机金属": 19.0,
+        "其他上游": 21.0
+      },
+      "note": "直接用电以农田排灌、畜禽温控养殖与农产品初加工为主，间接拉动化肥农药与农机上游用电。"
+    },
+    {
+      "sectorId": "IND-MINING",
+      "gbCode": "B (06-12)",
+      "name": "采矿业（煤炭、油气、金属与非金属矿）",
+      "macroSector": "第二产业",
+      "directKwhPerWanYuan": 495.0,
+      "totalKwhPerWanYuan": 960.0,
+      "shortRunMarginalRatio": 0.68,
+      "upstreamDrivers": {
+        "黑色金属与支护钢材": 31.0,
+        "通用采掘机械": 22.0,
+        "电力热力输配": 26.0,
+        "化工民爆及其他": 21.0
+      },
+      "note": "井下通风排水与提升系统固定基荷较高，短期边际用电弹性显著低于长期平均电耗。"
+    },
+    {
+      "sectorId": "IND-MFG-FOOD-TEX",
+      "gbCode": "C (13-24)",
+      "name": "食品、纺织服装、造纸及轻工制造",
+      "macroSector": "第二产业",
+      "directKwhPerWanYuan": 235.0,
+      "totalKwhPerWanYuan": 645.0,
+      "shortRunMarginalRatio": 0.84,
+      "upstreamDrivers": {
+        "化学纤维与基础化工": 38.0,
+        "农林原料与包装造纸": 25.0,
+        "电力热力蒸汽": 20.0,
+        "其他上游": 17.0
+      },
+      "note": "纺织化纤与造纸用电连续性强，外需订单变动在1—2个月内快速传导至用电量。"
+    },
+    {
+      "sectorId": "IND-MFG-PETRO",
+      "gbCode": "C25",
+      "name": "石油、煤炭及其他燃料加工业",
+      "macroSector": "第二产业（四大高载能关联）",
+      "directKwhPerWanYuan": 310.0,
+      "totalKwhPerWanYuan": 820.0,
+      "shortRunMarginalRatio": 0.65,
+      "upstreamDrivers": {
+        "采矿与油气开采": 44.0,
+        "化学催化剂与助剂": 21.0,
+        "电力热力供应": 22.0,
+        "其他上游": 13.0
+      },
+      "note": "炼化一体化装置连续运行特征突出，检修周期对月度用电波动影响大于短期价格波动。"
+    },
+    {
+      "sectorId": "IND-MFG-CHEM",
+      "gbCode": "C26-C29",
+      "name": "化学原料和化学制品、医药及橡塑制品业",
+      "macroSector": "第二产业（高载能原材料）",
+      "directKwhPerWanYuan": 640.0,
+      "totalKwhPerWanYuan": 1490.0,
+      "shortRunMarginalRatio": 0.78,
+      "upstreamDrivers": {
+        "基础化工内部循环": 42.0,
+        "采矿与石化原料": 24.0,
+        "电力热力蒸汽": 21.0,
+        "其他上游": 13.0
+      },
+      "note": "氯碱、电石、合成氨、黄磷及有机硅等子行业电耗极高，系跨行业产业链间接电耗的核心节点。"
+    },
+    {
+      "sectorId": "IND-MFG-NONMETAL",
+      "gbCode": "C30",
+      "name": "非金属矿物制品业（水泥、平板玻璃、陶瓷、光伏玻璃）",
+      "macroSector": "第二产业（四大高载能）",
+      "directKwhPerWanYuan": 780.0,
+      "totalKwhPerWanYuan": 1540.0,
+      "shortRunMarginalRatio": 0.82,
+      "upstreamDrivers": {
+        "非金属矿采选与熟料": 35.0,
+        "煤炭与石化燃料": 24.0,
+        "化工纯碱（玻璃上游）": 23.0,
+        "其他上游": 18.0
+      },
+      "note": "传统水泥受基建地产影响显著，而光伏压延玻璃与电子玻纤构成结构性新增量。"
+    },
+    {
+      "sectorId": "IND-MFG-FERROUS",
+      "gbCode": "C31",
+      "name": "黑色金属冶炼和压延加工业（钢铁、铁合金）",
+      "macroSector": "第二产业（四大高载能）",
+      "directKwhPerWanYuan": 860.0,
+      "totalKwhPerWanYuan": 1820.0,
+      "shortRunMarginalRatio": 0.85,
+      "upstreamDrivers": {
+        "铁矿采选与焦化": 39.0,
+        "黑色金属内部压延": 33.0,
+        "电力热力氧氮气": 18.0,
+        "其他上游": 10.0
+      },
+      "note": "短流程电弧炉炼钢（吨钢电耗约380—450 kWh）与铁合金对电价和废钢供给高度敏感，具备较强错峰调节潜力。"
+    },
+    {
+      "sectorId": "IND-MFG-NONFERROUS",
+      "gbCode": "C32",
+      "name": "有色金属冶炼和压延加工业（电解铝、铜铅锌、工业硅/多晶硅）",
+      "macroSector": "第二产业（四大高载能）",
+      "directKwhPerWanYuan": 1460.0,
+      "totalKwhPerWanYuan": 2680.0,
+      "shortRunMarginalRatio": 0.9,
+      "upstreamDrivers": {
+        "有色冶炼内部精炼与阳极": 48.0,
+        "有色矿采选与氧化铝": 24.0,
+        "化工氟化盐与电力输配": 19.0,
+        "其他上游": 9.0
+      },
+      "note": "电解铝（吨铝直流+交流综合电耗约13,500 kWh）与多晶硅/工业硅单位增加值电耗居全行业首位，深刻主导滇、桂、黔、蒙等省区电量弹性。"
+    },
+    {
+      "sectorId": "IND-MFG-METAL-EQUIP",
+      "gbCode": "C33-C35",
+      "name": "金属制品、通用设备及专用设备制造业",
+      "macroSector": "第二产业（装备制造）",
+      "directKwhPerWanYuan": 195.0,
+      "totalKwhPerWanYuan": 1085.0,
+      "shortRunMarginalRatio": 0.8,
+      "upstreamDrivers": {
+        "黑色金属钢铁材料": 46.0,
+        "有色金属材料": 26.0,
+        "基础化工与橡塑": 14.0,
+        "其他上游": 14.0
+      },
+      "note": "本行业直接组装加工电耗适中，但通过钢材、铝铜型材对上游高载能冶炼产生逾4倍的间接用电拉动。"
+    },
+    {
+      "sectorId": "IND-MFG-AUTO-TRANS",
+      "gbCode": "C36-C37",
+      "name": "汽车制造业及铁路、船舶、航空航天运输设备",
+      "macroSector": "第二产业（高技术及装备制造）",
+      "directKwhPerWanYuan": 155.0,
+      "totalKwhPerWanYuan": 1040.0,
+      "shortRunMarginalRatio": 0.82,
+      "upstreamDrivers": {
+        "钢铁板材与特种钢": 34.0,
+        "轻量化铝镁铜有色金属": 29.0,
+        "动力电池电气机械与橡塑": 25.0,
+        "其他上游": 12.0
+      },
+      "note": "新能源汽车一体化压铸与涂装车间直接电耗高于传统燃油车组装，并强力拉动上游锂电材料与铝材用电。"
+    },
+    {
+      "sectorId": "IND-MFG-ELEC-MACH",
+      "gbCode": "C38",
+      "name": "电气机械和器材制造业（光伏组件、锂电池、风电及输变电设备）",
+      "macroSector": "第二产业（高技术及装备制造）",
+      "directKwhPerWanYuan": 240.0,
+      "totalKwhPerWanYuan": 1290.0,
+      "shortRunMarginalRatio": 0.86,
+      "upstreamDrivers": {
+        "有色金属（铜铝锂硅）": 44.0,
+        "化学材料（正负极/电解液/EVA）": 27.0,
+        "钢铁与光伏玻璃": 19.0,
+        "其他上游": 10.0
+      },
+      "note": "“新三样”核心制造部门：锂电极片涂布干燥与晶硅拉棒切片环节直接电耗显著高于传统机电行业，且强力拉动上游有色与化工用电。"
+    },
+    {
+      "sectorId": "IND-MFG-ICT-ELEC",
+      "gbCode": "C39",
+      "name": "计算机、通信和其他电子设备制造业（芯片半导体、显示面板、服务器终端）",
+      "macroSector": "第二产业（高技术制造）",
+      "directKwhPerWanYuan": 168.0,
+      "totalKwhPerWanYuan": 760.0,
+      "shortRunMarginalRatio": 0.74,
+      "upstreamDrivers": {
+        "电子特气与高纯化工": 28.0,
+        "有色铜箔与稀贵金属": 31.0,
+        "特种玻璃与硅片": 23.0,
+        "其他上游": 18.0
+      },
+      "note": "广东、江苏第一大支柱制造业；晶圆厂与面板厂洁净室恒温恒湿系统全年24h高负荷运行，固定基荷占比高。"
+    },
+    {
+      "sectorId": "IND-UTIL-POWER",
+      "gbCode": "D (44-46)",
+      "name": "电力、热力、燃气及水生产和供应业（含厂用电与线损抽蓄损耗）",
+      "macroSector": "第二产业",
+      "directKwhPerWanYuan": 1320.0,
+      "totalKwhPerWanYuan": 1790.0,
+      "shortRunMarginalRatio": 0.88,
+      "upstreamDrivers": {
+        "电力热力系统自耗与线损": 68.0,
+        "煤炭油气采选": 19.0,
+        "水处理药剂与设备": 13.0
+      },
+      "note": "统计口径含发电厂厂用电、电网输配线损、抽水蓄能抽发转换差额及自来水/污水处理厂电耗。"
+    },
+    {
+      "sectorId": "IND-CONST",
+      "gbCode": "E (47-50)",
+      "name": "建筑业（房屋建筑与基础设施工程）",
+      "macroSector": "第二产业（建筑业）",
+      "directKwhPerWanYuan": 68.0,
+      "totalKwhPerWanYuan": 1160.0,
+      "shortRunMarginalRatio": 0.85,
+      "upstreamDrivers": {
+        "非金属建材（水泥玻璃）": 43.0,
+        "黑色金属（螺纹钢/型钢）": 37.0,
+        "有色铝型材与电缆": 11.0,
+        "工程机械及其他": 9.0
+      },
+      "note": "施工现场直接用电占比极小（约6%），但每亿元建筑投资对上游水泥、钢铁、铝型材的完全间接拉动高达百万千瓦时量级。"
+    },
+    {
+      "sectorId": "IND-TERT-TRANS",
+      "gbCode": "G (53-60)",
+      "name": "交通运输、仓储和邮政业（电气化铁路、城市轨交、港口岸电与充换电）",
+      "macroSector": "第三产业",
+      "directKwhPerWanYuan": 190.0,
+      "totalKwhPerWanYuan": 510.0,
+      "shortRunMarginalRatio": 0.8,
+      "upstreamDrivers": {
+        "成品油炼化与能源供应": 38.0,
+        "运输装备维护": 26.0,
+        "仓储冷链与信息服务": 20.0,
+        "其他上游": 16.0
+      },
+      "note": "随着营运重卡、公交出租及私家车公共充换电服务业高速扩张，直接电力投入系数较2020基准表持续抬升。"
+    },
+    {
+      "sectorId": "IND-TERT-ICT-SERV",
+      "gbCode": "I-R (63-90)",
+      "name": "信息传输软件（含算力数据中心）、商业零售住宿餐饮及公共服务业",
+      "macroSector": "第三产业",
+      "directKwhPerWanYuan": 142.0,
+      "totalKwhPerWanYuan": 375.0,
+      "shortRunMarginalRatio": 0.76,
+      "upstreamDrivers": {
+        "商业楼宇与机房电力供应": 41.0,
+        "电子通信硬件折旧备件": 24.0,
+        "食品轻工与冷链物流": 21.0,
+        "其他上游": 14.0
+      },
+      "note": "整体三产单位增加值电耗较低，但其中“互联网数据服务与算力中心”细分门类直接电耗可达800—1,400 kWh/万元。"
+    }
+  ]
+}

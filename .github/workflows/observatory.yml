@@ -77,11 +77,12 @@ jobs:
           else
             python3 scripts/refresh_public_datasets.py --only "$SECTION"
           fi
-      - name: Check public research datasets and Step-1 guardrails
+      - name: Check public research datasets and Step-1/Step-2 guardrails
         run: |
           python3 scripts/validate_public_research.py
           python3 scripts/validate_ingest.py
           python3 scripts/validate_ontology.py
+          python3 scripts/validate_step2.py
       - name: Save refreshed observations
         run: |
           git add -- data/ assets/public-data/

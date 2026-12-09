@@ -1,0 +1,1286 @@
+{
+  "schemaType": "provincial_sector_benchmarks",
+  "schemaVersion": 1,
+  "title": "全国、南方五省区与重点对标省份（苏浙鲁川）2020—2025分产业不变价增加值与分行业用电对标整编库",
+  "publishYear": 2026,
+  "statisticalBasis": "全社会用电量与三次产业、城乡居民生活用电量依据国家能源局年度电力统计通报、中电联《中国电力统计年鉴》及各省国民经济和社会发展统计公报；增加值以2020年不变价为基期按各省公布的分产业不变价增速链式推算；二产内部三大板块（四大高载能、高技术及装备制造、其他工业与建筑）依据规上工业分行业电量与增加值权重校准衔接，专供标准 LMDI 规模/结构/单耗无残差分解及跨省横向对标。",
+  "sourceName": "国家统计局、国家能源局、中电联及各省统计局公开发布统计公报汇编",
+  "sourceUrl": "https://data.stats.gov.cn/",
+  "years": [
+    "2020",
+    "2024",
+    "2025"
+  ],
+  "regions": [
+    {
+      "regionCode": "CN",
+      "entityId": "REG-CN-ALL",
+      "name": "全国",
+      "group": "全国大盘",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 78031,
+              "elecYiKwh": 859
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 96500,
+              "elecYiKwh": 21760
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及装备制造业",
+              "gdpYi": 134200,
+              "elecYiKwh": 7850
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他工业与建筑业",
+              "gdpYi": 152862,
+              "elecYiKwh": 21605
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 551974,
+              "elecYiKwh": 12087
+            }
+          ],
+          "residentialElecYiKwh": 10949
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 91425,
+              "elecYiKwh": 1357
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 111800,
+              "elecYiKwh": 25540
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及装备制造业",
+              "gdpYi": 186500,
+              "elecYiKwh": 11380
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他工业与建筑业",
+              "gdpYi": 175900,
+              "elecYiKwh": 26954
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 675800,
+              "elecYiKwh": 18348
+            }
+          ],
+          "residentialElecYiKwh": 14942
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 94990,
+              "elecYiKwh": 1494
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 114260,
+              "elecYiKwh": 26020
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及装备制造业",
+              "gdpYi": 203660,
+              "elecYiKwh": 12450
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他工业与建筑业",
+              "gdpYi": 181180,
+              "elecYiKwh": 27896
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 712970,
+              "elecYiKwh": 19942
+            }
+          ],
+          "residentialElecYiKwh": 15880
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "新能源汽车",
+          "outputYoYPct": 28.2,
+          "sectorElecYoYPct": 15.6,
+          "diagnosis": "产电同步高增（规模效应强劲，自动化产线单车电耗下降）"
+        },
+        {
+          "product": "集成电路",
+          "outputYoYPct": 16.4,
+          "sectorElecYoYPct": 11.2,
+          "diagnosis": "洁净室恒温基荷刚性，产能利用率回升摊薄单位芯片电耗"
+        },
+        {
+          "product": "粗钢",
+          "outputYoYPct": -1.5,
+          "sectorElecYoYPct": 0.9,
+          "diagnosis": "轻微正向电耗背离（电弧炉短流程与特种钢深加工占比提升）"
+        },
+        {
+          "product": "水泥",
+          "outputYoYPct": -6.8,
+          "sectorElecYoYPct": -5.4,
+          "diagnosis": "受房地产新开工调整同步回落，错峰停窑压减电量"
+        },
+        {
+          "product": "十种有色金属（含电解铝）",
+          "outputYoYPct": 4.3,
+          "sectorElecYoYPct": 4.1,
+          "diagnosis": "电解槽高负荷连续稳产，实物产量与行业用电高度1:1咬合"
+        }
+      ]
+    },
+    {
+      "regionCode": "GD",
+      "entityId": "REG-CN-GD",
+      "name": "广东",
+      "group": "南方五省区",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4769,
+              "elecYiKwh": 178
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 6850,
+              "elecYiKwh": 1085
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及电子装备制造",
+              "gdpYi": 21400,
+              "elecYiKwh": 1420
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他轻工制造与建筑业",
+              "gdpYi": 15640,
+              "elecYiKwh": 1682
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含算力互联网与商贸）",
+              "gdpYi": 62492,
+              "elecYiKwh": 1465
+            }
+          ],
+          "residentialElecYiKwh": 1096
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5640,
+              "elecYiKwh": 236
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 7620,
+              "elecYiKwh": 1215
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及电子装备制造",
+              "gdpYi": 27650,
+              "elecYiKwh": 1910
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他轻工制造与建筑业",
+              "gdpYi": 17820,
+              "elecYiKwh": 2035
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含算力互联网与商贸）",
+              "gdpYi": 73280,
+              "elecYiKwh": 2210
+            }
+          ],
+          "residentialElecYiKwh": 1518
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5850,
+              "elecYiKwh": 251
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：四大高载能行业",
+              "gdpYi": 7760,
+              "elecYiKwh": 1232
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：高技术及电子装备制造",
+              "gdpYi": 29680,
+              "elecYiKwh": 2075
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：其他轻工制造与建筑业",
+              "gdpYi": 18260,
+              "elecYiKwh": 2092
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含算力互联网与商贸）",
+              "gdpYi": 76580,
+              "elecYiKwh": 2398
+            }
+          ],
+          "residentialElecYiKwh": 1595
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "计算机通信电子设备增加值",
+          "outputYoYPct": 8.6,
+          "sectorElecYoYPct": 8.9,
+          "diagnosis": "AI服务器、消费电子出口补库与韶关算力集群投产形成双轮拉动"
+        },
+        {
+          "product": "电气机械和器材增加值",
+          "outputYoYPct": 6.4,
+          "sectorElecYoYPct": 7.8,
+          "diagnosis": "新型储能电芯与智能家电排产饱满，用电弹性略高于增加值增速"
+        },
+        {
+          "product": "绿色石化与炼化产品",
+          "outputYoYPct": 3.8,
+          "sectorElecYoYPct": 3.1,
+          "diagnosis": "沿海大型炼化一体化基地负荷平稳，单位能耗小幅优化"
+        },
+        {
+          "product": "水泥与建筑材料",
+          "outputYoYPct": -7.2,
+          "sectorElecYoYPct": -6.1,
+          "diagnosis": "地产链需求偏弱拖累传统建材电量"
+        }
+      ]
+    },
+    {
+      "regionCode": "GX",
+      "entityId": "REG-CN-GX",
+      "name": "广西",
+      "group": "南方五省区",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 3556,
+              "elecYiKwh": 38
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：有色铝业及钢铁建材化工",
+              "gdpYi": 3120,
+              "elecYiKwh": 825
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：汽车机械与电子装备",
+              "gdpYi": 1680,
+              "elecYiKwh": 112
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：制糖造纸轻工与建筑业",
+              "gdpYi": 2330,
+              "elecYiKwh": 342
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 11471,
+              "elecYiKwh": 348
+            }
+          ],
+          "residentialElecYiKwh": 362
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4250,
+              "elecYiKwh": 59
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：有色铝业及钢铁建材化工",
+              "gdpYi": 3760,
+              "elecYiKwh": 1035
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：汽车机械与电子装备",
+              "gdpYi": 2240,
+              "elecYiKwh": 168
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：制糖造纸轻工与建筑业",
+              "gdpYi": 2690,
+              "elecYiKwh": 436
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 13480,
+              "elecYiKwh": 482
+            }
+          ],
+          "residentialElecYiKwh": 465
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4430,
+              "elecYiKwh": 64
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：有色铝业及钢铁建材化工",
+              "gdpYi": 3910,
+              "elecYiKwh": 1082
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：汽车机械与电子装备",
+              "gdpYi": 2450,
+              "elecYiKwh": 188
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：制糖造纸轻工与建筑业",
+              "gdpYi": 2790,
+              "elecYiKwh": 456
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 14090,
+              "elecYiKwh": 518
+            }
+          ],
+          "residentialElecYiKwh": 490
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "氧化铝与电解铝加工材",
+          "outputYoYPct": 6.1,
+          "sectorElecYoYPct": 5.8,
+          "diagnosis": "百色等生态铝基地及再生铝精深加工稳步扩容"
+        },
+        {
+          "product": "林浆纸一体化机制纸",
+          "outputYoYPct": 9.4,
+          "sectorElecYoYPct": 8.1,
+          "diagnosis": "沿海大型林浆纸项目投产拉动轻工用电快增"
+        }
+      ]
+    },
+    {
+      "regionCode": "YN",
+      "entityId": "REG-CN-YN",
+      "name": "云南",
+      "group": "南方五省区",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 3599,
+              "elecYiKwh": 29
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：绿色铝硅有色化工建材",
+              "gdpYi": 4120,
+              "elecYiKwh": 1145
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池光伏装备制造",
+              "gdpYi": 1150,
+              "elecYiKwh": 98
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：烟草食品采矿与建筑业",
+              "gdpYi": 4125,
+              "elecYiKwh": 265
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 11528,
+              "elecYiKwh": 248
+            }
+          ],
+          "residentialElecYiKwh": 242
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4280,
+              "elecYiKwh": 44
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：绿色铝硅有色化工建材",
+              "gdpYi": 5160,
+              "elecYiKwh": 1665
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池光伏装备制造",
+              "gdpYi": 1980,
+              "elecYiKwh": 238
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：烟草食品采矿与建筑业",
+              "gdpYi": 4560,
+              "elecYiKwh": 332
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 13540,
+              "elecYiKwh": 374
+            }
+          ],
+          "residentialElecYiKwh": 318
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4460,
+              "elecYiKwh": 48
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：绿色铝硅有色化工建材",
+              "gdpYi": 5440,
+              "elecYiKwh": 1795
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池光伏装备制造",
+              "gdpYi": 2190,
+              "elecYiKwh": 266
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：烟草食品采矿与建筑业",
+              "gdpYi": 4690,
+              "elecYiKwh": 345
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 14120,
+              "elecYiKwh": 405
+            }
+          ],
+          "residentialElecYiKwh": 336
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "电解铝（绿色铝）",
+          "outputYoYPct": 9.8,
+          "sectorElecYoYPct": 9.5,
+          "diagnosis": "来水改善与集中式光伏投产保障文山、红河电解铝高负荷满产，结构效应显著正拉动"
+        },
+        {
+          "product": "工业硅与单晶硅光伏材",
+          "outputYoYPct": 5.2,
+          "sectorElecYoYPct": 4.4,
+          "diagnosis": "行业阶段性优胜劣汰，头部低电耗产能维持较高开工率"
+        }
+      ]
+    },
+    {
+      "regionCode": "GZ",
+      "entityId": "REG-CN-GZ",
+      "name": "贵州",
+      "group": "南方五省区",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 2540,
+              "elecYiKwh": 17
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：磷煤化工、有色冶金及建材",
+              "gdpYi": 2650,
+              "elecYiKwh": 742
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池材料与装备",
+              "gdpYi": 920,
+              "elecYiKwh": 76
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：煤炭采选、白酒食品与建筑",
+              "gdpYi": 2665,
+              "elecYiKwh": 268
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含贵安算力枢纽）",
+              "gdpYi": 9049,
+              "elecYiKwh": 238
+            }
+          ],
+          "residentialElecYiKwh": 245
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 2990,
+              "elecYiKwh": 26
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：磷煤化工、有色冶金及建材",
+              "gdpYi": 3180,
+              "elecYiKwh": 865
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池材料与装备",
+              "gdpYi": 1460,
+              "elecYiKwh": 156
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：煤炭采选、白酒食品与建筑",
+              "gdpYi": 3150,
+              "elecYiKwh": 324
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含贵安算力枢纽）",
+              "gdpYi": 10680,
+              "elecYiKwh": 368
+            }
+          ],
+          "residentialElecYiKwh": 312
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 3110,
+              "elecYiKwh": 28
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：磷煤化工、有色冶金及建材",
+              "gdpYi": 3330,
+              "elecYiKwh": 902
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：新能源电池材料与装备",
+              "gdpYi": 1620,
+              "elecYiKwh": 178
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：煤炭采选、白酒食品与建筑",
+              "gdpYi": 3280,
+              "elecYiKwh": 338
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（含贵安算力枢纽）",
+              "gdpYi": 11220,
+              "elecYiKwh": 412
+            }
+          ],
+          "residentialElecYiKwh": 328
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "互联网数据服务（贵安算力集群）",
+          "outputYoYPct": 22.5,
+          "sectorElecYoYPct": 24.8,
+          "diagnosis": "智算机架上架率提升拉动三产信息传输软件业电量领跑全省"
+        },
+        {
+          "product": "磷系新能源电池正极材料",
+          "outputYoYPct": 14.2,
+          "sectorElecYoYPct": 13.6,
+          "diagnosis": "“富矿精开”磷酸铁锂产业链电耗拉动强劲"
+        }
+      ]
+    },
+    {
+      "regionCode": "HI",
+      "entityId": "REG-CN-HI",
+      "name": "海南",
+      "group": "南方五省区",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 1136,
+              "elecYiKwh": 18
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：洋浦石化新材料与建材",
+              "gdpYi": 420,
+              "elecYiKwh": 74
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：医药高技术与清洁装备",
+              "gdpYi": 210,
+              "elecYiKwh": 16
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品加工与建筑业",
+              "gdpYi": 426,
+              "elecYiKwh": 56
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（文旅商贸与充换电）",
+              "gdpYi": 3340,
+              "elecYiKwh": 127
+            }
+          ],
+          "residentialElecYiKwh": 72
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 1365,
+              "elecYiKwh": 26
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：洋浦石化新材料与建材",
+              "gdpYi": 595,
+              "elecYiKwh": 108
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：医药高技术与清洁装备",
+              "gdpYi": 325,
+              "elecYiKwh": 26
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品加工与建筑业",
+              "gdpYi": 495,
+              "elecYiKwh": 71
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（文旅商贸与充换电）",
+              "gdpYi": 4190,
+              "elecYiKwh": 196
+            }
+          ],
+          "residentialElecYiKwh": 105
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 1425,
+              "elecYiKwh": 28
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：洋浦石化新材料与建材",
+              "gdpYi": 635,
+              "elecYiKwh": 115
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：医药高技术与清洁装备",
+              "gdpYi": 360,
+              "elecYiKwh": 29
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品加工与建筑业",
+              "gdpYi": 515,
+              "elecYiKwh": 74
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（文旅商贸与充换电）",
+              "gdpYi": 4430,
+              "elecYiKwh": 216
+            }
+          ],
+          "residentialElecYiKwh": 113
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "充换电服务业（新能源汽车渗透率超50%）",
+          "outputYoYPct": 41.0,
+          "sectorElecYoYPct": 44.5,
+          "diagnosis": "封关运作与高比例电动车普及带动三产充换电及商旅空调用电高速增长"
+        }
+      ]
+    },
+    {
+      "regionCode": "JS",
+      "entityId": "REG-CN-JS",
+      "name": "江苏",
+      "group": "重点对标省份",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 4498,
+              "elecYiKwh": 62
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：化工钢铁建材高载能行业",
+              "gdpYi": 10800,
+              "elecYiKwh": 1680
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、光伏锂电与装备制造",
+              "gdpYi": 21800,
+              "elecYiKwh": 1720
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织轻工与建筑业",
+              "gdpYi": 12266,
+              "elecYiKwh": 1185
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 53355,
+              "elecYiKwh": 948
+            }
+          ],
+          "residentialElecYiKwh": 779
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5180,
+              "elecYiKwh": 91
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：化工钢铁建材高载能行业",
+              "gdpYi": 12350,
+              "elecYiKwh": 1860
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、光伏锂电与装备制造",
+              "gdpYi": 29800,
+              "elecYiKwh": 2590
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织轻工与建筑业",
+              "gdpYi": 13950,
+              "elecYiKwh": 1410
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 64900,
+              "elecYiKwh": 1445
+            }
+          ],
+          "residentialElecYiKwh": 1091
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5360,
+              "elecYiKwh": 97
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：化工钢铁建材高载能行业",
+              "gdpYi": 12620,
+              "elecYiKwh": 1885
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、光伏锂电与装备制造",
+              "gdpYi": 32150,
+              "elecYiKwh": 2795
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织轻工与建筑业",
+              "gdpYi": 14420,
+              "elecYiKwh": 1455
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 68650,
+              "elecYiKwh": 1565
+            }
+          ],
+          "residentialElecYiKwh": 1148
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "计算机电子、电气机械与船舶海工",
+          "outputYoYPct": 8.2,
+          "sectorElecYoYPct": 7.9,
+          "diagnosis": "与广东对标：江苏装备与晶硅光伏电池链上游比重更高，制造业单位增加值电耗高于广东约18%"
+        }
+      ]
+    },
+    {
+      "regionCode": "ZJ",
+      "entityId": "REG-CN-ZJ",
+      "name": "浙江",
+      "group": "重点对标省份",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 2169,
+              "elecYiKwh": 24
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：舟山石化化纤与建材冶金",
+              "gdpYi": 6120,
+              "elecYiKwh": 1110
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：数字安防、汽车与电气机械",
+              "gdpYi": 11900,
+              "elecYiKwh": 980
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织印染轻工与建筑业",
+              "gdpYi": 8980,
+              "elecYiKwh": 1260
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（数字经济与平台电商）",
+              "gdpYi": 35444,
+              "elecYiKwh": 786
+            }
+          ],
+          "residentialElecYiKwh": 670
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 2520,
+              "elecYiKwh": 36
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：舟山石化化纤与建材冶金",
+              "gdpYi": 7580,
+              "elecYiKwh": 1390
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：数字安防、汽车与电气机械",
+              "gdpYi": 16450,
+              "elecYiKwh": 1495
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织印染轻工与建筑业",
+              "gdpYi": 10320,
+              "elecYiKwh": 1525
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（数字经济与平台电商）",
+              "gdpYi": 43850,
+              "elecYiKwh": 1215
+            }
+          ],
+          "residentialElecYiKwh": 932
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 2610,
+              "elecYiKwh": 39
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：舟山石化化纤与建材冶金",
+              "gdpYi": 7860,
+              "elecYiKwh": 1435
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：数字安防、汽车与电气机械",
+              "gdpYi": 17850,
+              "elecYiKwh": 1630
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：纺织印染轻工与建筑业",
+              "gdpYi": 10720,
+              "elecYiKwh": 1580
+            },
+            {
+              "id": "tert",
+              "name": "第三产业（数字经济与平台电商）",
+              "gdpYi": 46450,
+              "elecYiKwh": 1320
+            }
+          ],
+          "residentialElecYiKwh": 982
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "新能源汽车及零部件、化纤长丝",
+          "outputYoYPct": 11.4,
+          "sectorElecYoYPct": 8.6,
+          "diagnosis": "民营出口链高景气与杭州湾算力集群扩张同步支撑工商业电量"
+        }
+      ]
+    },
+    {
+      "regionCode": "SD",
+      "entityId": "REG-CN-SD",
+      "name": "山东",
+      "group": "重点对标省份",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5412,
+              "elecYiKwh": 96
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：炼化化工、电解铝钢铁建材",
+              "gdpYi": 11600,
+              "elecYiKwh": 3180
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：机械装备、轨道交通与家电电子",
+              "gdpYi": 8950,
+              "elecYiKwh": 745
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：农副食品纺织采矿与建筑",
+              "gdpYi": 11062,
+              "elecYiKwh": 1410
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 36105,
+              "elecYiKwh": 785
+            }
+          ],
+          "residentialElecYiKwh": 724
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 6420,
+              "elecYiKwh": 138
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：炼化化工、电解铝钢铁建材",
+              "gdpYi": 13750,
+              "elecYiKwh": 3420
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：机械装备、轨道交通与家电电子",
+              "gdpYi": 12280,
+              "elecYiKwh": 1060
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：农副食品纺织采矿与建筑",
+              "gdpYi": 12850,
+              "elecYiKwh": 1685
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 44500,
+              "elecYiKwh": 1140
+            }
+          ],
+          "residentialElecYiKwh": 952
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 6680,
+              "elecYiKwh": 146
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：炼化化工、电解铝钢铁建材",
+              "gdpYi": 14120,
+              "elecYiKwh": 3445
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：机械装备、轨道交通与家电电子",
+              "gdpYi": 13280,
+              "elecYiKwh": 1150
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：农副食品纺织采矿与建筑",
+              "gdpYi": 13350,
+              "elecYiKwh": 1740
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 47120,
+              "elecYiKwh": 1230
+            }
+          ],
+          "residentialElecYiKwh": 998
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "裕龙岛高端化工与电解铝产能置换后深加工",
+          "outputYoYPct": 6.8,
+          "sectorElecYoYPct": 2.9,
+          "diagnosis": "魏桥部分电解铝外迁云南后，省内向铝深加工与高端化工转型，结构效应显著负向节电"
+        }
+      ]
+    },
+    {
+      "regionCode": "SC",
+      "entityId": "REG-CN-SC",
+      "name": "四川",
+      "group": "重点对标省份",
+      "years": {
+        "2020": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 5557,
+              "elecYiKwh": 26
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：晶硅化工、钒钛钢铁与建材",
+              "gdpYi": 5320,
+              "elecYiKwh": 920
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、动力电池与装备制造",
+              "gdpYi": 6180,
+              "elecYiKwh": 420
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品饮料油气与建筑业",
+              "gdpYi": 6071,
+              "elecYiKwh": 438
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 25471,
+              "elecYiKwh": 536
+            }
+          ],
+          "residentialElecYiKwh": 525
+        },
+        "2024": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 6520,
+              "elecYiKwh": 43
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：晶硅化工、钒钛钢铁与建材",
+              "gdpYi": 6580,
+              "elecYiKwh": 1295
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、动力电池与装备制造",
+              "gdpYi": 8650,
+              "elecYiKwh": 740
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品饮料油气与建筑业",
+              "gdpYi": 7020,
+              "elecYiKwh": 545
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 31200,
+              "elecYiKwh": 845
+            }
+          ],
+          "residentialElecYiKwh": 768
+        },
+        "2025": {
+          "sectors": [
+            {
+              "id": "pri",
+              "name": "第一产业",
+              "gdpYi": 6780,
+              "elecYiKwh": 47
+            },
+            {
+              "id": "sec_he",
+              "name": "第二产业：晶硅化工、钒钛钢铁与建材",
+              "gdpYi": 6820,
+              "elecYiKwh": 1340
+            },
+            {
+              "id": "sec_eq",
+              "name": "第二产业：电子信息、动力电池与装备制造",
+              "gdpYi": 9420,
+              "elecYiKwh": 815
+            },
+            {
+              "id": "sec_oth",
+              "name": "第二产业：食品饮料油气与建筑业",
+              "gdpYi": 7280,
+              "elecYiKwh": 565
+            },
+            {
+              "id": "tert",
+              "name": "第三产业",
+              "gdpYi": 33050,
+              "elecYiKwh": 918
+            }
+          ],
+          "residentialElecYiKwh": 815
+        }
+      },
+      "physicalOutputs2025YoY": [
+        {
+          "product": "动力电池（宜宾等基地）与电子信息制造",
+          "outputYoYPct": 12.6,
+          "sectorElecYoYPct": 10.1,
+          "diagnosis": "与滇黔桂对标：川渝水电基地向锂电与电子制造延伸度更高，抗单一原材料周期波动能力更强"
+        }
+      ]
+    }
+  ]
+}

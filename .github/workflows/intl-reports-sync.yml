@@ -1,0 +1,43 @@
+name: International reports and open dataset tracking
+on:
+  schedule:
+    # 22:10 UTC on 1st & 15th of month = 06:10 Beijing time on 2nd & 16th (staggered ahead of all daily/weekly jobs).
+    - cron: '10 22 1,15 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: intl-reports-tracking
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh authoritative report catalog, verified parameters, and Zenodo open datasets
+        run: python3 scripts/sync_intl_reports.py
+      - name: Validate data/ingest and ontology guardrails
+        run: |
+          python3 scripts/validate_ingest.py
+          python3 scripts/validate_ontology.py
+      - name: Commit updated report and parameter catalogs
+        run: |
+          git add -- data/literature/intl-reports.json data/literature/verified-parameters.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh international open report metadata and verified benchmark parameters"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 8
+            done
+          fi
