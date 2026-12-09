@@ -180,68 +180,68 @@
   ],
   "openDatasetsZenodo": [
     {
-      "id": "ZENODO-25014458",
-      "title": "Code, processed data and figure notebooks for \"Solar-Cycle and Storm-History Dependence of NRLMSIS 2.1 Density Errors and the Limits of Correcting Them by Resid",
+      "id": "ZENODO-25018757",
+      "title": "Replication data and R code for \"Agri-Food Export Growth in a Small Open Economy: Evidence from the Republic of Moldova, 2001–2024\"",
       "published": "2026-12-09",
-      "creators": "Panpiboon, Patapong, Yeeram, Thana",
+      "creators": "Stratan, Alexandru, Lopotenco, Viorica, Mkrtchyan, Tatul",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25014458"
+      "url": "https://doi.org/10.5281/zenodo.25018757"
     },
     {
-      "id": "ZENODO-25015216",
-      "title": "ADAPTIVE TASKS FOR ORGANIZING STUDENTS' INDEPENDENT LEARNING: A PEDAGOGICAL MODEL",
+      "id": "ZENODO-24998854",
+      "title": "Dataset and Replication Code for: Quasi-Fiscal Gatekeeping, Cash-Flow Wedges, and Synthetic-Collateral Financialization in Digital Marketplaces",
       "published": "2026-12-09",
-      "creators": "Shukhratjon Turayev, Maftuna Avazxonova",
+      "creators": "Author, Anonymous",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25015216"
+      "url": "https://doi.org/10.5281/zenodo.24998854"
     },
     {
-      "id": "ZENODO-25014191",
-      "title": "Probabilistic analysis of a scale-sensitive 2D truss modelled with the space-fractional finite element method",
+      "id": "ZENODO-25017402",
+      "title": "Pre-Hour Extreme Low-Price Warning in Day-Ahead Electricity Markets: A Price-History-Free Approach",
       "published": "2026-12-09",
-      "creators": "Stempin, Paulina, Sumelka, Wojciech, Kaminski, Marcin",
+      "creators": "Büyüklü, Yücel Yaşar",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25014191"
+      "url": "https://doi.org/10.5281/zenodo.25017402"
     },
     {
-      "id": "ZENODO-25014994",
-      "title": "UCT-CPCM Database of Sigma-Profiles",
+      "id": "ZENODO-25014367",
+      "title": "Materials for the article \"AeroCrossFormer: Reconstructing hourly aerosol extinction profiles from geostationary satellite observations",
       "published": "2026-12-09",
-      "creators": "Klajmon, Martin",
+      "creators": "Wei, Jing",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25014994"
+      "url": "https://doi.org/10.5281/zenodo.25014367"
     },
     {
-      "id": "ZENODO-25014354",
-      "title": "When does switching powertrain pay off? A prospective life cycle assessment of road transport options under three decarbonisation policy pathways",
+      "id": "ZENODO-25015820",
+      "title": "VCF file containing the SNPs obtained by running freebayes jointly on the bam files for 107 Leishmania samples",
       "published": "2026-12-09",
-      "creators": "Paulu, Aleš",
+      "creators": "Li, Blaise",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25014354"
+      "url": "https://doi.org/10.5281/zenodo.25015820"
     },
     {
-      "id": "ZENODO-25013076",
-      "title": "Rising humidity nonlinearly amplifies urban building cooling electricity use under climate change",
+      "id": "ZENODO-25016757",
+      "title": "Dataset and trained models for \"From Sparse Strain Measurements to Load and Fracture-Susceptibility Maps: A Multi-Range Deep Learning Approach\"",
       "published": "2026-12-09",
-      "creators": "Ma, Zhongji, Liu, Qinqin, Zhou, Yuyu",
+      "creators": "Cruz-Alonso, Ángel, Terroba, Félix, Cuesta-Infante, Alfredo",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25013076"
+      "url": "https://doi.org/10.5281/zenodo.25016757"
     },
     {
-      "id": "ZENODO-25013202",
-      "title": "The effect of NBPT urea on greenhouse gas emissions of irrigated rice on a Haplic Gleysol in Goias, Brazil (Rice_Palmital_GHG)",
+      "id": "ZENODO-25015651",
+      "title": "Reproduction package for: SLA-Aware Scheduling and Demand-Charge Control in Intelligent Computing Centres: Evidence on One Parameterised Plant with CPU-Actuator",
       "published": "2026-12-09",
-      "creators": "Ananias Soler da Silva, Mellissa, Serpa Mascarenhas, Yoná, Correchel, Vladia",
+      "creators": "Wang, Xianran",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.48432/UKAX28"
+      "url": "https://doi.org/10.5281/zenodo.25015651"
     },
     {
-      "id": "ZENODO-25013472",
-      "title": "Halls River FRP bridge model: B0 verification and evidence tables.",
+      "id": "ZENODO-25016678",
+      "title": "Data and code for: From national storage targets to network sites: soft-linking OSeMOSYS and IRENA FlexTool for isolated power systems",
       "published": "2026-12-09",
-      "creators": "Ezzat, Aws",
+      "creators": "Fylaktos, Nestor, Karmellos, Marios, Taliotis, Constantinos",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25013472"
+      "url": "https://doi.org/10.5281/zenodo.25016678"
     }
   ]
 }
