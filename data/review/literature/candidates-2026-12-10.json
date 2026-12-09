@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-10T01:34:44+08:00",
+  "candidateCount": 1,
+  "items": [
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129361",
+      "title": "Safe reinforcement learning for demand response in variable refrigerant flow air-conditioning systems",
+      "authors": [
+        "Yu Junyi",
+        "Zheng Wanfu",
+        "Chen Yuan",
+        "Zhang Jie"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-02",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129361",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129361",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T21:57:58+08:00",
+  "updatedAt": "2026-12-10T01:34:44+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 51,
+  "paperCount": 52,
   "oaCount": 29,
   "papers": [
     {
@@ -352,6 +352,34 @@
       "year": 2026,
       "doi": "10.1038/s41560-026-02165-9",
       "url": "https://doi.org/10.1038/s41560-026-02165-9",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129361",
+      "title": "Safe reinforcement learning for demand response in variable refrigerant flow air-conditioning systems",
+      "authors": [
+        "Yu Junyi",
+        "Zheng Wanfu",
+        "Chen Yuan",
+        "Zhang Jie"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-02",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129361",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129361",
       "oaUrl": "",
       "isOpenAccess": false,
       "channel": "Crossref核心期刊目录",
