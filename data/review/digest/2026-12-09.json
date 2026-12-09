@@ -1,0 +1,819 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-09",
+ "status": "pending",
+ "generatedAt": "2026-12-09T15:54:21+08:00",
+ "model": "deepseek-flash",
+ "usage": {
+  "prompt_tokens": 15463,
+  "completion_tokens": 1950,
+  "total_tokens": 17413,
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 14567
+ },
+ "process": "大模型初选起草，核对原文后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 修改措辞，删除无关或重复条目",
+  "核对完成后将 status 改为 approved，再运行 python scripts/publish_digest.py"
+ ],
+ "items": [
+  {
+   "title": "广东2027年度中长期交易均价483.07元/兆瓦时，同比涨29.8%",
+   "summary": "据广东电力交易中心数据，截至12月6日，广东2027年年度中长期交易累计成交20.23亿千瓦时，加权均价483.07元/兆瓦时，较2026年年度均价372.14元/兆瓦时提高110.93元/兆瓦时。其中双边协商成交7.26亿千瓦时、均价486.78元/兆瓦时，集中交易成交7.88亿千瓦时、均价479.45元/兆瓦时，集中交易量已超2026年全年挂牌与集中竞争交易量总和。年度固定价区间调整为下浮30%至上浮20%。",
+   "topics": [
+    "电力市场",
+    "电力供需"
+   ],
+   "region": "南方区域",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "核对20.23亿千瓦时、483.07元/兆瓦时、110.93元/兆瓦时及涨幅29.8%是否均出自广东电力交易中心原文；固定价区间0.317—0.544元/千瓦时的表述需回原文确认。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "广东2027年首批年度电力交易均价483.07元/兆瓦时 较上年提高110.93元",
+     "publisher": "中国煤炭资源网",
+     "date": "2026-12-09 11:11",
+     "url": "https://www.sxcoal.com/news/detail/2130500678626930689",
+     "feed": "电力市场"
+    }
+   ]
+  },
+  {
+   "title": "三部门修订印发《售电公司管理办法》，强化履约保障与按日监测",
+   "summary": "国家发展改革委、国家能源局、市场监管总局联合修订印发《售电公司管理办法》，自2026年11月30日起执行，原2021年版同时废止。办法要求售电公司直接与零售用户签订合同，履约保障额度最低200万元并与代理电量规模挂钩，交易机构按日监测保障剩余额度、按月披露批零价差较高和较低名单，并完善保底售电机制。截至2026年9月底，全国注册并实际参与交易的售电公司3743家，1至9月代理零售交易电量约3.17万亿千瓦时。",
+   "topics": [
+    "电力市场",
+    "政策"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "3743家、3.17万亿千瓦时、200万元最低履约保障额度需回国家能源局原文核对；办法落款执行日期与发布日期关系需确认。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "三部门联合印发《售电公司管理办法》 推动电力零售市场规范有序、便捷高效发展",
+     "publisher": "观点网",
+     "date": "2026-12-09 13:57",
+     "url": "https://www.guandian.cn/article/20261209/639671.html",
+     "feed": "官方发布"
+    },
+    {
+     "title": "退市不“脱管”！新版《售电公司管理办法》：确保售电公司退市后代理用户用电不受影响、电价基本稳定",
+     "publisher": "每日经济新闻",
+     "date": "2026-12-09 13:48",
+     "url": "https://www.nbd.com.cn/articles/2026-12-09/4673531.html",
+     "feed": "电力市场"
+    },
+    {
+     "title": "【新华解读】三部门出台新规推动售电公司告别“拼价差”",
+     "publisher": "中国金融信息网",
+     "date": "2026-12-09 11:21",
+     "url": "https://m.cnfin.com/yw-lb//zixun/20261209/4506589_1.html",
+     "feed": "官方发布"
+    },
+    {
+     "title": "国家发展改革委、国家能源局、市场监管总局联合印发《售电公司管理办法》_国内经济_财经",
+     "publisher": "证券之星",
+     "date": "2026-12-09 11:05",
+     "url": "https://wap.stockstar.com/detail/IG2026120900015416",
+     "feed": "官方发布"
+    },
+    {
+     "title": "国家发展改革委等修订印发《售电公司管理办法》",
+     "publisher": "证券之星",
+     "date": "2026-12-09 10:13",
+     "url": "http://stock.stockstar.com/IG2026120900012466.shtml",
+     "feed": "官方发布"
+    }
+   ]
+  },
+  {
+   "title": "广东电力交易中心发布2027年度零售合同签订风险提示",
+   "summary": "12月8日，广东电力交易中心发布2027年度零售合同签订风险提示，提醒工商业用户审慎选择售电主体、警惕“保证低价”“一口价”等宣传，并明确零售平台线上签订的合同是交易中心结算的唯一凭证，未在平台登记的合同不受市场规则保障。1至9月广东共有511家售电公司、11.94万家电力用户参与零售市场。此前11月27日该中心已对线下“桌下交易”作出限制。",
+   "topics": [
+    "电力市场",
+    "南方区域"
+   ],
+   "region": "南方区域",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "511家、11.94万家为1至9月数据，需核对统计口径是否为广东全省零售市场；风险提示发布日期12月8日需回原文确认。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "事关十万工商业电力用户，广东电力市场发布风险提示",
+     "publisher": "第一财经",
+     "date": "2026-12-09 10:49",
+     "url": "https://m.yicai.com/news/103474369.html",
+     "feed": "电力市场"
+    }
+   ]
+  },
+  {
+   "title": "霍尔木兹海峡LNG船遇袭，欧洲气价一度上涨5.3%",
+   "summary": "卡塔尔天然气运输公司旗下LNG船“乌姆斯拉尔号”12月7日晚在霍尔木兹海峡遇袭起火，卡塔尔称其为“敌对行为”；此前数小时另有一艘超大型原油运输船在同一水道遇袭。欧洲天然气基准期货价格一度上涨5.3%，前一交易日曾跌至两个月低点。欧洲正值供暖季，天然气库存处于季节性低点且消耗速度为十年最快。联合海事信息中心已上调阿曼湾威胁等级。",
+   "topics": [
+    "天然气",
+    "霍尔木兹海峡",
+    "国际"
+   ],
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "high",
+   "reviewNote": "5.3%涨幅为彭博报道的盘中数据，需核对统计时点；欧洲库存“十年最快消耗”表述需回原文确认口径。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "“霍峡”船只遇袭推高欧洲气价-欧时大参–欧时网",
+     "publisher": "欧洲时报",
+     "date": "2026-12-09 11:37",
+     "url": "https://www.oushinet.com/static/content/international/guojinews/2026-12-08/1580110913025257472.html",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "卡塔尔称其天然气运输船在霍尔木兹海峡遇袭是“敌对行为”",
+     "publisher": "美国之音",
+     "date": "2026-12-09 03:57",
+     "url": "https://www.voachinese.com/a/qatar-says-hormuz-attack-on-its-gas-tanker-a-hostile-act-20261208/8232582.html",
+     "feed": "中东局势与油气"
+    }
+   ]
+  },
+  {
+   "title": "EIA预计2026年美国用电量同比增2.3%，数据中心为主要推力",
+   "summary": "美国能源信息署12月8日《短期能源展望》预计，美国电力消费量由2025年的4.216万亿千瓦时增至2026年的4.311万亿千瓦时、2027年的4.368万亿千瓦时，连续两年创历史新高，主因是人工智能数据中心建设及电气化。燃煤发电占比由2025年17%降至2026年16%、2027年15%，可再生能源占比由约24%升至25%和28%。发电用天然气消费量由2025年358亿立方英尺/日升至2026年375亿立方英尺/日。",
+   "topics": [
+    "电力供需",
+    "新能源",
+    "国际"
+   ],
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "high",
+   "reviewNote": "2026年同比增速2.3%需由4.311与4.216万亿千瓦时核算确认；工业用电量原文出现“1.064亿千瓦时”疑为笔误，未采用该表述。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "EIA：2026年美国电力消费量预计同比增2.3% 2027年再创新高",
+     "publisher": "中国煤炭资源网",
+     "date": "2026-12-09 08:58",
+     "url": "https://www.sxcoal.com/news/detail/2130466990862200833",
+     "feed": "电力供需"
+    }
+   ]
+  },
+  {
+   "title": "广州天河棠下四端柔直背靠背工程换流阀进入安装，计划12月底两端带电",
+   "summary": "南方电网建设的220千伏广州天河棠下柔性直流背靠背工程为世界首个四端柔性直流背靠背工程，其IGCT换流阀近日通过型式试验并运抵现场进入安装阶段，换流器容量±120千伏/450兆瓦，为世界首个百千伏、百兆瓦级柔性直流IGCT换流阀，此前最高容量为±15千伏/60兆瓦。工程计划2026年12月底实现两端带电试运行，建成后用于缓解广州中心城区供电瓶颈。",
+   "topics": [
+    "电力供需",
+    "南方区域"
+   ],
+   "region": "南方区域",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "原文“220千伏广州天河棠下柔性直流工背靠背工程”疑有衍字；±120千伏/450兆瓦与“百千伏、百兆瓦级”表述需回原文核对；对供需平衡的量化影响材料未给出。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "世界首个新型“电力心脏”落地广州",
+     "publisher": "ThePaper.cn",
+     "date": "2026-12-09 14:38",
+     "url": "https://www.thepaper.cn/newsDetail_forward_34660274",
+     "feed": "南方区域"
+    }
+   ]
+  },
+  {
+   "title": "国家电网应对北方大范围雨雪降温，启动黄色预警保供",
+   "summary": "12月5日至8日北方多地出现大范围降雪降温，国家电网发布雨雪冰冻黄色预警，统筹所属单位滚动研判天气影响并启动应急响应。北京部署368支抢修队伍、83台套中低压发电车和1127辆抢修车；山东将重点线路监拍间隔缩短至15分钟以内；河南、蒙东、新疆加强覆冰监测和重要客户供电保障。材料未披露负荷或供电缺口数据。",
+   "topics": [
+    "电力供需",
+    "政策"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "368支、83台套、1127辆及15分钟为原文数字，需核对统计口径；缺少负荷、缺口等供需量化指标，摘要中已注明。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "【迎峰度冬 能源保供】国家电网全力做好灾害预防和供电保障",
+     "publisher": "国有资产监督管理委员会",
+     "date": "2026-12-09 10:00",
+     "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html",
+     "feed": "电力供需"
+    }
+   ]
+  },
+  {
+   "title": "河北电网侧独立储能容量电价征求意见：200元/千瓦·年、6小时封顶",
+   "summary": "河北省发改委就电网侧独立储能电价政策征求意见，落实114号文要求，容量电价基数为200元/千瓦·年，按满功率放电时长折算、6小时封顶，6小时以内每千瓦时对应补偿固定为33.3元，超出部分不再增加容量电费。文件明确6小时为暂定值，后续按电力市场运行情况调整；月内考核不合格两次、三次及以上分别扣减当月容量电费10%、50%、100%。",
+   "topics": [
+    "新能源",
+    "电力市场",
+    "政策"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "200元/千瓦·年、6小时、33.3元为征求意见稿测算值，非最终政策；扣减比例与取消资格条款需回原文逐条核对。",
+   "lengthWarning": true,
+   "sources": [
+    {
+     "title": "河北电网侧独立储能电价容量电价：200元/千瓦·年，6小时封顶",
+     "publisher": "碳索储能网",
+     "date": "2026-12-09 09:04",
+     "url": "https://mcn.solarbe.com/news/20261209/50040905.html",
+     "feed": "电力市场"
+    }
+   ]
+  }
+ ],
+ "skipped": "未收录南网科技系列中标与招标公告（c2—c6），属企业采购信息，与供需形势无关；西安城投天然气价格处罚（c7）为个案价格执法，供需指示意义有限；KKR竞购东京电力资产（c10）、岘港电力商业用电量（c18）、巴西停电（c36）与国内供需分析关联弱；原油价格类多条（c20、c23、c24、c26、c33—c35、c38—c41、c43—c45）事实重复且多为无正文摘录，仅保留霍尔木兹海峡相关条目；动力煤指数（c29）为单日行情，未形成趋势判断；云铝虚拟电厂（c21）、浙江AI+能源试点（c13）、南网储能抽蓄投资（c16）与供需关系间接，篇幅所限未列。",
+ "dataNotes": [
+  {
+   "text": "全球布伦特原油现货价（月度）2026-11为95.66美元/桶，比上期（2026-10）下降22.8%。",
+   "series": "intl-brent",
+   "source": "美国能源信息署（EIA）",
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M"
+  },
+  {
+   "text": "全球Henry Hub 天然气现货价（月度）2026-11为3.03美元/百万英热单位，比上期（2026-10）上升1.3%。",
+   "series": "intl-henry",
+   "source": "美国能源信息署（EIA）",
+   "url": "https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm"
+  },
+  {
+   "text": "全球澳大利亚动力煤基准价（月度）2026-11为146.4美元/吨，比上期（2026-10）下降3.9%。",
+   "series": "intl-coal-au",
+   "source": "世界银行《大宗商品价格数据》",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-11-30为1009.8元/吨，比上期（2026-11-20）下降1.0%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-11-30为6844.9元/吨，比上期（2026-11-20）下降5.7%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-11-30为6165元/吨，比上期（2026-11-20）下降12.8%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "全球南非理查兹湾动力煤价（月度）2026-11为100.8美元/吨，比上期（2026-10）上升0.8%。",
+   "series": "intl-coal-za",
+   "source": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "北美美国 WTI 原油现货价（月度）2026-11为86.9美元/桶，比上期（2026-10）下降11.1%。",
+   "series": "intl-wti",
+   "source": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "中东与亚太中东迪拜原油现货价（月度）2026-11为90.2美元/桶，比上期（2026-10）下降12.2%。",
+   "series": "intl-dubai",
+   "source": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "欧洲欧洲天然气基准价（TTF）（月度）2026-11为28.37美元/百万英热单位，比上期（2026-10）下降0.5%。",
+   "series": "intl-gas-eu",
+   "source": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "东亚日本 LNG 进口到岸均价（月度）2026-11为16.66美元/百万英热单位，比上期（2026-10）上升2.8%。",
+   "series": "intl-lng-jp",
+   "source": "世界银行大宗商品市场月度数据库（The Pink Sheet）",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-11-27为1065元/吨，比上期（2026-11-20）上升0.5%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  },
+  {
+   "text": "云南动力煤批发均价（周度）2026-11-29为770.6元/吨，比上期（2026-11-22）下降0.1%。",
+   "series": "yn-thermal-coal",
+   "source": "云南省商务厅",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/4/1796369410472.html"
+  }
+ ],
+ "feedWarnings": [],
+ "candidates": [
+  {
+   "title": "世界首个新型“电力心脏”落地广州",
+   "publisher": "ThePaper.cn",
+   "date": "2026-12-09 14:38",
+   "url": "https://www.thepaper.cn/newsDetail_forward_34660274",
+   "feed": "南方区域",
+   "snippet": "ThePaper.cn",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5odG56TnNuZFFsTnU0cDQyUG81UzNNREVSaXVvOS00Mm1hY0NHQldOV0dmUC1PM3lzb3hwUzZIM29HVkpmMUFrV2FBZ21tMEVDTm42V0k2YlEtTXBUSzJ5MQ?oc=5",
+   "text": "世界首个四端柔性直流背靠背工程——220千伏广州天河棠下柔性直流工背靠背工程采用的IGCT换流阀，近日通过型式试验并抵达工程现场，正式进入安装阶段。该换流器容量达±120千伏/450兆瓦，是世界首个百千伏、百兆瓦级柔性直流IGCT换流阀。与其配套的国产直流支撑电容器同步实现超千只规模化应用。工程计划于2026年12月底实现两端带电试运行，建成后将有效缓解广州中心城区供电瓶颈，助力粤港澳大湾区高质量发展。 220 千伏广州天河棠下柔直背靠背工程航拍图。（广州供电 供图） 从零到一：大容量换流阀锻造城市柔直“中国心” 220千伏广州天河棠下柔性直流背靠背工程是南方电网公司建设的世界首个四端柔性直流背靠背工程，为破解超大城市供电难题提供了创新示范。 超大城市核心区电网长期面临片区短路电流超标、功率互济不足、源荷分布不均、土地资源稀缺等难题。柔性直流换流阀如同电网中的“智能阀门”，让电能在交流与直流之间灵活转换调度；把这道“阀门”做得更大、更紧凑、更高效，正是破解城市电网瓶颈的关键。然而此前国内外柔性直流IGCT换流阀最高容量仅为±15千伏/60兆瓦，始终未能迈入百千伏、百兆瓦级门槛。 南方电网广东广州供电局的研制团队从器件选型到整体架构设计一路联合攻关，选用6.5千伏高电压等级的IGCT功率器件，经过百余次仿真迭代、数十轮样机试验，逐一攻克了超高功率密度阀段集成、兆瓦级工况下精准均压均流等关键难题，最终把换流器容量从60兆瓦提升到450兆瓦，整整翻了七倍多。这意味着：同样的电压等级下，每百千伏所需串联的设备数量比现有工程少了30%，结构更简单、成本更低。工程本身采用“嵌入式”设计，就像插插件一样直接嵌进现有电网，体量紧凑，正好适应城市负荷中心寸土寸金、用地紧张的现实条件。 南方电网广东广州局科研团队参与 IGCT 换流阀定型实验。（广州供电 供图） 该工程具有四个“更”的特点：供电更稳——某个片区一旦出现故障，工程能毫秒级完成片区负荷转移与功率互济，电网故障快速隔离、自愈恢复与应急保供能力显著提升；更省——大容量、高集成、低损耗、高安全的特点，可显著提升单站功率输送能力，降低",
+   "id": "c1"
+  },
+  {
+   "title": "南网科技中标：深能妈湾电力2027年度化学预防性试验项目（二次询价）",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:32",
+   "url": "https://m.sohu.com/a/1112399185_121319643?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "南方区域",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcjNKdEhWUXFuNE9HQ3FhVlhNcUw2R01jSDZTSm1QbVpyVTZla1k5X2hTMGJ0anhMUW1OOUpNUm1jLVBXbTBHbjF2T3dNRHRNZnZLRjlZY0xaWVQybUhuNk80Q0FBa1NKZjNTeGtpd3JqWjRmTHhlSlpiQ1VaeUtyNVlVTWc5aGxFT21nQw?oc=5",
+   "text": "南网科技中标：深能妈湾电力2027年度化学预防性试验项目（二次询价） 证券之星消息，根据天眼查APP-财产线索数据整理，根据深能妈湾电力12月7日发布的《深能妈湾电力2027年度化学预防性试验项目（二次询价）》内容显示，南方电网电力科技股份有限公司中标，详情如下： 标题：深能妈湾电力2027年度化学预防性试验项目（二次询价） 通过天眼查大数据分析，南方电网电力科技股份有限公司共对外投资了10家企业，参与招投标项目11026次；财产线索方面有商标信息165条，专利信息1443条，著作权信息194条；此外企业还拥有行政许可53个。 以上内容为证券之星据公开信息整理，不构成投资建议。",
+   "id": "c2"
+  },
+  {
+   "title": "南网科技招标结果：1.2kV柔性功率半导体器件定制化打样服务框架采购（二次采购） 成交公告",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:32",
+   "url": "https://m.sohu.com/a/1112399613_121319643?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "南方区域",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPU0RPRVRrVjUzYzFtYUFIT2cxUERxSEdOdnQ0aS15cW1kM2lhSVNQbGJhN2pabm9yNVdSc0htU3pIZFV3bjV5bXloRnFjcWlLMnBuNEJyWFBNbU0xdTBwX0xjQjlXeEtuWm10WkdCU0RSTDFCX000U1Z2aFd1MVozZ1hmYlYtN21QNEZ1aA?oc=5",
+   "text": "南网科技招标结果：1.2kV柔性功率半导体器件定制化打样服务框架采购（二次采购） 成交公告 证券之星消息，根据天眼查APP-财产线索数据整理，南方电网电力科技股份有限公司12月7日发布《1.2kV柔性功率半导体器件定制化打样服务框架采购（二次采购） 成交公告》，详情如下： 标题：1.2kV柔性功率半导体器件定制化打样服务框架采购（二次采购） 成交公告 通过天眼查大数据分析，南方电网电力科技股份有限公司共对外投资了10家企业，参与招投标项目11026次；财产线索方面有商标信息165条，专利信息1443条，著作权信息194条；此外企业还拥有行政许可53个。 以上内容为证券之星据公开信息整理，不构成投资建议。",
+   "id": "c3"
+  },
+  {
+   "title": "南网科技招标结果：智能控制平台软硬件采购成交公告",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:32",
+   "url": "https://m.sohu.com/a/1112399183_121319643?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "南方区域",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZmtkVlF5cHVqRHpZNjZUbUdnX3k0M1Y1X0RiR3Z1WGZpdFctdkRMNWlnVWd3Ym5qWUxtMmtOSU5UbU9ULU5uaHhWcnNkblBKZGdrT2ZzMGlpc2lYbnlvMS1TRktiTFlvMllNNnZtUHpVNVBwRFJYMXJqVlFJT1ZwOVh0NWo3cG5jQTFSWA?oc=5",
+   "text": "南网科技招标结果：智能控制平台软硬件采购成交公告 证券之星消息，根据天眼查APP-财产线索数据整理，南方电网电力科技股份有限公司12月7日发布《智能控制平台软硬件采购成交公告》，详情如下： 标题：智能控制平台软硬件采购成交公告 通过天眼查大数据分析，南方电网电力科技股份有限公司共对外投资了10家企业，参与招投标项目11026次；财产线索方面有商标信息165条，专利信息1443条，著作权信息194条；此外企业还拥有行政许可53个。 以上内容为证券之星据公开信息整理，不构成投资建议。",
+   "id": "c4"
+  },
+  {
+   "title": "南网科技招标结果：储能系统工程应用辅助服务框架采购中标公告",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:32",
+   "url": "https://m.sohu.com/a/1112399184_121319643?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "南方区域",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQN053MmtBTWh5QmFsRnN5cUkwRmZjaWh3T29vRzkwcmE4N0xXSVV4ZS1YN0hxRTJiX1JWdURIdkFSWjRJWXZyU3JMb0xJMm01cU5aamRqeElpc3lWbl9mRHNyclI4ZUV3TGxIRVh1dUtaemdYTzVSQlBVNFd3a3VacjBNTmZyUjJ5aXNFSA?oc=5",
+   "text": "南网科技招标结果：储能系统工程应用辅助服务框架采购中标公告 证券之星消息，根据天眼查APP-财产线索数据整理，南方电网电力科技股份有限公司12月7日发布《储能系统工程应用辅助服务框架采购中标公告》，详情如下： 标题：储能系统工程应用辅助服务框架采购中标公告 通过天眼查大数据分析，南方电网电力科技股份有限公司共对外投资了10家企业，参与招投标项目11026次；财产线索方面有商标信息165条，专利信息1443条，著作权信息194条；此外企业还拥有行政许可53个。 以上内容为证券之星据公开信息整理，不构成投资建议。",
+   "id": "c5"
+  },
+  {
+   "title": "南网科技中标：广东粤电博贺能源有限公司2027年3、4号机组A级检修(标段三：3、4号机组A修试验)-中标结果公告",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:32",
+   "url": "https://m.sohu.com/a/1112399419_121319643?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "南方区域",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaFF4WFZEa043bVFtWVlwLUptRTZmR0ZIN3BrYUo3MVY0emZLWXAwV2ZFa3JKRVN3M2lJMFZGLUlaanhKSlBSQThyMkl0b1JFUE5XbFpLclV4NVh1Tm81RzBrVnZzNVdfVWg4d0RDZ2sxOE9CTGZzbHVXX3JtSUNBS1JWVmpEZVlFUFdOeg?oc=5",
+   "text": "南网科技中标：广东粤电博贺能源有限公司2027年3、4号机组A级检修(标段三：3、4号机组A修试验)-中标结果公告 证券之星消息，根据天眼查APP-财产线索数据整理，根据广东粤电博贺能源有限公司12月7日发布的《广东粤电博贺能源有限公司2027年3、4号机组A级检修(标段三：3、4号机组A修试验)-中标结果公告》内容显示，南方电网电力科技股份有限公司中标，详情如下： 标题：广东粤电博贺能源有限公司2027年3、4号机组A级检修(标段三：3、4号机组A修试验)-中标结果公告 通过天眼查大数据分析，南方电网电力科技股份有限公司共对外投资了10家企业，参与招投标项目11026次；财产线索方面有商标信息165条，专利信息1443条，著作权信息194条；此外企业还拥有行政许可53个。 以上内容为证券之星据公开信息整理，不构成投资建议。",
+   "id": "c6"
+  },
+  {
+   "title": "西安城投天然气公司不执行政府指导价、政府定价，被罚款86852元",
+   "publisher": "Sohu",
+   "date": "2026-12-09 14:29",
+   "url": "https://m.sohu.com/a/1112396696_121218495?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "燃料价格",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQks0M1h4UHJLeURFdnUzcGJkMktGT0VNMVJEQ2dYakxMUU9hSWlIeUNsd3J0dHZtdUNDMzVXZjhhMVZQVTZnaTFPRFZ3TTBCVnZsaTJUemIycjR1M2s5dndveXdTcUhPMEZQajBJaHZWek9pU1duNXJ6RTQzNngzbVExeElsN0piQXZ1bw?oc=5",
+   "text": "西安城投天然气公司不执行政府指导价、政府定价，被罚款86852元 据信用中国网站消息，西安城投天然气有限公司因不执行政府指导价、政府定价，被西安市市场监督管理局处罚款 86852元，该主体被标注为守信激励对象。 行政处罚决定书《西市监处罚﹝2026﹞2392号》显示，2026年8月10日西安市市场监督管理局收到漳浒寨市场监管所情况说明，显示“漳浒寨市场监管所在配合价竞科调查昆明路建材市场转供电经营行为时，发现其上游供电企业西安城投天然气有限公司涉嫌价格违法。因西安城投天然气有限公司超出我所执法范围，无法有效开展西安城投天然气有限公司转供水、转供电违法线索查处，特将此情况报告局领导，建议请西安市市场监督管理局雁塔大队办理”。 根据该处罚决定书，2026年8月11日，执法人员到达位于西安市雁塔区昆明池路85号的西安城投天然气有限公司进行检查，在该单位财务室发现显示单价0.80元的电费收据以及单价6.8元的水费收据。据悉，现场未采取行政强制措施。 该行为违反了《中华人民共和国价格法》及《价格违法行为行政处罚规定（2010修订）》，西安市市场监督管理局决定给予罚款86852元的行政处罚。 另，西安城投天然气有限公司在信用中国网站上被标注为守信激励对象。据悉，守信激励对象是指信用良好、无不良记录且符合特定守信行为的个人或企业，可享受政策便利和优惠。",
+   "id": "c7"
+  },
+  {
+   "title": "三部门联合印发《售电公司管理办法》 推动电力零售市场规范有序、便捷高效发展",
+   "publisher": "观点网",
+   "date": "2026-12-09 13:57",
+   "url": "https://www.guandian.cn/article/20261209/639671.html",
+   "feed": "官方发布",
+   "snippet": "观点网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1nbFdsWC00RG5zWDVtT1I2Vlo3QlNzcVRPWHdIVjV4WDg2R2tGMkJFaXBvdjFqbWtJWHgtZVdUWHotVHpFUHdhUmU2SEE5VTFvbENNbkhRQ2dPX1ZtcjI2b21R?oc=5",
+   "text": "国家发展改革委、国家能源局、市场监管总局近日联合印发《售电公司管理办法》，要求售电公司直接与零售用户签订合同，并提高履约保障缴纳额度、建立按日监测机制。 观点网讯： 12月9日据国家能源局披露，为深入贯彻党中央、国务院关于加快构建全国统一电力市场体系的决策部署，落实《国务院办公厅关于完善全国统一电力市场体系的实施意见》有关要求，推动电力零售市场规范有序、便捷高效发展，近日，国家发展改革委、国家能源局、市场监管总局联合印发《售电公司管理办法》（以下简称《办法》）。 《办法》着力强化监督管理、防范市场风险、激发市场活力，推动电力零售市场高质量发展。一是强化管理职责。明确省级能源主管部门监督管理主体责任，以及发展改革、市场监管部门和国家能源局派出机构的监管职责，建立健全售电公司管理和电力零售市场协同监管机制。二是加强运营管理。规范市场交易和公平竞争，明确售电公司应当直接与零售用户签订合同，推动售电公司从“规模扩张”转向“专业提质”。三是强化风险管控。提高履约保障缴纳额度，建立按日监测履约保障剩余额度的预警机制，严格防控市场风险敞口。四是加强信用评价管理。探索建立评价结果与履约保障缴纳额度等相挂钩的激励惩戒机制。 国家发展改革委、国家能源局、市场监管总局将组织各省级能源、发展改革、市场监管部门及国家能源局派出机构对照《办法》各项要求做好组织实施，督促售电公司规范市场行为，切实抓好政策落实。 修订后的办法自2026年11月30日落款之日起执行，2021年印发的原《售电公司管理办法》（发改体改规〔2021〕1595号）同时废止。 观点 © 2001- guandian.cn, All Rights Reserved. 粤ICP备20003243号-1 | 网上110 粤公网安备 44010402001235号",
+   "id": "c8"
+  },
+  {
+   "title": "退市不“脱管”！新版《售电公司管理办法》：确保售电公司退市后代理用户用电不受影响、电价基本稳定",
+   "publisher": "每日经济新闻",
+   "date": "2026-12-09 13:48",
+   "url": "https://www.nbd.com.cn/articles/2026-12-09/4673531.html",
+   "feed": "电力市场",
+   "snippet": "每日经济新闻",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1uSTB4RElLWkVhVmhaVERNNEtPYlk3SzRnZG9mMDhUR2FDVE5kZ3NtOEZoNXBid2R6SFd3YVd5dG5YeUc2aGhrZnl4c2xaaDdVcS1aLWhORWR6WFpadUk2cFJxY3Q4dw?oc=5",
+   "text": "2026-12-09 13:48:26 12月9日，《每日经济新闻》记者（以下简称“每经记者”）获悉，国家发展改革委、国家能源局、市场监管总局近日联合修订印发《售电公司管理办法》（以下简称《办法》）。 每经记者从国家能源局进一步获悉，十年来，我国电力零售市场从无到有、由虚到实，售电公司在激发市场主体活力、降低中小用户入市门槛、平抑市场波动风险、促进新业态发展等方面发挥了积极作用。但与此同时，零售市场制度建设相对滞后，此前的《办法》于2021年11月印发实施，已于今年11月到期，随着零售市场内外部环境发生深刻变化，部分内容 已难以适应新形势要求，亟需加快修订。 针对近期广西、广东等地售电公司管理暴露的问题，新 版《办法》从 原本的9章46条改为7章50条，主要从强化管理职责、强化运营管理、强化风险管控、强化信用管理等方面进行了修订。 每经记者从国家能源局获悉，随着此次《办法》出台，具备专业交易、风控和综合能源服务能力的头部售电公司将成为主要受益方，一些靠信息差、价差、钻空子盈利的售电公司将加速出局。 广东晶正科技有限公司执行总裁许飞龙接受每经记者书面采访时解释：“如今售电公司负责的代理购电工作，就是把用户的用电需求翻译成批发市场的采购计划，把采购成本翻译成用户能签的零售价格，把用电偏差管住，把价格波动扛住。赚的是批零价差，实质是曲线管理、偏差管理和风险承担的管理费。” 许飞龙进一步指 出，当前售电公司代理购电的主流机制有四种，方向都是让价格风险在用户和售电公司之间分担。 第一是固定电价，早期最普遍。签年度固定价，合同期内不调。用户成本可预测，售电公司收入稳定。代价是价格上行时售电公司独扛倒挂，下行时用户拿不到降价红利。 第二是联动电价，近两年推广得快。合同价跟批发价挂钩，按公式调整，风险由双方分担。代价是用户成本不确定，需要用户有一定承受能力。 第三是套餐制，江苏、浙江推得多。售电公司出几档套餐，用户按风险偏好选，套餐里通常有基础价、浮动价和增值服务。能满足不同需求，也方便售电公司做风险分层。缺点是条款复杂，用户看不懂就只比总价。 第四是分时电价，配合现货用。按峰平谷分别",
+   "id": "c9"
+  },
+  {
+   "title": "据知情人士透露，在此次具有里程碑意义的、由外资支持的电力交易中，KKR和黑石集团正领跑东京电力资产的竞购战",
+   "publisher": "TradingView",
+   "date": "2026-12-09 11:50",
+   "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L4S47K09M:0/",
+   "feed": "电力市场",
+   "snippet": "TradingView",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE43dDhSSVZMZVE0aXBTUVo0V3AyNklPcEZhUmtLTHdITXZrVjZzeG0yWU1wdUtReDVlVUU4M1pCRWdIR2RvME84cXZJVF83aVJkY1lzMlg4bm9PUUpkUWJ0QkpJRmVPaDBRd25uUkl5M1hSdUNMcmd4Zg?oc=5",
+   "text": "",
+   "id": "c10"
+  },
+  {
+   "title": "“霍峡”船只遇袭推高欧洲气价-欧时大参–欧时网",
+   "publisher": "欧洲时报",
+   "date": "2026-12-09 11:37",
+   "url": "https://www.oushinet.com/static/content/international/guojinews/2026-12-08/1580110913025257472.html",
+   "feed": "中东局势与油气",
+   "snippet": "欧洲时报",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbFVGcnB3OGQxOVUwX1owSElzeGFBcjNkaGFncC1jOXdob2JiS3BBUjJmZmZhUmptR011UU5Dc2pOZjVPR0MzdmhYNzNQRktsQllEYUZoRUlBYTRRZHpxODA1YzYtSlZZTFRtX1l1WXAtRHhlUjViemx0eEVILUdCaDlXeE5EdWNCM2RyZ25UMFJXVl9XME5qUEctNUpCYVQ4?oc=5",
+   "text": "【欧洲时报讯】霍尔木兹海峡再度发生船舶遇袭事件，让市场更加担心中东天然气供应恢复情况会受到威胁，欧洲天然气价格随之上涨。 彭博12月8日报道，欧洲天然气基准期货价格一度上涨5.3%，而前一个交易日曾跌至两个月低点。 一艘卡塔尔液化天然气（LNG）运输船12月7日晚在霍尔木兹海峡遇袭后起火。事发前几小时，另有一艘超大型原油运输船也在该水道遇袭。 卡塔尔天然气运输公司（Qatar Gas Transport Company，Nakilat）证实，旗下LNG运输船“乌姆斯拉尔号”（Umm Slal）前一天驶经波斯湾时遭不明物体击中，没有船员受伤。目前，该公司正在评估船只受损程度以及可能造成的环境污染及影响。 日前，一艘油轮在霍尔木兹海峡水域遇袭起火冒出浓烟。新华社图 美国海军主导的联合海事信息中心（JMIC）表示，在伊朗接连发动袭击后，阿曼湾的船舶应做好遭遇更多袭击的准备。该中心已上调此地区的威胁等级。 欧洲正值供暖季，天然气库存处于季节性低点，且库存消耗速度创十年新高，因此特别容易遭受供应进一步中断的冲击。 近期美国LNG供应增加、亚洲买家抢货竞争趋缓，加上气象预报显示天气较温和，都让欧洲受惠，但全球供需一旦出现任何变化，都可能动摇市场脆弱的平衡。",
+   "id": "c11"
+  },
+  {
+   "title": "【新华解读】三部门出台新规推动售电公司告别“拼价差”",
+   "publisher": "中国金融信息网",
+   "date": "2026-12-09 11:21",
+   "url": "https://m.cnfin.com/yw-lb//zixun/20261209/4506589_1.html",
+   "feed": "官方发布",
+   "snippet": "中国金融信息网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aejd5N0Fvbk9fM183OXEzbnRxNU1iLTZwVC1iWTh6ZjBDVVZiWlVnSG5PeTNRcjNPZ3prZ1dQNS13bE8tdnhoMmlHRVBlQVlmTktvR29XTXFXQ1BPNjlja3JZeXJRb0k?oc=5",
+   "text": "新华财经北京12月9日电（记者安娜）记者12月9日从国家能源局获悉，国家发展改革委、国家能源局、市场监督管理总局近日修订印发了《售电公司管理办法》，向市场释放了“强监管、防风险、促规范”的鲜明信号，将有力推动售电行业功能由单一“拼价差”向“拼交易能力、拼服务水平”演进。 售电公司一头对接发电企业，一头服务电力用户，是电力零售市场的核心主体，也是全国统一电力市场的重要组成部分。 国家能源局提供的数据显示，截至2026年9月底，全国在交易中心注册并实际参与交易的售电公司有3743家；2026年1至9月，售电公司代理用户零售交易电量约3.17万亿千瓦时，占全国市场交易电量的一半以上。 “随着电力中长期和现货市场实现‘两个全覆盖’，交易品种更加丰富、规则日趋复杂、价格波动显著增强，零售市场在批发与零售价格衔接、经营主体专业能力培育、市场风险分层防控、用户权益制度保障等方面面临新的适应性挑战。”北京电力交易中心市场部主任张显告诉记者，目前国内售电公司商业模式相对单一，多数售电公司主要依靠购售价差维持经营，套餐同质化，竞争手段集中在价格层面。部分售电公司在合规运营、风险管理和差异化服务能力上仍有提升空间。 为进一步规范电力零售市场，助力售电行业高质量发展，此次出台的新办法立足三个转向提升监管效能——准入管理从“看资产、管准入”转向“看能力、管持续经营”；风险管控从“重事前准入、重事后追责”转向“全过程风险管控”；治理格局从部门分散管理转向协同共治，进一步压实省级能源主管部门监督管理主体责任，推动形成央地协同、部门联动的监管合力。 在防控市场风险方面，新办法增加了三项内容：一是售电公司代理电量规模与履约保障额度直接挂钩，履约保障额度最低200万元并动态计提，存在欠费的要求3个工作日内及时补缴；二是要求电力交易机构对履约保障额度“逐日盯市”，按日监测保障剩余额度，按月披露批零价差较高和较低的售电公司名单；三是完善保底售电机制，确保售电公司退市后代理用户用电不受影响、电价基本稳定，履约保函需“见索即付”、履约保险需“优先赔付”。 新办法还配套部署了三项措施促进公平竞争：一是对发售一体售电",
+   "id": "c12"
+  },
+  {
+   "title": "涉及海上风电！浙江10个“人工智能+”能源高价值场景入选国家能源局试点项目",
+   "publisher": "国际风电网",
+   "date": "2026-12-09 11:12",
+   "url": "https://wind.in-en.com/html/wind-2472541.shtml",
+   "feed": "官方发布",
+   "snippet": "国际风电网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PN0FvVGdXMjdRQkFhaFo2c3FlTWRxdldndG51YzhmXzlpSWRLTzBxQnBHQ0FEejVsWXJQTEw5azFFT01CYTZjbGpwbUdCWmxKSTdybFVmN19aQQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c13"
+  },
+  {
+   "title": "广东2027年首批年度电力交易均价483.07元/兆瓦时 较上年提高110.93元",
+   "publisher": "中国煤炭资源网",
+   "date": "2026-12-09 11:11",
+   "url": "https://www.sxcoal.com/news/detail/2130500678626930689",
+   "feed": "电力市场",
+   "snippet": "中国煤炭资源网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBReFBVVmJoOG1rZDNRMXh4VzFYYWVib0xWSHdlcDNaLWh0TGtFUEdfSHJjbUtyV3cwVWRxVDFzU0VjVmVEV2RLNUp4c3JnRlQ2djVLRzlUN3J6UEFWd1daR1o0eUg?oc=5",
+   "text": "印尼2027年DMO优先保障三大行业 煤炭供应需求近2亿吨 途经俄罗斯的“蒙古-印度”炼焦煤运输走廊预计2027年试运 印尼2027年DMO政策调整 镍冶炼厂被排除在优先供应框架外 据广东电力交易中心消息，截至12月6日，广东2027年年度中长期交易累计成交20.23亿千瓦时，加权均价483.07元/兆瓦时，较2026年年度交易成交均价372.14元/兆瓦时提高110.93元/兆瓦时，涨幅约29.8%。其中，12月4日至6日累计开展5次双边协商交易，成交7.26亿千瓦时，均价486.78元/兆瓦时，较2026年年度双边协商均价提高114.64元/兆瓦时；集中交易成交7.88亿千瓦时，均价479.45元/兆瓦时，较2026年年度集中竞争交易均价提高107.45元/兆瓦时，集中交易量已超过2026年全年挂牌与集中竞争交易量的总和。 11月27日，广东电力交易中心发布2027年交易关键机制和参数，年度电量固定价区间由2026年的燃煤基准价上下浮动20%调整为下浮30%至上浮20%，对应0.317元至0.544元/千瓦时；高耗能用户直接参与市场的交易电价不再受上浮20%限制。同时，国家发展改革委、国家能源局在2027年电力中长期合同签约履约通知中明确，各地不得强制签订固定价合同，鼓励电价随供需和发电成本浮动，推动月内和月度交易限价向现货靠拢。年度交易价格由此获得了更大的弹性空间，首批成交价落在固定价区间上半段，双边协商与集中交易的均价均显著高于上年水平。 这一价格信号与2026年下半年以来的现货市场走势方向一致。2026年10月广东中长期交易综合价已升至456.78元/兆瓦时，日前现货全天均价一度达到512.4元/兆瓦时，燃煤与燃气机组成交均价分别约464.28元和460.58元/兆瓦时。2026年上半年，华能国际、华电国际归母净利润降幅均超过20%，电价下移是核心压力来源。年度交易均价较上年抬升逾110元/兆瓦时，意味着2027年广东火电企业的中长期合同收入基数将明显上移，其对东部省份火电盈利周期从底部修复的指示意义，强于同期电力指数的短期波动。 如有任何疑问，请联系我们 n",
+   "id": "c14"
+  },
+  {
+   "title": "国家发展改革委、国家能源局、市场监管总局联合印发《售电公司管理办法》_国内经济_财经",
+   "publisher": "证券之星",
+   "date": "2026-12-09 11:05",
+   "url": "https://wap.stockstar.com/detail/IG2026120900015416",
+   "feed": "官方发布",
+   "snippet": "证券之星",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBydEMyZFlsMmNhSVlkT0hMOGdkSkJ6MWJENDRERlNuU1VZVzd1S05QcTRRUzRqVm5QR01US2NzMHRoVmxZemRRV1ZNbTFHSjFpbnp6WDBSY3NzSmxkbjBnSw?oc=5",
+   "text": "2026-12-09 11:05:18 （原标题：国家发展改革委、国家能源局、市场监管总局联合印发《售电公司管理办法》） 经济观察网 12月9日，国家发展改革委、国家能源局、市场监管总局近日联合印发《售电公司管理办法》（以下简称《办法》）。 《办法》提出，售电公司在电力批发市场签订的中长期合同电量规模占代理零售电量规模的比例必须满足国家能源安全保供要求，批发市场交易电量上限、零售市场可签约电量上限应综合考虑履约保障额度、信用评价等级等因素确定。 《办法》明确，省级能源主管部门负责对属地售电公司的监督管理，会同发展改革、市场监管部门和国家能源局派出机构等建立售电公司管理和电力零售市场协同监管机制，实现信息共享、线索移送、联合调查。国家能源局派出机构负责对售电公司参与批发市场行为监管。市场监管部门负责对不正当竞争、价格违法违规等行为进行监管。",
+   "id": "c15"
+  },
+  {
+   "title": "85.59亿投向一个电价未定的项目 南网储能在赌什么",
+   "publisher": "中华网财经",
+   "date": "2026-12-09 10:59",
+   "url": "https://finance.china.com/xiaofei/13004691/20261209/50020112.html",
+   "feed": "电力市场",
+   "snippet": "中华网财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9EWG1IOTd3RFBTQVdCUnlDbjhsZm81bVhXdWtIS1hlczVQekFfQWVob3NuM0NBS2FXOWpjN1RqWmFvbXl4TUVJRXJrVXJpOEN3eTR1Ui1UbE9lOFpzODlvVmRHMEVjeWRVN2Uyd05fQVA1SHM?oc=5",
+   "text": "12月3日晚，南网储能公告拟以85.59亿元投建贵州水城抽蓄电站。 同一份公告里，公司写得很清楚：贵州省价格主管部门尚未明确省级电网统一的抽水蓄能容量电价，项目40年经营期的资本金内部收益率测算为4.44%至6.69%。 一个2028年才开工、2033年前后才投产的项目，在定价规则落笔之前就拍板，这笔钱押的是什么？ 4.44%的下限 和一份还没出台的文件 水城电站位于六盘水市水城区，装机140万千瓦，4台35万千瓦机组，动态总投资85.59亿元，折合单位千瓦造价约6114元。 资本金占20%、约17.12亿元，其余80%靠银行贷款；项目公司由南网储能持股65%、中电建电力投资集团持股35%，上市公司层面的权益出资约11.13亿元。建设期60个月，计划2028年3月31日开工。 改变游戏规则的是114号文，633号文之后开工的抽蓄电站，容量电价不再一站一价、一次核定管到底，而由省级价格主管部门每3至5年，按经营期内弥补平均成本的原则，制定省级电网同期新开工电站统一的容量电价；执行年限也交给省级统筹，不再默认40年。对企业而言，过去那种“一份合同锁定长期回报”的模式已经结束，取而代之的是周期性成本监审。 这也解释了那个区间为什么宽。公告按40年经营期测算，但政策把年限交给了省级；公告按容量电费加市场化交易收入测算，但容量电价还没出、现货价格也不确定。2.25个百分点的宽度，本质上就是尚未落笔的政策空间。 横向看，4.44%这个下限并不算高。公司2026年前三季度加权平均净资产收益率是7.41%，归母净利润17.33亿元、同比增长20.88%，毛利率53.14%，资产负债率54.03%。 项目层面IRR与公司ROE口径不同，不能直接相减，但一个明显偏低的项目回报，长期看会稀释存量资产的盈利水平，这是这笔投资最需要解释的地方。 参照系其实已经出现，河北12月3日征求意见，电网侧独立储能容量电价以200元/千瓦·年（含税）为基准，按满功率放电时长折算，高峰时长暂定6小时；西藏明确2027年起独立储能190元/千瓦·年，另加枯水期0.321元/千瓦时的电量补偿。 抽蓄的核价逻辑与独",
+   "id": "c16"
+  },
+  {
+   "title": "国家发展改革委等三部门修订印发《售电公司管理办法》",
+   "publisher": "36Kr",
+   "date": "2026-12-09 10:57",
+   "url": "https://36kr.com/newsflashes/4104374202631681",
+   "feed": "官方发布",
+   "snippet": "36Kr",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BNUs4bnNmbkJlWUlVX0JoRTgyOE00Ujg2UUdXMXFwcF9OblJJa2w5Y3gzN29SakVJajV5UFh3TmFLNXM3R25oNlRQMVF6N2lYdThXSVJLYmw?oc=5",
+   "text": "为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待",
+   "id": "c17"
+  },
+  {
+   "title": "岘港电力公司商业用电量突破70亿千瓦时——这是2026年增长的一个里程碑。",
+   "publisher": "Vietnam.vn",
+   "date": "2026-12-09 10:56",
+   "url": "https://www.vietnam.vn/zh-cn/cong-ty-dien-luc-da-nang-vuot-moc-7-ty-kwh-dien-thuong-pham-dau-an-tang-truong-trong-nam-2026",
+   "feed": "电力供需",
+   "snippet": "Vietnam.vn",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcHF4MjNicmVuZlNQcDlITVAzYWxuV3VaWG1iZnI4dzFRd1JpY1BYTllaaDJ4OWhRZGM2OEdBQVNHVU0xMy0ycVpOak9Xb3dBVm9jZUI2Y21NVC11ZXZDcTZ2WnNjSHFycDRVVENoNWJiTlZVb2xrcEliWG9saUM1dFZaWmo1a2FuckliLTZvLVQ4M212bzNfM2xGNzlLWm1oQ24zWERSeGZnQ0Jvak9xeWNHbmF1UjBrV19ORWJROA?oc=5",
+   "text": "2026年前11个月，岘港电力公司（PC Da Nang）的商业用电量超过70亿千瓦时，预计全年总用电量将达到76亿千瓦时。这一成绩标志着公司业务运营和客户服务迈上了一个新的里程碑，既体现了岘港市的社会经济发展，也肯定了岘港电力公司为满足该地区人民生产、商业和日常生活用电需求所做出的努力。 0 商业电力发展50年来的里程碑事件。 经过 50 多年的建设和发展（1976-2026 年）， 岘港 电力行业在电力业务规模、客户数量和服务质量方面发生了重大变化。 1976年商业发电量仅约2870万千瓦时，到1996年已超过3.05亿千瓦时。1997年广南省和岘港市分离后，两地电力行业继续发展，满足了日益增长的电力需求，并为两地的 社会经济 发展做出了积极贡献。 2006年，这两个地区的商业用电总量接近13亿千瓦时；2016年，接近39亿千瓦时；2021年，超过49亿千瓦时；预计到2025年将超过67亿千瓦时。 2026年是岘港电力公司合并后首次在岘港市全年开展业务活动。随着业务规模的扩大、客户群体的多元化以及电力需求的不断增长，该公司致力于实施电力业务管理的综合解决方案，提升客户服务质量，并提高业务效率。 2026 年前 11 个月，该公司商业发电总量达到 70.37 亿千瓦时，比 2025 年同期增长 14.36%，达到中央电力公司 (EVNCPC) 年度计划的 97%。 预计岘港电力公司（PC Da Nang）2026 年全年商业发电量将达到 76 亿千瓦时，比 2025 年增长近 14%，相当于新增发电量近 9.3 亿千瓦时。 图表显示了 1976 年至 2026 年商业电力生产的增长情况。 今年前 11 个月发电量突破 70 亿千瓦时大关，不仅是电力业务规模上的一个里程碑，而且在今年是岘港电力公司成立和发展 50 周年之际，也具有特殊的意义。 商业用电量的增长与城市的经济发展息息相关。 电力是经济的关键投入要素之一。商业电力生产的增长部分反映了经济部门和领域的发展速度，以及城市居民日益增长的电力需求。 到 2026 年 11 月，岘港电力公司的电力分配结构将继续反映岘港",
+   "id": "c18"
+  },
+  {
+   "title": "事关十万工商业电力用户，广东电力市场发布风险提示",
+   "publisher": "第一财经",
+   "date": "2026-12-09 10:49",
+   "url": "https://m.yicai.com/news/103474369.html",
+   "feed": "电力市场",
+   "snippet": "第一财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAxcWJ3WWc2X29zbFhaSXhLRGttaWNQR2VUeGEteUhIbXp2YXlmbEc3b19yMlRsMGVwZXRiWHRqa3piQXRUWFg3OTdETU1qQUhl?oc=5",
+   "text": "进入年度零售合同签订窗口期，售电市场风险提示再度响起。 以市场规模最大的省份广东为例，第一财经记者从广东电力交易中心获悉，12月8日，该中心发布《关于广东电力市场2027年度零售合同签订的风险提示》（下称《风险提示》），面向广大工商业电力用户作出多维度风险预警，重点提醒用户审慎挑选售电主体、警惕夸大营销，同时严格规范合同签约流程。 这里的市场电力用户，是指参与电力零售市场的工商业用户。售电公司作为电力市场的中间主体，在批发市场向发电企业采购电量，再通过零售渠道销售给工厂、产业园区等工商业用电主体。 公开数据显示，今年1~9月，广东共有511家售电公司、11.94万家电力用户参与零售市场。也就是说，目前广东至少有10万家工商业电力用户参与市场交易。 这份风险提示提到，广东电力市场竞争较为充分，市场价格与一次能源价格、电力供需形势强相关，电力用户需客观认识市场价格波动规律，不轻信“保证低价”“一口价”等不实宣传，也不轻信个别“高价标杆”等夸大宣传，理性判断长期价格水平，同时避免因他人诱导而解除对自身有利的合同。同时，电力用户要综合履约保障、服务能力及信用评级等审慎选择合作对象，避免因选择不当导致利益受损。 市场人士也曾提醒，电力用户选择售电合作方时，不能只盯着报价高低，还需要核验对方的履约担保能力。低价合同背后，如果售电主体资金薄弱、担保不足，一旦出现履约失败、退出市场的情况，用户将被转入保底售电，用电成本很可能出现明显上涨。 营销风险之外，合同合规问题是本次风险提示的另一重点。文件明确，零售平台线上签订的零售合同是交易中心结算的唯一凭证，其他任何形式的合同都不能作为交易中心结算依据。务必依法依规签订合同，不得出现未按照规定的零售套餐及参数范围签订线下合同的情况，未在零售平台登记的合同不受市场规则保障。 第一财经记者注意到，早在11月 27日，广东电力交易中心就发布《关于广东电力市场2027年交易关键机制和参数的通知》，针对售电公司与电力用户的“桌下交易”作出严格限制，明确除在电力交易平台登记的零售合同外，如果还存在未按规定零售套餐及参数范围签订线下合同等扰乱市场秩序的行为",
+   "id": "c19"
+  },
+  {
+   "title": "Crude Oil Trading Alert: Expectations of inventory build-ups are weighing on oil prices, keeping U.S. crude trading at low levels as the market awaits the release of EIA data.",
+   "publisher": "Moomoo",
+   "date": "2026-12-09 10:31",
+   "url": "https://www.moomoo.com/news/post/1007052938/crude-oil-trading-alert-expectations-of-inventory-build-ups-are",
+   "feed": "International",
+   "snippet": "Moomoo",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOFFjVkNsZ3NKejF5WFl4MWwxX2ZuRjVVNC1zMjNCNEpDQzFlaEtwU04yQ2pJM0FWZlRlUGxPREwwbktGazZlRUlTT0RrX1hOcjRJcGd1RnBRSUVpWVR0YldGemtjLVJvRURGRXVMU2VndXJiampFYUgzbUMyWENyOEh5Nk9yUDRmZmhsWloxSkgtellnTFBRa1MxMTJyOFBRSEhBemduQmdFUms?oc=5",
+   "text": "",
+   "id": "c20"
+  },
+  {
+   "title": "电解铝企业电力交易有了“智慧大脑”",
+   "publisher": "西藏自治区科学技术厅",
+   "date": "2026-12-09 10:28",
+   "url": "https://sti.xizang.gov.cn/xwdt/kjdt/202612/t20261209_572593.html",
+   "feed": "电力市场",
+   "snippet": "西藏自治区科学技术厅",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE52WUZmNlA0eVFSZG5abTlvaXBtTERQZFlzbGZzMGlZMlJJWjZLLTV4Q1Nsd0N4WnVEYmw1X015cmV2OHIxMlVCbWhBVm5leUNjT2NYNFQ2Ul9oR1IzdVo3bWlCMEprMGNWNFRVTlBPWjFlUQ?oc=5",
+   "text": "中央人民政府 | 西藏自治区人民政府 | 科学技术部 您好,欢迎访问西藏自治区科学技术厅门户网站 近日，云南铝业股份有限公司（以下简称“云铝股份”）数智管运中心的大屏上，实时呈现电价曲线和生产负荷数据。过去，这些数据分属不同部门，交易员凭经验判断何时买电、买多少；如今，辅助决策系统可以自动完成电价预测、交易策略生成和负荷调度指令下发。 作为年用电量超过400亿千瓦时的大型绿色铝企业，云铝股份拥有多个生产基地，电力成本是生产总成本的重要组分。云南水电、光伏资源丰富，但新能源供能间歇性的特点也让电价波动更加频繁。“以前各基地各自为战，交易靠人工经验，调度指令靠电话传递，结算靠人工核算。”云铝股份装备部能源业务主管杨艳威告诉科技日报记者，这种“分散管理、人工研判、被动响应”的模式，越来越难以适应快速变化的电力市场。 2025年起，云铝股份联合研究团队，构建了一套虚拟电厂运营管理与电力现货交易辅助决策系统。其核心思路是，把分散在各基地的分布式能源和可控负荷资源统一接入、集中调控，盘活零散资源，打造可统一调度的“虚拟电厂”。 技术上的关键突破在于“双算法融合预测”。系统将电价预测与负荷预测两套算法耦合，结合市场供需、生产运行和历史交易数据，实现对当前电价的智能研判。同时，系统将市场交易信号与生产运行实时联动——电价提高时，系统自动降低生产负荷；电价降低时，系统自动提高生产负荷，实现“交易策略与生产负荷协同优化”。“简单来说，就是让用电跟着电价走，让生产跟着市场走。”杨艳威解释道。 在结算环节，系统打通了交易执行、收益分析和结算管理的数字化闭环，让每一笔交易的盈亏“算得清、看得懂、可复盘”。 截至目前，这一系统已在云铝股份本部及多个基地投入应用。数据显示，其负荷预测准确率达95％以上，日前电价预测准确率达80％以上，可提升交易收益率2.67％以上，缩减人工操作量60％以上，预计每年可形成约1095万元的直接经济效益。该系统在2026精益数智化创新大赛中获评“五星作品”。 更值得关注的是其对绿电消纳的带动效应。通过聚合工业可调节负荷参与电力市场需求响应，云铝股份打通了新能源生产与高载",
+   "id": "c21"
+  },
+  {
+   "title": "国家发展改革委等修订印发《售电公司管理办法》",
+   "publisher": "证券之星",
+   "date": "2026-12-09 10:13",
+   "url": "http://stock.stockstar.com/IG2026120900012466.shtml",
+   "feed": "官方发布",
+   "snippet": "证券之星",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OM1VXRXpRb0NEcVZDSjFKYy1ZWDFFZHFJa3hWakZ5YVhxdG52c1FaYTZhWUdHNzBfTkZGTHJZcjJnbF9yVEppZkFIa0NxNjVzZ011elNZbW5BQ0pDSFVWZQ?oc=5",
+   "text": "（原标题：国家发展改革委等修订印发《售电公司管理办法》） 人民财讯12月9日电，国家发展改革委、国家能源局、市场监管总局联合修订印发《售电公司管理办法》。其中提到，省级能源主管部门负责对属地售电公司的监督管理，会同发展改革、市场监管部门和国家能源局派出机构等建立售电公司管理和电力零售市场协同监管机制，实现信息共享、线索移送、联合调查。国家能源局派出机构负责对售电公司参与批发市场行为监管。市场监管部门负责对不正当竞争、价格违法违规等行为进行监管。",
+   "id": "c22"
+  },
+  {
+   "title": "WTI原油在81.50美元上方盘整，中东航运风险抵消供应过剩担忧的影响",
+   "publisher": "www.tmgm.com",
+   "date": "2026-12-09 10:12",
+   "url": "https://www.tmgm.com/zh-hans/analysis/market-news/article/wti-consolidates-above-mid-8100s-as-mideast-shipping-risks-counter-surplus-concerns-202612090205",
+   "feed": "中东局势与油气",
+   "snippet": "www.tmgm.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcEljTDVnanFQanFpZ0tNa0NMMHZYN1d2LURKci1XMklabUdINU93RVJYb0RFa3lja2M3bVJNUXJLb3EwaDNzaWVxaExvSzhadzZ0ZUNEa0ZmM1ZvUUo1eXZLdVFvTElhSDJXQjRQQUtBRmNabzZRbGdXU1B2UjJNVlM5a00yMWZNc3JOcTVIa0NLNmVKVHdMeFVjM1liNm5sMWNFSExZRENkWWY1MmdTVDZHM0xIV1dGcVFBcWluVDh5QzBNTktIUW5yOW1JQkp1ZEhkNU9wdElqNFpPS2NaMkdQcWtNWUxNaHc?oc=5",
+   "text": "将我们设为 Google 首选 多空因素交织， WTI 原油在亚洲时段持稳。 中东局势紧张，地缘政治风险持续，为油价提供支撑。 供应过剩预期构成阻力，限制油价涨幅。 美国原油基准西得克萨斯中质原油（WTI）未能延续前一日自80.25至80.20美元区域、即近两周低点的明显反弹，周三亚洲时段在窄幅区间内波动。目前，WTI原油交投于81.65美元附近，日内基本持平。在供应过剩预期下，交易员正等待中东危机的进一步进展。 伊朗利用导弹、无人机和船只对商船发动的袭击已从霍尔木兹海峡扩展至阿曼湾，地缘政治风险溢价持续存在。此外，伊朗支持的也门胡塞武装与沙特阿拉伯之间的战斗加剧，引发了市场对中东供应中断的担忧。这被视为支撑原油价格的关键因素，不过，强劲买盘的缺乏意味着激进看涨的交易员仍需保持谨慎。 与此同时，美国启动了对伊朗经济施压行动的下一阶段，推出新一轮制裁，针对一个与伊斯兰革命卫队（IRGC）有关的跨国石油运输网络。此外，美国财政部长斯科特·贝森特也宣布，预计将进一步加大对伊朗的制裁力度，并警告称，德黑兰方面的任何报复行动都将招致美军的强力回应，这加大了紧张局势进一步升级的风险。 然而，国际能源署（IEA）预测，全球石油市场将在本季度重新出现供应过剩。与此同时，欧佩克+的石油产量已从2026年早些时候的低点大幅回升，而该组织决定自2027年1月起维持现有产量配额不变，等待进一步的产能评估。此外，美国石油协会（API）的报告显示，截至12月4日当周，美国原油库存增加223万桶，限制了原油价格的上行空间。 WTI原油是国际市场上交易的一种原油。WTI是西得克萨斯中质原油的英文缩写，与布伦特原油和迪拜原油并列为三大主要原油品种。由于相对密度较低、含硫量较低，WTI也被称为“轻质”和“低硫”原油。它被认为是一种易于炼制的优质原油。WTI原油产自美国，并通过被誉为“世界管道十字路口”的库欣枢纽进行分销。它是石油市场的基准之一，媒体经常引用WTI价格。 与所有资产一样，供需是影响WTI原油价格的关键因素。因此，全球经济增长可以推动需求增加，而全球经济增长疲弱则会产生相反影响。政治动荡、战争",
+   "id": "c23"
+  },
+  {
+   "title": "中东风险溢价对垒供应过剩，WTI原油亚市窄幅震荡",
+   "publisher": "证券之星",
+   "date": "2026-12-09 10:05",
+   "url": "https://futures.stockstar.com/IG2026120900012065.shtml",
+   "feed": "中东局势与油气",
+   "snippet": "证券之星",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1pQzIybll2dGYzQXpRdDhPdWhyNUdfZkUxcUhUN0lxOFhSdkVkZnRKYXlpRlE1Z1AxVjZzaDJJMDRoMHVWakdCcmJpQkxRM0xtTWstWlVYQlEwTFd3NVRUd21FNXE?oc=5",
+   "text": "（原标题：中东风险溢价对垒供应过剩，WTI原油亚市窄幅震荡）",
+   "id": "c24"
+  },
+  {
+   "title": "【迎峰度冬 能源保供】国家电网全力做好灾害预防和供电保障",
+   "publisher": "国有资产监督管理委员会",
+   "date": "2026-12-09 10:00",
+   "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html",
+   "feed": "电力供需",
+   "snippet": "国有资产监督管理委员会",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFBhdVVaZFkzYi0wTUUyRnR3LVdXZmZDY2dpUXB5M3Vta1lUazZJOWRMS2lQZnJnUXp3NWFYSU5INDhzSDJNZ3VHZzZlM1lGell0aG4yVklpSlI5RFQ1d3NlZ3NlQU84VzNIM0UwY1lRZEpfZw?oc=5",
+   "text": "文章来源：国家电网有限公司 发布时间：2026-12-09 12月5日至8日，我国北方多地出现大范围降雪降温，部分地区有同期少见的强降雪和强降雨。国家电网有限公司发布雨雪冰冻黄色预警，统筹所属单位加强与当地气象、能源等部门联系，及时发布预警信息和启动应急响应，滚动研判分析天气对电网、设备、供电、人员的影响，全力做好灾害预防和电力保供工作。 12月6日上午至7日凌晨，北京市普降暴雪，全市平均降雪量12.0毫米。国网北京电力动态调整电网运行方式，部署368支抢修队伍、83台套中低压发电车和1127辆抢修车，组织运维人员对重点变电站、配电室等加强特巡，确保电力可靠供应。 国网河南省电力公司于12月6日11时发布雨雪冰冻蓝色预警，利用河南电力气象台每日滚动发布至少2期详细预测信息，加大设备巡检和运行监控力度，强化输电线路“三跨”运维，提前在微地形、微气象等区域布置观冰哨，安排人员24小时值守、每2小时报告观冰情况，保障电网安全稳定运行。 国网山东济南供电公司员工在110千伏李家埠变电站开展雪后特巡。 12月6日至7日，山东出现大范围雨雪、大风降温天气，全省大部过程降温幅度达8至12摄氏度。国网山东电力综合运用可视化监拍、无人机巡检和护线员观冰等手段，实行24小时线路覆冰监控，重点线路监拍间隔缩短至15分钟以内；配备大载重无人机、导地线除冰机器人和机械振动除冰装置，全力保障电网安全稳定运行和电力可靠供应。 国网内蒙古东部电力有限公司加大供电设备巡检和运行监控力度，落实防雨雪冰冻、防舞动措施，强化重要输电通道安全管理；在民生保障方面强化城市基础设施和医院等重要客户的供电保障，提前在风险点安排抢修队伍，备好应急发电车、发电机等装备。 针对雨雪降温天气，国网新疆电力有限公司加密风口、山区、牧区等区域线路、变电设备的特巡特护，运用无人机、红外测温等手段排查设备缺陷隐患；备足抢修物资，安排应急队伍24小时在岗值守，动态优化电网运行方式，优先保障供热、民生及重要客户用电，全力守护电网平稳运行，保障群众采暖、生产生活用电稳定。",
+   "id": "c25"
+  },
+  {
+   "title": "Crude prices cool as US oil stocks climb, but Strait of Hormuz risks keep traders cautious",
+   "publisher": "The Times of India",
+   "date": "2026-12-09 09:55",
+   "url": "https://timesofindia.indiatimes.com/business/international-business/crude-prices-cool-as-us-oil-stocks-climb-but-strait-of-hormuz-risks-keep-traders-cautious/articleshow/136577394.cms",
+   "feed": "International",
+   "snippet": "The Times of India",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQS0pSSE1vdm5uRFcxY2ZRbjMxXzZFYXBxLUQ4cGJ2TzNkdktTX1d4bDNqWEprckRsTy1sQUVFNTNtVXhxcEdUaFE2eWZuQ3NJeHgwTUk1TktGMUJoVDBkUXp0bzhHODZxMEEyTk41Wm82ZUx0QldYbU5nMDVWWHZUakQycDZBY0tfNVhCcHhKSGRvTnBQX21Ha0JpZml3YzdMOUxLSWJSUDNVMHMzNjU4dzYycUE2YVpCTVVaanhSckVjZWgyblNzemw3V1cydThpelozTlVablJhb1ZielpHZFJyWXI0dmg2S2NUaTlpRmc3MTREcmtRS1MtdW1ISGFfcG5McmF1TmJfUzdmYVIxRtIBlgJBVV95cUxNWktRZERaOW1qYk92U2EwU3RKcUxKNEE0UUhKa29oNTB6Qm9rSGZhU1RFWGRsYzBocHZMTURocHp3SXRXY2Y0MkJfMjV5R0FaN2dBU21mdkFZeHRYNnFLM2ZrcEgwUDF0UUFRVU9lc1JxMXNWRm9Ka0cyQzdDT3dfWHhEUEVZaTZ0RUx3MmRBMmtfa3h5X21pbnRQQVNtLVZQLTNFNTU2ZnFvcEFYenZnZnhQcjNDbFVZZjhOMk5KWWswVDRKOWpoQUFFVjlDQmtoRXdielNHZEJHek42Q0QybllsZC13azNUUGc0Tl9rWXFlT1lzWTRDSk9JRHg3c2ZSeVRUeF9tVEs4Ykw0Zlc2dGNpcWtVZw?oc=5",
+   "text": "Share your thoughts in the comments Be respectful · TOI community guidelines Determine the monthly installment amount for a loan Estimate the returns on investments made through SIPs Find out maturity amount and interest earned on PPF Check maturity amount and interest earned on an FD Estimate the pension amount and corpus accumulated under NPS A Mutual Fund Calculator helps estimate the future value of investments",
+   "id": "c26"
+  },
+  {
+   "title": "广州前三季度全社会用电量达1068.82亿千瓦时，同比增长5.94%",
+   "publisher": "国际能源网",
+   "date": "2026-12-09 09:51",
+   "url": "https://power.in-en.com/html/power-2482059.shtml",
+   "feed": "电力供需",
+   "snippet": "国际能源网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9udFh4N2loTkdmX0I0SFEydVJLQ0w2X04tN1FxUmgwMk1sV2lfSlVkRGZackFRTzF6MjRjRTJPRERIanJocnZaTTVHamVqcjVfalBLdXFmV25CeExy?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c27"
+  },
+  {
+   "title": "全球库存重建与中东产能复苏，美国下调今明两年油价及汽油价格预期",
+   "publisher": "上海有色金属网",
+   "date": "2026-12-09 09:19",
+   "url": "https://news.smm.cn/news/4JIKQEIMM3W55UNJXMKHH3KBFFBTAYDZ5LGADIQ",
+   "feed": "中东局势与油气",
+   "snippet": "上海有色金属网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE42N0g3N0E5azBReUZtUnFFY2lJbHltNWc4dkN3RWtmM1VjREI1V1FVVWoyZElNSzBxQks2MEtsb3dqek1IQUNEcmhXMVZGRThacnBUTzRtT0k4WTd0c2ZnYngzeWRCcjYwWDYzRkRMX3k0dw?oc=5",
+   "text": "",
+   "id": "c28"
+  },
+  {
+   "title": "生意社2026年12月9日动力煤趋势分析：震荡",
+   "publisher": "新浪财经",
+   "date": "2026-12-09 09:14",
+   "url": "https://finance.sina.com.cn/money/future/nyzx/2026-12-09/doc-inkcnwnr2747175.shtml",
+   "feed": "燃料价格",
+   "snippet": "新浪财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSFR0T2lDVEp0aG1mNkhJVk5mN1laYWJzeUJDVEtDdUFUTGIxSno5QlhORDlUMU1Jdi14My0tVGMxaTZXVUFJN2dxbGxBTllsakFMWTFYSWFib2sxZDJEV0YzNDhTaTFoeGtYVWNhUVJyWUFVTFptcGJxMThsczdrVkFhSUZZcEM5d1E?oc=5",
+   "text": "当前均差变化组合为（＋, －, ＋），属于 ** 回踩（偏多）** 信号。 理由：5 日、10 日、20 日均差较前一日的变化方向不完全一致，符合震荡趋势的判定标准，当前呈现回踩形态，整体偏多。 1 年周期：价格处于高位，从 1 年维度看上涨空间有限 2026 年 12 月 7 日 动力煤 主流指数：CCTD 5500 大卡指数 1017 元 / 吨，CCI 5500 大卡指数 1018 元 / 吨。 24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance） 新浪简介 | 广告服务 | About Sina 联系我们 | 招聘信息 | 通行证注册 产品答疑 | 网站律师 | SINA English",
+   "id": "c29"
+  },
+  {
+   "title": "河北电网侧独立储能电价容量电价：200元/千瓦·年，6小时封顶",
+   "publisher": "碳索储能网",
+   "date": "2026-12-09 09:04",
+   "url": "https://mcn.solarbe.com/news/20261209/50040905.html",
+   "feed": "电力市场",
+   "snippet": "碳索储能网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9LYVZQQlpmblR5b3RxdnA0eUxGeUhncTZwdG1pYTZBX1VQbUZ6bGhNUjZNOEJBX3JsYkY2MTQ3V1FacDN4UmwtQnpFTWdhRGRsb3lQM0RSSmtfaWpybk9Wbw?oc=5",
+   "text": "近日，河北省发改委就《关于明确电网侧独立储能电价政策有关事项的通知（征求意见稿）》公开征求意见。文件落实国家发改委、能源局114号文的要求，首次给出了河北独立储能容量电价的具体标准、折算方式和考核规则。同期，国网新能源云公示了河北南网、冀北电网2027年新能源机制电价竞价结果。此次政策主要涉及三个方面： 适用对象为服务电力系统安全运行、未参与配储的电网侧独立储能，实行清单管理，自进入商业运营次月起执行 。参与新能源配储的容量部分相应核减；向新能源租赁容量的，按剩余容量占月度平均可用容量的比例计付。折算公式与114号文一致，河北自己确定的是200元这个基数和6小时这个基准。 清单是前提。河北发改委4月27日印发的《关于进一步加强独立储能项目规范管理有关事项的通知》要求，项目列入省级计划后9个月内实质性开工、15个月内并网，清单之外的项目不得给予容量电价。 把折算公式代入几个常见时长（储能功率100兆瓦，按6小时暂定值测算，可用容量满额，不含考核扣减）： 从结果看，6小时以内，每千瓦时容量对应的补偿固定为33.3元；达到6小时后折算比例封顶，继续延长时长不会增加容量电费。长时储能超出系统需要的部分，不会转化为更多补偿。 6小时只是暂定值，文件写明“后续根据电力市场运行情况适时调整”。按公式推算，若调整为4小时，4小时储能的折算比例升至1，容量电价由133.3元升至200元，提高50%；反之调长，现有项目的收入将下降。 项目每月20日前申报次月分日最大可用充放电容量及可持续时长，调度机构认定后统计月度平均可用容量。公式中充电、放电各占0.5的权重，并以额定充放电时长为基准折算，因此充电受限或电池衰减导致可持续时长缩短，都会减少可用容量。 考核方面，抽查或应急调用时实际充放电功率低于申报可用容量的97.5%，或因自身原因全部储能单元非计划停运，记为一次不合格。月内两次、三次、四次及以上，分别扣减当月容量电费的10%、50%、100%；自然年内全额扣减累计三次，取消容量电费资格。以4小时、100兆瓦项目为例，月容量电费约111万元，两次不合格少拿约11万元，三次少拿约56万元（测",
+   "id": "c30"
+  },
+  {
+   "title": "Rising Attacks Outside Hormuz Heap Pressure on Gulf Oil and Gas",
+   "publisher": "Bloomberg",
+   "date": "2026-12-09 09:00",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/rising-attacks-outside-hormuz-heap-pressure-on-gulf-oil-and-gas",
+   "feed": "International",
+   "snippet": "Bloomberg",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3h6R0VBdDJ6c09BQWNmWWhIN0VQTkl3cmhkY1dBcmVhVDZ6MEVrR1VTT0FNNDF2T3B0bXVUV21venZIV3o5cWdCNXVlbzRYZGpPVURmbk9nVDU1ckxnRkFzUjVkNWFMekhGbjE1bG9VVk1NOFB3Y0R1NlU5NHEwa1IxYnJxSHZmSGVxcHBvUlozclo3WXo4dnhhbm5FMVNYMDRHeHhISVppbllzeWtBZHVMdkY?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c31"
+  },
+  {
+   "title": "EIA：2026年美国电力消费量预计同比增2.3% 2027年再创新高",
+   "publisher": "中国煤炭资源网",
+   "date": "2026-12-09 08:58",
+   "url": "https://www.sxcoal.com/news/detail/2130466990862200833",
+   "feed": "电力供需",
+   "snippet": "中国煤炭资源网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5EV1lVVlppLXVRRXJiMUY2a0JlNjdfcFlPZVVEVHVmdU03N3JUNXBrcFpvWHpjOE5paDBLMV9pNE1JS01EZ1MtWjRhUlBUbV9rMVBvVmxvc0Uzck9sRHlJdkw0VTY?oc=5",
+   "text": "印尼2027年DMO优先保障三大行业 煤炭供应需求近2亿吨 途经俄罗斯的“蒙古-印度”炼焦煤运输走廊预计2027年试运 印尼2027年DMO政策调整 镍冶炼厂被排除在优先供应框架外 美国能源信息署（EIA）12月8日发布《短期能源展望》报告显示，由于人工智能数据中心和电气化进程推动耗电量大幅增加，2026和2027年美国电力消费量预计将连续两年创历史新高。 报告预计，2026年和2027年，美国电力需求将由2025年的4.216万亿千瓦时分别增加至4.311万亿千瓦时和4.368万亿千瓦时。 报告指出，电力需求激增的主要原因是人工智能数据中心的建设。此外，家庭和企业供暖和交通运输等方面对电力的依赖度也日益增加，而对化石燃料的依赖程度则有所下降。 能源信息署预测，2026年，美国居民用电量预计为1.548万亿千瓦时，商业用电量预计1.562万亿千瓦时，工业用电量1.06万亿千瓦时。 相比而言，2025年美国居民用电量曾创下历史纪录1.519万亿千瓦时，商业用电量为1.503万亿千瓦时，而2000年工业用电量曾达到纪录高位1.064亿千瓦时。 2027年，美国居民用电量预计将增加至1.542万亿千瓦时，商业用电量预计1.598万亿千瓦时，工业用电量增至1.084万亿千瓦时。 能源信息署表示，随着可再生能源发电量的增长，美国燃煤发电占比将由2025年的17%下降至2026年的16%，并在2027年进一步下降至15%；天然气发电量预计较2025年的40%保持稳定，2027年则下降至39%。 同时，可再生能源发电占比预计将由2025年的约24%上升至2026年的25%，并在2027年达到28%；今明两年核电占比预计将稳定在19%，较2025年持平。 2026年，美国天然气消费总量预计为938亿立方英尺/日，同比微增0.86%。其中，居民和商业天然气消费量预计分别为122亿立方英尺/日和94亿立方英尺/日，工业用气量增至248亿立方英尺/日，而发电用天然气消费量预计将由2025年的358亿立方英尺/日升至375亿立方英尺/日。 如有任何疑问，请联系我们 news@fwenergy.",
+   "id": "c32"
+  },
+  {
+   "title": "Iran War Upends IEA’s Oil Market Outlook as Global Supply and Demand to Contract in 2026",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 08:04",
+   "url": "https://energynow.com/2026/04/iran-war-upends-ieas-oil-market-outlook-as-global-supply-and-demand-to-contract-in-2026/",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPak5XcGxWUXBlNVhTbFd3RkFvM2dzMUdvcm84a3Nzc2hxLVJYMU1zOHBsYlY0eV90Z2NlY0xDajNSdUxweFJ6WVprRjNzOHVrT0cwbXM0LUZvRHRmdF9VMEN0NUZpZ1VjYjFNeEdiSHZ1SHpyZ2otTVhyLXVsb09yVm1NUUhQM2dMMUNkQjFCalh1a2Y3bjlqX1ZNOHFVRDM5Ylh2clBwd0JmTUFtcmZUeUUyRnhsRXNjeUE?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c33"
+  },
+  {
+   "title": "US Commercial Crude Stocks Fall to Lowest Since 2018 on Higher Exports, Refinery Processing, EIA Says",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-09 07:58",
+   "url": "https://energynow.com/2026/07/us-commercial-crude-stocks-fall-to-lowest-since-2018-on-higher-exports-refinery-processing-eia-says/",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOX2tvbWFHeFJtczBRS3dQSzAzLWl5bFVhQU5MNC0zYjJ3VElYOVhrNGJYbkZObVFBQTlNUUdLZktCUExiUVpteFNTM20wUFp5c3gzMzBIbHJ2M0ZFX2dXdkRFMHhRcEJwZHIyRWU4QlRjYnU0YzVNcElfaEpvUTdBLVlfNVVtYUlwTm90QjJINDdSVm9tRzFzTnphN0g1R1NsUjJpREpaOFQxQ2FiNTQxc0s2bzR2UG1KejdmTjNkbnZhMzVDTEdCVEhB?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c34"
+  },
+  {
+   "title": "EIA Cuts Oil Price Forecast: Brent Seen Sliding to $77 in Q4 Next Year, U.S. Gasoline Average to Fall to $3.52",
+   "publisher": "BigGo Finance",
+   "date": "2026-12-09 07:55",
+   "url": "https://finance.biggo.com/news/45d88b32-c1a4-434d-9079-e9a1278fc317",
+   "feed": "International",
+   "snippet": "BigGo Finance",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9aTnFiOU1CUlZrS0RTVWFseTM4MXZ2TnBNek5vaWsweFJwaDlzMDlkQ1F2aG1FUFBUQk9UczRtMTRfQ0VXcXVHenBrcjg1NnpnRmd5VEtOVUNxcHh1RDRqOUY4RWs1R1NVUDlxcWRYdW5QdWl2OEE?oc=5",
+   "enrichError": "HTTP Error 429: Too Many Requests",
+   "id": "c35"
+  },
+  {
+   "title": "巴西：大停电中断国家能源局会议- 世界",
+   "publisher": "ANSA",
+   "date": "2026-12-09 07:51",
+   "url": "https://www.ansa.it/china/notizie/mondo/2026/12/09/_1ba02f8b-2cbb-48a7-a021-2dca9c00e2c2.html",
+   "feed": "官方发布",
+   "snippet": "ANSA",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNVFhOU5sWGZsTFJ0NVUtTWRxelk1bDNyTng1THJTdll2ak5ja2E5VElGbm4wMFVIdHBPdXp4NWNrTVpDX0ZMWlVENjIwcUpYd2kwM2R6RmFLSE94YmJRNkpiLU1jb2VDeWY3ejA2aWxJVHd2Ql9uX1A5cFFqR0JRdndUcUptbGhUNEhJS2E0THBIdlJ0RHQyTA?oc=5",
+   "text": "Puoi leggere tutti i titoli di ANSA.it e 10 contenuti ogni 30 giorni a €16,99/anno Per accedere senza limiti a tutti i contenuti di ANSA.it Scegli il piano di abbonamento più adatto alle tue esigenze. Per maggiori informazioni sui servizi di ANSA.it, puoi consultare le nostre risposte alle domande più frequenti , oppure contattarci inviando una mail a register@ansa.it o telefonando al numero verde 800 938 881. Il servizio di assistenza clienti è attivo dal lunedì al venerdì dalle ore 09.00 alle ore 18:30, il sabato dalle ore 09:00 alle ore 14:00. 菜单 意大利 中国 世界 巴西：大停电中断国家能源局会议 Link copiato /ricerca/china/search.shtml?any= 显示较少 ANSA China 中国 世界 巴西：大停电中断国家能源局会议 纳维加 或一个 意大利 中国 世界 巴西：大停电中断国家能源局会议 巴西利亚：因Neoenergia电网故障，Aneel会议一度中断 09 十二月 2026, 07:51 一次停电迫使巴西利亚国家电力监管局（Aneel）的领导层会议暂停。此次停电是由Neoenergia Brasília（西班牙能源集团伊比德罗拉旗下子公司）配电网络故障引发的。 该机构的应急发电机随即启动，避免了包括计算机在内的一些设备关机。 Neoenergia Brasília公司证实，停电持",
+   "id": "c36"
+  },
+  {
+   "title": "2026年12月9日",
+   "publisher": "能源发展网",
+   "date": "2026-12-09 06:35",
+   "url": "https://www.nationalee.com/newspaper/1163",
+   "feed": "官方发布",
+   "snippet": "能源发展网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1xR09fTTU1cllWWk0zMHZub0JPUWJKRElvMVF4WUdOalpHLUxPZWk1aW9OV2RqMnZKdS1nbUtZYXlRNGZyTDU5SjNRX3N1bmlKck9R?oc=5",
+   "text": "从“接进来”到“接得上”，再到“传得畅”“防得住”，三道关指向同一件事——让每一度电在更大范围、更低成本、更稳秩序中被定价、被交易。西北—华东联合交易让省间省内并成一个入口，供需“接得上”迈出第一步；零售规则给售电公司的一口价划出边界，电价由此“传得畅”；风险监管把“安全锁”装到违约之前，风险由此“防得住”。 12月4日，国家发展改革委、国家能源局发布新修订的《电网公平开放监管办法》。该文件前身为2021年国家能源局印发的规范性文件，此次修订针对接网工程回购难点、并网验收标准不一等痛点，增设了可处罚的刚性条款。新政为发电侧、新能源发展提供了有力支撑，但从全国统一电力市场建设角度看，“接进来”只是入口，让供需“接得上”、让价格“传得畅”、让风险“防得住”，是后续必须过的三道关。 截至2025年底，我国已初步建成全国统一电力市场体系。今年2月，国务院办公厅印发《关于完善全国统一电力市场体系的实施意见》，提出2030年基本建成全国统一电力市场体系，并明确“跨省跨区和省内实现联合交易”“畅通批发—零售价格传导”等要求。 目前，跨省跨区和省内联合交易已从文件走入实践。今年11月26日，北京电力交易中心组织完成首次省间省内绿电联合交易，1615家经营主体参与申报，出清电量61.7亿千瓦时，其中跨省跨区绿电19.5亿千瓦时、省内绿电42.2亿千瓦时，平均交易价格0.204元/千瓦时。 “过去，绿电交易通常按省间、省内两个层级分别组织，经营主体需在省间、省内两个市场分别申报、出清，如同在两个交易窗口分别排队填单，难以形成统一的价格信号。”北京电力交易中心市场部主任张显在接受媒体采访时表示，如今，两级市场融合为统一市场，只需“一次申报”，西北、华东的风电、光伏便能在同一套规则下与两个区域内的绿电需求相匹配，统一形成价格，在西北与华东之间架起了一座“绿电桥梁”，将更真实地反映市场整体供需变化。 日前召开的西北—华东绿电联合交易启动会强调，要坚持底线思维，密切跟踪交易组织和电网运行情况，加强全流程监管；要坚持系统观念，做好跨省跨区与省内交易规则衔接、运营时序协同和平台互联互通，优化市场设计；",
+   "id": "c37"
+  },
+  {
+   "title": "Who Gets Paid When Energy Rebalances? A Big-Picture Look at Oil, Gas and LNG in 2027",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-09 06:12",
+   "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/",
+   "feed": "International",
+   "snippet": "Energy News Beat",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPN29fOUZPMlZkT3poazgxX2FMSzdIQzg2d3Iyd01FTlppRjI3VDRfWllPd2kzdXRpZTlzejFKdF9DMy14OWdQYWNjYks2QkhaUkxmcHZGQ2c5dE5URS1uS3AxRkFVYzFPMHFaNVhNcmk2Q1Y0WjNrVFlhRUtDX2tGN1BRMDhyY2xvZXZHWTNGbWYtai16X2FOWTFBMDh5QkY5dVl4bFRBZmdzV09udnk1Y3B2NkRMLXZZXy0w?oc=5",
+   "text": "Forecasters see Brent sliding toward the high $70s by late 2027 and European gas easing as new LNG arrives. Empty tanks, thin spare capacity and a refining squeeze say the rebalance will be slower and bumpier than the surplus spreadsheets suggest. When a commodity trader raises its profit goal twice in two months, listen. On December 7, Glencore said its marketing and trading arm should earn more than $5.5 billion in adjusted EBIT this year, up from $2.9 billion in 2025 and above the $5 billion it guided to in October. Its own explanation: “Materially disrupted energy, freight and other markets have created significant dislocations and trading opportunities.” The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million. Rystad’s Lin Ye told Bloomberg Television on December 1 it could reach 5 million, with Brent n",
+   "id": "c38"
+  },
+  {
+   "title": "Oil prices rise as Middle East supply concerns offset demand fears",
+   "publisher": "Reuters",
+   "date": "2026-12-09 04:43",
+   "url": "https://www.reuters.com/business/energy/oil-extends-decline-surplus-concern-outweighs-hormuz-shipping-risk-2026-12-08/",
+   "feed": "International",
+   "snippet": "Reuters",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
+   "enrichError": "HTTP Error 401: HTTP Forbidden",
+   "id": "c39"
+  },
+  {
+   "title": "EIA expects global crude oil to drop to average $85",
+   "publisher": "Oklahoma Energy Today",
+   "date": "2026-12-09 04:36",
+   "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/",
+   "feed": "International",
+   "snippet": "Oklahoma Energy Today",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5XSThGRElNdWJBeF92M1dVdTF1V2VsOFNQOEx2RS14R05WOGljUkdyYmZwZ1hVbVlhQ1B0RTVxa3Q3M0NkQTRJOUxNUllIZUp0elVxMjh5NWV3d1Y2MVh6NFBRLUUzM3dGdWpjOXl0eTc?oc=5",
+   "text": "",
+   "id": "c40"
+  },
+  {
+   "title": "OPEC+ Marks a Decade of Coordination in Oil Markets",
+   "publisher": "ASHARQ AL-AWSAT English",
+   "date": "2026-12-09 04:28",
+   "url": "https://english.aawsat.com/business/5350413-opec-marks-decade-coordination-oil-markets",
+   "feed": "International",
+   "snippet": "ASHARQ AL-AWSAT English",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNX3dyQktwYWJIeFpxX01nbEM5M2prS3BMdG00X083dGRGZVhCbEx1c2pmQ3FpSVBOX2VLbW5fMFFmb2dpQTc1ZmdoeUVuVnp5WXVnZzIxTTBLdGVXODh4T25LSWhpSnZaMDM1R2NGUDhnU2lxTHhlT1Jxa191ZFRRZ21xRWhkRW9WRFNxMEZ1dw?oc=5",
+   "text": "OPEC+ Marks a Decade of Coordination in Oil Markets The 10th anniversary of the launch of the OPEC+ alliance comes as energy markets face one of the most severe supply crises in their history, amid the fallout from the regional conflict and disruptions to oil flows through the Strait of Hormuz. Statements by energy industry leaders have underscored the scale of the crisis. Saudi Aramco CEO Amin Nasser described the turmoil gripping markets as the “most serious energy supply shock” of his career, noting that cumulative losses in global oil supplies since the conflict began had approached 3 billion barrels. The main driver of the crisis is not an imbalance between supply and demand, but rather disruptions to supplies and supply chains caused by geopolitical turmoil. This development highlights the close relationship between energy security and global economic stability. Against this backdr",
+   "id": "c41"
+  },
+  {
+   "title": "卡塔尔称其天然气运输船在霍尔木兹海峡遇袭是“敌对行为”",
+   "publisher": "美国之音",
+   "date": "2026-12-09 03:57",
+   "url": "https://www.voachinese.com/a/qatar-says-hormuz-attack-on-its-gas-tanker-a-hostile-act-20261208/8232582.html",
+   "feed": "中东局势与油气",
+   "snippet": "美国之音",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNURSbXVCV0dOZmpLVGhLQzREbVFBbERfV1h4WXh2MG1zbjlHd2pSaG8wVVE0ZXBQaGhFOEkzU3dkYW91clFmSDNFdlJlT2hhWE14NmxLdlp0TmVsUDE1QXRCX2J6aTlDQ0JsS2dKeG0zc3k1OXE5eXRfV0NMN1ZFRnlwcHRmYlBGaUV4NzEyU2J2cmluOHJyOXExTG41NEVQeVFhemM0UjQ2YjjSAa4BQVVfeXFMTVRsd0JfYTJDU0ZCeGN5QVJVdlpLYjlUbk1mcEtjdzdvZThBRWhsSTVacU1DWWRBbmpFZm9YRXg5cUZFYmhVV3RKajB0ZUg3Rm5QZHNUd1ZieW9XOHM3NVhCQlZmWExPb1dUV2MtMXZoX3dFN0JrWGhmQVFaY01FekdQWXhhWWRRMTZYSTRHc1k3SlZXeWdkcHdheTlyWUJvM1N3TDRmZTI3WDdkcXdn?oc=5",
+   "text": "卡塔尔谴责该国一艘天然气运输船在霍尔木兹海峡遭袭，称这是一起“敌对行为”。这是星期一该水道发生的第二起海上事件。 英国海上贸易行动办公室(UKMTO)星期一报告说，两艘油气运输船分别在霍尔木兹海峡及附近水域遇袭，均被不明抛射物击中。 其中一艘船在驶出海峡途中，于阿曼海塞卜(Khasab)东北约九海里处被击中。英国海上贸易行动办公室说，船上发生火灾，截至星期一晚间发布通报时，火势尚未扑灭。第二起针对运输船的袭击发生在海峡“内部”。该机构表示，两艘船上的所有船员均安全。 卡塔尔外交部在一份声明中指责伊朗袭击了“乌姆萨拉勒”号(Umm Slal)。这艘船隶属卡塔尔天然气运输公司(Nakilat)。声明说，这次袭击“构成事态的严重升级，反映出一种鲁莽且不负责任的做法，有悖于睦邻原则”。 卡塔尔政府还表示，这次袭击危及缓和紧张局势和维护地区稳定的努力。 卡塔尔外交部补充说：“卡塔尔国重申，根据国际法和《联合国宪章》，卡塔尔保留采取一切必要措施保护自身安全、利益和国家能力的权利。” 美国财政部长斯科特·贝森特(Scott Bessent)称，伊朗袭击海上船只是“走投无路的迹象”。 他星期二对记者说：“对卡塔尔运输船的袭击恰恰表明，伊朗人目无法纪。他们现在什么也看不见。我们摧毁了他们的雷达，摧毁了他们的能力，所以他们每天晚上就发射一批无人机和导弹，偶尔会击中什么东西。” 伊朗警告船只不要使用其所谓的“未经授权的航线”，并表示无法保证这些船只安全通行。 伊朗军方声称，许多未经德黑兰许可驶经这些水域的船只触及了水雷。",
+   "id": "c42"
+  },
+  {
+   "title": "EIA: Brent to average $85/bbl in 2027 as global oil inventories build",
+   "publisher": "Oil & Gas Journal",
+   "date": "2026-12-09 03:29",
+   "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build",
+   "feed": "International",
+   "snippet": "Oil & Gas Journal",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNkh1UWEtYko1SDFlNXFhU24tSjd5UUpFV0xKNVBOWWNadndDdHJTeWgwd1JWa0pjZTJ1UEVFOUNEMzE1OUhqOEpMampmQTJpVDlLX2poSHB0QWZmaVVyTW4yVXhQQkxibElQcEVnRkIteU9EMW5LTnhUenljTlpqVy1tN1lTeTRSbl9OV0pYaFR6TnZOeXJheUFKS1hyWmtsQkN6X0xaNEpZbkhpRnh6THFaZHNwY2RJd25GcFFFSG5wdkhmX0g1d2xsMHZYLWtvWlE?oc=5",
+   "text": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026, according to the US Energy Information Administration’s (EIA) December Short-Term Energy Outlook (STEO). Brent spot prices averaged $96/bbl in November, down $28/bbl from October, partly reflecting increased Middle East crude oil exports in October. Attacks on regional oil infrastructure and constrained oil flows through the Strait of Hormuz pushed Brent prices back above the November average during the first week of December. EIA estimates Middle East crude oil production shut-ins averaged 3.2 million b/d in November, up from 1.8 million b/d in October but below the peak of 10.9 million b/d in May. Saudi Arabia and Iran accounted for 1.3 mil",
+   "id": "c43"
+  },
+  {
+   "title": "Tanker Attacks Spread Beyond the Strait of Hormuz to UAE Anchorages",
+   "publisher": "Windward",
+   "date": "2026-12-09 03:17",
+   "url": "https://windward.ai/blog/tanker-attacks-spread-beyond-the-strait-of-hormuz-to-uae-anchorages/",
+   "feed": "International",
+   "snippet": "Windward",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcVp4NjdvWkw4aTU2eVE0YjE4X1VHTTRsbVg5aFZxWU1jZHFBaDlkZ25qLWxzaUNISGRXSHVSOGNHV0Etai10UVl1MkY5Sktfc2FuYW91RV9jSnhOS3BSWGNhMEhHc3pQcnFvUHdNYUszdkJRbWZNblFXNmVlWElmdXhZbDdBUkVzVkVtWjU3Q0V1MWx2VEtRTA?oc=5",
+   "text": "Dec 8, 2026 5 min read Tanker Attacks Spread Beyond the Strait of Hormuz to UAE Anchorages What’s inside? Six Vessels Struck Off the UAE’s East Coast in Nine Days Six vessels in nine days have been struck by unknown projectiles while at anchor or in ship-to-ship transfer zones off the UAE’s east coast, five of them between December 4 and 6. This appears to be a new campaign by Iran to disrupt oil shipments after tankers have sailed through the Strait of Hormuz via the U.S.-facilitated corridor through Omani waters. The latest incident, reported by UKMTO on December 6, saw a tanker struck by an unknown projectile while at anchor 13nm east of Khor Fakkan. The vessel was later identified as the Hong Kong-flagged long-range 1 tanker ALEXANDRA (IMO 9273260). Incidents have all clustered around hubs and anchorages used by tankers after transiting the Strait of Hormuz via what Iran calls an “un",
+   "id": "c44"
+  },
+  {
+   "title": "US Crude Oil Output Set To Reach Record 13.9M Barrels Per Day",
+   "publisher": "Forbes Middle East",
+   "date": "2026-12-09 02:51",
+   "url": "https://www.forbesmiddleeast.com/industry/energy/eia-sees-us-crude-oil-output-at-a-record-139m-barrels-per-day-in-2026",
+   "feed": "International",
+   "snippet": "Forbes Middle East",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOS2tON1g0VkVSVWl3elNDel92cUt6ZmlfcjZyYi1nUTlGTFNBdnQ1OGVQYzdQT3o5U0FuZjF5aVhXbjBTSFdvZUhza09sdmJfZ3A2VmZGcGVPNUVYMjk1bWxzWUFLb0loTHRVR096MWwyaVExb185X0tQX0l4cjNiN2JqWDNtb01lZTd3SXE5Q3dveThxM1RuLVcxZE92X1daaDB0NG9kU1MwUVNGNFhXakxoY1FGcllOYUE?oc=5",
+   "text": "",
+   "id": "c45"
+  }
+ ]
+}
