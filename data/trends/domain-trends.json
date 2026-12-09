@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "edition": "2026Q4",
+  "synthesisPolicy": {
+    "batch": "首批核心矩阵（4 观察对象 × 4 核心领域 = 16 组深度现状趋势定论与标志性交互图表）",
+    "refreshCadence": "底层交互图表随公开源自动同步；文字综论按季度例行刷新、年度深度更新，手动专项触发严格限定于 4 类旗舰报告/规划白名单事件，支持单对象/单领域局部重算。",
+    "boundaryNotice": "本专栏每张卡片均为基于站内多源统计实绩与多份权威公开报告的跨来源综合提炼（固定标注 [多源数据与报告 AI 综合提炼 · 人工复核定稿]）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
+    "allowedManualTriggers": {
+      "quarterly_routine": "季度/年度例行统计刷新",
+      "iea_flagship_release": "IEA 年度《世界能源展望（WEO）》或《Electricity》旗舰报告发布",
+      "china_cec_nbs_release": "国内中电联年度/半年度全国电力供需形势报告或国家统计公报发布",
+      "china_five_year_plan_policy": "国家五年能源电力规划及重大电力体制改革顶层文件正式印发",
+      "us_eu_adequacy_release": "美欧 NERC 年度长周期可靠性评估（LTRA）或 ENTSO-E 年度充裕度评估（ERAA）更新"
+    },
+    "batch2Roadmap": {
+      "domains": [
+        "⑤ 经济产业发展与电耗结构演变",
+        "⑥ 多机构中长期电力需求预测专题比较",
+        "⑦ 电力新兴业态（虚拟电厂/绿电直连/车网互动）与市场机制"
+      ],
+      "economies": [
+        "日本（JPN）",
+        "印度（IND）",
+        "东盟重点经济体（越南 VNM / 印尼 IDN / 马来西亚 MYS）"
+      ]
+    }
+  },
+  "targets": [
+    {
+      "id": "WRL",
+      "name": "全球总览",
+      "kgNode": "REG-GLB-WORLD",
+      "demandRoute": "#demand",
+      "worldRoute": "#world",
+      "toolRoute": "#tools/params"
+    },
+    {
+      "id": "CHN",
+      "name": "中国（全国与南方五省区）",
+      "kgNode": "REG-GLB-CHN",
+      "demandRoute": "#demand/cn",
+      "worldRoute": "#world/elec",
+      "toolRoute": "#tools/lmdi-econ"
+    },
+    {
+      "id": "USA",
+      "name": "美国",
+      "kgNode": "REG-GLB-USA",
+      "demandRoute": "#demand",
+      "worldRoute": "#world",
+      "toolRoute": "#tools/load-balance"
+    },
+    {
+      "id": "EU",
+      "name": "欧盟（EU-27）",
+      "kgNode": "REG-GLB-EU",
+      "demandRoute": "#demand",
+      "worldRoute": "#world/elec",
+      "toolRoute": "#tools/load-balance"
+    }
+  ],
+  "domains": [
+    {
+      "id": "energy",
+      "order": 1,
+      "name": "能源发展现状与趋势",
+      "chartType": "sankey_energy_flow",
+      "viewThemes": [
+        "一次能源与燃料保供",
+        "终端电气化与转型"
+      ]
+    },
+    {
+      "id": "demand",
+      "order": 2,
+      "name": "电力需求发展现状与趋势",
+      "chartType": "bubble_trajectory_35",
+      "viewThemes": [
+        "宏观经济与用电增长",
+        "算力中心与新型负荷"
+      ]
+    },
+    {
+      "id": "generation",
+      "order": 3,
+      "name": "电源建设现状与趋势",
+      "chartType": "capacity_diverging",
+      "viewThemes": [
+        "新能源消纳与装机",
+        "源荷储灵活调节"
+      ]
+    },
+    {
+      "id": "planning",
+      "order": 4,
+      "name": "能源电力规划现状与趋势",
+      "chartType": "planning_milestone_radar",
+      "viewThemes": [
+        "电力市场与电碳机制",
+        "十五五与电力规划"
+      ]
+    }
+  ],
+  "planningBenchmarks": {
+    "dimensions": [
+      "清洁电力发电占比(%)",
+      "终端用能电气化率(%)",
+      "风光装机占总装机比(%)",
+      "新车电动化渗透率(%)",
+      "需求响应与灵活调节目标得分",
+      "跨区市场与容量机制完备度"
+    ],
+    "objects": {
+      "WRL": {
+        "name": "全球总览（IEA STEPS/APS对标）",
+        "actual2025": [
+          42.5,
+          21.3,
+          36.1,
+          25.0,
+          48.0,
+          52.0
+        ],
+        "target2030": [
+          54.0,
+          25.5,
+          51.0,
+          42.0,
+          68.0,
+          70.0
+        ],
+        "milestones": [
+          "2030可再生装机较2022增至3倍（约11,000 GW）",
+          "2025—2027全球电力需求年均增长约3.9%",
+          "清洁电力投资占全球能源总投资超65%"
+        ]
+      },
+      "CHN": {
+        "name": "中国（新型电力系统行动方案与“十五五”展望）",
+        "actual2025": [
+          41.1,
+          29.5,
+          49.5,
+          53.0,
+          66.0,
+          78.0
+        ],
+        "target2030": [
+          52.0,
+          35.0,
+          60.0,
+          72.0,
+          86.0,
+          92.0
+        ],
+        "milestones": [
+          "2030非化石能源消费比重≥25%，终端电气化率迈向35%",
+          "2026年起煤电容量电价回收固定成本比例≥50%（165元/kW·年）",
+          "需求响应能力达最大负荷5%左右（高峰谷差省达10%），新建枢纽算力PUE≤1.25"
+        ]
+      },
+      "USA": {
+        "name": "美国（FERC Order 1920 / NERC LTRA / 各RTO规划）",
+        "actual2025": [
+          43.0,
+          22.1,
+          27.8,
+          10.0,
+          64.0,
+          80.0
+        ],
+        "target2030": [
+          51.0,
+          24.8,
+          40.0,
+          24.0,
+          78.0,
+          86.0
+        ],
+        "milestones": [
+          "北美未来10年夏季峰值负荷上调净增122 GW（算力与制造业驱动）",
+          "PJM/CAISO全面实施边际有效承载容量（ELCC）容量市场认证",
+          "公用事业IRP同步扩容4h锂电储能、调峰气电与核电延寿/SMR长协"
+        ]
+      },
+      "EU": {
+        "name": "欧盟27国（NECPs / REPowerEU / ENTSO-E ERAA）",
+        "actual2025": [
+          70.9,
+          23.6,
+          50.8,
+          27.0,
+          70.0,
+          84.0
+        ],
+        "target2030": [
+          82.0,
+          30.5,
+          64.0,
+          58.0,
+          88.0,
+          92.0
+        ],
+        "milestones": [
+          "2030可再生能源占终端能源消费42.5%（对应发电占比约68%+，无碳电超82%）",
+          "跨国电网互联容量达本国装机15%，核心国充裕度红线LOLE≤3小时/年",
+          "2024电力市场设计改革落地双向差价合约（CfD）与常态化容量机制"
+        ]
+      }
+    }
+  },
+  "cardCount": 16,
+  "cards": [
+    {
+      "cardId": "TREND-WRL-ENERGY",
+      "targetId": "WRL",
+      "targetName": "全球总览",
+      "domainId": "energy",
+      "domainName": "能源发展现状与趋势",
+      "chartType": "sankey_energy_flow",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-WRL-PE2025",
+          "label": "2025一次能源消费总量",
+          "value": 166753.6,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-WRL-FOSSIL2025",
+          "label": "2025化石能源占一次能源比重",
+          "value": 86.2,
+          "unit": "%",
+          "refEntityId": "FUEL-COAL-THERMAL",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-WRL-TFEC2025",
+          "label": "2025终端用能电气化率",
+          "value": 21.25,
+          "unit": "%",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#world/elec"
+        },
+        {
+          "anchorId": "WE-WRL-EV2026",
+          "label": "2026累计新车电动化渗透率",
+          "value": 26.5,
+          "unit": "%",
+          "refEntityId": "TECH-LOAD-EV-FAST",
+          "route": "#world/elec"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年全球一次能源消费总量达 166,753.6 TWh（同比+1.37%），化石能源仍占一次能源总量的 86.2%（石油 55826 TWh、煤炭 46120 TWh、天然气 41860 TWh），低碳非化石能源占 13.8%；全球终端用能电气化率升至 21.25%，2026年累计新车电动化率达 26.5%。",
+        "historicalTrend": "2015—2025年全球一次能源消费年均复合增速为 1.37%（由 145,499.6 TWh 增至 166,753.6 TWh），而同期终端用能电气化率较2000年（15.89%）累计抬升 5.36 个百分点，电能占终端能源增量贡献居各品种首位。",
+        "outlookTrend": "对标 IEA《世界能源展望》与《Electricity 2025》基准情景，全球石油与煤炭需求正进入达峰平台期，未来五年终端能源增量主要由亚洲新兴经济体工业电气化、交通电动化及建筑冷暖热泵替代驱动，液化天然气（LNG）继续承担欧亚跨区域调峰过渡角色。",
+        "keyBottlenecks": "全球能源转型呈明显区域分化：欧美受制于电网老化与设备供应链通胀，电气化率爬坡缓慢；发展中经济体在满足工业化用能增长的同时面临气源价格波动与关键转型矿产（铜、锂、硅）加工集中度高的双重约束。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-WORLD",
+        "FUEL-COAL-THERMAL",
+        "FUEL-GAS-LNG",
+        "DOC-REP-REP-IEA-WEO-2025",
+        "METRIC-EN-intl-brent"
+      ],
+      "viewThemes": [
+        "一次能源与燃料保供",
+        "终端电气化与转型"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-WORLD",
+        "data": "#world",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-WRL-DEMAND",
+      "targetId": "WRL",
+      "targetName": "全球总览",
+      "domainId": "demand",
+      "domainName": "电力需求发展现状与趋势",
+      "chartType": "bubble_trajectory_35",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "ED-WRL-DEM2025",
+          "label": "2025用电总需求(国际可比口径)",
+          "value": 31984.5,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-WRL-CAGR20_25",
+          "label": "2020—2025用电年均复合增速",
+          "value": 3.58,
+          "unit": "%/年",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-WRL-PC2025",
+          "label": "2025人均用电量",
+          "value": 3860.0,
+          "unit": "kWh/人",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-WRL-YTD2026",
+          "label": "2026-01 至 2026-10用电同比",
+          "value": 3.08,
+          "unit": "%",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#demand"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年全球电力总需求达 31,984.5 TWh（同比+2.78%），全球人均用电量升至 3,860 kWh/人；2026年1—10月全球累计用电需求 26,716.8 TWh，延续 +3.08% 的稳健扩张。",
+        "historicalTrend": "2020—2025年全球用电需求年均复合增速达 3.58%（显著快于2015—2025十年均值的 2.89%），中国与新兴亚洲贡献了近五年全球净增用电量的逾四分之三。",
+        "outlookTrend": "据 IEA《Electricity 2025》基准测算，2025—2027年全球电力需求年均复合增速将提速至 3.9% 左右（每年净增超 1,000 TWh），新兴市场制造业与空调普及、全球 AI 智算中心扩容及交通电动化构成四大支柱。",
+        "keyBottlenecks": "极端热浪与寒潮频发导致全球主要电网季节峰谷比（当前全球月度峰谷比 1.23）与尖峰同时率持续拉大，单纯电量平衡已无法掩盖夏冬极端气象周的瞬时功率紧平衡压力。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-WORLD",
+        "PARAM-DEMAND-CAGR-WORLD-IEA",
+        "DOC-REP-REP-IEA-ELEC-2025",
+        "TECH-DC-TRAIN",
+        "TECH-LOAD-HVAC"
+      ],
+      "viewThemes": [
+        "宏观经济与用电增长",
+        "算力中心与新型负荷"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-WORLD",
+        "data": "#demand",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-WRL-GENERATION",
+      "targetId": "WRL",
+      "targetName": "全球总览",
+      "domainId": "generation",
+      "domainName": "电源建设现状与趋势",
+      "chartType": "capacity_diverging",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-WRL-CAP2025",
+          "label": "2025发电总装机容量",
+          "value": 10195.1,
+          "unit": "GW",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-WRL-WSCAP2025",
+          "label": "2025风电与光伏合计装机",
+          "value": 3682.7,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-WRL-CLEANSH2025",
+          "label": "2025清洁电源发电量占比",
+          "value": 42.5,
+          "unit": "%",
+          "refEntityId": "TECH-GEN-WIND",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-WRL-DSOLAR20_25",
+          "label": "2020—2025光伏装机五年净增",
+          "value": 1670.3,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年全球发电总装机突破万吉瓦大关达 10,195.1 GW，其中清洁电源装机 5,540.2 GW（风电+光伏合计 3,682.7 GW）；全年总发电量 31,984.5 TWh 中清洁电力占比达 42.5%（风光合计贡献 17.4%、水电 13.9%、核电 8.8%），2026年10月当月清洁发电占比进一步升至 44.8%。",
+        "historicalTrend": "2020—2025年全球光伏与风电装机五年分别净增 +1,670.3 GW 和 +558.0 GW，推动全球风光发电量占比由2015年的 4.5% 翻倍跃升至 17.4%；同期欧美合计净退役煤电逾 80 GW，但亚洲新兴经济体保供投产使全球煤电总装机仍净增 +168.9 GW、气电净增 +214.9 GW。",
+        "outlookTrend": "集中式与分布式光伏联同陆上风电已成为全球绝大多数地区度电成本最低的新增电源，预计未来五年全球每年新增可再生能源装机保持 600—800 GW 高位，电化学储能与气电/核电复苏共同填补系统灵活性需求。",
+        "keyBottlenecks": "当区域电网风光发电量占比跨越 20% 后，日落后晚峰光伏边际有效承载容量（ELCC 降至 6.5% 左右）锐减，午间负电价弃电与傍晚 3 小时陡峭爬坡成为全球高比例新能源电网共性运行瓶颈。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-WORLD",
+        "TECH-GEN-SOLAR",
+        "TECH-GEN-WIND",
+        "PARAM-SOLAR-ELCC-HIGHPEN",
+        "DOC-REP-REP-EMBER-GER-2025"
+      ],
+      "viewThemes": [
+        "新能源消纳与装机",
+        "源荷储灵活调节"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-WORLD",
+        "data": "#world",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-WRL-PLANNING",
+      "targetId": "WRL",
+      "targetName": "全球总览",
+      "domainId": "planning",
+      "domainName": "能源电力规划现状与趋势",
+      "chartType": "planning_milestone_radar",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "PLAN-WRL-RE2030-MULT",
+          "label": "COP28全球2030可再生装机目标倍数",
+          "value": 3.0,
+          "unit": "倍(约11,000 GW)",
+          "refEntityId": "DOC-SRC-IEA",
+          "route": "#tools/params"
+        },
+        {
+          "anchorId": "PLAN-WRL-CAP2025",
+          "label": "2025全球清洁电源在运装机基数",
+          "value": 5540.2,
+          "unit": "GW",
+          "refEntityId": "REG-GLB-WORLD",
+          "route": "#world"
+        },
+        {
+          "anchorId": "PLAN-WRL-DEM-CAGR",
+          "label": "IEA全球电力需求规划期基准增速",
+          "value": 3.9,
+          "unit": "%/年",
+          "refEntityId": "PARAM-DEMAND-CAGR-WORLD-IEA",
+          "route": "#tools/params"
+        }
+      ],
+      "sections": {
+        "currentStatus": "全球能源电力规划范式正由“单一脱碳装机目标导向”转向“清洁转型、充裕度安全与算力产业竞争力三元协同”：截至2025年全球清洁电源装机已达 5,540.2 GW，主要经济体普遍将电网灵活性、容量市场与需求侧响应纳入法定中长期规划。",
+        "historicalTrend": "过去十年全球电力规划经历了从固定上网电价补贴（FIT）驱动新能源起步，向竞争性招标、分时/现货价格信号及有效承载容量（ELCC）概率充裕度评估演进的制度跨越。",
+        "outlookTrend": "围绕全球2030年可再生能源装机增至 3.0 倍（约 11,000 GW）与能效提升翻倍路线图，结合年均 3.9% 的全球用电增长预期，各国新编五年/十年规划普遍大幅上调负荷预测边界与储能、跨区柔性互联配置比例。",
+        "keyBottlenecks": "规划前端普遍面临三大方法论挑战：一是新型算力与充电负荷预测在宏观自上而下与报装自下而上之间易出现重算或漏算；二是多极端气象水文年联合概率平衡尚未全面替代传统确定性典型日校核；三是灵活性调节资源成本疏导机制滞后于装机增速。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-WORLD",
+        "DOC-SRC-IEA",
+        "PARAM-DEMAND-CAGR-WORLD-IEA",
+        "POL-MECH-CAP-PRICE"
+      ],
+      "viewThemes": [
+        "电力市场与电碳机制",
+        "十五五与电力规划"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-WORLD",
+        "data": "#literature",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-CHN-ENERGY",
+      "targetId": "CHN",
+      "targetName": "中国（全国与南方五省区）",
+      "domainId": "energy",
+      "domainName": "能源发展现状与趋势",
+      "chartType": "sankey_energy_flow",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-CHN-PE2025",
+          "label": "2025一次能源消费总量",
+          "value": 45053.7,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-CHN-FOSSIL2025",
+          "label": "2025化石能源占一次能源比重",
+          "value": 87.5,
+          "unit": "%",
+          "refEntityId": "FUEL-COAL-THERMAL",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-CHN-TFEC2025",
+          "label": "2025终端用能电气化率",
+          "value": 29.5,
+          "unit": "%",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#world/elec"
+        },
+        {
+          "anchorId": "WE-CHN-EV2026",
+          "label": "2026累计新车电动化渗透率",
+          "value": 60.6,
+          "unit": "%",
+          "refEntityId": "TECH-LOAD-EV-FAST",
+          "route": "#world/elec"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年中国一次能源消费折合 45,053.7 TWh（同比+2.15%），原煤自给率保持 102.6% 的兜底高位，原油与天然气自给率分别为 26.7% 和 59.8%；终端用能电气化率按中电联国内统计口径达 29.5%（国际可比口径 28.61%），显著超越美国与欧盟，2026年1—11月新车电动化率达 60.6%。",
+        "historicalTrend": "2015—2025年中国一次能源消费年均复合增长 3.20%，终端电气化率较2000年大幅跃升 14.61 个百分点（年均提升约0.6—0.8个百分点），工业高温电加热、电动汽车与南方建筑空调电气化形成持续替代。",
+        "outlookTrend": "“十五五”期间随着能耗双控全面转向碳排放双控，国内煤炭消费由总量扩张转向电力顶峰兜底与现代煤化工原料集约利用，预计2030年全国终端用能电气化率将迈向 34%—35% 台阶，绿电直连与电氢耦合逐步打开重工业脱碳空间。",
+        "keyBottlenecks": "油气对外依存度偏高使沿海接收站 LNG 到岸成本易受霍尔木兹海峡等国际地缘海运波动冲击（直接传导至广东等受端省份气电边际成本），需持续强化电煤库存可用天数红线管理、大型储气设施与水风光储多能互补协同。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-CHN",
+        "REG-GRID-CSG5",
+        "PARAM-ELEC-SHARE-CN2025",
+        "POL-MECH-CARBON-DUAL",
+        "METRIC-LS-H6006939",
+        "METRIC-LS-D3220808"
+      ],
+      "viewThemes": [
+        "一次能源与燃料保供",
+        "终端电气化与转型"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-CHN",
+        "data": "#world/elec",
+        "tool": "#tools/fuel"
+      }
+    },
+    {
+      "cardId": "TREND-CHN-DEMAND",
+      "targetId": "CHN",
+      "targetName": "中国（全国与南方五省区）",
+      "domainId": "demand",
+      "domainName": "电力需求发展现状与趋势",
+      "chartType": "bubble_trajectory_35",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "ED-CHN-DEM2025",
+          "label": "2025用电总需求(国际可比口径)",
+          "value": 10486.3,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#demand/cn"
+        },
+        {
+          "anchorId": "ED-CHN-CAGR20_25",
+          "label": "2020—2025用电年均复合增速",
+          "value": 6.29,
+          "unit": "%/年",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#demand/cn"
+        },
+        {
+          "anchorId": "ED-CHN-PC2025",
+          "label": "2025人均用电量",
+          "value": 7460.0,
+          "unit": "kWh/人",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#demand/cn"
+        },
+        {
+          "anchorId": "ED-CHN-YTD2026",
+          "label": "2026-01 至 2026-10用电同比",
+          "value": 3.18,
+          "unit": "%",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#demand/cn"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年中国全社会用电量按国家能源局官方口径达 103,682 亿千瓦时（10,368.2 TWh，历史性首破10万亿千瓦时大关，同比+5.0%；Ember含厂用电可比口径为 10,486.3 TWh，占全球总用电的 32.79%），人均用电量达 7,460 kWh/人（超越欧盟均值）；其中南方五省区全社会用电合计达 1,839.7 TWh（18,397 亿千瓦时）。2026年1—10月全国全社会用电 89,442 亿千瓦时（国际口径同比+3.18%）。",
+        "historicalTrend": "“十四五”（2020—2025年）全国用电需求年均复合增速高达 6.29%（南方五省区五年复合增速达 7.31%），电力消费弹性系数持续大于 1.0；LMDI分解表明高技术及装备制造业（光伏锂电电子）、现代服务业（算力中心2025用电约1,700亿千瓦时、充换电服务业增速近50%）与城乡居民空调成为三大增量引擎。",
+        "outlookTrend": "综合中电联与规划智库基准研判，“十五五”（2026—2030年）全国全社会用电量预计保持 4.8% 左右（区间 4.2%—5.6%）的中高速增长，2030年迈上 13.0—13.6 万亿千瓦时台阶；广东电子算力与充换电、云南绿色铝硅、广西生态铝与沿海造纸、海南自贸港封关现代服务业将延续差异化增长动能。",
+        "keyBottlenecks": "夏季降温负荷占华东、广东等受端电网最高负荷比重已达 35%—45%（广东夏季月均温每偏高 1℃ 拉动当月电量约 3.4%），叠加晚峰无序充电与在线推理算力高同时率，使受端电网日内峰谷差与晚峰顶峰压力持续加剧。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-CHN",
+        "REG-GRID-CSG5",
+        "REG-CN-GD",
+        "PARAM-DEMAND-CAGR-CN-15FYP",
+        "PARAM-DC-SHARE-CN2030",
+        "PARAM-TEMP-ELAST-GD-SUMMER"
+      ],
+      "viewThemes": [
+        "宏观经济与用电增长",
+        "算力中心与新型负荷"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-CHN",
+        "data": "#demand/cn",
+        "tool": "#tools/weather-norm"
+      }
+    },
+    {
+      "cardId": "TREND-CHN-GENERATION",
+      "targetId": "CHN",
+      "targetName": "中国（全国与南方五省区）",
+      "domainId": "generation",
+      "domainName": "电源建设现状与趋势",
+      "chartType": "capacity_diverging",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-CHN-CAP2025",
+          "label": "2025发电总装机容量",
+          "value": 3726.5,
+          "unit": "GW",
+          "refEntityId": "REG-GLB-CHN",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-CHN-WSCAP2025",
+          "label": "2025风电与光伏合计装机",
+          "value": 1842.8,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-CHN-CLEANSH2025",
+          "label": "2025清洁电源发电量占比",
+          "value": 41.1,
+          "unit": "%",
+          "refEntityId": "TECH-GEN-WIND",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-CHN-DSOLAR20_25",
+          "label": "2020—2025光伏装机五年净增",
+          "value": 948.3,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年中国发电总装机达 3,726.5 GW（约37.3亿千瓦），清洁能源装机达 2,306.1 GW（占比超61%），其中风电与光伏合计装机高达 1,842.8 GW（历史性全面超越煤电的 1,243.3 GW）；全年发电量中清洁电力占 41.1%（风光占 21.9%、水电 13.2%），煤电以约33%的装机承担了 54.8% 的电量与主体顶峰调峰重任。",
+        "historicalTrend": "“十四五”（2020—2025年）中国电源建设实现跨越式扩容：五年间光伏装机净增 +948.3 GW、风电净增 +358.6 GW（合计新增超13亿千瓦），水电净增 +43.4 GW、核电净增 +12.6 GW；同时为应对2021—2022年缺电与枯水冲击，支撑性调节煤电与沿海调峰气电五年分别净增 +194.4 GW 与 +62.6 GW。",
+        "outlookTrend": "“十五五”期间沙戈荒大基地、西南水风光一体化基地与沿海核电、海上风电协同推进，全国年均新增风光装机预计维持 2.5—3.5 亿千瓦量级；现役煤电全面向“基础保障性与系统调节性电源”转型（最小技术出力压降至 25%—30%），抽水蓄能与 4 小时独立新型储能成为新建调节主力。",
+        "keyBottlenecks": "西南送端（云南、贵州、四川）水电枯汛出力悬殊（1—4月枯水期发电量仅为汛期月均的 46% 左右），若遇流域来水偏枯叠加受端连续高温静稳少风，跨省通道送电能力与受端晚峰可靠裕度仍面临复合考验。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-CHN",
+        "TECH-GEN-COAL",
+        "TECH-GEN-SOLAR",
+        "TECH-STORAGE-LFP",
+        "PARAM-HYDRO-DRY-FIRM",
+        "PARAM-COAL-FLEX-RETROFIT"
+      ],
+      "viewThemes": [
+        "新能源消纳与装机",
+        "源荷储灵活调节"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-CHN",
+        "data": "#atlas",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-CHN-PLANNING",
+      "targetId": "CHN",
+      "targetName": "中国（全国与南方五省区）",
+      "domainId": "planning",
+      "domainName": "能源电力规划现状与趋势",
+      "chartType": "planning_milestone_radar",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "PLAN-CHN-CAPPRICE2026",
+          "label": "2026年起煤电容量电价固定成本回收下限",
+          "value": 165.0,
+          "unit": "元/(千瓦·年)",
+          "refEntityId": "PARAM-COAL-CAP-PRICE-2026",
+          "route": "#tools/params"
+        },
+        {
+          "anchorId": "PLAN-CHN-DR-TARGET",
+          "label": "新型电力系统需求响应能力建设目标",
+          "value": 5.0,
+          "unit": "%最大负荷",
+          "refEntityId": "POL-MECH-DR-INCENTIVE",
+          "route": "#policy"
+        },
+        {
+          "anchorId": "PLAN-CHN-TFEC2030",
+          "label": "2030全国终端用能电气化率规划预期",
+          "value": 35.0,
+          "unit": "%",
+          "refEntityId": "PARAM-ELEC-SHARE-CN2025",
+          "route": "#world/elec"
+        },
+        {
+          "anchorId": "PLAN-CHN-PUE-HUB",
+          "label": "国家枢纽节点新建算力中心PUE准入上限",
+          "value": 1.25,
+          "unit": "无量纲",
+          "refEntityId": "PARAM-DC-PUE-LIQUID",
+          "route": "#tools/params"
+        }
+      ],
+      "sections": {
+        "currentStatus": "我国正处于“十四五”收官与“十五五”能源电力规划编制定界关键期，已形成以《加快构建新型电力系统行动方案（2024—2027年）》为纲领、全国统一电力市场体系与容量/分时电价机制相配套的规划治理架构：2026年起煤电容量电价固定成本回收比例正式提升至不低于50%（165.0 元/(千瓦·年)），新建国家枢纽算力中心严格执行 PUE≤1.25 与高比例绿电协同标准。",
+        "historicalTrend": "国内电力规划重心已从早期的“保电量总量平衡为主”，全面演进为“夏冬晚峰电力顶峰、月度枯汛电量、午间深谷消纳与傍晚爬坡调峰、碳排放双控非化石消纳责任权重”四维一体协同平衡，南方区域率先跑通跨省区现货市场连续结算运行。",
+        "outlookTrend": "面向2030年非化石能源消费占比25%以上与终端电气化率迈向 35.0% 的目标，“十五五”规划前端重点强化负荷侧最大负荷 5.0% 左右的市场化需求响应能力（高温高负荷省份达10%）、虚拟电厂聚合入市、算电协同布局及西电东送水风光储互补调节。",
+        "keyBottlenecks": "规划前端需严防两类倾向：一是脱离产业增加值单耗与投入产出约束盲目线性外推新兴负荷；二是忽视极端枯水年叠加副高持续高温少风周的多因素耦合保供缺口，需以LDC尖峰前50/300小时切片精细区分轻资产需求响应与重资产储能/电源分工。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-CHN",
+        "REG-GRID-CSG5",
+        "PARAM-COAL-CAP-PRICE-2026",
+        "PARAM-TOU-PEAK-VALLEY-RATIO",
+        "PARAM-DC-PUE-LIQUID",
+        "POL-DOC-vpp-814",
+        "POL-DOC-southern-market-715"
+      ],
+      "viewThemes": [
+        "电力市场与电碳机制",
+        "十五五与电力规划"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-CHN",
+        "data": "#policy",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-USA-ENERGY",
+      "targetId": "USA",
+      "targetName": "美国",
+      "domainId": "energy",
+      "domainName": "能源发展现状与趋势",
+      "chartType": "sankey_energy_flow",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-USA-PE2025",
+          "label": "2025一次能源消费总量",
+          "value": 26063.5,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-USA-FOSSIL2025",
+          "label": "2025化石能源占一次能源比重",
+          "value": 83.2,
+          "unit": "%",
+          "refEntityId": "FUEL-COAL-THERMAL",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-USA-TFEC2025",
+          "label": "2025终端用能电气化率",
+          "value": 22.05,
+          "unit": "%",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#world/elec"
+        },
+        {
+          "anchorId": "WE-USA-EV2026",
+          "label": "2026累计新车电动化渗透率",
+          "value": 7.4,
+          "unit": "%",
+          "refEntityId": "TECH-LOAD-EV-FAST",
+          "route": "#world/elec"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年美国一次能源消费达 26,063.5 TWh（人均高达 75,051 kWh），依托页岩油气革命实现煤炭（自给率 126.5%）、石油（102.3%）与天然气（117.5%）全面净出口；终端用能电气化率为 22.05%（EIA含化工原料口径为 18.03%），2026年累计新车电动化率为 7.4%。",
+        "historicalTrend": "2015—2025年美国一次能源总量年均微增 0.25%，内部完成显著“以气代煤”转换（天然气占一次能源比重升至 35.0%，煤炭压缩至 9.3%），但过去十五年终端电气化率仅较2010年微升 0.41 个百分点。",
+        "outlookTrend": "根据美国 EIA 展望，本土低成本亨利枢纽（Henry Hub）天然气与 LNG 出口液化能力扩张将继续主导美国一次能源供给增量；终端电气化增量主要集中在商业算力集群供电扩张与南部阳光带热泵制冷采暖普及。",
+        "keyBottlenecks": "联邦与州级清洁补贴政策周期摇摆导致交通电动化渗透显著慢于中欧；同时北美本土 LNG 出口长协大幅增长正逐步增强美国国内气价与欧洲 TTF、亚洲现货气价的冬季寒潮联动波动。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-USA",
+        "FUEL-GAS-PIPE",
+        "FUEL-GAS-LNG",
+        "DOC-REP-REP-EIA-AEO-STEO-2025"
+      ],
+      "viewThemes": [
+        "一次能源与燃料保供",
+        "终端电气化与转型"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-USA",
+        "data": "#world",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-USA-DEMAND",
+      "targetId": "USA",
+      "targetName": "美国",
+      "domainId": "demand",
+      "domainName": "电力需求发展现状与趋势",
+      "chartType": "bubble_trajectory_35",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "ED-USA-DEM2025",
+          "label": "2025用电总需求(国际可比口径)",
+          "value": 4532.1,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-USA-CAGR20_25",
+          "label": "2020—2025用电年均复合增速",
+          "value": 2.07,
+          "unit": "%/年",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-USA-PC2025",
+          "label": "2025人均用电量",
+          "value": 13061.0,
+          "unit": "kWh/人",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-USA-YTD2026",
+          "label": "2026-01 至 2026-10用电同比",
+          "value": 3.04,
+          "unit": "%",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#demand"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年美国电力总需求达 4,532.1 TWh（同比+2.89%，占全球 14.17%），人均用电量高达 13,061 kWh/人；2026年1—10月累计用电需求同比继续增长 +3.04%，彻底打破2005—2020年长达十五年的零增长平台期。",
+        "historicalTrend": "美国用电年均复合增速由2000—2025长周期的 0.67% 显著抬升至2020—2025年的 2.07%，北弗吉尼亚（PJM-DOM）、得州（ERCOT）等超大规模 AI 数据中心走廊及半导体电池制造业回流成为核心拐点推手。",
+        "outlookTrend": "据 NERC《长周期可靠性评估（LTRA）》与 LBNL 算力报告，北美未来十年夏季峰值负荷累计增量预测上调至 122 GW 以上（年均增速 1.7%—2.6%，较三年前预测翻倍），其中美国数据中心用电占比预计由 4.4% 升至2028年的 6.7%—12.0%（325—580 TWh）。",
+        "keyBottlenecks": "大负荷并网排期拥堵与超高压变压器交付周期延长（普遍达 3—5 年）成为北美算力中心落地首要硬约束，同时冬季极地涡旋寒潮频发使南部电采暖州面临严峻冬峰失负荷风险。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-USA",
+        "PARAM-DEMAND-CAGR-US-NERC",
+        "PARAM-DC-SHARE-US2028",
+        "DOC-REP-REP-LBNL-DC-2024",
+        "DOC-REP-REP-NERC-LTRA-2024"
+      ],
+      "viewThemes": [
+        "宏观经济与用电增长",
+        "算力中心与新型负荷"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-USA",
+        "data": "#demand",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-USA-GENERATION",
+      "targetId": "USA",
+      "targetName": "美国",
+      "domainId": "generation",
+      "domainName": "电源建设现状与趋势",
+      "chartType": "capacity_diverging",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-USA-CAP2025",
+          "label": "2025发电总装机容量",
+          "value": 1333.2,
+          "unit": "GW",
+          "refEntityId": "REG-GLB-USA",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-USA-WSCAP2025",
+          "label": "2025风电与光伏合计装机",
+          "value": 370.4,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-USA-CLEANSH2025",
+          "label": "2025清洁电源发电量占比",
+          "value": 43.0,
+          "unit": "%",
+          "refEntityId": "TECH-GEN-WIND",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-USA-DSOLAR20_25",
+          "label": "2020—2025光伏装机五年净增",
+          "value": 135.8,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年美国发电总装机为 1,333.2 GW，呈现“气电主导、风光追赶、核电稳基荷、煤电加速退坡”格局：气电装机 549.8 GW 贡献了全国 40.0% 的发电量，清洁电源合计发电占比达 43.0%（其中核电 17.4%、风光合计 18.9%、水电 5.3%）。",
+        "historicalTrend": "2020—2025年美国电源结构经历剧烈“退煤增光储气”更替：五年间煤电装机净退役 -45.0 GW（由 233.8 GW 缩减至 188.9 GW），同期光伏装机净增 +135.8 GW、风电净增 +40.4 GW、气电净增 +27.2 GW，加州 CAISO 与得州 ERCOT 公用事业级 4 小时锂电储能快速成规模。",
+        "outlookTrend": "为满足 AI 智算集群高可靠 24×7 基荷与晚峰顶峰需求，美国公用事业公司正显著上调联合循环/单循环气电新建计划，并通过重启/延寿存量核电与签订小型模块化核电（SMR）长协巩固无碳基荷，光伏配储继续领跑并网队列。",
+        "keyBottlenecks": "NERC 可靠性评估警示：PJM、MISO 等区域在算力负荷激增背景下若按原定时间表继续关停煤气可控机组，而并网排队中的风光储项目实际投产率滞后，未来五年夏冬极端峰荷时段将出现可调度容量缺口。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-USA",
+        "TECH-GEN-GAS",
+        "TECH-GEN-NUCLEAR",
+        "PARAM-BESS-4H-US-ATB",
+        "PARAM-BESS-4H-ELCC",
+        "DOC-REP-REP-NERC-LTRA-2024"
+      ],
+      "viewThemes": [
+        "新能源消纳与装机",
+        "源荷储灵活调节"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-USA",
+        "data": "#world",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-USA-PLANNING",
+      "targetId": "USA",
+      "targetName": "美国",
+      "domainId": "planning",
+      "domainName": "能源电力规划现状与趋势",
+      "chartType": "planning_milestone_radar",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "PLAN-USA-NERC-ADD10Y",
+          "label": "NERC北美未来10年夏季峰值负荷上调增量",
+          "value": 122.0,
+          "unit": "GW",
+          "refEntityId": "PARAM-DEMAND-CAGR-US-NERC",
+          "route": "#tools/params"
+        },
+        {
+          "anchorId": "PLAN-USA-SOLAR-ELCC",
+          "label": "高渗透区光伏晚峰边际容量可信度ELCC",
+          "value": 6.5,
+          "unit": "%",
+          "refEntityId": "PARAM-SOLAR-ELCC-HIGHPEN",
+          "route": "#tools/params"
+        },
+        {
+          "anchorId": "PLAN-USA-BESS4H-ELCC",
+          "label": "4小时独立储能系统容量可信度ELCC",
+          "value": 78.0,
+          "unit": "%",
+          "refEntityId": "PARAM-BESS-4H-ELCC",
+          "route": "#tools/params"
+        }
+      ],
+      "sections": {
+        "currentStatus": "美国无单一全国指令性电力规划，而是由联邦 FERC 法令（如促进长周期区域电网规划的 Order 1920）、NERC 年度法定长周期可靠性评估（LTRA）及各大 RTO/ISO（PJM、CAISO、ERCOT、MISO）容量市场与综合资源规划（IRP）共同构成分散式规划体系。",
+        "historicalTrend": "近年北美各大电网在资源充裕度规划方法论上率先完成由传统装机备用率向“边际有效承载容量（ELCC）”核算的全面切换：高渗透区光伏边际 ELCC 已核减至 6.5% 左右，而 4 小时储能系统获核 78.0% 左右高容量信用。",
+        "outlookTrend": "面对未来十年北美夏季峰值负荷净增 122.0 GW 的陡峭上调曲线，PJM 等容量市场出清价格大幅跳涨以激励可控电源留存与新建，各大公用事业 IRP 普遍增设超大规模算力大用户专项并网押金、自带电源（BYOG）与可中断负荷条款。",
+        "keyBottlenecks": "跨州跨 RTO 输电走廊审批权碎片化、并网队列“先到先得”转“集群成熟度筛选”改革过渡阵痛，导致数千吉瓦在排风光储项目并网落地周期高度不确定。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-USA",
+        "DOC-SRC-NERC",
+        "DOC-SRC-PJM",
+        "PARAM-DEMAND-CAGR-US-NERC",
+        "PARAM-SOLAR-ELCC-HIGHPEN",
+        "PARAM-BESS-4H-ELCC"
+      ],
+      "viewThemes": [
+        "电力市场与电碳机制",
+        "十五五与电力规划"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-USA",
+        "data": "#literature",
+        "tool": "#tools/params"
+      }
+    },
+    {
+      "cardId": "TREND-EU-ENERGY",
+      "targetId": "EU",
+      "targetName": "欧盟（EU-27）",
+      "domainId": "energy",
+      "domainName": "能源发展现状与趋势",
+      "chartType": "sankey_energy_flow",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-EU-PE2025",
+          "label": "2025一次能源消费总量",
+          "value": 14497.9,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-EU-FOSSIL2025",
+          "label": "2025化石能源占一次能源比重",
+          "value": 73.2,
+          "unit": "%",
+          "refEntityId": "FUEL-COAL-THERMAL",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-EU-TFEC2025",
+          "label": "2025终端用能电气化率",
+          "value": 23.58,
+          "unit": "%",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#world/elec"
+        },
+        {
+          "anchorId": "WE-EU-EV2026",
+          "label": "2026累计新车电动化渗透率",
+          "value": 33.4,
+          "unit": "%",
+          "refEntityId": "TECH-LOAD-EV-FAST",
+          "route": "#world/elec"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年欧盟27国一次能源消费为 14,497.9 TWh（同比+0.18%），化石能源占比已压降至 73.2%（低碳能源占 26.8% 为四大经济体最高），但油气资源禀赋匮乏（石油自给率仅 3.0%、天然气自给率 10.3%）；终端电气化率达 23.58%，2026年新车电动化率达 33.4%。",
+        "historicalTrend": "2015—2025年欧盟一次能源消费呈现总量脱钩负增长（年均复合 -1.14%），俄乌管道气断供危机后大幅压缩天然气与煤炭消费，清洁终端电气化率达 16.73% 领跑主要经济体。",
+        "outlookTrend": "在欧盟 REPowerEU 与 2030/2040 气候法框架下，建筑部门空气源热泵替代燃气锅炉、乘用车电动化与北欧/伊比利亚绿氢电解槽是推升终端电气化率跨越 30% 的核心抓手。",
+        "keyBottlenecks": "海运进口 LNG 替代俄气后，欧洲工业终端用能与电价中枢仍显著高于中美，导致化工、化肥、有色及钢铁等高载能制造业产能持续承压，部分用能降幅源于高耗能工业需求外迁而非纯能效进步。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-EU",
+        "FUEL-GAS-LNG",
+        "PARAM-HP-WINTER-COP",
+        "DOC-REP-REP-ENTSOE-ERAA-TYNDP"
+      ],
+      "viewThemes": [
+        "一次能源与燃料保供",
+        "终端电气化与转型"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-EU",
+        "data": "#world/elec",
+        "tool": "#tools/fuel"
+      }
+    },
+    {
+      "cardId": "TREND-EU-DEMAND",
+      "targetId": "EU",
+      "targetName": "欧盟（EU-27）",
+      "domainId": "demand",
+      "domainName": "电力需求发展现状与趋势",
+      "chartType": "bubble_trajectory_35",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "ED-EU-DEM2025",
+          "label": "2025用电总需求(国际可比口径)",
+          "value": 2773.4,
+          "unit": "TWh",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-EU-CAGR20_25",
+          "label": "2020—2025用电年均复合增速",
+          "value": 0.05,
+          "unit": "%/年",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-EU-PC2025",
+          "label": "2025人均用电量",
+          "value": 6180.0,
+          "unit": "kWh/人",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#demand"
+        },
+        {
+          "anchorId": "ED-EU-YTD2026",
+          "label": "2026-01 至 2026-11用电同比",
+          "value": 2.63,
+          "unit": "%",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#demand"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年欧盟27国电力总需求为 2,773.4 TWh（同比微增+0.51%，占全球 8.67%），人均用电量 6,180 kWh/人；进入2026年后用电明显温和复苏，2026年1—11月累计用电同比增长 +2.63%。",
+        "historicalTrend": "受2022—2023年欧洲能源危机高电价抑制高载能工业开工及温和暖冬影响，2015—2025年欧盟用电年均复合增速为 -0.32%（2020—2025年为 +0.05%），2025年总量仍略低于2015年水平。",
+        "outlookTrend": "据 ENTSO-E 十年规划（TYNDP）与 IEA 预测，随着批发市场电价中枢回稳，建筑热泵采暖、电动汽车（2026新车渗透率已达 {ws['evSharePct']:.1f}%）、爱尔兰/法兰克福/北欧算力中心与工业绿氢电解槽将驱动欧盟电力需求重回年均 1.8%—2.5% 正增长通道。",
+        "keyBottlenecks": "欧洲冬季负荷对气温高度敏感（如法国 RTE 电网冬季气温每降 1℃ 负荷骤增约 2,400 MW），热泵快速普及将进一步放大严寒无风周（Dunkelflaute）的跨国功率支援压力。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-EU",
+        "PARAM-TEMP-ELAST-EU-WINTER",
+        "DOC-REP-REP-ENTSOE-ERAA-TYNDP",
+        "TECH-LOAD-HVAC"
+      ],
+      "viewThemes": [
+        "宏观经济与用电增长",
+        "算力中心与新型负荷"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-EU",
+        "data": "#demand",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-EU-GENERATION",
+      "targetId": "EU",
+      "targetName": "欧盟（EU-27）",
+      "domainId": "generation",
+      "domainName": "电源建设现状与趋势",
+      "chartType": "capacity_diverging",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "WE-EU-CAP2025",
+          "label": "2025发电总装机容量",
+          "value": 1199.5,
+          "unit": "GW",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-EU-WSCAP2025",
+          "label": "2025风电与光伏合计装机",
+          "value": 609.8,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-EU-CLEANSH2025",
+          "label": "2025清洁电源发电量占比",
+          "value": 70.9,
+          "unit": "%",
+          "refEntityId": "TECH-GEN-WIND",
+          "route": "#world"
+        },
+        {
+          "anchorId": "WE-EU-DSOLAR20_25",
+          "label": "2020—2025光伏装机五年净增",
+          "value": 229.4,
+          "unit": "GW",
+          "refEntityId": "TECH-GEN-SOLAR",
+          "route": "#world"
+        }
+      ],
+      "sections": {
+        "currentStatus": "2025年欧盟27国发电总装机达 1,199.5 GW，清洁电源装机高达 872.3 GW（占总装机 72.7%），风电与光伏合计装机 609.8 GW；全年清洁电力发电占比高达 70.9%（风光合计贡献 30.2%、核电 23.3%、水电 11.6%），煤电发电占比已压缩至 9.3%，度电碳强度低至 210.8 gCO₂/kWh。",
+        "historicalTrend": "2020—2025年欧盟加速淘汰传统火电并承受部分核电退出：五年间煤电装机净退役 -36.0 GW、核电净减少 -10.6 GW（德国全面退核影响），同时光伏装机爆发式净增 +229.4 GW、风电净增 +66.4 GW，清洁发电占比较2015年（57.2%）大幅提升 13.7 个百分点。",
+        "outlookTrend": "欧盟正以北海海上风电互联走廊、分布式屋顶光伏配储及法国核电稳发延寿为核心支柱，力争2030年可再生能源发电占比突破 65%—70%、整体无碳电力占比超过 85%。",
+        "keyBottlenecks": "煤核可控容量双降后，欧洲电网在春季周末午间频繁出现大范围负电价，而在冬季静稳阴冷周则高度依赖跨国联络线互济、水库调节与高成本燃气机组保底。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-EU",
+        "TECH-GEN-WIND",
+        "TECH-GEN-OFFWIND",
+        "TECH-GEN-NUCLEAR",
+        "PARAM-EU-LOLE-STANDARD"
+      ],
+      "viewThemes": [
+        "新能源消纳与装机",
+        "源荷储灵活调节"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-EU",
+        "data": "#world",
+        "tool": "#tools/load-balance"
+      }
+    },
+    {
+      "cardId": "TREND-EU-PLANNING",
+      "targetId": "EU",
+      "targetName": "欧盟（EU-27）",
+      "domainId": "planning",
+      "domainName": "能源电力规划现状与趋势",
+      "chartType": "planning_milestone_radar",
+      "reviewBadge": "多源数据与报告 AI 综合提炼 · 人工复核定稿 | 2026Q4",
+      "triggerEvent": "quarterly_routine",
+      "updatedPeriod": "2026Q4",
+      "computedAnchors": [
+        {
+          "anchorId": "PLAN-EU-LOLE",
+          "label": "欧洲核心成员国规划充裕度失负荷期望标准",
+          "value": 3.0,
+          "unit": "小时/年",
+          "refEntityId": "PARAM-EU-LOLE-STANDARD",
+          "route": "#tools/params"
+        },
+        {
+          "anchorId": "PLAN-EU-CLEAN2025",
+          "label": "2025欧盟清洁电力实绩起点",
+          "value": 70.9,
+          "unit": "%",
+          "refEntityId": "REG-GLB-EU",
+          "route": "#world"
+        },
+        {
+          "anchorId": "PLAN-EU-WINTER-SENS",
+          "label": "法国RTE冬季电采暖负荷降温敏感度基准",
+          "value": 2400.0,
+          "unit": "MW/℃",
+          "refEntityId": "PARAM-TEMP-ELAST-EU-WINTER",
+          "route": "#tools/params"
+        }
+      ],
+      "sections": {
+        "currentStatus": "欧盟通过法定《国家能源与气候计划（NECPs）》、ENTSO-E 双年度《十年电网发展规划（TYNDP）》与年度《欧洲资源充裕度评估（ERAA）》建立起跨国高度一体化的顶层规划框架，核心成员国普遍以失负荷期望 LOLE ≤ 3.0 小时/年作为容量充裕度刚性红线，当前清洁发电占比已达 70.9%。",
+        "historicalTrend": "经历了2022年气电价格飙升冲击后，欧盟于2024年完成电力市场设计改革（EMD），在保留日前/日内边际出清现货市场价格信号的同时，全面引入双向差价合约（Two-way CfDs）、长期购电协议（PPAs）与常态化容量补偿机制。",
+        "outlookTrend": "欧盟 2030 电网行动计划聚焦跨国联络线互联率提升（目标达装机 15%）、北海海上风电混合互联枢纽以及配电网数字化扩容，以承载热泵（法国冬季每降温 1℃ 拉动 2,400.0 MW）与高比例分布式光储车接入。",
+        "keyBottlenecks": "成员国间核电与纯可再生路线分歧、南北输电通道公众邻避审批缓慢，以及高比例新能源下系统转动惯量与无功支撑下降（如伊比利亚半岛高渗透断面运行风险），构成欧洲规划落地的主要挑战。"
+      },
+      "boundEntityIds": [
+        "REG-GLB-EU",
+        "DOC-SRC-ENTSOE",
+        "PARAM-EU-LOLE-STANDARD",
+        "PARAM-TEMP-ELAST-EU-WINTER",
+        "DOC-REP-REP-ENTSOE-ERAA-TYNDP"
+      ],
+      "viewThemes": [
+        "电力市场与电碳机制",
+        "十五五与电力规划"
+      ],
+      "penetrationLinks": {
+        "graph": "#graph/REG-GLB-EU",
+        "data": "#literature",
+        "tool": "#tools/params"
+      }
+    }
+  ]
+}

@@ -57,7 +57,7 @@
     return '<header class="k-lead">'+(overline?'<span>'+escape(overline)+'</span>':'')+'<h1>'+escape(title)+'</h1><p>'+escape(body)+'</p></header>';
   }
   function topLinks(){
-    return '<nav class="h-tools" aria-label="研究专题工具">'+link('data','指标数据表')+link('regions','南方五省区')+link('sources','研究条目检索')+'</nav>';
+    return '<nav class="h-tools" aria-label="研究专题与四层架构贯通">'+link('data','指标数据表')+link('regions','南方五省区')+link('sources','研究条目检索')+'<a href="#trends">现状趋势综论 ↗</a><a href="#graph">领域知识图谱 ↗</a><a href="#literature">文献与参数库 ↗</a><a href="#tools">定量回测工具 ↗</a></nav>';
   }
   const provinceNav=()=>'<nav class="k-provs" aria-label="省区">'+provinces.map((p,i)=>link('region-'+i,p[0])).join('')+'</nav>';
   const topicNav=()=>'<nav class="k-provs" aria-label="分析专题">'+topics.map(t=>link(t.id,t.title)).join('')+'</nav>';

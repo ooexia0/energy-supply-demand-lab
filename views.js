@@ -452,7 +452,7 @@
     return {
       kicker: '观点 · 最新观点',
       title: '能源电力与关联产业发展观点',
-      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》2026 年以来专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均附一手连续原文引语。' + latestSentence,
+      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》2026 年以来专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均属单一机构或报刊原始判断存档（附一手连续原文引语）；若需查阅跨来源统计锚定综合提炼与交互图表，请前往 <a href="#trends">研究 · 现状与趋势综论 ↗</a>。' + latestSentence,
       facts: [
         ['收录观点', views.length, '条'],
         ['电力报·能源报', pressViews.length, '条'],
@@ -499,7 +499,7 @@
       '<div class="db-views-links"><a class="textlink" href="#views/press">电力报·能源报（' + pressCount + '） ↗</a>' +
       '<a class="textlink" href="#views/broker">券商与投行研判（' + brokerCount + '） ↗</a>' +
       '<a class="textlink" href="#views/compare">多机构预测对照（' + (viewsData?.comparisons?.length || 0) + '） ↗</a>' +
-      '<a class="textlink" href="#views">全部 ' + list.length + ' 条观点 ↗</a></div></div>' +
+      '<a class="textlink" href="#trends">跨源现状趋势综论 ↗</a><a class="textlink" href="#views">全部 ' + list.length + ' 条原始观点 ↗</a></div></div>' +
       '<div class="db-policy-grid">' + cards + '</div></section>';
   }
 

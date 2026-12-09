@@ -54,11 +54,11 @@
     data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['supply','保供与气象水文'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/press','电力报·能源报'],['views/broker','券商与投行'],['views/reports','定期报告'],['views/compare','预测对照']]},
-    study: {label:'研究', tabs:[['knowledge','研究专题'],['graph','领域知识图谱'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
+    study: {label:'研究', tabs:[['trends','现状与趋势综论'],['knowledge','研究专题'],['graph','领域知识图谱'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', views:'views', knowledge:'study', graph:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
+    policy:'policy', views:'views', trends:'study', knowledge:'study', graph:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
@@ -72,6 +72,7 @@
       ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
       ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看五维研判与官方权威解读。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
+      ['trends/CHN-demand','全球与中美欧在能源发展、电力需求、电源建设与规划上的现状与中长期趋势如何？'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/weather-norm','剔除高温冷冬与春节错期后，重点省区真实内生用电增速是多少？'],
       ['tools/lmdi-econ','“十四五”各省用电增长来自经济规模、产业结构还是单耗变化？'],
@@ -276,6 +277,12 @@
         lead:'每周自动跟踪 OpenAlex、Crossref 国内外核心电力与能源经济期刊及 arXiv（eess.SY）最新论文题录摘要，并定期归集 IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA 与国内权威机构公开报告附表；收录经核对公开报告与政策原文的 6 大类 36 项技术经济基准参数表及 data/ingest 准入红线规范。另可前往 <a href="#tools/params">工具 · 技术经济参数对比 ↗</a> 执行区间可视化横比与导出。',
         facts:[['期刊与权威报告','10+','套'],['已核录基准参数','36','项'],['更新机制','待审把关']],
         run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
+    },
+    trends(focus) {
+      return {kicker:'研究 · 现状与趋势综论', title:'全球及主要国家分领域现状与趋势综论', badge:'real',
+        lead:'建立在全站统计实绩、权威公开报告与定量回测工具信任底座之上，采取“Python 统计锚点预计算 + 站内图谱实体 ID 硬性绑定校验 + 季度/年度及四大旗舰报告白名单更新”机制，围绕全球总览、中国（含南方五省区）、美国、欧盟在能源发展、电力需求、电源建设、能源电力规划四大核心领域输出四段式定论与可导出高清白底 SVG/PNG 交互图表，并与 #views 机构原始观点引语严格区分。',
+        facts:[['首批核心矩阵','4×4','组'],['交互导出图表','4','套'],['溯源绑定','100%','核验']],
+        run:m => window.LabDomainTrends.render(m, focus)};
     },
     graph(focus) {
       let nodeId = '';
