@@ -17,17 +17,17 @@ on:
           - china_five_year_plan_policy
           - us_eu_adequacy_release
       target_scope:
-        description: 'Observation object to recalculate (supports partial single-country refresh)'
+        description: 'Observation object to recalculate (supports partial single-country refresh across all 7 objects)'
         required: true
         type: choice
         default: CHN
-        options: [ALL, WRL, CHN, USA, EU]
+        options: [ALL, WRL, CHN, USA, EU, JPN, IND, ASEAN]
       domain_scope:
-        description: 'Domain to recalculate (supports partial single-domain refresh)'
+        description: 'Domain to recalculate (supports partial single-domain refresh across all 7 domains)'
         required: true
         type: choice
         default: demand
-        options: [ALL, energy, demand, generation, planning]
+        options: [ALL, energy, demand, generation, planning, industry, forecast, business]
 
 concurrency:
   group: domain-trends-synthesis
@@ -37,7 +37,7 @@ permissions: {}
 jobs:
   synthesize_review_draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:

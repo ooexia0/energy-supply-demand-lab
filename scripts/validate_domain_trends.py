@@ -1,11 +1,14 @@
 """CI gate validating `data/trends/domain-trends.json` and any `data/review/trends/*.json` files.
 
 Enforces:
-1. Complete 4x4 Batch-1 coverage (WRL, CHN, USA, EU × energy, demand, generation, planning = 16 cards).
+1. Complete 7x7 matrix coverage (WRL, CHN, USA, EU, JPN, IND, ASEAN ×
+   energy, demand, generation, planning, industry, forecast, business = 49 cards).
 2. Explicit provenance badge `[多源数据与报告 AI 综合提炼 · 人工复核定稿 | ...]` distinct from `#views` raw quotes.
 3. Strict trigger-event whitelist enforcement.
 4. 100% of `boundEntityIds` and `computedAnchors[].refEntityId` must exist in `data/knowledge-graph.json`.
-5. Numeric consistency: pre-computed anchor values must match live `world-energy.json` / `electricity-demand.json` snapshots and appear faithfully in card prose.
+5. Numeric consistency: pre-computed anchor values must match live `world-energy.json` / `electricity-demand.json`
+   snapshots (including ASEAN-6 primary energy sum) and appear faithfully in card prose.
+6. Complete chart benchmark schemas for Charts 1–6 (`planningBenchmarks`, `forecastBenchmarks`, `matrixBenchmarks`).
 """
 from __future__ import annotations
 
@@ -13,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from synthesize_domain_trends import ALLOWED_TRIGGERS, DOMAINS, TARGETS, validate_single_card
+from synthesize_domain_trends import ALLOWED_TRIGGERS, ASEAN6_IDS, DOMAINS, TARGETS, validate_single_card
 
 ROOT = Path(__file__).resolve().parents[1]
 TRENDS_PATH = ROOT / "data" / "trends" / "domain-trends.json"
@@ -32,12 +35,14 @@ def main() -> int:
 
     we = {x["id"]: x["snapshot"] for x in json.loads(WE_PATH.read_text("utf-8"))["economies"]}
     ed = {x["id"]: x["snapshot"] for x in json.loads(ED_PATH.read_text("utf-8"))["global"]["economies"]}
+    asean6_pe = round(sum(we[c]["totalEnergyTWh"] for c in ASEAN6_IDS), 1)
 
     payload = json.loads(TRENDS_PATH.read_text("utf-8"))
     cards = payload.get("cards", [])
     expected_pairs = {(t, d) for t in TARGETS for d in DOMAINS}
     got_pairs = {(c.get("targetId"), c.get("domainId")) for c in cards}
-    assert got_pairs == expected_pairs, f"4x4 matrix mismatch: missing {expected_pairs - got_pairs}"
+    assert len(expected_pairs) == 49, f"Expected 49 target×domain combinations, got {len(expected_pairs)}"
+    assert got_pairs == expected_pairs, f"7x7 matrix mismatch: missing {expected_pairs - got_pairs}"
 
     for card in cards:
         badge = str(card.get("reviewBadge") or "")
@@ -45,20 +50,38 @@ def main() -> int:
         validate_single_card(card, valid_kg_ids)
         for anc in card.get("computedAnchors", []):
             assert anc.get("refEntityId") in valid_kg_ids, f"{card['cardId']} anchor refEntityId {anc.get('refEntityId')} not in KG"
-            # Cross-verify headline energy & demand anchors directly against live world-energy.json & electricity-demand.json
             aid = anc["anchorId"]
             tid = card["targetId"]
             if aid == f"WE-{tid}-PE2025":
                 assert abs(anc["value"] - round(we[tid]["totalEnergyTWh"], 1)) < 0.2
-            elif aid == f"ED-{tid}-DEM2025":
+            elif aid == "WE-ASEAN-PE6_2025":
+                assert abs(anc["value"] - asean6_pe) < 0.2
+            elif aid == f"ED-{tid}-DEM2025" or aid == f"FC-{tid}-BASE2025":
                 assert abs(anc["value"] - round(ed[tid]["demandTWh"], 1)) < 0.2
             elif aid == f"WE-{tid}-CAP2025":
                 assert abs(anc["value"] - round(we[tid]["totalCapGW"], 1)) < 0.2
 
-    # Verify planning radar benchmark dimensions
+    # Verify Chart 4 planning radar benchmarks (all 7 objects x 6 dimensions)
     pb = payload.get("planningBenchmarks", {})
     assert len(pb.get("dimensions", [])) == 6
     assert set(pb.get("objects", {}).keys()) == set(TARGETS.keys())
+
+    # Verify Chart 5 multi-institution forecast fan & upward revision benchmarks (all 7 objects)
+    fb = payload.get("forecastBenchmarks", {}).get("objects", {})
+    assert set(fb.keys()) == set(TARGETS.keys())
+    for tid, fobj in fb.items():
+        assert len(fobj.get("historicalActual", [])) == 6, f"{tid} historicalActual length != 6"
+        for bkey in ("low", "mid", "high"):
+            assert len(fobj.get("fanBands", {}).get(bkey, [])) == 5, f"{tid} fanBands.{bkey} length != 5"
+        assert len(fobj.get("institutions2030", [])) >= 3, f"{tid} institutions2030 < 3"
+        assert len(fobj.get("revisions", [])) == 3, f"{tid} revisions != 3"
+
+    # Verify Chart 6 dual-mode heatmap matrices (all 7 objects x 6 columns each)
+    mb = payload.get("matrixBenchmarks", {})
+    ind_m = mb.get("industryMatrix", {})
+    biz_m = mb.get("businessMatrix", {})
+    assert len(ind_m.get("columns", [])) == 6 and len(ind_m.get("rows", [])) == 7
+    assert len(biz_m.get("columns", [])) == 6 and len(biz_m.get("rows", [])) == 7
 
     # Also validate any review queue drafts if present
     rev_dir = ROOT / "data" / "review" / "trends"
@@ -72,7 +95,7 @@ def main() -> int:
             rev_checked += 1
 
     print(
-        f"Domain trends verified: {len(cards)} Batch-1 (4x4) synthesis cards, "
+        f"Domain trends verified: {len(cards)} Full-Matrix (7x7) synthesis cards & 6 chart benchmark suites, "
         f"100% Knowledge Graph entity provenance & live dataset numeric match passed (review drafts checked: {rev_checked})."
     )
     return 0

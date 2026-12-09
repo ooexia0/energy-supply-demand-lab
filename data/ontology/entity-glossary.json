@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T00:18:30+08:00",
+  "updatedAt": "2026-12-10T00:24:08+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
       "label": "地理与电网/流域区域",
-      "count": 58
+      "count": 62
     },
     "industry": {
       "label": "国民经济归并行业（29项含总量与居民）",
@@ -32,7 +32,7 @@
       "count": 283
     }
   },
-  "totalEntities": 596,
+  "totalEntities": 600,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -201,6 +201,43 @@
           "IDN",
           "Indonesia",
           "印尼"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-MYS",
+        "name": "马来西亚",
+        "aliases": [
+          "MYS",
+          "Malaysia",
+          "马来"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-THA",
+        "name": "泰国",
+        "aliases": [
+          "THA",
+          "Thailand"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-SGP",
+        "name": "新加坡",
+        "aliases": [
+          "SGP",
+          "Singapore"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-PHL",
+        "name": "菲律宾",
+        "aliases": [
+          "PHL",
+          "Philippines"
         ],
         "subType": "country"
       },

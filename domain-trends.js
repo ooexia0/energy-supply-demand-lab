@@ -69,16 +69,16 @@
   /* =========================================================================
    * CHART 1: 一次能源供给—发电转换—终端消费能量流向桑基图 (Sankey Diagram)
    * ========================================================================= */
-  function buildEnergySankeySvg(weEcon) {
+  function buildEnergySankeySvg(weEcon, aseanProxy) {
     const s = weEcon.snapshot;
-    const total = Math.max(1, s.totalEnergyTWh || 1);
-    const coal = Math.max(0, s.coalConsTWh || 0);
-    const oil = Math.max(0, s.oilConsTWh || 0);
-    const gas = Math.max(0, s.gasConsTWh || 0);
+    const isAsean = weEcon.id === 'ASEAN' && !s.totalEnergyTWh && aseanProxy;
+    const total = Math.max(1, (isAsean ? aseanProxy.totalEnergyTWh : s.totalEnergyTWh) || 1);
+    const coal = Math.max(0, (isAsean ? aseanProxy.coalConsTWh : s.coalConsTWh) || 0);
+    const oil = Math.max(0, (isAsean ? aseanProxy.oilConsTWh : s.oilConsTWh) || 0);
+    const gas = Math.max(0, (isAsean ? aseanProxy.gasConsTWh : s.gasConsTWh) || 0);
     const lowCarbon = Math.max(0, total - coal - oil - gas);
+    const lowCarbonPct = isAsean ? aseanProxy.lowCarbonEnergySharePct : s.lowCarbonEnergySharePct;
 
-    // Estimate primary energy routed into power generation vs direct non-electric final sectors
-    // grounded in actual generation by fuel (TWh_elec / thermal efficiency ~0.39 for coal, ~0.46 for gas, 2.6x primary equiv for clean)
     const genTWh = s.genTWh || 0;
     const coalElecOut = genTWh * ((s.coalElecSharePct || 0) / 100);
     const gasElecOut = genTWh * ((s.gasElecSharePct || 0) / 100);
@@ -104,10 +104,10 @@
     const scale = usableH / total;
 
     const leftNodes = [
-      {id: 'coal', label: '煤炭 ' + fmt(coal, 0) + ' TWh', sub: s.coalSelfSuffPct ? '自给率 ' + fmt(s.coalSelfSuffPct, 0) + '%' : '', val: coal, color: '#5c6b73'},
-      {id: 'oil', label: '石油 ' + fmt(oil, 0) + ' TWh', sub: s.oilSelfSuffPct ? '自给率 ' + fmt(s.oilSelfSuffPct, 0) + '%' : '', val: oil, color: '#b5653b'},
-      {id: 'gas', label: '天然气 ' + fmt(gas, 0) + ' TWh', sub: s.gasSelfSuffPct ? '自给率 ' + fmt(s.gasSelfSuffPct, 0) + '%' : '', val: gas, color: '#3b7ea1'},
-      {id: 'clean', label: '风光水核生 ' + fmt(lowCarbon, 0) + ' TWh', sub: '低碳占比 ' + fmt(s.lowCarbonEnergySharePct, 1) + '%', val: lowCarbon, color: '#1b8a6b'}
+      {id: 'coal', label: '煤炭 ' + fmt(coal, 0) + ' TWh', sub: s.coalSelfSuffPct ? '自给率 ' + fmt(s.coalSelfSuffPct, 0) + '%' : (isAsean ? '印尼净出口/越菲进口' : ''), val: coal, color: '#5c6b73'},
+      {id: 'oil', label: '石油 ' + fmt(oil, 0) + ' TWh', sub: s.oilSelfSuffPct ? '自给率 ' + fmt(s.oilSelfSuffPct, 0) + '%' : (isAsean ? '区域净进口为主' : ''), val: oil, color: '#b5653b'},
+      {id: 'gas', label: '天然气 ' + fmt(gas, 0) + ' TWh', sub: s.gasSelfSuffPct ? '自给率 ' + fmt(s.gasSelfSuffPct, 0) + '%' : (isAsean ? '马印出口/泰越新进口LNG' : ''), val: gas, color: '#3b7ea1'},
+      {id: 'clean', label: '风光水核生 ' + fmt(lowCarbon, 0) + ' TWh', sub: '低碳占比 ' + fmt(lowCarbonPct, 1) + '%', val: lowCarbon, color: '#1b8a6b'}
     ];
     const midNodes = [
       {id: 'pwr', label: '发电转换投入 ' + fmt(pwrInputTotal, 0) + ' TWh', val: pwrInputTotal, color: '#0d5c52'},
@@ -162,7 +162,7 @@
         '<title>' + esc(sn.label.split(' ')[0] + ' → ' + dn.label.split(' ')[0] + '：' + fmt(val, 1) + ' TWh（占一次能源 ' + fmt(val / total * 100, 1) + '%）') + '</title></path>';
     }
 
-    let svg = '<text x="' + xL + '" y="20" font-size="11" font-weight="700" fill="#35524b">一次能源消费构成（2025）</text>' +
+    let svg = '<text x="' + xL + '" y="20" font-size="11" font-weight="700" fill="#35524b">' + (isAsean ? '东盟六核心国一次能源构成（2025）' : '一次能源消费构成（2025）') + '</text>' +
       '<text x="' + (xM - 20) + '" y="20" font-size="11" font-weight="700" fill="#35524b">发电转换 vs 非电直用</text>' +
       '<text x="' + (xR - 115) + '" y="20" font-size="11" font-weight="700" fill="#35524b">终端有效用能与转换损耗</text>';
 
@@ -189,16 +189,16 @@
    * CHART 2: 全球 35 个经济体 2000—2025 多年发展轨迹动态气泡图 (Dynamic Bubble Trajectory)
    * ========================================================================= */
   function buildTrajectoryBubbleSvg(weData, edData, yearIdx, xAxisMode, highlightTargetId) {
-    // electrificationYears: 2000..2025 (26 years); edData.global.years: 2000..2025 (26 years)
     const yr = edData.global.years[yearIdx] || 2025;
     const weMap = new Map(weData.economies.map(x => [x.id, x]));
     const W = 700, H = 375, L = 58, R = 24, T = 20, B = 42;
 
+    const ASEAN_SET = new Set(['VNM', 'IDN', 'MYS', 'THA', 'SGP', 'PHL']);
     const TRAIL_IDS = ['CHN', 'USA', 'EU', 'JPN', 'IND', 'VNM', 'DEU'];
     const points = [];
 
     for (const ec of edData.global.economies) {
-      if (ec.id === 'WRL' || ec.id === 'G20') continue;
+      if (ec.id === 'WRL' || ec.id === 'G20' || ec.id === 'ASEAN') continue;
       const w = weMap.get(ec.id);
       if (!w) continue;
       const pcArr = ec.annual.perCapitaKWh || [];
@@ -214,7 +214,6 @@
           const tf = (ec.id === 'CHN' && idx === 25 && w.snapshot.tfecAltPct) ? w.snapshot.tfecAltPct : tfecArr[idx];
           return (tf && tf > 0) ? {x: tf, y: yVal, rVal: dem || 50} : null;
         }
-        // Real PPP GDP per capita (kUSD) = perCapitaKWh / gdpIntensity
         let gi = giArr[idx];
         if (!gi) {
           for (let k = Math.min(idx, giArr.length - 1); k >= 0; k--) {
@@ -227,15 +226,16 @@
 
       const cur = getCoord(yearIdx);
       if (!cur) continue;
+      const isTargetMatch = ec.id === highlightTargetId || (highlightTargetId === 'ASEAN' && ASEAN_SET.has(ec.id));
       const trail = [];
-      if (TRAIL_IDS.includes(ec.id) || ec.id === highlightTargetId) {
+      if (TRAIL_IDS.includes(ec.id) || isTargetMatch) {
         for (let k = 0; k <= yearIdx; k += 2) {
           const tc = getCoord(k);
           if (tc) trail.push(tc);
         }
         if (trail.at(-1) !== cur) trail.push(cur);
       }
-      points.push({id: ec.id, name: ec.name.replace(/（.*?）/, ''), region: ec.region, ...cur, trail});
+      points.push({id: ec.id, name: ec.name.replace(/（.*?）/, ''), region: ec.region, isTargetMatch, ...cur, trail});
     }
 
     const xMin = xAxisMode === 'tfec' ? 6 : 2;
@@ -263,28 +263,26 @@
     svg += '<text x="14" y="15" font-size="10.5" font-weight="600" fill="#324f48">人均用电量 (kWh/人)</text>';
     svg += '<text x="' + (W - R - 8) + '" y="' + (T + 38) + '" text-anchor="end" font-size="36" font-weight="800" fill="#0d5c52" opacity="0.16">' + yr + '</text>';
 
-    const COLOR_BY_ID = {CHN: '#d9480f', USA: '#1c7ed6', EU: '#0ca678', JPN: '#7048e8', IND: '#e67700', VNM: '#2b8a3e', DEU: '#087f5b'};
+    const COLOR_BY_ID = {CHN: '#d9480f', USA: '#1c7ed6', EU: '#0ca678', JPN: '#7048e8', IND: '#e67700', VNM: '#2b8a3e', IDN: '#2b8a3e', MYS: '#2b8a3e', SGP: '#2b8a3e', THA: '#2b8a3e', DEU: '#087f5b'};
 
-    // Draw 2000->yr historical trajectory trails first
     for (const p of points) {
       if (p.trail.length > 1) {
         const col = COLOR_BY_ID[p.id] || '#5f7d75';
         const d = p.trail.map((pt, i) => (i ? 'L' : 'M') + X(pt.x).toFixed(1) + ' ' + Y(pt.y).toFixed(1)).join(' ');
-        svg += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (p.id === highlightTargetId ? '2.6' : '1.7') + '" stroke-opacity="0.72" stroke-dasharray="' + (p.id === highlightTargetId ? '' : '3 2') + '"/>';
+        svg += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (p.isTargetMatch ? '2.6' : '1.6') + '" stroke-opacity="0.72" stroke-dasharray="' + (p.isTargetMatch ? '' : '3 2') + '"/>';
         const p0 = p.trail[0];
         svg += '<circle cx="' + X(p0.x).toFixed(1) + '" cy="' + Y(p0.y).toFixed(1) + '" r="2.3" fill="' + col + '" opacity="0.65"/>';
       }
     }
 
-    // Draw bubbles sorted largest-first so smaller bubbles stay hoverable
     [...points].sort((a, b) => b.rVal - a.rVal).forEach(p => {
       const r = Math.max(4, Math.min(27, Math.sqrt(p.rVal) * 0.25));
-      const isFocus = p.id === highlightTargetId || p.id in COLOR_BY_ID;
+      const isFocus = p.isTargetMatch || p.id in COLOR_BY_ID;
       const col = COLOR_BY_ID[p.id] || '#78968e';
-      svg += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + col + '" fill-opacity="' + (isFocus ? '0.78' : '0.35') + '" stroke="' + (p.id === highlightTargetId ? '#092e28' : '#ffffff') + '" stroke-width="' + (p.id === highlightTargetId ? '2.2' : '1.1') + '">' +
+      svg += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + col + '" fill-opacity="' + (isFocus ? '0.8' : '0.34') + '" stroke="' + (p.isTargetMatch ? '#092e28' : '#ffffff') + '" stroke-width="' + (p.isTargetMatch ? '2.2' : '1.1') + '">' +
         '<title>' + esc(p.name + ' (' + yr + ')：人均用电 ' + fmt(p.y, 0) + ' kWh/人 | ' + (xAxisMode === 'tfec' ? '电气化率 ' + fmt(p.x, 1) + '%' : '人均GDP ~' + fmt(p.x, 1) + ' 千美元') + ' | 总用电量 ' + fmt(p.rVal, 1) + ' TWh') + '</title></circle>';
       if (isFocus || p.rVal > 520) {
-        svg += '<text x="' + X(p.x).toFixed(1) + '" y="' + (Y(p.y) - r - 3).toFixed(1) + '" text-anchor="middle" font-size="' + (p.id === highlightTargetId ? '11' : '9.8') + '" font-weight="700" fill="#122e28" paint-order="stroke" stroke="#ffffff" stroke-width="2.5">' + esc(p.name) + '</text>';
+        svg += '<text x="' + X(p.x).toFixed(1) + '" y="' + (Y(p.y) - r - 3).toFixed(1) + '" text-anchor="middle" font-size="' + (p.isTargetMatch ? '11' : '9.6') + '" font-weight="700" fill="#122e28" paint-order="stroke" stroke="#ffffff" stroke-width="2.5">' + esc(p.name) + '</text>';
       }
     });
 
@@ -326,8 +324,8 @@
     }
 
     const W = 700, H = 360, L = 54, R = 18, T = 24, B = 36;
-    const maxPos = Math.max(10, ...bars.map(b => b.posSum)) * 1.08;
-    const minNeg = Math.min(-5, ...bars.map(b => b.negSum)) * 1.15;
+    const maxPos = Math.max(4, ...bars.map(b => b.posSum)) * 1.1;
+    const minNeg = Math.min(-2, ...bars.map(b => b.negSum)) * 1.18;
     const Y = v => T + (H - T - B) * (maxPos - v) / Math.max(1, maxPos - minNeg);
     const y0 = Y(0);
     const slot = (W - L - R) / bars.length;
@@ -337,7 +335,7 @@
     for (let k = 0; k <= 5; k++) {
       const v = minNeg + (maxPos - minNeg) * k / 5;
       svg += '<line x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(v).toFixed(1) + '" stroke="#eaf0ee"/>' +
-        '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#526b65">' + (v > 0 ? '+' : '') + fmt(v, 0) + '</text>';
+        '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#526b65">' + (v > 0 ? '+' : '') + fmt(v, 1) + '</text>';
     }
     svg += '<line x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y0.toFixed(1) + '" stroke="#4f6b63" stroke-width="1.3"/>';
     svg += '<text x="12" y="15" font-size="10.5" font-weight="600" fill="#324f48">年度装机净增 / 净退役 (GW)</text>';
@@ -363,7 +361,7 @@
    * ========================================================================= */
   function buildPlanningRadarSvg(planBench, targetId, overlayChina) {
     const dims = planBench.dimensions;
-    const obj = planBench.objects[targetId];
+    const obj = planBench.objects[targetId] || planBench.objects.CHN;
     const chn = planBench.objects.CHN;
     const W = 700, H = 355, cx = 250, cy = 182, R = 126;
 
@@ -398,7 +396,6 @@
     svg += poly(obj.actual2025, 'rgba(13,92,82,0.18)', '#0d5c52', false);
     svg += poly(obj.target2030, 'rgba(28,126,214,0.10)', '#1c7ed6', true);
 
-    // Right-side milestone & quantitative target list inside SVG so exported PNG carries full context!
     const rx = 455;
     svg += '<text x="' + rx + '" y="44" font-size="11.5" font-weight="700" fill="#102e28">2025实绩 → 2030规划目标对标</text>';
     dims.forEach((dLbl, i) => {
@@ -417,6 +414,192 @@
   }
 
   /* =========================================================================
+   * CHART 5: 多权威机构 2026—2030 电力需求预测区间扇形图与近年连续上调轨迹图
+   * ========================================================================= */
+  function buildForecastFanSvg(fcBench, targetId) {
+    const obj = fcBench?.objects?.[targetId] || fcBench?.objects?.CHN;
+    if (!obj) return '';
+    const histY = obj.historicalYears; // [2020..2025]
+    const histV = obj.historicalActual;
+    const fcY = obj.forecastYears; // [2026..2030]
+    const allYears = [...histY, ...fcY]; // 11 points (index 0..10, 2025 is index 5)
+    const base25 = histV[histV.length - 1];
+    const lowPts = [base25, ...obj.fanBands.low];
+    const midPts = [base25, ...obj.fanBands.mid];
+    const highPts = [base25, ...obj.fanBands.high];
+
+    const W = 700, H = 415;
+    const L = 58, R = 175, T = 24, fanBottom = 236;
+    const allVals = [...histV, ...lowPts, ...highPts, ...obj.institutions2030.map(x => x.val)];
+    const rawMin = Math.min(...allVals), rawMax = Math.max(...allVals);
+    const pad = Math.max((rawMax - rawMin) * 0.14, rawMax * 0.04);
+    const vMin = Math.max(0, rawMin - pad), vMax = rawMax + pad;
+
+    const X = idx => L + (W - L - R) * (idx / (allYears.length - 1));
+    const Y = val => T + (fanBottom - T) * (1 - (val - vMin) / Math.max(1, vMax - vMin));
+
+    let svg = '<text x="14" y="15" font-size="10.5" font-weight="700" fill="#23443d">电力总需求实绩与多机构2030预测区间（单位：TWh）</text>';
+
+    for (let k = 0; k <= 4; k++) {
+      const gv = vMin + (vMax - vMin) * k / 4;
+      const gy = Y(gv);
+      svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#e9f0ee"/>' +
+        '<text x="' + (L - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.8" fill="#526b65">' + fmt(gv, 0) + '</text>';
+    }
+
+    // 2025 actual/forecast vertical divider
+    const x25 = X(5);
+    svg += '<line x1="' + x25.toFixed(1) + '" y1="' + T + '" x2="' + x25.toFixed(1) + '" y2="' + fanBottom + '" stroke="#6c8780" stroke-dasharray="3 3"/>' +
+      '<text x="' + (x25 - 5).toFixed(1) + '" y="' + (T + 11) + '" text-anchor="end" font-size="9.2" fill="#49655e">← 实测序列</text>' +
+      '<text x="' + (x25 + 5).toFixed(1) + '" y="' + (T + 11) + '" text-anchor="start" font-size="9.2" fill="#1c7ed6">预测扇形带 →</text>';
+
+    allYears.forEach((yr, i) => {
+      if (i % 2 === 0 || yr === 2025 || yr === 2030) {
+        svg += '<text x="' + X(i).toFixed(1) + '" y="' + (fanBottom + 14) + '" text-anchor="middle" font-size="9.8" font-weight="' + (yr === 2025 || yr === 2030 ? '700' : '400') + '" fill="#425d56">' + yr + '</text>';
+      }
+    });
+
+    // Shaded fan polygon (2025..2030 high forward, low backward)
+    const upperCoords = highPts.map((v, k) => X(5 + k).toFixed(1) + ',' + Y(v).toFixed(1));
+    const lowerCoords = [...lowPts].reverse().map((v, k) => X(10 - k).toFixed(1) + ',' + Y(v).toFixed(1));
+    svg += '<polygon points="' + [...upperCoords, ...lowerCoords].join(' ') + '" fill="#1c7ed6" fill-opacity="0.14"/>';
+
+    const pathFrom = (arr, startIdx) => arr.map((v, k) => (k ? 'L' : 'M') + X(startIdx + k).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+    svg += '<path d="' + pathFrom(highPts, 5) + '" fill="none" stroke="#339af0" stroke-width="1.4" stroke-dasharray="3 3"/>';
+    svg += '<path d="' + pathFrom(lowPts, 5) + '" fill="none" stroke="#74c0fc" stroke-width="1.4" stroke-dasharray="3 3"/>';
+    svg += '<path d="' + pathFrom(midPts, 5) + '" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-dasharray="6 3"/>';
+    svg += '<path d="' + pathFrom(histV, 0) + '" fill="none" stroke="#0d5c52" stroke-width="2.8"/>';
+
+    histV.forEach((v, i) => {
+      svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + (i === 5 ? '4.2' : '2.8') + '" fill="#0d5c52" stroke="#ffffff" stroke-width="1.2">' +
+        '<title>' + esc(histY[i] + '年实测用电：' + fmt(v, 1) + ' TWh') + '</title></circle>';
+    });
+    svg += '<text x="' + (x25 - 6).toFixed(1) + '" y="' + (Y(base25) - 8).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#0d5c52">2025实绩 ' + fmt(base25, 0) + '</text>';
+
+    // Plot individual 2030 institutional forecast markers + staggered right-hand callout labels
+    const instColors = ['#d9480f', '#1864ab', '#0ca678', '#7048e8'];
+    const sortedInst = [...obj.institutions2030].sort((a, b) => b.val - a.val);
+    let lastLabelY = -999;
+    sortedInst.forEach((ins, idx) => {
+      const cy = Y(ins.val);
+      const cx = X(10);
+      const col = instColors[idx % instColors.length];
+      let ly = Math.max(T + 10, cy + 3);
+      if (ly - lastLabelY < 16) ly = lastLabelY + 16;
+      lastLabelY = ly;
+      svg += '<line x1="' + (cx + 4).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 14).toFixed(1) + '" y2="' + (ly - 3).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
+      svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.2" fill="' + col + '" stroke="#ffffff" stroke-width="1.3">' +
+        '<title>' + esc(ins.org + '：2030预测 ' + fmt(ins.val, 0) + ' TWh（复合增速 ' + ins.cagr + '）') + '</title></circle>';
+      const shortOrg = ins.org.length > 13 ? ins.org.slice(0, 13) + '…' : ins.org;
+      svg += '<text x="' + (cx + 17).toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="9.4" font-weight="600" fill="' + col + '">' + esc(fmt(ins.val, 0) + ' · ' + shortOrg) + '</text>';
+    });
+
+    // Lower sub-panel: 2022 -> 2024 -> 2026 consecutive revision bars
+    const subTop = 276;
+    svg += '<line x1="14" y1="260" x2="' + (W - 14) + '" y2="260" stroke="#dce7e4"/>';
+    svg += '<text x="14" y="' + subTop + '" font-size="10.5" font-weight="700" fill="#102e28">近年权威预测连续修正轨迹（2025—2030 中长期年均复合增速预期演变，%/年）</text>';
+
+    const revs = obj.revisions || [];
+    const rVals = revs.map(r => r.cagrPct);
+    const rMin = Math.min(0, ...rVals) - (Math.min(0, ...rVals) < 0 ? 0.4 : 0);
+    const rMax = Math.max(2.0, ...rVals) * 1.18;
+    const barL = 178, barR = 430;
+    const RX = v => barL + (barR - barL) * (v - rMin) / Math.max(0.5, rMax - rMin);
+    const rx0 = RX(0);
+    svg += '<line x1="' + rx0.toFixed(1) + '" y1="' + (subTop + 12) + '" x2="' + rx0.toFixed(1) + '" y2="' + (H - 14) + '" stroke="#6b857e" stroke-width="1.2"/>';
+
+    const revCols = ['#8ea69f', '#3b82a6', '#d9480f'];
+    revs.forEach((rv, i) => {
+      const ry = subTop + 20 + i * 36;
+      const xVal = RX(rv.cagrPct);
+      const bx = Math.min(rx0, xVal), bw = Math.max(3, Math.abs(xVal - rx0));
+      svg += '<text x="' + (barL - 10) + '" y="' + (ry + 14) + '" text-anchor="end" font-size="9.8" font-weight="600" fill="#23423b">' + esc(rv.edition) + '</text>';
+      svg += '<rect x="' + bx.toFixed(1) + '" y="' + ry + '" width="' + bw.toFixed(1) + '" height="19" rx="3" fill="' + revCols[i % 3] + '">' +
+        '<title>' + esc(rv.edition + '：' + (rv.cagrPct >= 0 ? '+' : '') + rv.cagrPct + '%/年 — ' + rv.note) + '</title></rect>';
+      const valTxt = (rv.cagrPct >= 0 ? '+' : '') + fmt(rv.cagrPct, 1) + '%/年';
+      svg += '<text x="' + (Math.max(rx0, xVal) + 6).toFixed(1) + '" y="' + (ry + 13.5) + '" font-size="9.8" font-weight="700" fill="' + revCols[i % 3] + '">' + valTxt + '</text>';
+      svg += '<text x="' + (barR + 36) + '" y="' + (ry + 13.5) + '" font-size="9.1" fill="#4d665f">' + esc(rv.note.slice(0, 26)) + (rv.note.length > 26 ? '…' : '') + '</text>';
+    });
+
+    const leg = '<div class="s2-legend"><span><i style="background:#0d5c52"></i>2020—2025实测需求</span><span><i style="background:#1864ab"></i>2026—2030多机构共识中枢</span><span><i style="background:rgba(28,126,214,0.28)"></i>预测上下限扇形带</span><span><i style="background:#d9480f"></i>最新上调增速</span></div>';
+    return leg + '<svg class="s2-svg" data-export-svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="多权威机构中长期电力需求预测区间扇形图与连续上调轨迹图">' + svg + '</svg>';
+  }
+
+  /* =========================================================================
+   * CHART 6: 七大经济体产业用电强度结构与电力新兴业态商业化成熟度双模热力矩阵图
+   * ========================================================================= */
+  function buildMatrixHeatmapSvg(mtxBench, mode, highlightTargetId) {
+    const isBiz = mode === 'business';
+    const mat = isBiz ? mtxBench?.businessMatrix : mtxBench?.industryMatrix;
+    if (!mat) return '';
+    const cols = mat.columns;
+    const rows = mat.rows;
+
+    const W = 700, H = 402;
+    const L = 86, R = 14, T = 44, B = 24;
+    const cw = (W - L - R) / cols.length;
+    const rh = (H - T - B) / rows.length;
+
+    const bizColor = sc => {
+      if (sc >= 85) return {bg: '#0d6b5d', fg: '#ffffff', sub: '#d8f3ed'};
+      if (sc >= 72) return {bg: '#2b917e', fg: '#ffffff', sub: '#e6f7f3'};
+      if (sc >= 56) return {bg: '#e59a3c', fg: '#182b26', sub: '#3c2a10'};
+      return {bg: '#e9eceb', fg: '#2b453e', sub: '#587069'};
+    };
+    const indColor = ratio => {
+      const r = Math.max(0.08, Math.min(1, ratio));
+      if (r >= 0.76) return {bg: '#0f6c5e', fg: '#ffffff', sub: '#d7f2ec'};
+      if (r >= 0.52) return {bg: '#3b9b88', fg: '#ffffff', sub: '#eaf8f5'};
+      if (r >= 0.30) return {bg: '#bfe3db', fg: '#102e28', sub: '#34574f'};
+      return {bg: '#eef6f4', fg: '#163831', sub: '#4f6d66'};
+    };
+
+    let svg = '';
+    cols.forEach((c, ci) => {
+      const cx = L + cw * (ci + 0.5);
+      svg += '<text x="' + cx.toFixed(1) + '" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#173831">' + esc(c.label) + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="32" text-anchor="middle" font-size="8.8" fill="#5b756e">(' + esc(c.unit) + ')</text>';
+    });
+
+    rows.forEach((row, ri) => {
+      const ry = T + rh * ri;
+      const isHi = row.id === highlightTargetId;
+      svg += '<text x="' + (L - 8) + '" y="' + (ry + rh / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="10.6" font-weight="' + (isHi ? '800' : '600') + '" fill="' + (isHi ? '#0b5c51' : '#233f38') + '">' + esc(row.name) + (isHi ? ' ★' : '') + '</text>';
+
+      cols.forEach((col, ci) => {
+        const cx = L + cw * ci;
+        if (isBiz) {
+          const sc = row.scores[ci];
+          const tag = row.tags[ci] || '';
+          const pal = bizColor(sc);
+          svg += '<rect x="' + (cx + 2).toFixed(1) + '" y="' + (ry + 2).toFixed(1) + '" width="' + (cw - 4).toFixed(1) + '" height="' + (rh - 4).toFixed(1) + '" rx="4.5" fill="' + pal.bg + '">' +
+            '<title>' + esc(row.name + ' · ' + col.label + '：成熟度 ' + sc + ' 分/100（' + tag + '）') + '</title></rect>';
+          svg += '<text x="' + (cx + cw / 2).toFixed(1) + '" y="' + (ry + 20).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + pal.fg + '">' + sc + ' 分</text>';
+          svg += '<text x="' + (cx + cw / 2).toFixed(1) + '" y="' + (ry + 35).toFixed(1) + '" text-anchor="middle" font-size="8.2" fill="' + pal.sub + '">' + esc(tag.slice(0, 11)) + '</text>';
+        } else {
+          const val = row.values[ci];
+          const note = row.notes[ci] || '';
+          const pal = indColor(val / (col.scaleMax || 100));
+          const valStr = col.unit === '%' ? fmt(val, 1) + '%' : fmt(val, 1);
+          svg += '<rect x="' + (cx + 2).toFixed(1) + '" y="' + (ry + 2).toFixed(1) + '" width="' + (cw - 4).toFixed(1) + '" height="' + (rh - 4).toFixed(1) + '" rx="4.5" fill="' + pal.bg + '">' +
+            '<title>' + esc(row.name + ' · ' + col.label + '：' + valStr + ' ' + (col.unit === '%' ? '' : col.unit) + ' — ' + note) + '</title></rect>';
+          svg += '<text x="' + (cx + cw / 2).toFixed(1) + '" y="' + (ry + 20).toFixed(1) + '" text-anchor="middle" font-size="11.4" font-weight="800" fill="' + pal.fg + '">' + esc(valStr) + '</text>';
+          svg += '<text x="' + (cx + cw / 2).toFixed(1) + '" y="' + (ry + 35).toFixed(1) + '" text-anchor="middle" font-size="8.1" fill="' + pal.sub + '">' + esc(note.slice(0, 10)) + '</text>';
+        }
+      });
+
+      if (isHi) {
+        svg += '<rect x="' + (L + 1) + '" y="' + (ry + 1).toFixed(1) + '" width="' + (W - L - R - 2).toFixed(1) + '" height="' + (rh - 2).toFixed(1) + '" rx="5" fill="none" stroke="#d9480f" stroke-width="2.1"/>';
+      }
+    });
+
+    const leg = isBiz
+      ? '<div class="s2-legend"><span><i style="background:#0d6b5d"></i>≥85分 机制成熟领跑</span><span><i style="background:#2b917e"></i>72–84分 规模商业化</span><span><i style="background:#e59a3c"></i>56–71分 制度成型推进</span><span><i style="background:#e9eceb;border:1px solid #aaa"></i>&lt;56分 试点起步阶段</span></div>'
+      : '<div class="s2-legend"><span><i style="background:#0f6c5e"></i>高强度 / 高占比梯队</span><span><i style="background:#3b9b88"></i>中高梯队</span><span><i style="background:#bfe3db"></i>温和均衡梯队</span><span><i style="background:#d9480f"></i>红框 ★ 当前选中观察对象</span></div>';
+    return leg + '<svg class="s2-svg" data-export-svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="七大经济体产业电耗结构与新兴电力业态成熟度热力矩阵图">' + svg + '</svg>';
+  }
+
+  /* =========================================================================
    * MATCH RAW INSTITUTIONAL QUOTES FROM #views (STRICT BOUNDARY SEPARATION)
    * ========================================================================= */
   function matchRawViews(targetId, domainId) {
@@ -425,13 +608,19 @@
       WRL: /全球|国际|IEA|世界|Ember|欧佩克/,
       CHN: /全国|中国|十四五|十五五|南方|广东|煤电|全社会用电|新型电力系统|绿电/,
       USA: /美国|北美|PJM|ERCOT|算力|EIA|美联储|页岩/,
-      EU: /欧洲|欧盟|德国|法国|TTF|碳关税|海风/
+      EU: /欧洲|欧盟|德国|法国|TTF|碳关税|海风/,
+      JPN: /日本|东京|核电重启|JEPX|氢氨|东亚/,
+      IND: /印度|南亚|新兴市场|高温|煤炭/,
+      ASEAN: /东南亚|东盟|越南|印尼|新加坡|马来西亚|柔佛|泰国/
     }[targetId] || /电力/;
     const domainRegex = {
       energy: /一次能源|煤炭|天然气|LNG|原油|电气化|氢能|自给/,
       demand: /用电量|负荷|需求|算力|数据中心|空调|充电|增速|弹性/,
       generation: /装机|光伏|风电|煤电|水电|核电|储能|消纳|发电量/,
-      planning: /规划|十五五|市场|容量电价|分时电价|现货|虚拟电厂|改革|安全/
+      planning: /规划|十五五|可靠|充裕度|电网投资|特高压|安全/,
+      industry: /制造业|工业|高载能|有色|电解铝|化工|新三样|电子|芯片|电动车/,
+      forecast: /预测|展望|2030|万亿|上调|CAGR|增速|中电联|IEA/,
+      business: /市场|容量电价|分时电价|现货|虚拟电厂|绿电直连|绿证|V2G|车网互动|PPA/
     }[domainId] || /电力/;
 
     const scored = [];
@@ -442,6 +631,15 @@
       if (domainRegex.test(blob)) sc += 2;
       if (sc >= 3 && v.quote) scored.push({v, sc});
     }
+    if (scored.length < 2) {
+      for (const v of allViews) {
+        const blob = [v.theme, v.judgement, v.quote].join(' ');
+        if (domainRegex.test(blob) && v.quote && !scored.some(x => x.v.id === v.id)) {
+          scored.push({v, sc: 2});
+          if (scored.length >= 3) break;
+        }
+      }
+    }
     return scored.sort((a, b) => b.sc - a.sc || String(b.v.source?.date || '').localeCompare(String(a.v.source?.date || ''))).slice(0, 4).map(x => x.v);
   }
 
@@ -449,7 +647,7 @@
    * MAIN RENDERER (#trends)
    * ========================================================================= */
   async function render(mount, focus) {
-    mount.innerHTML = '<div class="dt-wrap"><p class="rt-empty">正在加载全球与主要国家现状趋势综论库及底层统计序列…</p></div>';
+    mount.innerHTML = '<div class="dt-wrap"><p class="rt-empty">正在加载全球与七大代表性经济体 7×7 现状趋势综论库及底层统计序列…</p></div>';
     let trendsData, weData, edData;
     try {
       [trendsData, weData, edData] = await Promise.all([
@@ -466,10 +664,11 @@
     let state = {
       targetId: 'CHN',
       domainId: 'demand',
-      compareAll4: false,
+      compareAll: false,
       bubbleYearIdx: (edData.global.years?.length || 26) - 1,
-      bubbleXMode: 'tfec', // 'tfec' | 'gdp'
+      bubbleXMode: 'tfec',
       radarOverlayChn: true,
+      heatmapMode: 'auto', // 'auto' | 'industry' | 'business'
       playingTimer: null
     };
 
@@ -477,8 +676,9 @@
       const [fTgt, fDom] = focus.split('-');
       if (trendsData.targets.some(t => t.id === fTgt.toUpperCase())) state.targetId = fTgt.toUpperCase();
       if (trendsData.domains.some(d => d.id === fDom.toLowerCase())) state.domainId = fDom.toLowerCase();
-    } else if (typeof focus === 'string' && trendsData.domains.some(d => d.id === focus)) {
-      state.domainId = focus;
+    } else if (typeof focus === 'string') {
+      if (trendsData.domains.some(d => d.id === focus.toLowerCase())) state.domainId = focus.toLowerCase();
+      else if (trendsData.targets.some(t => t.id === focus.toUpperCase())) state.targetId = focus.toUpperCase();
     }
 
     function stopTimer() {
@@ -487,6 +687,8 @@
         state.playingTimer = null;
       }
     }
+
+    const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
 
     function redraw() {
       const card = trendsData.cards.find(c => c.targetId === state.targetId && c.domainId === state.domainId) || trendsData.cards[0];
@@ -499,7 +701,7 @@
 
       if (state.domainId === 'energy') {
         chartTitle = card.targetName + ' · 2025 一次能源供给—发电转换—终端消费桑基流向图（单位：TWh）';
-        chartBodyHtml = buildEnergySankeySvg(weEcon);
+        chartBodyHtml = buildEnergySankeySvg(weEcon, trendsData.aseanPrimaryProxy);
       } else if (state.domainId === 'demand') {
         const curYr = edData.global.years[state.bubbleYearIdx] || 2025;
         chartTitle = '全球 35 个主要经济体 2000—' + curYr + ' 电力需求与电气化发展轨迹气泡图';
@@ -514,42 +716,62 @@
           '</div>';
         chartBodyHtml = buildTrajectoryBubbleSvg(weData, edData, state.bubbleYearIdx, state.bubbleXMode, state.targetId);
       } else if (state.domainId === 'generation') {
-        chartTitle = card.targetName + ' · 2011—2025 分电源装机年度净新增与煤核退役双向对比图（GW）';
+        chartTitle = card.targetName + ' · 2011—2025 分电源装机年度净新增与传统机组退役双向对比图（GW）';
         chartBodyHtml = buildCapacityDivergingSvg(weEcon, weData.years);
-      } else {
-        chartTitle = card.targetName + ' · 2025 实绩基线 vs 2030 规划核心目标六维对标图';
+      } else if (state.domainId === 'planning') {
+        chartTitle = card.targetName + ' · 2025 实绩基线 vs 2030 规划核心目标六维对标雷达图';
         if (state.targetId !== 'CHN') {
           chartControlsHtml = '<div class="dt-chart-controls"><label><input type="checkbox" data-radar-chn' + (state.radarOverlayChn ? ' checked' : '') + '> 叠加中国 2030 规划轮廓作横向参照</label></div>';
         }
         chartBodyHtml = buildPlanningRadarSvg(trendsData.planningBenchmarks, state.targetId, state.radarOverlayChn);
+      } else if (state.domainId === 'forecast') {
+        chartTitle = card.targetName + ' · 2020—2030 多权威机构电力需求预测区间扇形图与连续修正轨迹';
+        chartBodyHtml = buildForecastFanSvg(trendsData.forecastBenchmarks, state.targetId);
+      } else {
+        const effMode = state.heatmapMode === 'auto'
+          ? (state.domainId === 'business' ? 'business' : 'industry')
+          : state.heatmapMode;
+        chartTitle = effMode === 'business'
+          ? '七大代表性经济体 · 电力新兴业态与市场价格机制商业化成熟度热力矩阵（0—100分）'
+          : '七大代表性经济体 · 产业用电强度结构与终端电气化渗透热力矩阵';
+        chartControlsHtml =
+          '<div class="dt-chart-controls">' +
+            '<span>矩阵视角切换：</span>' +
+            '<button type="button" class="s2-btn ' + (effMode === 'industry' ? '' : 'is-ghost') + '" data-hm-mode="industry">产业电耗与电气化结构矩阵</button>' +
+            '<button type="button" class="s2-btn ' + (effMode === 'business' ? '' : 'is-ghost') + '" data-hm-mode="business">新兴业态与市场机制成熟度矩阵</button>' +
+          '</div>';
+        chartBodyHtml = buildMatrixHeatmapSvg(trendsData.matrixBenchmarks, effMode, state.targetId);
       }
 
-      const domainCardsAll4 = trendsData.cards.filter(c => c.domainId === state.domainId);
+      const domainCardsAll = trendsData.cards.filter(c => c.domainId === state.domainId);
 
       const wrap = document.createElement('div');
       wrap.className = 'dt-wrap';
       wrap.innerHTML =
         '<div class="dt-boundary-banner">' +
           '<strong>【来源性质与更新机制说明】</strong> ' + esc(trendsData.synthesisPolicy.boundaryNotice) +
-          ' 刷新周期：<strong>季度/年度例行更新 + 4 类旗舰报告/五年规划白名单局部触发</strong>。' +
+          ' 矩阵覆盖：<strong>7 大代表性对象 × 7 大核心领域（49 组锚点绑定定论 + 6 套可导出高清白底交互图表）</strong>。' +
         '</div>' +
         '<div class="dt-matrix-nav">' +
           '<div class="dt-nav-row"><span class="dt-nav-label">观察对象</span>' +
-            trendsData.targets.map(t => '<button type="button" class="dt-pill" data-tgt="' + t.id + '" aria-pressed="' + (!state.compareAll4 && t.id === state.targetId) + '">' + esc(t.name) + '</button>').join('') +
-            '<button type="button" class="dt-pill" data-cmp4 aria-pressed="' + state.compareAll4 + '">同领域四对象并排横比</button>' +
-            '<span class="dt-pill is-muted" title="二批规划扩展对象：日本、印度、东盟重点国家">二批预留：日 · 印 · 东盟</span>' +
+            trendsData.targets.map(t => '<button type="button" class="dt-pill" data-tgt="' + t.id + '" aria-pressed="' + (!state.compareAll && t.id === state.targetId) + '">' + esc(t.name) + '</button>').join('') +
+            '<button type="button" class="dt-pill" data-cmp-all aria-pressed="' + state.compareAll + '">同领域七对象并排横比</button>' +
           '</div>' +
-          '<div class="dt-nav-row"><span class="dt-nav-label">核心领域</span>' +
-            trendsData.domains.map(d => '<button type="button" class="dt-pill" data-dom="' + d.id + '" aria-pressed="' + (d.id === state.domainId) + '">①②③④'[d.order - 1] + ' ' + esc(d.name) + '</button>').join('') +
-            '<span class="dt-pill is-muted" title="二批规划扩展领域：⑤经济产业发展、⑥需求预测专题比较、⑦新兴业态与市场机制">二批预留：⑤产业 · ⑥预测专题 · ⑦新兴业态</span>' +
+          '<div class="dt-nav-row"><span class="dt-nav-label">七大领域</span>' +
+            trendsData.domains.map(d => '<button type="button" class="dt-pill" data-dom="' + d.id + '" aria-pressed="' + (d.id === state.domainId) + '">' + (CIRCLED_NUMS[d.order - 1] || '') + ' ' + esc(d.shortName || d.name) + '</button>').join('') +
           '</div>' +
         '</div>' +
-        (state.compareAll4 ? (
+        (state.compareAll ? (
           '<div class="dt-compare4-grid">' +
-            domainCardsAll4.map(c =>
+            domainCardsAll.map(c =>
               '<article class="dt-card">' +
                 '<span class="dt-ai-badge">[' + esc(c.reviewBadge) + ']</span>' +
                 '<h3 class="dt-card-title">' + esc(c.targetName) + ' · ' + esc(c.domainName) + '</h3>' +
+                '<div class="dt-anchors" aria-label="核心统计锚点">' +
+                  c.computedAnchors.slice(0, 2).map(a =>
+                    '<a class="dt-anchor" href="' + esc(a.route) + '"><span>' + esc(a.label) + '</span><strong>' + (typeof a.value === 'number' ? a.value.toLocaleString('zh-CN') : esc(a.value)) + '<small>' + esc(a.unit) + '</small></strong></a>'
+                  ).join('') +
+                '</div>' +
                 '<div class="dt-sections">' +
                   '<div class="dt-sec"><h4>发展现状</h4><p>' + esc(c.sections.currentStatus) + '</p></div>' +
                   '<div class="dt-sec"><h4>演变脉络</h4><p>' + esc(c.sections.historicalTrend) + '</p></div>' +
@@ -583,7 +805,7 @@
               '</div>' +
               '<div class="dt-chain-bar" aria-label="四层架构研究穿透链条">' +
                 '<a href="' + esc(card.penetrationLinks.graph) + '">① 领域知识图谱传导溯源 ↗</a>' +
-                '<a href="' + esc(card.penetrationLinks.data) + '">② 底层统计曲线与政策核查 ↗</a>' +
+                '<a href="' + esc(card.penetrationLinks.data) + '">② 底层统计曲线与对照核查 ↗</a>' +
                 '<a href="' + esc(card.penetrationLinks.tool) + '">③ 定量回测分析工具实算 ↗</a>' +
               '</div>' +
               '<details class="dt-views-drawer" open>' +
@@ -607,7 +829,7 @@
               '</div>' +
               chartControlsHtml +
               chartBodyHtml +
-              '<p class="s2-sub" style="margin:0.65rem 0 0">图表说明：全部数据直接读取自站内 <code>world-energy.json</code>、<code>electricity-demand.json</code> 与已核验规划基准表，悬停图形节点或色块可查看精确数值，导出的高清白底图自动附带完整学术出处底注。</p>' +
+              '<p class="s2-sub" style="margin:0.65rem 0 0">图表说明：全部数据直接读取自站内 <code>world-energy.json</code>、<code>electricity-demand.json</code>、投入产出/LMDI基准与多机构预测对照表，悬停图形节点或热力格可查看精确数值与口径备注，导出的高清白底图自动附带完整学术出处底注。</p>' +
             '</section>' +
           '</div>'
         ));
@@ -616,20 +838,26 @@
 
       wrap.querySelectorAll('[data-tgt]').forEach(b => b.addEventListener('click', () => {
         stopTimer();
-        state.compareAll4 = false;
+        state.compareAll = false;
         state.targetId = b.dataset.tgt;
         redraw();
       }));
       wrap.querySelectorAll('[data-dom]').forEach(b => b.addEventListener('click', () => {
         stopTimer();
         state.domainId = b.dataset.dom;
+        state.heatmapMode = 'auto';
         redraw();
       }));
-      wrap.querySelector('[data-cmp4]').addEventListener('click', () => {
+      wrap.querySelector('[data-cmp-all]').addEventListener('click', () => {
         stopTimer();
-        state.compareAll4 = !state.compareAll4;
+        state.compareAll = !state.compareAll;
         redraw();
       });
+
+      wrap.querySelectorAll('[data-hm-mode]').forEach(b => b.addEventListener('click', () => {
+        state.heatmapMode = b.dataset.hmMode;
+        redraw();
+      }));
 
       const yrSl = wrap.querySelector('[data-yr-slider]');
       if (yrSl) yrSl.addEventListener('input', e => {
