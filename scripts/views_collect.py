@@ -8,10 +8,9 @@ primary energy & fuel markets — across official briefings, flagship industry
 newspapers (China Electric Power News / 中国电力报 & China Energy News / 中国能源报),
 domestic brokerages, research institutes, industry associations, media commentary,
 international organisations and global investment banks (see FEEDS, LISTS and
-collect_zgnyb_epaper). For every article whose text can be read, DeepSeek extracts
-explicit judgements, research theme, speaker and a verbatim quote (plus Chinese
-translation for foreign quotes). Drafts are saved to data/review/views/YYYY-MM-DD.json
-with status "pending" for human review.
+collect_zgnyb_epaper). Supports both daily incremental runs (--days 2) and
+full-year / multi-month archive backfills (--days 365) via CPNN index_N.html
+pagination and People's Daily ZGNYB monthly period.xml traversal.
 
 Environment: DEEPSEEK_API_KEY (required unless --dry-run), DEEPSEEK_MODEL,
 DEEPSEEK_BASE_URL. Python 3.10+, standard library only.
@@ -126,7 +125,7 @@ FEEDS = [
 LISTS = [
     ('cn-official', '国家能源局', 'https://www.nea.gov.cn/xwzx/', r'/(20\d{6})/[0-9a-f]{32}/c\.html', False),
     ('cn-official', '国家发展改革委', 'https://www.ndrc.gov.cn/xwdt/xwfb/', r't(20\d{6})_\d+\.html$', False),
-    # 《中国电力报》/中能传媒（中国能源新闻网）核心观点、观察与深度评论专栏直采
+    # 《中国电力报》/中能传媒（中国能源新闻网）核心观点、观察与深度评论专栏直采（支持 index_N.html 多页回溯）
     ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/baogao2023/', r'/t(20\d{6})_\d+\.html$', False),
     ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/zngc/', r'/t(20\d{6})_\d+\.html$', False),
     ('cn-media', '中国电力报', 'https://www.cpnn.com.cn/news/nytt/', r'/t(20\d{6})_\d+\.html$', False),
@@ -138,8 +137,14 @@ LISTS = [
     ('intl-org', 'Ember', 'https://ember-energy.org/latest-insights/', r'/latest-insights/[a-z0-9-]{12,}/?$', True),
 ]
 
+CPNN_PAGINATED_COLS = {
+    'https://www.cpnn.com.cn/news/baogao2023/',
+    'https://www.cpnn.com.cn/news/zngc/',
+    'https://www.cpnn.com.cn/news/nytt/',
+}
 ZGNYB_INDEX = 'http://paper.people.com.cn/zgnyb/pc/layout/index.html'
-ZGNYB_PRIORITY_BOARDS = re.compile(r'评论|观察|能源革命|双碳|科技|装备|高质量发展|专题|年会|圆桌|对话|论坛|要闻|国际')
+ZGNYB_LAYOUT_BASE = 'http://paper.people.com.cn/zgnyb/pc/layout'
+ZGNYB_PRIORITY_BOARDS = re.compile(r'评论|观察|理论|智库|视点|访谈|对话|圆桌|能源革命|双碳|科技|装备|高质量发展|能源强国|专题|年会|论坛|要闻|国际')
 ZGNYB_SKIP_TITLES = re.compile(r'^(?:广告|图片新闻|本版责编|报眉|目录|入围企业|创新成果名单)$|一图读懂')
 PRESS_LABELS = {'中国电力报', '中国能源报'}
 
@@ -189,69 +194,144 @@ def seen_keys(today):
     return titles, urls
 
 
-def collect_zgnyb_epaper(now, days, per_feed):
-    """Collect opinion, observation and feature articles from People's Daily《中国能源报》digital epaper.
+def iter_months(start_dt, end_dt):
+    """Yield YYYYMM strings in reverse chronological order from end_dt back to start_dt."""
+    y, m = end_dt.year, end_dt.month
+    sy, sm = start_dt.year, start_dt.month
+    while (y, m) >= (sy, sm):
+        yield f'{y:04d}{m:02d}'
+        m -= 1
+        if m == 0:
+            y -= 1
+            m = 12
 
-    《中国能源报》publishes weekly (typically Mondays), so a minimum 8-day rolling window is used
-    while seen_keys() prevents drafting any article twice across daily runs.
-    """
-    epaper_cutoff = (now - timedelta(days=max(days, 8))).strftime('%Y-%m-%d')
-    items, errors = [], []
-    try:
-        index_html = get_page(ZGNYB_INDEX)
-    except (HTTPError, URLError, TimeoutError, OSError) as error:
-        return [], [f'中国能源报数字报: {error}']
 
-    boards = []
-    seen_nodes = set()
-    for href, raw_label in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*node_\d+\.html)["\'][^>]*>(.*?)</a>', index_html):
-        board_label = clean(raw_label)
-        if '广告' in board_label:
-            continue
-        node_url = urljoin(ZGNYB_INDEX, href)
-        if node_url in seen_nodes:
-            continue
-        seen_nodes.add(node_url)
-        priority = 0 if ZGNYB_PRIORITY_BOARDS.search(board_label) else 1
-        boards.append((priority, board_label, node_url))
+def discover_zgnyb_issue_urls(now, days):
+    """Discover《中国能源报》issue node_01 URLs via monthly period.xml for multi-week/full-year windows."""
+    epaper_since = now - timedelta(days=max(days, 8))
+    epaper_cutoff = epaper_since.strftime('%Y-%m-%d')
+    if days <= 8:
+        return [ZGNYB_INDEX], epaper_cutoff, []
 
-    boards.sort(key=lambda b: b[0])
-    seen_articles = set()
-    cap = max(per_feed * 2, 24)
-    for _, board_label, node_url in boards[:16]:
+    issue_urls, errors = [], []
+    for ym in iter_months(epaper_since, now):
+        xml_url = f'{ZGNYB_LAYOUT_BASE}/{ym}/period.xml'
         try:
-            node_html = get_page(node_url)
+            xml_txt = get_page(xml_url)
         except (HTTPError, URLError, TimeoutError, OSError) as error:
-            errors.append(f'中国能源报({board_label}): {error}')
+            errors.append(f'中国能源报({ym}/period.xml): {error}')
             continue
-        for href, raw_title in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*content_\d+\.html)["\'][^>]*>(.*?)</a>', node_html):
-            title = re.sub(r'^[·•\s]+', '', clean(raw_title))
-            if len(title) < 6 or ZGNYB_SKIP_TITLES.search(title):
+        dates = sorted(set(re.findall(r'<period_date>(20\d{2}-\d{2}-\d{2})</period_date>', xml_txt)), reverse=True)
+        for pdate in dates:
+            if pdate >= epaper_cutoff:
+                dd = pdate[8:10]
+                issue_urls.append(f'{ZGNYB_LAYOUT_BASE}/{ym}/{dd}/node_01.html')
+    return (issue_urls or [ZGNYB_INDEX]), epaper_cutoff, errors
+
+
+def collect_zgnyb_epaper(now, days, per_feed):
+    """Collect opinion, observation and feature articles from People's Daily《中国能源报》digital epaper."""
+    issue_urls, epaper_cutoff, errors = discover_zgnyb_issue_urls(now, days)
+    items, seen_articles = [], set()
+    cap = max(per_feed * (2 if days <= 8 else min(len(issue_urls), 24)), 24)
+
+    for entry_url in issue_urls:
+        try:
+            index_html = get_page(entry_url)
+        except (HTTPError, URLError, TimeoutError, OSError) as error:
+            errors.append(f'中国能源报数字报({entry_url}): {error}')
+            continue
+
+        boards, seen_nodes = [], set()
+        for href, raw_label in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*node_\d+\.html)["\'][^>]*>(.*?)</a>', index_html):
+            board_label = clean(raw_label)
+            if not board_label or '广告' in board_label or '公益' in board_label:
                 continue
-            full_url = urljoin(node_url, href)
-            if full_url in seen_articles:
+            node_url = urljoin(entry_url, href)
+            if '/pad/' in node_url or node_url in seen_nodes:
                 continue
-            seen_articles.add(full_url)
-            m = re.search(r'/content/(20\d{2})(\d{2})/(\d{2})/content_\d+\.html', full_url)
-            date = f'{m.group(1)}-{m.group(2)}-{m.group(3)}' if m else ''
-            if date and date < epaper_cutoff:
+            seen_nodes.add(node_url)
+            priority = 0 if ZGNYB_PRIORITY_BOARDS.search(board_label) else 1
+            boards.append((priority, board_label, node_url))
+
+        boards.sort(key=lambda b: b[0])
+        max_boards = 16 if len(issue_urls) == 1 else 8
+        for _, board_label, node_url in boards[:max_boards]:
+            try:
+                node_html = get_page(node_url)
+            except (HTTPError, URLError, TimeoutError, OSError) as error:
+                errors.append(f'中国能源报({board_label}): {error}')
                 continue
-            items.append({
-                'title': title,
-                'publisher': '中国能源报',
-                'date': date,
-                'url': full_url,
-                'feed': f'中国能源报·{board_label}' if board_label else '中国能源报',
-                'snippet': board_label,
-                'category': 'cn-media',
-                'english': False,
-                'minCutoff': epaper_cutoff,
-                'pressPriority': 'zgnyb',
-            })
-            if len(items) >= cap:
-                return items, errors
-        time.sleep(0.15)
+            for href, raw_title in re.findall(r'(?is)<a[^>]+href=["\']([^"\']*content_\d+\.html)["\'][^>]*>(.*?)</a>', node_html):
+                title = re.sub(r'^[·•\s]+', '', clean(raw_title))
+                if len(title) < 6 or ZGNYB_SKIP_TITLES.search(title):
+                    continue
+                full_url = urljoin(node_url, href)
+                if full_url in seen_articles:
+                    continue
+                seen_articles.add(full_url)
+                m = re.search(r'/content/(20\d{2})(\d{2})/(\d{2})/content_\d+\.html', full_url)
+                date = f'{m.group(1)}-{m.group(2)}-{m.group(3)}' if m else ''
+                if date and date < epaper_cutoff:
+                    continue
+                items.append({
+                    'title': title,
+                    'publisher': '中国能源报',
+                    'date': date,
+                    'url': full_url,
+                    'feed': f'中国能源报·{board_label}' if board_label else '中国能源报',
+                    'snippet': board_label,
+                    'category': 'cn-media',
+                    'english': False,
+                    'minCutoff': epaper_cutoff,
+                    'pressPriority': 'zgnyb',
+                })
+                if len(items) >= cap:
+                    return items, errors
+            time.sleep(0.12)
     return items, errors
+
+
+def collect_list_pages(category, label, base_url, pattern, english, cutoff, per_feed, days):
+    """Collect articles from a direct list page, walking index_1..index_N for CPNN columns on multi-week backfills."""
+    max_pages = min(35, max(1, days // 10 + 1)) if (base_url in CPNN_PAGINATED_COLS and days > 7) else 1
+    cap = per_feed * max_pages
+    out, errors, links = [], [], set()
+    for page_idx in range(max_pages):
+        page_url = base_url if page_idx == 0 else urljoin(base_url, f'index_{page_idx}.html')
+        try:
+            page = get_page(page_url)
+        except (HTTPError, URLError, TimeoutError, OSError) as error:
+            if page_idx == 0:
+                errors.append(f'{label}({page_url}): {error}')
+            break
+        newest_on_page = ''
+        for href, text in re.findall(r'(?is)<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', page):
+            if page_idx > 0 and base_url in CPNN_PAGINATED_COLS and not href.startswith('./'):
+                continue
+            title = re.sub(r'^(News|Commentary|Press release|Report)\s+', '', clean(text))
+            match, full = re.search(pattern, href), urljoin(page_url, href)
+            if not match or len(title) < 8 or '一图读懂' in title or full in links:
+                continue
+            links.add(full)
+            stamp = ''.join(g for g in match.groups() if g)
+            date = f'{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}' if stamp else ''
+            if date > newest_on_page:
+                newest_on_page = date
+            if date and date < cutoff:
+                continue
+            out.append({
+                'title': title, 'publisher': label, 'date': date, 'url': full, 'feed': label,
+                'snippet': '', 'category': category, 'english': english,
+                'pressPriority': 'cpnn' if label == '中国电力报' else '',
+            })
+            if len(out) >= cap:
+                return out, errors
+        if page_idx > 0 and newest_on_page and newest_on_page < cutoff:
+            break
+        if max_pages > 1:
+            time.sleep(0.12)
+    return out, errors
 
 
 def collect(now, days, per_feed):
@@ -279,30 +359,9 @@ def collect(now, days, per_feed):
         time.sleep(0.4)
     cutoff = since.strftime('%Y-%m-%d')
     for category, label, url, pattern, english in LISTS:
-        try:
-            page = get_page(url)
-        except (HTTPError, URLError, TimeoutError, OSError) as error:
-            errors.append(f'{label}({url}): {error}')
-            continue
-        links, kept = set(), 0
-        for href, text in re.findall(r'(?is)<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', page):
-            title = re.sub(r'^(News|Commentary|Press release|Report)\s+', '', clean(text))
-            match, full = re.search(pattern, href), urljoin(url, href)
-            if not match or len(title) < 8 or '一图读懂' in title or full in links:
-                continue
-            links.add(full)
-            stamp = ''.join(g for g in match.groups() if g)
-            date = f'{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}' if stamp else ''
-            if date and date < cutoff:
-                continue
-            found.append({
-                'title': title, 'publisher': label, 'date': date, 'url': full, 'feed': label,
-                'snippet': '', 'category': category, 'english': english,
-                'pressPriority': 'cpnn' if label == '中国电力报' else '',
-            })
-            kept += 1
-            if kept >= per_feed:
-                break
+        list_items, list_errors = collect_list_pages(category, label, url, pattern, english, cutoff, per_feed, days)
+        found += list_items
+        errors += list_errors
     epaper_items, epaper_errors = collect_zgnyb_epaper(now, days, per_feed)
     found += epaper_items
     errors += epaper_errors
@@ -586,7 +645,7 @@ def run_batches(readable, key, model, base, size, workers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--days', type=int, default=2, help='look-back window in days')
+    parser.add_argument('--days', type=int, default=2, help='look-back window in days (use 365 for full-year backfill)')
     parser.add_argument('--per-feed', type=int, default=12, help='items kept from each feed')
     parser.add_argument('--limit', type=int, default=85, help='maximum new articles per run')
     parser.add_argument('--batch', type=int, default=5, help='articles per model request')

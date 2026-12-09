@@ -54,7 +54,7 @@
     '煤炭',
     '油气与地缘',
   ];
-  const PAGE = 30;
+  const PAGE = 40;
 
   const store = () => window.LabIntelData?.views || {views: [], reports: [], comparisons: []};
   const allSeries = () => [
@@ -120,9 +120,11 @@
     const data = store();
     const items = (data.views || []).map(v => {
       const paper = pressPaper(v);
+      const ym = /^\d{4}-\d{2}/.test(v.source?.date || '') ? v.source.date.slice(0, 7) : '';
       return {
         ...v,
         _paper: paper,
+        _ym: ym,
         _search: clean([
           v.speaker, v.speakerRole, v.relay, paper, v.theme, CATEGORIES[v.category], KINDS[v.kind],
           isBroker(v.category) ? '券商 投行 研报 卖方' : '',
@@ -138,6 +140,7 @@
     let catScope = '';
     let topic = '';
     let kind = '';
+    let month = '';
     let onlyMetric = false;
     let query = '';
     let shown = PAGE;
@@ -164,6 +167,8 @@
     const cpnnCount = items.filter(isCpnn).length;
     const zgnybCount = items.filter(isZgnyb).length;
     const pressCount = items.filter(isPress).length;
+    const allMonths = [...new Set(items.map(v => v._ym).filter(Boolean))].sort().reverse();
+    const ymLabel = ym => ym.slice(0, 4) + '年' + Number(ym.slice(5, 7)) + '月';
 
     const catButtons = [
       ['', '全部主体', ''],
@@ -189,6 +194,7 @@
         '<button type="button"' + (cls ? ' class="' + cls + '"' : '') + ' data-cat="' + esc(k) + '" aria-pressed="' + (catScope === k) + '">' + esc(label) + '</button>'
       ).join('') +
       '</div><div class="vw-selects">' +
+      '<select id="vw-month" aria-label="按发布时间月份筛选"><option value="">全部月份</option>' + allMonths.map(ym => '<option value="' + esc(ym) + '">' + esc(ymLabel(ym)) + '</option>').join('') + '</select>' +
       '<select id="vw-topic" aria-label="按话题筛选"><option value="">全部话题</option>' + TOPICS.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('') + '</select>' +
       '<select id="vw-kind" aria-label="按观点类型筛选"><option value="">全部观点类型</option>' + Object.entries(KINDS).map(([k, l]) => '<option value="' + esc(k) + '">' + esc(l) + '</option>').join('') + '</select>' +
       '<label class="vw-metric-toggle"><input type="checkbox" id="vw-metric">仅看带量化指标</label>' +
@@ -198,30 +204,42 @@
     const listEl = mount.querySelector('#vw-list');
     const countEl = mount.querySelector('#vw-count');
     const inputEl = mount.querySelector('#vw-q');
+    const monthEl = mount.querySelector('#vw-month');
     const topicEl = mount.querySelector('#vw-topic');
     const kindEl = mount.querySelector('#vw-kind');
     const metricEl = mount.querySelector('#vw-metric');
     const resetEl = mount.querySelector('#vw-reset');
 
+    function matchCat(v) {
+      if (catScope === 'press') return isPress(v);
+      if (catScope === 'cpnn') return isCpnn(v);
+      if (catScope === 'zgnyb') return isZgnyb(v);
+      if (catScope === 'broker') return isBroker(v.category);
+      if (catScope === 'cn') return String(v.category).startsWith('cn-');
+      if (catScope === 'intl') return String(v.category).startsWith('intl-');
+      if (catScope) return v.category === catScope;
+      return true;
+    }
+
     function syncControls() {
-      const scopedList = items.filter(v => {
-        if (catScope === 'press') return isPress(v);
-        if (catScope === 'cpnn') return isCpnn(v);
-        if (catScope === 'zgnyb') return isZgnyb(v);
-        if (catScope === 'broker') return isBroker(v.category);
-        if (catScope === 'cn') return String(v.category).startsWith('cn-');
-        if (catScope === 'intl') return String(v.category).startsWith('intl-');
-        if (catScope) return v.category === catScope;
-        return true;
-      });
+      const scopedList = items.filter(v => matchCat(v) && (!month || v._ym === month));
+      const catOnlyList = items.filter(matchCat);
       mount.querySelectorAll('[data-theme]').forEach(b => {
         const t = b.dataset.theme;
         b.setAttribute('aria-pressed', String(t === theme));
         const numEl = b.querySelector('b');
         if (numEl) numEl.textContent = String(t ? scopedList.filter(v => v.theme === t).length : scopedList.length);
       });
+      Array.from(monthEl.options).forEach(opt => {
+        if (!opt.value) {
+          opt.textContent = '全部月份 (' + catOnlyList.length + ')';
+        } else {
+          const mc = catOnlyList.filter(v => v._ym === opt.value).length;
+          opt.textContent = ymLabel(opt.value) + ' (' + mc + ')';
+        }
+      });
       mount.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === catScope)));
-      resetEl.hidden = !(theme || catScope || topic || kind || onlyMetric || query.trim());
+      resetEl.hidden = !(theme || catScope || month || topic || kind || onlyMetric || query.trim());
     }
 
     function draw() {
@@ -229,13 +247,8 @@
       const terms = clean(query).trim().split(/\s+/).filter(Boolean);
       const filtered = items.filter(v => {
         if (theme && v.theme !== theme) return false;
-        if (catScope === 'press' && !isPress(v)) return false;
-        else if (catScope === 'cpnn' && !isCpnn(v)) return false;
-        else if (catScope === 'zgnyb' && !isZgnyb(v)) return false;
-        else if (catScope === 'broker' && !isBroker(v.category)) return false;
-        else if (catScope === 'cn' && !String(v.category).startsWith('cn-')) return false;
-        else if (catScope === 'intl' && !String(v.category).startsWith('intl-')) return false;
-        else if (catScope && !['press', 'cpnn', 'zgnyb', 'broker', 'cn', 'intl'].includes(catScope) && v.category !== catScope) return false;
+        if (!matchCat(v)) return false;
+        if (month && v._ym !== month) return false;
         if (topic && !(v.topics || []).includes(topic)) return false;
         if (kind && v.kind !== kind) return false;
         if (onlyMetric && !v.metric) return false;
@@ -250,7 +263,7 @@
 
       countEl.textContent = '显示 ' + Math.min(shown, filtered.length) + ' / ' + filtered.length + ' 条';
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="vw-empty">当前筛选条件下没有匹配的观点。请尝试放宽研究维度、主体分类或减少检索词。</div>';
+        listEl.innerHTML = '<div class="vw-empty">当前筛选条件下没有匹配的观点。请尝试放宽研究维度、月份、主体分类或减少检索词。</div>';
         return;
       }
       listEl.innerHTML = filtered.slice(0, shown).map(renderCard).join('') +
@@ -275,12 +288,13 @@
       else if (b.dataset.cat !== undefined) { catScope = b.dataset.cat; shown = PAGE; draw(); }
       else if (b.hasAttribute('data-more')) { shown += PAGE; draw(); }
       else if (b.id === 'vw-reset') {
-        theme = ''; catScope = ''; topic = ''; kind = ''; onlyMetric = false; query = ''; shown = PAGE;
-        inputEl.value = ''; topicEl.value = ''; kindEl.value = ''; metricEl.checked = false;
+        theme = ''; catScope = ''; month = ''; topic = ''; kind = ''; onlyMetric = false; query = ''; shown = PAGE;
+        inputEl.value = ''; monthEl.value = ''; topicEl.value = ''; kindEl.value = ''; metricEl.checked = false;
         draw();
       }
     });
     inputEl.addEventListener('input', () => { query = inputEl.value; shown = PAGE; draw(); });
+    monthEl.addEventListener('change', () => { month = monthEl.value; shown = PAGE; draw(); });
     topicEl.addEventListener('change', () => { topic = topicEl.value; shown = PAGE; draw(); });
     kindEl.addEventListener('change', () => { kind = kindEl.value; shown = PAGE; draw(); });
     metricEl.addEventListener('change', () => { onlyMetric = metricEl.checked; shown = PAGE; draw(); });
@@ -411,19 +425,20 @@
       };
     }
     if (focus === 'press' || focus === 'cpnn' || focus === 'zgnyb') {
+      const pressMonths = new Set(pressViews.map(v => (v.source?.date || '').slice(0, 7)).filter(m => /^2026-\d{2}$/.test(m)));
       const latestPress = pressViews[0];
       const latestPressNote = latestPress
-        ? '最新一期收录为 ' + dateLabel(latestPress.source?.date) + '《' + esc(pressPaper(latestPress)) + '》刊载的 ' + esc(latestPress.speaker) + ' 观点。'
+        ? '最新收录至 ' + dateLabel(latestPress.source?.date) + '《' + esc(pressPaper(latestPress)) + '》刊载的 ' + esc(latestPress.speaker) + ' 观点。'
         : '';
       return {
-        kicker: '观点 · 行业权威两报',
+        kicker: '观点 · 行业权威两报（2026 全年专栏归档）',
         title: '《中国电力报》《中国能源报》观点与评论精选',
-        lead: '定向跟踪国家能源局主管《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏）与人民日报社主管《中国能源报》（数字报“能源革命”“双碳·绿色”“科技·装备”“行业观察”等版面），收录本报评论员、受邀两院院士、规划院与电网/发电央企专家署名观点 ' + pressViews.length + ' 条（《中国电力报》' + cpnnCount + ' 条、《中国能源报》' + zgnybCount + ' 条），每日 07:05 自动巡检增量。' + latestPressNote,
+        lead: '系统归档 2026 年 1 月以来国家能源局主管《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏）与人民日报社主管《中国能源报》（数字报各期社评、“能聊能说”、能源革命、双碳·绿色、行业观察等版面）共 ' + pressViews.length + ' 条观点（《中国电力报》' + cpnnCount + ' 条、《中国能源报》' + zgnybCount + ' 条，覆盖 2026 年 ' + pressMonths.size + ' 个月份），支持按月份与八大研究维度交叉检索，每日 07:05 自动巡检增量。' + latestPressNote,
         facts: [
           ['两报观点', pressViews.length, '条'],
           ['中国电力报', cpnnCount, '条'],
           ['中国能源报', zgnybCount, '条'],
-          ['覆盖维度', THEMES.length, '类'],
+          ['2026覆盖月份', pressMonths.size, '个月'],
         ],
         run: m => renderLatest(m, focus),
       };
@@ -437,7 +452,7 @@
     return {
       kicker: '观点 · 最新观点',
       title: '能源电力与关联产业发展观点',
-      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均附一手连续原文引语。' + latestSentence,
+      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》2026 年以来专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均附一手连续原文引语。' + latestSentence,
       facts: [
         ['收录观点', views.length, '条'],
         ['电力报·能源报', pressViews.length, '条'],
