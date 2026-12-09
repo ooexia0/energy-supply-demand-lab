@@ -37,6 +37,46 @@ NOTICE = re.compile(r"现印发|印发给你们|印发你们|请遵照执行|现
 EXT = re.compile(r"\.(pdf|docx?|wps|ofd|xlsx?)(?:$|[?#])", re.I)
 CHINA = timezone(timedelta(hours=8))
 
+PUA_MAP = {"\uf0d8": "▪ ", "\uf06c": "▪ ", "\uf0b7": "• ", "\uf0a7": "▪ ", "\uf0fc": "✓ ", "\uf076": "▪ "}
+PUA_STRIP_RE = re.compile(r"[\ue000-\uf8ff]")
+PAGE_NUM_RE = re.compile(
+    r"^(?:[—\-－–~～·•]*\s*\d{1,4}\s*[—\-－–~～·•]*|第?\s*\d{1,4}\s*页(?:\s*[/／共]\s*\d{1,4}\s*页?)?)$"
+)
+MID_PAGE_ARTIFACT_RE = re.compile(
+    r"(?<=[\u4e00-\u9fff《（，“、；：])\s*[—\-－–]+\s*\d{1,3}\s*[—\-－–]+\s*(?=[\u4e00-\u9fff》）\d])"
+)
+STATUTORY_PREFIX_RE = re.compile(r"^(第[〇零一二三四五六七八九十百千\d]+[编篇章节条])\s+")
+ZHUANLAN_PREFIX_RE = re.compile(r"^(专栏)\s*(\d+)\s+")
+ATTACH_PREFIX_RE = re.compile(r"^(附[件表录]\s*[一二三四五六七八九十\d]+)\s+")
+CJK_SPACE_RE = re.compile(r"(?<=[\u4e00-\u9fff])[ \t]+(?=[\u4e00-\u9fff])")
+CJK_DIGIT_RE = re.compile(r"(?<=[\u4e00-\u9fff])[ \t]+(?=\d)")
+DIGIT_CJK_RE = re.compile(r"(?<=\d)[ \t]+(?=[\u4e00-\u9fff])")
+PCT_CJK_RE = re.compile(r"(?<=%)[ \t]+(?=[\u4e00-\u9fff])")
+AGENCIES = (
+    "国务院办公厅", "国务院", "国家发展和改革委员会", "国家发展改革委办公厅", "国家发展改革委",
+    "国家能源局综合司", "国家能源局", "工业和信息化部办公厅", "工业和信息化部", "国务院国资委",
+    "市场监管总局办公厅", "市场监管总局", "财政部", "生态环境部", "住房城乡建设部", "交通运输部",
+    "商务部", "国家数据局", "国家统计局", "应急管理部", "国家矿山安监局", "农业农村部", "自然资源部", "水利部",
+)
+_AG_ALT = "|".join(sorted((re.escape(a) for a in AGENCIES), key=len, reverse=True))
+AGENCY_PAIR_RE = re.compile(rf"({_AG_ALT})[ \t]+(?={_AG_ALT})")
+SPACED_WORDS = (
+    (re.compile(r"国\s+家\s+能\s+源\s+局"), "国家能源局"),
+    (re.compile(r"国\s+家\s+发\s+展\s+改\s+革\s+委"), "国家发展改革委"),
+    (re.compile(r"主\s+任(?=[：:])"), "主任"),
+    (re.compile(r"局\s+长(?=[：:])"), "局长"),
+    (re.compile(r"^目\s+录$"), "目录"),
+    (re.compile(r"(?<=章\s)总\s+则$"), "总则"),
+    (re.compile(r"(?<=章\s)附\s+则$"), "附则"),
+)
+GLUED_SPLIT_PATTERNS = (
+    re.compile(r"(?<=[。！？；：”）])\s*(?=第[〇零一二三四五六七八九十百千\d]+[编篇章节条][\s　])"),
+    re.compile(r"^(第[〇零一二三四五六七八九十百千\d]+[编篇章节]\s+[^\s。；，]{2,18})\s+(?=第[〇零一二三四五六七八九十百千\d]+[章节条][\s　])"),
+    re.compile(r"(?<=[。！？；])\s*(?=[一二三四五六七八九十百]+、[\u4e00-\u9fff])"),
+    re.compile(r"(?<=[。！？；])\s*(?=（[一二三四五六七八九十百]+）[\u4e00-\u9fff])"),
+    re.compile(r"(?<=[。！？；])\s*(?=专栏\s*\d+[\s　\u4e00-\u9fff])"),
+)
+
 
 def official(raw, base):
     url = urljoin(base, str(raw or "").strip())
@@ -69,7 +109,67 @@ def download(url, limit, referer=None):
 
 
 def clean(value):
-    return re.sub(r"[\s\u200b\u200c\ufeff]+", " ", str(value)).strip()
+    s = str(value or "")
+    for k, v in PUA_MAP.items():
+        if k in s:
+            s = s.replace(k, v)
+    s = PUA_STRIP_RE.sub("", s)
+    s = re.sub(r"[\s\u200b\u200c\ufeff]+", " ", s).strip()
+    if not s:
+        return ""
+    if " " in s:
+        for pat, repl in SPACED_WORDS:
+            s = pat.sub(repl, s)
+    s = MID_PAGE_ARTIFACT_RE.sub("", s)
+    s = STATUTORY_PREFIX_RE.sub("\\g<1>\x01", s)
+    s = ZHUANLAN_PREFIX_RE.sub("\\g<1>\\g<2>\x01", s)
+    s = ATTACH_PREFIX_RE.sub("\\g<1>\x01", s)
+    if " " in s and len(s) <= 90:
+        s = AGENCY_PAIR_RE.sub("\\g<1>\x02", s)
+    s = re.sub(r" +([，。；：！？、）》】”％%])", r"\1", s)
+    s = re.sub(r"([（《【“]) +", r"\1", s)
+    s = CJK_SPACE_RE.sub("", s)
+    s = CJK_SPACE_RE.sub("", s)
+    s = CJK_DIGIT_RE.sub("", s)
+    s = DIGIT_CJK_RE.sub("", s)
+    s = PCT_CJK_RE.sub("", s)
+    s = re.sub(r" *([—～~]) *", r"\1", s)
+    s = s.replace("\x01", " ").replace("\x02", "　")
+    if " " in s:
+        for pat, repl in SPACED_WORDS:
+            s = pat.sub(repl, s)
+    return s.strip()
+
+
+def reflow_paragraphs(raw_list):
+    result = []
+    for item in raw_list:
+        if str(item).startswith("【表格】\n"):
+            result.append(item)
+            continue
+        p = clean(item)
+        if not p or PAGE_NUM_RE.fullmatch(p):
+            continue
+        segments = [p]
+        for pat in GLUED_SPLIT_PATTERNS:
+            next_segs = []
+            for seg in segments:
+                m = pat.match(seg)
+                if m and m.lastindex:
+                    head, tail = seg[:m.end(1)].strip(), seg[m.end(1):].strip()
+                    if head:
+                        next_segs.append(head)
+                    if tail:
+                        next_segs.append(tail)
+                else:
+                    parts = [x.strip() for x in pat.split(seg) if x and x.strip()]
+                    next_segs.extend(parts if parts else [seg])
+            segments = next_segs
+        for seg in segments:
+            c = clean(seg)
+            if c and not PAGE_NUM_RE.fullmatch(c):
+                result.append(c)
+    return result
 
 
 def compact(value):
@@ -139,7 +239,7 @@ def clean_body(raw, item, need_start=False):
                      and re.search(r"本法自.+施行",result[i])),None)
         if last is not None:
             result = result[:last+1]
-    return result
+    return reflow_paragraphs(result)
 
 
 def attachments(node, base):
@@ -204,7 +304,6 @@ def parse_page(raw, source, charset, item):
         node = body
         ps = clean_body(lines(body),item,need_start=True)
     assets = attachments(node, source)
-    # NDRC lists attachments alongside the article body in a separate block.
     for block in (soup.select(".fj, .attachment, .attachments, .fujian, .adjunct, .articleAttachment")
                   or [body]):
         known = {a["url"] for a in assets}
@@ -224,15 +323,72 @@ def office_xml(raw):
             raise ValueError("解压后的文件超过限额")
         doc = ElementTree.fromstring(z.read(member))
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    return [p for row in doc.iter(ns+"p")
-            if (p:=clean("".join(n.text or "" for n in row.iter(ns+"t"))))]
+    body = doc.find(ns + "body")
+    if body is None:
+        return reflow_paragraphs(["".join(n.text or "" for n in row.iter(ns+"t")) for row in doc.iter(ns+"p")])
+    out = []
+    for child in body:
+        if child.tag == ns + "p":
+            txt = clean("".join(n.text or "" for n in child.iter(ns + "t")))
+            if txt and not PAGE_NUM_RE.fullmatch(txt):
+                out.append(txt)
+        elif child.tag == ns + "tbl":
+            rows = []
+            for tr in child.findall(ns + "tr"):
+                cells = [clean("".join(n.text or "" for n in tc.iter(ns + "t"))) for tc in tr.findall(ns + "tc")]
+                if any(cells):
+                    rows.append(cells)
+            if len(rows) >= 2 and max((sum(1 for c in r if c) for r in rows), default=0) >= 2:
+                col_count = max(len(r) for r in rows)
+                keep = [ci for ci in range(col_count) if any(ci < len(r) and r[ci] for r in rows)]
+                if len(keep) >= 2:
+                    out.append("【表格】\n" + "\n".join("\t".join(r[ci] if ci < len(r) else "" for ci in keep) for r in rows))
+                    continue
+            for r in rows:
+                line = "　".join(c for c in r if c)
+                if line:
+                    out.append(line)
+    return reflow_paragraphs(out)
+
+
+def _reflow_layout_lines(raw_text):
+    """Reflow pdftotext -layout lines using leading space indentation."""
+    paragraphs, buf = [], ""
+    pages = raw_text.split("\f")
+    all_lines = []
+    for page in pages:
+        plines = [ln.rstrip() for ln in page.splitlines() if ln.strip()]
+        if plines and PAGE_NUM_RE.fullmatch(plines[-1].strip()):
+            plines = plines[:-1]
+        if plines and PAGE_NUM_RE.fullmatch(plines[0].strip()):
+            plines = plines[1:]
+        all_lines.extend(plines)
+    indents = sorted(len(ln) - len(ln.lstrip(" ")) for ln in all_lines if len(ln.strip()) >= 16)
+    base_indent = indents[int(len(indents) * 0.15)] if indents else 0
+    for ln in all_lines:
+        lead = len(ln) - len(ln.lstrip(" "))
+        txt = ln.strip()
+        if not txt or PAGE_NUM_RE.fullmatch(txt):
+            continue
+        if not buf or lead >= base_indent + 2 or buf.endswith(("。", "；", "！", "？", "：")):
+            if buf:
+                paragraphs.append(buf)
+            buf = txt
+        else:
+            if buf[-1].isascii() and buf[-1].isalnum() and txt[0].isascii() and txt[0].isalnum():
+                buf += " " + txt
+            else:
+                buf += txt
+    if buf:
+        paragraphs.append(buf)
+    return reflow_paragraphs(paragraphs)
 
 
 def attachment_text(raw, path, fmt):
     if fmt in {"docx","wps"} and raw.startswith(b"PK"):
         return office_xml(raw)
     if fmt == "pdf" and shutil.which("pdftotext"):
-        args=["pdftotext","-nopgbrk","-enc","UTF-8",str(path),"-"]
+        args=["pdftotext","-layout","-enc","UTF-8",str(path),"-"]
     elif fmt in {"wps","doc"} and shutil.which("antiword"):
         args=["antiword",str(path)]
     else:
@@ -241,9 +397,9 @@ def attachment_text(raw, path, fmt):
     if proc.returncode:
         return []
     raw_text = proc.stdout.decode("utf-8",errors="replace")
-    ps = [clean(p) for p in re.split(r"\n\s*\n|\f",raw_text) if clean(p)]
-    # Some embedded fonts return meaningless text; original facsimile stays readable.
-    return ps if len(re.findall(r"[\u4e00-\u9fff]",raw_text))>=24 and "\ufffd" not in raw_text else []
+    if len(re.findall(r"[\u4e00-\u9fff]", raw_text)) < 24 or "\ufffd" in raw_text:
+        return []
+    return _reflow_layout_lines(raw_text) if fmt == "pdf" else reflow_paragraphs(re.split(r"\n\s*\n|\f", raw_text))
 
 
 def file_ok(raw,fmt):

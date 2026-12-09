@@ -65,6 +65,18 @@ def validate(key, data):
             check(item["category"] in categories and link(item["url"]), item["id"])
             check(item["reviewStatus"] in {"reviewed", "pending"}, item["id"])
             check(bool(DATE.fullmatch(item["date"])), item["id"])
+            if item.get("analysis"):
+                ana = item["analysis"]
+                check(isinstance(ana.get("targets"), list) and bool(ana["targets"]), f"{item['id']}: targets")
+                check(isinstance(ana.get("newExpressions"), list) and bool(ana["newExpressions"]), f"{item['id']}: newExpressions")
+                for k in ("macro", "micro", "supplyDemandImpact"):
+                    check(text_ok(ana.get(k)), f"{item['id']}: analysis.{k}")
+            if item.get("interpretations"):
+                interps = item["interpretations"]
+                for off in interps.get("official", []):
+                    check(text_ok(off.get("title")) and text_ok(off.get("summary")) and link(off.get("url", "")), f"{item['id']}: official interp")
+                for exp in interps.get("expert", []):
+                    check(text_ok(exp.get("speaker")) and text_ok(exp.get("title")) and text_ok(exp.get("summary")) and link(exp.get("url", "")), f"{item['id']}: expert interp")
         return
     series = data["series"]
     check(len(series) == len({s["id"] for s in series}) and bool(series), key)

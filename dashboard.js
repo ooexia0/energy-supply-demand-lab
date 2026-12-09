@@ -58,7 +58,7 @@
   function policyHighlights(data) {
     const items=(data.items||[]).filter(p=>p.reviewStatus==='reviewed'&&p.relevance!=='low').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
     const names=Object.fromEntries((data.categories||[]).map(c=>[c.id,c.label]));
-    return items.map(p=>'<a class="db-policy" href="'+link('policy',p.id)+'"><div><span>'+escape(names[p.category]||'国家政策')+'</span><time>'+escape(p.date)+'</time></div><h3>'+escape(p.title)+'</h3><p>'+escape(p.impact)+'</p><b>研究要点 <i>↗</i></b></a>').join('');
+    return items.map(p=>'<a class="db-policy" href="'+link('policy',p.id)+'"><div><span>'+escape(names[p.category]||'国家政策')+'</span><time>'+escape(p.date)+'</time></div><h3>'+escape(p.title)+'</h3><p>'+escape(p.analysis?.macro ? p.analysis.macro.split('。')[0]+'。' : p.impact)+'</p><b>五维研判与解读 <i>↗</i></b></a>').join('');
   }
   function todayStrip(data) {
     const day=(data.digest?.days||[])[0];
@@ -96,7 +96,7 @@
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
       '<div class="db-wrap db-paper"><div class="db-row">'+topicCard(data)+'</div>'+
       (window.LabViews?.homeSection ? window.LabViews.homeSection(data.views) : '')+
-      '<section class="db-briefs"><div class="section-head"><div><h2>政策更新</h2><p>最近整理了研究要点的国家政策，每份列明对供需测算假设的影响。</p></div><a class="textlink" href="#policy">全部 '+(data.policies.items||[]).length+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
+      '<section class="db-briefs"><div class="section-head"><div><h2>政策更新</h2><p>最新国家能源电力政策五维研判：涵盖适用对象、关键新表述、宏观与细面机制拆解、供需影响及官方权威解读。</p></div><a class="textlink" href="#policy">全部 '+(data.policies.items||[]).length+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
       '<section class="db-models"><div class="section-head"><div><h2>研究工具</h2><p>四个工具都直接读取平台的实测数据计算，结果随数据更新。</p></div><a class="textlink" href="#tools">工具说明 ↗</a></div><div class="feature-grid feature-grid-4">'+tools.map(toolCard).join('')+'</div></section>'+
       '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">数据与观点检索</div><h3>全球 35 国与国内 31 省发用电、能源及多维负荷曲线，一处检索</h3><p>全球 35 个经济体与国内 31 省区用电需求及发用电平衡、各国能源电力与终端电气化率、62 组煤油气量价、18 个国际电网、9 组数据中心算力与 10 组空调降温/电采暖负荷曲线、180 项 Wind 序列及各方观点。</p><div class="db-pick-links"><a href="#demand/cn">浏览全球与国内31省用电专区 →</a><a href="#data">打开数据目录与检索 →</a></div></section></div></div>';
     market(main.querySelector('#home-market'),series);

@@ -105,8 +105,8 @@ def system_prompt(examples):
         f"示例：{p['title']}\n要点：" + json.dumps(p["highlights"], ensure_ascii=False) +
         f"\n对供需研究的影响：{p['impact']}\n条文位置：{p.get('locator', '')}" for p in examples)
     return (
-        "你是电网企业智库的政策研究员，为能源电力供需研究平台整理国家政策的研究要点。读者是做电力供需形势分析、"
-        "保供测算和电力市场研究的同事，他们要知道这份文件改变了哪些测算假设，而不是文件的意义和背景。\n\n"
+        "你是能源电力智库的政策研究员，为能源电力供需研究平台整理国家政策的五维深度研究要点。分析须紧扣政策原文具体内容，"
+        "先明确政策面向的对象与新出现的关键表述，再开展宏观战略制度定位与细面条款机制剖析，最后落脚到对能源电力供需研究的影响。\n\n"
         "工作要求：\n"
         "1. 只依据给出的官方原文。不引用原文以外的数字、日期和机构，不推测原文没有写的内容。\n"
         "2. highlights 写 2 至 3 条，每条不超过 90 字，用自己的话转述对供需研究最有用的条款：目标数字、实施时间、"
@@ -119,8 +119,10 @@ def system_prompt(examples):
         "6. relevance 判断文件与电力供需研究的相关程度：high/medium/low。\n"
         "7. reviewNote 写给复核人：哪些转述需要回原文重点核对，哪些地方你没有把握。原文被截断时说明。\n"
         "8. 只输出一个 JSON 对象，不要输出任何解释。\n\n"
-        '输出格式：{"highlights":[{"text":"转述","quote":"原文摘录","locator":"条款位置"}],'
-        '"impact":"对供需研究的影响","locator":"汇总的条文位置","keyTerms":["关键词"],'
+        '输出格式：{"analysis":{"targets":["面向主体"],"newExpressions":[{"term":"新表述","note":"制度内涵","locator":"条款位置"}],'
+        '"macro":"宏观层面背景与制度定位分析","micro":"细面条款、权责与量化机制拆解","supplyDemandImpact":"对能源电力供需研究的影响"},'
+        '"highlights":[{"text":"关键条款转述","quote":"原文摘录","locator":"条款位置"}],'
+        '"impact":"测算操作提示","locator":"汇总条文位置","keyTerms":["关键词"],'
         '"relevance":"high/medium/low","confidence":"high/medium/low","reviewNote":"复核提示"}\n\n'
         f"以下是平台已发布的研究要点，写法和详略以此为准：\n\n{shots}\n\n以下是平台的写作规范，必须遵守：\n\n{style}"
     )
@@ -148,6 +150,7 @@ def draft_one(item, doc, prompt, key, model, base):
         "category": item["category"], "status": "pending",
         "generatedAt": datetime.now(CHINA).isoformat(timespec="seconds"), "model": model, "usage": usage,
         "sourceChars": len(text), "truncated": truncated,
+        "analysis": result.get("analysis") if isinstance(result.get("analysis"), dict) else {},
         "highlights": highlights, "impact": impact,
         "locator": str(result.get("locator") or "").strip(),
         "keyTerms": [str(t) for t in result.get("keyTerms", []) if str(t) and any(str(t) in h["text"] for h in highlights)][:3],

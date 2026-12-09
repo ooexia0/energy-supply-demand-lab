@@ -65,6 +65,8 @@ def main():
         item.update(highlights=highlights, impact=impact, reviewStatus="reviewed", reviewedOn=today,
                     locator=str(draft.get("locator") or item.get("locator") or "").strip(),
                     noteProcess="大模型起草，核对原文后发布")
+        if isinstance(draft.get("analysis"), dict) and draft["analysis"].get("macro"):
+            item["analysis"] = draft["analysis"]
         if item.get("issuer") == "发文机关待复核" and draft.get("issuers"):
             item["issuer"], item["issuers"] = issuer_label(draft["issuers"]), draft["issuers"]
         if draft.get("relevance") in ("high", "medium", "low"):

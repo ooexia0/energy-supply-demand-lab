@@ -46,7 +46,7 @@
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
-      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策改变了哪些供需研究假设？对照条款和研究要点。'],
+      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看五维研判与官方权威解读。'],
       ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？与实测数据对照。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/fuel','燃料涨价后，气电和煤电的燃料成本相差多少？'],
@@ -244,11 +244,12 @@
     policy(focus) {
       const items = data().policies?.items || [];
       const reviewed = items.filter(p => p.reviewStatus === 'reviewed').length;
+      const interpTotal = items.reduce((n, p) => n + (p.interpretations?.official?.length || 0) + (p.interpretations?.expert?.length || 0), 0);
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
       return {kicker:'政策', title:'国家能源电力政策',
-        lead:'收录国家层面能源电力政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。'+(reviewed===items.length?'每份文件都整理了研究要点，说明它改变了哪些供需测算假设。':'其中 '+reviewed+' 份已整理研究要点，说明它改变了哪些供需测算假设；其余文件的要点正在整理。'),
-        facts:[['收录',items.length,'份'],['有研究要点',reviewed,'份'],['最近公布',latest?esc(latest.date.slice(5)):'—']],
+        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，并附部委答记者问等官方解读及智库、央国企权威专家阐释。',
+        facts:[['收录政策',items.length,'份'],['五维研判',reviewed,'份'],['官方与权威解读',interpTotal || reviewed,'篇']],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
     },
     views(focus) {
