@@ -63,6 +63,22 @@
   ];
   const seriesById = id => allSeries().find(s => s.id === id);
 
+  function withViewsChunk(mount, fn) {
+    if (!store()._isStub || !window.LabEnsureChunk) {
+      fn(mount);
+      return;
+    }
+    mount.innerHTML = '<div class="vw"><div class="vw-empty" role="status">正在按需加载各方观点、定期报告与多机构预测对照库…</div></div>';
+    window.LabEnsureChunk('views').then(() => {
+      if (!mount.isConnected) return;
+      fn(mount);
+    }).catch(() => {
+      if (mount.isConnected) {
+        mount.innerHTML = '<div class="vw"><div class="vw-empty">观点分包暂未加载，请刷新页面重试。</div></div>';
+      }
+    });
+  }
+
   function liveBaseline(comp) {
     if (comp.id === 'brent-oil-price') {
       const brent = seriesById('intl-brent');
@@ -272,7 +288,8 @@
           : '');
 
       if (targetId) {
-        const card = listEl.querySelector('#' + CSS.escape(targetId));
+        const escId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(targetId) : targetId.replace(/([^a-zA-Z0-9_-])/g, '\\$1');
+        const card = listEl.querySelector('#' + escId);
         targetId = '';
         if (card) {
           card.classList.add('hs-flash');
@@ -397,69 +414,81 @@
 
   function page(focus) {
     const d = store();
+    const isStub = Boolean(d._isStub);
+    const st = d.stats || {};
     const views = d.views || [];
     const reports = d.reports || [];
     const comparisons = d.comparisons || [];
-    const brokerCount = views.filter(v => isBroker(v.category)).length;
-    const pressViews = views.filter(isPress);
-    const cpnnCount = views.filter(isCpnn).length;
-    const zgnybCount = views.filter(isZgnyb).length;
+    const totalCount = isStub ? (st.totalCount ?? views.length) : views.length;
+    const brokerCount = isStub ? (st.brokerCount ?? 0) : views.filter(v => isBroker(v.category)).length;
+    const pressViews = isStub ? [] : views.filter(isPress);
+    const pressCount = isStub ? (st.pressCount ?? 0) : pressViews.length;
+    const cpnnCount = isStub ? (st.cpnnCount ?? 0) : views.filter(isCpnn).length;
+    const zgnybCount = isStub ? (st.zgnybCount ?? 0) : views.filter(isZgnyb).length;
+    const reportsCount = isStub ? (st.reportsCount ?? 0) : reports.length;
+    const reportsCnCount = isStub ? (st.reportsCnCount ?? 0) : reports.filter(r => String(r.category).startsWith('cn-')).length;
+    const comparisonsCount = isStub ? (st.comparisonsCount ?? 0) : comparisons.length;
 
     if (focus === 'reports') {
-      const cnCount = reports.filter(r => String(r.category).startsWith('cn-')).length;
       return {
         kicker: '观点 · 定期报告',
         title: '重点定期报告、五年规划与券商年度策略',
-        lead: '集中登记国内外能源电力权威机构定期报告、国家五年专项规划及头部券商/投行专题策略 ' + reports.length + ' 份，涵盖中电联、电规总院、国网能源院、CNESA、CPIA、头部券商研究所及 IEA、EIA、Ember、BNEF、Gartner 等代表性研判。',
-        facts: [['登记报告', reports.length, '份'], ['国内机构', cnCount, '份'], ['国际机构', reports.length - cnCount, '份']],
-        run: renderReports,
+        lead: '集中登记国内外能源电力权威机构定期报告、国家五年专项规划及头部券商/投行专题策略 ' + reportsCount + ' 份，涵盖中电联、电规总院、国网能源院、CNESA、CPIA、头部券商研究所及 IEA、EIA、Ember、BNEF、Gartner 等代表性研判。',
+        facts: [['登记报告', reportsCount, '份'], ['国内机构', reportsCnCount, '份'], ['国际机构', reportsCount - reportsCnCount, '份']],
+        run: m => withViewsChunk(m, renderReports),
       };
     }
     if (focus === 'compare') {
       return {
         kicker: '观点 · 预测对照',
         title: '多机构与券商预测对照',
-        lead: '围绕全社会用电增速、全球与中国 AI 数据中心耗电、两网 5 万亿电网投资与电力设备出海、风光储氢与固态电池产业规模、电力市场电价与容量补偿、装机结构及油煤价格 ' + comparisons.length + ' 组核心指标，将政府规划、头部券商、国际投行与平台实测基准同屏核对。',
-        facts: [['对照指标', comparisons.length, '组'], ['覆盖周期', '2026–2060', ''], ['支撑观点', views.length, '条']],
-        run: renderCompare,
+        lead: '围绕全社会用电增速、全球与中国 AI 数据中心耗电、两网 5 万亿电网投资与电力设备出海、风光储氢与固态电池产业规模、电力市场电价与容量补偿、装机结构及油煤价格 ' + comparisonsCount + ' 组核心指标，将政府规划、头部券商、国际投行与平台实测基准同屏核对。',
+        facts: [['对照指标', comparisonsCount, '组'], ['覆盖周期', '2026–2060', ''], ['支撑观点', totalCount, '条']],
+        run: m => withViewsChunk(m, renderCompare),
       };
     }
     if (focus === 'press' || focus === 'cpnn' || focus === 'zgnyb') {
-      const pressMonths = new Set(pressViews.map(v => (v.source?.date || '').slice(0, 7)).filter(m => /^2026-\d{2}$/.test(m)));
-      const latestPress = pressViews[0];
-      const latestPressNote = latestPress
-        ? '最新收录至 ' + dateLabel(latestPress.source?.date) + '《' + esc(pressPaper(latestPress)) + '》刊载的 ' + esc(latestPress.speaker) + ' 观点。'
+      const pressMonthsSize = isStub
+        ? (st.pressMonthsCount ?? 0)
+        : new Set(pressViews.map(v => (v.source?.date || '').slice(0, 7)).filter(m => /^2026-\d{2}$/.test(m))).size;
+      const latestPressInfo = isStub
+        ? st.latestPress
+        : (pressViews[0] ? {date: pressViews[0].source?.date, paper: pressPaper(pressViews[0]), speaker: pressViews[0].speaker} : null);
+      const latestPressNote = latestPressInfo
+        ? '最新收录至 ' + dateLabel(latestPressInfo.date) + '《' + esc(latestPressInfo.paper) + '》刊载的 ' + esc(latestPressInfo.speaker) + ' 观点。'
         : '';
       return {
         kicker: '观点 · 行业权威两报（2026 全年专栏归档）',
         title: '《中国电力报》《中国能源报》观点与评论精选',
-        lead: '系统归档 2026 年 1 月以来国家能源局主管《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏）与人民日报社主管《中国能源报》（数字报各期社评、“能聊能说”、能源革命、双碳·绿色、行业观察等版面）共 ' + pressViews.length + ' 条观点（《中国电力报》' + cpnnCount + ' 条、《中国能源报》' + zgnybCount + ' 条，覆盖 2026 年 ' + pressMonths.size + ' 个月份），支持按月份与八大研究维度交叉检索，每日 07:05 自动巡检增量。' + latestPressNote,
+        lead: '系统归档 2026 年 1 月以来国家能源局主管《中国电力报》（中国能源新闻网“观点”“中能观察”“能源头条”专栏）与人民日报社主管《中国能源报》（数字报各期社评、“能聊能说”、能源革命、双碳·绿色、行业观察等版面）共 ' + pressCount + ' 条观点（《中国电力报》' + cpnnCount + ' 条、《中国能源报》' + zgnybCount + ' 条，覆盖 2026 年 ' + pressMonthsSize + ' 个月份），支持按月份与八大研究维度交叉检索，每日 07:05 自动巡检增量。' + latestPressNote,
         facts: [
-          ['两报观点', pressViews.length, '条'],
+          ['两报观点', pressCount, '条'],
           ['中国电力报', cpnnCount, '条'],
           ['中国能源报', zgnybCount, '条'],
-          ['2026覆盖月份', pressMonths.size, '个月'],
+          ['2026覆盖月份', pressMonthsSize, '个月'],
         ],
-        run: m => renderLatest(m, focus),
+        run: m => withViewsChunk(m, host => renderLatest(host, focus)),
       };
     }
 
-    const latest = views[0];
-    const metricCount = views.filter(v => v.metric).length;
-    const latestSentence = latest
-      ? '最新收录为 ' + dateLabel(latest.source?.date) + ' ' + esc(latest.speaker) + '关于“' + esc(latest.judgement.replace(/。$/, '')) + '”的研判。'
+    const latestInfo = isStub
+      ? st.latestView
+      : (views[0] ? {date: views[0].source?.date, speaker: views[0].speaker, judgement: views[0].judgement} : null);
+    const metricCount = isStub ? (st.metricCount ?? 0) : views.filter(v => v.metric).length;
+    const latestSentence = latestInfo
+      ? '最新收录为 ' + dateLabel(latestInfo.date) + ' ' + esc(latestInfo.speaker) + '关于“' + esc(String(latestInfo.judgement || '').replace(/。$/, '')) + '”的研判。'
       : '';
     return {
       kicker: '观点 · 最新观点',
       title: '能源电力与关联产业发展观点',
-      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》2026 年以来专栏与评论、国内外各大券商投行及科研智库判断 ' + views.length + ' 条（其中两报观点 ' + pressViews.length + ' 条、券商与投行研报 ' + brokerCount + ' 条），均属单一机构或报刊原始判断存档（附一手连续原文引语）；若需查阅跨来源统计锚定综合提炼与交互图表，请前往 <a href="#trends">研究 · 现状与趋势综论 ↗</a>。' + latestSentence,
+      lead: '围绕宏观战略、算力电力与数字基建、电力需求与终端电气化、发电装机、电网投资与装备出海、风光储氢产业链、电力市场与电碳机制、一次能源燃料八大维度，收录政府部门、行业组织、《中国电力报》《中国能源报》2026 年以来专栏与评论、国内外各大券商投行及科研智库判断 ' + totalCount + ' 条（其中两报观点 ' + pressCount + ' 条、券商与投行研报 ' + brokerCount + ' 条），均属单一机构或报刊原始判断存档（附一手连续原文引语）；若需查阅跨来源统计锚定综合提炼与交互图表，请前往 <a href="#trends">研究 · 现状与趋势综论 ↗</a>。' + latestSentence,
       facts: [
-        ['收录观点', views.length, '条'],
-        ['电力报·能源报', pressViews.length, '条'],
+        ['收录观点', totalCount, '条'],
+        ['电力报·能源报', pressCount, '条'],
         ['券商与投行', brokerCount, '条'],
         ['量化预测', metricCount, '项'],
       ],
-      run: m => renderLatest(m, focus),
+      run: m => withViewsChunk(m, host => renderLatest(host, focus)),
     };
   }
 
@@ -467,8 +496,12 @@
   function homeSection(viewsData) {
     const list = viewsData?.views || [];
     if (!list.length) return '';
-    const brokerCount = list.filter(v => isBroker(v.category)).length;
-    const pressCount = list.filter(isPress).length;
+    const isStub = Boolean(viewsData?._isStub);
+    const st = viewsData?.stats || {};
+    const totalCount = isStub ? (st.totalCount ?? list.length) : list.length;
+    const brokerCount = isStub ? (st.brokerCount ?? list.filter(v => isBroker(v.category)).length) : list.filter(v => isBroker(v.category)).length;
+    const pressCount = isStub ? (st.pressCount ?? list.filter(isPress).length) : list.filter(isPress).length;
+    const compCount = isStub ? (st.comparisonsCount ?? 0) : (viewsData?.comparisons?.length || 0);
     const buckets = [
       v => isPress(v),
       v => isBroker(v.category) && (v.theme === '算力电力与数字基建' || v.theme === '电网投资与电力装备'),
@@ -498,8 +531,8 @@
     return '<section class="db-views"><div class="section-head"><div><h2>各方观点</h2><p>官方部门、《中国电力报》《中国能源报》评论专栏、头部券商投行与科研智库围绕算力电力、电网装备、风光储氢、电力市场与能源战略的最新研判。</p></div>' +
       '<div class="db-views-links"><a class="textlink" href="#views/press">电力报·能源报（' + pressCount + '） ↗</a>' +
       '<a class="textlink" href="#views/broker">券商与投行研判（' + brokerCount + '） ↗</a>' +
-      '<a class="textlink" href="#views/compare">多机构预测对照（' + (viewsData?.comparisons?.length || 0) + '） ↗</a>' +
-      '<a class="textlink" href="#trends">跨源现状趋势综论 ↗</a><a class="textlink" href="#views">全部 ' + list.length + ' 条原始观点 ↗</a></div></div>' +
+      '<a class="textlink" href="#views/compare">多机构预测对照（' + compCount + '） ↗</a>' +
+      '<a class="textlink" href="#trends">跨源现状趋势综论 ↗</a><a class="textlink" href="#views">全部 ' + totalCount + ' 条原始观点 ↗</a></div></div>' +
       '<div class="db-policy-grid">' + cards + '</div></section>';
   }
 

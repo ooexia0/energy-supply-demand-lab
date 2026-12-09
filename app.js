@@ -6,6 +6,7 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = (v, d = 1) => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: d});
   const data = () => window.LabIntelData || {};
+  const ensureChunk = key => window.LabEnsureChunk ? window.LabEnsureChunk(key) : Promise.resolve(data()[key]);
   const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
   const byId = id => allSeries().find(s => s.id === id);
 
@@ -329,15 +330,30 @@
         run:m => { window.LabResources.series(m, focus); seriesFacts(); }};
     },
     policy(focus) {
-      const items = data().policies?.items || [];
-      const offTotal = items.reduce((n, p) => n + (p.interpretations?.official?.length || 0), 0);
-      const expTotal = items.reduce((n, p) => n + (p.interpretations?.expert?.length || 0), 0);
+      const pol = data().policies || {};
+      const items = pol.items || [];
+      const totalCount = pol._isStub ? (pol.stats?.total ?? items.length) : items.length;
+      const offTotal = pol._isStub ? (pol.stats?.offTotal ?? 0) : items.reduce((n, p) => n + (p.interpretations?.official?.length || 0), 0);
+      const expTotal = pol._isStub ? (pol.stats?.expTotal ?? 0) : items.reduce((n, p) => n + (p.interpretations?.expert?.length || 0), 0);
       const latest = [...items].sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
       const title = latest ? (latest.title.includes('《') ? esc(latest.title) : '《'+esc(latest.title)+'》') : '';
       return {kicker:'政策', title:'国家能源电力政策',
-        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+items.length+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，系统汇集部委新闻发布会/答记者问官方解读，以及受邀高校学者、电规总院/水电总院等国家级智库、电网与发电油气央国企、行业协会多方权威系列解读。',
-        facts:[['收录政策',items.length,'份'],['官方解读',offTotal,'篇'],['专家与机构解读',expTotal,'篇']],
-        run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'policy',id); }};
+        lead:'收录国家层面能源电力法律、规章、规划和正式政策 '+totalCount+' 份'+(latest?'，最近一份是 '+dateLabel(latest.date)+'公布的'+title:'')+'。围绕面向对象、新出现的关键表述、宏观制度定位、细面条款机制与能源电力供需研究影响开展五维研判，系统汇集部委新闻发布会/答记者问官方解读，以及受邀高校学者、电规总院/水电总院等国家级智库、电网与发电油气央国企、行业协会多方权威系列解读。',
+        facts:[['收录政策',totalCount,'份'],['官方解读',offTotal,'篇'],['专家与机构解读',expTotal,'篇']],
+        run:m => {
+          let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; }
+          if (data().policies?._isStub) {
+            m.innerHTML = '<section class="li-view li-policy-view"><p class="li-document-status" role="status">正在按需加载国家能源电力政策五维研判与权威解读库…</p></section>';
+            ensureChunk('policies').then(() => {
+              if (!m.isConnected) return;
+              window.LabIntel.render(m,'policy',id);
+            }).catch(() => {
+              if (m.isConnected) m.innerHTML = '<section class="li-view"><div class="li-empty">政策分包暂未加载，请刷新页面重试。</div></section>';
+            });
+            return;
+          }
+          window.LabIntel.render(m,'policy',id);
+        }};
     },
     views(focus) {
       return window.LabViews.page(focus);

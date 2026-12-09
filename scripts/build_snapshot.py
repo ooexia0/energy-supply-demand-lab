@@ -1,4 +1,5 @@
-"""Validate the public datasets and serialize a single offline-capable browser snapshot."""
+"""Validate the public datasets and serialize an on-demand chunked, offline-capable browser snapshot."""
+import hashlib
 import json
 import math
 import re
@@ -7,6 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+CHUNKS = DATA / "chunks"
 DATE = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2})?)?$")
 AGGREGATORS = {"news.google.com", "news.yahoo.com", "www.msn.com", "finance.yahoo.com"}
 VIEW_CATEGORIES = {
@@ -41,6 +43,9 @@ VIEW_THEMES = {
     "电力市场与电碳机制",
     "一次能源与燃料市场",
 }
+
+CPNN_RE = re.compile(r"中国电力报|中国能源新闻网|中国电力新闻网|中能传媒|中能观察|cpnn\.com\.cn", re.I)
+ZGNYB_RE = re.compile(r"中国能源报|paper\.people\.com\.cn/zgnyb|cnenergynews\.cn", re.I)
 
 
 def check(condition, detail):
@@ -183,34 +188,234 @@ def validate_views(data):
         check(isinstance(c.get("forecasts"), list) and bool(c["forecasts"]), f"views: comparison forecasts {c.get('id')}")
 
 
+def _safe_json_text(obj):
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return raw.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+
+
+def _write_chunk(name, obj):
+    CHUNKS.mkdir(parents=True, exist_ok=True)
+    json_bytes = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    digest = hashlib.sha256(json_bytes).hexdigest()[:12]
+    (CHUNKS / f"{name}.json").write_bytes(json_bytes)
+    js_body = (
+        "window.LabIntelChunks=window.LabIntelChunks||{};"
+        f"window.LabIntelChunks.{name}=" + _safe_json_text(obj) + ";\n"
+    )
+    (CHUNKS / f"{name}.js").write_text(js_body, encoding="utf-8")
+    return digest
+
+
+def _is_broker(cat):
+    return cat in {"cn-broker", "intl-broker"}
+
+
+def _press_paper(v):
+    src = v.get("source") or {}
+    blob = " ".join(str(x) for x in (
+        src.get("publisher"), v.get("relay"), v.get("speaker"), v.get("speakerRole"), src.get("url")
+    ) if x)
+    if CPNN_RE.search(blob):
+        return "中国电力报"
+    if ZGNYB_RE.search(blob):
+        return "中国能源报"
+    return ""
+
+
+def _pick_home_views(vlist):
+    buckets = [
+        lambda v: bool(_press_paper(v)),
+        lambda v: _is_broker(v.get("category")) and v.get("theme") in {"算力电力与数字基建", "电网投资与电力装备"},
+        lambda v: v.get("theme") in {"宏观能源电力战略", "电力需求与终端电气化", "电力市场与电碳机制"},
+    ]
+    picked = []
+    picked_ids = set()
+    for match in buckets:
+        for v in vlist:
+            vid = v.get("id")
+            if vid not in picked_ids and match(v):
+                picked.append(v)
+                picked_ids.add(vid)
+                break
+    for v in vlist:
+        if len(picked) >= 3:
+            break
+        vid = v.get("id")
+        if vid not in picked_ids:
+            picked.append(v)
+            picked_ids.add(vid)
+    return picked
+
+
+def _build_policies_stub(policies, chunk_hash):
+    items = policies.get("items", [])
+    off_total = sum(len(((p.get("interpretations") or {}).get("official") or [])) for p in items)
+    exp_total = sum(len(((p.get("interpretations") or {}).get("expert") or [])) for p in items)
+    reviewed_non_low = sorted(
+        [p for p in items if p.get("reviewStatus") == "reviewed" and p.get("relevance") != "low"],
+        key=lambda p: str(p.get("date", "")),
+        reverse=True,
+    )
+    featured_ids = {p["id"] for p in reviewed_non_low[:5]}
+    stub_items = []
+    for p in items:
+        entry = {
+            "id": p["id"],
+            "title": p["title"],
+            "category": p["category"],
+            "date": p["date"],
+            "reviewStatus": p["reviewStatus"],
+            "url": p["url"],
+        }
+        for opt_k in ("relevance", "number", "issuer", "dateType", "issuedDate"):
+            if p.get(opt_k) is not None:
+                entry[opt_k] = p[opt_k]
+        if p["id"] in featured_ids:
+            if p.get("impact"):
+                entry["impact"] = p["impact"]
+            macro = (p.get("analysis") or {}).get("macro")
+            if isinstance(macro, str) and macro.strip():
+                entry["analysis"] = {"macro": macro.split("。")[0] + "。"}
+        stub_items.append(entry)
+    sync_raw = policies.get("sync") or {}
+    stub_sync = {k: sync_raw[k] for k in ("lastAttempt", "lastSuccess", "status", "message") if k in sync_raw}
+    return {
+        "schemaVersion": 1,
+        "_isStub": True,
+        "_chunkHash": chunk_hash,
+        "categories": policies.get("categories", []),
+        "sync": stub_sync,
+        "stats": {
+            "total": len(items),
+            "reviewed": sum(1 for p in items if p.get("reviewStatus") == "reviewed"),
+            "offTotal": off_total,
+            "expTotal": exp_total,
+        },
+        "items": stub_items,
+    }
+
+
+def _build_views_stub(views_obj, chunk_hash):
+    vlist = views_obj.get("views", [])
+    reports = views_obj.get("reports", [])
+    comparisons = views_obj.get("comparisons", [])
+    cpnn_count = sum(1 for v in vlist if _press_paper(v) == "中国电力报")
+    zgnyb_count = sum(1 for v in vlist if _press_paper(v) == "中国能源报")
+    press_list = [v for v in vlist if bool(_press_paper(v))]
+    press_months = {
+        str((v.get("source") or {}).get("date", ""))[:7]
+        for v in press_list
+        if re.match(r"^2026-\d{2}", str((v.get("source") or {}).get("date", "")))
+    }
+    latest = vlist[0] if vlist else None
+    latest_press = press_list[0] if press_list else None
+    return {
+        "schemaVersion": 1,
+        "_isStub": True,
+        "_chunkHash": chunk_hash,
+        "updated": views_obj.get("updated", ""),
+        "stats": {
+            "totalCount": len(vlist),
+            "brokerCount": sum(1 for v in vlist if _is_broker(v.get("category"))),
+            "pressCount": len(press_list),
+            "cpnnCount": cpnn_count,
+            "zgnybCount": zgnyb_count,
+            "pressMonthsCount": len(press_months),
+            "metricCount": sum(1 for v in vlist if v.get("metric")),
+            "reportsCount": len(reports),
+            "reportsCnCount": sum(1 for r in reports if str(r.get("category", "")).startswith("cn-")),
+            "comparisonsCount": len(comparisons),
+            "latestView": {
+                "date": (latest.get("source") or {}).get("date", ""),
+                "speaker": latest.get("speaker", ""),
+                "judgement": latest.get("judgement", ""),
+            } if latest else None,
+            "latestPress": {
+                "date": (latest_press.get("source") or {}).get("date", ""),
+                "paper": _press_paper(latest_press),
+                "speaker": latest_press.get("speaker", ""),
+            } if latest_press else None,
+        },
+        "views": _pick_home_views(vlist),
+        "reports": [],
+        "comparisons": [],
+    }
+
+
+CHUNK_LOADER_JS = """window.LabIntelChunks=window.LabIntelChunks||{};
+window.LabEnsureChunk=(function(){
+  const pending={};
+  return function(key){
+    const store=window.LabIntelData||(window.LabIntelData={});
+    const cur=store[key];
+    if(cur&&!cur._isStub)return Promise.resolve(cur);
+    const cached=window.LabIntelChunks[key];
+    if(cached&&!cached._isStub){store[key]=cached;return Promise.resolve(cached);}
+    if(pending[key])return pending[key];
+    const h=cur&&cur._chunkHash?("?v="+encodeURIComponent(cur._chunkHash)):"";
+    const base="./data/chunks/"+encodeURIComponent(key);
+    let req;
+    if(typeof location!=="undefined"&&location.protocol==="file:"){
+      req=new Promise((resolve,reject)=>{
+        const s=document.createElement("script");
+        s.src=base+".js"+h;
+        s.onload=()=>{s.remove();const d=window.LabIntelChunks[key];if(!d)reject(new Error("Empty offline chunk: "+key));else{store[key]=d;resolve(d);}};
+        s.onerror=()=>{s.remove();reject(new Error("Offline chunk load failed: "+key));};
+        document.head.append(s);
+      });
+    }else{
+      req=fetch(base+".json"+h).then(r=>{if(!r.ok)throw new Error("Chunk HTTP "+r.status+": "+key);return r.json();}).then(d=>{store[key]=d;window.LabIntelChunks[key]=d;return d;});
+    }
+    pending[key]=req.catch(e=>{delete pending[key];throw e;});
+    return pending[key];
+  };
+})();
+"""
+
+
 def build():
-    contents = {}
+    raw_full = {}
     for key in ("policies", "energy", "provinces"):
         data = json.loads((DATA / (key + ".json")).read_text(encoding="utf-8-sig"))
         validate(key, data)
-        contents[key] = data
+        raw_full[key] = data
     hotspots = json.loads((DATA / "hotspots.json").read_text(encoding="utf-8-sig"))
     validate_hotspots(hotspots)
-    contents["hotspots"] = hotspots
     digest = json.loads((DATA / "digest.json").read_text(encoding="utf-8-sig"))
     validate_digest(digest)
-    contents["digest"] = digest
     views_path = DATA / "views.json"
     if views_path.exists():
         views = json.loads(views_path.read_text(encoding="utf-8-sig"))
         validate_views(views)
-        contents["views"] = views
     else:
-        views = {"views": [], "reports": [], "comparisons": []}
-    text = json.dumps(contents, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    text = text.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+        views = {"schemaVersion": 1, "updated": "2026-01-01", "views": [], "reports": [], "comparisons": []}
+
+    policies_hash = _write_chunk("policies", raw_full["policies"])
+    views_hash = _write_chunk("views", views)
+
+    snapshot_contents = {
+        "policies": _build_policies_stub(raw_full["policies"], policies_hash),
+        "energy": raw_full["energy"],
+        "provinces": raw_full["provinces"],
+        "hotspots": hotspots,
+        "digest": digest,
+        "views": _build_views_stub(views, views_hash),
+    }
+
+    text = _safe_json_text(snapshot_contents)
     path = DATA / "snapshot.js"
-    path.write_text("window.LabIntelData=" + text + ";\n", encoding="utf-8")
-    print(f"{len(contents['policies']['items'])} policies, "
-          f"{len(contents['energy']['series'])} international/domestic series, "
-          f"{len(contents['provinces']['series'])} provincial series, "
-          f"{len(hotspots['topics'])} hotspot topics, {len(digest['days'])} digest days, "
-          f"{len(views['views'])} views ({len(views.get('reports', []))} reports, {len(views.get('comparisons', []))} comparisons)")
+    path.write_text("window.LabIntelData=" + text + ";\n" + CHUNK_LOADER_JS, encoding="utf-8")
+    snap_kb = path.stat().st_size / 1024
+    pol_kb = (CHUNKS / "policies.json").stat().st_size / 1024
+    vw_kb = (CHUNKS / "views.json").stat().st_size / 1024
+    print(
+        f"snapshot.js={snap_kb:.1f} KB (chunks: policies={pol_kb:.1f} KB, views={vw_kb:.1f} KB) | "
+        f"{len(raw_full['policies']['items'])} policies, "
+        f"{len(raw_full['energy']['series'])} international/domestic series, "
+        f"{len(raw_full['provinces']['series'])} provincial series, "
+        f"{len(hotspots['topics'])} hotspot topics, {len(digest['days'])} digest days, "
+        f"{len(views['views'])} views ({len(views.get('reports', []))} reports, {len(views.get('comparisons', []))} comparisons)"
+    )
 
 
 if __name__ == "__main__":

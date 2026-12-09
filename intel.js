@@ -801,7 +801,13 @@
   window.LabIntel = {render(container,view,focus) {
     const datasets=window.LabIntelData || {};
     const root=document.createElement("section");root.className="li-view";container.replaceChildren(root);
-    if(view==="policy") policyView(root,datasets.policies || {},focus);
-    else energyView(root,datasets.energy || {},datasets.provinces || {},focus);
+    if(view==="policy") {
+      if(datasets.policies?._isStub && window.LabEnsureChunk) {
+        root.innerHTML='<p class="li-document-status" role="status">正在按需加载国家能源电力政策五维研判与权威解读库…</p>';
+        window.LabEnsureChunk("policies").then(full=>{if(root.isConnected)policyView(root,full||{},focus);}).catch(()=>{if(root.isConnected)root.innerHTML='<div class="li-empty">政策分包暂未加载，请刷新页面重试。</div>';});
+        return;
+      }
+      policyView(root,datasets.policies || {},focus);
+    } else energyView(root,datasets.energy || {},datasets.provinces || {},focus);
   }};
 })();

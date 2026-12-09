@@ -455,7 +455,8 @@
       [trendsData, weData, edData] = await Promise.all([
         getJSON('./data/trends/domain-trends.json'),
         getJSON('./assets/public-data/world-energy.json'),
-        getJSON('./assets/public-data/electricity-demand.json')
+        getJSON('./assets/public-data/electricity-demand.json'),
+        window.LabEnsureChunk ? window.LabEnsureChunk('views').catch(() => null) : Promise.resolve(null)
       ]);
     } catch (err) {
       mount.innerHTML = '<p class="rt-empty">加载现状趋势综论数据失败：' + esc(err.message) + '</p>';

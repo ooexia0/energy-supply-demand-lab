@@ -25,255 +25,263 @@
   const kindNames = {forecast:'预测', assessment:'形势判断', risk:'风险提示', advice:'政策建议'};
   const brokerCats = new Set(['cn-broker', 'intl-broker']);
   let index;
+  let indexPromise;
 
   async function build() {
     if (index) return index;
-    const data = window.LabIntelData || {};
-    const rows = [];
-    for (const t of data.hotspots?.topics || []) {
-      rows.push({
-        kind:'热点研判',
-        name:t.title,
-        region:(t.tags || []).join(' · ') || '全国与国际',
-        freq:t.status || '专题研判',
-        value:(t.sources?.length || 0)+' 项权威出处 · 含情景测算模型',
-        period:'更新于 '+(t.updated || ''),
-        source:'本平台热点研判',
-        href:'#hotspot/'+encodeURIComponent(t.id),
-        extra:[t.short, t.kicker, t.dek, ...(t.tags || [])].join(' '),
-      });
-    }
-    for (const s of [...(data.energy?.series || []), ...(data.provinces?.series || [])]) {
-      const last = (s.points || []).at(-1);
-      rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});
-    }
-    try {
-      const ed = await (await fetch('./assets/public-data/electricity-demand.json')).json();
-      for (const e of ed.global?.economies || []) {
-        const s = e.snapshot || {};
+    if (indexPromise) return indexPromise;
+    indexPromise = (async () => {
+      if (window.LabEnsureChunk) {
+        await window.LabEnsureChunk('views').catch(() => null);
+      }
+      const data = window.LabIntelData || {};
+      const rows = [];
+      for (const t of data.hotspots?.topics || []) {
         rows.push({
-          kind:'全球各国用电',
-          name:e.name+'（'+e.id+'）用电需求与人均用电序列',
-          region:e.region,
-          freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2000—2025）',
-          value:'2025 用电 '+fmt(s.demandTWh)+' TWh（人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh）',
-          period:'2000—'+(s.latestMonth || s.demandYear || '2025'),
-          source:'Ember & OWID / Energy Institute',
-          href:'#demand/'+encodeURIComponent(e.id),
-          extra:['全球用电 用电量 电力需求 人均用电 净受入', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+          kind:'热点研判',
+          name:t.title,
+          region:(t.tags || []).join(' · ') || '全国与国际',
+          freq:t.status || '专题研判',
+          value:(t.sources?.length || 0)+' 项权威出处 · 含情景测算模型',
+          period:'更新于 '+(t.updated || ''),
+          source:'本平台热点研判',
+          href:'#hotspot/'+encodeURIComponent(t.id),
+          extra:[t.short, t.kicker, t.dek, ...(t.tags || [])].join(' '),
         });
       }
-      for (const sp of ed.china?.national?.sectoralPeriods || []) {
-        rows.push({
-          kind:'国内分省用电',
-          name:'中国全国全社会用电量及四部门结构（'+sp.period+'）',
-          region:'全国',
-          freq:'国家能源局统计发布',
-          value:fmt(sp.totalYiKWh)+' 亿千瓦时（+'+sp.yoyPct+'%）',
-          period:sp.period,
-          source:'国家能源局（NEA）',
-          href:'#demand/cn',
-          extra:'全国 全社会用电量 第一产业 第二产业 第三产业 城乡居民 充换电 算力 10万亿 '+sp.highlights,
-        });
+      for (const s of [...(data.energy?.series || []), ...(data.provinces?.series || [])]) {
+        const last = (s.points || []).at(-1);
+        rows.push({kind:'燃料与价格', name:s.name, region:s.region, freq:s.frequency, value:last ? fmt(last.value)+' '+(s.unit || '') : '', period:last?.period || '', source:s.sourceName || '', href:'#energy/'+encodeURIComponent(s.id), extra:[s.commodity, s.basis, s.id].join(' ')});
       }
-      for (const p of ed.china?.provinces || []) {
-        const s = p.snapshot || {};
-        const bal = (s.netImport2025 || 0) >= 0 ? '净受入 +'+Math.round(s.netImport2025)+' 亿' : '净外送 '+Math.round(Math.abs(s.netImport2025))+' 亿';
-        rows.push({
-          kind:'国内分省用电',
-          name:p.name+'全社会用电量与发用电平衡（全国第 '+s.rank2025+' 位）',
-          region:p.region,
-          freq:p.monthly2024_2026 ? '年度（2007—2025）+ 月度至 2026-10' : '年度（2007—2025）+ 214期月度',
-          value:'2025 用电 '+fmt(s.demand2025)+' 亿kWh · '+bal+' · 人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh',
-          period:'2006—'+(p.monthly2024_2026 ? '2026-10' : '2025'),
-          source:s.sourceName || '统计公报 / Power-Lab',
-          href:'#demand/cn-'+encodeURIComponent(p.code),
-          extra:['国内分省用电 全社会用电量 发用电平衡 西电东送 人均用电', p.name, p.nameEn, p.region, s.balanceRole, s.note || ''].join(' '),
-        });
-      }
-    } catch {}
-    try {
-      const world = await (await fetch('./assets/public-data/world-energy.json')).json();
-      for (const e of world.economies || []) {
-        const s = e.snapshot || {};
-        const peStr = Number.isFinite(s.totalEnergyTWh) ? '一次能源 '+Math.round(s.totalEnergyTWh).toLocaleString('zh-CN')+' TWh · ' : '';
-        rows.push({
-          kind:'全球各国能源',
-          name:e.name+'（'+e.id+'）一次能源与电力装机全景',
-          region:e.region,
-          freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2010—2025）',
-          value:peStr+'发电 '+Math.round(s.genTWh || 0).toLocaleString('zh-CN')+' TWh（清洁 '+(s.cleanElecSharePct ?? '—')+'%）',
-          period:'2010—'+(s.latestMonth || s.elecYear || '2025'),
-          source:'Energy Institute / OWID & Ember',
-          href:'#world/'+encodeURIComponent(e.id),
-          extra:['全球各国能源 一次能源 发电量 装机容量 煤油气自给率 清洁电力', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
-        });
-        if (Number.isFinite(s.tfecElecPct)) {
-          const altNote = e.id === 'CHN' ? '（中电联口径 29.5%）' : (Number.isFinite(s.tfecAltPct) ? '（剔除原料 '+s.tfecAltPct+'%）' : '');
-          const evNote = Number.isFinite(s.evSharePct) ? ' · 新车电动化 '+s.evSharePct+'%' : '';
+      try {
+        const ed = await (await fetch('./assets/public-data/electricity-demand.json')).json();
+        for (const e of ed.global?.economies || []) {
+          const s = e.snapshot || {};
           rows.push({
-            kind:'各国电气化率',
-            name:e.name+'（'+e.id+'）终端能源消费电气化率与分部门进程',
+            kind:'全球各国用电',
+            name:e.name+'（'+e.id+'）用电需求与人均用电序列',
             region:e.region,
-            freq:'年度（2000—2025）+ 2026 EV',
-            value:'终端电气化率 '+s.tfecElecPct+'%'+altNote+evNote,
-            period:'2000—2026',
-            source:e.id === 'CHN' ? 'Enerdata / IEA & 中电联 2026 报告' : 'Enerdata / IEA & Ember',
-            href:'#world/elec-'+encodeURIComponent(e.id),
-            extra:['电气化率 终端用能电气化 电能占终端能源消费比重 工业 建筑 交通 新车电动化 通电率', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+            freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2000—2025）',
+            value:'2025 用电 '+fmt(s.demandTWh)+' TWh（人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh）',
+            period:'2000—'+(s.latestMonth || s.demandYear || '2025'),
+            source:'Ember & OWID / Energy Institute',
+            href:'#demand/'+encodeURIComponent(e.id),
+            extra:['全球用电 用电量 电力需求 人均用电 净受入', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
           });
         }
+        for (const sp of ed.china?.national?.sectoralPeriods || []) {
+          rows.push({
+            kind:'国内分省用电',
+            name:'中国全国全社会用电量及四部门结构（'+sp.period+'）',
+            region:'全国',
+            freq:'国家能源局统计发布',
+            value:fmt(sp.totalYiKWh)+' 亿千瓦时（+'+sp.yoyPct+'%）',
+            period:sp.period,
+            source:'国家能源局（NEA）',
+            href:'#demand/cn',
+            extra:'全国 全社会用电量 第一产业 第二产业 第三产业 城乡居民 充换电 算力 10万亿 '+sp.highlights,
+          });
+        }
+        for (const p of ed.china?.provinces || []) {
+          const s = p.snapshot || {};
+          const bal = (s.netImport2025 || 0) >= 0 ? '净受入 +'+Math.round(s.netImport2025)+' 亿' : '净外送 '+Math.round(Math.abs(s.netImport2025))+' 亿';
+          rows.push({
+            kind:'国内分省用电',
+            name:p.name+'全社会用电量与发用电平衡（全国第 '+s.rank2025+' 位）',
+            region:p.region,
+            freq:p.monthly2024_2026 ? '年度（2007—2025）+ 月度至 2026-10' : '年度（2007—2025）+ 214期月度',
+            value:'2025 用电 '+fmt(s.demand2025)+' 亿kWh · '+bal+' · 人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh',
+            period:'2006—'+(p.monthly2024_2026 ? '2026-10' : '2025'),
+            source:s.sourceName || '统计公报 / Power-Lab',
+            href:'#demand/cn-'+encodeURIComponent(p.code),
+            extra:['国内分省用电 全社会用电量 发用电平衡 西电东送 人均用电', p.name, p.nameEn, p.region, s.balanceRole, s.note || ''].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const world = await (await fetch('./assets/public-data/world-energy.json')).json();
+        for (const e of world.economies || []) {
+          const s = e.snapshot || {};
+          const peStr = Number.isFinite(s.totalEnergyTWh) ? '一次能源 '+Math.round(s.totalEnergyTWh).toLocaleString('zh-CN')+' TWh · ' : '';
+          rows.push({
+            kind:'全球各国能源',
+            name:e.name+'（'+e.id+'）一次能源与电力装机全景',
+            region:e.region,
+            freq:s.latestMonth ? '年度 + 月度（至 '+s.latestMonth+'）' : '年度（2010—2025）',
+            value:peStr+'发电 '+Math.round(s.genTWh || 0).toLocaleString('zh-CN')+' TWh（清洁 '+(s.cleanElecSharePct ?? '—')+'%）',
+            period:'2010—'+(s.latestMonth || s.elecYear || '2025'),
+            source:'Energy Institute / OWID & Ember',
+            href:'#world/'+encodeURIComponent(e.id),
+            extra:['全球各国能源 一次能源 发电量 装机容量 煤油气自给率 清洁电力', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+          });
+          if (Number.isFinite(s.tfecElecPct)) {
+            const altNote = e.id === 'CHN' ? '（中电联口径 29.5%）' : (Number.isFinite(s.tfecAltPct) ? '（剔除原料 '+s.tfecAltPct+'%）' : '');
+            const evNote = Number.isFinite(s.evSharePct) ? ' · 新车电动化 '+s.evSharePct+'%' : '';
+            rows.push({
+              kind:'各国电气化率',
+              name:e.name+'（'+e.id+'）终端能源消费电气化率与分部门进程',
+              region:e.region,
+              freq:'年度（2000—2025）+ 2026 EV',
+              value:'终端电气化率 '+s.tfecElecPct+'%'+altNote+evNote,
+              period:'2000—2026',
+              source:e.id === 'CHN' ? 'Enerdata / IEA & 中电联 2026 报告' : 'Enerdata / IEA & Ember',
+              href:'#world/elec-'+encodeURIComponent(e.id),
+              extra:['电气化率 终端用能电气化 电能占终端能源消费比重 工业 建筑 交通 新车电动化 通电率', e.id, e.name, e.nameEn, e.region, e.keywords || ''].join(' '),
+            });
+          }
+        }
+      } catch { /* World energy and electrification panorama is optional when unavailable. */ }
+      for (const [key, label] of generation) rows.push({kind:'分省发电', name:label, region:'31 个省级地区', freq:'月度 · 年度', value:'', period:'2016 年起', source:'Ember', href:'#atlas', extra:'发电量 电源结构 省 分省 地图 '+key});
+      const findings = new Map(Object.entries(window.LabKnowledgeFindings || {}).map(([key, [n, heading]]) => [n, {key, heading}]));
+      for (const [tag, n, period, indicator, unit, note, values] of window.LabKnowledgeMeasurements || []) {
+        const f = findings.get(n);
+        for (const [place, value] of Object.entries(values)) rows.push({kind:'研究数值', name:indicator, region:place, freq:'', value:value+' '+unit, period, source:f ? f.heading : '', href:f ? '#knowledge/case-'+f.key : '#knowledge/data-'+tag, extra:note});
       }
-    } catch { /* World energy and electrification panorama is optional when unavailable. */ }
-    for (const [key, label] of generation) rows.push({kind:'分省发电', name:label, region:'31 个省级地区', freq:'月度 · 年度', value:'', period:'2016 年起', source:'Ember', href:'#atlas', extra:'发电量 电源结构 省 分省 地图 '+key});
-    const findings = new Map(Object.entries(window.LabKnowledgeFindings || {}).map(([key, [n, heading]]) => [n, {key, heading}]));
-    for (const [tag, n, period, indicator, unit, note, values] of window.LabKnowledgeMeasurements || []) {
-      const f = findings.get(n);
-      for (const [place, value] of Object.entries(values)) rows.push({kind:'研究数值', name:indicator, region:place, freq:'', value:value+' '+unit, period, source:f ? f.heading : '', href:f ? '#knowledge/case-'+f.key : '#knowledge/data-'+tag, extra:note});
-    }
-    for (const v of (data.views?.views || [])) {
-      const m = v.metric;
-      const val = m ? m.value + (m.unit ? ' ' + m.unit : '') : '';
-      const brokerHint = brokerCats.has(v.category) ? '券商 投行 研报 卖方' : '';
-      rows.push({
-        kind:'各方观点',
-        name:v.speaker + '：' + v.judgement,
-        region:v.theme || (v.topics || []).join(' · '),
-        freq:kindNames[v.kind] || '',
-        value:val,
-        period:m?.period ? (m.period + ' · ' + (v.source?.date || '')) : (v.source?.date || ''),
-        source:v.source?.publisher || '',
-        href:'#views/'+encodeURIComponent(v.id),
-        extra:[brokerHint, v.speakerRole, v.quote, v.quoteZh, ...(v.topics || []), m?.name || ''].join(' '),
-      });
-    }
-    try {
-      const manifest = await (await fetch('./assets/public-data/manifest.json')).json();
-      for (const s of manifest.series || []) {
-        const y26Peak = s.byYear?.['2026']?.peakMW || s.peakMW;
+      for (const v of (data.views?.views || [])) {
+        const m = v.metric;
+        const val = m ? m.value + (m.unit ? ' ' + m.unit : '') : '';
+        const brokerHint = brokerCats.has(v.category) ? '券商 投行 研报 卖方' : '';
         rows.push({
-          kind:'负荷曲线',
-          name:'电网实测负荷 · '+s.name,
-          region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
-          freq:(s.step / 60)+' 分钟',
-          value:y26Peak ? '2026 峰值 '+Math.round(y26Peak).toLocaleString('zh-CN')+' MW' : '',
-          period:'2025 至 '+(s.latestDate || '2026'),
-          source:s.operator,
-          href:'#load/'+encodeURIComponent(s.id),
-          extra:['负荷 需求 曲线 2025 2026', s.id, s.region || '', s.keywords || '', s.basis || ''].join(' '),
+          kind:'各方观点',
+          name:v.speaker + '：' + v.judgement,
+          region:v.theme || (v.topics || []).join(' · '),
+          freq:kindNames[v.kind] || '',
+          value:val,
+          period:m?.period ? (m.period + ' · ' + (v.source?.date || '')) : (v.source?.date || ''),
+          source:v.source?.publisher || '',
+          href:'#views/'+encodeURIComponent(v.id),
+          extra:[brokerHint, v.speakerRole, v.quote, v.quoteZh, ...(v.topics || []), m?.name || ''].join(' '),
         });
       }
-    } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
-    try {
-      const dc = await (await fetch('./assets/public-data/datacenter-load.json')).json();
-      for (const p of dc.profiles || []) {
-        const s = p.seasons?.summer;
-        const u = p.unit || 'MW';
-        rows.push({
-          kind:'数据中心负荷',
-          name:'算力负荷 · '+p.name,
-          region:p.region+' · '+(p.location || ''),
-          freq:p.stepMinutes+' 分钟 · '+p.badge,
-          value:s ? '夏峰 '+s.peakMW+' '+u+'（PUE '+s.avgPue.toFixed(2)+'）' : '',
-          period:'冬夏典型周',
-          source:p.operator,
-          href:'#load/dc-'+encodeURIComponent(p.id),
-          extra:['数据中心 算力 智算 负荷曲线 pue 液冷 风冷 github', p.id, p.region, p.location, p.basis].join(' '),
-        });
-      }
-    } catch { /* Data center curves are optional when unavailable. */ }
-    try {
-      const hvac = await (await fetch('./assets/public-data/hvac-load.json')).json();
-      for (const p of hvac.profiles || []) {
-        const defKey = p.defaultSeason === 'winter' ? 'winter' : 'summer';
-        const s = p.seasons?.[defKey] || p.seasons?.summer;
-        const u = p.unit || 'MW';
-        const tag = defKey === 'winter' ? '冬峰冷热 ' : '夏峰降温 ';
-        rows.push({
-          kind:'降温采暖负荷',
-          name:'冷热负荷 · '+p.name,
-          region:p.region+' · '+(p.location || ''),
-          freq:p.stepMinutes+' 分钟 · '+p.badge,
-          value:s ? tag+fmt(s.peakHvac)+' '+u+'（占总峰值 '+s.hvacShareAtPeakPct+'%）' : '',
-          period:'冬夏典型周（168h）',
-          source:p.operator,
-          href:'#load/hvac-'+encodeURIComponent(p.id),
-          extra:['空调 降温负荷 采暖负荷 热泵 制冷 供暖 煤改电 hvac github', p.id, p.region, p.location, p.basis].join(' '),
-        });
-      }
-    } catch { /* HVAC cooling and heating curves are optional when unavailable. */ }
-    try {
-      const table = await window.LabSeriesBrowser.catalog();
-      for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
-    } catch { /* The Wind catalogue is optional for the index. */ }
-    try {
-      const wx = await (await fetch('./data/weather/latest.json')).json();
-      for (const st of wx.stations || []) {
-        const fc = st.forecast14dSummary || {};
-        rows.push({
-          kind:'气象与度日数',
-          name:st.province+' · '+st.name+'逐日气温、冷暖度日数(CDD/HDD)与降水距平',
-          region:st.province,
-          freq:'日度 + 月度（含未来14天预报）',
-          value:'实况 '+(st.latestObsTemp ?? '—')+'℃ · 14天预报 '+(fc.minTemp ?? '—')+'~'+(fc.maxTemp ?? '—')+'℃（'+fc.alertTag+'）',
-          period:'2021 至 '+wx.referenceToday+' (+14d)',
-          source:'Open-Meteo ERA5 & Forecast',
-          href:'#supply/weather',
-          extra:['气象 气温 降温 采暖 度日数 cdd hdd 降水 来水 流域 高温 寒潮', st.name, st.province, st.role].join(' '),
-        });
-      }
-    } catch {}
-    try {
-      const vp = await (await fetch('./data/literature/verified-parameters.json')).json();
-      for (const pm of vp.entries || []) {
-        rows.push({
-          kind:'技术经济参数',
-          name:pm.name,
-          region:pm.region,
-          freq:pm.category,
-          value:'基准 '+(pm.recommendedBase ?? '—')+' ['+(pm.valueRange || []).join('~')+'] '+pm.unit,
-          period:String(pm.year)+' 年基准',
-          source:pm.sourceOrgOrJournal,
-          href:'#literature/params',
-          extra:['技术经济参数 基准 文献 pue 容量电价 储能 同时率 置信出力', pm.paramId, pm.entityId, pm.scenarioCondition].join(' '),
-        });
-      }
-    } catch {}
-    try {
-      const gl = await (await fetch('./data/literature/statistical-glossary.json')).json();
-      for (const g of gl.entries || []) {
-        rows.push({
-          kind:'统计口径说明',
-          name:g.term,
-          region:g.category,
-          freq:'口径对照词典',
-          value:g.id,
-          period:'长期规范',
-          source:'本平台统计口径词典',
-          href:'#supply/glossary',
-          extra:['统计口径 口径差异 全社会 统调 网供 蒙西 度日数', g.definition, g.usageRule].join(' '),
-        });
-      }
-    } catch {}
-    try {
-      const lit = await (await fetch('./data/literature/catalog.json')).json();
-      for (const p of (lit.papers || []).slice(0, 60)) {
-        rows.push({
-          kind:'学术文献跟踪',
-          name:p.title,
-          region:p.domain+' · '+(p.topics || []).join('/'),
-          freq:(p.isOpenAccess ? 'OA开放获取 · ' : '')+(p.methods || []).join('/'),
-          value:p.journal,
-          period:p.pubDate,
-          source:p.channel,
-          href:'#literature',
-          extra:['文献 期刊 论文 arxiv openalex', ...(p.authors || []), p.abstract || ''].join(' '),
-        });
-      }
-    } catch {}
-    for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
-    index = rows;
-    return rows;
+      try {
+        const manifest = await (await fetch('./assets/public-data/manifest.json')).json();
+        for (const s of manifest.series || []) {
+          const y26Peak = s.byYear?.['2026']?.peakMW || s.peakMW;
+          rows.push({
+            kind:'负荷曲线',
+            name:'电网实测负荷 · '+s.name,
+            region:(s.region ? s.region+' · ' : '')+(s.territory || s.name),
+            freq:(s.step / 60)+' 分钟',
+            value:y26Peak ? '2026 峰值 '+Math.round(y26Peak).toLocaleString('zh-CN')+' MW' : '',
+            period:'2025 至 '+(s.latestDate || '2026'),
+            source:s.operator,
+            href:'#load/'+encodeURIComponent(s.id),
+            extra:['负荷 需求 曲线 2025 2026', s.id, s.region || '', s.keywords || '', s.basis || ''].join(' '),
+          });
+        }
+      } catch { /* Load curves are left out of the index when the manifest is unavailable. */ }
+      try {
+        const dc = await (await fetch('./assets/public-data/datacenter-load.json')).json();
+        for (const p of dc.profiles || []) {
+          const s = p.seasons?.summer;
+          const u = p.unit || 'MW';
+          rows.push({
+            kind:'数据中心负荷',
+            name:'算力负荷 · '+p.name,
+            region:p.region+' · '+(p.location || ''),
+            freq:p.stepMinutes+' 分钟 · '+p.badge,
+            value:s ? '夏峰 '+s.peakMW+' '+u+'（PUE '+s.avgPue.toFixed(2)+'）' : '',
+            period:'冬夏典型周',
+            source:p.operator,
+            href:'#load/dc-'+encodeURIComponent(p.id),
+            extra:['数据中心 算力 智算 负荷曲线 pue 液冷 风冷 github', p.id, p.region, p.location, p.basis].join(' '),
+          });
+        }
+      } catch { /* Data center curves are optional when unavailable. */ }
+      try {
+        const hvac = await (await fetch('./assets/public-data/hvac-load.json')).json();
+        for (const p of hvac.profiles || []) {
+          const defKey = p.defaultSeason === 'winter' ? 'winter' : 'summer';
+          const s = p.seasons?.[defKey] || p.seasons?.summer;
+          const u = p.unit || 'MW';
+          const tag = defKey === 'winter' ? '冬峰冷热 ' : '夏峰降温 ';
+          rows.push({
+            kind:'降温采暖负荷',
+            name:'冷热负荷 · '+p.name,
+            region:p.region+' · '+(p.location || ''),
+            freq:p.stepMinutes+' 分钟 · '+p.badge,
+            value:s ? tag+fmt(s.peakHvac)+' '+u+'（占总峰值 '+s.hvacShareAtPeakPct+'%）' : '',
+            period:'冬夏典型周（168h）',
+            source:p.operator,
+            href:'#load/hvac-'+encodeURIComponent(p.id),
+            extra:['空调 降温负荷 采暖负荷 热泵 制冷 供暖 煤改电 hvac github', p.id, p.region, p.location, p.basis].join(' '),
+          });
+        }
+      } catch { /* HVAC cooling and heating curves are optional when unavailable. */ }
+      try {
+        const table = await window.LabSeriesBrowser.catalog();
+        for (const s of table.series) rows.push({kind:'Wind 历史序列', name:s.name, region:s.region, freq:s.frequency, value:'', period:s.start.slice(0, 4)+' 至 '+s.end.slice(0, 7), source:s.source, href:'#series/'+encodeURIComponent(s.code), extra:s.topic+' '+s.code+' '+s.unit});
+      } catch { /* The Wind catalogue is optional for the index. */ }
+      try {
+        const wx = await (await fetch('./data/weather/latest.json')).json();
+        for (const st of wx.stations || []) {
+          const fc = st.forecast14dSummary || {};
+          rows.push({
+            kind:'气象与度日数',
+            name:st.province+' · '+st.name+'逐日气温、冷暖度日数(CDD/HDD)与降水距平',
+            region:st.province,
+            freq:'日度 + 月度（含未来14天预报）',
+            value:'实况 '+(st.latestObsTemp ?? '—')+'℃ · 14天预报 '+(fc.minTemp ?? '—')+'~'+(fc.maxTemp ?? '—')+'℃（'+fc.alertTag+'）',
+            period:'2021 至 '+wx.referenceToday+' (+14d)',
+            source:'Open-Meteo ERA5 & Forecast',
+            href:'#supply/weather',
+            extra:['气象 气温 降温 采暖 度日数 cdd hdd 降水 来水 流域 高温 寒潮', st.name, st.province, st.role].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const vp = await (await fetch('./data/literature/verified-parameters.json')).json();
+        for (const pm of vp.entries || []) {
+          rows.push({
+            kind:'技术经济参数',
+            name:pm.name,
+            region:pm.region,
+            freq:pm.category,
+            value:'基准 '+(pm.recommendedBase ?? '—')+' ['+(pm.valueRange || []).join('~')+'] '+pm.unit,
+            period:String(pm.year)+' 年基准',
+            source:pm.sourceOrgOrJournal,
+            href:'#literature/params',
+            extra:['技术经济参数 基准 文献 pue 容量电价 储能 同时率 置信出力', pm.paramId, pm.entityId, pm.scenarioCondition].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const gl = await (await fetch('./data/literature/statistical-glossary.json')).json();
+        for (const g of gl.entries || []) {
+          rows.push({
+            kind:'统计口径说明',
+            name:g.term,
+            region:g.category,
+            freq:'口径对照词典',
+            value:g.id,
+            period:'长期规范',
+            source:'本平台统计口径词典',
+            href:'#supply/glossary',
+            extra:['统计口径 口径差异 全社会 统调 网供 蒙西 度日数', g.definition, g.usageRule].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const lit = await (await fetch('./data/literature/catalog.json')).json();
+        for (const p of (lit.papers || []).slice(0, 60)) {
+          rows.push({
+            kind:'学术文献跟踪',
+            name:p.title,
+            region:p.domain+' · '+(p.topics || []).join('/'),
+            freq:(p.isOpenAccess ? 'OA开放获取 · ' : '')+(p.methods || []).join('/'),
+            value:p.journal,
+            period:p.pubDate,
+            source:p.channel,
+            href:'#literature',
+            extra:['文献 期刊 论文 arxiv openalex', ...(p.authors || []), p.abstract || ''].join(' '),
+          });
+        }
+      } catch {}
+      for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
+      index = rows;
+      return rows;
+    })().catch(e => { indexPromise = undefined; throw e; });
+    return indexPromise;
   }
 
   async function render(mount) {
