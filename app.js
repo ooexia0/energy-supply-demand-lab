@@ -54,11 +54,11 @@
     data: {label:'数据', tabs:[['data','目录与检索'],['demand','全球与分省用电'],['demand/cn','国内分省用电'],['world','全球各国能源'],['world/elec','各国电气化率'],['energy','燃料与价格'],['supply','保供与气象水文'],['atlas','分省发电'],['load','负荷曲线'],['load/dc','数据中心负荷'],['load/hvac','降温采暖负荷'],['series','历史序列']]},
     policy: {label:'政策'},
     views: {label:'观点', tabs:[['views','最新观点'],['views/press','电力报·能源报'],['views/broker','券商与投行'],['views/reports','定期报告'],['views/compare','预测对照']]},
-    study: {label:'研究', tabs:[['knowledge','研究专题'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
+    study: {label:'研究', tabs:[['knowledge','研究专题'],['graph','领域知识图谱'],['literature','文献与参数库'],['ontology','图谱实体词表'],['research','方法与前沿'],['briefs','成果样例']]},
     tools: {label:'工具', tabs:[['tools','全部工具'], ...tools.map(t => ['tools/' + t.id, t.tab])]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', views:'views', knowledge:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
+    policy:'policy', views:'views', knowledge:'study', graph:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
 
   function tourSteps() {
     const policy = (data().policies?.items || []).find(item => item.reviewStatus === 'reviewed');
@@ -277,10 +277,18 @@
         facts:[['期刊与权威报告','10+','套'],['已核录基准参数','36','项'],['更新机制','待审把关']],
         run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
     },
+    graph(focus) {
+      let nodeId = '';
+      try { nodeId = decodeURIComponent(focus || ''); } catch { nodeId = ''; }
+      return {kicker:'研究 · 领域知识图谱', title:'能源电力供需领域知识图谱与传导路径穿透', badge:'real',
+        lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、36 项权威技术经济参数、118 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 596 个规范实体与 806 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
+        facts:[['规范实体节点','596','个'],['确定性有向边','806','条'],['单视图渲染上限','28','节点']],
+        run:m => window.LabKnowledgeGraph.renderExplorer(m, nodeId)};
+    },
     ontology() {
       return {kicker:'研究 · 图谱实体词表', title:'能源电力供需领域知识图谱标准实体词表',
-        lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。',
-        facts:[['标准实体大类','7','类'],['规范编码实体','460','项'],['一期确定性关系','4','类']],
+        lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。可前往 <a href="#graph">研究 · 领域知识图谱 ↗</a> 交互查看 1—2 跳局部关联子图与跨层级传导路径。',
+        facts:[['标准实体大类','7','类'],['规范编码实体','596','项'],['确定性有向边','806','条']],
         run:m => window.LabLiteratureHub.renderOntology(m)};
     },
     atlas(focus) {

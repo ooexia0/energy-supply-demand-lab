@@ -49,7 +49,7 @@ if __name__ == "__main__":
     (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
     copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
     package_series(ROOT / "data" / "lab-series", SITE / "assets" / "lab-series")
-    # Copy Step-1 & Step-2 weather (excluding raw daily archive cache), literature/parameters/reports, ontology glossary, and validated public ingest datasets
+    # Copy Step-1/2/3 weather (excluding raw daily archive cache), literature/parameters/reports, ontology glossary, validated public ingest datasets, and Phase-1 Knowledge Graph
     weather_site = SITE / "data" / "weather"
     weather_site.mkdir(parents=True, exist_ok=True)
     for fname in ("latest.json", "monthly-degree-days.csv"):
@@ -60,3 +60,6 @@ if __name__ == "__main__":
         src_d = ROOT / "data" / subdir
         if src_d.is_dir():
             copytree(src_d, SITE / "data" / subdir, dirs_exist_ok=True)
+    kg_src = ROOT / "data" / "knowledge-graph.json"
+    if kg_src.is_file():
+        (SITE / "data" / "knowledge-graph.json").write_bytes(kg_src.read_bytes())

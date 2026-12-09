@@ -13,7 +13,7 @@
 | 数据 | `#data`（目录与统一检索）、`#demand`、`#demand/cn`、`#world`、`#world/elec`、`#energy`、`#supply`（保供与气象水文）、`#atlas`、`#load`、`#load/dc`、`#load/hvac`、`#series` | 全球 35 个经济体与国内 31 省区用电需求及发用电平衡（2000—2026）、全球能源电力全景、各国电气化率专题、62 组煤油气量价、14 站十年期气象度日数与四大水电流域降水距平、31 省发电、18 个国际电网负荷、9 组数据中心负荷库、10 组全球空调降温与电采暖负荷库、180 项 Wind 历史序列 |
 | 政策 | `#policy`、`#policy/<id>` | 国家政策库：五维研究要点、642篇官方与受邀高校/智库/电网及能源企业系列权威解读（支持五类机构一键筛选）、标准公文版式全文与附表 |
 | 观点 | `#views`、`#views/press`、`#views/broker`、`#views/reports`、`#views/compare` | 479 条最新观点（含《中国电力报》157 条与《中国能源报》156 条共 313 条 2026 年 1—12 月全年专栏评论与专家访谈，支持按八大研究维度、月份、两报单选及券商投行筛选）、定期报告与券商年度策略登记表、十一组多机构与券商预测对照 |
-| 研究 | `#knowledge`、`#literature`、`#ontology`、`#research`、`#briefs` | 研究专题、学术文献题录跟踪与关键技术经济参数库（收录 10 套国际国内旗舰报告索引、36 项已核验基准参数及 `data/ingest/` 准入红线说明）、领域知识图谱七类标准实体词表（460 项规范实体）、方法与前沿、成果样例 |
+| 研究 | `#knowledge`、`#graph`、`#literature`、`#ontology`、`#research`、`#briefs` | 研究专题、**一期纯规则可机械验证领域知识图谱（`#graph`，596 个规范实体、806 条确定性有向边、1—2 跳局部关联子图与传导路径追踪器，并内嵌于 `#policy`、`#energy`、`#series` 与 `#tools/params`）**、学术文献题录跟踪与关键技术经济参数库（10 套旗舰报告、36 项基准参数及 `data/ingest/` 准入红线）、七类标准实体词表、方法与前沿、成果样例 |
 | 工具 | `#tools`、`#tools/weather-norm`、`#tools/lmdi-econ`、`#tools/load-balance`、`#tools/params` 及 `#tools/fuel`、`#tools/econ`、`#tools/forecast`、`#tools/security` | **四大核心定量分析与回测工具**（月度电量气象还原与春节日历修正[含24个月样本外滚动回测]、10省区标准 LMDI 无残差分解与国家投入产出表16部门产业链拉动速算、8760h多维负荷叠加与LDC尖峰50/300h平衡校核、36项权威技术经济参数区间对比与导出，全部配备本地非公开数据浏览器内存零留存保护）及四项专题快捷测算器 |
 
 旧地址自动跳转：`#resources` → `#data`，`#resources/observations` → `#series`，`#resources/products` → `#briefs`，`#resources/models` → `#tools`，`#resources/<数据集id>` → `#data/<数据集id>`，`#experiment/<id>` → `#tools/<id>`。数据、政策、观点、研究和工具页的页头导语由最新数据生成，随数据更新。

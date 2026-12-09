@@ -65,6 +65,7 @@
       <svg viewBox="0 0 700 94" preserveAspectRatio="none" role="img" aria-label="所选指标在查询期间的走势，具体数值见下表">
       <path fill="none" stroke="#087164" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><circle r="2.5" fill="#087164"></circle></svg></div>
       <div class="ls-chart-dates"><span data-chart-start></span><span data-chart-end></span></div></figure>
+      <div data-kg-series-slot></div>
       <div class="ls-pagination"><span data-page-label></span><button type="button" data-prev>上一页</button><button type="button" data-next>下一页</button></div>
       <table class="ls-points"><thead><tr><th scope="col">统计期</th><th scope="col" data-value-heading>数值</th></tr></thead><tbody></tbody></table></div></article></section>`;
     const view = host.querySelector(".lr-series");
@@ -135,6 +136,9 @@
       const file = "points/" + series.code + ".csv";
       el("[data-download-csv]").href = base + file;
       el("[data-download-csv]").download = series.code + ".csv";
+      if (window.LabKnowledgeGraph) {
+        window.LabKnowledgeGraph.mountWidget(el("[data-kg-series-slot]"), "series", series.code);
+      }
       status.textContent = "正在读取观测数据…";
       try {
         const text = await fetchData(file, "text");

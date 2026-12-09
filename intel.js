@@ -535,7 +535,10 @@
         trigger("reading", "research", "研究要点（五维分析）", view === "research", "li-mode") +
         trigger("reading", "interp", "官方与权威解读" + (interpCount ? "（" + interpCount + "）" : ""), view === "interp", "li-mode") +
         trigger("reading", "document", "全文与附件", view === "document", "li-mode") +
-        '</div>' + official + '</div><div class="li-document-panel">' + panelHtml + '</div>';
+        '</div>' + official + '</div><div class="li-document-panel">' + panelHtml + '</div><div data-kg-policy-slot></div>';
+      if (window.LabKnowledgeGraph) {
+        window.LabKnowledgeGraph.mountWidget(detail.querySelector("[data-kg-policy-slot]"), "policy", item.id);
+      }
       hitPosition = -1;
       const hits = detail.querySelectorAll(".li-legal-text .li-hit, .li-doc-table .li-hit").length;
       if (hits && view === "document") {
@@ -773,8 +776,11 @@
         coverageNotes().map(note=>'<p class="li-limits">'+esc(note)+'</p>').join('')+
         '<details class="li-history"><summary>查看逐期数据与出处（'+points.length+'期）</summary><div class="li-tablewrap" tabindex="0" role="region" aria-label="历史观测值"><table><thead><tr><th scope="col">统计期</th><th scope="col">观测值（'+esc(unit)+'）</th><th scope="col">来源</th></tr></thead><tbody>'+
         [...points].reverse().map(p=>'<tr><th scope="row">'+esc(p.period)+'</th><td>'+number(p.value)+'</td><td>'+ (link(p.url || s.sourceUrl,"原表") || '见序列说明')+'</td></tr>').join('')+
-        '</tbody></table></div></details>';
+        '</tbody></table></div></details><div data-kg-energy-slot></div>';
       chart(panel,s,points);
+      if (window.LabKnowledgeGraph) {
+        window.LabKnowledgeGraph.mountWidget(panel.querySelector("[data-kg-energy-slot]"), "energy", s.id);
+      }
     }
     function refresh() {
       tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scope===scope)));

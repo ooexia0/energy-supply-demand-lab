@@ -1305,7 +1305,8 @@
     let state = {
       category: 'all',
       regionFilter: 'all',
-      query: ''
+      query: '',
+      focusParamId: entries[0]?.paramId || 'PARAM-BESS-4H-CAPEX'
     };
 
     function matchRegion(item, rf) {
@@ -1355,6 +1356,7 @@
           '<div class="s2-kpi"><span>归集国际国内权威旗舰报告</span><strong>' + (reportData.reports?.length || 10) + '<small>套</small></strong><em>IEA · EIA · Ember · NREL · LBNL · NERC · ENTSO-E · 中电联</em></div>' +
           '<div class="s2-kpi"><span>同步跟踪 Zenodo 开源负荷数据集</span><strong>' + (reportData.openDatasetsZenodo?.length || 0) + '<small>套</small></strong><em>全部附带原始 DOI / 报告原文核对链接</em></div>' +
         '</div>' +
+        '<div data-kg-param-slot></div>' +
         (chartSubset.length ? (
           '<div class="s2-card"><h3>推荐基准值与情景上下限区间可视化对照（前 ' + chartSubset.length + ' 项，圆点为推荐基准值，横条为最低—最高合理区间）</h3>' +
             chartSubset.map(it => {
@@ -1377,7 +1379,8 @@
           '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>参数名称与编码</th><th>类别 / 地区</th><th>推荐基准值</th><th>合理区间</th><th>单位</th><th>边界条件与权威出处核对</th></tr></thead><tbody>' +
             filtered.map(it =>
               '<tr>' +
-                '<td><strong>' + esc(it.name) + '</strong><br><small style="color:#5c746e"><code>' + esc(it.paramId) + '</code> → <code>' + esc(it.entityId) + '</code></small></td>' +
+                '<td><strong>' + esc(it.name) + '</strong><br><small style="color:#5c746e"><code>' + esc(it.paramId) + '</code> → <code>' + esc(it.entityId) + '</code></small>' +
+                  (it.paramId.startsWith('PARAM-') ? ' <button type="button" class="kg-chip" style="padding:0.1rem 0.45rem;font-size:0.73rem" data-kg-param="' + esc(it.paramId) + '">图谱溯源</button>' : '') + '</td>' +
                 '<td><span class="s2-tag">' + esc(it.category) + '</span><br><small>' + esc(it.region) + '</small></td>' +
                 '<td><strong>' + esc(it.recommendedBase) + '</strong></td>' +
                 '<td>[' + esc(it.valueRange?.[0]) + ', ' + esc(it.valueRange?.[1]) + ']</td>' +
@@ -1397,6 +1400,21 @@
         '</div>';
 
       mount.replaceChildren(wrap);
+      const activeKgParam = filtered.find(x => x.paramId === state.focusParamId && x.paramId.startsWith('PARAM-'))?.paramId
+        || filtered.find(x => x.paramId.startsWith('PARAM-'))?.paramId
+        || state.focusParamId;
+      if (window.LabKnowledgeGraph && activeKgParam) {
+        window.LabKnowledgeGraph.mountWidget(wrap.querySelector('[data-kg-param-slot]'), 'param', activeKgParam);
+      }
+      wrap.querySelectorAll('[data-kg-param]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.focusParamId = btn.dataset.kgParam;
+          if (window.LabKnowledgeGraph) {
+            window.LabKnowledgeGraph.mountWidget(wrap.querySelector('[data-kg-param-slot]'), 'param', state.focusParamId);
+            wrap.querySelector('[data-kg-param-slot]')?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+          }
+        });
+      });
 
       wrap.querySelector('[data-cat]').addEventListener('change', e => { state.category = e.target.value; redraw(); });
       wrap.querySelector('[data-reg]').addEventListener('change', e => { state.regionFilter = e.target.value; redraw(); });

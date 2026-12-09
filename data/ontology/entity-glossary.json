@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T21:53:03+08:00",
+  "updatedAt": "2026-12-09T23:16:45+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
       "label": "地理与电网/流域区域",
-      "count": 52
+      "count": 58
     },
     "industry": {
       "label": "国民经济归并行业（29项含总量与居民）",
@@ -21,18 +21,18 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 128
+      "count": 157
     },
     "literature_report": {
-      "label": "核心学术期刊与权威研究机构源",
-      "count": 20
+      "label": "核心学术期刊与权威研究机构及旗舰报告",
+      "count": 35
     },
     "metric_parameter": {
       "label": "统计观测序列与技术经济基准参数",
-      "count": 197
+      "count": 283
     }
   },
-  "totalEntities": 460,
+  "totalEntities": 596,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -44,9 +44,10 @@
         "region",
         "industry",
         "fuel_mineral",
-        "tech_agent"
+        "tech_agent",
+        "policy_mechanism"
       ],
-      "verificationRule": "由统计目录 catalog.json 与参数表 entityId 字段 100% 确定性映射"
+      "verificationRule": "由统计目录 catalog.json、energy.json 与参数表 entityId 字段 100% 确定性映射"
     },
     {
       "relationId": "REL-POLICY-EVOLVES-OR-TARGETS",
@@ -57,20 +58,22 @@
       "tailTypes": [
         "policy_mechanism",
         "tech_agent",
-        "industry"
+        "industry",
+        "fuel_mineral"
       ],
-      "verificationRule": "由公文正文显式引用发文字号及政策结构化适用对象字段精确生成"
+      "verificationRule": "由公文正文显式引用发文字号及政策标题/结构化适用对象字段精确生成"
     },
     {
       "relationId": "REL-DOC-SUPPORTS-PARAMETER",
       "label": "文献/权威报告实证支撑参数值",
       "headTypes": [
-        "literature_report"
+        "literature_report",
+        "policy_mechanism"
       ],
       "tailTypes": [
         "metric_parameter"
       ],
-      "verificationRule": "由已核录参数表 verified-parameters.json 及 knowledge-measurements 精确绑定原文链接与引语"
+      "verificationRule": "由已核录参数表 verified-parameters.json 精确绑定原文链接、数值区间与引语"
     },
     {
       "relationId": "REL-INDUSTRY-IO-UPSTREAM",
@@ -81,7 +84,7 @@
       "tailTypes": [
         "industry"
       ],
-      "verificationRule": "由国家统计局非竞争型投入产出表完全消耗系数超阈值确定性生成"
+      "verificationRule": "由国家统计局非竞争型投入产出表完全消耗系数与上游拉动占比确定性生成"
     }
   ],
   "entities": {
@@ -91,7 +94,9 @@
         "name": "全球总览",
         "aliases": [
           "World",
-          "Global"
+          "Global",
+          "全球",
+          "国际"
         ],
         "subType": "global_scope"
       },
@@ -110,7 +115,8 @@
         "name": "美国",
         "aliases": [
           "USA",
-          "United States"
+          "United States",
+          "北美"
         ],
         "subType": "country"
       },
@@ -120,7 +126,8 @@
         "aliases": [
           "EU",
           "EU27",
-          "European Union"
+          "European Union",
+          "欧洲"
         ],
         "subType": "region_bloc"
       },
@@ -192,7 +199,8 @@
         "name": "印度尼西亚",
         "aliases": [
           "IDN",
-          "Indonesia"
+          "Indonesia",
+          "印尼"
         ],
         "subType": "country"
       },
@@ -206,12 +214,68 @@
         "subType": "country"
       },
       {
+        "id": "REG-GLB-RUS",
+        "name": "俄罗斯",
+        "aliases": [
+          "RUS",
+          "Russia"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-SAU",
+        "name": "沙特阿拉伯",
+        "aliases": [
+          "SAU",
+          "Saudi Arabia",
+          "中东"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-CAN",
+        "name": "加拿大",
+        "aliases": [
+          "CAN",
+          "Canada"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-NOR",
+        "name": "挪威",
+        "aliases": [
+          "NOR",
+          "Norway"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-QAT",
+        "name": "卡塔尔",
+        "aliases": [
+          "QAT",
+          "Qatar"
+        ],
+        "subType": "country"
+      },
+      {
+        "id": "REG-GLB-ZAF",
+        "name": "南非",
+        "aliases": [
+          "ZAF",
+          "South Africa"
+        ],
+        "subType": "country"
+      },
+      {
         "id": "REG-GRID-CSG5",
         "name": "南方电网五省区",
         "aliases": [
           "南方五省区",
           "粤桂滇黔琼",
-          "CSG"
+          "CSG",
+          "南方"
         ],
         "subType": "grid_zone"
       },
@@ -832,6 +896,7 @@
           "电煤",
           "原煤",
           "混煤",
+          "煤炭",
           "Thermal Coal"
         ],
         "subType": "primary_fuel"
@@ -843,6 +908,7 @@
           "布伦特原油",
           "WTI",
           "天然原油",
+          "石油",
           "Crude Oil"
         ],
         "subType": "primary_fuel"
@@ -852,6 +918,9 @@
         "name": "管道天然气",
         "aliases": [
           "气态天然气",
+          "天然气",
+          "亨利中心",
+          "TTF",
           "Natural Gas"
         ],
         "subType": "primary_fuel"
@@ -943,6 +1012,7 @@
         "aliases": [
           "煤电",
           "火力发电",
+          "火电",
           "统调煤机"
         ],
         "subType": "generation"
@@ -962,7 +1032,8 @@
         "name": "常规水力发电机组（径流/季调节/年调节）",
         "aliases": [
           "水电",
-          "水力发电"
+          "水力发电",
+          "水能"
         ],
         "subType": "generation"
       },
@@ -998,7 +1069,8 @@
         "name": "集中式光伏发电",
         "aliases": [
           "集中式光伏",
-          "太阳能发电"
+          "太阳能发电",
+          "光伏"
         ],
         "subType": "generation"
       },
@@ -1043,7 +1115,8 @@
         "name": "通用云计算与政务存储数据中心",
         "aliases": [
           "通用数据中心",
-          "IDC机房"
+          "IDC机房",
+          "算力中心"
         ],
         "subType": "new_load"
       },
@@ -1251,6 +1324,7 @@
       },
       {
         "id": "POL-DOC-grid-openness-52",
+        "policyId": "grid-openness-52",
         "name": "电网公平开放监管办法",
         "docNumber": "国家发展改革委令第52号",
         "date": "2026-12-04",
@@ -1259,6 +1333,7 @@
       },
       {
         "id": "POL-DOC-vpp-814",
+        "policyId": "vpp-814",
         "name": "虚拟电厂参与电力市场交易工作指引",
         "docNumber": "发改办能源〔2026〕814号",
         "date": "2026-12-01",
@@ -1267,6 +1342,7 @@
       },
       {
         "id": "POL-DOC-auto-738f76f4e939c1af",
+        "policyId": "auto-738f76f4e939c1af",
         "name": "国家能源局关于修订印发《供电企业信息公开实施办法》的通知",
         "docNumber": "国能发监管规〔2026〕79号",
         "date": "2026-12-01",
@@ -1275,6 +1351,7 @@
       },
       {
         "id": "POL-DOC-hydro-wind-solar-92",
+        "policyId": "hydro-wind-solar-92",
         "name": "关于加快推动流域水风光一体化发展的指导意见",
         "docNumber": "国能发新能〔2026〕92号",
         "date": "2026-11-18",
@@ -1283,6 +1360,7 @@
       },
       {
         "id": "POL-DOC-storage-1565",
+        "policyId": "storage-1565",
         "name": "“十五五”新型储能实施方案",
         "docNumber": "发改能源〔2026〕1565号",
         "date": "2026-11-13",
@@ -1291,6 +1369,7 @@
       },
       {
         "id": "POL-DOC-auto-65352bd1d04452a3",
+        "policyId": "auto-65352bd1d04452a3",
         "name": "国家能源局等部门关于促进燃气轮机创新发展的指导意见",
         "docNumber": "国能发科技〔2026〕86号",
         "date": "2026-10-30",
@@ -1299,6 +1378,7 @@
       },
       {
         "id": "POL-DOC-southern-market-715",
+        "policyId": "southern-market-715",
         "name": "关于同意南方区域电力市场转入正式运行的复函",
         "docNumber": "发改办体改〔2026〕715号",
         "date": "2026-10-28",
@@ -1307,6 +1387,7 @@
       },
       {
         "id": "POL-DOC-security-contract-50",
+        "policyId": "security-contract-50",
         "name": "能源保供中长期合同管理办法（试行）",
         "docNumber": "国家发展改革委令第50号",
         "date": "2026-10-23",
@@ -1315,6 +1396,7 @@
       },
       {
         "id": "POL-DOC-auto-eda807363c272124",
+        "policyId": "auto-eda807363c272124",
         "name": "国家能源局关于推动煤电与新能源融合发展的实施意见",
         "docNumber": "国能发电力〔2026〕69号",
         "date": "2026-10-23",
@@ -1323,6 +1405,7 @@
       },
       {
         "id": "POL-DOC-auto-1dcdebd9560a80b3",
+        "policyId": "auto-1dcdebd9560a80b3",
         "name": "碳排放权交易管理暂行条例",
         "docNumber": "国务院令第775号（2026年修订）",
         "date": "2026-10-10",
@@ -1331,6 +1414,7 @@
       },
       {
         "id": "POL-DOC-auto-2891c49b05ab7df5",
+        "policyId": "auto-2891c49b05ab7df5",
         "name": "《水电站大坝运行安全监督管理规定》 2026第47号令",
         "docNumber": "国家发展改革委令第47号",
         "date": "2026-09-28",
@@ -1339,6 +1423,7 @@
       },
       {
         "id": "POL-DOC-auto-c47e86afc5ce5663",
+        "policyId": "auto-c47e86afc5ce5663",
         "name": "国家能源局关于印发《油气管网设施公平开放信息公开与报送办法》的通知",
         "docNumber": "国能发监管规〔2026〕60号",
         "date": "2026-09-09",
@@ -1347,6 +1432,7 @@
       },
       {
         "id": "POL-DOC-electricity-incident-845",
+        "policyId": "electricity-incident-845",
         "name": "电力安全事故应急处置和调查处理条例",
         "docNumber": "国务院令第845号",
         "date": "2026-09-04",
@@ -1355,6 +1441,7 @@
       },
       {
         "id": "POL-DOC-oil-gas-1055",
+        "policyId": "oil-gas-1055",
         "name": "石油天然气发展“十五五”规划",
         "docNumber": "发改能源〔2026〕1055号",
         "date": "2026-08-17",
@@ -1363,6 +1450,7 @@
       },
       {
         "id": "POL-DOC-coal-979",
+        "policyId": "coal-979",
         "name": "煤炭工业发展“十五五”规划",
         "docNumber": "发改能源〔2026〕979号",
         "date": "2026-08-10",
@@ -1371,6 +1459,7 @@
       },
       {
         "id": "POL-DOC-auto-6cc93a2630d2777f",
+        "policyId": "auto-6cc93a2630d2777f",
         "name": "电力安全生产“十五五”行动计划",
         "docNumber": "国能发安全〔2026〕65号",
         "date": "2026-08-07",
@@ -1379,6 +1468,7 @@
       },
       {
         "id": "POL-DOC-power-plan-942",
+        "policyId": "power-plan-942",
         "name": "新型电力系统建设“十五五”规划",
         "docNumber": "发改能源〔2026〕942号",
         "date": "2026-08-03",
@@ -1387,6 +1477,7 @@
       },
       {
         "id": "POL-DOC-renewables-1067",
+        "policyId": "renewables-1067",
         "name": "可再生能源发展“十五五”规划",
         "docNumber": "发改能源〔2026〕1067号",
         "date": "2026-07-23",
@@ -1395,6 +1486,7 @@
       },
       {
         "id": "POL-DOC-auto-41549e387ee8ea43",
+        "policyId": "auto-41549e387ee8ea43",
         "name": "关于第四监管周期省级电网输配电价、区域电网输电价格及有关事项的通知(发改价格〔2026〕1077号)",
         "docNumber": "发改价格〔2026〕1077号",
         "date": "2026-07-10",
@@ -1403,6 +1495,7 @@
       },
       {
         "id": "POL-DOC-auto-b45b052103f582e1",
+        "policyId": "auto-b45b052103f582e1",
         "name": "国家能源局综合司关于内蒙古电力交易中心开展绿色电力证书交易请示的复函",
         "docNumber": "国能综通新能〔2026〕68号",
         "date": "2026-06-25",
@@ -1411,6 +1504,7 @@
       },
       {
         "id": "POL-DOC-auto-803a72cc7fc56269",
+        "policyId": "auto-803a72cc7fc56269",
         "name": "关于印发《新型能源体系建设“十五五”规划》的通知(发改能源〔2026〕884号)",
         "docNumber": "发改能源〔2026〕884号",
         "date": "2026-06-25",
@@ -1419,6 +1513,7 @@
       },
       {
         "id": "POL-DOC-renewable-share-42",
+        "policyId": "renewable-share-42",
         "name": "可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法",
         "docNumber": "国家发展改革委令第42号",
         "date": "2026-06-12",
@@ -1427,6 +1522,7 @@
       },
       {
         "id": "POL-DOC-nonfossil-622",
+        "policyId": "nonfossil-622",
         "name": "非化石能源电力消费核算指南（试行）",
         "docNumber": "发改能源〔2026〕622号",
         "date": "2026-06-01",
@@ -1435,6 +1531,7 @@
       },
       {
         "id": "POL-DOC-auto-66d9b0e83c3cc3db",
+        "policyId": "auto-66d9b0e83c3cc3db",
         "name": "关于有序推动多用户绿电直连发展有关事项的通知(发改能源〔2026〕688号)",
         "docNumber": "发改能源〔2026〕688号",
         "date": "2026-05-20",
@@ -1443,6 +1540,7 @@
       },
       {
         "id": "POL-DOC-auto-bda486700fec516f",
+        "policyId": "auto-bda486700fec516f",
         "name": "关于印发《核电厂退役准备管理暂行办法》的通知(发改能源规〔2026〕582号)",
         "docNumber": "发改能源规〔2026〕582号",
         "date": "2026-05-19",
@@ -1451,6 +1549,7 @@
       },
       {
         "id": "POL-DOC-auto-dc73d56997b68637",
+        "policyId": "auto-dc73d56997b68637",
         "name": "关于修订省间电力现货交易规则的复函(发改办体改〔2026〕275号)",
         "docNumber": "发改办体改〔2026〕275号",
         "date": "2026-04-24",
@@ -1459,6 +1558,7 @@
       },
       {
         "id": "POL-DOC-auto-7efb8a9cf54f2ebc",
+        "policyId": "auto-7efb8a9cf54f2ebc",
         "name": "《电力重大事故隐患判定标准及治理监督管理规定》 2026年第41号令",
         "docNumber": "国家发展改革委令第41号",
         "date": "2026-04-09",
@@ -1467,6 +1567,7 @@
       },
       {
         "id": "POL-DOC-uniform-market-2026",
+        "policyId": "uniform-market-2026",
         "name": "国务院办公厅关于完善全国统一电力市场体系的实施意见",
         "docNumber": "国办发〔2026〕4号",
         "date": "2026-02-11",
@@ -1475,6 +1576,7 @@
       },
       {
         "id": "POL-DOC-capacity-114",
+        "policyId": "capacity-114",
         "name": "关于完善发电侧容量电价机制的通知",
         "docNumber": "发改价格〔2026〕114号",
         "date": "2026-01-30",
@@ -1483,6 +1585,7 @@
       },
       {
         "id": "POL-DOC-auto-385b93a6ab0d6376",
+        "policyId": "auto-385b93a6ab0d6376",
         "name": "国家能源局关于印发《可再生能源绿色电力证书管理实施细则（试行）》的通知",
         "docNumber": "国能发新能规〔2025〕105号",
         "date": "2026-01-07",
@@ -1491,6 +1594,7 @@
       },
       {
         "id": "POL-DOC-auto-754c967db4b2de59",
+        "policyId": "auto-754c967db4b2de59",
         "name": "关于促进电网高质量发展的指导意见(发改能源〔2025〕1710号)",
         "docNumber": "发改能源〔2025〕1710号",
         "date": "2025-12-31",
@@ -1499,6 +1603,7 @@
       },
       {
         "id": "POL-DOC-longterm-1656",
+        "policyId": "longterm-1656",
         "name": "电力中长期市场基本规则",
         "docNumber": "发改能源规〔2025〕1656号",
         "date": "2025-12-26",
@@ -1507,6 +1612,7 @@
       },
       {
         "id": "POL-DOC-auto-a9d574a47a4b3c76",
+        "policyId": "auto-a9d574a47a4b3c76",
         "name": "关于建立全国统一电力市场评价制度的通知(发改办体改〔2025〕1032号)",
         "docNumber": "发改办体改〔2025〕1032号",
         "date": "2025-12-17",
@@ -1515,6 +1621,7 @@
       },
       {
         "id": "POL-DOC-auto-6fecd911b98f6b2a",
+        "policyId": "auto-6fecd911b98f6b2a",
         "name": "关于发布《煤炭清洁高效利用重点领域标杆水平和基准水平(2025年版)》的通知(发改运行〔2025〕1499号)",
         "docNumber": "发改运行〔2025〕1499号",
         "date": "2025-12-17",
@@ -1523,6 +1630,7 @@
       },
       {
         "id": "POL-DOC-auto-64bdfe755d920ff4",
+        "policyId": "auto-64bdfe755d920ff4",
         "name": "关于印发输配电定价成本监审办法、省级电网输配电价定价办法、区域电网输电价格定价办法和跨省跨区专项工程输电价格定价办法的通知(发改价格规〔2025〕1490号)",
         "docNumber": "发改价格规〔2025〕1490号",
         "date": "2025-11-27",
@@ -1531,6 +1639,7 @@
       },
       {
         "id": "POL-DOC-auto-81299a5ceffeb2c2",
+        "policyId": "auto-81299a5ceffeb2c2",
         "name": "《石油天然气基础设施规划建设与运营管理办法》 2025年第35号令",
         "docNumber": "国家发展改革委令第35号",
         "date": "2025-11-13",
@@ -1539,6 +1648,7 @@
       },
       {
         "id": "POL-DOC-auto-69d1cc9f3f2ebaaf",
+        "policyId": "auto-69d1cc9f3f2ebaaf",
         "name": "关于促进新能源消纳和调控的指导意见(发改能源〔2025〕1360号)",
         "docNumber": "发改能源〔2025〕1360号",
         "date": "2025-11-10",
@@ -1547,6 +1657,7 @@
       },
       {
         "id": "POL-DOC-auto-910c5c08397c839d",
+        "policyId": "auto-910c5c08397c839d",
         "name": "国家能源局关于推进煤炭与新能源融合发展的指导意见",
         "docNumber": "国能发煤炭〔2025〕89号",
         "date": "2025-11-07",
@@ -1555,6 +1666,7 @@
       },
       {
         "id": "POL-DOC-auto-6eab8600e55cad0c",
+        "policyId": "auto-6eab8600e55cad0c",
         "name": "《油气管网设施公平开放监管办法》 2025年第33号令",
         "docNumber": "国家发展改革委令第33号",
         "date": "2025-10-16",
@@ -1563,6 +1675,7 @@
       },
       {
         "id": "POL-DOC-auto-2943cbff1962bb2f",
+        "policyId": "auto-2943cbff1962bb2f",
         "name": "关于印发《跨省跨区电力应急调度管理办法》的通知(发改运行规〔2025〕1193号)",
         "docNumber": "发改运行规〔2025〕1193号",
         "date": "2025-10-13",
@@ -1571,6 +1684,7 @@
       },
       {
         "id": "POL-DOC-auto-56027dcfe1277e40",
+        "policyId": "auto-56027dcfe1277e40",
         "name": "关于完善价格机制促进新能源发电就近消纳的通知(发改价格〔2025〕1192号)",
         "docNumber": "发改价格〔2025〕1192号",
         "date": "2025-09-12",
@@ -1579,6 +1693,7 @@
       },
       {
         "id": "POL-DOC-auto-5b9524d11d9c82c4",
+        "policyId": "auto-5b9524d11d9c82c4",
         "name": "关于印发《电力现货连续运行地区市场建设指引》的通知(发改能源〔2025〕1171号)",
         "docNumber": "发改能源〔2025〕1171号",
         "date": "2025-09-12",
@@ -1587,6 +1702,7 @@
       },
       {
         "id": "POL-DOC-auto-5bbed3c4c81daa90",
+        "policyId": "auto-5bbed3c4c81daa90",
         "name": "关于印发《新型储能规模化建设专项行动方案(2025—2027年)》的通知(发改能源〔2025〕1144号)",
         "docNumber": "发改能源〔2025〕1144号",
         "date": "2025-09-12",
@@ -1595,6 +1711,7 @@
       },
       {
         "id": "POL-DOC-market-settlement-976",
+        "policyId": "market-settlement-976",
         "name": "电力市场计量结算基本规则",
         "docNumber": "发改能源规〔2025〕976号",
         "date": "2025-08-06",
@@ -1603,6 +1720,7 @@
       },
       {
         "id": "POL-DOC-auto-3b59cf5ac66b1009",
+        "policyId": "auto-3b59cf5ac66b1009",
         "name": "关于完善省内天然气管道运输价格机制促进行业高质量发展的指导意见(发改价格〔2025〕1014号)",
         "docNumber": "发改价格〔2025〕1014号",
         "date": "2025-08-01",
@@ -1611,6 +1729,7 @@
       },
       {
         "id": "POL-DOC-auto-e4891665b5c3fd7d",
+        "policyId": "auto-e4891665b5c3fd7d",
         "name": "《固定资产投资项目节能审查和碳排放评价办法》 2025年第31号令",
         "docNumber": "国家发展改革委令第31号",
         "date": "2025-07-25",
@@ -1619,6 +1738,7 @@
       },
       {
         "id": "POL-DOC-auto-e7b16cbd8557ac45",
+        "policyId": "auto-e7b16cbd8557ac45",
         "name": "关于跨电网经营区常态化电力交易机制方案的复函(发改体改〔2025〕915号)",
         "docNumber": "发改体改〔2025〕915号",
         "date": "2025-07-11",
@@ -1627,6 +1747,7 @@
       },
       {
         "id": "POL-DOC-auto-12c03c1844544369",
+        "policyId": "auto-12c03c1844544369",
         "name": "关于2025年可再生能源电力消纳责任权重及有关事项的通知(发改办能源〔2025〕669号)",
         "docNumber": "发改办能源〔2025〕669号",
         "date": "2025-07-11",
@@ -1635,6 +1756,7 @@
       },
       {
         "id": "POL-DOC-auto-d61ce887f4f90ed1",
+        "policyId": "auto-d61ce887f4f90ed1",
         "name": "关于深化提升“获得电力”服务水平 全面打造现代化用电营商环境的意见(发改能源规〔2025〕624号)",
         "docNumber": "发改能源规〔2025〕624号",
         "date": "2025-06-03",
@@ -1643,6 +1765,7 @@
       },
       {
         "id": "POL-DOC-direct-green-650",
+        "policyId": "direct-green-650",
         "name": "关于有序推动绿电直连发展有关事项的通知",
         "docNumber": "发改能源〔2025〕650号",
         "date": "2025-05-30",
@@ -1651,6 +1774,7 @@
       },
       {
         "id": "POL-DOC-ancillary-market-411",
+        "policyId": "ancillary-market-411",
         "name": "电力辅助服务市场基本规则",
         "docNumber": "发改能源规〔2025〕411号",
         "date": "2025-04-29",
@@ -1659,6 +1783,7 @@
       },
       {
         "id": "POL-DOC-spot-market-394",
+        "policyId": "spot-market-394",
         "name": "关于全面加快电力现货市场建设工作的通知",
         "docNumber": "发改办体改〔2025〕394号",
         "date": "2025-04-29",
@@ -1667,6 +1792,7 @@
       },
       {
         "id": "POL-DOC-coal-upgrade-363",
+        "policyId": "coal-upgrade-363",
         "name": "新一代煤电升级专项行动实施方案（2025—2027年）",
         "docNumber": "发改能源〔2025〕363号",
         "date": "2025-04-14",
@@ -1675,6 +1801,7 @@
       },
       {
         "id": "POL-DOC-vpp-357",
+        "policyId": "vpp-357",
         "name": "关于加快推进虚拟电厂发展的指导意见",
         "docNumber": "发改能源〔2025〕357号",
         "date": "2025-04-11",
@@ -1683,6 +1810,7 @@
       },
       {
         "id": "POL-DOC-auto-81f0b3534dab8c16",
+        "policyId": "auto-81f0b3534dab8c16",
         "name": "关于公布首批车网互动规模化应用试点的通知(发改办能源〔2025〕241号)",
         "docNumber": "发改办能源〔2025〕241号",
         "date": "2025-04-02",
@@ -1691,6 +1819,7 @@
       },
       {
         "id": "POL-DOC-auto-f828239213409aa9",
+        "policyId": "auto-f828239213409aa9",
         "name": "关于促进可再生能源绿色电力证书市场高质量发展的意见(发改能源〔2025〕262号)",
         "docNumber": "发改能源〔2025〕262号",
         "date": "2025-03-18",
@@ -1699,6 +1828,7 @@
       },
       {
         "id": "POL-DOC-renewable-tariff-136",
+        "policyId": "renewable-tariff-136",
         "name": "关于深化新能源上网电价市场化改革 促进新能源高质量发展的通知",
         "docNumber": "发改价格〔2025〕136号",
         "date": "2025-02-09",
@@ -1707,6 +1837,7 @@
       },
       {
         "id": "POL-DOC-pv-distributed-7",
+        "policyId": "pv-distributed-7",
         "name": "分布式光伏发电开发建设管理办法",
         "docNumber": "国能发新能规〔2025〕7号",
         "date": "2025-01-23",
@@ -1715,6 +1846,7 @@
       },
       {
         "id": "POL-DOC-flexibility-1803",
+        "policyId": "flexibility-1803",
         "name": "电力系统调节能力优化专项行动实施方案（2025—2027年）",
         "docNumber": "发改能源〔2024〕1803号",
         "date": "2025-01-06",
@@ -1723,6 +1855,7 @@
       },
       {
         "id": "POL-DOC-auto-87e0435d75ddbece",
+        "policyId": "auto-87e0435d75ddbece",
         "name": "《煤炭矿区总体规划管理规定》 2024年第29号令",
         "docNumber": "国家发展改革委令第29号",
         "date": "2024-12-23",
@@ -1731,6 +1864,7 @@
       },
       {
         "id": "POL-DOC-auto-28dfbe7b3f845ee4",
+        "policyId": "auto-28dfbe7b3f845ee4",
         "name": "《电力监控系统安全防护规定》 2024年第27号令",
         "docNumber": "国家发展改革委令第27号",
         "date": "2024-12-11",
@@ -1739,6 +1873,7 @@
       },
       {
         "id": "POL-DOC-energy-law",
+        "policyId": "energy-law",
         "name": "中华人民共和国能源法",
         "docNumber": "国家主席令第三十五号",
         "date": "2024-11-09",
@@ -1747,6 +1882,7 @@
       },
       {
         "id": "POL-DOC-auto-1bee27ea97bb85ff",
+        "policyId": "auto-1bee27ea97bb85ff",
         "name": "关于大力实施可再生能源替代行动的指导意见(发改能源〔2024〕1537号)",
         "docNumber": "发改能源〔2024〕1537号",
         "date": "2024-10-30",
@@ -1755,6 +1891,7 @@
       },
       {
         "id": "POL-DOC-auto-a4c94d3052003a6f",
+        "policyId": "auto-a4c94d3052003a6f",
         "name": "关于印发《完善碳排放统计核算体系工作方案》的通知(发改环资〔2024〕1479号)",
         "docNumber": "发改环资〔2024〕1479号",
         "date": "2024-10-24",
@@ -1763,6 +1900,7 @@
       },
       {
         "id": "POL-DOC-auto-3cd8379b7f7826ca",
+        "policyId": "auto-3cd8379b7f7826ca",
         "name": "关于加强煤炭清洁高效利用的意见(发改运行〔2024〕1345号)",
         "docNumber": "发改运行〔2024〕1345号",
         "date": "2024-09-29",
@@ -1771,6 +1909,7 @@
       },
       {
         "id": "POL-DOC-market-registration-76",
+        "policyId": "market-registration-76",
         "name": "电力市场注册基本规则",
         "docNumber": "国能发监管规〔2024〕76号",
         "date": "2024-09-13",
@@ -1779,6 +1918,7 @@
       },
       {
         "id": "POL-DOC-auto-c48371428956c0c4",
+        "policyId": "auto-c48371428956c0c4",
         "name": "关于推动车网互动规模化应用试点工作的通知(发改办能源〔2024〕718号)",
         "docNumber": "发改办能源〔2024〕718号",
         "date": "2024-09-10",
@@ -1787,6 +1927,7 @@
       },
       {
         "id": "POL-DOC-carbon-dual-39",
+        "policyId": "carbon-dual-39",
         "name": "加快构建碳排放双控制度体系工作方案",
         "docNumber": "国办发〔2024〕39号",
         "date": "2024-08-06",
@@ -1795,6 +1936,7 @@
       },
       {
         "id": "POL-DOC-new-system-1128",
+        "policyId": "new-system-1128",
         "name": "加快构建新型电力系统行动方案（2024—2027年）",
         "docNumber": "发改能源〔2024〕1128号",
         "date": "2024-08-06",
@@ -1803,6 +1945,7 @@
       },
       {
         "id": "POL-DOC-distribution-59",
+        "policyId": "distribution-59",
         "name": "配电网高质量发展行动实施方案（2024—2027年）",
         "docNumber": "国能发电力〔2024〕59号",
         "date": "2024-08-02",
@@ -1811,6 +1954,7 @@
       },
       {
         "id": "POL-DOC-auto-514c1b32c9f675ce",
+        "policyId": "auto-514c1b32c9f675ce",
         "name": "关于2024年可再生能源电力消纳责任权重及有关事项的通知(发改办能源〔2024〕598号)",
         "docNumber": "发改办能源〔2024〕598号",
         "date": "2024-08-02",
@@ -1819,6 +1963,7 @@
       },
       {
         "id": "POL-DOC-coal-lowcarbon-894",
+        "policyId": "coal-lowcarbon-894",
         "name": "煤电低碳化改造建设行动方案（2024—2027年）",
         "docNumber": "发改环资〔2024〕894号",
         "date": "2024-07-15",
@@ -1827,6 +1972,7 @@
       },
       {
         "id": "POL-DOC-gas-use-21",
+        "policyId": "gas-use-21",
         "name": "天然气利用管理办法",
         "docNumber": "国家发展改革委令第21号",
         "date": "2024-06-19",
@@ -1835,6 +1981,7 @@
       },
       {
         "id": "POL-DOC-market-operation-20",
+        "policyId": "market-operation-20",
         "name": "电力市场运行基本规则",
         "docNumber": "国家发展改革委令第20号",
         "date": "2024-05-10",
@@ -1843,6 +1990,7 @@
       },
       {
         "id": "POL-DOC-auto-01f820152ddf2cbc",
+        "policyId": "auto-01f820152ddf2cbc",
         "name": "《电力市场监管办法》 2024年第18号令",
         "docNumber": "国家发展改革委令第18号",
         "date": "2024-05-08",
@@ -1851,6 +1999,7 @@
       },
       {
         "id": "POL-DOC-coal-reserve-413",
+        "policyId": "coal-reserve-413",
         "name": "关于建立煤炭产能储备制度的实施意见",
         "docNumber": "发改能源规〔2024〕413号",
         "date": "2024-04-12",
@@ -1859,6 +2008,7 @@
       },
       {
         "id": "POL-DOC-auto-7202b76866b2da81",
+        "policyId": "auto-7202b76866b2da81",
         "name": "《电力企业信息报送规定》 2024年第13号令",
         "docNumber": "国家发展改革委令第13号",
         "date": "2024-03-18",
@@ -1867,6 +2017,7 @@
       },
       {
         "id": "POL-DOC-auto-23311be03febbcae",
+        "policyId": "auto-23311be03febbcae",
         "name": "《全额保障性收购可再生能源电量监管办法》 2024年第15号令",
         "docNumber": "国家发展改革委令第15号",
         "date": "2024-03-18",
@@ -1875,6 +2026,7 @@
       },
       {
         "id": "POL-DOC-auto-308e5df2d871f0e1",
+        "policyId": "auto-308e5df2d871f0e1",
         "name": "关于新形势下配电网高质量发展的指导意见(发改能源〔2024〕187号)",
         "docNumber": "发改能源〔2024〕187号",
         "date": "2024-03-01",
@@ -1883,6 +2035,7 @@
       },
       {
         "id": "POL-DOC-peak-storage",
+        "policyId": "peak-storage",
         "name": "关于加强电网调峰储能和智能化调度能力建设的指导意见",
         "docNumber": "发改运行〔2024〕195号",
         "date": "2024-02-27",
@@ -1891,6 +2044,7 @@
       },
       {
         "id": "POL-DOC-ancillary-price-196",
+        "policyId": "ancillary-price-196",
         "name": "关于建立健全电力辅助服务市场价格机制的通知",
         "docNumber": "发改价格〔2024〕196号",
         "date": "2024-02-08",
@@ -1899,6 +2053,7 @@
       },
       {
         "id": "POL-DOC-auto-dfd933e1d5db37a9",
+        "policyId": "auto-dfd933e1d5db37a9",
         "name": "关于加强绿色电力证书与节能降碳政策衔接大力促进非化石能源消费的通知(发改环资〔2024〕113号)",
         "docNumber": "发改环资〔2024〕113号",
         "date": "2024-02-02",
@@ -1907,6 +2062,7 @@
       },
       {
         "id": "POL-DOC-market-disclosure-9",
+        "policyId": "market-disclosure-9",
         "name": "电力市场信息披露基本规则",
         "docNumber": "国能发监管〔2024〕9号",
         "date": "2024-01-31",
@@ -1915,6 +2071,7 @@
       },
       {
         "id": "POL-DOC-auto-8577727f644a693c",
+        "policyId": "auto-8577727f644a693c",
         "name": "《煤炭行政处罚办法》 2023年第9号令",
         "docNumber": "国家发展改革委令第9号",
         "date": "2024-01-16",
@@ -1923,6 +2080,7 @@
       },
       {
         "id": "POL-DOC-ev-grid-1721",
+        "policyId": "ev-grid-1721",
         "name": "关于加强新能源汽车与电网融合互动的实施意见",
         "docNumber": "发改能源〔2023〕1721号",
         "date": "2024-01-04",
@@ -1931,6 +2089,7 @@
       },
       {
         "id": "POL-DOC-auto-b65f1f179684fede",
+        "policyId": "auto-b65f1f179684fede",
         "name": "关于核定跨省天然气管道运输价格的通知(发改价格〔2023〕1628号)",
         "docNumber": "发改价格〔2023〕1628号",
         "date": "2023-12-05",
@@ -1939,6 +2098,7 @@
       },
       {
         "id": "POL-DOC-coal-capacity-1501",
+        "policyId": "coal-capacity-1501",
         "name": "关于建立煤电容量电价机制的通知",
         "docNumber": "发改价格〔2023〕1501号",
         "date": "2023-11-10",
@@ -1947,6 +2107,7 @@
       },
       {
         "id": "POL-DOC-auto-346052d20dacad3b",
+        "policyId": "auto-346052d20dacad3b",
         "name": "关于进一步加快电力现货市场建设工作的通知(发改办体改〔2023〕813号)",
         "docNumber": "发改办体改〔2023〕813号",
         "date": "2023-11-01",
@@ -1955,6 +2116,7 @@
       },
       {
         "id": "POL-DOC-system-stability-1294",
+        "policyId": "system-stability-1294",
         "name": "关于加强新形势下电力系统稳定工作的指导意见",
         "docNumber": "发改能源〔2023〕1294号",
         "date": "2023-10-25",
@@ -1963,6 +2125,7 @@
       },
       {
         "id": "POL-DOC-demand-side-1283",
+        "policyId": "demand-side-1283",
         "name": "电力需求侧管理办法（2023年版）",
         "docNumber": "发改运行规〔2023〕1283号",
         "date": "2023-09-27",
@@ -1971,6 +2134,7 @@
       },
       {
         "id": "POL-DOC-load-management-1261",
+        "policyId": "load-management-1261",
         "name": "电力负荷管理办法（2023年版）",
         "docNumber": "发改运行规〔2023〕1261号",
         "date": "2023-09-27",
@@ -1979,6 +2143,7 @@
       },
       {
         "id": "POL-DOC-spot-market-1217",
+        "policyId": "spot-market-1217",
         "name": "电力现货市场基本规则（试行）",
         "docNumber": "发改能源规〔2023〕1217号",
         "date": "2023-09-15",
@@ -1987,6 +2152,7 @@
       },
       {
         "id": "POL-DOC-auto-62c46521ab36650f",
+        "policyId": "auto-62c46521ab36650f",
         "name": "关于促进退役风电、光伏设备循环利用的指导意见(发改环资〔2023〕1030号)",
         "docNumber": "发改环资〔2023〕1030号",
         "date": "2023-08-17",
@@ -1995,6 +2161,7 @@
       },
       {
         "id": "POL-DOC-auto-14db9a3d44e0456d",
+        "policyId": "auto-14db9a3d44e0456d",
         "name": "关于2023年可再生能源电力消纳责任权重及有关事项的通知(发改办能源〔2023〕569号)",
         "docNumber": "发改办能源〔2023〕569号",
         "date": "2023-08-04",
@@ -2003,6 +2170,7 @@
       },
       {
         "id": "POL-DOC-green-certificates-1044",
+        "policyId": "green-certificates-1044",
         "name": "关于做好可再生能源绿色电力证书全覆盖工作促进可再生能源电力消费的通知",
         "docNumber": "发改能源〔2023〕1044号",
         "date": "2023-08-03",
@@ -2011,6 +2179,7 @@
       },
       {
         "id": "POL-DOC-auto-086b9c86e2d33fea",
+        "policyId": "auto-086b9c86e2d33fea",
         "name": "关于实施农村电网巩固提升工程的指导意见(发改能源规〔2023〕920号)",
         "docNumber": "发改能源规〔2023〕920号",
         "date": "2023-07-14",
@@ -2019,6 +2188,7 @@
       },
       {
         "id": "POL-DOC-auto-86d86677116667a1",
+        "policyId": "auto-86d86677116667a1",
         "name": "关于第三监管周期省级电网输配电价及有关事项的通知(发改价格〔2023〕526号)",
         "docNumber": "发改价格〔2023〕526号",
         "date": "2023-05-15",
@@ -2027,6 +2197,7 @@
       },
       {
         "id": "POL-DOC-auto-30f99d3608fb9c79",
+        "policyId": "auto-30f99d3608fb9c79",
         "name": "关于第三监管周期区域电网输电价格及有关事项的通知(发改价格〔2023〕532号)",
         "docNumber": "发改价格〔2023〕532号",
         "date": "2023-05-15",
@@ -2035,6 +2206,7 @@
       },
       {
         "id": "POL-DOC-auto-6651a628f201c470",
+        "policyId": "auto-6651a628f201c470",
         "name": "关于白鹤滩～江苏、白鹤滩～浙江特高压直流工程和白鹤滩水电站配套送出工程临时输电价格的通知(发改价格〔2023〕404号)",
         "docNumber": "发改价格〔2023〕404号",
         "date": "2023-05-15",
@@ -2043,6 +2215,7 @@
       },
       {
         "id": "POL-DOC-auto-8ef1378cecbab5e7",
+        "policyId": "auto-8ef1378cecbab5e7",
         "name": "关于抽水蓄能电站容量电价及有关事项的通知(发改价格〔2023〕533号)",
         "docNumber": "发改价格〔2023〕533号",
         "date": "2023-05-15",
@@ -2051,6 +2224,7 @@
       },
       {
         "id": "POL-DOC-auto-a1f4d9646897737f",
+        "policyId": "auto-a1f4d9646897737f",
         "name": "关于修订印发《煤矿安全改造中央预算内投资专项管理办法》的通知(发改能源规〔2023〕80号)",
         "docNumber": "发改能源规〔2023〕80号",
         "date": "2023-02-02",
@@ -2059,6 +2233,7 @@
       },
       {
         "id": "POL-DOC-auto-cc672c0c55245031",
+        "policyId": "auto-cc672c0c55245031",
         "name": "关于进一步做好电网企业代理购电工作的通知(发改办价格〔2022〕1047号)",
         "docNumber": "发改办价格〔2022〕1047号",
         "date": "2023-01-10",
@@ -2067,6 +2242,7 @@
       },
       {
         "id": "POL-DOC-auto-42d83a3f777869a1",
+        "policyId": "auto-42d83a3f777869a1",
         "name": "关于做好2023年电力中长期合同签订履约工作的通知(发改运行〔2022〕1861号)",
         "docNumber": "发改运行〔2022〕1861号",
         "date": "2022-12-21",
@@ -2075,6 +2251,7 @@
       },
       {
         "id": "POL-DOC-auto-980c7de31c64bfca",
+        "policyId": "auto-980c7de31c64bfca",
         "name": "关于印发“十四五”可再生能源发展规划的通知(发改能源〔2021〕1445号)",
         "docNumber": "发改能源〔2021〕1445号",
         "date": "2022-06-01",
@@ -2083,6 +2260,7 @@
       },
       {
         "id": "POL-DOC-newenergy-39",
+        "policyId": "newenergy-39",
         "name": "关于促进新时代新能源高质量发展的实施方案",
         "docNumber": "国办函〔2022〕39号",
         "date": "2022-05-30",
@@ -2091,6 +2269,7 @@
       },
       {
         "id": "POL-DOC-reliability-50",
+        "policyId": "reliability-50",
         "name": "电力可靠性管理办法（暂行）",
         "docNumber": "国家发展改革委令第50号（2022年）",
         "date": "2022-04-24",
@@ -2099,6 +2278,7 @@
       },
       {
         "id": "POL-DOC-auto-bb026ce50c3fad6a",
+        "policyId": "auto-bb026ce50c3fad6a",
         "name": "关于印发《“十四五”现代能源体系规划》的通知(发改能源〔2022〕210号)",
         "docNumber": "发改能源〔2022〕210号",
         "date": "2022-03-22",
@@ -2107,6 +2287,7 @@
       },
       {
         "id": "POL-DOC-coal-pricing-303",
+        "policyId": "coal-pricing-303",
         "name": "关于进一步完善煤炭市场价格形成机制的通知",
         "docNumber": "发改价格〔2022〕303号",
         "date": "2022-02-25",
@@ -2115,6 +2296,7 @@
       },
       {
         "id": "POL-DOC-unified-market-118",
+        "policyId": "unified-market-118",
         "name": "关于加快建设全国统一电力市场体系的指导意见",
         "docNumber": "发改体改〔2022〕118号",
         "date": "2022-01-28",
@@ -2123,6 +2305,7 @@
       },
       {
         "id": "POL-DOC-auto-b054344ea4ce3156",
+        "policyId": "auto-b054344ea4ce3156",
         "name": "关于印发《跨省跨区专项工程输电价格定价办法》的通知(发改价格规〔2021〕1455号)",
         "docNumber": "发改价格规〔2021〕1455号",
         "date": "2021-10-15",
@@ -2131,6 +2314,7 @@
       },
       {
         "id": "POL-DOC-auto-bd6301cde8b97aaa",
+        "policyId": "auto-bd6301cde8b97aaa",
         "name": "关于加快推动新型储能发展的指导意见(发改能源规〔2021〕1051号)",
         "docNumber": "发改能源规〔2021〕1051号",
         "date": "2021-07-23",
@@ -2139,6 +2323,7 @@
       },
       {
         "id": "POL-DOC-auto-119c7d14377f5fb5",
+        "policyId": "auto-119c7d14377f5fb5",
         "name": "关于印发《天然气管道运输价格管理办法(暂行)》和《天然气管道运输定价成本监审办法(暂行)》的通知(发改价格规〔2021〕818号)",
         "docNumber": "发改价格规〔2021〕818号",
         "date": "2021-06-09",
@@ -2147,6 +2332,7 @@
       },
       {
         "id": "POL-DOC-auto-99ee9614206da6e9",
+        "policyId": "auto-99ee9614206da6e9",
         "name": "关于印发中小型三相异步电动机、电力变压器、通风机、平板电视、机顶盒五类产品能源效率标识实施规则(修订版)的通知(发改环资规〔2021〕679号)",
         "docNumber": "发改环资规〔2021〕679号",
         "date": "2021-05-22",
@@ -2155,6 +2341,7 @@
       },
       {
         "id": "POL-DOC-auto-5ad553b6b33fe02e",
+        "policyId": "auto-5ad553b6b33fe02e",
         "name": "关于推进电力源网荷储一体化和多能互补发展的指导意见(发改能源规〔2021〕280号)",
         "docNumber": "发改能源规〔2021〕280号",
         "date": "2021-03-05",
@@ -2163,6 +2350,7 @@
       },
       {
         "id": "POL-DOC-gas-reserve-567",
+        "policyId": "gas-reserve-567",
         "name": "关于加快推进天然气储备能力建设的实施意见",
         "docNumber": "发改价格〔2020〕567号",
         "date": "2020-04-14",
@@ -2171,6 +2359,7 @@
       },
       {
         "id": "POL-DOC-electricity-law",
+        "policyId": "electricity-law",
         "name": "中华人民共和国电力法",
         "docNumber": "1995年通过（2018年第三次修正）",
         "date": "2018-12-29",
@@ -2179,6 +2368,7 @@
       },
       {
         "id": "POL-DOC-coal-law",
+        "policyId": "coal-law",
         "name": "中华人民共和国煤炭法",
         "docNumber": "1996年通过（2016年第四次修正）",
         "date": "2016-11-07",
@@ -2187,11 +2377,186 @@
       },
       {
         "id": "POL-DOC-renewable-law",
+        "policyId": "renewable-law",
         "name": "中华人民共和国可再生能源法",
         "docNumber": "2005年通过（2009年修正）",
         "date": "2009-12-26",
         "category": "transition",
         "subType": "official_document"
+      },
+      {
+        "id": "POL-REF-中发-2015-28号",
+        "name": "前序引用政策文件（中发〔2015〕28号）",
+        "docNumber": "中发〔2015〕28号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-中发-2015-9号",
+        "name": "前序引用政策文件（中发〔2015〕9号）",
+        "docNumber": "中发〔2015〕9号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改价格-2019-561号",
+        "name": "前序引用政策文件（发改价格〔2019〕561号）",
+        "docNumber": "发改价格〔2019〕561号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改价格-2021-633号",
+        "name": "前序引用政策文件（发改价格〔2021〕633号）",
+        "docNumber": "发改价格〔2021〕633号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改价格规-2017-2269号",
+        "name": "前序引用政策文件（发改价格规〔2017〕2269号）",
+        "docNumber": "发改价格规〔2017〕2269号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改价格规-2019-897号",
+        "name": "前序引用政策文件（发改价格规〔2019〕897号）",
+        "docNumber": "发改价格规〔2019〕897号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改价格规-2020-101号",
+        "name": "前序引用政策文件（发改价格规〔2020〕101号）",
+        "docNumber": "发改价格规〔2020〕101号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改体改规-2021-1595号",
+        "name": "前序引用政策文件（发改体改规〔2021〕1595号）",
+        "docNumber": "发改体改规〔2021〕1595号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改办价格-2021-809号",
+        "name": "前序引用政策文件（发改办价格〔2021〕809号）",
+        "docNumber": "发改办价格〔2021〕809号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改投资-2017-1897号",
+        "name": "前序引用政策文件（发改投资〔2017〕1897号）",
+        "docNumber": "发改投资〔2017〕1897号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改环资-2024-379号",
+        "name": "前序引用政策文件（发改环资〔2024〕379号）",
+        "docNumber": "发改环资〔2024〕379号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改环资-2024-970号",
+        "name": "前序引用政策文件（发改环资〔2024〕970号）",
+        "docNumber": "发改环资〔2024〕970号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源-2017-132号",
+        "name": "前序引用政策文件（发改能源〔2017〕132号）",
+        "docNumber": "发改能源〔2017〕132号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源-2019-807号",
+        "name": "前序引用政策文件（发改能源〔2019〕807号）",
+        "docNumber": "发改能源〔2019〕807号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源-2024-1123号",
+        "name": "前序引用政策文件（发改能源〔2024〕1123号）",
+        "docNumber": "发改能源〔2024〕1123号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源规-2020-1479号",
+        "name": "前序引用政策文件（发改能源规〔2020〕1479号）",
+        "docNumber": "发改能源规〔2020〕1479号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源规-2020-23号",
+        "name": "前序引用政策文件（发改能源规〔2020〕23号）",
+        "docNumber": "发改能源规〔2020〕23号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源规-2020-889号",
+        "name": "前序引用政策文件（发改能源规〔2020〕889号）",
+        "docNumber": "发改能源规〔2020〕889号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改运行-2011-832号",
+        "name": "前序引用政策文件（发改运行〔2011〕832号）",
+        "docNumber": "发改运行〔2011〕832号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改运行-2022-559号",
+        "name": "前序引用政策文件（发改运行〔2022〕559号）",
+        "docNumber": "发改运行〔2022〕559号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国办发-2023-19号",
+        "name": "前序引用政策文件（国办发〔2023〕19号）",
+        "docNumber": "国办发〔2023〕19号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国发-2024-12号",
+        "name": "前序引用政策文件（国发〔2024〕12号）",
+        "docNumber": "国发〔2024〕12号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国发-2026-6号",
+        "name": "前序引用政策文件（国发〔2026〕6号）",
+        "docNumber": "国发〔2026〕6号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发新能规-2024-67号",
+        "name": "前序引用政策文件（国能发新能规〔2024〕67号）",
+        "docNumber": "国能发新能规〔2024〕67号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发监管-2020-56号",
+        "name": "前序引用政策文件（国能发监管〔2020〕56号）",
+        "docNumber": "国能发监管〔2020〕56号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发监管规-2021-56号",
+        "name": "前序引用政策文件（国能发监管规〔2021〕56号）",
+        "docNumber": "国能发监管规〔2021〕56号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能新能-2013-433号",
+        "name": "前序引用政策文件（国能新能〔2013〕433号）",
+        "docNumber": "国能新能〔2013〕433号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能综通监管-2019-76号",
+        "name": "前序引用政策文件（国能综通监管〔2019〕76号）",
+        "docNumber": "国能综通监管〔2019〕76号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能综通监管-2019-77号",
+        "name": "前序引用政策文件（国能综通监管〔2019〕77号）",
+        "docNumber": "国能综通监管〔2019〕77号",
+        "subType": "predecessor_cited_document"
       }
     ],
     "literature_report": [
@@ -2256,6 +2621,18 @@
         "ref": "https://www.oxfordenergy.org/"
       },
       {
+        "id": "DOC-SRC-OPSD",
+        "name": "欧洲开放电力系统数据平台（OPSD）",
+        "subType": "open_dataset_org",
+        "ref": "https://open-power-system-data.org/"
+      },
+      {
+        "id": "DOC-SRC-PJM",
+        "name": "北美 PJM / CAISO 区域输电组织容量评估",
+        "subType": "system_operator",
+        "ref": "https://www.pjm.com/"
+      },
+      {
         "id": "DOC-SRC-NEA",
         "name": "中国国家能源局（NEA）",
         "subType": "government_agency",
@@ -2286,6 +2663,24 @@
         "ref": "http://www.caict.ac.cn/"
       },
       {
+        "id": "DOC-SRC-EPPEI",
+        "name": "电力规划设计总院（EPPEI）",
+        "subType": "planning_institute",
+        "ref": "http://www.eppei.com/"
+      },
+      {
+        "id": "DOC-SRC-CREIEI",
+        "name": "水电水利规划设计总院（CREIEI）",
+        "subType": "planning_institute",
+        "ref": "http://www.creiei.cn/"
+      },
+      {
+        "id": "DOC-SRC-CPIA",
+        "name": "中国光伏行业协会（CPIA）",
+        "subType": "industry_association",
+        "ref": "http://www.chinapv.org.cn/"
+      },
+      {
         "id": "DOC-JNL-CSEE",
         "name": "《中国电机工程学报》",
         "subType": "academic_journal",
@@ -2314,6 +2709,66 @@
         "name": "Energy Economics",
         "subType": "academic_journal",
         "ref": "0140-9883"
+      },
+      {
+        "id": "DOC-REP-REP-IEA-ELEC-2025",
+        "name": "国际能源署（IEA）《Electricity 2025: Analysis and Forecast to 2027》",
+        "subType": "flagship_report",
+        "ref": "https://www.iea.org/reports/electricity-2025"
+      },
+      {
+        "id": "DOC-REP-REP-IEA-WEO-2025",
+        "name": "国际能源署（IEA）《World Energy Outlook (WEO) & Energy and AI Special Report》",
+        "subType": "flagship_report",
+        "ref": "https://www.iea.org/reports/world-energy-outlook-2024"
+      },
+      {
+        "id": "DOC-REP-REP-EMBER-GER-2025",
+        "name": "Ember 国际能源智库《Global Electricity Review 2025 / Open Monthly Electricity Data》",
+        "subType": "flagship_report",
+        "ref": "https://ember-energy.org/latest-insights/global-electricity-review-2025/"
+      },
+      {
+        "id": "DOC-REP-REP-EIA-AEO-STEO-2025",
+        "name": "美国能源信息署（EIA）《Short-Term Energy Outlook (STEO) & Electric Power Monthly》",
+        "subType": "flagship_report",
+        "ref": "https://www.eia.gov/outlooks/steo/"
+      },
+      {
+        "id": "DOC-REP-REP-NREL-ATB-2024",
+        "name": "美国国家可再生能源实验室（NREL）《2024 Annual Technology Baseline (ATB) — Electricity Data Tables》",
+        "subType": "flagship_report",
+        "ref": "https://atb.nrel.gov/electricity/2024/data"
+      },
+      {
+        "id": "DOC-REP-REP-LBNL-DC-2024",
+        "name": "美国劳伦斯伯克利国家实验室（LBNL）《2024 United States Data Center Energy Usage Report》",
+        "subType": "flagship_report",
+        "ref": "https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report"
+      },
+      {
+        "id": "DOC-REP-REP-NERC-LTRA-2024",
+        "name": "北美电力可靠性委员会（NERC）《2024 Long-Term Reliability Assessment (LTRA)》",
+        "subType": "flagship_report",
+        "ref": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx"
+      },
+      {
+        "id": "DOC-REP-REP-ENTSOE-ERAA-TYNDP",
+        "name": "欧洲输电系统运营商联盟（ENTSO-E）《European Resource Adequacy Assessment (ERAA) & TYNDP Scenarios》",
+        "subType": "flagship_report",
+        "ref": "https://www.entsoe.eu/outlooks/eraa/"
+      },
+      {
+        "id": "DOC-REP-REP-CEC-SUPPLY-2026",
+        "name": "中国电力企业联合会（中电联）《全国电力供需形势分析预测报告 & 中国电气化年度发展报告 2026》",
+        "subType": "flagship_report",
+        "ref": "https://www.cec.org.cn/"
+      },
+      {
+        "id": "DOC-REP-REP-NDRC-NEA-SYS-2024",
+        "name": "国家发展改革委、国家能源局《加快构建新型电力系统行动方案（2024—2027年）及煤电容量电价/分时电价系列文件》",
+        "subType": "flagship_report",
+        "ref": "https://www.ndrc.gov.cn/"
       }
     ],
     "metric_parameter": [
@@ -4118,6 +4573,688 @@
         "subType": "observed_series"
       },
       {
+        "id": "METRIC-EN-world-coal-production",
+        "code": "world-coal-production",
+        "name": "全球煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "全球",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-world-oil-production",
+        "code": "world-oil-production",
+        "name": "全球石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "全球",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-world-gas-production",
+        "code": "world-gas-production",
+        "name": "全球天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "全球",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-brent",
+        "code": "intl-brent",
+        "name": "布伦特原油现货价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "全球",
+        "frequency": "月度",
+        "unit": "美元/桶",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-henry",
+        "code": "intl-henry",
+        "name": "Henry Hub 天然气现货价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "全球",
+        "frequency": "月度",
+        "unit": "美元/百万英热单位",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-coal-au",
+        "code": "intl-coal-au",
+        "name": "澳大利亚动力煤基准价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "全球",
+        "frequency": "月度",
+        "unit": "美元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-coal-production",
+        "code": "cn-coal-production",
+        "name": "全国规上工业原煤产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "中国",
+        "frequency": "月度",
+        "unit": "亿吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-oil-production",
+        "code": "cn-oil-production",
+        "name": "全国规上工业原油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "中国",
+        "frequency": "月度",
+        "unit": "万吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-gas-production",
+        "code": "cn-gas-production",
+        "name": "全国规上工业天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "中国",
+        "frequency": "月度",
+        "unit": "亿立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-price-coal",
+        "code": "cn-price-coal",
+        "name": "全国山西优混流通价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "中国",
+        "frequency": "旬度",
+        "unit": "元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-price-crude-import",
+        "code": "cn-price-crude-import",
+        "name": "全国原油进口到岸单位价格",
+        "topic": "一次能源与分省供给(price)",
+        "region": "中国",
+        "frequency": "月度",
+        "unit": "美元/吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-price-lng",
+        "code": "cn-price-lng",
+        "name": "全国液化天然气（LNG）流通价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "中国",
+        "frequency": "旬度",
+        "unit": "元/吨",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-cn-price-lpg",
+        "code": "cn-price-lpg",
+        "name": "全国液化石油气（LPG）流通价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "中国",
+        "frequency": "旬度",
+        "unit": "元/吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-us-coal-production",
+        "code": "us-coal-production",
+        "name": "美国煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "美国",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-in-coal-production",
+        "code": "in-coal-production",
+        "name": "印度煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "印度",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-id-coal-production",
+        "code": "id-coal-production",
+        "name": "印度尼西亚煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "印度尼西亚",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-au-coal-production",
+        "code": "au-coal-production",
+        "name": "澳大利亚煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "澳大利亚",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-ru-coal-production",
+        "code": "ru-coal-production",
+        "name": "俄罗斯煤炭产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "俄罗斯",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-us-oil-production",
+        "code": "us-oil-production",
+        "name": "美国石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "美国",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-sa-oil-production",
+        "code": "sa-oil-production",
+        "name": "沙特阿拉伯石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "沙特阿拉伯",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-ru-oil-production",
+        "code": "ru-oil-production",
+        "name": "俄罗斯石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "俄罗斯",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-ca-oil-production",
+        "code": "ca-oil-production",
+        "name": "加拿大石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "加拿大",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-br-oil-production",
+        "code": "br-oil-production",
+        "name": "巴西石油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "巴西",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-us-gas-production",
+        "code": "us-gas-production",
+        "name": "美国天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "美国",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-ru-gas-production",
+        "code": "ru-gas-production",
+        "name": "俄罗斯天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "俄罗斯",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-ir-gas-production",
+        "code": "ir-gas-production",
+        "name": "伊朗天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "伊朗",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-qa-gas-production",
+        "code": "qa-gas-production",
+        "name": "卡塔尔天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "卡塔尔",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-no-gas-production",
+        "code": "no-gas-production",
+        "name": "挪威天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "挪威",
+        "frequency": "年度",
+        "unit": "TWh",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-coal-za",
+        "code": "intl-coal-za",
+        "name": "南非理查兹湾动力煤价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "全球",
+        "frequency": "月度",
+        "unit": "美元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-wti",
+        "code": "intl-wti",
+        "name": "美国 WTI 原油现货价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "北美",
+        "frequency": "月度",
+        "unit": "美元/桶",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-dubai",
+        "code": "intl-dubai",
+        "name": "中东迪拜原油现货价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "中东与亚太",
+        "frequency": "月度",
+        "unit": "美元/桶",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-gas-eu",
+        "code": "intl-gas-eu",
+        "name": "欧洲天然气基准价（TTF）",
+        "topic": "一次能源与分省供给(price)",
+        "region": "欧洲",
+        "frequency": "月度",
+        "unit": "美元/百万英热单位",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-intl-lng-jp",
+        "code": "intl-lng-jp",
+        "name": "日本 LNG 进口到岸均价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "东亚",
+        "frequency": "月度",
+        "unit": "美元/百万英热单位",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-hydro-monthly",
+        "code": "gd-hydro-monthly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广东",
+        "frequency": "月度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gx-hydro-monthly",
+        "code": "gx-hydro-monthly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广西",
+        "frequency": "月度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gz-hydro-monthly",
+        "code": "gz-hydro-monthly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "贵州",
+        "frequency": "月度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-hydro-monthly",
+        "code": "yn-hydro-monthly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "云南",
+        "frequency": "月度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hi-hydro-monthly",
+        "code": "hi-hydro-monthly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "海南",
+        "frequency": "月度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-hydro-yearly",
+        "code": "gd-hydro-yearly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广东",
+        "frequency": "年度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gx-hydro-yearly",
+        "code": "gx-hydro-yearly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广西",
+        "frequency": "年度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gz-hydro-yearly",
+        "code": "gz-hydro-yearly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "贵州",
+        "frequency": "年度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-hydro-yearly",
+        "code": "yn-hydro-yearly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "云南",
+        "frequency": "年度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hi-hydro-yearly",
+        "code": "hi-hydro-yearly",
+        "name": "水电发电量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "海南",
+        "frequency": "年度",
+        "unit": "亿千瓦时",
+        "commodity": "水能",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-oil-year",
+        "code": "gd-oil-year",
+        "name": "原油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广东",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-gas-year",
+        "code": "gd-gas-year",
+        "name": "天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广东",
+        "frequency": "年度",
+        "unit": "亿立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gx-coal-year",
+        "code": "gx-coal-year",
+        "name": "原煤产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广西",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gx-oil-year",
+        "code": "gx-oil-year",
+        "name": "原油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "广西",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gz-coal-year",
+        "code": "gz-coal-year",
+        "name": "原煤产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "贵州",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gz-gas-year",
+        "code": "gz-gas-year",
+        "name": "天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "贵州",
+        "frequency": "年度",
+        "unit": "亿立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hi-coal-year",
+        "code": "hi-coal-year",
+        "name": "原煤产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "海南",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hi-oil-year",
+        "code": "hi-oil-year",
+        "name": "原油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "海南",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hi-gas-year",
+        "code": "hi-gas-year",
+        "name": "天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "海南",
+        "frequency": "年度",
+        "unit": "亿立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-coal-year",
+        "code": "yn-coal-year",
+        "name": "原煤产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "云南",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-oil-year",
+        "code": "yn-oil-year",
+        "name": "原油产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "云南",
+        "frequency": "年度",
+        "unit": "万吨",
+        "commodity": "石油",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-gas-year",
+        "code": "yn-gas-year",
+        "name": "天然气产量",
+        "topic": "一次能源与分省供给(supply)",
+        "region": "云南",
+        "frequency": "年度",
+        "unit": "亿立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-guangzhou-port-coal",
+        "code": "gd-guangzhou-port-coal",
+        "name": "广州港山西产动力煤库提价（Q5500）",
+        "topic": "一次能源与分省供给(price)",
+        "region": "广东",
+        "frequency": "周度",
+        "unit": "元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-dapeng-gas-purchase",
+        "code": "gd-dapeng-gas-purchase",
+        "name": "深圳燃气向广东大鹏购气均价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "广东",
+        "frequency": "年度",
+        "unit": "元/立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gd-guangzhou-gas-cap",
+        "code": "gd-guangzhou-gas-cap",
+        "name": "广州非居民管道气销售最高限价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "广东",
+        "frequency": "半年度调整",
+        "unit": "元/立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-hn-haikou-industrial-gas",
+        "code": "hn-haikou-industrial-gas",
+        "name": "海口工业用天然气监测价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "海南",
+        "frequency": "月度",
+        "unit": "元/立方米",
+        "commodity": "天然气",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-yn-thermal-coal",
+        "code": "yn-thermal-coal",
+        "name": "动力煤批发均价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "云南",
+        "frequency": "周度",
+        "unit": "元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gx-bituminous-coal",
+        "code": "gx-bituminous-coal",
+        "name": "烟煤监测价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "广西",
+        "frequency": "周度",
+        "unit": "元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
+        "id": "METRIC-EN-gz-coal",
+        "code": "gz-coal",
+        "name": "煤炭监测均价",
+        "topic": "一次能源与分省供给(price)",
+        "region": "贵州",
+        "frequency": "周度",
+        "unit": "元/吨",
+        "commodity": "煤炭",
+        "subType": "primary_energy_series"
+      },
+      {
         "id": "METRIC-WX-CDD26",
         "code": "METRIC-WX-CDD26",
         "name": "月度/日度降温度日数（CDD26，基准26℃）",
@@ -4181,7 +5318,7 @@
       {
         "id": "PARAM-DC-PUE-AIR",
         "code": "PARAM-DC-PUE-AIR",
-        "name": "传统风冷通用数据中心年均PUE及夏季高温抬升",
+        "name": "传统风冷通用数据中心年均PUE及夏季高温抬升区间",
         "topic": "新型负荷特性参数",
         "region": "中国南方及华东存量机房",
         "frequency": "基准参数",
@@ -4190,47 +5327,146 @@
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-ELEC-SHARE-CN2025",
-        "code": "PARAM-ELEC-SHARE-CN2025",
-        "name": "中国终端能源消费电气化率（2025实绩）",
-        "topic": "宏观电经与电气化基准",
-        "region": "全国",
+        "id": "PARAM-DC-TRAIN-LF",
+        "code": "PARAM-DC-TRAIN-LF",
+        "name": "大模型预训练智算集群日负荷率（Load Factor）",
+        "topic": "新型负荷特性参数",
+        "region": "中美大型AI训练集群",
         "frequency": "基准参数",
         "unit": "%",
-        "boundEntityId": "IND-MACRO-ALL",
+        "boundEntityId": "TECH-DC-TRAIN",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-COAL-CAP-PRICE-2026",
-        "code": "PARAM-COAL-CAP-PRICE-2026",
-        "name": "煤电容量电价固定成本回收标准（2026年起提档标准）",
-        "topic": "电力市场与价格机制参数",
-        "region": "全国统调合规在运公用煤电机组",
+        "id": "PARAM-DC-INFER-LF",
+        "code": "PARAM-DC-INFER-LF",
+        "name": "在线生成式AI推理与互联网云集群日负荷率",
+        "topic": "新型负荷特性参数",
+        "region": "中国东部及北美负荷中心推理节点",
         "frequency": "基准参数",
-        "unit": "元/(千瓦·年)（含税）",
-        "boundEntityId": "POL-MECH-CAP-PRICE",
+        "unit": "%",
+        "boundEntityId": "TECH-DC-INFER",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-EV-FAST-COINCIDENCE",
+        "code": "PARAM-EV-FAST-COINCIDENCE",
+        "name": "城市公共快充场站群组晚高峰同时率（无序基准）",
+        "topic": "新型负荷特性参数",
+        "region": "中国一二线城市及珠三角公用快充网",
+        "frequency": "基准参数",
+        "unit": "%（相对装接配电容量）",
+        "boundEntityId": "TECH-LOAD-EV-FLEET",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-EV-HOME-COINCIDENCE",
+        "code": "PARAM-EV-HOME-COINCIDENCE",
+        "name": "居民社区私家慢充桩晚峰自然同时率与有序充电削减率",
+        "topic": "新型负荷特性参数",
+        "region": "中国及欧美大型居住社区",
+        "frequency": "基准参数",
+        "unit": "%（相对额定7kW装接总功率）",
+        "boundEntityId": "TECH-LOAD-EV-FLEET",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-HP-WINTER-COP",
+        "code": "PARAM-HP-WINTER-COP",
+        "name": "空气源热泵冬季严寒工况性能系数（COP）衰减区间",
+        "topic": "新型负荷特性参数",
+        "region": "欧洲中北部及中国华北/夏热冬冷采暖区",
+        "frequency": "基准参数",
+        "unit": "W热/W电（无量纲）",
+        "boundEntityId": "TECH-LOAD-HVAC",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-HVAC-SUMMER-PEAK-SHARE",
+        "code": "PARAM-HVAC-SUMMER-PEAK-SHARE",
+        "name": "大型受端省级电网迎峰度夏最高负荷中空调降温负荷占比",
+        "topic": "新型负荷特性参数",
+        "region": "华东（苏浙沪）、广东及京津冀典型负荷中心",
+        "frequency": "基准参数",
+        "unit": "%",
+        "boundEntityId": "TECH-LOAD-HVAC",
         "subType": "technical_economic_parameter"
       },
       {
         "id": "PARAM-BESS-4H-CAPEX",
         "code": "PARAM-BESS-4H-CAPEX",
-        "name": "公用事业级4小时磷酸铁锂储能系统单位容量造价（EPC基准）",
+        "name": "中国公用事业级4小时磷酸铁锂储能系统EPC单位能量造价",
         "topic": "灵活性资源技术经济参数",
-        "region": "中国国内集中式共享/独立新型储能（另附美国NREL ATB国际对照）",
+        "region": "中国国内独立/共享新型储能电站",
         "frequency": "基准参数",
-        "unit": "元/千瓦时（约2320—4200元/千瓦）",
+        "unit": "元/千瓦时（折合2,320—4,200元/千瓦）",
+        "boundEntityId": "TECH-STORAGE-LFP",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-BESS-4H-US-ATB",
+        "code": "PARAM-BESS-4H-US-ATB",
+        "name": "美国公用事业级4小时锂电储能系统单位容量总投资（NREL ATB对照）",
+        "topic": "灵活性资源技术经济参数",
+        "region": "美国市场（NREL ATB 2024 Moderate基准）",
+        "frequency": "基准参数",
+        "unit": "美元/千瓦（折合315—435美元/千瓦时）",
         "boundEntityId": "TECH-STORAGE-LFP",
         "subType": "technical_economic_parameter"
       },
       {
         "id": "PARAM-PSH-CAPEX",
         "code": "PARAM-PSH-CAPEX",
-        "name": "抽水蓄能电站单位千瓦静态投资基准",
+        "name": "抽水蓄能电站单位千瓦静态投资与综合循环效率",
         "topic": "灵活性资源技术经济参数",
-        "region": "全国及南方山区抽蓄站点",
+        "region": "中国全国及南方山区抽蓄站点",
         "frequency": "基准参数",
         "unit": "元/千瓦",
         "boundEntityId": "TECH-STORAGE-PSH",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-COAL-FLEX-RETROFIT",
+        "code": "PARAM-COAL-FLEX-RETROFIT",
+        "name": "现役煤电机组深度调峰灵活性改造单位增量投资（20%—30%最小技术出力）",
+        "topic": "灵活性资源技术经济参数",
+        "region": "中国现役30万—100万千瓦纯凝煤电机组",
+        "frequency": "基准参数",
+        "unit": "元/千瓦（按额定装机计）",
+        "boundEntityId": "TECH-GEN-COAL",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-GAS-CCGT-CAPEX-CN",
+        "code": "PARAM-GAS-CCGT-CAPEX-CN",
+        "name": "9F/9H级燃气—蒸汽联合循环调峰机组单位投资与标准气耗",
+        "topic": "灵活性资源技术经济参数",
+        "region": "广东、江苏、浙江等沿海气电集中省份",
+        "frequency": "基准参数",
+        "unit": "元/千瓦",
+        "boundEntityId": "TECH-GEN-GAS",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-PV-UTILITY-CAPEX-CN",
+        "code": "PARAM-PV-UTILITY-CAPEX-CN",
+        "name": "国内集中式地面光伏电站单位千瓦初始全投资",
+        "topic": "灵活性资源技术经济参数",
+        "region": "中国全国集中式地面光伏项目",
+        "frequency": "基准参数",
+        "unit": "元/千瓦（交流侧并网口径）",
+        "boundEntityId": "TECH-GEN-SOLAR",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-WIND-ONSHORE-CAPEX-CN",
+        "code": "PARAM-WIND-ONSHORE-CAPEX-CN",
+        "name": "国内陆上风电工程单位千瓦初始全投资",
+        "topic": "灵活性资源技术经济参数",
+        "region": "中国三北平原及南方山地风电",
+        "frequency": "基准参数",
+        "unit": "元/千瓦",
+        "boundEntityId": "TECH-GEN-WIND",
         "subType": "technical_economic_parameter"
       },
       {
@@ -4238,65 +5474,230 @@
         "code": "PARAM-VPP-PEAK-SUBSIDY",
         "name": "邀约型需求响应与虚拟电厂削峰响应补偿价格区间",
         "topic": "灵活性资源技术经济参数",
-        "region": "广东、江苏、浙江、上海等省市需求响应细则",
+        "region": "广东、深圳、上海、江苏、浙江等省市",
         "frequency": "基准参数",
-        "unit": "元/千瓦时（或按容量补贴20—60元/千瓦·月）",
+        "unit": "元/千瓦时（或容量补贴+电量补偿折算）",
         "boundEntityId": "TECH-FLEX-VPP",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-SOLAR-PEAK-CREDIT",
-        "code": "PARAM-SOLAR-PEAK-CREDIT",
-        "name": "光伏发电对夏季日落晚高峰（19:30—21:30）有效顶峰容量可信度",
-        "topic": "电源出力与供需平衡参数",
-        "region": "华南、华东及北美CAISO/ERCOT实测对标",
+        "id": "PARAM-IND-DR-ALUMINUM",
+        "code": "PARAM-IND-DR-ALUMINUM",
+        "name": "电解铝槽控柔性调节安全压降幅度与持续时长约束",
+        "topic": "灵活性资源技术经济参数",
+        "region": "云南、广西、内蒙古等水电/新能源富集铝业基地",
         "frequency": "基准参数",
-        "unit": "%（占光伏装机容量比重）",
+        "unit": "%（相对额定运行负荷）",
+        "boundEntityId": "IND-SEC-2-NONFERROUS",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-SOLAR-ELCC-HIGHPEN",
+        "code": "PARAM-SOLAR-ELCC-HIGHPEN",
+        "name": "高渗透率下光伏发电晚高峰有效承载容量系数（边际ELCC）",
+        "topic": "容量可信度与充裕度参数",
+        "region": "北美PJM/CAISO及中国夏冬晚峰受端电网",
+        "frequency": "基准参数",
+        "unit": "%（占交流侧铭牌装机容量）",
         "boundEntityId": "TECH-GEN-SOLAR",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-WIND-HEATWAVE-CREDIT",
-        "code": "PARAM-WIND-HEATWAVE-CREDIT",
-        "name": "陆上风电在副高/台风外围高温静稳极值日的保守置信出力率",
-        "topic": "电源出力与供需平衡参数",
-        "region": "南方区域及华东受端电网迎峰度夏极值日",
+        "id": "PARAM-WIND-ONSHORE-ELCC",
+        "code": "PARAM-WIND-ONSHORE-ELCC",
+        "name": "陆上风电夏冬极端负荷时段容量可信度系数（ELCC）",
+        "topic": "容量可信度与充裕度参数",
+        "region": "中国主要省级电网及北美MISO/PJM/ERCOT",
         "frequency": "基准参数",
-        "unit": "%（占风电装机容量比重）",
+        "unit": "%（占铭牌装机容量）",
         "boundEntityId": "TECH-GEN-WIND",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-COAL-MIN-TECH-OUTPUT",
-        "code": "PARAM-COAL-MIN-TECH-OUTPUT",
-        "name": "纯凝煤电机组常规最小技术出力与深度调峰改造后下限",
-        "topic": "灵活性资源技术经济参数",
-        "region": "全国统调纯凝煤电机组",
+        "id": "PARAM-BESS-4H-ELCC",
+        "code": "PARAM-BESS-4H-ELCC",
+        "name": "4小时独立电化学储能系统容量可信度系数（ELCC）",
+        "topic": "容量可信度与充裕度参数",
+        "region": "北美CAISO/PJM及中国晚峰尖峰持续3—4小时电网",
         "frequency": "基准参数",
-        "unit": "%（占额定装机容量比重）",
-        "boundEntityId": "TECH-GEN-COAL",
+        "unit": "%（占额定功率MW）",
+        "boundEntityId": "TECH-STORAGE-LFP",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-HVAC-PEAK-SHARE",
-        "code": "PARAM-HVAC-PEAK-SHARE",
-        "name": "迎峰度夏极值高温日降温空调负荷占大城市电网最高负荷比重",
-        "topic": "新型负荷特性参数",
-        "region": "华东、华南及京津冀特大城市电网",
+        "id": "PARAM-HYDRO-DRY-FIRM",
+        "code": "PARAM-HYDRO-DRY-FIRM",
+        "name": "西南主力水电流域枯水期（1—4月）出力相对汛期折减比例",
+        "topic": "容量可信度与充裕度参数",
+        "region": "云南澜沧江/金沙江、广西红水河、贵州乌江及四川水电网",
         "frequency": "基准参数",
-        "unit": "%",
-        "boundEntityId": "TECH-LOAD-HVAC",
+        "unit": "%（枯水期月均发电量/汛期7—9月月均发电量）",
+        "boundEntityId": "TECH-GEN-HYDRO",
         "subType": "technical_economic_parameter"
       },
       {
-        "id": "PARAM-EV-PRIV-COINCIDENCE",
-        "code": "PARAM-EV-PRIV-COINCIDENCE",
-        "name": "居民社区私家电动汽车无序慢充晚高峰（19:00—22:00）自然同时率",
-        "topic": "新型负荷特性参数",
-        "region": "国内一二线城市居住社区配电网实测",
+        "id": "PARAM-EU-LOLE-STANDARD",
+        "code": "PARAM-EU-LOLE-STANDARD",
+        "name": "欧洲主要成员国电力系统规划资源充裕度失负荷期望（LOLE）上限标准",
+        "topic": "容量可信度与充裕度参数",
+        "region": "法国、德国、比利时、英国等欧洲电力市场",
         "frequency": "基准参数",
-        "unit": "%（同时充电功率占接入慢充桩总功率或保有车队比重）",
-        "boundEntityId": "TECH-LOAD-EV-SLOW",
+        "unit": "小时/年（Hours/year）",
+        "boundEntityId": "DOC-SRC-ENTSOE",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-DEMAND-CAGR-WORLD-IEA",
+        "code": "PARAM-DEMAND-CAGR-WORLD-IEA",
+        "name": "IEA全球电力需求中期年均复合增长率（2025—2027预测）",
+        "topic": "中长期电力需求预测基准",
+        "region": "全球",
+        "frequency": "基准参数",
+        "unit": "%/年",
+        "boundEntityId": "DOC-SRC-IEA",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-DEMAND-CAGR-CN-15FYP",
+        "code": "PARAM-DEMAND-CAGR-CN-15FYP",
+        "name": "中国“十五五”（2026—2030年）全社会用电量年均复合增速主流研判区间",
+        "topic": "中长期电力需求预测基准",
+        "region": "中国全国",
+        "frequency": "基准参数",
+        "unit": "%/年",
+        "boundEntityId": "DOC-SRC-CEC",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-DEMAND-CAGR-US-NERC",
+        "code": "PARAM-DEMAND-CAGR-US-NERC",
+        "name": "北美电网未来10年夏季峰值负荷与年用电量增速上调区间（NERC LTRA）",
+        "topic": "中长期电力需求预测基准",
+        "region": "北美互联电网（美国与加拿大）",
+        "frequency": "基准参数",
+        "unit": "%/年（较三年前预测翻倍以上；PJM/ERCOT局部达3%—5%/年）",
+        "boundEntityId": "DOC-SRC-NERC",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-ELEC-SHARE-CN2025",
+        "code": "PARAM-ELEC-SHARE-CN2025",
+        "name": "中国终端能源消费电气化率（2025实绩与2030预期）",
+        "topic": "中长期电力需求预测基准",
+        "region": "中国全国",
+        "frequency": "基准参数",
+        "unit": "%（2025实绩29.5%，2030预期约34%—35%）",
+        "boundEntityId": "IND-MACRO-ALL",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-DC-SHARE-US2028",
+        "code": "PARAM-DC-SHARE-US2028",
+        "name": "美国数据中心占全国总用电量比重预测区间（2028年LBNL基准）",
+        "topic": "中长期电力需求预测基准",
+        "region": "美国全国（弗吉尼亚州局部已超25%）",
+        "frequency": "基准参数",
+        "unit": "%（对应325—580 TWh）",
+        "boundEntityId": "TECH-DC-TRAIN",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-DC-SHARE-CN2030",
+        "code": "PARAM-DC-SHARE-CN2030",
+        "name": "中国算力中心用电量及占全社会用电量比重区间（2025实绩至2030展望）",
+        "topic": "中长期电力需求预测基准",
+        "region": "中国全国及八大国家算力枢纽",
+        "frequency": "基准参数",
+        "unit": "%（2025实绩约1,700亿kWh占1.64%，2030展望约3,500—5,500亿kWh）",
+        "boundEntityId": "TECH-DC-TRAIN",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-TEMP-ELAST-GD-SUMMER",
+        "code": "PARAM-TEMP-ELAST-GD-SUMMER",
+        "name": "广东夏季（5—10月）月均气温每偏高1℃对月度全社会用电量的拉动弹性",
+        "topic": "气象水文敏感度参数",
+        "region": "广东省（以广州/珠三角气温锚定）",
+        "frequency": "基准参数",
+        "unit": "%/℃（日最高负荷敏感度约350—500万千瓦/℃）",
+        "boundEntityId": "REG-CN-GD",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-TEMP-ELAST-EC-PEAK",
+        "code": "PARAM-TEMP-ELAST-EC-PEAK",
+        "name": "长三角（江浙沪）迎峰度夏35℃以上高温段最高负荷温度敏感度",
+        "topic": "气象水文敏感度参数",
+        "region": "江苏、浙江、上海",
+        "frequency": "基准参数",
+        "unit": "%/℃（华东区域电网合计约1,200—1,600万千瓦/℃）",
+        "boundEntityId": "REG-CN-JS",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-TEMP-ELAST-EU-WINTER",
+        "code": "PARAM-TEMP-ELAST-EU-WINTER",
+        "name": "法国电网冬季（11—2月）气温每下降1℃对系统负荷的拉动强度",
+        "topic": "气象水文敏感度参数",
+        "region": "法国（RTE电网，欧洲电采暖最高敏感度典型系统）",
+        "frequency": "基准参数",
+        "unit": "兆瓦/℃（约占冬季温和基线负荷的4.2%/℃）",
+        "boundEntityId": "DOC-SRC-ENTSOE",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-BASIN-PRECIP-LAG",
+        "code": "PARAM-BASIN-PRECIP-LAG",
+        "name": "西南主力水电流域降水距平向省内水电发电量传导的显著时滞与弹性",
+        "topic": "气象水文敏感度参数",
+        "region": "澜沧江、金沙江、红水河、乌江四大西电东送流域",
+        "frequency": "基准参数",
+        "unit": "水电电量同比变动% / 流域前1—2月累计降水距平%",
+        "boundEntityId": "REG-BASIN-LANCANG",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-COAL-CAP-PRICE-2026",
+        "code": "PARAM-COAL-CAP-PRICE-2026",
+        "name": "煤电容量电价固定成本回收标准（2026年起提档标准）",
+        "topic": "电力市场与价格机制参数",
+        "region": "中国全国统调合规在运公用煤电机组",
+        "frequency": "基准参数",
+        "unit": "元/(千瓦·年)（含税）",
+        "boundEntityId": "POL-MECH-CAP-PRICE",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-TOU-PEAK-VALLEY-RATIO",
+        "code": "PARAM-TOU-PEAK-VALLEY-RATIO",
+        "name": "工商业分时电价峰谷价差比及尖峰电价上浮比例基准",
+        "topic": "电力市场与价格机制参数",
+        "region": "全国峰谷差率超过40%的主要省级电网（广东峰平谷比约1.7:1:0.38）",
+        "frequency": "基准参数",
+        "unit": "倍（峰谷电价比；尖峰在高峰基础上再上浮20%）",
+        "boundEntityId": "POL-MECH-TOU-TARIFF",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-SPOT-PRICE-CAP-GD",
+        "code": "PARAM-SPOT-PRICE-CAP-GD",
+        "name": "广东电力现货市场电能量申报与出清价格上下限",
+        "topic": "电力市场与价格机制参数",
+        "region": "广东（南方区域电力现货市场，对照山东/山西负电价机制）",
+        "frequency": "基准参数",
+        "unit": "元/兆瓦时（0—1.5元/千瓦时；部分北方新能源高占比省设负电价下限-80至-100元/兆瓦时）",
+        "boundEntityId": "REG-CN-GD",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-PSH-TWO-PART-TARIFF",
+        "code": "PARAM-PSH-TWO-PART-TARIFF",
+        "name": "抽水蓄能电站两部制电价资本金内部收益率核定基准",
+        "topic": "电力市场与价格机制参数",
+        "region": "中国全国在运及新建抽水蓄能电站",
+        "frequency": "基准参数",
+        "unit": "%（经营期40年资本金内部收益率核定值）",
+        "boundEntityId": "TECH-STORAGE-PSH",
         "subType": "technical_economic_parameter"
       }
     ]

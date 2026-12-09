@@ -65,7 +65,10 @@ jobs:
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
         run: python3 scripts/daily_digest.py
       - name: Validate and assemble browser data
-        run: python3 scripts/build_snapshot.py
+        run: |
+          python3 scripts/build_ontology_glossary.py
+          python3 scripts/build_knowledge_graph.py
+          python3 scripts/build_snapshot.py
       - name: Refresh public atlas, operator load, HVAC/DC curves, global energy, and electricity demand
         if: github.event_name == 'workflow_dispatch' && inputs.public_research != 'none'
         env:
@@ -77,12 +80,13 @@ jobs:
           else
             python3 scripts/refresh_public_datasets.py --only "$SECTION"
           fi
-      - name: Check public research datasets and Step-1/Step-2 guardrails
+      - name: Check public research datasets and Step-1/2/3 guardrails
         run: |
           python3 scripts/validate_public_research.py
           python3 scripts/validate_ingest.py
           python3 scripts/validate_ontology.py
           python3 scripts/validate_step2.py
+          python3 scripts/validate_knowledge_graph.py
       - name: Save refreshed observations
         run: |
           git add -- data/ assets/public-data/
@@ -90,7 +94,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh energy and policy observations"
+            git commit -m "Refresh energy, policy, and deterministic knowledge graph observations"
             for attempt in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 8
