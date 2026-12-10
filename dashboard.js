@@ -214,7 +214,7 @@
       '<div class="db-row">'+topicCard(data)+'</div>'+
       trendsShowcasePanel()+
       (window.LabViews?.homeSection ? window.LabViews.homeSection(data.views) : '')+
-      '<section class="db-briefs"><div class="section-head"><div><h2>国家能源电力政策更新</h2><p>最新国家能源电力政策五维研判：涵盖适用对象、关键新表述、宏观与细面机制拆解、供需影响及部委官方权威解读。</p></div><a class="textlink" href="#policy">全部 '+polTotal+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
+      '<section class="db-briefs"><div class="section-head"><div><h2>国家能源电力政策更新</h2><p>最新国家能源电力政策五维研判：涵盖适用对象、关键新表述、宏观与细面机制拆解、供需影响及部委官方权威解读。</p></div><a class="textlink" href="#policy/cn-plans">国内 19 套五年规划台账 →</a> · <a class="textlink" href="#policy/intl-plans">国外 42 份战略规划 →</a> · <a class="textlink" href="#policy">全部 '+polTotal+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
       '<section class="db-models"><div class="section-head"><div><h2>定量分析与回测研究工具</h2><p>核心定量模型直接调用站内实测序列、十年期度日数与 36 项权威技术经济基准计算，自带样本外回测误差与本地内存零留存保护。</p></div><a class="textlink" href="#tools">全部 '+tools.length+' 个工具 ↗</a></div><div class="feature-grid feature-grid-4">'+homeTools.map(toolCard).join('')+'</div></section>'+
       '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">全站数据与图谱统一入口</div><h3>全球 '+econCount+' 个经济体、国内 '+provCount+' 省发用电、多维负荷曲线与 '+kgNodes+' 词条（'+kgEdges+' 条边）知识图谱</h3><p>一站检索全球与分省用电平衡、终端电气化率、62 组煤油气量价、18 个国际电网与算力/冷暖曲线、180 项 Wind 序列及确定性传导知识图谱。</p><div class="db-pick-links"><a href="#data">全站数据目录 →</a><a href="#data/sources-nav">84个一手数据源导航 →</a><a href="#knowledge">进入【知识】专栏与图谱 →</a></div></section></div></div>';
 

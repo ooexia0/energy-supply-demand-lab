@@ -31,7 +31,8 @@
   window.LabEnsureScripts = ensureScripts;
 
   function scriptsForRoute(page, focus) {
-    if (page === 'overview' || page === 'atlas' || page === 'views') return [];
+    if (page === 'overview' || page === 'atlas') return [];
+    if (page === 'views') return focus === 'compare' ? ['batch3-planning.js'] : [];
     if (page === 'hotspot') return focus === 'calendar' ? ['batch1-hub.js'] : [];
     if (page === 'data') {
       if (focus === 'sources-nav') return ['batch1-hub.js'];
@@ -40,7 +41,8 @@
     }
     if (page === 'demand') return ['electricity-demand.js'];
     if (page === 'world') return ['world-energy.js'];
-    if (page === 'energy' || page === 'policy') return ['knowledge-graph.js', 'intel.js'];
+    if (page === 'energy') return ['knowledge-graph.js', 'intel.js'];
+    if (page === 'policy') return ['cn-plans', 'intl-plans', 'plan-compare'].includes(focus) ? ['batch3-planning.js'] : ['knowledge-graph.js', 'intel.js'];
     if (page === 'supply') return ['supply-monitor.js'];
     if (page === 'load') return ['public-load.js'];
     if (page === 'series' || page === 'briefs') return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
@@ -129,13 +131,18 @@
       ['load','多维负荷曲线'],
       ['series','Wind历史序列']
     ]},
-    policy: {label:'政策'},
+    policy: {label:'政策与规划', tabs:[
+      ['policy','国家日常政策库 (2009至今)'],
+      ['policy/cn-plans','国内五年规划台账 (19套)'],
+      ['policy/intl-plans','国外能源电力战略规划 (42份)'],
+      ['policy/plan-compare','跨省跨国规划目标对比']
+    ]},
     views: {label:'观点', tabs:[
       ['views','最新观点'],
       ['views/press','电力报·能源报'],
       ['views/broker','券商与投行'],
       ['views/reports','定期旗舰报告'],
-      ['views/compare','多机构预测对照']
+      ['views/compare','短期与中长期预测对比']
     ]},
     knowledge: {label:'知识专栏', tabs:[
       ['knowledge','知识总览与图谱检索'],
@@ -531,6 +538,27 @@
         run:m => { window.LabResources.series(m, focus); seriesFacts(); }};
     },
     policy(focus) {
+      const ms = data().metaStats || {};
+      const domCnt = String(ms.domesticPlans || 19);
+      const intlCnt = String(ms.internationalPlans || 42);
+      if (focus === 'cn-plans') {
+        return {kicker:'政策与规划 · 国内五年规划结构化台账', title:'国内顶层制度、国家与 15 省区“十四五”“十五五”能源电力规划台账（'+domCnt+' 套）', badge:'real',
+          lead:'弥补“有单篇政策、无结构化规划台账”的组织缺口：先行完整建档国家顶层法律与“十四五”“十五五”总体及专项规划（4套）、南方五省区（粤桂滇黔琼 5套）与国内十大代表性对标省份（苏浙鲁川鄂皖蒙晋甘新 10套），逐套打通“十四五原定目标 → 中期评估演进 → 2025收官实绩（对齐站内31省实测库）→ 十五五公开目标与方向”，并附官方目录页、直达页与 archive.org 存档备份三重链接。',
+          facts:[['国内规划台账',domCnt,'套'],['国家/南网/对标','4·5·10','套'],['2025实绩对齐','100','%']],
+          run:m => window.LabBatch3Planning.renderDomesticPlans(m)};
+      }
+      if (focus === 'intl-plans') {
+        return {kicker:'政策与规划 · 国外能源电力战略规划', title:'国外主要经济体、新兴增长地区与国际组织能源电力战略规划库（'+intlCnt+' 份）', badge:'real',
+          lead:'按第一梯队（美、欧、日、韩 19份）与第二梯队（南亚印度、东盟与东南亚、澳加中东拉美南非及 IEA/IRENA/Ember 全球基准 23份）分层建档。跨国对标显式标注公历年与财年（如日、印4月起财年，澳7月起财年）及发电量/全社会用电/终端售电分母边界，逐份配齐双重官方链接、archive.org 存档兜底与周三凌晨非阻塞外链巡检。',
+          facts:[['国外战略规划',intlCnt,'份'],['第一/第二梯队','19·23','份'],['防断链三重链接','100','%']],
+          run:m => window.LabBatch3Planning.renderInternationalPlans(m)};
+      }
+      if (focus === 'plan-compare') {
+        return {kicker:'政策与规划 · 跨省跨国目标对标', title:'国内 19 套与国外 42 份能源电力中长期规划目标横向对比总表', badge:'real',
+          lead:'一屏横向对照国内国家及 15 个重点省区“十四五”收官完成实绩与“十五五”主攻方向，以及全球主要经济体 2030 / 2035 / 2050 清洁电力目标、负荷增长与充裕度保供机制差异。',
+          facts:[['覆盖规划总规模',String(Number(domCnt)+Number(intlCnt)),'套'],['国内跨省对比',domCnt,'行'],['国际跨国对比',intlCnt,'行']],
+          run:m => window.LabBatch3Planning.renderPlanComparisonMatrix(m)};
+      }
       const pol = data().policies || {};
       const items = pol.items || [];
       const totalCount = pol._isStub ? (pol.stats?.total ?? items.length) : items.length;
@@ -650,6 +678,7 @@
     const subCurrent = page==='tools'&&focus ? (classicToolIds.includes(focus) ? 'tools/fuel' : 'tools/'+focus)
       : page==='hotspot'&&focus ? 'hotspot/'+focus
       : page==='data'&&focus==='sources-nav' ? 'data/sources-nav'
+      : page==='policy'&&['cn-plans','intl-plans','plan-compare'].includes(focus) ? 'policy/'+focus
       : page==='views'&&(focus==='press'||focus==='cpnn'||focus==='zgnyb') ? 'views/press'
       : page==='views'&&focus==='broker' ? 'views/broker'
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus

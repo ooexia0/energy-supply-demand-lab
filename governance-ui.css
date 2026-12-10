@@ -585,3 +585,47 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
   border-radius: 9px; font-size: 0.83rem; line-height: 1.62; color: #44625a;
 }
 .b2-roadmap-note a { color: #0b695d; font-weight: 650; }
+
+/* ==========================================================================
+ * 9. Batch-3 Domestic/International Planning Ledgers & Split Forecast Tables
+ * ========================================================================== */
+.b3-subtag {
+  display: inline-block; font-size: 0.75rem; font-weight: 600; color: #3d5f57;
+  background: #eff5f3; padding: 0.14rem 0.48rem; border-radius: 4px; margin-right: 0.4rem;
+}
+.b3-fy-badge {
+  display: inline-block; font-size: 0.74rem; font-weight: 700; color: #8c4704;
+  background: #fff1dc; border: 1px solid #ecc999; padding: 0.13rem 0.5rem; border-radius: 4px;
+}
+.b3-cy-badge {
+  display: inline-block; font-size: 0.74rem; font-weight: 600; color: #365a52;
+  background: #ebf4f1; padding: 0.13rem 0.48rem; border-radius: 4px;
+}
+.b3-orig-title { display: block; margin-top: 0.18rem; font-size: 0.81rem; font-weight: 500; color: #58726a; }
+.b3-caliber-row {
+  display: flex; flex-wrap: wrap; gap: 0.45rem 1.15rem; margin-top: 0.35rem;
+  font-size: 0.8rem; color: #436259;
+}
+.b3-four-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 0.8rem 0;
+}
+@media (max-width: 860px) { .b3-four-grid { grid-template-columns: 1fr; } }
+.b3-four-grid > div {
+  padding: 0.78rem 0.9rem; background: #fafcfb; border: 1px solid #dfebe6; border-radius: 8px;
+}
+.b3-four-grid > div.is-actual { background: #eff8f4; border-color: #bfe0d3; }
+.b3-four-grid > div.is-next { background: #f6f9fd; border-color: #cfe0ef; }
+.b3-four-grid h4 { margin: 0 0 0.35rem; font-size: 0.83rem; color: #133f36; }
+.b3-four-grid p { margin: 0; font-size: 0.84rem; line-height: 1.62; color: #27443d; }
+.b3-mini-tbl { margin-bottom: 0.8rem; }
+
+.b3-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; font-size: 0.8rem; }
+.b3-links a { color: #0a6559; font-weight: 650; text-decoration: none; }
+.b3-links a.is-archive { color: #3b5978; }
+.b3-links a:hover { text-decoration: underline; }
+.b3-link-date { color: #5b756d; font-size: 0.76rem; }
+.b3-link-warn {
+  padding: 0.14rem 0.5rem; border-radius: 4px; background: #fff0db; color: #964e05; font-weight: 700; font-size: 0.75rem;
+}
+.b3-col-hi { background: #e1f1eb !important; color: #0b493f !important; }
+.b3-td-hi { background: #f6fbf9; font-weight: 600; color: #123830; }

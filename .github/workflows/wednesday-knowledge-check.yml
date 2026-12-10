@@ -1,8 +1,9 @@
-name: Wednesday early-morning knowledge mechanism policy alert scan
+name: Wednesday early-morning knowledge alerts and planning link health check
 on:
   schedule:
-    # Tuesday 19:00 UTC = Wednesday 03:00 Beijing time (off-peak lightweight deterministic scan; zero LLM calls).
-    # Scans newly ingested policies and ONLY emits review reminders for human lead authors without ever modifying approved mechanism cards.
+    # Tuesday 19:00 UTC = Wednesday 03:00 Beijing time (off-peak lightweight deterministic maintenance; zero LLM calls).
+    # 1) Scans newly ingested policies to emit non-intrusive review reminders for mechanism cards;
+    # 2) Runs non-blocking external link availability probe across all 61 domestic & international planning ledgers.
     - cron: '0 19 * * 2'
   workflow_dispatch: {}
 
@@ -12,7 +13,7 @@ concurrency:
 
 permissions: {}
 jobs:
-  scan_alerts:
+  scan_alerts_and_links:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -24,13 +25,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Scan policies for mechanism card review reminders and validate immutability
+      - name: Scan mechanism policy alerts, probe 61 planning links non-blockingly, and validate
         run: |
           python3 scripts/scan_mechanism_policy_alerts.py --lookback-days 90
+          python3 scripts/probe_planning_links.py --mode live --workers 12
           python3 scripts/validate_batch1.py
           python3 scripts/validate_batch2.py
-      - name: Commit non-intrusive review reminder artifacts safely
+          python3 scripts/validate_batch3.py
+      - name: Commit non-intrusive review reminders and link health status safely
         run: |
-          python3 scripts/git_safe_commit_push.py \
-            --message "Wednesday non-intrusive policy review reminders for knowledge mechanism cards" \
-            --paths data/review/knowledge data/review/calendar
+          python3 scripts/git_safe_commit_push.py             --message "Wednesday non-intrusive mechanism policy alerts and 61-plan link health check"             --paths data/review/knowledge data/review/calendar data/review/planning data/planning/link-health-status.json

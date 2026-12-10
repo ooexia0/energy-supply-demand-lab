@@ -451,6 +451,8 @@ def build():
         "releaseCalendarItems": len(json.loads((DATA / "calendar" / "release-calendar.json").read_text(encoding="utf-8")).get("items", [])) if (DATA / "calendar" / "release-calendar.json").is_file() else 35,
         "releaseCalendarPending": sum(1 for x in (json.loads((DATA / "calendar" / "release-calendar.json").read_text(encoding="utf-8")).get("items", []) if (DATA / "calendar" / "release-calendar.json").is_file() else []) if x.get("windowStatus") in {"in_window_pending", "overdue_pending"}),
         "primarySourceSites": len(json.loads((DATA / "sources" / "primary-sources-directory.json").read_text(encoding="utf-8")).get("sites", [])) if (DATA / "sources" / "primary-sources-directory.json").is_file() else 84,
+        "domesticPlans": len(json.loads((DATA / "planning" / "domestic-plans.json").read_text(encoding="utf-8")).get("ledgers", [])) if (DATA / "planning" / "domestic-plans.json").is_file() else 19,
+        "internationalPlans": len(json.loads((DATA / "planning" / "international-plans.json").read_text(encoding="utf-8")).get("plans", [])) if (DATA / "planning" / "international-plans.json").is_file() else 42,
     }
 
     snapshot_contents = {

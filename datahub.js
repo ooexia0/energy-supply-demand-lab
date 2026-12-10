@@ -360,6 +360,38 @@
           });
         }
       } catch {}
+      try {
+        const dp = await (await fetch('./data/planning/domestic-plans.json')).json();
+        for (const x of dp.ledgers || []) {
+          rows.push({
+            kind:'国内五年规划台账',
+            name:x.title,
+            region:x.regionName,
+            freq:x.groupLabel,
+            value:x.id,
+            period:x.planningHorizon,
+            source:x.issuingBody,
+            href:'#policy/cn-plans',
+            extra:['十四五 十五五 五年规划 规划台账', x.plan14thOriginal, x.actual2025Completion, x.plan15thTargets].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const ip = await (await fetch('./data/planning/international-plans.json')).json();
+        for (const p of ip.plans || []) {
+          rows.push({
+            kind:'国外能源战略规划',
+            name:p.titleZh,
+            region:p.countryOrOrg+' · '+p.regionGroup,
+            freq:p.calendarBasis,
+            value:p.planningHorizon,
+            period:'校验于 '+p.lastLinkVerifiedDate,
+            source:p.issuingBody,
+            href:'#policy/intl-plans',
+            extra:['国外规划 战略规划 财年 archive', p.titleOrig, p.elecMetricBasis, p.targets2030, p.targets2035OrLongTerm].join(' '),
+          });
+        }
+      } catch {}
       for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
       index = rows;
       return rows;

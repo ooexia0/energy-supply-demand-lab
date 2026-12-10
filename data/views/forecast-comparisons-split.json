@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10",
+  "title": "多机构短期（今明两年）与中长期（2030/2035/2060年）分层预测对比库",
+  "governanceRule": "严格按时间尺度拆分为“短期运行与价格跟踪（2026—2027年）”和“中长期规划与转型展望（2030/2035/2060年）”两套独立对比表；中长期表强制分列“全社会最大负荷”与“统调最高用电负荷”两列（原报告未单列的如实标注“未单列”），并逐条写明情景假设与统计财年/电量边界。",
+  "stats": {
+    "shortTermCount": 7,
+    "midLongTermCount": 10
+  },
+  "shortTerm2026_2027": [
+    {
+      "institution": "中国电力企业联合会（中电联《全国电力供需形势分析预测报告》）",
+      "publishDate": "2026-10-29",
+      "targetRegion": "中国全国及六大区域",
+      "demandGrowth2026_2027": "2026年全国全社会用电量约 10.8—10.9 万亿千瓦时（同比 +4.0%～+5.0%）；2027年延续 +4.5%～+5.5% 中高速稳健增长",
+      "peakLoadOutlook": "度夏全国统调最高负荷连创新高（正常气候约15.2—15.8亿kW，极端持续高温再增5000万kW+）；迎峰度冬全国总体紧平衡",
+      "coalOilGasPrice": "电煤中长期合同维持 570—770 元/吨合理区间（基准675元/吨），进口煤补充沿海；气电顶峰受国际LNG季节波动影响",
+      "spotAndAdequacy": "全国电量总体平衡，迎峰度夏/度冬高峰期华东、华中、西南、南方部分省区晚峰时段供需偏紧",
+      "basisAndSource": "基于前三季度实际增速及四季度稳增长一揽子政策发力、高技术装备与充换电算力高增（#views/reports）",
+      "sourceUrl": "https://www.cec.org.cn/"
+    },
+    {
+      "institution": "国家能源局 / 电力规划设计总院《中国电力发展报告》三年滚动预警",
+      "publishDate": "2026-08",
+      "targetRegion": "中国全国与分省滚动预警",
+      "demandGrowth2026_2027": "年均新增全社会用电量约 5,500—6,500 亿千瓦时（增速中枢约 4.8%—5.5%）",
+      "peakLoadOutlook": "最高负荷增速持续快于用电量增速 0.8—1.5 个百分点（空调降温负荷峰值占比在大型受端省达40%—50%）",
+      "coalOilGasPrice": "国内原煤产能充裕叠加产能储备兜底，市场动力煤中枢平稳运行",
+      "spotAndAdequacy": "午间光伏大发段多省现货零价/地板价常态化，日落晚峰19—22时顶峰裕度决定省间现货高价脉冲",
+      "basisAndSource": "耦合省际特高压投产时序、支撑煤电气电核准并网进度与P90枯水压力测试",
+      "sourceUrl": "http://www.eppei.com/"
+    },
+    {
+      "institution": "南方电网能源发展研究院 / 南方区域供需研判",
+      "publishDate": "2026-11",
+      "targetRegion": "南方五省区（粤桂滇黔琼）",
+      "demandGrowth2026_2027": "2026年1—10月南方五省区全社会用电同比 +6.8%（桂+8.3%、琼+7.9%、粤+7.7%），预计今明两年保持 5.5%—6.8% 领跑全国",
+      "peakLoadOutlook": "广东统调最高负荷站稳 1.55+ 亿千瓦量级并随夏夜高温向更高台阶攀升",
+      "coalOilGasPrice": "密切跟踪秦广海运煤到岸价与东北亚 JKM 现货 LNG（前30天LNG每涨1美元/MMBtu抬升广东晚峰实时价约24元/MWh）",
+      "spotAndAdequacy": "汛期滇电增送充裕，汛末10月起需紧盯澜沧江/金沙江蓄能与西电受入回落引发的粤滇日前价差反转",
+      "basisAndSource": "数字经济电子制造外贸韧性、大湾区与贵安算力集群投产及热带华南长夏降温需求",
+      "sourceUrl": "https://www.csg.cn/"
+    },
+    {
+      "institution": "国内头部券商共识（中金公司 / 中信证券 / 华泰证券电力公用团队）",
+      "publishDate": "2026-11",
+      "targetRegion": "中国全国市场化电价与需求",
+      "demandGrowth2026_2027": "2026—2027年全社会用电增速预测区间 +4.8%～+6.0%（电力消费弹性系数维持在 1.1—1.25 高位）",
+      "peakLoadOutlook": "新型负荷（算力+快充）与第三产业居民占比抬升，拉大日内峰谷差与晚峰3小时爬坡需求",
+      "coalOilGasPrice": "预计秦皇岛 Q5500 现货市场煤价中枢运行于 720—850 元/吨窄幅震荡区间",
+      "spotAndAdequacy": "2026年起煤电容量电价提档至 ≥165 元/(kW·年) 对冲年度电量长协与现货午间低价下移，容量+辅助服务占比抬升",
+      "basisAndSource": "站内已收录券商年度策略研报逐字引语库（#views/broker）",
+      "sourceUrl": "#views/broker"
+    },
+    {
+      "institution": "国际能源署 IEA《Electricity Mid-Year Update / Electricity 2026》",
+      "publishDate": "2026-07",
+      "targetRegion": "全球及中·美·欧·印",
+      "demandGrowth2026_2027": "2026—2027年全球电力需求年均强劲增长 **3.9%—4.0%**（创十余年来除疫后反弹外最高增速，年均净增超 1,000 TWh）",
+      "peakLoadOutlook": "全球空调制冷与数据中心推动印度（年增6.5%—7%+）、东盟（5%+）及美国局部算力走廊夏峰持续刷新纪录",
+      "coalOilGasPrice": "全球LNG新增液化产能（美卡）于2026下半年—2027年集中投产，有望逐步缓解欧亚现货气价溢价",
+      "spotAndAdequacy": "欧洲与美西、澳、鲁等市场批发现货负电价小时数创历史新高，灵活性储能与跨区电网成为头号套利与投资方向",
+      "basisAndSource": "全球新兴亚洲工业化高温制冷 + 发达经济体AI数据中心与电气化重启共振",
+      "sourceUrl": "https://www.iea.org/reports/electricity-2025"
+    },
+    {
+      "institution": "美国能源信息署 EIA《Short-Term Energy Outlook (STEO)》",
+      "publishDate": "2026-11",
+      "targetRegion": "美国全国及主要RTO电网",
+      "demandGrowth2026_2027": "美国终端电力总销售2026—2027年均增长约 **2.0%—2.6%**（其中商业部门受数据中心拉动增速达 3.0%—4.2%）",
+      "peakLoadOutlook": "ERCOT（得州，夏峰突破91 GW）与 PJM（夏季突破162 GW，北弗吉尼亚算力走廊领涨）备用裕度持续收紧",
+      "coalOilGasPrice": "布伦特原油2026—2027基准预测 68—76 美元/桶；美国 Henry Hub 气价随LNG出口投产温和回升至 2.9—3.6 美元/MMBtu",
+      "spotAndAdequacy": "PJM 容量拍卖出清价格飙升数倍反映可靠顶峰电源退役快于算力负荷并网，气电与4h储能盈利走强",
+      "basisAndSource": "EIA 月度平衡区实测与天气度日回归模型（#views/reports）",
+      "sourceUrl": "https://www.eia.gov/outlooks/steo/"
+    },
+    {
+      "institution": "Ember 全球电力月度监测与高盛 / 摩根士丹利全球大宗商品及公用事业展望",
+      "publishDate": "2026-11",
+      "targetRegion": "全球电力碳达峰与油气航运",
+      "demandGrowth2026_2027": "全球风光年新增发电量已足以覆盖全球绝大部分新增用电需求，2026—2027年全球电力部门化石发电进入平台微降拐点",
+      "peakLoadOutlook": "欧洲工业用电温和底部修复，美国与亚太AI算力机房保持 >80% 高负荷率全天候基荷增长",
+      "coalOilGasPrice": "基准情景布伦特原油 70—80 美元/桶、TTF/JKM 气价 10—13 美元/MMBtu（若霍尔木兹航道受阻极端风险情景可脉冲翻倍）",
+      "spotAndAdequacy": "科技巨头愿为24/7全天候无碳核电、地热及光储一体化长协PPA支付显著可靠性溢价",
+      "basisAndSource": "Ember 月度开放数据与国际投行专题研报（#hotspot/hormuz-2026）",
+      "sourceUrl": "https://ember-energy.org/"
+    }
+  ],
+  "midLongTerm2030_2060": [
+    {
+      "institution": "国家《新型能源体系建设“十五五”规划》/《新型电力系统建设“十五五”规划》及中电联基准",
+      "horizonYear": "2030年",
+      "targetRegion": "中国全国",
+      "demandForecast": "约 13.5 万亿千瓦时（2026—2030年均新增约6,000亿千瓦时，年均复合增速约 5.4%）",
+      "wholeSocietyPeakLoad": "约 20.5—21.5 亿千瓦（含分布式自发自用与自备电厂还原全口径）",
+      "dispatchPeakLoad": "约 18.5—19.5 亿千瓦（全国统调最高用电负荷口径，晚峰无光时段与全口径趋近）",
+      "electrificationRate": "约 35%（较2025年29.5%提升约5.5个百分点）",
+      "capacityAndEmergingLoad": "风光装机占总装机 >50%，非化石发电量占比 ~50%；数据中心用电达 4,000—6,000 亿千瓦时，充换电破 3,500 亿千瓦时",
+      "scenarioAssumption": "官方“十五五”基准规划情景（GDP中高速增长、2030年前如期碳达峰、碳排放双控全面落地）",
+      "sourceUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202606/t20260625_1406079.html"
+    },
+    {
+      "institution": "国网能源研究院 / 电力规划设计总院中长期参考情景",
+      "horizonYear": "2030年 / 2035年",
+      "targetRegion": "中国全国",
+      "demandForecast": "2030年 13.0—13.8 万亿千瓦时；2035年 15.2—16.2 万亿千瓦时",
+      "wholeSocietyPeakLoad": "2030年约 21 亿千瓦；2035年约 24.5—25.8 亿千瓦",
+      "dispatchPeakLoad": "2030年约 18.8—19.6 亿千瓦；2035年约 22.0—23.2 亿千瓦（午间网供负荷受数亿千瓦屋顶光伏抵扣显著低于晚峰）",
+      "electrificationRate": "2030年 34%—35%；2035年 38%—40%",
+      "capacityAndEmergingLoad": "2030年新能源装机超 22—25 亿千瓦，煤电保持 ~13.5—14 亿千瓦峰值容量支撑（利用小时逐步向3500—4000h回落）",
+      "scenarioAssumption": "中等经济增长（2026—2035 GDP稳步迈向中等发达国家水平）+ 工业热泵/交通深度电气化基准情景",
+      "sourceUrl": "http://www.eppei.com/"
+    },
+    {
+      "institution": "高算力与加速电气化高情景（国内头部券商 & 能源智库上限情景）",
+      "horizonYear": "2030年",
+      "targetRegion": "中国全国",
+      "demandForecast": "14.0—14.45 万亿千瓦时（年均复合增速 ~6.4%）",
+      "wholeSocietyPeakLoad": "约 22.0—22.8 亿千瓦",
+      "dispatchPeakLoad": "未单列（按晚峰分布式光伏零出力推算统调晚峰突破 20 亿千瓦）",
+      "electrificationRate": "36%+（中电联可比口径）",
+      "capacityAndEmergingLoad": "AI大模型训练与全国推理普及使数据中心耗电冲高至 6,500—7,500 亿千瓦时（占全社会用电近5%），绿氢电解槽初步规模化",
+      "scenarioAssumption": "AI算力基础设施资本开支超预期高增 + 重卡电动化与工业高温热泵加速替代高情景",
+      "sourceUrl": "#trends/CHN-forecast"
+    },
+    {
+      "institution": "全球能源互联网发展合作组织 / 中国双碳远景路线图共识",
+      "horizonYear": "2060年（碳中和）",
+      "targetRegion": "中国全国",
+      "demandForecast": "18.0—21.0 万亿千瓦时（含电制绿氢合成氨醇耗电约 2.5—3.5 万亿千瓦时）",
+      "wholeSocietyPeakLoad": "约 29—33 亿千瓦",
+      "dispatchPeakLoad": "未单列（高度柔性源网荷储与绿氢可中断负荷深度削峰）",
+      "electrificationRate": "终端直接电气化率 65%—70%+（计入电制氢燃料间接电气化超 78%）",
+      "capacityAndEmergingLoad": "电源总装机超 75—85 亿千瓦，风光核水加总发电占比 >90%，保留少量煤电/气电+CCUS与长时储能兜底极端气象年",
+      "scenarioAssumption": "2060年前实现碳中和法定远景目标情景（非化石能源占一次能源消费比重 >80%）",
+      "sourceUrl": "#views/compare"
+    },
+    {
+      "institution": "国际能源署 IEA《World Energy Outlook》既定政策情景（STEPS）",
+      "horizonYear": "2030年 / 2035年",
+      "targetRegion": "全球总计",
+      "demandForecast": "2030年全球总发电/用电约 37,800—38,650 TWh；2035年突破 43,500 TWh",
+      "wholeSocietyPeakLoad": "未单列全球同时最大负荷（各国时区与南北半球季节错峰）",
+      "dispatchPeakLoad": "未单列",
+      "electrificationRate": "全球终端电气化率由2025年21.3%升至2030年 25.5%、2035年 ~28.5%",
+      "capacityAndEmergingLoad": "2030年全球可再生装机约 10,000 GW；2030年全球数据中心用电约 945 TWh，电动汽车用电增逾3倍",
+      "scenarioAssumption": "STEPS 既定政策情景（仅计入各国已正式立法或出台具体预算细则的能源气候政策）",
+      "sourceUrl": "https://www.iea.org/topics/world-energy-outlook"
+    },
+    {
+      "institution": "国际能源署 IEA（APS 承诺情景）/ Ember & IRENA 高电气化转型情景",
+      "horizonYear": "2030年 / 2050年",
+      "targetRegion": "全球总计",
+      "demandForecast": "2030年全球电力需求达 39,500—40,400 TWh；2050年净零情景达 75,000—85,000 TWh",
+      "wholeSocietyPeakLoad": "未单列",
+      "dispatchPeakLoad": "未单列",
+      "electrificationRate": "2030年全球终端电气化率 27%—28%；2050年超 51%—53%",
+      "capacityAndEmergingLoad": "2030年全球可再生能源装机达 11,000+ GW（兑现COP28三倍可再生承诺），无碳电力占全球发电 60%+",
+      "scenarioAssumption": "APS 各国国家自主贡献承诺全部按期兑现 / 1.5℃ 温控路径情景",
+      "sourceUrl": "https://www.irena.org/World-Energy-Transitions-Outlook"
+    },
+    {
+      "institution": "北美电力可靠性公司 NERC《LTRA》& 美国 EIA《AEO》/ 咨询机构算力上调共识",
+      "horizonYear": "2030年 / 2034年",
+      "targetRegion": "美国（北美电网）",
+      "demandForecast": "2030年全美全口径用电升至 4,900—5,250 TWh（较2025年4,431 TWh净增 500—800 TWh）",
+      "wholeSocietyPeakLoad": "2034年北美夏季全口径峰值负荷净上调逾 +122 GW（全美夏峰迈向 920—960+ GW）",
+      "dispatchPeakLoad": "各RTO统调净内部峰值需求（Net Internal Demand）：PJM 突破 175—185 GW，ERCOT 迈向 110—130+ GW（视大型算力队列落地率）",
+      "electrificationRate": "2030年约 24.5%—25.2%（交通电动化节奏慢于中欧，算力占比跃升至全美用电 8%—11%+）",
+      "capacityAndEmergingLoad": "光伏+4h电池储能+新建联合循环/单循环气电与核电重启延寿（三哩岛/帕利塞兹等）共同补缺",
+      "scenarioAssumption": "超大规模云厂商AI智算集群持续扩建 +《芯片法案》制造业回流基准情景",
+      "sourceUrl": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx"
+    },
+    {
+      "institution": "欧盟委员会《REPowerEU》& ENTSO-E《TYNDP / ERAA》规划情景",
+      "horizonYear": "2030年 / 2040年",
+      "targetRegion": "欧盟 27 国",
+      "demandForecast": "2030年回升至 3,150—3,420 TWh（2025基数 2,718 TWh）；2040年达 4,100—4,600 TWh",
+      "wholeSocietyPeakLoad": "2030年欧盟冬季合成峰值负荷约 510—545 GW（含户用热泵严寒并发）",
+      "dispatchPeakLoad": "ENTSO-E 输电网统调峰值（扣除配网嵌入式屋顶光伏午间自用，冬季晚峰与全口径基本重合）",
+      "electrificationRate": "2030年升至 30.0%—31.5%（热泵采暖与乘用车电动化双驱动）",
+      "capacityAndEmergingLoad": "2030年无碳发电占比超 82%（风光装机突破1,000 GW，核电维持 ~95—100 GW），跨国互联 ≥15%",
+      "scenarioAssumption": "National Trends 各成员国法定国家能源与气候综合规划（NECPs）汇总情景",
+      "sourceUrl": "https://2024.entsos-tyndp-scenarios.eu/"
+    },
+    {
+      "institution": "日本经产省《第七次能源基本计划》& OCCTO 广域长期展望",
+      "horizonYear": "2030财年 / 2040财年",
+      "targetRegion": "日本全国（财年口径）",
+      "demandForecast": "2030财年总发电量约 1,030—1,060 TWh；2040财年升至 1,100—1,200 TWh",
+      "wholeSocietyPeakLoad": "约 165—175 GW（含屋顶光伏自发自用与企业自备电厂）",
+      "dispatchPeakLoad": "OCCTO 十大电力辖区统调送电端最大3日平均峰荷合计约 156—164 GW（预备率底线 ≥8%）",
+      "electrificationRate": "2030年约 34.5%（日本商业与住宅历史全电化底数较高）",
+      "capacityAndEmergingLoad": "2040财年可再生发电 40%—50%、核电 ~20%、火电（含氢氨/CCS）30%—40%；算力与晶圆厂拉动扭转十余年负增长",
+      "scenarioAssumption": "GX绿色转型半导体复苏与核电安全审查有序重启官方基准情景（4月—次年3月财年口径）",
+      "sourceUrl": "https://www.enecho.meti.go.jp/category/others/basic_plan/"
+    },
+    {
+      "institution": "印度中央电力局《国家电力规划 NEP & 第20次电力调查》",
+      "horizonYear": "2031—32财年",
+      "targetRegion": "印度全国（财年口径）",
+      "demandForecast": "2030—2032财年电网母线总需求达 2,474—2,750 TWh（较2025年 1,738 TWh 增长逾45%—58%）",
+      "wholeSocietyPeakLoad": "约 385—405 GW（计入工矿离网自备柴油/煤电与分布式屋顶光伏）",
+      "dispatchPeakLoad": "CEA 全国统调同时最高满足负荷规划基准 **366 GW**（夏季季风前晚峰热浪情景或冲击380 GW）",
+      "electrificationRate": "2030年升至约 20.5%—21.5%",
+      "capacityAndEmergingLoad": "2030非化石能源装机 **500 GW**（2032总装机900 GW，风光487 GW，储能74 GW），同步保留新建 ~80 GW 支撑煤电保晚峰",
+      "scenarioAssumption": "GDP 年均 6.5%—7.0% 工业化城镇化与居民空调快速普及官方规划情景（4月—次年3月财年口径）",
+      "sourceUrl": "https://cea.nic.in/nep-generation/?lang=en"
+    }
+  ]
+}

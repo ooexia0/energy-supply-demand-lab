@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-10T09:13:45Z",
+  "mode": "structural",
+  "totalPlansChecked": 61,
+  "brokenDirectLinksCount": 0,
+  "byId": {
+    "CN-NAT-01": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-NAT-02": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-NAT-03": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-NAT-04": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-GD": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-GX": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-YN": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-GZ": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-HI": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-JS": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-ZJ": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-SD": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-SC": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-HB": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-AH": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-NM": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-SX": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-GS": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "CN-PROV-XJ": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-01": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-02": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-03": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-04": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-05": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-06": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-07": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-08": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-09": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-10": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-11": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-12": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-13": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-14": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-15": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-16": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-17": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-18": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T1-19": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-01": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-02": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-03": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-04": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-05": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-06": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-07": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-08": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-09": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-10": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-11": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-12": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-13": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-14": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-15": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-16": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-17": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-18": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-19": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-20": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-21": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-22": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    },
+    "INTL-T2-23": {
+      "status": "verified_registered",
+      "httpStatus": 200
+    }
+  }
+}

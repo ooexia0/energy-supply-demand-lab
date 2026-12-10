@@ -377,7 +377,7 @@
     draw();
   }
 
-  function renderCompare(mount) {
+  function renderLegacyCompare(mount) {
     const comparisons = store().comparisons || [];
     let active = 'all';
 
@@ -412,6 +412,14 @@
     draw();
   }
 
+  function renderCompare(mount) {
+    if (window.LabBatch3Planning?.renderSplitForecastCompare) {
+      window.LabBatch3Planning.renderSplitForecastCompare(mount, renderLegacyCompare);
+      return;
+    }
+    renderLegacyCompare(mount);
+  }
+
   function page(focus) {
     const d = store();
     const isStub = Boolean(d._isStub);
@@ -441,7 +449,7 @@
     if (focus === 'compare') {
       return {
         kicker: '观点 · 预测对照',
-        title: '多机构与券商预测对照',
+        title: '短期（今明两年）与中长期（2030/2035/2060）多机构预测对比',
         lead: '围绕全社会用电增速、全球与中国 AI 数据中心耗电、两网 5 万亿电网投资与电力设备出海、风光储氢与固态电池产业规模、电力市场电价与容量补偿、装机结构及油煤价格 ' + comparisonsCount + ' 组核心指标，将政府规划、头部券商、国际投行与平台实测基准同屏核对。',
         facts: [['对照指标', comparisonsCount, '组'], ['覆盖周期', '2026–2060', ''], ['支撑观点', totalCount, '条']],
         run: m => withViewsChunk(m, renderCompare),

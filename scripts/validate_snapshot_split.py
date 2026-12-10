@@ -429,7 +429,7 @@ async function flushAsync() {
     '#atlas', '#atlas/south',
     '#load', '#load/dc', '#load/hvac',
     '#series',
-    '#policy', '#policy/vpp-357',
+    '#policy', '#policy/vpp-357', '#policy/cn-plans', '#policy/intl-plans', '#policy/plan-compare',
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
     '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
     '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs',
