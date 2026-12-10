@@ -327,6 +327,39 @@
           });
         }
       } catch {}
+      try {
+        const mc = await (await fetch('./data/knowledge/mechanism-cards.json')).json();
+        for (const c of mc.cards || []) {
+          const docs = (c.basisDocuments || []).map(d => d.docCode).join(' · ');
+          rows.push({
+            kind:'知识专栏·核心机制',
+            name:c.title,
+            region:docs || '国家制度与市场规则',
+            freq:'人工主笔核准 · '+c.lastManualVerifiedDate,
+            value:c.id,
+            period:c.effectiveAndCutoffDate.slice(0, 26)+'…',
+            source:(c.basisDocuments?.[0]?.title) || '国家发改委/国家能源局',
+            href:'#knowledge/mechanisms-'+encodeURIComponent(c.id),
+            extra:['机制 规则 制度', docs, c.coreMechanism, c.keyParametersAndBoundaries, ...(c.watchKeywords || [])].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const et = await (await fetch('./data/knowledge/empirical-tables.json')).json();
+        for (const tbl of et.tables || []) {
+          rows.push({
+            kind:'知识专栏·经验速查表',
+            name:tbl.title,
+            region:'全国与重点分省实证',
+            freq:tbl.rows.length+' 行逐格溯源速查表',
+            value:tbl.id,
+            period:'一手溯源 + 无出处标待核',
+            source:'本平台知识专栏经验速查表',
+            href:'#knowledge/tables-'+encodeURIComponent(tbl.id),
+            extra:['经验表 速查表 降温负荷 采暖负荷 1℃弹性 煤气传导 春节负荷', tbl.provenanceRule].join(' '),
+          });
+        }
+      } catch {}
       for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
       index = rows;
       return rows;

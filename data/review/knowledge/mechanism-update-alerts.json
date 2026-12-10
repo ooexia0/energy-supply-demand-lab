@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "scannedAt": "2026-12-10T08:46:32Z",
+  "lookbackCutoffDate": "2026-09-11",
+  "mechanismFileSha256Unchanged": true,
+  "totalCardsScanned": 15,
+  "cardsWithReviewReminders": 9,
+  "alerts": [
+    {
+      "cardId": "MECH-02",
+      "cardTitle": "电煤中长期合同“基准价+浮动价”与现货双轨机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "security-contract-50",
+          "policyDate": "2026-10-23",
+          "policyTitle": "能源保供中长期合同管理办法（试行）",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202610/t20261023_1408364.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "基准价+浮动价"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-03",
+      "cardTitle": "全国统一电力市场“1+N”基础规则架构与多层次协同机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "vpp-814",
+          "policyDate": "2026-12-01",
+          "policyTitle": "虚拟电厂参与电力市场交易工作指引",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "统一电力市场"
+          ],
+          "matchedDocCodes": []
+        },
+        {
+          "policyId": "southern-market-715",
+          "policyDate": "2026-10-28",
+          "policyTitle": "关于同意南方区域电力市场转入正式运行的复函",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "统一电力市场"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-05",
+      "cardTitle": "南方区域电力市场正式运行与西电东送中长期协议衔接机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "southern-market-715",
+          "policyDate": "2026-10-28",
+          "policyTitle": "关于同意南方区域电力市场转入正式运行的复函",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "南方区域电力市场",
+            "西电东送",
+            "广州电力交易中心",
+            "区域现货"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-06",
+      "cardTitle": "136号文新能源全面入市与可持续发展“机制电价”场外差价结算机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "storage-1565",
+          "policyDate": "2026-11-13",
+          "policyTitle": "“十五五”新型储能实施方案",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "136号"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-08",
+      "cardTitle": "工商业电网代理购电与分时峰谷尖峰电价传导机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "vpp-814",
+          "policyDate": "2026-12-01",
+          "policyTitle": "虚拟电厂参与电力市场交易工作指引",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "分时电价"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-09",
+      "cardTitle": "高耗能行业差别电价与电解铝/钢铁/水泥分档阶梯电价机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "auto-1dcdebd9560a80b3",
+          "policyDate": "2026-10-10",
+          "policyTitle": "碳排放权交易管理暂行条例",
+          "policyUrl": "https://www.mee.gov.cn/zcwj/gwywj/202610/t20261010_1175967.shtml",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "电解铝"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-11",
+      "cardTitle": "西南水电丰枯峰谷分时电价与高水电系统水火风光市场化衔接机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "hydro-wind-solar-92",
+          "policyDate": "2026-11-18",
+          "policyTitle": "关于加快推动流域水风光一体化发展的指导意见",
+          "policyUrl": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "枯水期",
+            "水风光一体化"
+          ],
+          "matchedDocCodes": []
+        },
+        {
+          "policyId": "southern-market-715",
+          "policyDate": "2026-10-28",
+          "policyTitle": "关于同意南方区域电力市场转入正式运行的复函",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202610/t20261028_1408423.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "枯水期"
+          ],
+          "matchedDocCodes": []
+        },
+        {
+          "policyId": "auto-2891c49b05ab7df5",
+          "policyDate": "2026-09-28",
+          "policyTitle": "《水电站大坝运行安全监督管理规定》 2026第47号令",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202609/t20260928_1407859.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "枯水期"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-14",
+      "cardTitle": "可再生能源电力消纳责任权重与重点高载能/算力行业刚性绿电消费比例机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "vpp-814",
+          "policyDate": "2026-12-01",
+          "policyTitle": "虚拟电厂参与电力市场交易工作指引",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "绿电直连"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-15",
+      "cardTitle": "北方采暖期热电联产“以热定电”运行刚性与热电解耦灵活性调峰补偿机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "auto-eda807363c272124",
+          "policyDate": "2026-10-23",
+          "policyTitle": "国家能源局关于推动煤电与新能源融合发展的实施意见",
+          "policyUrl": "https://www.nea.gov.cn/20261021/fbd5cb3be4584be88f63046ffb0155fc/c.html",
+          "isNewerThanCardVerification": false,
+          "matchedKeywords": [
+            "热电联产",
+            "深度调峰"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    }
+  ]
+}

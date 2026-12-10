@@ -538,3 +538,50 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
 .b1-ext-btn { color: #0b695d; text-decoration: none; }
 .b1-in-btn { color: #215482; text-decoration: none; }
 .b1-ext-btn:hover, .b1-in-btn:hover { text-decoration: underline; }
+
+/* ==========================================================================
+ * 8. Batch-2 Mechanism Cards & Primary-Provenance Empirical Lookup Tables
+ * ========================================================================== */
+.b2-gov-banner {
+  padding: 0.85rem 1.05rem; background: #f2f8f5; border: 1px solid #c6dfd5;
+  border-left: 4px solid #0d5c52; border-radius: 9px; font-size: 0.85rem;
+  line-height: 1.62; color: #173d35;
+}
+.b2-mech-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.b2-verify-stamp {
+  font-size: 0.76rem; font-weight: 700; color: #0b6357; background: #e6f4ef;
+  padding: 0.16rem 0.55rem; border-radius: 5px;
+}
+.b2-meta-box {
+  display: flex; flex-direction: column; gap: 0.45rem;
+  padding: 0.78rem 0.95rem; margin-bottom: 0.9rem;
+  background: #f8fbfa; border: 1px solid #d7e5df; border-radius: 8px;
+  font-size: 0.84rem; line-height: 1.58; color: #1c3b34;
+}
+.b2-meta-row ul { margin: 0.22rem 0 0; padding-left: 1.15rem; }
+.b2-meta-row li { margin: 0.14rem 0; }
+.b2-meta-row a { color: #0a6559; font-weight: 650; text-decoration: none; }
+.b2-meta-row a:hover { text-decoration: underline; }
+.b2-doccode { color: #546e66; font-size: 0.8rem; }
+.b2-meta-row.is-resp { padding-top: 0.38rem; border-top: 1px dashed #d3e2dc; font-size: 0.8rem; color: #46645c; }
+
+.b2-tbl-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.8rem; }
+.b2-tbl-controls .b1-search { flex: 1; min-width: 260px; }
+.b2-tbl-header { margin-bottom: 0.75rem; }
+.b2-tbl-header h2 { margin: 0 0 0.25rem; font-size: 1.12rem; color: #10302a; }
+.b2-tbl-header p { margin: 0; font-size: 0.83rem; color: #4c6860; }
+
+.b2-emp-table th[scope="row"] { font-weight: 700; color: #10322b; min-width: 120px; background: #fbfdfc; }
+.b2-vcell-val { font-weight: 600; color: #122f29; margin-bottom: 0.22rem; }
+.b2-vcell-src { font-size: 0.76rem; }
+.b2-src-link { color: #0b695d; text-decoration: underline; text-underline-offset: 2px; }
+.b2-pending-pill {
+  display: inline-block; padding: 0.12rem 0.5rem; border-radius: 4px;
+  background: #f1f4f3; border: 1px solid #d3ddd9; color: #5f746d;
+  font-size: 0.77rem; font-weight: 700;
+}
+.b2-roadmap-note {
+  padding: 0.85rem 1rem; background: #f8fbf9; border: 1px dashed #c8dad3;
+  border-radius: 9px; font-size: 0.83rem; line-height: 1.62; color: #44625a;
+}
+.b2-roadmap-note a { color: #0b695d; font-weight: 650; }

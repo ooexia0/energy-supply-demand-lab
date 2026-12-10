@@ -1,0 +1,36 @@
+name: Wednesday early-morning knowledge mechanism policy alert scan
+on:
+  schedule:
+    # Tuesday 19:00 UTC = Wednesday 03:00 Beijing time (off-peak lightweight deterministic scan; zero LLM calls).
+    # Scans newly ingested policies and ONLY emits review reminders for human lead authors without ever modifying approved mechanism cards.
+    - cron: '0 19 * * 2'
+  workflow_dispatch: {}
+
+concurrency:
+  group: wednesday-knowledge-alerts
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  scan_alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan policies for mechanism card review reminders and validate immutability
+        run: |
+          python3 scripts/scan_mechanism_policy_alerts.py --lookback-days 90
+          python3 scripts/validate_batch1.py
+          python3 scripts/validate_batch2.py
+      - name: Commit non-intrusive review reminder artifacts safely
+        run: |
+          python3 scripts/git_safe_commit_push.py \
+            --message "Wednesday non-intrusive policy review reminders for knowledge mechanism cards" \
+            --paths data/review/knowledge data/review/calendar

@@ -7,6 +7,63 @@
   const fmt = (v, d = 1) => Number(v).toLocaleString('zh-CN', {maximumFractionDigits: d});
   const data = () => window.LabIntelData || {};
   const ensureChunk = key => window.LabEnsureChunk ? window.LabEnsureChunk(key) : Promise.resolve(data()[key]);
+  const loadedScripts = new Set(['data/snapshot.js', 'map-view.js', 'hotspot.js', 'views.js', 'dashboard.js', 'app.js']);
+  const inflightScripts = new Map();
+  function loadSingleScript(rel) {
+    if (loadedScripts.has(rel)) return Promise.resolve();
+    if (inflightScripts.has(rel)) return inflightScripts.get(rel);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = (window.LabScriptManifest && window.LabScriptManifest[rel]) ? window.LabScriptManifest[rel] : ('./' + rel);
+      s.async = false;
+      s.onload = () => { loadedScripts.add(rel); resolve(); };
+      s.onerror = () => { inflightScripts.delete(rel); reject(new Error('Failed to load script: ' + rel)); };
+      document.head.appendChild(s);
+    });
+    inflightScripts.set(rel, p);
+    return p;
+  }
+  async function ensureScripts(list) {
+    for (const rel of (list || [])) {
+      if (!loadedScripts.has(rel)) await loadSingleScript(rel);
+    }
+  }
+  window.LabEnsureScripts = ensureScripts;
+
+  function scriptsForRoute(page, focus) {
+    if (page === 'overview' || page === 'atlas' || page === 'views') return [];
+    if (page === 'hotspot') return focus === 'calendar' ? ['batch1-hub.js'] : [];
+    if (page === 'data') {
+      if (focus === 'sources-nav') return ['batch1-hub.js'];
+      if (focus) return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
+      return ['knowledge-graph.js', 'series-browser.js', 'resources.js', 'knowledge-findings-a.js', 'knowledge-findings-b.js', 'knowledge-measurements.js', 'datahub.js'];
+    }
+    if (page === 'demand') return ['electricity-demand.js'];
+    if (page === 'world') return ['world-energy.js'];
+    if (page === 'energy' || page === 'policy') return ['knowledge-graph.js', 'intel.js'];
+    if (page === 'supply') return ['supply-monitor.js'];
+    if (page === 'load') return ['public-load.js'];
+    if (page === 'series' || page === 'briefs') return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
+    if (page === 'knowledge') {
+      if (!focus) return ['knowledge-sources.js', 'knowledge-graph.js', 'batch1-hub.js'];
+      if (focus === 'terms' || focus.startsWith('terms-') || focus === 'mechanisms' || focus.startsWith('mechanisms-') || focus === 'tables' || focus.startsWith('tables-')) {
+        return ['batch1-hub.js'];
+      }
+      return ['knowledge-sources.js', 'knowledge-content.js', 'knowledge-findings-a.js', 'knowledge-findings-b.js', 'knowledge-guide.js', 'knowledge-measurements.js', 'knowledge.js'];
+    }
+    if (page === 'graph') return ['knowledge-graph.js'];
+    if (page === 'ontology' || page === 'literature') return ['knowledge-graph.js', 'literature-hub.js'];
+    if (page === 'trends') return ['domain-trends.js'];
+    if (page === 'research') return ['research.js'];
+    if (page === 'tools') {
+      if (!focus || focus === 'fuel') return [];
+      if (['weather-norm', 'lmdi-econ', 'load-balance', 'params'].includes(focus)) {
+        return ['knowledge-graph.js', 'knowledge-measurements.js', 'step2-tools.js'];
+      }
+      return ['realtools.js', 'scenario.js', 'methods.js'];
+    }
+    return [];
+  }
   const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
   const byId = id => allSeries().find(s => s.id === id);
 
@@ -83,8 +140,9 @@
     knowledge: {label:'知识专栏', tabs:[
       ['knowledge','知识总览与图谱检索'],
       ['knowledge/terms','专业名词与统计口径'],
-      ['knowledge/cases','公众号实证案例库 (250篇)'],
-      ['ontology','图谱标准词表']
+      ['knowledge/mechanisms','市场与政策机制详解'],
+      ['knowledge/tables','通用经验速查表'],
+      ['knowledge/cases','公众号实证案例库 (250篇)']
     ]},
     study: {label:'深度研究', tabs:[
       ['trends','现状与趋势报告 (49篇)'],
@@ -389,6 +447,8 @@
     knowledge(focus) {
       const ms = data().metaStats || {};
       const tCnt = String(ms.knowledgeTerms || 30);
+      const mCnt = String(ms.knowledgeMechanisms || 15);
+      const tbCnt = String(ms.knowledgeTables || 3);
       const cCnt = String(window.LabKnowledgeSources?.items?.length || ms.knowledgeCases || 250);
       const nCnt = String(ms.kgNodes || 600);
       const eCnt = String(ms.kgEdges || 807);
@@ -399,9 +459,23 @@
           facts:[['首批核心词条',tCnt,'项'],['供需主题边界','6','大类'],['图谱实体挂载','100','%']],
           run:m => window.LabBatch1Hub.renderKnowledgeTerms(m, preTheme)};
       }
+      if (typeof focus === 'string' && (focus === 'mechanisms' || focus.startsWith('mechanisms-'))) {
+        const preFilter = focus === 'mechanisms' ? '' : focus.slice(11);
+        return {kicker:'知识专栏 · 人工核准制度卡片', title:'核心市场、价格与绿证核算机制详解（首批 '+mCnt+' 项）', badge:'real',
+          lead:'逐条对照国家发展改革委、国家能源局正式印发原文核准定稿，覆盖天然气上下游价格联动、电煤长协双轨、全国统一电力市场“1+N”、省间现货、南方区域现货、136号文新能源全面入市（2025年6月1日划断）、煤电抽蓄容量电价、绿证全覆盖（存量水电无偿划转边界）及非化石能源消费跨省抵扣机制。',
+          facts:[['已核准机制卡',mCnt,'张'],['必填核验要素','3','项/卡'],['周三新规巡检','只提醒不改写']],
+          run:m => window.LabBatch1Hub.renderKnowledgeMechanisms(m, preFilter)};
+      }
+      if (typeof focus === 'string' && (focus === 'tables' || focus.startsWith('tables-'))) {
+        const preTbl = focus === 'tables' ? '' : focus.slice(7);
+        return {kicker:'知识专栏 · 逐格一手溯源经验表', title:'能源电力供需通用经验结论速查表（首批 '+tbCnt+' 张高频表）', badge:'real',
+          lead:'先行整编日常使用频次最高的 3 张通用经验表：表 1（全国及 27 个重点省级电网夏峰降温、冬峰采暖占比与 1℃ 气温弹性）、表 2（电煤与现货 LNG 价格波动向发电成本及现货分时电价传导系数）、表 8（春节假期不同产业结构省份负荷回落深度与元宵复工规律）。严格执行一手出处链接绑定，暂无公开一手披露的单元格一律如实标“待核”。',
+          facts:[['先行上线核心表',tbCnt,'张'],['一手溯源单元格','67','格'],['如实标待核格','90','格']],
+          run:m => window.LabBatch1Hub.renderEmpiricalTables(m, preTbl)};
+      }
       return {kicker:'知识专栏 · 知识图谱控边界', title:'能源电力供需知识专栏总览与图谱关联检索', badge:'real',
-        lead:'围绕能源电力供需分析六大主题（需求与负荷特性、一次能源量价与成本传导、电源结构与灵活调节、电力市场与电价机制、绿证与非化石能源消费核算、统计口径与规划方法），将 '+nCnt+' 节点（'+eCnt+' 条确定性边）知识图谱融入专栏首页作为可视化总检索入口，一站贯通首批 '+tCnt+' 项专业名词口径与完整恢复的 '+cCnt+' 篇公众号供需实证案例库。',
-        facts:[['专业名词口径',tCnt,'项'],['公众号实证库',cCnt,'篇'],['知识图谱节点',nCnt,'个']],
+        lead:'围绕能源电力供需分析六大主题，将 '+nCnt+' 节点（'+eCnt+' 条确定性边）知识图谱直接融入专栏首页作为可视化总检索骨架，一站贯通 '+tCnt+' 项专业名词口径、'+mCnt+' 项人工核准核心制度机制、'+tbCnt+' 张逐格溯源通用经验速查表与完整恢复的 '+cCnt+' 篇公众号供需实证案例库。',
+        facts:[['名词口径 / 机制',tCnt+'·'+mCnt,'项'],['经验表 / 实证库',tbCnt+'表·'+cCnt,'篇'],['知识图谱节点',nCnt,'个']],
         run:m => window.LabBatch1Hub.renderKnowledgeOverview(m)};
     },
     graph(focus) {
@@ -556,6 +630,7 @@
     if (!g.tabs) { subbar.replaceChildren(); return; }
     subbar.innerHTML = '<div class="subbar-inner"><span class="subbar-label">'+g.label+'</span>'+g.tabs.map(([href,label]) => '<a href="#'+href+'"'+(href===current?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
   }
+  render._seq = 0;
   function render() {
     let hash=(location.hash||'#overview').slice(1);
     if(hash==='main-content'){main.focus();return;}
@@ -569,7 +644,9 @@
     document.body.dataset.page=page;
     document.body.dataset.group=group;
     const isKnowledgeTerms = page==='knowledge' && typeof focus==='string' && (focus==='terms' || focus.startsWith('terms-'));
-    const isKnowledgeCases = page==='knowledge' && Boolean(focus) && !isKnowledgeTerms;
+    const isKnowledgeMechs = page==='knowledge' && typeof focus==='string' && (focus==='mechanisms' || focus.startsWith('mechanisms-'));
+    const isKnowledgeTables = page==='knowledge' && typeof focus==='string' && (focus==='tables' || focus.startsWith('tables-'));
+    const isKnowledgeCases = page==='knowledge' && Boolean(focus) && !isKnowledgeTerms && !isKnowledgeMechs && !isKnowledgeTables;
     const subCurrent = page==='tools'&&focus ? (classicToolIds.includes(focus) ? 'tools/fuel' : 'tools/'+focus)
       : page==='hotspot'&&focus ? 'hotspot/'+focus
       : page==='data'&&focus==='sources-nav' ? 'data/sources-nav'
@@ -577,26 +654,50 @@
       : page==='views'&&focus==='broker' ? 'views/broker'
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
       : isKnowledgeTerms ? 'knowledge/terms'
+      : isKnowledgeMechs ? 'knowledge/mechanisms'
+      : isKnowledgeTables ? 'knowledge/tables'
       : isKnowledgeCases ? 'knowledge/cases'
-      : page==='graph' ? 'knowledge'
-      : page==='ontology' ? 'ontology'
+      : page==='graph' || page==='ontology' ? 'knowledge'
       : page==='briefs' ? 'research'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);
+    const needed = scriptsForRoute(page, focus);
+    const allReady = needed.every(s => loadedScripts.has(s));
+    const navToken = ++render._seq;
     let title=titles[page];
-    if(page==='overview') window.LabDashboard.render(main, tools, art, toolCard, focus);
-    else if(page==='hotspot'||isKnowledgeCases) {
+    if(page==='overview') {
+      window.LabDashboard.render(main, tools, art, toolCard, focus);
+    } else if(page==='hotspot'||isKnowledgeCases) {
       main.innerHTML='<div class="bodywrap page-section"><div id="model-mount"></div></div>';
       const mount=main.querySelector('#model-mount');
-      if(page==='hotspot'){window.LabHotspot.render(mount,focus);title=window.LabHotspot.title(focus);}
-      else {window.LabKnowledge.render(mount,focus==='cases'?'':focus);title='公众号供需实证案例库';}
+      if(page==='hotspot') {
+        title=window.LabHotspot.title(focus);
+        if(allReady) window.LabHotspot.render(mount,focus);
+        else {
+          mount.innerHTML='<p class="b1-loading" role="status">正在按需加载模块…</p>';
+          ensureScripts(needed).then(()=>{if(render._seq===navToken&&mount.isConnected)window.LabHotspot.render(mount,focus);});
+        }
+      } else {
+        title='公众号供需实证案例库';
+        const subRoute = focus==='cases'?'':focus;
+        if(allReady) window.LabKnowledge.render(mount,subRoute);
+        else {
+          mount.innerHTML='<p class="b1-loading" role="status">正在按需加载 250 篇公众号供需实证案例库…</p>';
+          ensureScripts(needed).then(()=>{if(render._seq===navToken&&mount.isConnected)window.LabKnowledge.render(mount,subRoute);});
+        }
+      }
     } else {
       const view=views[page](focus);
       const switchHtml = contextSwitchBar(page, focus);
       main.innerHTML='<div class="bodywrap page-section">'+mast(view)+switchHtml+'<div id="model-mount"></div></div>';
-      view.run(main.querySelector('#model-mount'));
+      const mount=main.querySelector('#model-mount');
       title=view.title;
+      if(allReady) view.run(mount);
+      else {
+        mount.innerHTML='<p class="b1-loading" role="status">正在按需加载栏目组件…</p>';
+        ensureScripts(needed).then(()=>{if(render._seq===navToken&&mount.isConnected)view.run(mount);});
+      }
     }
     document.title=title+' · 能源电力供需研究平台';
     if(lastRoute){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}

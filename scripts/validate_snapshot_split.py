@@ -67,8 +67,19 @@ const vm = require('vm');
 const ROOT = process.cwd();
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const scriptMatches = [...html.matchAll(/<script\s+defer\s+src="\.\/([^"?]+)"/g)].map(m => m[1]);
-if (scriptMatches.length < 25) {
-  throw new Error('Unexpected script count in index.html: ' + scriptMatches.length);
+if (scriptMatches.length > 7 || scriptMatches.length < 5) {
+  throw new Error('Expected 5..7 first-screen scripts after Batch 0d lazy-loading, got: ' + scriptMatches.length);
+}
+const firstScreenAppBytes = scriptMatches
+  .filter(s => s !== 'data/snapshot.js')
+  .reduce((sum, s) => sum + fs.statSync(path.join(ROOT, s)).size, 0);
+if (firstScreenAppBytes >= 250 * 1024) {
+  throw new Error('First-screen app JS exceeded 250 KB budget: ' + (firstScreenAppBytes / 1024).toFixed(1) + ' KB');
+}
+const origWmBytes = fs.statSync(path.join(ROOT, 'assets/lab-wordmark.png')).size;
+const smWmBytes = fs.statSync(path.join(ROOT, 'assets/lab-wordmark-sm.png')).size;
+if (origWmBytes !== 469780 || smWmBytes >= 30 * 1024) {
+  throw new Error('Wordmark check failed: orig=' + origWmBytes + ' sm=' + smWmBytes);
 }
 
 // Lightweight DOM & Fetch harness capable of running every vanilla JS module in index.html
@@ -210,7 +221,36 @@ const tourbarEl = new MiniElement('div', 'tourbar');
 const subbarEl = new MiniElement('nav', 'subbar');
 const tourStartEl = new MiniElement('button', 'tour-start');
 const skipEl = new MiniElement('a');
+const lazyScriptsLoaded = [];
+let lazyLoadAllowed = false;
 const headEl = new MiniElement('head');
+const origHeadAppend = headEl.appendChild.bind(headEl);
+headEl.appendChild = function(el) {
+  origHeadAppend(el);
+  if (el && el.tagName === 'SCRIPT' && el.src) {
+    const cleanSrc = String(el.src).split('?')[0].replace(/^\.\//, '');
+    if (!lazyLoadAllowed) {
+      throw new Error('FORBIDDEN first-screen lazy script load on #overview: ' + cleanSrc);
+    }
+    lazyScriptsLoaded.push(cleanSrc);
+    const diskFile = path.join(ROOT, cleanSrc);
+    if (!fs.existsSync(diskFile)) {
+      if (typeof el.onerror === 'function') setImmediate(() => el.onerror(new Error('404 ' + cleanSrc)));
+      return el;
+    }
+    const jsCode = fs.readFileSync(diskFile, 'utf8');
+    setImmediate(() => {
+      try {
+        vm.runInContext(jsCode, ctx, {filename: cleanSrc});
+        if (typeof el.onload === 'function') el.onload();
+      } catch (err) {
+        if (typeof el.onerror === 'function') el.onerror(err);
+        else throw err;
+      }
+    });
+  }
+  return el;
+};
 const bodyEl = new MiniElement('body');
 bodyEl.append(mainEl, tourbarEl, subbarEl, tourStartEl, skipEl);
 
@@ -375,7 +415,9 @@ async function flushAsync() {
   });
 
   // 3. Now allow on-demand chunk fetching and exercise ALL 52 primary & secondary routes!
+  if (lazyScriptsLoaded.length !== 0) { throw new Error('#overview triggered lazy scripts: ' + lazyScriptsLoaded.join(',')); }
   chunkFetchAllowed = true;
+  lazyLoadAllowed = true;
   const routes = [
     '#overview', '#overview/south',
     '#hotspot', '#hotspot/aidc-power-2026', '#hotspot/hormuz-2026', '#hotspot/daily', '#hotspot/calendar',
@@ -390,7 +432,7 @@ async function flushAsync() {
     '#policy', '#policy/vpp-357',
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
     '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
-    '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs',
+    '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs',
     '#tools', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/load-balance', '#tools/params',
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];
@@ -436,7 +478,7 @@ async function flushAsync() {
     }
   }
 
-  console.log('NODE_REGRESSION_OK routes=' + routes.length + ' chunksLoaded=' + [...new Set(chunkRequests)].join(','));
+  console.log('NODE_REGRESSION_OK routes=' + routes.length + ' firstScreenAppKB=' + (firstScreenAppBytes / 1024).toFixed(1) + ' wordmarkSmKB=' + (smWmBytes / 1024).toFixed(1) + ' lazyScripts=' + [...new Set(lazyScriptsLoaded)].length + ' chunksLoaded=' + [...new Set(chunkRequests)].join(','));
 })().catch(err => {
   console.error(err);
   process.exit(1);

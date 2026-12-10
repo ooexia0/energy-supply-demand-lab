@@ -52,3 +52,5 @@ python3 scripts/validate_knowledge_graph.py
 python3 scripts/validate_domain_trends.py
 python3 scripts/validate_snapshot_split.py
 ```
+
+- **周三凌晨知识机制卡新规巡检（`wednesday-knowledge-check.yml`，北京时间周三 03:00）**：运行 `scripts/scan_mechanism_policy_alerts.py` 与 `scripts/validate_batch2.py`，对 `data/knowledge/mechanism-cards.json` 执行前后 SHA-256 只读不可变校验，新规关联提醒仅输出至 `data/review/knowledge/`；通用经验速查表（`data/knowledge/empirical-tables.json`）严格执行逐格一手出处链接绑定，无一手出处的单元格必须如实标注“待核”。

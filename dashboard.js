@@ -93,7 +93,7 @@
         '<span class="gov-arch-step">03 · 深度研判与知识体系</span>' +
         '<h3>知识专栏 · 7×7 专报 · 政策 · 观点</h3>' +
         '<p>49 篇六维趋势专论（多轮思考合成）、<strong>' + polRev + '/' + polTotal + '</strong> 份政策五维研判、<strong>' + vwTotal + '</strong> 条原始观点与 ' + kgNodes + ' 词条图谱（' + kgConnected + ' 已连边 / ' + kgEdges + ' 条边）。</p>' +
-        '<div class="gov-arch-links"><a href="#knowledge">知识专栏与图谱 ↗</a><a href="#knowledge/terms">30项专业口径 ↗</a><a href="#trends">49篇趋势报告 ↗</a><a href="#policy">政策库 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#knowledge">知识与图谱 ↗</a><a href="#knowledge/mechanisms">15项核心机制 ↗</a><a href="#knowledge/tables">3张经验速查表 ↗</a><a href="#trends">49篇专报 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">04 · 定量模型与回测验证</span>' +
@@ -184,7 +184,7 @@
     return '<section class="db-topic" id="home-hotspot">'+renderTopicBody(topics[0],topics,0)+'</section>';
   }
   function researchPick() {
-    const count=window.LabKnowledgeSources?.items?.length||0;
+    const count=window.LabKnowledgeSources?.items?.length||window.LabIntelData?.metaStats?.knowledgeCases||250;
     return '<section class="db-pick"><div class="db-pick-kicker">实证研究专题 · 广东与云南</div><h3>汛末来水转枯，粤滇日前价差由正转负</h3>'+
       '<div class="db-pick-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南的日前均价差，元/兆瓦时。同期广东受电同比少 7.8 吉瓦，云南外送转弱。</p>'+
       '<div class="db-pick-links"><a href="#knowledge/case-2247497265-1">查看受电、来水与负荷 →</a><a href="#knowledge/cases">全部 10 个专题'+(count?'（'+count+' 篇实证案例）':'')+' →</a></div></section>';

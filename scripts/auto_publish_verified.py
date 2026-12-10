@@ -79,7 +79,8 @@ def _host_matches(host: str, domain_set: set[str]) -> bool:
 def is_secondary_repost_source(url: str, publisher: str = "") -> bool:
     info = urlsplit(str(url or "").strip())
     host = (info.hostname or "").lower()
-    if _host_matches(host, AGGREGATORS) or _host_matches(host, SECONDARY_REPOST_PORTALS):
+    # mp.weixin.qq.com hosts first-party WeChat Official Account articles (e.g. TerraQuanta / Power Exchanges), distinct from Tencent News (news.qq.com / new.qq.com)
+    if host != "mp.weixin.qq.com" and (_host_matches(host, AGGREGATORS) or _host_matches(host, SECONDARY_REPOST_PORTALS)):
         return True
     pub_clean = str(publisher or "").strip()
     if pub_clean and SECONDARY_PORTAL_NAME_RE.match(pub_clean):

@@ -445,6 +445,8 @@ def build():
         "viewsTotal": len(views.get("views", [])),
         "trendsCards": len(tr_obj.get("cards", [])),
         "knowledgeTerms": len(json.loads((DATA / "knowledge" / "core-terms.json").read_text(encoding="utf-8")).get("terms", [])) if (DATA / "knowledge" / "core-terms.json").is_file() else 30,
+        "knowledgeMechanisms": len(json.loads((DATA / "knowledge" / "mechanism-cards.json").read_text(encoding="utf-8")).get("cards", [])) if (DATA / "knowledge" / "mechanism-cards.json").is_file() else 15,
+        "knowledgeTables": len(json.loads((DATA / "knowledge" / "empirical-tables.json").read_text(encoding="utf-8")).get("tables", [])) if (DATA / "knowledge" / "empirical-tables.json").is_file() else 3,
         "knowledgeCases": 250,
         "releaseCalendarItems": len(json.loads((DATA / "calendar" / "release-calendar.json").read_text(encoding="utf-8")).get("items", [])) if (DATA / "calendar" / "release-calendar.json").is_file() else 35,
         "releaseCalendarPending": sum(1 for x in (json.loads((DATA / "calendar" / "release-calendar.json").read_text(encoding="utf-8")).get("items", []) if (DATA / "calendar" / "release-calendar.json").is_file() else []) if x.get("windowStatus") in {"in_window_pending", "overdue_pending"}),

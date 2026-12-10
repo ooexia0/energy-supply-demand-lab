@@ -1,4 +1,4 @@
-"""Give each deployed browser asset a name tied to its contents."""
+"""Give each deployed browser asset (both first-screen and route-lazy-loaded) a name tied to its contents."""
 import hashlib
 import json
 import re
@@ -11,17 +11,23 @@ SITE = ROOT / "_site"
 ASSET = re.compile(r'((?:href|src)="\./)([^"?]+\.(?:css|js))"')
 
 
-def install_asset(match):
-    relative = Path(match[2])
+def stage_hashed_file(relative: Path) -> str:
     content = (ROOT / relative).read_bytes()
     digest = hashlib.sha256(content).hexdigest()[:12]
     versioned = relative.with_name(f"{relative.stem}.{digest}{relative.suffix}")
     dest = SITE / versioned
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(content)
-    # Keep the original public URL available for direct links and offline inspection.
+    # Also preserve unversioned path for direct inspection and fallback
+    (SITE / relative).parent.mkdir(parents=True, exist_ok=True)
     (SITE / relative).write_bytes(content)
-    return match[1] + versioned.as_posix() + '"'
+    return "./" + versioned.as_posix()
+
+
+def install_asset(match):
+    relative = Path(match[2])
+    hashed_url = stage_hashed_file(relative)
+    return match[1] + hashed_url[2:] + '"'
 
 
 if __name__ == "__main__":
@@ -43,13 +49,23 @@ if __name__ == "__main__":
     policy_site = SITE / "data" / "policy-text"
     copytree(text_dir, policy_site, dirs_exist_ok=True)
     version = hashlib.sha256(index).hexdigest()[:12]
-    html = html.replace("<head>", '<head>\n  <meta name="policy-text-version" content="' + version + '">', 1)
-    bundle = json.dumps(docs, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    (policy_site / "index.js").write_text("window.LabPolicyTexts=" + bundle + ";\n", encoding="utf-8")
+
+    # Stage all root lazy-loadable *.js modules and build immutable hash manifest
+    script_manifest = {}
+    for js_file in sorted(ROOT.glob("*.js")):
+        rel = Path(js_file.name)
+        script_manifest[js_file.name] = stage_hashed_file(rel)
+    manifest_json = json.dumps(script_manifest, ensure_ascii=False, separators=(",", ":"))
+
+    html = html.replace(
+        "<head>",
+        '<head>\n  <meta name="policy-text-version" content="' + version + '">\n  <script>window.LabScriptManifest=' + manifest_json + ';</script>',
+        1,
+    )
     (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
     copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
     package_series(ROOT / "data" / "lab-series", SITE / "assets" / "lab-series")
-    # Copy Step-1..4 weather (excluding raw daily archive cache), literature, ontology, ingest, trends, on-demand snapshot chunks, and Phase-1 Knowledge Graph
+
     weather_site = SITE / "data" / "weather"
     weather_site.mkdir(parents=True, exist_ok=True)
     for fname in ("latest.json", "monthly-degree-days.csv"):

@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10",
+  "batchLabel": "第 2 批先行上线（最常用 3 张通用经验结论速查表：表1、表2、表8）",
+  "ironRule": "每一个数据单元格必须附原始公众号实证案例或公开权威报告链接；暂时无法溯源到一手出处的单元格一律如实标注“待核”，严禁凭印象估算填表（其余表3—表7按季度批次陆续补齐）。",
+  "stats": {
+    "totalTables": 3,
+    "totalRows": 41,
+    "verifiedProvenanceCells": 67,
+    "pendingVerifyCells": 90
+  },
+  "tables": [
+    {
+      "id": "TABLE-01",
+      "shortTitle": "表 1 · 各省降温采暖负荷比例与 1℃ 弹性表",
+      "title": "表 1：全国及 27 个重点省级电网夏季降温负荷、冬季采暖负荷占最大负荷比例及 1℃ 气温弹性汇总表",
+      "themeId": "demand_load",
+      "kgEntityIds": [
+        "TECH-LOAD-HVAC",
+        "REG-CN-GD",
+        "REG-CN-HI",
+        "REG-GRID-MENGXI"
+      ],
+      "provenanceRule": "逐格绑定公众号26省温敏实证（#knowledge/case-2247497337-1）、寒潮负荷分析（#knowledge/case-2247497244-1）、中电联/发改委公开通报或站内冷热实测库；暂无公开一手出处的单元格一律如实标“待核”。",
+      "columns": [
+        {
+          "key": "region",
+          "label": "区域 / 省级电网"
+        },
+        {
+          "key": "gridType",
+          "label": "电网与负荷结构类型"
+        },
+        {
+          "key": "summerCoolingShare",
+          "label": "夏峰空调降温占比",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "summer1CElasticity",
+          "label": "夏季升温 1℃ 负荷弹性",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "winterHeatingShare",
+          "label": "冬峰电采暖负荷占比",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "winter1CElasticity",
+          "label": "冬季降温 1℃ 负荷弹性",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "basisNote",
+          "label": "分布式遮蔽与使用口径提示"
+        }
+      ],
+      "rows": [
+        {
+          "region": "全国总体（大型受端基准）",
+          "gridType": "全国综合 / 受端对标",
+          "summerCoolingShare": {
+            "value": "约 30%—40%（大型受端省达 40%—50%）",
+            "status": "verified",
+            "sourceLabel": "中电联《全国电力供需形势分析预测报告》（PARAM-HVAC-SUMMER-PEAK-SHARE）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "盛夏高温段全国降温负荷每升1℃增数千万千瓦（受端省 4%—6.8%/℃）",
+            "status": "verified",
+            "sourceLabel": "国家能源局迎峰度夏通报 & 26省实证（#knowledge/case-2247497337-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "全国统一口径未单列（南北集中供暖与电采暖结构差异悬殊）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "江淮江南湿冷区 1.6%—2.3%/℃；北方集中供暖区 0.2%—0.6%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "必须区分“日均网供负荷弹性”与“控制日照分布式光伏遮蔽后的真实晚峰负荷弹性”。"
+        },
+        {
+          "region": "广东",
+          "gridType": "南方电网 · 受端制造业+长夏降温型",
+          "summerCoolingShare": {
+            "value": "40.9%（迎峰度夏峰值空调降温占比实测基准）",
+            "status": "verified",
+            "sourceLabel": "国资委/南网迎峰度夏实绩 & 平台冷热负荷库（#load/hvac）",
+            "sourceUrl": "http://www.sasac.gov.cn/n2588025/n2588124/c33946783/content.html"
+          },
+          "summer1CElasticity": {
+            "value": "控制辐照后：夏夜升温1℃负荷增约 9%，白天增 4%—6%（日均由4.7%升至5.9%；月电量 3.4%/℃）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证 & 平台气象回归标定",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "8.4%（冬季寒潮短时电辅热/空调取暖占比）",
+            "status": "verified",
+            "sourceLabel": "平台广东冬夏典型周剥离曲线（#load/hvac）",
+            "sourceUrl": "http://www.sasac.gov.cn/n2588025/n2588124/c33946783/content.html"
+          },
+          "winter1CElasticity": {
+            "value": "强寒潮情景冬季最高负荷较常年抬升约 3.7%（+4.8 GW，2026-01寒潮峰值129.9 GW）",
+            "status": "verified",
+            "sourceLabel": "大地量子冬季各省寒潮负荷情景分析（2026-10-15）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497244&idx=1&sn=81d9e9e0d397fd7f2f3a47ddd3dcdc09"
+          },
+          "basisNote": "珠三角分布式光伏装机大，晴天午间网供温敏被压低，晚峰20—22时及夜间闷热弹性显著更高。"
+        },
+        {
+          "region": "广西",
+          "gridType": "南方电网 · 工业+湿热降温水电耦合型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "官方未单独公开发布全区峰值空调占比精确值",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷 +4.2%/℃（控制日照阴晴后升至 +5.2%/℃）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（桂北冬季湿冷有分户取暖，全区比例待官方披露）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（需剔除枯水期高载能开停工共变后单独核定）",
+            "sourceUrl": ""
+          },
+          "basisNote": "台风降雨期常伴随“气温骤降减负荷”与“红水河来水增加增水电”同时发生。"
+        },
+        {
+          "region": "海南",
+          "gridType": "南方电网 · 热带长夏商业居民高敏型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "官方未单列峰值降温占比（商业旅游与居民空调比重极高）",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷 +6.7%/℃（位居26个省级电网样本前列）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "接近 0%（热带冬季无采暖需求，反有避寒旅游制冷负荷）",
+            "status": "verified",
+            "sourceLabel": "平台海南度日数实测（冬季HDD18≈0，#supply/weather）",
+            "sourceUrl": "#supply/weather"
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（冬季以春节旅游客流效应为主，非低温采暖驱动）",
+            "sourceUrl": ""
+          },
+          "basisNote": "海岛午间光伏渗透率高，秋季午间频繁负电价，最高负荷集中于20—23时晚峰。"
+        },
+        {
+          "region": "贵州",
+          "gridType": "南方电网 · 凉爽夏+冬季湿冷电采暖覆冰型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（贵阳等高海拔夏季凉爽，降温负荷占比远低于华南沿海）",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（夏季同月温敏斜率显著低于华南华东）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（无集中供暖，城乡冬季电取暖炉与空调采暖占比高）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷增约 1.6%—2.3%（3月倒春寒仍增 1.4%—1.6%/℃）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "冬季寒潮常伴随山地风机覆冰（中位低出力持续37.5小时），荷增源减双重叠加。"
+        },
+        {
+          "region": "云南",
+          "gridType": "南方电网 · 高比例水电+高载能连续生产型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（高原气候温和且绿色铝硅高载能基荷占比极高）",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（省内负荷对气温不敏感，主要矛盾在流域降水与外送）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "云南电力供需核心气象变量为澜沧江、金沙江集水区面雨量而非省内气温。"
+        },
+        {
+          "region": "北京（京津冀都市圈代表）",
+          "gridType": "华北电网 · 典型夏冷冬暖双峰都市型",
+          "summerCoolingShare": {
+            "value": "51.0%（酷暑峰值空调降温负荷逾半壁江山）",
+            "status": "verified",
+            "sourceLabel": "国家发改委能源保供通报 & 平台京津冀冷热负荷库（#load/hvac）",
+            "sourceUrl": "https://www.ndrc.gov.cn/fggz/fgzy/xmtjd/202108/t20210813_1293585.html"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（单省1℃同月回归系数待增补公开实测出处）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "37.0%（“煤改电”空气源热泵与电采暖占冬峰比重）",
+            "status": "verified",
+            "sourceLabel": "国家发改委通报 & 平台京津冀冷热负荷库（#load/hvac）",
+            "sourceUrl": "https://www.ndrc.gov.cn/fggz/fgzy/xmtjd/202108/t20210813_1293585.html"
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（平原热泵在严寒COP衰减区间呈非线性陡增）",
+            "sourceUrl": ""
+          },
+          "basisNote": "全国“夏空调、冬煤改电热泵”双峰特征最典型的特大城市电网。"
+        },
+        {
+          "region": "江苏",
+          "gridType": "华东电网 · 制造业第一梯队+高分布式受端",
+          "summerCoolingShare": {
+            "value": "约 38%—45%（长三角大型受端省度夏峰值降温区间）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏报告（PARAM-HVAC-SUMMER-PEAK-SHARE）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "长三角35℃以上高温段最高负荷敏感度约 4.0%—6.8%/℃（中枢 5.2%/℃）",
+            "status": "verified",
+            "sourceLabel": "中电联 & 华东电网运行通报（PARAM-TEMP-ELAST-EC-PEAK）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（秦岭淮河以南无普遍集中供暖，寒潮空调采暖峰值高；2026-01-21寒潮峰值达136.8 GW）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（单省冬季1℃日均斜率待补公开一手文献）",
+            "sourceUrl": ""
+          },
+          "basisNote": "2026年1月寒潮江苏最高负荷达136.8 GW（#knowledge/case-2247497244-1）；屋顶光伏极多需还原午间遮蔽。"
+        },
+        {
+          "region": "浙江",
+          "gridType": "华东电网 · 外向轻工+三产居民高弹性受端",
+          "summerCoolingShare": {
+            "value": "约 40%—48%（长三角大型受端省度夏峰值降温区间）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏报告（PARAM-HVAC-SUMMER-PEAK-SHARE）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "长三角35℃以上高温段最高负荷敏感度约 4.0%—6.8%/℃（中枢 5.2%/℃）",
+            "status": "verified",
+            "sourceLabel": "中电联 & 华东电网运行通报（PARAM-TEMP-ELAST-EC-PEAK）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "民营轻工纺织机电与商业空调叠加，夏季晚峰及出梅高温期负荷爬升迅猛。"
+        },
+        {
+          "region": "上海",
+          "gridType": "华东电网 · 超高密度现代服务业都市受端",
+          "summerCoolingShare": {
+            "value": "约 45%—50%（特大都市电网夏季峰值空调占比上沿）",
+            "status": "verified",
+            "sourceLabel": "中电联受端降温负荷基准（PARAM-HVAC-SUMMER-PEAK-SHARE）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "长三角35℃以上高温段最高负荷敏感度约 4.0%—6.8%/℃",
+            "status": "verified",
+            "sourceLabel": "中电联 & 华东电网运行通报（PARAM-TEMP-ELAST-EC-PEAK）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "商业楼宇中央空调与居民空调高度集中，昼夜峰谷差率大，高度依赖外来直流受电顶峰。"
+        },
+        {
+          "region": "安徽",
+          "gridType": "华东电网 · 新兴制造+冬夏分户空调高敏型",
+          "summerCoolingShare": {
+            "value": "约 38%—45%（华东江淮度夏降温高占比区间）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏供需报告",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "近年汽车、光伏电子制造业高增叠加冬夏空调采暖降温，最高负荷屡创新高。"
+        },
+        {
+          "region": "福建",
+          "gridType": "华东电网 · 沿海制造业+水核火风多元平衡型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "台风降雨过程常使常规水电激增、降温负荷骤降并触发连续零价小时（#knowledge/case-2247497717-2）。"
+        },
+        {
+          "region": "重庆",
+          "gridType": "华中/西南 · 盆地酷暑高降温弹性受端",
+          "summerCoolingShare": {
+            "value": "约 45%—50%+（川渝盆地极端伏旱酷暑全国降温占比最高梯队）",
+            "status": "verified",
+            "sourceLabel": "中电联度夏供需通报（PARAM-HVAC-SUMMER-PEAK-SHARE）",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷 +5.4%/℃（26省实证高敏代表）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "8月川渝伏旱高温常与水电来水转枯碰头，是全国迎峰度夏最关键的晚峰保供焦点之一。"
+        },
+        {
+          "region": "四川",
+          "gridType": "西南电网 · 巨型水电基地+成渝都市高降温负荷",
+          "summerCoolingShare": {
+            "value": "约 40%—45%（成都平原都市圈高温降温负荷集中）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏供需报告",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（单省同月控制辐照1℃系数待补公开出处）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "必须扣除外送专用配套水电（7—8月晚峰39 GW中直调外送34 GW、留川仅5 GW，#knowledge/case-2247497422-1）。"
+        },
+        {
+          "region": "湖南",
+          "gridType": "华中电网 · 典型夏热冬冷分户电采暖高敏型",
+          "summerCoolingShare": {
+            "value": "约 40%—48%（工业基荷相对较轻，商业居民空调占比突出）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏供需报告",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷 +5.1%/℃（26省实证高敏梯队）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（无集中供暖，冬季湿冷电取暖占比极高）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷增约 1.6%—2.3%（3月仍增 1.4%—1.6%/℃）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "冬夏双峰突出且省内缺乏低成本一次能源，冬季寒潮易叠加湘中湘南输电线路与风机覆冰。"
+        },
+        {
+          "region": "湖北",
+          "gridType": "华中电网 · 水火互济枢纽+夏热冬冷双敏型",
+          "summerCoolingShare": {
+            "value": "约 38%—45%",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏供需报告",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷增约 1.6%—2.3%",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "核算湖北本地水电保供力必须扣除三峡及葛洲坝等跨区直调外送电量（#knowledge/case-2247497587-1）。"
+        },
+        {
+          "region": "河南",
+          "gridType": "华中电网 · 人口大省+超高户用光伏+冬夏双高敏",
+          "summerCoolingShare": {
+            "value": "约 40%—48%",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏供需报告",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（同月同温日照最多10%与最少10%日期网供负荷相差达8%，#knowledge/case-2247497337-1）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（豫南无集中供暖+农村煤改电普及，冬峰采暖突出）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷增约 1.6%—2.3%（3月仍增 1.4%—1.6%/℃）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "屋顶分布式光伏极大：寒潮降雪覆雪日10时网供负荷曾比预测暴增9.7 GW（#knowledge/case-2247497744-1）。"
+        },
+        {
+          "region": "江西",
+          "gridType": "华中电网 · 夏热冬湿冷快速增长受端",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "气候与负荷结构邻近湘鄂，待补充公开分省回归实测文献后更新具体数值。"
+        },
+        {
+          "region": "山东",
+          "gridType": "华北/特高压受端 · 重化自备+全国第一分布式光伏大省",
+          "summerCoolingShare": {
+            "value": "约 33%—40%（二产重化基荷大，分母高）",
+            "status": "verified",
+            "sourceLabel": "中电联迎峰度夏报告基准区间",
+            "sourceUrl": "https://www.cec.org.cn/"
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（需剔除超60 GW分布式光伏午间自发自用与自备电厂扰动）",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（城市集中供暖为主+农村清洁取暖煤改电并存；2026-01-18寒潮峰值101.2 GW）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "2026年1月寒潮山东最高负荷101.2 GW（#knowledge/case-2247497244-1）；冬季供热热电联产必开调峰刚性强。"
+        },
+        {
+          "region": "河北（冀北/河北南网）",
+          "gridType": "华北电网 · 钢铁重工+清洁取暖煤改电大省",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "河北南网高比例户用光伏+煤改电，冀北高比例风电外送京津，运行特征截然不同。"
+        },
+        {
+          "region": "山西",
+          "gridType": "华北送端 · 煤电风光外送基地+集中供暖型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "冬季寒潮降雪后首日集中式光伏阵列88%覆雪曾致出力少发48%（#knowledge/case-2247497744-1）。"
+        },
+        {
+          "region": "蒙西（内蒙古西部电网）",
+          "gridType": "独立送端电网 · 超高载能连续工业基荷型（二产>85%）",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（极低，高载能连续基荷占绝对主导）",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷仅 +0.4%/℃（26省实证最低温敏基准）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（严寒期全面实行热电联产集中供暖）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷仅增约 0.2%—0.3%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "铁合金、电解铝、电石、多晶硅全年高负荷率平稳运行，采暖热负荷主要由燃煤热网承担。"
+        },
+        {
+          "region": "辽宁（东北电网代表）",
+          "gridType": "东北电网 · 工业+冬季漫长集中供暖型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "日均负荷 +2.4%/℃（夏季副高北抬热浪期空调弹性明显上升）",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（集中供暖循环水泵与辅机电耗为主）",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "东北电网冬季每降温1℃日均负荷增约 0.4%—0.6%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "须严格切分10月下旬开栓供暖前过渡季与正式集中供暖期两个不同斜率区间。"
+        },
+        {
+          "region": "陕西",
+          "gridType": "西北电网 · 关中都市空调+陕北能源重化工复合型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "关中负荷中心夏冬空调弹性显著高于陕北煤油气化工基地。"
+        },
+        {
+          "region": "甘肃",
+          "gridType": "西北送端 · 河西风光大基地+有色冶金集中供暖型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷仅增约 0.2%—0.3%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "高载能基荷平稳且冬季集中供暖普及，冬季主要矛盾为热电联产“以热定电”压缩午间风光消纳。"
+        },
+        {
+          "region": "宁夏",
+          "gridType": "西北送端 · 煤电风光外送+高载能连续基荷型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷仅增约 0.2%—0.3%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "与蒙西、甘肃同属西北高负荷率工业型送端电网。"
+        },
+        {
+          "region": "青海",
+          "gridType": "西北送端 · 水光互补+绿电铝硅高载能基荷型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（高原气候无显著夏季降温尖峰）",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "basisNote": "供需平衡核心约束为黄河上游龙羊峡多年调节蓄能与冬季枯水夜间缺口。"
+        },
+        {
+          "region": "新疆",
+          "gridType": "西北送端 · 煤电风光基地+硅铝煤化工高自备型",
+          "summerCoolingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "summer1CElasticity": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winterHeatingShare": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "winter1CElasticity": {
+            "value": "冬季每降温1℃日均负荷约增 0.4%—0.6%/℃",
+            "status": "verified",
+            "sourceLabel": "大地量子26省温敏实证（2026-10-21）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497337&idx=1&sn=c5400af1c98d2b3bdddf26c8aacc65a8"
+          },
+          "basisNote": "冬季严寒漫长，自备电厂与园区源网荷储占比较高。"
+        }
+      ]
+    },
+    {
+      "id": "TABLE-02",
+      "shortTitle": "表 2 · 煤气价格向成本与现货分时传导系数表",
+      "title": "表 2：电煤与现货 LNG 价格波动向发电边际成本及现货分时电价传导经验系数表",
+      "themeId": "fuel_cost",
+      "kgEntityIds": [
+        "FUEL-COAL-THERMAL",
+        "FUEL-GAS-LNG",
+        "TECH-GEN-COAL",
+        "TECH-GEN-GAS",
+        "POL-MECH-SPOT-MKT"
+      ],
+      "provenanceRule": "逐格绑定煤价净负荷十档控制实证（#knowledge/case-2247497346-1）、广东22个月进口LNG分时传导实证（#knowledge/case-2247497631-1）、海南与湖北市场实证及物理煤耗/气耗换算公式；未公开分省系数标“待核”。",
+      "columns": [
+        {
+          "key": "fuelAndMarket",
+          "label": "燃料品种与目标市场"
+        },
+        {
+          "key": "priceShockUnit",
+          "label": "上游价格变动基准单位",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "srmcDelta",
+          "label": "发电可变燃料成本变动",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "spotPeakPassThrough",
+          "label": "向现货晚峰/煤电边际档传导",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "spotOffPeakPassThrough",
+          "label": "向现货午间/低谷档传导",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "applicationBoundary",
+          "label": "使用前提与限价/来水干扰提示"
+        }
+      ],
+      "rows": [
+        {
+          "fuelAndMarket": "5500大卡动力煤 → 燃煤机组度电燃料成本（全国通用物理基准）",
+          "priceShockUnit": {
+            "value": "到厂煤价每上涨 100 元/吨（5500大卡口径）",
+            "status": "verified",
+            "sourceLabel": "热值折算 7000/5500 × 供电标煤耗约300gce/kWh",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497346&idx=1&sn=7d7779a019d69b74bc19ec967a36a1ee"
+          },
+          "srmcDelta": {
+            "value": "度电可变燃料成本上升约 38 元/兆瓦时（0.038 元/千瓦时）",
+            "status": "verified",
+            "sourceLabel": "大地量子煤价传导实证测算（2026-10-22）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497346&idx=1&sn=7d7779a019d69b74bc19ec967a36a1ee"
+          },
+          "spotPeakPassThrough": {
+            "value": "河南等煤电边际市场（净负荷第4—9档）传导率略高于 1.0（即 ≥38 元/MWh）",
+            "status": "verified",
+            "sourceLabel": "大地量子2025/2026年9—10月净负荷十档控制实证",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497346&idx=1&sn=7d7779a019d69b74bc19ec967a36a1ee"
+          },
+          "spotOffPeakPassThrough": {
+            "value": "午间极低净负荷档（第1—2档风光/必开边际）传导率趋近 0",
+            "status": "verified",
+            "sourceLabel": "大地量子净负荷分档控制方法说明（#knowledge/case-2247497346-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497346&idx=1&sn=7d7779a019d69b74bc19ec967a36a1ee"
+          },
+          "applicationBoundary": "比较跨年/跨月煤价向现货传导时，必须先把逐时“净负荷（扣除风光后）”分档拉齐，并核查二次限价与成本参数更新日。"
+        },
+        {
+          "fuelAndMarket": "进口现货 LNG（前30天均价）→ 广东电力现货市场分时电价",
+          "priceShockUnit": {
+            "value": "此前30天现货LNG均价每上升 1 美元/MMBtu",
+            "status": "verified",
+            "sourceLabel": "大地量子广东22个月分时回归实证（2026-11-12）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "srmcDelta": {
+            "value": "折合到岸气价约升 0.28—0.31 元/方，9F燃机燃料成本升约 53—60 元/兆瓦时",
+            "status": "verified",
+            "sourceLabel": "平台气煤燃料成本测算器换算基准（#tools/fuel）",
+            "sourceUrl": "#tools/fuel"
+          },
+          "spotPeakPassThrough": {
+            "value": "广东晚峰（17—21时）实时电价平均上升约 24 元/兆瓦时（夜间上升约 15 元/MWh）",
+            "status": "verified",
+            "sourceLabel": "大地量子《什么是气价》22个月样本实证",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "spotOffPeakPassThrough": {
+            "value": "广东午间实时电价平均仅上升约 10 元/兆瓦时（受光伏与煤电边际压制）",
+            "status": "verified",
+            "sourceLabel": "大地量子《什么是气价》22个月样本实证",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "applicationBoundary": "22个月样本中20个月广东晚峰均价位于煤电与气电燃料成本之间；系数为历史统计关联，非每次调价的机械固定比率。"
+        },
+        {
+          "fuelAndMarket": "管道气/接收站气价 → 9F/9H 级燃气机组度电可变燃料成本",
+          "priceShockUnit": {
+            "value": "电厂门站含税气价每上涨 1.0 元/标准立方米",
+            "status": "verified",
+            "sourceLabel": "电力规划设计总院燃机热耗参数（PARAM-GAS-CCGT-CAPEX-CN）",
+            "sourceUrl": "#tools/params"
+          },
+          "srmcDelta": {
+            "value": "度电燃料成本上升约 185—205 元/兆瓦时（0.185—0.205 元/千瓦时）",
+            "status": "verified",
+            "sourceLabel": "按9F/9H燃机标准耗气 0.185—0.205 方/kWh 折算",
+            "sourceUrl": "#tools/fuel"
+          },
+          "spotPeakPassThrough": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（取决于当季气电处于边际出清的小时占比及顶峰变动成本补偿规则）",
+            "sourceUrl": ""
+          },
+          "spotOffPeakPassThrough": {
+            "value": "低谷期气电停机或仅保最小必开，不作现货低谷边际定价机组",
+            "status": "verified",
+            "sourceLabel": "电力现货市场出清机组组合机理",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "applicationBoundary": "测算时须严格区分国产长协气、进口管道气与高价应急现货LNG槽车/窗口期气源的合同组合。"
+        },
+        {
+          "fuelAndMarket": "海南电力市场煤电 vs 气电度电燃料成本实证对照",
+          "priceShockUnit": {
+            "value": "给定5500大卡煤 700 元/吨 vs 天然气 3.5 元/立方米基准情景",
+            "status": "verified",
+            "sourceLabel": "大地量子海南电力市场研究案例（2025-09-23）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247496010&idx=1&sn=b4abd6551ce40407b5031ee4a3cbaa6b"
+          },
+          "srmcDelta": {
+            "value": "煤电燃料成本约 240 元/兆瓦时（0.24元/度）；气电约 580 元/兆瓦时（0.58元/度），气煤成本差达 340 元/MWh",
+            "status": "verified",
+            "sourceLabel": "大地量子海南案例实测核算（#knowledge/case-2247496010-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247496010&idx=1&sn=b4abd6551ce40407b5031ee4a3cbaa6b"
+          },
+          "spotPeakPassThrough": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（海南近乎孤网运行叠加跨海联络线双向调节，样本期尚短）",
+            "sourceUrl": ""
+          },
+          "spotOffPeakPassThrough": {
+            "value": "秋季午间光伏大发时日前负价时段占约 16%，燃料成本不再决定午间下限",
+            "status": "verified",
+            "sourceLabel": "大地量子2026年秋季南网五省现货复盘",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247496010&idx=1&sn=b4abd6551ce40407b5031ee4a3cbaa6b"
+          },
+          "applicationBoundary": "仅反映可变燃料成本差额，不含固定折旧、容量电费及跨海联网调节电费。"
+        },
+        {
+          "fuelAndMarket": "湖北水火互济市场：电煤涨价 + 留省水电转枯双因素叠加传导",
+          "priceShockUnit": {
+            "value": "2026年9—10月同比：电煤价格上涨 43%，同时扣除净外送后留省水电由 13.8 GW 降至 8.7 GW",
+            "status": "verified",
+            "sourceLabel": "大地量子湖北电力市场基本面实证（2026-11-09）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497587&idx=1&sn=1f988551cf3ea604b89a05f8737128c0"
+          },
+          "srmcDelta": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（省内不同运距电厂入炉煤综合涨幅待拆分）",
+            "sourceUrl": ""
+          },
+          "spotPeakPassThrough": {
+            "value": "全天实时均价达 335 元/兆瓦时，同比大幅抬升约 +150 元/兆瓦时",
+            "status": "verified",
+            "sourceLabel": "大地量子湖北9—10月现货对比（#knowledge/case-2247497587-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497587&idx=1&sn=1f988551cf3ea604b89a05f8737128c0"
+          },
+          "spotOffPeakPassThrough": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "applicationBoundary": "典型警示：不能把 +150 元/MWh 全归因于煤价上涨，必须拆解“水电转枯推高火电竞价空间档位”与“煤价抬高火电报价曲线”两项贡献。"
+        },
+        {
+          "fuelAndMarket": "浙江与山东市场对国际现货 LNG 价格指标的差异化传导",
+          "priceShockUnit": {
+            "value": "同一国际现货 LNG 价格波动周期跨省对照",
+            "status": "verified",
+            "sourceLabel": "大地量子《什么是气价》跨省传导比较（2026-11-12）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "srmcDelta": {
+            "value": "沿海气电机组物理热耗相近（每 1 元/方气价差对应约 0.19—0.20 元/度）",
+            "status": "verified",
+            "sourceLabel": "燃机物理热效率基准",
+            "sourceUrl": "#tools/fuel"
+          },
+          "spotPeakPassThrough": {
+            "value": "浙江气价传导更多体现在合约与联动机制；山东现货对同一国际LNG指标的统计反应较小（煤电与储能为主力边际）",
+            "status": "verified",
+            "sourceLabel": "大地量子跨省定性实证结论（#knowledge/case-2247497631-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497631&idx=1&sn=f2cecce45eadf7e977ec9f083e381482"
+          },
+          "spotOffPeakPassThrough": {
+            "value": "山东2026年1—10月12时实时均价低至 126 元/MWh（18时晚峰为 462 元/MWh），午晚价差由光伏与净负荷爬坡主导",
+            "status": "verified",
+            "sourceLabel": "大地量子电力零售规则与山东分时实证（2026-11-27）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247497841&idx=2&sn=051f1dd5b9808bd063928a461f879133"
+          },
+          "applicationBoundary": "气电装机占比低或气电不参与现货边际竞价的省份，绝不能套用广东的 LNG 现货电价传导系数。"
+        }
+      ]
+    },
+    {
+      "id": "TABLE-08",
+      "shortTitle": "表 8 · 春节假期各省负荷回落与元宵复工爬坡表",
+      "title": "表 8：春节假期不同产业结构省份负荷回落深度与元宵复工爬坡经验表",
+      "themeId": "demand_load",
+      "kgEntityIds": [
+        "IND-MACRO-ALL",
+        "IND-RES-HOUSEHOLD",
+        "DOC-SRC-NEA"
+      ],
+      "provenanceRule": "结合陕西连续结算春节实测报告（#knowledge/case-2247494824-1）、国家能源局31省产业用电结构及平台10省区春节错期还原回测模型整编；各省未公开发布的除夕负荷精确降幅一律标“待核”，严禁凭印象填数。",
+      "columns": [
+        {
+          "key": "archetype",
+          "label": "省份产业与人口流动类型"
+        },
+        {
+          "key": "repProvinces",
+          "label": "代表性省区"
+        },
+        {
+          "key": "indShareFeature",
+          "label": "产业结构与连续生产特征",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "holidayDropDepth",
+          "label": "春节假期负荷回落深度",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "climbWindowRule",
+          "label": "停工窗口与元宵复工爬坡规律",
+          "isProvenanceCell": true
+        },
+        {
+          "key": "forecastRule",
+          "label": "1—2月用电预测与保供校核准则"
+        }
+      ],
+      "rows": [
+        {
+          "archetype": "全国综合工业停工复工日历基准（平台10省回测标定曲线）",
+          "repProvinces": "全国及10个月度还原重点省区通用日历底座",
+          "indShareFeature": {
+            "value": "全国二产用电占比约 64%—65%",
+            "status": "verified",
+            "sourceLabel": "国家能源局年度全社会用电结构公报（#demand/cn）",
+            "sourceUrl": "https://www.nea.gov.cn/"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（全国统调除夕—初三最低负荷较节前平日回落精确百分比待补官方调度公报）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "法定春节停工复工影响窗口横跨农历腊月廿二至正月十二［-8天, +12天］，其中除夕前2天至正月初六［-2, +6］为满权重停工谷底，正月初七至元宵［+7, +15］逐步爬坡归位",
+            "status": "verified",
+            "sourceLabel": "平台月度电量春节错期还原模型（24个月滚动回测检验，#tools/weather-norm）",
+            "sourceUrl": "#tools/weather-norm"
+          },
+          "forecastRule": "1月与2月单月同比受春节落月权重摆动可达 ±10%—18%，一季度研判必须合并1—2月累计并扣除闰年2月29日（+3.57%单月电量）。"
+        },
+        {
+          "archetype": "综合能源与装备制造复合型省份（有连续结算实测报告）",
+          "repProvinces": "陕西（工业用电约占全社会 59%）",
+          "indShareFeature": {
+            "value": "1—2月报告列示工业约占全社会用电 59%",
+            "status": "verified",
+            "sourceLabel": "大地量子《陕西1-2月现货连续试运行观察报告》（2025-03-18）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247494824&idx=1&sn=53c89546e91028f859d62e43348ca4e3"
+          },
+          "holidayDropDepth": {
+            "value": "春节期间平均负荷较作为对照的平日低约 17%",
+            "status": "verified",
+            "sourceLabel": "大地量子陕西1—2月现货观察实测（#knowledge/case-2247494824-1）",
+            "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzI1NTc0MjEyMw%3D%3D&mid=2247494824&idx=1&sn=53c89546e91028f859d62e43348ca4e3"
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（正月十五元宵节前后逐日恢复百分比曲线待补分日披露）",
+            "sourceUrl": ""
+          },
+          "forecastRule": "注意“春节较平日低 17%”是节日对平日的日内/周内水平落差，绝不能直接当作1月或2月全月同比降幅。"
+        },
+        {
+          "archetype": "外向型轻工电子制造与大规模务工返乡受端大省",
+          "repProvinces": "广东、浙江、江苏",
+          "indShareFeature": {
+            "value": "广东二产占比约 59%、浙江约 64%、江苏约 68%（离散装配、纺织机电、电子代工比重高）",
+            "status": "verified",
+            "sourceLabel": "平台31省用电平衡与10省LMDI行业库（#demand/cn）",
+            "sourceUrl": "#demand/cn"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（珠三角/长三角除夕至初三统调负荷回落幅度显著深于全国均值，具体分省官方实测比例待核录）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（受务工人员返岗节奏影响，部分劳动密集型中小厂往往延续至正月十五元宵后满产）",
+            "sourceUrl": ""
+          },
+          "forecastRule": "广东、浙江不仅工厂放假停工早、复工晚，且千万级人口返乡使城中村与商业写字楼生活商业负荷同步外流。"
+        },
+        {
+          "archetype": "电解铝、铁合金、多晶硅等连续高载能主导型送端省份",
+          "repProvinces": "蒙西（内蒙古）、云南、青海、宁夏、甘肃",
+          "indShareFeature": {
+            "value": "二产用电占比高达 75%—88%（电解槽、硅炉、化工装置全年24小时不间断连续运行，停槽重启损失极高）",
+            "status": "verified",
+            "sourceLabel": "平台31省用电与分部门统计库（#demand/cn）",
+            "sourceUrl": "#demand/cn"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（春节负荷回落极浅，曲线高度平坦，分省除夕降幅实测值待补官方出处）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（主力高载能装置春节不停产，无明显元宵爬坡滞后）",
+            "sourceUrl": ""
+          },
+          "forecastRule": "此类省份1—2月用电波动主要取决于枯水期来水配额、电煤铝硅价格利润率与新投产大项目，而非春节放假效应。"
+        },
+        {
+          "archetype": "重化炼化连续工业与高分布式光伏/自备电厂复合大省",
+          "repProvinces": "山东、河北",
+          "indShareFeature": {
+            "value": "山东二产占比约 71%（大型炼化、电解铝连续生产与机械轻工停工并存）",
+            "status": "verified",
+            "sourceLabel": "平台31省用电平衡库（#demand/cn-SD）",
+            "sourceUrl": "#demand/cn-SD"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（春节工业负荷下降叠加晴天午间60+ GW分布式光伏大发，极易触发春节午间深谷连续负电价，具体负荷降幅待核）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "forecastRule": "春节假期是华北、华东高光伏省份全年午间净负荷最低、消纳调峰最严峻的极限压力测试窗口。"
+        },
+        {
+          "archetype": "劳务输入返乡与冬季湿冷居民采暖叠加型中部内陆省份",
+          "repProvinces": "河南、湖南、湖北、江西、安徽、四川（非高载能区）",
+          "indShareFeature": {
+            "value": "居民生活与三产占比相对较高（约 35%—45%），且为千万级外出务工人员春节集中返乡目的地",
+            "status": "verified",
+            "sourceLabel": "平台31省分部门用电库（#demand/cn）",
+            "sourceUrl": "#demand/cn"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（工业放假减负荷被返乡人口集中开启电取暖/空调与走亲访友生活负荷大幅对冲，若遇春节寒潮晚峰甚至逼近冬峰，具体对冲比例待核）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（正月初六后随返程人流外迁与本地工厂复工呈现“居民降、工业升”交替）",
+            "sourceUrl": ""
+          },
+          "forecastRule": "春节若叠加寒潮雨雪，湘鄂豫皖赣农村配网台区晚峰返乡采暖过载保供压力反而达到全年峰值。"
+        },
+        {
+          "archetype": "热带避寒旅游与自贸港服务业旺季型海岛电网",
+          "repProvinces": "海南",
+          "indShareFeature": {
+            "value": "三产与居民生活用电合计占比超 58%（全国最高梯队之一）",
+            "status": "verified",
+            "sourceLabel": "平台31省用电平衡库（#demand/cn-HI）",
+            "sourceUrl": "#demand/cn-HI"
+          },
+          "holidayDropDepth": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核（春节黄金周恰逢全岛旅游酒店餐饮与新能源汽车充换电最高旺季，抵消少量工业停工，具体实测变化率待核）",
+            "sourceUrl": ""
+          },
+          "climbWindowRule": {
+            "value": "待核",
+            "status": "pending_verify",
+            "sourceLabel": "待核",
+            "sourceUrl": ""
+          },
+          "forecastRule": "海南春节假日期间商业与充换电负荷与大陆工业省份方向相反，做1—2月还原时不可盲目套用工业省停工扣减系数。"
+        }
+      ]
+    }
+  ]
+}
