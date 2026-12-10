@@ -147,7 +147,7 @@
    }
   ]
  },
- "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "process": "大模型初选起草，核对原文后发布",
  "reviewChecklist": [
   "逐条打开来源，核对数字、日期、机构名称与原文一致",
   "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
@@ -158,98 +158,73 @@
  "items": [
   {
    "title": "国家能源局谋划新能源一揽子政策 光伏装机首超煤电",
-   "summary": "12月10日，2026光伏行业年度大会在四川宜宾举行。国家能源局高楠表示，针对新能源消纳难、市场收益低、要素保障与投资环境待优化等问题，正谋划出台促进新能源高质量发展一揽子政策，涵盖创新开发模式、拓展绿色氢氨醇等非电利用、推动开发与电网及调节资源协同、完善高比例新能源市场机制、压实绿电消费责任。截至7月底，全国光伏发电装机12.86亿千瓦，首次超过煤电；按《可再生能源发展“十五五”规划》，2030年风电和太阳能发电总装机达28亿千瓦以上、发电量占比30%。当前制造端供需失衡、同质化低价竞争尚未根本扭转，部分地区部分时段消纳受限，政策着力点在于稳定投资预期、增强系统调节能力。",
+   "summary": "12月10日2026光伏行业年度大会上，国家能源局高楠表示正谋划促进新能源高质量发展一揽子政策，涉及创新开发模式、绿色氢氨醇等非电利用、完善高比例新能源市场机制。截至7月底全国光伏发电装机12.86亿千瓦，首次超过煤电；规划提出2030年风光总装机28亿千瓦以上、发电量占比30%。",
    "topics": [
     "新能源",
     "政策",
     "电力供需"
    ],
-   "region": "全国",
-   "hotspot": null,
-   "confidence": "high",
-   "reviewNote": "政策表述及装机、规划目标需与国家能源局发布会通稿和《可再生能源发展“十五五”规划》正式文本复核",
-   "lengthWarning": false,
    "sources": [
-    {
-     "title": "国家能源局高楠：光伏行业正历经“成长的烦恼” 发展基本盘没有变",
-     "publisher": "中国经营网",
-     "date": "2026-12-10 13:01",
-     "url": "http://www.cb.com.cn/index/show/gs10/cv/cv135504482038",
-     "feed": "官方发布"
-    },
     {
      "title": "国家能源局谋划出台新能源一揽子政策，工信部将持续加强光伏产能调控",
      "publisher": "第一财经",
      "date": "2026-12-10 12:00",
-     "url": "https://m.yicai.com/news/103476261.html",
-     "feed": "官方发布"
+     "url": "https://m.yicai.com/news/103476261.html"
+    },
+    {
+     "title": "国家能源局高楠：光伏行业正历经“成长的烦恼” 发展基本盘没有变",
+     "publisher": "中国经营网",
+     "date": "2026-12-10 13:01",
+     "url": "http://www.cb.com.cn/index/show/gs10/cv/cv135504482038"
     }
    ]
   },
   {
    "title": "贵州市场化交易电量首破千亿千瓦时 交易周期全覆盖",
-   "summary": "截至11月底，贵州2026年市场化交易电量达1026亿千瓦时，首次迈上千亿千瓦时台阶，同比增长17.1%；自2015年174亿千瓦时起步，11年增长4.9倍。交易周期覆盖多年、年度、多月、月度、多日及日前和实时现货，2026年9月起中长期市场按自然日连续开市；绿色电力、辅助服务、需求响应等品种相继推出，双边协商、集中竞价、挂牌、竞拍等方式并行。交易规模扩大与周期细化，为以分时价格信号引导用户削峰填谷、促进新能源消纳和保障迎峰度冬电力供应提供了市场基础。",
+   "summary": "截至11月底，贵州2026年市场化交易电量1026亿千瓦时，首次突破千亿，同比增长17.1%；2015年为174亿千瓦时，11年增长4.9倍。交易周期覆盖多年至日前和实时现货，2026年9月起中长期按自然日连续开市，绿电、辅助服务、需求响应等品种相继推出。",
    "topics": [
     "电力市场",
     "南方区域",
     "电力供需"
    ],
-   "region": "贵州",
-   "hotspot": null,
-   "confidence": "high",
-   "reviewNote": "交易电量、连续开市时间需与贵州电力交易中心正式通报复核",
-   "lengthWarning": false,
    "sources": [
     {
      "title": "首破千亿千瓦时！贵州电力交易量迈上新台阶",
-     "publisher": "Sohu",
+     "publisher": "人民网贵州频道",
      "date": "2026-12-10 11:21",
-     "url": "https://m.sohu.com/a/1112852007_121106687?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-     "feed": "电力市场"
+     "url": "https://m.sohu.com/a/1112852007_121106687"
     }
    ]
   },
   {
    "title": "全国虚拟电厂最大调节能力达2042.8万千瓦",
-   "summary": "国家能源局《中国虚拟电厂发展报告（2026）》显示，截至2026年6月底，全国已建成投运虚拟电厂项目592个，最大调节能力2042.8万千瓦，超过原定2027年目标、提前一年兑现；今年上半年项目数量与调节能力同比均大幅增长。民营企业投资项目268个，占45.3%，主体涵盖售电、充换电、能源科技和设备企业。虚拟电厂以较低边际成本聚合电动汽车、储能、可调空调和工业可调负荷，参与削峰填谷、顶峰保供和新能源消纳，对缓解迎峰度夏度冬时段性电力平衡偏紧形成有效补充。",
+   "summary": "国家能源局《中国虚拟电厂发展报告（2026）》显示，截至2026年6月底，全国建成投运虚拟电厂项目592个，最大调节能力2042.8万千瓦，已超过原定2027年目标、提前一年实现；民营企业投资项目268个，占45.3%。虚拟电厂以较低边际成本聚合可调负荷，补充迎峰度夏度冬时段调节能力。",
    "topics": [
     "电力供需",
     "电力市场"
    ],
-   "region": "全国",
-   "hotspot": null,
-   "confidence": "high",
-   "reviewNote": "虚拟电厂项目数、调节能力及民企占比需与国家能源局报告原文复核",
-   "lengthWarning": false,
    "sources": [
     {
      "title": "【能源广角】“看不见的电厂”拼出新动能",
-     "publisher": "中国经济网",
+     "publisher": "经济日报",
      "date": "2026-12-10 07:52",
-     "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml",
-     "feed": "算力与新型负荷"
+     "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml"
     }
    ]
   },
   {
-   "title": "甘肃常乐六台百万千瓦机组满发 煤电兜底保供作用显现",
-   "summary": "12月6日，甘肃电投常乐发电公司六台百万千瓦机组全部满发运行，全厂总出力稳定达到600万千瓦额定负荷。常乐电厂地处河西新能源富集区，是甘肃电网顶峰保供、配合新能源消纳的关键支撑电源，新能源大发时段深度调峰，寒潮低温、用电高峰与新能源出力低谷叠加时段顶峰补位。本次六台机组满发，检验了设备稳控、厂网协同和灵活调峰能力，也印证了煤电在迎峰度冬关键时段由电量主体向兜底保供与灵活调节电源转型的实际成效。",
+   "title": "甘肃常乐六台百万千瓦机组满发 顶峰保供",
+   "summary": "12月6日，甘肃电投常乐发电公司六台百万千瓦机组全部满发，全厂出力稳定达到600万千瓦额定负荷。该厂位于河西新能源富集区，是甘肃电网顶峰保供、配合新能源消纳的支撑电源，新能源大发时段深度调峰，寒潮低温与用电高峰叠加时段顶峰补位。",
    "topics": [
     "电力供需",
     "新能源"
    ],
-   "region": "甘肃",
-   "hotspot": null,
-   "confidence": "medium",
-   "reviewNote": "机组满发与出力数据为企业披露，需与甘肃电网调度口径复核",
-   "lengthWarning": false,
    "sources": [
     {
      "title": "6000MW！六台百万千瓦机组全部满发保供",
-     "publisher": "Sohu",
+     "publisher": "火电之声",
      "date": "2026-12-10 08:56",
-     "url": "https://m.sohu.com/a/1112722979_122014422?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-     "feed": "电力供需"
+     "url": "https://m.sohu.com/a/1112722979_122014422"
     }
    ]
   },
@@ -263,7 +238,7 @@
    "region": "新疆",
    "hotspot": null,
    "confidence": "medium",
-   "reviewNote": "项目运行与保供效果来自企业报道，需与新疆电网调度运行数据复核",
+   "reviewNote": "剔除：企业项目运行报道，主体为厂房保温、设备监测等运维措施，无电量、出力、缺口等供需数据，属项目自我介绍性质，与全国或区域供需研判关系有限。",
    "lengthWarning": false,
    "sources": [
     {
@@ -273,64 +248,46 @@
      "url": "https://mcn.solarbe.com/news/20261210/50041018.html",
      "feed": "电力供需"
     }
-   ]
+   ],
+   "drop": true
   },
   {
-   "title": "贵州电网强化覆冰监测消缺 保障迎峰度冬电力供应",
-   "summary": "随着寒潮预警陆续发布，贵州多地出现断崖式降温、山区覆冰风险攀升，电网迎峰度冬重点转向防范低温覆冰对输配电设施的冲击。南方电网贵州电网公司提前开展主干电网消缺和应急演练，在500千伏福泉变电站应用无人机搭载X光成像设备检测高压金具，对黔西南高海拔山区300余基重点杆塔实行“一线一档、一塔一策”差异化管控，并依托数字电网平台实现配网负荷实时监测预警。相关举措有利于保障居民和特色产业用电可靠，也反映西南山区电网防冰抗冰与快速复电能力建设方向。",
+   "title": "贵州电网强化覆冰监测消缺 保障迎峰度冬",
+   "summary": "寒潮预警陆续发布、贵州多地断崖式降温，山区覆冰风险攀升。南方电网贵州电网公司提前开展主干电网消缺和应急演练，在500千伏福泉变电站用无人机搭载X光设备检测高压金具，对黔西南高海拔山区300余基杆塔实行“一线一档、一塔一策”管控，依托数字电网平台实时监测配网负荷。",
    "topics": [
     "电力供需",
     "南方区域"
    ],
-   "region": "贵州",
-   "hotspot": null,
-   "confidence": "medium",
-   "reviewNote": "保供措施来自电网企业报道，缺少负荷、缺口及覆冰影响的量化数据，需与贵州电网调度口径核对",
-   "lengthWarning": false,
    "sources": [
     {
      "title": "南方电网双线备战助力黔地迎峰度冬",
-     "publisher": "Sohu",
+     "publisher": "经济参考报",
      "date": "2026-12-10 09:32",
-     "url": "https://m.sohu.com/a/1112742552_267106?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
-     "feed": "电力供需"
+     "url": "https://m.sohu.com/a/1112742552_267106"
     }
    ]
   },
   {
    "title": "美国立法要求数据中心承担相应供电成本",
-   "summary": "美国《两党可负担性与就业法案》于2026年12月3日签署生效，在简化能源和基础设施项目联邦许可的同时，要求大型数据中心承担更多与其用电需求相关的成本，防止向居民用户转嫁电力基础设施费用。独立研究提示，数据中心用电需求快速增长仍可能推高电价。法案实施后，州级决策将在数据中心电源选择与成本分摊中发挥关键作用。算力负荷快速扩张条件下，增量负荷供电成本在各类用户间的分摊机制，正成为电价机制与需求侧管理的重要议题。",
+   "summary": "美国《两党可负担性与就业法案》12月3日签署生效，第2107条要求算力负荷主体承担其所需电力服务及相关基础设施的全部成本，避免转嫁居民用户；联邦能源监管委员会须在90天内修订输电定价，能源信息署同步扩大数据中心用电统计。州级在自备电源、加收费用等方面留有空间。",
    "topics": [
     "电力供需",
     "政策",
     "国际"
    ],
-   "region": "美国",
    "hotspot": "aidc-power-2026",
-   "confidence": "high",
-   "reviewNote": "法案条款、成本分摊范围与实施时序需以美国联邦公报和FERC文本复核",
-   "lengthWarning": false,
    "sources": [
-    {
-     "title": "New federal law aims to protect residents from data center electricity costs, but questions remain",
-     "publisher": "WCPO 9 News",
-     "date": "2026-12-10 13:21",
-     "url": "https://www.wcpo.com/news/local-news/new-federal-law-aims-to-protect-residents-from-data-center-electricity-costs-but-questions-remain",
-     "feed": "International Grid & Power"
-    },
     {
      "title": "How the new Jobs Act will impact future data center development",
      "publisher": "Network World",
-     "date": "2026-12-10 05:24",
-     "url": "https://www.networkworld.com/article/4258753/how-the-new-jobs-act-will-impact-future-data-center-development.html",
-     "feed": "International Grid & Power"
+     "date": "2026-12-09 22:00",
+     "url": "https://www.networkworld.com/article/4258753/how-the-new-jobs-act-will-impact-future-data-center-development.html"
     },
     {
      "title": "Post-BAAJA, states have sway over data center power",
      "publisher": "Latitude Media",
      "date": "2026-12-10 04:32",
-     "url": "https://www.latitudemedia.com/news/post-baaja-states-have-sway-over-data-center-power/",
-     "feed": "International Grid & Power"
+     "url": "https://www.latitudemedia.com/news/post-baaja-states-have-sway-over-data-center-power/"
     }
    ]
   },
@@ -344,7 +301,7 @@
    "region": "甘肃",
    "hotspot": "aidc-power-2026",
    "confidence": "medium",
-   "reviewNote": "来源为自媒体，33万P、电价及绿电直供节约金额需与甘肃省、庆阳集群官方口径复核",
+   "reviewNote": "剔除：33万P、0.398元/千瓦时等核心数据系11月24日庆阳“东数西算”第49次推进会发布，非当日动态；原稿“2026年前五个月绿电直供节约成本超1300万元”“目标到户电价降至0.36元”“全年自然冷却超10个月”在市政府及陇东报报道中检索不到，来源为自媒体转述。",
    "lengthWarning": false,
    "sources": [
     {
@@ -354,120 +311,52 @@
      "url": "https://user.guancha.cn/main/content?id=1787218",
      "feed": "电力供需"
     }
-   ]
+   ],
+   "drop": true
   },
   {
    "title": "霍尔木兹海峡扰动延续 国际油价区间震荡",
-   "summary": "2026年霍尔木兹海峡扰动延续，油轮通行一度近乎停滞，市场依靠替代出口路线、紧急库存和需求走弱部分对冲供给冲击，但柴油、液化天然气短缺与运价上升仍推高能源成本。美方要求航运企业承担更高风险增加通行，未承诺在霍尔木兹海峡和曼德海峡提供额外军事支持。12月9日，布伦特原油收于89.7美元/桶、跌1.16%，WTI收于82.01美元/桶、跌0.34%；美国商业原油库存增加240万桶至4.25亿桶，原油产量增至1421.5万桶/日。地缘风险溢价与库存累积相互对冲，油价短期区间震荡，进口燃料成本传导压力仍需跟踪。",
+   "summary": "12月9日国际油价小幅收跌：布伦特原油期货主力合约报89.7美元/桶，跌1.16%；WTI报82.01美元/桶，跌0.34%。美国能源信息署数据显示，12月4日当周美国商业原油库存增加240万桶至4.25亿桶，原油产量增加12.7万桶至1421.5万桶/日。美伊在海峡仍处僵持，油价短期区间震荡。",
    "topics": [
     "原油",
     "霍尔木兹海峡",
     "航运"
    ],
-   "region": "全球",
    "hotspot": "hormuz-2026",
-   "confidence": "high",
-   "reviewNote": "油价与库存为EIA及交易所口径，霍尔木兹海峡通行与军事支持信息需持续跟踪",
-   "lengthWarning": false,
    "sources": [
-    {
-     "title": "Take risk and get oil through Strait of Hormuz: US tells shipowners",
-     "publisher": "Business Standard",
-     "date": "2026-12-10 12:58",
-     "url": "https://www.business-standard.com/world-news/take-risk-and-get-oil-through-strait-of-hormuz-us-tells-shipowners-126121000223_1.html",
-     "feed": "International"
-    },
-    {
-     "title": "Oil And Gas Markets Adapt To Hormuz Disruption In 2026",
-     "publisher": "bernama",
-     "date": "2026-12-10 12:16",
-     "url": "https://www.bernama.com/en/news.php?id=2646191",
-     "feed": "International"
-    },
-    {
-     "title": "Midweek Oil Wrap: Brent Crude Holds Below $90 Despite Iran’s Hormuz Threats As US Oil Inventories Climb",
-     "publisher": "Yahoo Finance",
-     "date": "2026-12-10 10:50",
-     "url": "https://finance.yahoo.com/energy/articles/midweek-oil-wrap-brent-crude-025001823.html",
-     "feed": "International"
-    },
-    {
-     "title": "US urges shipowners to increase oil shipments through Strait of Hormuz - FT",
-     "publisher": "Iran International",
-     "date": "2026-12-10 09:32",
-     "url": "https://www.iranintl.com/en/202612104330",
-     "feed": "International"
-    },
     {
      "title": "EIA周度数据全口径累库，油价日内走的挣扎",
      "publisher": "新浪财经",
      "date": "2026-12-10 06:36",
-     "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-10/doc-inkcqznr3690617.shtml",
-     "feed": "中东局势与油气"
+     "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-10/doc-inkcqznr3690617.shtml"
     },
     {
-     "title": "Oil settles $1 lower on hefty US crude stock build",
-     "publisher": "Reuters",
-     "date": "2026-12-10 04:29",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZndrLXIzbmtIUEwzMjNsdzZmbUtfeFAxYjZZNDE5WUcyRHF0TU82QU9fVHpnZWctM0dORjhGemVWSW1jOFh0UkdHbHlxUWxuSVRjTWgtay04WWxFUFowVnZsa0NaN1pWUzcxbzhIZlY2ekw4X0xfZGdweFBZTmNsQ1dLbTFYVXdsQjZvNmFVYlNsNmpuVHdMRWlNZFoyWjA?oc=5",
-     "feed": "International"
+     "title": "Take risk and get oil through Strait of Hormuz: US tells shipowners",
+     "publisher": "Business Standard",
+     "date": "2026-12-10 12:58",
+     "url": "https://www.business-standard.com/world-news/take-risk-and-get-oil-through-strait-of-hormuz-us-tells-shipowners-126121000223_1.html"
     },
     {
-     "title": "Crude Oil Settles Lower Following EIA Report",
-     "publisher": "WSJ",
-     "date": "2026-12-10 04:27",
-     "url": "https://www.wsj.com/finance/commodities-futures/oil-flat-middle-east-flows-seem-resilient-6b2bddab",
-     "feed": "International"
-    },
-    {
-     "title": "Crude Oil Prices Erase Early Gains on a Bearish EIA Inventory Report",
-     "publisher": "Barchart.com",
-     "date": "2026-12-10 04:22",
-     "url": "https://www.barchart.com/story/news/9213129/crude-oil-prices-erase-early-gains-on-a-bearish-eia-inventory-report",
-     "feed": "International"
-    },
-    {
-     "title": "The Hormuz stalemate: America's blockade of the strait is a battle between Tehran's economic resources and Washington's political will",
-     "publisher": "https://theins.press/en",
-     "date": "2026-12-10 03:33",
-     "url": "https://theins.press/en/politics/300335",
-     "feed": "International"
-    },
-    {
-     "title": "Oil Little Changed Amid Gulf Shipping Risks and Rising Stocks",
-     "publisher": "WSJ",
-     "date": "2026-12-10 01:59",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNajlraEpYRHhyNTZ0Q2g1cXRPNDVsRWJaczdjUDVXeC1aX0JXTjZTNDFnamZhbll1ODdZdm11emhDMnJJT0lIX19BYXZZNVo3dE5zM0R1TG94VVRiRnZybWVPbjFxTjM0NjRYSDI1VzZ2X2tCa3pEdE5jY3BJS2RsaXVmeVFEM1NfNFRGMnNacVdqLU1DcDBJVjQzUHdJWTJ2aFJpVXAtWi12MzRyLUs4?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "Iran’s Army Navy Says Oil Tanker Caught Fire After Striking Mine East of Strait of Hormuz: who 6 outlets blamed",
-     "publisher": "NewsCord",
-     "date": "2026-12-10 01:57",
-     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPN2tUVTRvaHk2Z3poS0NGbHBqSVgxUGFwd3ZqSmpqUDlINng0N0s0S3diOXF6T3Z4X2xxOTV0c2xkQmNUdXVmc0QyZHZiaU9FNy1sWjVNNDBPLXFjdDlKcjFWa29YZml4bEFVa3pTckNNY2xsbkNHQS1GV3JqUXhLUGxSUHNydlZYMF92R0hxZTVtUGZGaUhGMlR1bHMtRHVqOTRVSm9UOHNKMWtQZXdUQy1ycjhwcnBYQXF4ZmQ4UG4tcFhwMUhlZUtXOThTWDFQS2VuZVpaeHEzUmJDWnpReEppcGI4RmdoVEE?oc=5",
-     "feed": "International"
+     "title": "Oil And Gas Markets Adapt To Hormuz Disruption In 2026",
+     "publisher": "Bernama",
+     "date": "2026-12-10 12:16",
+     "url": "https://www.bernama.com/en/news.php?id=2646191"
     }
    ]
   },
   {
-   "title": "国际天然气价格低位整理 冬季降温后仍存回升空间",
-   "summary": "12月9日国际天然气价格低位整理：TTF 1月合约报76.405欧元/兆瓦时，跌2.64%；JKM 2月合约报23.785美元/百万英热单位，跌2.77%；美国亨利港1月期货报3.678美元/百万英热单位，涨2.25%。LNG Canada将基蒂马特出口设施维护延长至12月17日；韩国燃气公司与卡塔尔能源签署2028—2031年每年160万吨短期LNG合同；德国SEFE须在12月15日前利用德国和奥地利储气设施再储8太瓦时。亚洲高温天气结束、欧洲储气库容率偏低，随着冬季降温，价格仍有回升可能，需持续跟踪进口燃料成本变化。",
+   "title": "国际天然气期货低位整理 降温后仍存回升空间",
+   "summary": "12月9日国际天然气期货低位整理：TTF1月合约报76.405欧元/兆瓦时，跌2.64%；JKM2月合约报23.785美元/百万英热单位，跌2.77%；美国亨利港1月期货报3.678美元/百万英热单位，涨2.25%。亚洲高温天气结束，欧洲储气库容率仍偏低，冬季降温后价格仍有回升可能。",
    "topics": [
     "天然气",
     "国际"
    ],
-   "region": "全球",
-   "hotspot": "hormuz-2026",
-   "confidence": "medium",
-   "reviewNote": "价格为期货机构整理，需与ICE、Platts等原始报价复核",
-   "lengthWarning": false,
    "sources": [
     {
      "title": "华泰期货：亚洲高温回落，天然气价格底部整理",
-     "publisher": "新浪财经",
+     "publisher": "华泰期货",
      "date": "2026-12-10 09:58",
-     "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-10/doc-inkcrfup3699558.shtml",
-     "feed": "燃料价格"
+     "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-10/doc-inkcrfup3699558.shtml"
     }
    ]
   }
@@ -1037,5 +926,5 @@
    "id": "c45"
   }
  ],
- "publishedAt": "2026-12-10T13:55:48+08:00"
+ "publishedAt": "2026-12-10T14:22:19+08:00"
 }
