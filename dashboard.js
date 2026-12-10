@@ -87,13 +87,13 @@
         '<span class="gov-arch-step">02 · 多维实测数据底座</span>' +
         '<h3>全球' + econCount + '个经济体与国内' + provCount + '省数据库</h3>' +
         '<p>覆盖用电需求、一次能源与电气化率、气象水文度日数、18 电网与算力/冷暖曲线及 180 条 Wind 序列。</p>' +
-        '<div class="gov-arch-links"><a href="#data/sources-nav">84个一手数据源官网 ↗</a><a href="#demand/cn">全球与' + provCount + '省用电 ↗</a><a href="#world/elec">电气化率 ↗</a><a href="#supply">气象与保供 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#econ">“电力看经济”监测 ↗</a><a href="#data/sources-nav">84个一手数据源 ↗</a><a href="#demand/cn">全球与' + provCount + '省用电 ↗</a><a href="#world/elec">电气化率 ↗</a><a href="#supply">气象与保供 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">03 · 深度研判与知识体系</span>' +
         '<h3>知识专栏 · 7×7 专报 · 政策 · 观点</h3>' +
         '<p>49 篇六维趋势专论（多轮思考合成）、<strong>' + polRev + '/' + polTotal + '</strong> 份政策五维研判、<strong>' + vwTotal + '</strong> 条原始观点与 ' + kgNodes + ' 词条图谱（' + kgConnected + ' 已连边 / ' + kgEdges + ' 条边）。</p>' +
-        '<div class="gov-arch-links"><a href="#knowledge">知识与图谱 ↗</a><a href="#knowledge/mechanisms">15项核心机制 ↗</a><a href="#knowledge/tables">3张经验速查表 ↗</a><a href="#trends">49篇专报 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#knowledge">知识与图谱 ↗</a><a href="#knowledge/mechanisms">15项核心机制 ↗</a><a href="#knowledge/tables">3张经验速查表 ↗</a><a href="#briefs">月度耦合简报 ↗</a><a href="#trends">49篇专报 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">04 · 定量模型与回测验证</span>' +

@@ -453,6 +453,10 @@ def build():
         "primarySourceSites": len(json.loads((DATA / "sources" / "primary-sources-directory.json").read_text(encoding="utf-8")).get("sites", [])) if (DATA / "sources" / "primary-sources-directory.json").is_file() else 84,
         "domesticPlans": len(json.loads((DATA / "planning" / "domestic-plans.json").read_text(encoding="utf-8")).get("ledgers", [])) if (DATA / "planning" / "domestic-plans.json").is_file() else 19,
         "internationalPlans": len(json.loads((DATA / "planning" / "international-plans.json").read_text(encoding="utf-8")).get("plans", [])) if (DATA / "planning" / "international-plans.json").is_file() else 42,
+        "econProducts": len(json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8")).get("industrialProductsComparison", {}).get("products", [])) if (DATA / "econ" / "power-economy-monitor.json").is_file() else 12,
+        "econEmergingSubsectors": len(json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8")).get("emergingSubsectorsTable", {}).get("subsectors", [])) if (DATA / "econ" / "power-economy-monitor.json").is_file() else 6,
+        "monthlyBriefsCount": len(json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else 2,
+        "monthlyBriefLatestMonth": json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("latestMatchedMonth", "2026-10") if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else "2026-10",
     }
 
     snapshot_contents = {

@@ -34,8 +34,10 @@
     if (page === 'overview' || page === 'atlas') return [];
     if (page === 'views') return focus === 'compare' ? ['batch3-planning.js'] : [];
     if (page === 'hotspot') return focus === 'calendar' ? ['batch1-hub.js'] : [];
+    if (page === 'econ') return ['batch4-econ.js'];
     if (page === 'data') {
       if (focus === 'sources-nav') return ['batch1-hub.js'];
+      if (focus === 'econ-monitor') return ['batch4-econ.js'];
       if (focus) return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
       return ['knowledge-graph.js', 'series-browser.js', 'resources.js', 'knowledge-findings-a.js', 'knowledge-findings-b.js', 'knowledge-measurements.js', 'datahub.js'];
     }
@@ -45,7 +47,8 @@
     if (page === 'policy') return ['cn-plans', 'intl-plans', 'plan-compare'].includes(focus) ? ['batch3-planning.js'] : ['knowledge-graph.js', 'intel.js'];
     if (page === 'supply') return ['supply-monitor.js'];
     if (page === 'load') return ['public-load.js'];
-    if (page === 'series' || page === 'briefs') return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
+    if (page === 'series') return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
+    if (page === 'briefs') return ['batch4-econ.js'];
     if (page === 'knowledge') {
       if (!focus) return ['knowledge-sources.js', 'knowledge-graph.js', 'batch1-hub.js'];
       if (focus === 'terms' || focus.startsWith('terms-') || focus === 'mechanisms' || focus.startsWith('mechanisms-') || focus === 'tables' || focus.startsWith('tables-')) {
@@ -123,6 +126,7 @@
     data: {label:'数据体系', tabs:[
       ['data','目录与检索'],
       ['data/sources-nav','一手数据源导航'],
+      ['econ','“电力看经济”监测'],
       ['demand','全球与31省用电'],
       ['world','各国能源与电气化'],
       ['atlas','分省发电地图'],
@@ -152,9 +156,10 @@
       ['knowledge/cases','公众号实证案例库 (250篇)']
     ]},
     study: {label:'深度研究', tabs:[
+      ['briefs','参阅周报与月度简报'],
       ['trends','现状与趋势报告 (49篇)'],
       ['literature','文献与基准参数'],
-      ['research','研究方法与简报']
+      ['research','研究方法']
     ]},
     tools: {label:'定量工具', tabs:[
       ['tools','工具工作台'],
@@ -165,7 +170,7 @@
       ['tools/fuel','专题快捷测算 (4套)']
     ]}
   };
-  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
+  const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', econ:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
     policy:'policy', views:'views', knowledge:'knowledge', graph:'knowledge', ontology:'knowledge', trends:'study', literature:'study', research:'study', briefs:'study', tools:'tools'};
 
   function contextSwitchBar(page, focus) {
@@ -196,12 +201,14 @@
         ['graph', '1—2 跳交互关联子图与传导路径追踪 (' + ((data().metaStats?.kgNodes) || 600) + '节点·' + ((data().metaStats?.kgEdges) || 807) + '边)'],
         ['ontology', '七大类标准实体词表与一期确定性映射规则']
       ];
-    } else if (page === 'research' || page === 'briefs') {
-      label = '研究方法与样例';
-      current = page;
+    } else if (page === 'econ') {
+      label = '电力与经济联动层级';
+      current = 'econ';
       items = [
-        ['research', '13 个核心研究方向与 6 类前沿方法框架'],
-        ['briefs', '研究简报成果写作样例 (3份合成算例)']
+        ['econ', '全国月度固定主表 · 6类新动能频次附表 · 12类工业品对照'],
+        ['tools/econ', '粤琼黔分行业月度用电拉动测算'],
+        ['tools/lmdi-econ', '10省区 LMDI 分解与 16 部门投入产出传导'],
+        ['briefs', '《月度电力与经济耦合简报》（白底 A4 PDF）']
       ];
     } else if (page === 'tools' && classicToolIds.includes(focus)) {
       label = '专题快捷测算器';
@@ -402,6 +409,16 @@
         facts:[['数据板块','15','类'],['全球/分省','35国·31省']],
         run:m => window.LabDataHub.render(m)};
     },
+    econ() {
+      const ms = data().metaStats || {};
+      const pCnt = String(ms.econProducts || 12);
+      const eCnt = String(ms.econEmergingSubsectors || 6);
+      const latestYm = String(ms.monthlyBriefLatestMonth || '2026-10');
+      return {kicker:'数据体系 · “电力看经济”高频监测专区', title:'宏观经济、重点工业品实物产量与分行业用电高频耦合监测', badge:'real',
+        lead:'在站内粤琼黔分行业月度拉动与 10 省区 LMDI 工具基础上按真实公开统计粒度分层建设：① 月度固定主表逐期跟踪三次产业、四大高载能与高技术及装备制造业用电增速与拉动百分点，配同月 ERA5 冷暖度日数与流域降水标注；② 单列 '+eCnt+' 类新动能多频次观察附表（区分统计局“三新”工业口径与外贸“新三样”口径，未公开期次一律如实标“未发布”严禁插值）；③ 对照国家统计局 '+pCnt+' 类重点工业品官方同口径可比同比增速（支持 1—2 月合并对齐、社零出口配 PPI 量价参照，并固定提示鲁苏浙冀粤分布式光伏与鲁疆蒙桂滇自备电厂对电网表观售电量的影响）。',
+        facts:[['工业品/新动能',pCnt+'·'+eCnt,'项'],['最新对账期',latestYm],['缺失期次纪律','未发布零插值']],
+        run:m => window.LabBatch4Econ.renderEconMonitor(m)};
+    },
     demand(focus) {
       if (typeof focus === 'string' && (focus === 'cn' || focus.startsWith('cn-'))) {
         return {kicker:'数据体系 · 国内分省用电', title:'中国全国及 31 省区全社会用电量与发用电平衡',
@@ -594,11 +611,14 @@
         facts:[['研究方向','13','个'],['前沿方法','6','类'],['模型模块','8','个']],
         run:m => window.LabResearch.render(m, focus)};
     },
-    briefs() {
-      return {kicker:'深度研究 · 成果样例', title:'研究简报样例', badge:'demo',
-        lead:'三份样例展示把测算结果写成研究简报的过程，分别对应行业用电贡献、月度电量平衡和晚峰保供缺口。样例使用合成数据，数字不对应任何真实地区。',
-        facts:[['样例','3','份']],
-        run:m => window.LabResources.products(m)};
+    briefs(focus) {
+      const ms = data().metaStats || {};
+      const bCnt = String(ms.monthlyBriefsCount || 2);
+      const latestYm = String(ms.monthlyBriefLatestMonth || '2026-10');
+      return {kicker:'深度研究 · 定期参阅简报归档', title:'《月度电力与经济耦合简报》与定期参阅周报专区', badge:'real',
+        lead:'每日清晨 05:30 谷段自动扫描国家统计局规模以上工业能源月报与国家能源局全社会分产业用电月报，当同月双源数据双双出齐时自动执行三次产业与新动能拉动拆解、12 类重点工业品同口径产电对照、ERA5 冷暖度日与流域枯水还原及 100% 统计锚点硬核对，整编成稿并支持一键打印或导出白底 A4 PDF（早期 3 份定量方法合成写作样例保留于页底折叠备查）。',
+        facts:[['已整编月报',bCnt,'期'],['最新出齐期次',latestYm],['排版与导出','白底 A4 PDF']],
+        run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
     },
     tools(focus) {
       const t = tools.find(x => x.id === focus);
@@ -629,6 +649,7 @@
   const titles = {overview:'研究总览', knowledge:'实证研究专题'};
 
   function moved(page, focus) {
+    if (page === 'data' && focus === 'econ-monitor') return 'econ';
     if (page === 'resources') {
       if (!focus || focus === 'data') return 'data';
       return {observations:'series', products:'briefs', models:'tools'}[focus] || 'data/'+focus;
@@ -687,7 +708,6 @@
       : isKnowledgeTables ? 'knowledge/tables'
       : isKnowledgeCases ? 'knowledge/cases'
       : page==='graph' || page==='ontology' ? 'knowledge'
-      : page==='briefs' ? 'research'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);

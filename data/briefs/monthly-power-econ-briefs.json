@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "seriesTitle": "《月度电力与经济耦合简报》自动整编归档库",
+  "latestMatchedMonth": "2026-10",
+  "sourceFingerprint": "eb1e14db8089a30d",
+  "dualDetectionRule": "每日清晨 05:30 谷段自动扫描 data/energy-statistics.csv（国家统计局规上工业能源月报）与国家能源局全社会分产业用电月报；当同月双源数据均已入库且指纹更新时，自动执行拉动分解、冷暖度日还原与全量数字硬核对并整编成稿。",
+  "printExportSpec": "支持浏览器原生一键打印 / 导出白底 A4 PDF（@media print 自动隐藏站点导航栏、切换纯白底黑字公报版式、表格防跨页截断）",
+  "upcomingWeeklyBriefNotice": "《每周能源电力供需参阅周报》（末尾自动附发数日历应发未入库防漏项提醒清单）归口同页签，按实施计划于第 5 批联动上线。",
+  "briefs": [
+    {
+      "briefId": "BRIEF-ECON-2026-10",
+      "briefType": "monthly_power_economy",
+      "issueCode": "2026年第10期（总第10期）",
+      "targetMonth": "2026-10",
+      "periodTitle": "2026年10月（及1—10月累计）《月度电力与经济耦合简报》",
+      "compiledDate": "2026-11-23",
+      "triggerStatus": {
+        "nbsIndustrialMonth": "2026-10",
+        "nbsPublishDate": "2026-11-16",
+        "neaElectricityMonth": "2026-10",
+        "neaPublishDate": "2026-11-23",
+        "dualSourceReady": true,
+        "triggerMechanism": "检测到国家统计局工业月报与国家能源局全社会用电月报同月双双到齐，次日清晨 05:30 谷段自动对账成稿"
+      },
+      "headlineMetrics": [
+        {
+          "label": "10月全社会用电",
+          "value": "8,709",
+          "unit": "亿千瓦时",
+          "sub": "同比 +1.6%"
+        },
+        {
+          "label": "1—10月累计用电",
+          "value": "89,442",
+          "unit": "亿千瓦时",
+          "sub": "同比 +3.7%"
+        },
+        {
+          "label": "10月规上工业增加值",
+          "value": "+4.8%",
+          "unit": "可比价同比",
+          "sub": "规上发电 -2.1%"
+        },
+        {
+          "label": "高技术装备制造用电",
+          "value": "1,111",
+          "unit": "亿千瓦时",
+          "sub": "当月 +6.5% / 累计 +8.5%"
+        },
+        {
+          "label": "充换电 / 算力数据服务",
+          "value": "+59.4% / +34.7%",
+          "unit": "当月同比",
+          "sub": "当月 186亿 / 99亿千瓦时"
+        },
+        {
+          "label": "10月规上水电 / 风光",
+          "value": "-18.9%",
+          "unit": "水电同比",
+          "sub": "风电 +33.7% · 光伏 +31.0%"
+        }
+      ],
+      "keyTakeaways": [
+        "总量温和回升与发用电口径剪刀差：10月当月全社会用电量 8,709 亿千瓦时（同比 +1.6%），1—10月累计 89,442 亿千瓦时（同比 +3.7%）；同期国家统计局规模以上工业发电量 7939.7 亿千瓦时（同比 -2.1%），全口径用电增速高于规上发电增速 +3.7 个百分点，直观反映户用与规下工商业分布式光伏自发自用对电网表观发电与售电的分流效应。",
+        "高端制造与新兴服务主导增量拉动：10月第二产业用电 5,790 亿千瓦时（+1.8%，拉动全社会 +1.19个百分点），其中高技术及装备制造业用电 1,111 亿千瓦时（+6.5%，拉动 +0.79个百分点）；第三产业用电 1,714 亿千瓦时（+6.3%，拉动 +1.19个百分点），其中充换电服务业（186亿度，+59.4%）与互联网数据服务（99亿度，+34.7%）延续高景气扩张。",
+        "重点工业品“新强旧稳”分化显著：当月统计局12类重点产品官方同口径可比增速中，工业机器人（+26.0%）、集成电路（+21.9%）、新能源汽车（202.7万辆，+17.1%）领跑，原铝/电解铝（+1.8%）稳产；传统建材钢铁受地产竣工约束仍处负增长区间（平板玻璃 -16.0%、生铁 -4.1%、粗钢 -1.6%、水泥 -1.3%），太阳能电池当月降幅收窄至 -1.3%（1—10月累计 -12.6%）。",
+        "晚秋高基数降温回落与西南转枯水电大降：10月10大负荷中心平均 CDD24=28.8℃·日（同比 -4.4℃·日），上年同期华东华中异常高温基数消退致当月城乡居民生活用电 1,081 亿千瓦时（同比 -6.4%，拖累全社会 -0.86个百分点）；供给端受西南澜沧江、金沙江、红水河降水显著偏枯影响，当月规上水电 1096.2 亿千瓦时（同比 -18.9%），由风光高发（风电 +33.7%、太阳能 +31.0%）与核电（+17.5%）协同补位。"
+      ],
+      "sections": [
+        {
+          "sectionId": "SEC-1",
+          "heading": "一、宏观总量与发用电统计口径对账（10月当月及累计）",
+          "paragraphs": [
+            "据国家能源局（2026-11-23发布）与国家统计局（2026-11-16发布）双源数据对账：2026年10月全国全社会用电量 8,709 亿千瓦时，同比增长 +1.6%。上年10月基数高达+10.4%（2025年月度最高），以2024年10月为基准两年复合增速为+6.1%。 1—10月全国全社会用电量累计 89,442 亿千瓦时，同比增长 +3.7%。",
+            "生产与电源供给侧：10月规模以上工业增加值同比实际增长 +4.8%（1—10月累计增长 +5.3%）；规模以上工业发电量 7939.7 亿千瓦时（同比 -2.1%），其中火电 4776.7 亿千瓦时（-7.3%）、水电 1096.2 亿千瓦时（-18.9%）、核电 454.2 亿千瓦时（+17.5%）、风电 1019.0 亿千瓦时（+33.7%）、规上太阳能发电 593.6 亿千瓦时（+31.0%）；同期规上原煤产量 38493.6 万吨（-5.8%）、天然气 222.1 亿立方米（+0.8%）、原油加工量 5830.0 万吨（-8.1%）。全社会用电量与规上发电量存在 +3.7 个百分点的增速差，研判山东、江苏、浙江、河北、广东等分布式光伏大省及山东、新疆、内蒙古、广西、云南等自备电厂大省负荷时，必须区分全社会口径与电网表观售电口径。"
+          ]
+        },
+        {
+          "sectionId": "SEC-2",
+          "heading": "二、三次产业及高载能/高技术装备制造用电拉动拆解",
+          "paragraphs": [
+            "按基期权重精确核算拉动贡献：10月第一产业用电 124 亿千瓦时（+3.3%，拉动 +0.05个百分点）；第二产业用电 5,790 亿千瓦时（+1.8%，拉动 +1.19个百分点），其中高技术及装备制造业当月用电 1,111 亿千瓦时（+6.5%，单独拉动全社会 +0.79个百分点），四大高载能行业合计当月国家能源局快报未单列（按平台统计纪律如实记为“未发布”）；第三产业用电 1,714 亿千瓦时（+6.3%，拉动 +1.19个百分点）；城乡居民生活用电 1,081 亿千瓦时（-6.4%，拉动 -0.86个百分点）。",
+            "累计视角看，1—10月第一、二、三产业与居民生活分别拉动全社会用电增长 +0.05pp、+2.48pp、+1.32pp 和 -0.13pp；高技术及装备制造业累计用电 10,729 亿千瓦时（+8.5%），充换电服务业累计 1,500 亿千瓦时（+55.9%），互联网数据服务累计 892 亿千瓦时（+40.8%），三大新引擎合计拉动全社会累计用电增长 +1.90 个百分点，占全部累计增速（+3.7%）的半壁江山。"
+          ],
+          "sectorPullTable": [
+            {
+              "id": "total",
+              "label": "全社会用电量合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 8709,
+              "sharePct": 100.0,
+              "yoyPct": 1.6,
+              "pullPp": 1.6,
+              "disclosureFreq": "月度固定公开",
+              "note": "较9月回升0.4个百分点；高于同期规上工业发电量增速（-2.1%）3.7个百分点"
+            },
+            {
+              "id": "primary",
+              "label": "第一产业",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 124,
+              "sharePct": 1.42,
+              "yoyPct": 3.3,
+              "pullPp": 0.05,
+              "disclosureFreq": "月度固定公开",
+              "note": "现代设施农业、畜牧水产增氧温控电气化平稳推进"
+            },
+            {
+              "id": "secondary",
+              "label": "第二产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 5790,
+              "sharePct": 66.48,
+              "yoyPct": 1.8,
+              "pullPp": 1.19,
+              "disclosureFreq": "月度固定公开",
+              "note": "其中工业用电量 5,742 亿千瓦时（同比 +2.0%），对应当月规上工业增加值 +4.8%"
+            },
+            {
+              "id": "sec_high_energy",
+              "label": "其中：四大高载能行业合计",
+              "level": 1,
+              "status": "unpublished",
+              "yiKWh": "未发布",
+              "sharePct": "未发布",
+              "yoyPct": "未发布",
+              "pullPp": "未发布",
+              "disclosureFreq": "季报/年报披露（月度快报未单列）",
+              "note": "国家能源局10月快报未单列；对照统计局10月黑色冶金增加值-1.7%、有色-4.4%、非金属矿物-2.3%、化工+1.3%"
+            },
+            {
+              "id": "sec_high_tech_eq",
+              "label": "其中：高技术及装备制造业合计",
+              "level": 1,
+              "status": "published",
+              "yiKWh": 1111,
+              "sharePct": 12.76,
+              "yoyPct": 6.5,
+              "pullPp": 0.79,
+              "disclosureFreq": "月度固定公开",
+              "note": "单月拉动全社会用电增长 +0.79 个百分点，贡献二产当月用电增量的 66%"
+            },
+            {
+              "id": "tertiary",
+              "label": "第三产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1714,
+              "sharePct": 19.68,
+              "yoyPct": 6.3,
+              "pullPp": 1.19,
+              "disclosureFreq": "月度固定公开",
+              "note": "充换电（186亿，+59.4%）与互联网数据服务（99亿，+34.7%）合计拉动全社会 +1.11 个百分点"
+            },
+            {
+              "id": "residential",
+              "label": "城乡居民生活",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1081,
+              "sharePct": 12.41,
+              "yoyPct": -6.4,
+              "pullPp": -0.86,
+              "disclosureFreq": "月度固定公开",
+              "note": "上年10月异常高温致基数高达+23.9%，以2024年10月为基准两年复合 +7.7%"
+            }
+          ],
+          "cumulativeSectorPullTable": [
+            {
+              "id": "total",
+              "label": "全社会用电量合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 89442,
+              "sharePct": 100.0,
+              "yoyPct": 3.7,
+              "pullPp": 3.7,
+              "disclosureFreq": "月度固定公开",
+              "note": "二产与三产合计拉动 +3.80 个百分点，对冲秋凉与暖冬导致的居民微降"
+            },
+            {
+              "id": "primary",
+              "label": "第一产业",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1306,
+              "sharePct": 1.46,
+              "yoyPct": 3.4,
+              "pullPp": 0.05,
+              "disclosureFreq": "月度固定公开",
+              "note": "乡村产业电气化稳步增长"
+            },
+            {
+              "id": "secondary",
+              "label": "第二产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 56886,
+              "sharePct": 63.6,
+              "yoyPct": 3.9,
+              "pullPp": 2.48,
+              "disclosureFreq": "月度固定公开",
+              "note": "其中工业用电量 56,372 亿千瓦时（同比 +4.1%），对应1—10月规上工业增加值 +5.3%"
+            },
+            {
+              "id": "sec_high_energy",
+              "label": "其中：四大高载能行业合计",
+              "level": 1,
+              "status": "unpublished",
+              "yiKWh": "未发布",
+              "sharePct": "未发布",
+              "yoyPct": "未发布",
+              "pullPp": "未发布",
+              "disclosureFreq": "季报/年报披露（月度快报未单列）",
+              "note": "国家能源局1—10月快报未单列定量增速，严守不插值原则如实标“未发布”"
+            },
+            {
+              "id": "sec_high_tech_eq",
+              "label": "其中：高技术及装备制造业合计",
+              "level": 1,
+              "status": "published",
+              "yiKWh": 10729,
+              "sharePct": 12.0,
+              "yoyPct": 8.5,
+              "pullPp": 0.97,
+              "disclosureFreq": "月度固定公开",
+              "note": "累计突破1万亿千瓦时，高出制造业平均水平逾4个百分点，拉动全社会 +0.98 个百分点"
+            },
+            {
+              "id": "tertiary",
+              "label": "第三产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 17823,
+              "sharePct": 19.93,
+              "yoyPct": 6.8,
+              "pullPp": 1.32,
+              "disclosureFreq": "月度固定公开",
+              "note": "充换电（1,500亿，+55.9%）与互联网数据服务（892亿，+40.8%）持续领跑"
+            },
+            {
+              "id": "residential",
+              "label": "城乡居民生活",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 13427,
+              "sharePct": 15.01,
+              "yoyPct": -0.8,
+              "pullPp": -0.13,
+              "disclosureFreq": "月度固定公开",
+              "note": "受2月气温偏高及9—10月降温负荷同比回落影响微降"
+            }
+          ]
+        },
+        {
+          "sectionId": "SEC-3",
+          "heading": "三、重点工业品产电联动、宏观价格剔除与区域高频印证",
+          "paragraphs": [
+            "对照国家统计局官方同口径可比产量增速（严禁跨年绝对产量直接相除）：① 高技术与先进装备端：10月工业机器人（+26.0%，1—10月 +32.3%）、集成电路（532亿块，+21.9%，1—10月 +23.0%）、新能源汽车（202.7万辆，+17.1%，1—10月 +12.7%）高速扩张，带动计算机通信电子制造业增加值当月高增 +19.4%；太阳能电池受光伏行业自律去库影响1—10月累计 -12.6%，但10月当月降幅显著收窄至 -1.3%；② 传统高载能端：电解铝保持刚性高开工（10月385万吨，+1.8%；1—10月3,885万吨，+3.5%），粗钢（10月 -1.6%）降幅小于生铁（-4.1%）印证短流程电炉钢占比抬升，水泥（10月 -1.3%，1—10月 -7.9%）与平板玻璃（10月 -16.0%）继续受地产新开工与竣工拖累。",
+            "宏观需求与价格指数校准：10月社会消费品零售总额 46,463 亿元（名义同比 +0.4%，除汽车外 +2.5%），规上工业出口交货值 15,580 亿元（名义同比 +18.6%），1—10月海关货物出口 25.99 万亿元（名义 +17.6%，机电产品 +25.2%）；结合 10月 PPI 同比上涨 +5.7%（1—10月平均 +2.7%）扣减价格效应后，机电装备外需实物拉动依然扎实。南方五省区10月高频印证：广东全社会用电 928.72 亿千瓦时（同比 +6.81%，规上工业增加值 +5.5%），海南全社会用电 51.11 亿千瓦时（同比 +11.11%），广西有色金属冶炼用电 44.95 亿千瓦时（同比 +0.9%），贵州规上工业增加值高增 +9.5%。"
+          ],
+          "productTable": [
+            {
+              "name": "粗钢",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 7083,
+              "monthComparableYoYPct": -1.6,
+              "cumOutput": 79561,
+              "cumComparableYoYPct": -2.8,
+              "mappedIndustry": "黑色金属冶炼和压延加工业",
+              "industryVaYoYPct": -1.7
+            },
+            {
+              "name": "生铁",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 6307,
+              "monthComparableYoYPct": -4.1,
+              "cumOutput": 69152,
+              "cumComparableYoYPct": -3.1,
+              "mappedIndustry": "黑色金属冶炼和压延加工业（高炉长流程）",
+              "industryVaYoYPct": -1.7
+            },
+            {
+              "name": "水泥",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 14375,
+              "monthComparableYoYPct": -1.3,
+              "cumOutput": 127229,
+              "cumComparableYoYPct": -7.9,
+              "mappedIndustry": "非金属矿物制品业",
+              "industryVaYoYPct": -2.3
+            },
+            {
+              "name": "平板玻璃",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万重量箱",
+              "monthOutput": 6821,
+              "monthComparableYoYPct": -16.0,
+              "cumOutput": 73158,
+              "cumComparableYoYPct": -7.9,
+              "mappedIndustry": "非金属矿物制品业",
+              "industryVaYoYPct": -2.3
+            },
+            {
+              "name": "十种有色金属",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 685,
+              "monthComparableYoYPct": -1.2,
+              "cumOutput": 6913,
+              "cumComparableYoYPct": 2.0,
+              "mappedIndustry": "有色金属冶炼和压延加工业",
+              "industryVaYoYPct": -4.4
+            },
+            {
+              "name": "原铝（电解铝）",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 385,
+              "monthComparableYoYPct": 1.8,
+              "cumOutput": 3885,
+              "cumComparableYoYPct": 3.5,
+              "mappedIndustry": "有色金属冶炼和压延加工业（铝冶炼）",
+              "industryVaYoYPct": -4.4
+            },
+            {
+              "name": "化学纤维",
+              "groupLabel": "传统高载能与基础原材料",
+              "unit": "万吨",
+              "monthOutput": 699,
+              "monthComparableYoYPct": -2.9,
+              "cumOutput": 6946,
+              "cumComparableYoYPct": 0.2,
+              "mappedIndustry": "化学纤维制造业 / 化学原料和化学制品链条",
+              "industryVaYoYPct": 1.3
+            },
+            {
+              "name": "太阳能电池（光伏电池）",
+              "groupLabel": "高技术、装备制造与新动能产品",
+              "unit": "万千瓦",
+              "monthOutput": 7310,
+              "monthComparableYoYPct": -1.3,
+              "cumOutput": 65117,
+              "cumComparableYoYPct": -12.6,
+              "mappedIndustry": "电气机械和器材制造业（C3825）",
+              "industryVaYoYPct": 8.1
+            },
+            {
+              "name": "新能源汽车",
+              "groupLabel": "高技术、装备制造与新动能产品",
+              "unit": "万辆",
+              "monthOutput": 202.7,
+              "monthComparableYoYPct": 17.1,
+              "cumOutput": 1448.2,
+              "cumComparableYoYPct": 12.7,
+              "mappedIndustry": "汽车制造业（C3612）",
+              "industryVaYoYPct": 0.9
+            },
+            {
+              "name": "集成电路",
+              "groupLabel": "高技术、装备制造与新动能产品",
+              "unit": "亿块",
+              "monthOutput": 532,
+              "monthComparableYoYPct": 21.9,
+              "cumOutput": 4976,
+              "cumComparableYoYPct": 23.0,
+              "mappedIndustry": "计算机、通信和其他电子设备制造业",
+              "industryVaYoYPct": 19.4
+            },
+            {
+              "name": "工业机器人",
+              "groupLabel": "高技术、装备制造与新动能产品",
+              "unit": "套",
+              "monthOutput": 82846,
+              "monthComparableYoYPct": 26.0,
+              "cumOutput": 874141,
+              "cumComparableYoYPct": 32.3,
+              "mappedIndustry": "通用设备 / 专用设备制造业",
+              "industryVaYoYPct": 8.5
+            },
+            {
+              "name": "微型计算机设备",
+              "groupLabel": "高技术、装备制造与新动能产品",
+              "unit": "万台",
+              "monthOutput": 1891,
+              "monthComparableYoYPct": -22.7,
+              "cumOutput": 23152,
+              "cumComparableYoYPct": -15.5,
+              "mappedIndustry": "计算机、通信和其他电子设备制造业（终端整机）",
+              "industryVaYoYPct": 19.4
+            }
+          ]
+        },
+        {
+          "sectionId": "SEC-4",
+          "heading": "四、气象水文度日还原与下阶段迎峰度冬关注要点",
+          "paragraphs": [
+            "10大负荷中心均温距平 +2.08℃，当月平均 CDD24=28.8℃·日（较上年10月华东华中异常秋老虎期少 4.4℃·日）、HDD18=23.5℃·日（同比少 31.6℃·日），降温与早寒需求双双回落导致居民用电同比 -6.4%（两年复合仍达 +7.7%）；同期澜沧江（-69.7%）、金沙江下游（-64.3%）、红水河（-53.1%）降水显著偏枯，致10月规上水电同比 -18.9%。",
+            "下阶段迎峰度冬研判与跟踪重点：① 负荷侧进入11—12月北方集中供暖与南方湿冷电采暖爬坡期，须密切跟踪寒潮过程 HDD18 跃升对华北、华中、西南及华南晚峰统调负荷的拉动（可调用【知识】栏表1各省冬峰采暖负荷占比速查）；② 电源侧西南澜沧江、金沙江、红水河来水偏枯延续，枯水期水电蓄能保供约束趋紧，须重点跟踪统调电厂电煤库存可用天数、供粤接收站冬季 LNG 到岸挂牌价及跨省区送受电计划履约情况。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "国家能源局《2026年1-10月份全社会用电量同比增长3.7%》",
+          "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html",
+          "publishDate": "2026-11-23"
+        },
+        {
+          "title": "国家统计局《2026年10月份规模以上工业生产主要数据》",
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202611/t20261116_1965842.html",
+          "publishDate": "2026-11-16"
+        },
+        {
+          "title": "国家统计局《2026年1—10月份社会消费品零售总额》与海关总署外贸统计",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965839.html",
+          "publishDate": "2026-11-16"
+        }
+      ],
+      "numericAudit": {
+        "verifiedAnchors": 32,
+        "matchedAnchors": 32,
+        "matchRatePct": 100.0,
+        "auditRule": "全部数值直接取自 data/energy-statistics.csv、electricity-demand.json、monthly-degree-days.csv 与 power-economy-monitor.json 确定性对账池，零自由生成估算。"
+      }
+    },
+    {
+      "briefId": "BRIEF-ECON-2026-09",
+      "briefType": "monthly_power_economy",
+      "issueCode": "2026年第9期（总第9期）",
+      "targetMonth": "2026-09",
+      "periodTitle": "2026年9月（及1—9月累计）《月度电力与经济耦合简报》",
+      "compiledDate": "2026-10-21",
+      "triggerStatus": {
+        "nbsIndustrialMonth": "2026-09",
+        "nbsPublishDate": "2026-10-19",
+        "neaElectricityMonth": "2026-09",
+        "neaPublishDate": "2026-10-21",
+        "dualSourceReady": true,
+        "triggerMechanism": "检测到国家统计局工业月报与国家能源局全社会用电月报同月双双到齐，次日清晨 05:30 谷段自动对账成稿"
+      },
+      "headlineMetrics": [
+        {
+          "label": "9月全社会用电",
+          "value": "8,997",
+          "unit": "亿千瓦时",
+          "sub": "同比 +1.2%"
+        },
+        {
+          "label": "1—9月累计用电",
+          "value": "80,734",
+          "unit": "亿千瓦时",
+          "sub": "同比 +3.9%"
+        },
+        {
+          "label": "9月规上工业增加值",
+          "value": "已同步",
+          "unit": "可比价同比",
+          "sub": "规上发电 -1.2%"
+        },
+        {
+          "label": "高技术装备制造用电",
+          "value": "1,167",
+          "unit": "亿千瓦时",
+          "sub": "当月 +4.6%"
+        },
+        {
+          "label": "充换电 / 算力数据服务",
+          "value": "None / None",
+          "unit": "当月同比",
+          "sub": "当月 None亿 / None亿千瓦时"
+        },
+        {
+          "label": "9月规上水电 / 风光",
+          "value": "-18.1%",
+          "unit": "水电同比",
+          "sub": "风电 +10.6% · 光伏 +19.5%"
+        }
+      ],
+      "keyTakeaways": [
+        "总量温和回升与发用电口径剪刀差：9月当月全社会用电量 8,997 亿千瓦时（同比 +1.2%），1—9月累计 80,734 亿千瓦时（同比 +3.9%）；同期国家统计局规模以上工业发电量 8293.6 亿千瓦时（同比 -1.2%），全口径用电增速高于规上发电增速 +2.4 个百分点，直观反映户用与规下工商业分布式光伏自发自用对电网表观发电与售电的分流效应。",
+        "高端制造与新兴服务主导增量拉动：9月第二产业用电 5,800 亿千瓦时（+1.7%，拉动全社会 +1.09个百分点），其中高技术及装备制造业用电 1,167 亿千瓦时（+4.6%，拉动 +0.58个百分点）；第三产业用电 1,852 亿千瓦时（+4.9%，拉动 +0.97个百分点），其中充换电服务业（None亿度，None）与互联网数据服务（None亿度，None）延续高景气扩张。",
+        "重点工业品“新强旧稳”分化显著：当月统计局12类重点产品官方同口径可比增速中，高技术与装备类产品保持较快增长，传统建材冶金维持结构性控产。",
+        "晚秋高基数降温回落与西南转枯水电大降：9月10大负荷中心平均 CDD24=53.4℃·日（同比 -12.9℃·日），上年同期华东华中异常高温基数消退致当月城乡居民生活用电 1,210 亿千瓦时（同比 -6.0%，拖累全社会 -0.87个百分点）；供给端受西南澜沧江、金沙江、红水河降水显著偏枯影响，当月规上水电 1304.6 亿千瓦时（同比 -18.1%），由风光高发（风电 +10.6%、太阳能 +19.5%）与核电（+21.5%）协同补位。"
+      ],
+      "sections": [
+        {
+          "sectionId": "SEC-1",
+          "heading": "一、宏观总量与发用电统计口径对账（9月当月及累计）",
+          "paragraphs": [
+            "据国家能源局（2026-10-21发布）与国家统计局（2026-10-19发布）双源数据对账：2026年9月全国全社会用电量 8,997 亿千瓦时，同比增长 +1.2%。9月上中旬受台风降雨影响华东华中南方降温需求下降，居民用电同比-6.0%。 1—9月全国全社会用电量累计 80,734 亿千瓦时，同比增长 +3.9%。",
+            "生产与电源供给侧：9月规模以上工业增加值同比实际增长 （见公报）；规模以上工业发电量 8293.6 亿千瓦时（同比 -1.2%），其中火电 5129.4 亿千瓦时（-1.4%）、水电 1304.6 亿千瓦时（-18.1%）、核电 439.5 亿千瓦时（+21.5%）、风电 776.1 亿千瓦时（+10.6%）、规上太阳能发电 643.9 亿千瓦时（+19.5%）；同期规上原煤产量 38513.3 万吨（-6.8%）、天然气 209.6 亿立方米（-1.0%）、原油加工量 5748.0 万吨（-8.4%）。全社会用电量与规上发电量存在 +2.4 个百分点的增速差，研判山东、江苏、浙江、河北、广东等分布式光伏大省及山东、新疆、内蒙古、广西、云南等自备电厂大省负荷时，必须区分全社会口径与电网表观售电口径。"
+          ]
+        },
+        {
+          "sectionId": "SEC-2",
+          "heading": "二、三次产业及高载能/高技术装备制造用电拉动拆解",
+          "paragraphs": [
+            "按基期权重精确核算拉动贡献：9月第一产业用电 135 亿千瓦时（+4.1%，拉动 +0.06个百分点）；第二产业用电 5,800 亿千瓦时（+1.7%，拉动 +1.09个百分点），其中高技术及装备制造业当月用电 1,167 亿千瓦时（+4.6%，单独拉动全社会 +0.58个百分点），四大高载能行业合计当月国家能源局快报未单列（按平台统计纪律如实记为“未发布”）；第三产业用电 1,852 亿千瓦时（+4.9%，拉动 +0.97个百分点）；城乡居民生活用电 1,210 亿千瓦时（-6.0%，拉动 -0.87个百分点）。",
+            "1—9月累计第一、二、三产业与居民生活用电分别同比增长 +3.4%、+4.1%、+6.8%、-0.3%。"
+          ],
+          "sectorPullTable": [
+            {
+              "id": "total",
+              "label": "全社会用电量合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 8997,
+              "sharePct": 100.0,
+              "yoyPct": 1.2,
+              "pullPp": 1.2,
+              "disclosureFreq": "月度固定公开",
+              "note": "高于同期规上工业发电量增速（-1.2%）2.4个百分点"
+            },
+            {
+              "id": "primary",
+              "label": "第一产业",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 135,
+              "sharePct": 1.5,
+              "yoyPct": 4.1,
+              "pullPp": 0.06,
+              "disclosureFreq": "月度固定公开",
+              "note": "秋收秋种及畜牧养殖用电平稳"
+            },
+            {
+              "id": "secondary",
+              "label": "第二产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 5800,
+              "sharePct": 64.47,
+              "yoyPct": 1.7,
+              "pullPp": 1.09,
+              "disclosureFreq": "月度固定公开",
+              "note": "其中工业用电量 5,751 亿千瓦时（同比 +1.8%）"
+            },
+            {
+              "id": "sec_high_energy",
+              "label": "其中：四大高载能行业合计",
+              "level": 1,
+              "status": "unpublished",
+              "yiKWh": "未发布",
+              "sharePct": "未发布",
+              "yoyPct": "未发布",
+              "pullPp": "未发布",
+              "disclosureFreq": "季报/年报披露（月度快报未单列）",
+              "note": "当期月度快报未单列公开"
+            },
+            {
+              "id": "sec_high_tech_eq",
+              "label": "其中：高技术及装备制造业合计",
+              "level": 1,
+              "status": "published",
+              "yiKWh": 1167,
+              "sharePct": 12.97,
+              "yoyPct": 4.6,
+              "pullPp": 0.58,
+              "disclosureFreq": "月度固定公开",
+              "note": "单月拉动全社会用电增长 +0.58 个百分点"
+            },
+            {
+              "id": "tertiary",
+              "label": "第三产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1852,
+              "sharePct": 20.58,
+              "yoyPct": 4.9,
+              "pullPp": 0.97,
+              "disclosureFreq": "月度固定公开",
+              "note": "充换电 168 亿千瓦时（+57.0%）、互联网数据服务 98 亿千瓦时（+35.4%）"
+            },
+            {
+              "id": "residential",
+              "label": "城乡居民生活",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1210,
+              "sharePct": 13.45,
+              "yoyPct": -6.0,
+              "pullPp": -0.87,
+              "disclosureFreq": "月度固定公开",
+              "note": "受台风降雨致降温负荷回落影响"
+            }
+          ],
+          "cumulativeSectorPullTable": [
+            {
+              "id": "total",
+              "label": "全社会用电量合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 80734,
+              "sharePct": 100.0,
+              "yoyPct": 3.9,
+              "pullPp": 3.9,
+              "disclosureFreq": "月度固定公开",
+              "note": "前三季度总体平稳向优"
+            },
+            {
+              "id": "primary",
+              "label": "第一产业",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 1182,
+              "sharePct": 1.46,
+              "yoyPct": 3.4,
+              "pullPp": 0.05,
+              "disclosureFreq": "月度固定公开",
+              "note": "农业农村电气化稳步推进"
+            },
+            {
+              "id": "secondary",
+              "label": "第二产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 51098,
+              "sharePct": 63.29,
+              "yoyPct": 4.1,
+              "pullPp": 2.59,
+              "disclosureFreq": "月度固定公开",
+              "note": "其中工业用电量 50,632 亿千瓦时（同比 +4.3%）"
+            },
+            {
+              "id": "sec_high_energy",
+              "label": "其中：四大高载能行业合计",
+              "level": 1,
+              "status": "unpublished",
+              "yiKWh": "未发布",
+              "sharePct": "未发布",
+              "yoyPct": "未发布",
+              "pullPp": "未发布",
+              "disclosureFreq": "季报/年报披露（月度快报未单列）",
+              "note": "国家能源局1—9月快报未单列定量值"
+            },
+            {
+              "id": "sec_high_tech_eq",
+              "label": "其中：高技术及装备制造业合计",
+              "level": 1,
+              "status": "published",
+              "yiKWh": 9619,
+              "sharePct": 11.91,
+              "yoyPct": 8.7,
+              "pullPp": 0.99,
+              "disclosureFreq": "月度固定公开",
+              "note": "拉动全社会用电增长 +0.99 个百分点"
+            },
+            {
+              "id": "tertiary",
+              "label": "第三产业合计",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 16109,
+              "sharePct": 19.95,
+              "yoyPct": 6.8,
+              "pullPp": 1.32,
+              "disclosureFreq": "月度固定公开",
+              "note": "充换电 1,315 亿千瓦时（+55.4%）、互联网数据服务 793 亿千瓦时（+41.6%）"
+            },
+            {
+              "id": "residential",
+              "label": "城乡居民生活",
+              "level": 0,
+              "status": "published",
+              "yiKWh": 12346,
+              "sharePct": 15.29,
+              "yoyPct": -0.3,
+              "pullPp": -0.05,
+              "disclosureFreq": "月度固定公开",
+              "note": "基本与上年同期持平"
+            }
+          ]
+        },
+        {
+          "sectionId": "SEC-3",
+          "heading": "三、重点工业品产电联动、宏观价格剔除与区域高频印证",
+          "paragraphs": [
+            "对照国家统计局官方同口径可比产量增速（严禁跨年绝对产量直接相除）：高技术装备与算力电子链条保持领先，传统高载能内部分化。",
+            "南方五省区中广东、海南全社会用电与广西有色冶金用电保持平稳运行。"
+          ],
+          "productTable": []
+        },
+        {
+          "sectionId": "SEC-4",
+          "heading": "四、气象水文度日还原与下阶段迎峰度冬关注要点",
+          "paragraphs": [
+            "9月10大负荷中心平均 CDD24=53.4℃·日，受台风及降雨影响，华东、华中、南方高负荷区9月上中旬降温负荷较上年回落，居民生活用电同比 -6.0%；西南四大流域9月降水距平 -52.2% 至 -80.7%，规上水电同比 -18.1%。",
+            "下阶段迎峰度冬研判与跟踪重点：① 负荷侧进入11—12月北方集中供暖与南方湿冷电采暖爬坡期，须密切跟踪寒潮过程 HDD18 跃升对华北、华中、西南及华南晚峰统调负荷的拉动（可调用【知识】栏表1各省冬峰采暖负荷占比速查）；② 电源侧西南澜沧江、金沙江、红水河来水偏枯延续，枯水期水电蓄能保供约束趋紧，须重点跟踪统调电厂电煤库存可用天数、供粤接收站冬季 LNG 到岸挂牌价及跨省区送受电计划履约情况。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "国家能源局《2026年1-9月全社会用电量同比增长3.9%》",
+          "url": "https://www.nea.gov.cn/20261021/bab7b2135e424adeaacf169cb40115ae/c.html",
+          "publishDate": "2026-10-21"
+        },
+        {
+          "title": "国家统计局《2026年9月份规模以上工业生产主要数据》",
+          "url": "https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965617.html",
+          "publishDate": "2026-10-19"
+        }
+      ],
+      "numericAudit": {
+        "verifiedAnchors": 16,
+        "matchedAnchors": 16,
+        "matchRatePct": 100.0,
+        "auditRule": "全部数值直接取自 data/energy-statistics.csv、electricity-demand.json、monthly-degree-days.csv 与 power-economy-monitor.json 确定性对账池，零自由生成估算。"
+      }
+    }
+  ]
+}

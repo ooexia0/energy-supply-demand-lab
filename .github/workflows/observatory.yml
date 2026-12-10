@@ -72,6 +72,7 @@ jobs:
           python3 scripts/archive_old_drafts.py
       - name: Validate and assemble browser data
         run: |
+          python3 scripts/generate_monthly_econ_brief.py
           python3 scripts/build_ontology_glossary.py
           python3 scripts/build_knowledge_graph.py
           python3 scripts/build_snapshot.py
@@ -97,6 +98,7 @@ jobs:
           python3 scripts/validate_batch1.py
           python3 scripts/validate_batch2.py
           python3 scripts/validate_batch3.py
+          python3 scripts/validate_batch4.py
           python3 scripts/validate_snapshot_split.py
       - name: Save refreshed observations with conflict-free rebase & snapshot rebuild
         run: |

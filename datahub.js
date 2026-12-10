@@ -392,6 +392,54 @@
           });
         }
       } catch {}
+      try {
+        const em = await (await fetch('./data/econ/power-economy-monitor.json')).json();
+        for (const pr of (em.industrialProductsComparison?.products || [])) {
+          const oct = pr.periods?.['2026-10'] || {};
+          rows.push({
+            kind:'电力看经济',
+            name:pr.name+'（规上产量与行业用电对照）',
+            region:'全国',
+            freq:'月度同口径可比',
+            value:(oct.output ?? '')+' '+pr.unit+'（同比 '+(oct.officialComparableYoYPct > 0 ? '+' : '')+oct.officialComparableYoYPct+'%）',
+            period:'2026-10',
+            source:'国家统计局 / 国家能源局',
+            href:'#econ',
+            extra:pr.mappedIndustry+' '+pr.couplingDiagnosis
+          });
+        }
+        for (const sub of (em.emergingSubsectorsTable?.subsectors || [])) {
+          const ytd = sub.observations?.['2026-01_10'] || {};
+          rows.push({
+            kind:'新动能用电',
+            name:sub.name,
+            region:'全国',
+            freq:sub.frequencyBadge,
+            value:ytd.display || '未发布',
+            period:'2026年1—10月',
+            source:sub.sourceOrg,
+            href:'#econ',
+            extra:sub.gbCode+' '+sub.physicalProxyNote
+          });
+        }
+      } catch { /* optional */ }
+      try {
+        const mb = await (await fetch('./data/briefs/monthly-power-econ-briefs.json')).json();
+        for (const b of (mb.briefs || [])) {
+          rows.push({
+            kind:'月度简报',
+            name:b.periodTitle,
+            region:'全国及重点省区',
+            freq:'双源出齐自动整编',
+            value:b.issueCode,
+            period:b.targetMonth,
+            source:'国家统计局 + 国家能源局双源对账',
+            href:'#briefs/'+encodeURIComponent(b.briefId),
+            extra:(b.keyTakeaways || []).join(' ')
+          });
+        }
+      } catch { /* optional */ }
+
       for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
       index = rows;
       return rows;
@@ -400,7 +448,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));
