@@ -640,12 +640,12 @@
   }
 
   const DEFAULT_SECTION_SCHEMA = [
-    {key: 'currentStatus', title: '一、核心量价与结构现状全景'},
-    {key: 'historicalTrend', title: '二、五至十年演进脉络与驱动因子分解'},
-    {key: 'structuralDivergence', title: '三、区域/分省格局与终端部门结构分化'},
-    {key: 'outlookTrend', title: '四、2026—2030/2035 中长期多情景趋势研判'},
-    {key: 'keyBottlenecks', title: '五、关键物理刚性约束与体制机制瓶颈'},
-    {key: 'planningImplications', title: '六、对电力供需规划前端与量化测算的启示'}
+    {key: 'currentStatus', title: '一、总体发展现状与结构特征'},
+    {key: 'historicalTrend', title: '二、近年演进脉络与驱动因素'},
+    {key: 'structuralDivergence', title: '三、区域分布格局与部门分化'},
+    {key: 'outlookTrend', title: '四、中长期趋势与多情景展望'},
+    {key: 'keyBottlenecks', title: '五、面临的主要矛盾与制约因素'},
+    {key: 'planningImplications', title: '六、对需求研判与供需规划的启示'}
   ];
 
   function countCardChars(sections) {

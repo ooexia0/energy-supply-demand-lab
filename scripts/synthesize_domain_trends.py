@@ -1331,13 +1331,13 @@ def validate_single_card(card: dict, valid_kg_ids: set[str]):
 def main() -> int:
     parser = argparse.ArgumentParser(description="Pre-compute statistical anchors and synthesize/validate 7x7 6D domain trends.")
     parser.add_argument("--mode", choices=["seed-verified", "draft-deepseek"], default="seed-verified")
-    parser.add_argument("--target", choices=["ALL", *TARGETS.keys()], default="ALL")
+    parser.add_argument("--target", default="ALL", help="ALL, single target ID, or comma-separated IDs like CHN,WRL")
     parser.add_argument("--domain", choices=["ALL", *DOMAINS.keys()], default="ALL")
     parser.add_argument("--trigger", choices=list(ALLOWED_TRIGGERS.keys()), default="quarterly_routine")
     parser.add_argument("--model", default="", help="override DeepSeek model name (defaults to active-deepseek-config.json winner)")
     parser.add_argument("--effort", choices=["max"], default="max")
     parser.add_argument("--loop-rounds", type=int, default=0, help="multi-round self-refinement count (3-5)")
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, default=7)
     parser.add_argument("--auto-publish", action="store_true", help="Directly merge verified DeepSeek max-thinking cards into data/trends/domain-trends.json")
     args = parser.parse_args()
 
@@ -1364,7 +1364,7 @@ def main() -> int:
 
     selected_cards = [
         c for c in all_baseline_cards
-        if (args.target == "ALL" or c["targetId"] == args.target)
+        if (args.target == "ALL" or c["targetId"] in {x.strip().upper() for x in args.target.split(",") if x.strip()})
         and (args.domain == "ALL" or c["domainId"] == args.domain)
     ]
 
@@ -1459,12 +1459,12 @@ def main() -> int:
             "allowedManualTriggers": ALLOWED_TRIGGERS,
         },
         "sectionSchema": [
-            {"key": "currentStatus", "title": "一、核心量价与结构现状全景"},
-            {"key": "historicalTrend", "title": "二、五至十年演进脉络与驱动因子分解"},
-            {"key": "structuralDivergence", "title": "三、区域/分省格局与终端部门结构分化"},
-            {"key": "outlookTrend", "title": "四、2026—2030/2035 中长期多情景趋势研判"},
-            {"key": "keyBottlenecks", "title": "五、关键物理刚性约束与体制机制瓶颈"},
-            {"key": "planningImplications", "title": "六、对电力供需规划前端与量化测算的启示"},
+            {"key": "currentStatus", "title": "一、总体发展现状与结构特征"},
+            {"key": "historicalTrend", "title": "二、近年演进脉络与驱动因素"},
+            {"key": "structuralDivergence", "title": "三、区域分布格局与部门分化"},
+            {"key": "outlookTrend", "title": "四、中长期趋势与多情景展望"},
+            {"key": "keyBottlenecks", "title": "五、面临的主要矛盾与制约因素"},
+            {"key": "planningImplications", "title": "六、对需求研判与供需规划的启示"},
         ],
         "targets": [{"id": k, **v} for k, v in TARGETS.items()],
         "domains": [{"id": k, **v} for k, v in DOMAINS.items()],

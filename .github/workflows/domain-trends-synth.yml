@@ -21,7 +21,7 @@ on:
         required: true
         type: choice
         default: CHN
-        options: [ALL, WRL, CHN, USA, EU, JPN, IND, ASEAN]
+        options: [ALL, WRL, CHN, USA, EU, JPN, IND, ASEAN, 'CHN,WRL', 'USA,EU', 'JPN,IND,ASEAN']
       domain_scope:
         description: 'Domain to synthesize (supports single-card, single-country, or full-matrix refresh)'
         required: true
@@ -78,7 +78,7 @@ jobs:
           if [ "$MOD" != "auto" ]; then MOD_FLAG="--model $MOD"; fi
           PUB_FLAG=""
           if [ "${{ inputs.auto_publish }}" != "false" ]; then PUB_FLAG="--auto-publish"; fi
-          python3 scripts/synthesize_domain_trends.py --mode draft-deepseek --trigger "$TRIG" --target "$TGT" --domain "$DOM" --effort max --loop-rounds "$RNDS" --workers 4 $MOD_FLAG $PUB_FLAG
+          python3 scripts/synthesize_domain_trends.py --mode draft-deepseek --trigger "$TRIG" --target "$TGT" --domain "$DOM" --effort max --loop-rounds "$RNDS" --workers 7 $MOD_FLAG $PUB_FLAG
           python3 scripts/validate_domain_trends.py
       - name: Commit verified DeepSeek synthesis and audit log
         run: |
