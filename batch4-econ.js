@@ -588,7 +588,7 @@
               if (k === 'sourceUrl' && v) {
                 return '<td style="white-space:nowrap"><a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">原文 ↗</a></td>';
               }
-              if (k === 'region' || k === 'institution') {
+              if (k === 'region' || k === 'institution' || k === 'economy' || k === 'driver' || k === 'horizon') {
                 return '<td><strong>' + esc(v ?? '—') + '</strong></td>';
               }
               return '<td>' + esc(v ?? '—') + '</td>';
@@ -602,7 +602,7 @@
   function renderSpecialSheet(cur) {
     return '<article class="b4-a4-sheet" aria-label="' + esc(cur.periodTitle) + '">' +
       '<header class="b4-a4-header">' +
-        '<div class="b4-a4-super">能源电力供需研究平台 · 专项深度研究专报系列（跨国算力电力预测与国际机构对标）</div>' +
+        '<div class="b4-a4-super">' + esc(cur.superHeader || '能源电力供需研究平台 · 专项深度研究专报系列') + '</div>' +
         '<h1>' + esc(cur.periodTitle) + '</h1>' +
         '<div class="b4-a4-meta">' +
           '<span>专刊编号：' + esc(cur.issueCode) + '</span>' +
@@ -696,8 +696,8 @@
                 '<span>统计局与能源局同月双源出齐次日清晨 05:30 自动整编（最新 ' + esc(moDoc.latestMatchedMonth || '2026-10') + ' 期）</span>' +
               '</button>' +
               '<button type="button" role="tab" aria-selected="' + isSpecial + '" class="b5-brief-tab' + (isSpecial ? ' is-active' : '') + '" data-brief-mode="special">' +
-                '<strong>《专项深度研究专报》</strong>' +
-                '<span>中美日欧中长期（2028—2040年）算力用电需求预测与19套国际权威机构对标</span>' +
+                '<strong>《专项深度研究专报（' + spList.length + '篇）》</strong>' +
+                '<span>四大新动能跨国对标全覆盖：中美日欧算力 · 充换电与车网互动 · 绿氢与工业电能替代</span>' +
               '</button>' +
             '</div>' +
 
@@ -708,7 +708,7 @@
                   ? '<span>周度汇总与防漏项闭环已就绪：动态·新政·报刊观点·煤气库存一键归集，末尾已自动挂接 <strong>' + esc(curWk?.calendarAntiOmissionChecklist?.pendingCount || 0) + ' 项</strong>应发未入库日历提醒</span>'
                   : (isMonthly
                     ? '<span>双源到齐自动整编已触发：统计局工业月报 <strong>' + esc(trig.nbsIndustrialMonth) + '</strong>（' + esc(trig.nbsPublishDate) + '）+ 能源局用电月报 <strong>' + esc(trig.neaElectricityMonth) + '</strong>（' + esc(trig.neaPublishDate) + '）· 数字硬核对 <b>100%</b></span>'
-                    : '<span>跨国算力预测同源核验已通过：与【中美日欧算力用电预测工作台】<code>2028 · 2030 · 2035 · 2040</code> 四个水平年及 <strong>19 套</strong>权威机构预测值 <b>100%</b> 同源一致</span>')) +
+                    : '<span>' + esc(curSp?.toolbarStatusText || '专项深度研究专报同源核验 100% 通过') + '</span>')) +
               '</div>' +
               '<div class="b4-brief-actions">' +
                 '<label for="b4-issue-sel" class="b4-sr-label">期次选择：</label>' +
@@ -724,9 +724,14 @@
                   ? '<a class="b4-goto-econ" href="#hotspot/calendar">打开35项发布日历 ↗</a>'
                   : (isMonthly
                     ? '<a class="b4-goto-econ" href="#econ">查看“电力看经济”底表 ↗</a>'
-                    : '<a class="b4-goto-econ" href="#tools/aidc-forecast">打开算力交互预测工作台 ↗</a>')) +
+                    : '<a class="b4-goto-econ" href="' + esc(curSp?.linkedWorkbenchRoute || '#tools/midlong-forecast') + '">' + esc(curSp?.linkedWorkbenchLabel || '打开配套预测工作台 ↗') + '</a>')) +
               '</div>' +
             '</div>' +
+            (isSpecial && spList.length > 1
+              ? '<div class="s2-subtabs b4-no-print" role="group" aria-label="切换专项深度研究专报" style="margin-bottom:0.85rem">' +
+                  spList.map(sp => '<button type="button" data-sp-id="' + esc(sp.briefId) + '" aria-pressed="' + (sp.briefId === curSp?.briefId) + '">' + esc(sp.shortTabTitle || sp.issueCode) + '</button>').join('') +
+                '</div>'
+              : '') +
 
             (isWeekly
               ? (curWk ? renderWeeklySheet(curWk) : '<div class="li-empty">暂无周报。</div>')
@@ -773,6 +778,13 @@
         const tabBtn = e.target.closest('[data-brief-mode]');
         if (tabBtn) {
           mode = tabBtn.dataset.briefMode;
+          draw();
+          return;
+        }
+        const spBtn = e.target.closest('[data-sp-id]');
+        if (spBtn) {
+          mode = 'special';
+          spId = spBtn.dataset.spId;
           draw();
         }
       });

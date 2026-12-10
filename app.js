@@ -664,10 +664,11 @@
       const ms = data().metaStats || {};
       const wkCnt = String(ms.weeklyBriefsCount || 2);
       const moCnt = String(ms.monthlyBriefsCount || 2);
+      const spCnt = String(ms.specialBriefsCount || 3);
       const pendCnt = String(ms.weeklyAntiOmissionPending || ms.releaseCalendarPending || 7);
       return {kicker:'深度研究 · 定期参阅简报与专项研究专报归口', title:'《每周参阅周报》《月度电经耦合简报》与《专项深度研究专报》', badge:'real',
-        lead:'集中归口平台三类白底 A4 可打印研究成果：一是每周日凌晨 02:00 谷段自动汇总当周已核实动态、国家新政、行业报刊与机构观点、煤气库存变化，并在末尾固定附列发数日历防漏项清单（当前 '+pendCnt+' 项）的《每周能源电力供需参阅周报》；二是每月中下旬统计局工业月报与能源局用电月报双双出齐次日清晨 05:30 自动整编的《月度电力与经济耦合简报》；三是针对重大跨国与中长期课题编撰的《专项深度研究专报》（含《中、美、日、欧中长期（2028—2040年）算力用电需求预测与国际权威机构对标研究专报》）。',
-        facts:[['周报/月报/专刊',wkCnt+'周·'+moCnt+'月·1专刊','期'],['日历防漏项提醒',pendCnt,'项'],['排版与导出','白底 A4 PDF']],
+        lead:'集中归口平台三类白底 A4 可打印研究成果：一是每周日凌晨 02:00 谷段自动汇总当周已核实动态、国家新政、行业报刊与机构观点、煤气库存变化，并在末尾固定附列发数日历防漏项清单（当前 '+pendCnt+' 项）的《每周能源电力供需参阅周报》；二是每月中下旬统计局工业月报与能源局用电月报双双出齐次日清晨 05:30 自动整编的《月度电力与经济耦合简报》；三是覆盖四大新动能跨国比较的 '+spCnt+' 篇《专项深度研究专报》（第1号中美日欧算力用电预测与19套机构对标、第2号新能源汽车充换电与车网互动、第3号绿氢与工业终端电能替代）。',
+        facts:[['周报/月报/专刊',wkCnt+'周·'+moCnt+'月·'+spCnt+'专刊','期'],['日历防漏项提醒',pendCnt,'项'],['排版与导出','白底 A4 PDF']],
         run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
     },
     tools(focus) {

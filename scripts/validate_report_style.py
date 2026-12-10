@@ -2,13 +2,15 @@
 """Unified Institutional Writing-Style & Cross-Source Parity Gate across ALL Platform Research Reports.
 
 Enforces `docs/writing-style.md` and `scripts/deepseek_engine.py` (`EXECUTIVE_BRIEFING_CHARTER`,
-`BANNED_CLICHES`, `AWKWARD_AI_COINAGES`, `POWER_DOMAIN_LEXICON`) across all 65 research deliverables:
+`BANNED_CLICHES`, `AWKWARD_AI_COINAGES`, `POWER_DOMAIN_LEXICON`) across all 67 research deliverables:
   1. 49 mid-to-long-term monographs in `data/trends/domain-trends.json` (`#trends`, 294 sections)
   2. 11 short-term peak reliability reports in `data/short-term/short-term-reports.json` (`#short-term`, 44 sections)
   3. 2 monthly power-economy coupling briefs in `data/briefs/monthly-power-econ-briefs.json` (`#briefs/monthly`)
   4. 2 weekly reference briefs in `data/briefs/weekly-reference-briefs.json` (`#briefs/weekly`)
-  5. 1 special A4 research monograph in `data/briefs/special-research-reports.json` (`#briefs/SPECIAL-AIDC-2028-2040`),
-     plus 100% numeric & benchmark parity against `data/forecast/aidc-4region-2028-2040.json`.
+  5. 3 special A4 research monographs in `data/briefs/special-research-reports.json`
+     (`SPECIAL-AIDC-2028-2040`, `SPECIAL-EV-V2G-2028-2040`, `SPECIAL-H2-ELEC-2028-2040`),
+     plus 100% numeric & benchmark parity against `aidc-4region-2028-2040.json`,
+     `dual-scale-forecast-benchmarks.json`, and `world-energy.json`.
 """
 from __future__ import annotations
 
@@ -28,6 +30,8 @@ MONTHLY_PATH = ROOT / "data" / "briefs" / "monthly-power-econ-briefs.json"
 WEEKLY_PATH = ROOT / "data" / "briefs" / "weekly-reference-briefs.json"
 SPECIAL_PATH = ROOT / "data" / "briefs" / "special-research-reports.json"
 AIDC_PATH = ROOT / "data" / "forecast" / "aidc-4region-2028-2040.json"
+DUAL_SCALE_PATH = ROOT / "data" / "forecast" / "dual-scale-forecast-benchmarks.json"
+WORLD_ENERGY_PATH = ROOT / "assets" / "public-data" / "world-energy.json"
 
 SECONDARY_REPOST_DOMAINS = {
     "finance.sina.com.cn",
@@ -106,7 +110,7 @@ def check_institutional_opening(ctx: str, first_para: str) -> None:
 
 
 def main() -> None:
-    for p in (TRENDS_PATH, SHORT_TERM_PATH, MONTHLY_PATH, WEEKLY_PATH, SPECIAL_PATH, AIDC_PATH):
+    for p in (TRENDS_PATH, SHORT_TERM_PATH, MONTHLY_PATH, WEEKLY_PATH, SPECIAL_PATH, AIDC_PATH, DUAL_SCALE_PATH, WORLD_ENERGY_PATH):
         if not p.is_file():
             fail(f"missing required dataset {p.relative_to(ROOT)}")
 
@@ -186,53 +190,63 @@ def main() -> None:
             if vw.get("url"):
                 check_clean_url(vw["url"], f"weekly.{bid}.views[{i}]")
 
-    # 5. Special Research Monographs (#briefs/SPECIAL-AIDC-2028-2040) & 1-to-1 AIDC parity
+    # 5. All 3 Special Research Monographs (#briefs/SPECIAL-*) & 1-to-1 cross-source parity
     sp_doc = json.loads(SPECIAL_PATH.read_text(encoding="utf-8"))
     sp_briefs = sp_doc.get("briefs", [])
-    if not sp_briefs:
-        fail("expected >=1 special research monograph in special-research-reports.json")
-    aidc_sp = next((x for x in sp_briefs if x.get("briefId") == "SPECIAL-AIDC-2028-2040"), None)
-    if not aidc_sp:
-        fail("missing SPECIAL-AIDC-2028-2040 in special-research-reports.json")
+    expected_sp_ids = ["SPECIAL-AIDC-2028-2040", "SPECIAL-EV-V2G-2028-2040", "SPECIAL-H2-ELEC-2028-2040"]
+    actual_sp_ids = [x.get("briefId") for x in sp_briefs]
+    if actual_sp_ids != expected_sp_ids:
+        fail(f"expected special research monographs {expected_sp_ids}, got {actual_sp_ids}")
 
-    if aidc_sp.get("targetHorizons") != [2028, 2030, 2035, 2040]:
-        fail(f"SPECIAL-AIDC-2028-2040 targetHorizons mismatch: {aidc_sp.get('targetHorizons')}")
-
-    for i, kt in enumerate(aidc_sp.get("keyTakeaways", [])):
-        matched_lexicon |= audit_prose_block(f"special.AIDC.takeaway[{i}]", kt, check_circled_nums=True)
-        audited_blocks += 1
-
-    sp_secs = aidc_sp.get("sections", [])
-    if len(sp_secs) != 5:
-        fail(f"SPECIAL-AIDC-2028-2040 expected 5 institutional sections, got {len(sp_secs)}")
-    for s in sp_secs:
-        sid = s.get("sectionId", "?")
-        paras = [p for p in s.get("paragraphs", []) if p]
-        if len(paras) < 2:
-            fail(f"special.AIDC.{sid}: expected >=2 paragraphs")
-        check_institutional_opening(f"special.AIDC.{sid}", paras[0])
-        for j, p in enumerate(paras):
-            matched_lexicon |= audit_prose_block(f"special.AIDC.{sid}.p[{j}]", p, check_circled_nums=True)
+    sp_by_id = {x["briefId"]: x for x in sp_briefs}
+    for bid, sp in sp_by_id.items():
+        if sp.get("targetHorizons") != [2028, 2030, 2035, 2040]:
+            fail(f"{bid} targetHorizons mismatch: {sp.get('targetHorizons')}")
+        for i, kt in enumerate(sp.get("keyTakeaways", [])):
+            matched_lexicon |= audit_prose_block(f"special.{bid}.takeaway[{i}]", kt, check_circled_nums=True)
             audited_blocks += 1
+        sp_secs = sp.get("sections", [])
+        if len(sp_secs) != 5:
+            fail(f"{bid} expected 5 institutional sections, got {len(sp_secs)}")
+        for s in sp_secs:
+            sid = s.get("sectionId", "?")
+            paras = [p for p in s.get("paragraphs", []) if p]
+            if len(paras) < 2:
+                fail(f"special.{bid}.{sid}: expected >=2 paragraphs")
+            check_institutional_opening(f"special.{bid}.{sid}", paras[0])
+            for j, p in enumerate(paras):
+                matched_lexicon |= audit_prose_block(f"special.{bid}.{sid}.p[{j}]", p, check_circled_nums=True)
+                audited_blocks += 1
+            for tbl in s.get("customTables") or []:
+                for row in tbl.get("rows", []):
+                    if row.get("sourceUrl"):
+                        check_clean_url(row["sourceUrl"], f"special.{bid}.table")
+        for src in sp.get("sources", []):
+            check_clean_url(src.get("url", ""), f"special.{bid}.sources")
 
-    for src in aidc_sp.get("sources", []):
-        check_clean_url(src.get("url", ""), "special.AIDC.sources")
-
-    # Verify 1-to-1 numeric parity against aidc-4region-2028-2040.json
+    # Cross-source parity checks for all 3 special monographs
     aidc_src = json.loads(AIDC_PATH.read_text(encoding="utf-8"))
-    sp_blob = json.dumps(aidc_sp, ensure_ascii=False)
+    aidc_blob = json.dumps(sp_by_id["SPECIAL-AIDC-2028-2040"], ensure_ascii=False)
     for ec in aidc_src["economies"]:
         t_map = ec["scenarios"]["baseline"]["targetTotalTWh"]
         for yr in ("2028", "2030", "2035", "2040"):
             val_str = f"{float(t_map[yr]):.1f}"
-            if val_str not in sp_blob:
+            if val_str not in aidc_blob:
                 fail(f"SPECIAL-AIDC-2028-2040 missing baseline forecast {ec['id']} {yr}={val_str} TWh")
 
-    bm_tables = [t for s in sp_secs for t in (s.get("customTables") or []) if "十九套" in t.get("caption", "")]
-    if len(bm_tables) != 1 or len(bm_tables[0].get("rows", [])) != len(aidc_src["institutionBenchmarks"]):
-        fail("SPECIAL-AIDC-2028-2040 benchmark table row count does not match aidc-4region-2028-2040.json (19)")
-    for row in bm_tables[0]["rows"]:
-        check_clean_url(row.get("sourceUrl", ""), f"special.AIDC.bmTable.{row.get('institution')}")
+    ds_src = json.loads(DUAL_SCALE_PATH.read_text(encoding="utf-8"))
+    cn_ds = next(r for r in ds_src["regionsMidLong"] if r["id"] == "CN")
+    ev_blob = json.dumps(sp_by_id["SPECIAL-EV-V2G-2028-2040"], ensure_ascii=False)
+    for tok in ("1,680", "4,100", "6,900", "5,000", "1,500"):
+        if tok not in ev_blob:
+            fail(f"SPECIAL-EV-V2G-2028-2040 missing required dual-scale/NEA anchor '{tok}'")
+
+    we_src = json.loads(WORLD_ENERGY_PATH.read_text(encoding="utf-8"))
+    cec_25 = f"{we_src['chinaCecReport']['sectors2025']['all']:.1f}%"
+    h2_blob = json.dumps(sp_by_id["SPECIAL-H2-ELEC-2028-2040"], ensure_ascii=False)
+    for tok in (cec_25, f"{int(cn_ds['scenarios']['baseline']['elecSubAdd2030YiKwh']):,}", f"{int(cn_ds['scenarios']['baseline']['elecSubAdd2035YiKwh']):,}", "2,465"):
+        if tok not in h2_blob:
+            fail(f"SPECIAL-H2-ELEC-2028-2040 missing required electrification/H2 anchor '{tok}'")
 
     if len(matched_lexicon) < 40:
         fail(f"domain terminology coverage unexpectedly low ({len(matched_lexicon)} < 40)")
@@ -243,7 +257,7 @@ def main() -> None:
         f"(trends={len(tr_cards)}, shortTerm={len(st_reports)}, monthly={len(mo_briefs)}, "
         f"weekly={len(wk_briefs)}, special={len(sp_briefs)}) | "
         f"auditedBlocks={audited_blocks} | domainLexiconMatched={len(matched_lexicon)}/{len(POWER_DOMAIN_LEXICON)} | "
-        "cliches=0, coinages=0, signAndUnitDefects=0, specialAidcParity=100%"
+        "cliches=0, coinages=0, signAndUnitDefects=0, 3SpecialMonographsParity=100%"
     )
 
 

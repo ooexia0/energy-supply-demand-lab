@@ -1083,6 +1083,11 @@
         '<div class="s2-card" style="border-top:3px solid #0d5c52">' +
           '<h3>固定核查底表：《四类新动能与 2025 基期行业用电去重对照矩阵表》（联动当前所选区域：' + esc(reg.name) + '）</h3>' +
           '<p class="s2-sub">严格落实中长期部门加总法防重算纪律：每一类新动能在叠加增量前，必须明确其在 2025 年国民经济用电分类中的原始藏身科目并先行剥离存量或锁定互斥单耗边界。</p>' +
+          '<div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin:0 0 0.75rem">' +
+            '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn" style="text-decoration:none">第1号专报：中美日欧算力对标（A4）↗</a>' +
+            '<a href="#briefs/SPECIAL-EV-V2G-2028-2040" class="s2-btn" style="text-decoration:none">第2号专报：充换电与车网互动（A4）↗</a>' +
+            '<a href="#briefs/SPECIAL-H2-ELEC-2028-2040" class="s2-btn" style="text-decoration:none">第3号专报：绿氢与工业电能替代（A4）↗</a>' +
+          '</div>' +
           '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th style="width:155px">新动能类别</th><th style="width:165px">当前区域 2025 基期剥离实数</th><th>2025 基期混入的传统统计科目</th><th>常见双重计入陷阱</th><th>本工作台严格去重算法与最高负荷折算规则</th></tr></thead><tbody>' +
             dedupMatrix.map(item => {
               let regStockNote = '';
