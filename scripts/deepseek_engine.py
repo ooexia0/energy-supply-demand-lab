@@ -156,21 +156,57 @@ def get_scenario_settings(scenario_group: str, cli_model: str = "", cli_rounds: 
     return model, max(1, min(5, rounds)), "max"
 
 
+def _repair_unescaped_cjk_quotes(s: str) -> str:
+    """Replace unescaped inner ASCII double quotes adjacent to CJK/word chars with Chinese quotes."""
+    out = []
+    in_str = False
+    esc = False
+    n = len(s)
+    for i, ch in enumerate(s):
+        if esc:
+            out.append(ch)
+            esc = False
+            continue
+        if ch == "\\":
+            out.append(ch)
+            esc = True
+            continue
+        if ch == '"':
+            if not in_str:
+                in_str = True
+                out.append(ch)
+            else:
+                # Look ahead skipping whitespace to see if this quote closes a JSON key or string value
+                j = i + 1
+                while j < n and s[j] in " \t\r\n":
+                    j += 1
+                if j >= n or s[j] in ":,}]":
+                    in_str = False
+                    out.append(ch)
+                else:
+                    # Inner unescaped quote inside string value! Replace with Chinese quote
+                    out.append("”" if (out and out[-1] not in ("“", " ", ":")) else "“")
+            continue
+        out.append(ch)
+    return "".join(out)
+
+
 def extract_json_object(raw_text: str) -> dict[str, Any]:
     txt = (raw_text or "").strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```(?:json)?\s*", "", txt)
         txt = re.sub(r"\s*```$", "", txt)
-    try:
-        obj = json.loads(txt)
-        if isinstance(obj, dict):
-            return obj
-    except json.JSONDecodeError:
-        pass
-    m = re.search(r"\{.*\}", txt, re.S)
-    if not m:
-        raise ValueError("Model output did not contain a valid JSON object")
-    return json.loads(m.group(0))
+    for cand in (txt, re.search(r"\{.*\}", txt, re.S).group(0) if re.search(r"\{.*\}", txt, re.S) else ""):
+        if not cand:
+            continue
+        for attempt_str in (cand, _repair_unescaped_cjk_quotes(cand)):
+            try:
+                obj = json.loads(attempt_str)
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                pass
+    raise ValueError("Model output did not contain a valid JSON object")
 
 
 def call_deepseek_max(
@@ -482,13 +518,19 @@ def run_iterative_briefing_loop(
                 {"role": "user", "content": refine_user_prompt},
             ]
 
-        parsed, tele = call_deepseek_max(
-            api_key=api_key,
-            model=model,
-            messages=messages,
-            base_url=base_url,
-            effort=effort,
-        )
+        try:
+            parsed, tele = call_deepseek_max(
+                api_key=api_key,
+                model=model,
+                messages=messages,
+                base_url=base_url,
+                effort=effort,
+            )
+        except Exception as exc:
+            if r >= 2 and best_output is not None:
+                print(f"  [LOOP WARN] Round {r} encountered {exc}; retaining verified Round {best_key[3]} checkpoint.")
+                break
+            raise
         critique_obj = parsed.pop("_roundCritique", None)
         blocks = extract_blocks_fn(parsed)
         v_quotes = verbatim_quote_extractor(parsed) if verbatim_quote_extractor else None
