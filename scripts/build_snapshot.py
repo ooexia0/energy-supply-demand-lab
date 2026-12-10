@@ -457,6 +457,9 @@ def build():
         "econEmergingSubsectors": len(json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8")).get("emergingSubsectorsTable", {}).get("subsectors", [])) if (DATA / "econ" / "power-economy-monitor.json").is_file() else 6,
         "monthlyBriefsCount": len(json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else 2,
         "monthlyBriefLatestMonth": json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("latestMatchedMonth", "2026-10") if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else "2026-10",
+        "shortTermReports": len(json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8")).get("reports", [])) if (DATA / "short-term" / "short-term-reports.json").is_file() else 11,
+        "weeklyBriefsCount": len(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 2,
+        "weeklyAntiOmissionPending": int(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("antiOmissionPendingCount", 7)) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 7,
     }
 
     snapshot_contents = {

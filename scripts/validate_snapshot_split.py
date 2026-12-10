@@ -431,8 +431,8 @@ async function flushAsync() {
     '#series',
     '#policy', '#policy/vpp-357', '#policy/cn-plans', '#policy/intl-plans', '#policy/plan-compare',
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
-    '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
-    '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs', '#briefs/BRIEF-ECON-2026-10',
+    '#short-term', '#short-term/ST-EC-08', '#short-term/ST-NW-09', '#short-term/ST-INTL-10', '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
+    '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs', '#briefs/WEEKLY-2026-W50', '#briefs/BRIEF-ECON-2026-10',
     '#tools', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/load-balance', '#tools/params',
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];

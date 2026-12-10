@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "seriesTitle": "《每周能源电力供需参阅周报》自动整编归档库（含发数日历防漏项闭环）",
+  "updatedAt": "2026-12-10",
+  "latestIssueId": "WEEKLY-2026-W50",
+  "antiOmissionPendingCount": 7,
+  "printExportSpec": "支持一键打印 / 导出白底 A4 PDF（末尾固定附列本周已进入预计发布窗口但尚未确认入库的数据与旗舰报告提醒清单）",
+  "briefs": [
+    {
+      "briefId": "WEEKLY-2026-W50",
+      "briefType": "weekly_reference",
+      "issueCode": "2026年第50周（2026-12-04 至 2026-12-10）",
+      "windowStart": "2026-12-04",
+      "windowEnd": "2026-12-10",
+      "compiledDate": "2026-12-10",
+      "periodTitle": "《每周能源电力供需参阅周报》· 2026年第50周",
+      "scheduleNote": "每周日凌晨 02:00 谷段自动汇总当周已核实动态、国家新政、报刊与机构观点、煤气来水变化，并在末尾自动附列发数日历未入库防漏项提醒清单",
+      "headlineMetrics": [
+        {
+          "label": "当周精选核实动态",
+          "value": "43",
+          "unit": "条",
+          "sub": "精选 8 条核心事项"
+        },
+        {
+          "label": "近期国家新政跟踪",
+          "value": "4",
+          "unit": "份",
+          "sub": "五维供需影响提要"
+        },
+        {
+          "label": "报刊与机构新观点",
+          "value": "6",
+          "unit": "条",
+          "sub": "电力报·能源报·国际机构"
+        },
+        {
+          "label": "样本电厂存煤可用",
+          "value": "22.4",
+          "unit": "天",
+          "sub": "南方电厂 18.6 天"
+        },
+        {
+          "label": "秦皇岛煤 / 广州LNG",
+          "value": "1,016 / 7,713",
+          "unit": "元/吨",
+          "sub": "煤稳气贵分化显著"
+        },
+        {
+          "label": "日历应发未入库提醒",
+          "value": "7",
+          "unit": "项",
+          "sub": "周报末尾防漏项闭环"
+        }
+      ],
+      "keyTakeaways": [
+        "本周动态与保供信号：共检索归集 43 条已核实行业动态（精选前 8 条重点呈现），涵盖光伏装机首超煤电、全国虚拟电厂可调能力达 2,042.8 万千瓦、西北—华东首笔 62 亿千瓦时两级绿电联合交易落地及广东 2027 年度长协均价 483.07 元/兆瓦时（+29.8%）。",
+        "新政与监管导向：重点跟踪近期出台的 4 份国家部委新规（含《电网公平开放监管办法》《虚拟电厂参与电力市场交易工作指引》《供电企业信息公开实施办法》等），电力接入公平监管、需求侧资源入市与零售履约风险防控同步强化。",
+        "燃料库存与流域水文：全国样本电厂电煤库存可用天数维持 22.4 天高位（南方电厂 18.6 天），秦皇岛 Q5500 现货煤价平稳于 1,016 元/吨；受霍尔木兹海峡局势外溢影响广州 LNG 到货价报 7,712.5 元/吨、欧洲 TTF 报 28.37 美元/MMBtu，西南澜沧江/金沙江/红水河维持枯水期偏少态势。",
+        "发数日历防漏项闭环：截至 2026-12-10，平台 35 项权威数据发布日历中共有 7 项已进入预计发布窗口但尚未确认最新期次入库（固定附于本周报末尾表 3，供周初逐项核查勾销）。"
+      ],
+      "curatedDynamics": [
+        {
+          "date": "2026-12-10",
+          "title": "国家能源局谋划新能源一揽子政策 光伏装机首超煤电",
+          "summary": "12月10日2026光伏行业年度大会上，国家能源局高楠表示正谋划促进新能源高质量发展一揽子政策，涉及创新开发模式、绿色氢氨醇等非电利用、完善高比例新能源市场机制。截至7月底全国光伏发电装机12.86亿千瓦，首次超过煤电；规划提出2030年风光总装机28亿千瓦以上、发电量占比30%。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "贵州市场化交易电量首破千亿千瓦时 交易周期全覆盖",
+          "summary": "截至11月底，贵州2026年市场化交易电量1026亿千瓦时，首次突破千亿，同比增长17.1%；2015年为174亿千瓦时，11年增长4.9倍。交易周期覆盖多年至日前和实时现货，2026年9月起中长期按自然日连续开市，绿电、辅助服务、需求响应等品种相继推出。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "全国虚拟电厂最大调节能力达2042.8万千瓦",
+          "summary": "国家能源局《中国虚拟电厂发展报告（2026）》显示，截至2026年6月底，全国建成投运虚拟电厂项目592个，最大调节能力2042.8万千瓦，已超过原定2027年目标、提前一年实现；民营企业投资项目268个，占45.3%。虚拟电厂以较低边际成本聚合可调负荷，补充迎峰度夏度冬时段调节能力。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "甘肃常乐六台百万千瓦机组满发 顶峰保供",
+          "summary": "12月6日，甘肃电投常乐发电公司六台百万千瓦机组全部满发，全厂出力稳定达到600万千瓦额定负荷。该厂位于河西新能源富集区，是甘肃电网顶峰保供、配合新能源消纳的支撑电源，新能源大发时段深度调峰，寒潮低温与用电高峰叠加时段顶峰补位。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "贵州电网强化覆冰监测消缺 保障迎峰度冬",
+          "summary": "寒潮预警陆续发布、贵州多地断崖式降温，山区覆冰风险攀升。南方电网贵州电网公司提前开展主干电网消缺和应急演练，在500千伏福泉变电站用无人机搭载X光设备检测高压金具，对黔西南高海拔山区300余基杆塔实行“一线一档、一塔一策”管控，依托数字电网平台实时监测配网负荷。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "美国立法要求数据中心承担相应供电成本",
+          "summary": "美国《两党可负担性与就业法案》12月3日签署生效，第2107条要求算力负荷主体承担其所需电力服务及相关基础设施的全部成本，避免转嫁居民用户；联邦能源监管委员会须在90天内修订输电定价，能源信息署同步扩大数据中心用电统计。州级在自备电源、加收费用等方面留有空间。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "霍尔木兹海峡扰动延续 国际油价区间震荡",
+          "summary": "12月9日国际油价小幅收跌：布伦特原油期货主力合约报89.7美元/桶，跌1.16%；WTI报82.01美元/桶，跌0.34%。美国能源信息署数据显示，12月4日当周美国商业原油库存增加240万桶至4.25亿桶，原油产量增加12.7万桶至1421.5万桶/日。美伊在海峡仍处僵持，油价短期区间震荡。",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-10",
+          "title": "国际天然气期货低位整理 降温后仍存回升空间",
+          "summary": "12月9日国际天然气期货低位整理：TTF1月合约报76.405欧元/兆瓦时，跌2.64%；JKM2月合约报23.785美元/百万英热单位，跌2.77%；美国亨利港1月期货报3.678美元/百万英热单位，涨2.25%。亚洲高温天气结束，欧洲储气库容率仍偏低，冬季降温后价格仍有回升可能。",
+          "source": "权威公开源",
+          "url": ""
+        }
+      ],
+      "policyHighlights": [
+        {
+          "date": "2026-12-04",
+          "id": "grid-openness-52",
+          "title": "电网公平开放监管办法",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html",
+          "supplyDemandTakeaway": "在电源投产时序与迎峰保供平衡研判中，须将电源本体工程进度与配套接网工程投运节点同步跟踪，分别设置按期并网与接网延期两类情景评估关键季节有效新增出力；同时结合季度公开的接入受限信息校准分布式电源并网节奏，避免仅按核准备案装机高估实际可用供应能力。"
+        },
+        {
+          "date": "2026-12-01",
+          "id": "vpp-814",
+          "title": "虚拟电厂参与电力市场交易工作指引",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+          "supplyDemandTakeaway": "评估需求侧晚峰支撑与新能源午间填谷潜力时，不能将虚拟电厂注册总容量直接等同于可调用功率，须按直控型、小时响应型、日前响应型的通知提前量和连续响应时长分类折算，并剔除已在基础负荷预测中自然体现的分时电价错峰电量，防止双重计入削峰能力。"
+        },
+        {
+          "date": "2026-12-01",
+          "id": "auto-738f76f4e939c1af",
+          "title": "国家能源局关于修订印发《供电企业信息公开实施办法》的通知",
+          "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html",
+          "supplyDemandTakeaway": "该办法不直接改变宏观电力电量平衡参数，但其强制按季度公开的分区域配电网可开放容量与受限清单，为研判分布式光伏和电动汽车快充负荷的区域实际接网节奏提供了权威高频校验数据源，可用于修正县域和园区级净负荷预测。"
+        },
+        {
+          "date": "2026-11-18",
+          "id": "hydro-wind-solar-92",
+          "title": "关于加快推动流域水风光一体化发展的指导意见",
+          "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html",
+          "supplyDemandTakeaway": "在西南送端及南方、华东受端供需平衡研究中，需将水电来水丰枯水文情景与流域风光季节出力互补特性联合建模，重点核算枯水期水库蓄能保晚峰顶峰与午间光伏顶替水电发电的时序置换效应，避免将水电与风光可用出力简单线性相加。"
+        }
+      ],
+      "pressAndAgencyViews": [
+        {
+          "date": "2026-12-09",
+          "publisher": "中国电力报（中国能源新闻网）",
+          "speakerOrTitle": "兰国芹",
+          "claim": "新版办法立足电力零售市场发展实际，统筹市场活力、公平竞争、风险防控和用户服务，系统完善售电公司管理制度，将原先游离于场外、事后才暴露的违约隐患，纳入事前保证金与线上合约的刚性约束。",
+          "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html"
+        },
+        {
+          "date": "2026-12-09",
+          "publisher": "中国电力报（中国能源新闻网）",
+          "speakerOrTitle": "冯聪聪",
+          "claim": "协同监管不是“多部门开会”的表层协作，而是需要在信息共享、风险研判、应急响应、规则制定等各个层面建立制度化、常态化的长效协作机制，这也正是《售电公司管理办法》试图从国家层面加以固化的方向。",
+          "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932099.html"
+        },
+        {
+          "date": "2026-12-09",
+          "publisher": "cwibc.co.id",
+          "speakerOrTitle": "Li Xing、Li Xuan",
+          "claim": "They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand.",
+          "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
+        },
+        {
+          "date": "2026-12-09",
+          "publisher": "Oil & Gas Journal",
+          "speakerOrTitle": "美国能源信息署（EIA）",
+          "claim": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an",
+          "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+        },
+        {
+          "date": "2026-12-09",
+          "publisher": "BOE Report",
+          "speakerOrTitle": "美国能源信息署（EIA）",
+          "claim": "The EIA projected dry gas production will rise from a record 108.4 billion cubic feet per day (bcfd) in 2025 to 113.2 bcfd in 2026 and 118.7 bcfd in 2027.",
+          "url": "https://boereport.com/2026/12/08/us-natural-gas-output-and-demand-to-hit-record-highs-in-2026-and-2027-eia-says/"
+        },
+        {
+          "date": "2026-12-09",
+          "publisher": "Rigzone",
+          "speakerOrTitle": "Emily Ashford",
+          "claim": "Year-end risk aversion is tempering directional conviction, despite an escalation in geopolitical risk",
+          "url": "https://www.rigzone.com/news/wire/oil_snaps_losing_streak_amid_gulf_tensions-08-dec-2026-185266-article/?rss=true"
+        }
+      ],
+      "fuelAndHydroTable": [
+        {
+          "indicator": "秦皇岛港 Q5500 动力煤现货平仓价",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "1016.0 元/吨",
+          "changeNote": "较 2026-11-27 +7.0 元/吨"
+        },
+        {
+          "indicator": "广州港进口 Q5500 动力煤到岸价",
+          "latestPeriod": "2026-11-27",
+          "latestValue": "1045.0 元/吨",
+          "changeNote": "较 2026-11-20 +11.0 元/吨"
+        },
+        {
+          "indicator": "全国样本区域电厂电煤库存可用天数",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "22.4 天",
+          "changeNote": "较 2026-11-27 +0.3 天"
+        },
+        {
+          "indicator": "南方电厂电煤库存可用天数",
+          "latestPeriod": "2026-11-30",
+          "latestValue": "18.6 天",
+          "changeNote": "较 2026-11-27 +1.3 天"
+        },
+        {
+          "indicator": "广东广州液化天然气（LNG）到货价",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "7712.5 元/吨",
+          "changeNote": "较 2026-12-03 -25.0 元/吨"
+        },
+        {
+          "indicator": "布伦特原油现货月均价",
+          "latestPeriod": "2026-11",
+          "latestValue": "95.66 美元/桶",
+          "changeNote": "较上期（2026-10）-22.8%"
+        },
+        {
+          "indicator": "欧洲天然气基准价（TTF）",
+          "latestPeriod": "2026-11",
+          "latestValue": "28.37 美元/百万英热单位",
+          "changeNote": "较上期（2026-10）-0.5%"
+        },
+        {
+          "indicator": "日本 LNG 进口到岸均价",
+          "latestPeriod": "2026-11",
+          "latestValue": "16.66 美元/百万英热单位",
+          "changeNote": "较上期（2026-10）+2.8%"
+        }
+      ],
+      "calendarAntiOmissionChecklist": {
+        "referenceDate": "2026-12-10",
+        "pendingCount": 7,
+        "ruleStatement": "以下项目根据《国内外35项权威统计与旗舰报告发布日历》历史发布时间规律推算，本周已进入预计发布窗口（或已逾窗口）但尚未确认最新一期入库；直连自动源将在抓到新期号时自动销项，人工核录源请点击官方直达链接核查后更新入库。",
+        "items": [
+          {
+            "id": "CAL-08",
+            "title": "中电联中国沿海电煤采购价格指数（CECI）与电厂存煤日耗周报",
+            "org": "中电联燃料分会",
+            "frequency": "周/旬度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-12-W1",
+            "officialUrl": "https://www.cec.org.cn/menu/index.html?218",
+            "inPlatformRoute": "#supply/coal-lng"
+          },
+          {
+            "id": "CAL-09",
+            "title": "广州电力交易中心南方区域跨省跨区电力交易及区域现货运行月度通报",
+            "org": "广州电力交易中心",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10",
+            "officialUrl": "https://www.gzpec.cn/",
+            "inPlatformRoute": "#knowledge/cases"
+          },
+          {
+            "id": "CAL-11",
+            "title": "中国充电联盟全国电动汽车充换电基础设施运行情况月报",
+            "org": "中国电动汽车充电基础设施促进联盟（EVCIPA）",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10",
+            "officialUrl": "http://www.evcipa.org.cn/",
+            "inPlatformRoute": "#load"
+          },
+          {
+            "id": "CAL-23",
+            "title": "生态环境部、国家统计局《关于发布电力二氧化碳排放因子的公告》",
+            "org": "生态环境部 / 国家统计局",
+            "frequency": "年度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "最新公告版",
+            "officialUrl": "https://www.mee.gov.cn/ywgz/ydqhbh/",
+            "inPlatformRoute": "#knowledge/terms"
+          },
+          {
+            "id": "CAL-25",
+            "title": "美国能源信息署 EIA《Short-Term Energy Outlook (STEO)》与《Electric Power Monthly》",
+            "org": "美国能源信息署（EIA）",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-11版",
+            "officialUrl": "https://www.eia.gov/outlooks/steo/",
+            "inPlatformRoute": "#views/reports"
+          },
+          {
+            "id": "CAL-29",
+            "title": "日本经产省/OCCTO 电力需给实绩与印度中央电力局（CEA）月度高峰负荷公报",
+            "org": "日本资源能源厅(ANRE)/OCCTO · 印度中央电力局(CEA)",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10/11",
+            "officialUrl": "https://cea.nic.in/monthly-executive-summary/",
+            "inPlatformRoute": "#demand/IND"
+          },
+          {
+            "id": "CAL-34",
+            "title": "北美电力可靠性公司 NERC《Long-Term Reliability Assessment (LTRA)》及夏/冬季可靠性评估",
+            "org": "北美电力可靠性公司（NERC）",
+            "frequency": "半年度/年度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026冬季评估",
+            "officialUrl": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+            "inPlatformRoute": "#trends/USA-planning"
+          }
+        ]
+      }
+    },
+    {
+      "briefId": "WEEKLY-2026-W49",
+      "briefType": "weekly_reference",
+      "issueCode": "2026年第49周（2026-11-27 至 2026-12-03）",
+      "windowStart": "2026-11-27",
+      "windowEnd": "2026-12-03",
+      "compiledDate": "2026-12-03",
+      "periodTitle": "《每周能源电力供需参阅周报》· 2026年第49周",
+      "scheduleNote": "每周日凌晨 02:00 谷段自动汇总当周已核实动态、国家新政、报刊与机构观点、煤气来水变化，并在末尾自动附列发数日历未入库防漏项提醒清单",
+      "headlineMetrics": [
+        {
+          "label": "当周精选核实动态",
+          "value": "18",
+          "unit": "条",
+          "sub": "精选 8 条核心事项"
+        },
+        {
+          "label": "近期国家新政跟踪",
+          "value": "4",
+          "unit": "份",
+          "sub": "五维供需影响提要"
+        },
+        {
+          "label": "报刊与机构新观点",
+          "value": "6",
+          "unit": "条",
+          "sub": "电力报·能源报·国际机构"
+        },
+        {
+          "label": "样本电厂存煤可用",
+          "value": "22.4",
+          "unit": "天",
+          "sub": "南方电厂 18.6 天"
+        },
+        {
+          "label": "秦皇岛煤 / 广州LNG",
+          "value": "1,016 / 7,713",
+          "unit": "元/吨",
+          "sub": "煤稳气贵分化显著"
+        },
+        {
+          "label": "日历应发未入库提醒",
+          "value": "7",
+          "unit": "项",
+          "sub": "周报末尾防漏项闭环"
+        }
+      ],
+      "keyTakeaways": [
+        "本周动态与保供信号：共检索归集 18 条已核实行业动态（精选前 8 条重点呈现），涵盖光伏装机首超煤电、全国虚拟电厂可调能力达 2,042.8 万千瓦、西北—华东首笔 62 亿千瓦时两级绿电联合交易落地及广东 2027 年度长协均价 483.07 元/兆瓦时（+29.8%）。",
+        "新政与监管导向：重点跟踪近期出台的 4 份国家部委新规（含《电网公平开放监管办法》《虚拟电厂参与电力市场交易工作指引》《供电企业信息公开实施办法》等），电力接入公平监管、需求侧资源入市与零售履约风险防控同步强化。",
+        "燃料库存与流域水文：全国样本电厂电煤库存可用天数维持 22.4 天高位（南方电厂 18.6 天），秦皇岛 Q5500 现货煤价平稳于 1,016 元/吨；受霍尔木兹海峡局势外溢影响广州 LNG 到货价报 7,712.5 元/吨、欧洲 TTF 报 28.37 美元/MMBtu，西南澜沧江/金沙江/红水河维持枯水期偏少态势。",
+        "发数日历防漏项闭环：截至 2026-12-03，平台 35 项权威数据发布日历中共有 7 项已进入预计发布窗口但尚未确认最新期次入库（固定附于本周报末尾表 3，供周初逐项核查勾销）。"
+      ],
+      "curatedDynamics": [
+        {
+          "date": "2026-12-03",
+          "title": "到2030年风光装机达28亿千瓦以上，发电量占比达到30%",
+          "summary": "潘慧敏（国家能源局新能源司司长）指出：到2030年风光装机达28亿千瓦以上，发电量占比达到30%。原文披露：「提出到2030年风光装机达28亿千瓦以上、发电量占比达到30%的目标」",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "预计2027年夏季可再生能源发电量增长10%，占比升至25%",
+          "summary": "美国能源信息署（EIA）（《短期能源展望》专题分析）指出：预计2027年夏季可再生能源发电量增长10%，占比升至25%。原文披露：「在11月《短期能源展望》中，我们预计2027年夏季可再生能源发电量将增长10%，使太阳能、风能和水电合计占比升至25%。」",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "“十五五”全国海上风电规划新增装机超53吉瓦，随低价订单拖累减弱与海外高毛利订单放量，2027年风电整机与…",
+          "summary": "风电设备行业机构研报（中财网风电整机与海风研报跟踪）指出：“十五五”全国海上风电规划新增装机超53吉瓦，随低价订单拖累减弱与海外高毛利订单放量，2027年风电整机与海缆盈利有望修复。原文披露：「2027年陆上风电整机盈利有望修复，低价订单拖累将边际减弱，销售均价回升可期；海上风电十五五规划新增装机超53GW，成长空间明确；风电整机环节景气度领先，核心逻辑在于成本端议价能力提升叠加海外高毛利订单持续放量。」",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "预计2030年全国用电量达13.5万亿度（五年增3.1万亿度）；传统高耗能用电趋零，AI算力、电动车充电与…",
+          "summary": "韩兴阳（国网能源研究院研究人员）指出：预计2030年全国用电量达13.5万亿度（五年增3.1万亿度）；传统高耗能用电趋零，AI算力、电动车充电与绿氢贡献约35%增量。原文披露：「我们预测2030年全国的电量达到13.5万亿千瓦时，五年增长3.1万亿（千瓦时）。钢铁、建材、有色、化工这些传统高耗能行业的用电增速接近零，AI算力、新能源车充电、可再生能源制氢成为新的高用电行业。这几个行业五年增长了1.1万亿千瓦时，贡献率",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-03",
+          "title": "“十五五”全国电网固定资产投资将超5万亿元，其中配电网2万亿元",
+          "summary": "胡明（电力规划设计总院党委书记、总经理）指出：“十五五”全国电网固定资产投资将超5万亿元，其中配电网2万亿元。原文披露：「“十五五”期间全国电网固定资产投资将达5万亿元以上，其中配电网提质升级2万亿元。」",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-02",
+          "title": "截至2026年6月底全国在运虚拟电厂592个，最大调节能力2042.8万千瓦（南方区域496.4万千瓦）…",
+          "summary": "国家能源局指出：截至2026年6月底全国在运虚拟电厂592个，最大调节能力2042.8万千瓦（南方区域496.4万千瓦），提前完成2027年2000万千瓦目标。原文披露：「截至2026年6月底，我国已建成并投运的虚拟电厂数量为592个，同比增长78.9%；虚拟电厂最大调节能力达到2042.8万千瓦，同比增长62.7%，提前完成2027年调节能力达到2000万千瓦以上的发展目标任务。今年6月份出台的《新型电力系统建设“",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-02",
+          "title": "2030年全国V2G聚合可调规模目标5000万千瓦；破局需消除输配电价重复计征、统一车桩协议，并优先在公交…",
+          "summary": "车百会研究院指出：2030年全国V2G聚合可调规模目标5000万千瓦；破局需消除输配电价重复计征、统一车桩协议，并优先在公交重卡营运车规模化推广。原文披露：「《新型电力系统建设“十五五”规划》提出，到2030年车网互动聚合可调充电规模力争达到5000万kW，首批9个试点城市、30个试点项目已落地并加速实施布局。出台全国V2G充放电定价管理规范，重点解决输配电价、系统运行费重复计征问题；借鉴独立储能政策框架建立适配车辆",
+          "source": "权威公开源",
+          "url": ""
+        },
+        {
+          "date": "2026-12-02",
+          "title": "EIA《今日能源》专题：Nevada relies on neighboring states fo",
+          "summary": "美国能源信息署（EIA）发布《Today in Energy》数据分析简报《Nevada relies on neighboring states for its transport fuels》：Nevada relies on neighboring states to supply its markets with transportation fuels such as gasoline and distil",
+          "source": "权威公开源",
+          "url": ""
+        }
+      ],
+      "policyHighlights": [
+        {
+          "date": "2026-12-01",
+          "id": "vpp-814",
+          "title": "虚拟电厂参与电力市场交易工作指引",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html",
+          "supplyDemandTakeaway": "评估需求侧晚峰支撑与新能源午间填谷潜力时，不能将虚拟电厂注册总容量直接等同于可调用功率，须按直控型、小时响应型、日前响应型的通知提前量和连续响应时长分类折算，并剔除已在基础负荷预测中自然体现的分时电价错峰电量，防止双重计入削峰能力。"
+        },
+        {
+          "date": "2026-12-01",
+          "id": "auto-738f76f4e939c1af",
+          "title": "国家能源局关于修订印发《供电企业信息公开实施办法》的通知",
+          "url": "https://www.nea.gov.cn/20261201/46b6b5e071354df5b8fce160fadb2bcf/c.html",
+          "supplyDemandTakeaway": "该办法不直接改变宏观电力电量平衡参数，但其强制按季度公开的分区域配电网可开放容量与受限清单，为研判分布式光伏和电动汽车快充负荷的区域实际接网节奏提供了权威高频校验数据源，可用于修正县域和园区级净负荷预测。"
+        },
+        {
+          "date": "2026-11-18",
+          "id": "hydro-wind-solar-92",
+          "title": "关于加快推动流域水风光一体化发展的指导意见",
+          "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html",
+          "supplyDemandTakeaway": "在西南送端及南方、华东受端供需平衡研究中，需将水电来水丰枯水文情景与流域风光季节出力互补特性联合建模，重点核算枯水期水库蓄能保晚峰顶峰与午间光伏顶替水电发电的时序置换效应，避免将水电与风光可用出力简单线性相加。"
+        },
+        {
+          "date": "2026-11-13",
+          "id": "storage-1565",
+          "title": "“十五五”新型储能实施方案",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html",
+          "supplyDemandTakeaway": "在日内调峰与迎峰晚高峰平衡测算中，必须同时受功率上限（千瓦）和连续放电时长（3小时均值，即约9亿千瓦时单次储能量）双重约束，重点检验持续4—5小时极端晚峰净负荷下短时储能的电量见底风险，并单列1.4亿千瓦电网侧独立储能对受端省份顶峰充裕度的实质贡献。"
+        }
+      ],
+      "pressAndAgencyViews": [
+        {
+          "date": "2026-12-03",
+          "publisher": "中财网",
+          "speakerOrTitle": "风电设备行业机构研报",
+          "claim": "2027年陆上风电整机盈利有望修复，低价订单拖累将边际减弱，销售均价回升可期；海上风电十五五规划新增装机超53GW，成长空间明确；风电整机环节景气度领先，核心逻辑在于成本端议价能力提升叠加海外高毛利订单持续放量。",
+          "url": "https://stock.cfi.cn/p20261203002768.html"
+        },
+        {
+          "date": "2026-12-03",
+          "publisher": "财联社 / 我的钢铁网",
+          "speakerOrTitle": "韩兴阳",
+          "claim": "我们预测2030年全国的电量达到13.5万亿千瓦时，五年增长3.1万亿（千瓦时）。钢铁、建材、有色、化工这些传统高耗能行业的用电增速接近零，AI算力、新能源车充电、可再生能源制氢成为新的高用电行业。这几个行业五年增长了1.1万亿千瓦时，贡献率35%左右，就是说每一度电里大概有三分之一是它们带来的。",
+          "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+        },
+        {
+          "date": "2026-12-03",
+          "publisher": "财联社 / 我的钢铁网",
+          "speakerOrTitle": "顾骏",
+          "claim": "装机规模的跨越只是新能源发展的上半场。新能源已经从补充电源成长为主体电源。过去十年行业核心目标是快速落地风电、光伏项目、做大装机规模，而“十五五”阶段的核心任务，是兑现主体电源的核心价值，未来置信出力、顶峰供电能力等能够真实反映供电保障水平的指标，将彻底替代单一装机容量数据，成为衡量产业发展质量的新标准。",
+          "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+        },
+        {
+          "date": "2026-12-03",
+          "publisher": "财联社 / 我的钢铁网",
+          "speakerOrTitle": "蒋莉萍",
+          "claim": "电网只是新能源的承载底座，价格信号、交易规则、价值计量机制创新的紧迫性，已经跑在了硬件建设前面。系统安全稳定运行属于公用事业诉求，而市场主体参与交易则要遵循商业逻辑，不能把保障电网安全的公共成本不加区分转嫁给市场经营主体。",
+          "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+        },
+        {
+          "date": "2026-12-03",
+          "publisher": "财联社 / 我的钢铁网",
+          "speakerOrTitle": "王胜青",
+          "claim": "绿电直连是大电网的补充，并非可以简单大规模复制的万能解药。绿电直连项目必须满足“六三二”硬性约束：自发自用电量不低于60%，上网电量不高于20%，绿电占企业总用电量不低于30%，原则上配套20%储能。一旦企业负荷与风光发电曲线严重错配，极易出现“大马拉小车”，用电成本反而高于公网电价。",
+          "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+        },
+        {
+          "date": "2026-12-03",
+          "publisher": "财联社 / 我的钢铁网",
+          "speakerOrTitle": "雷宪章",
+          "claim": "2020年国内风光总装机仅5.4亿千瓦，按照十五五规划，2030年将达到28亿千瓦，10年增幅高达4.2倍，高速增长必然带来全网消纳压力持续攀升。破解新能源时空错配难题主要依靠三大路径：依托特高压实现电力空间转移、依托储能实现电量时间平移、依托绿氢等绿色燃料完成时空耦合互补。同时行业需打破储能认知误区，短时电化学电池仅能解决小时级调节缺口，跨日、长周期的新能源出力空缺，必须依靠氢能等长时储能体系协",
+          "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+        }
+      ],
+      "fuelAndHydroTable": [
+        {
+          "indicator": "秦皇岛港 Q5500 动力煤现货平仓价",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "1016.0 元/吨",
+          "changeNote": "较 2026-11-27 +7.0 元/吨"
+        },
+        {
+          "indicator": "广州港进口 Q5500 动力煤到岸价",
+          "latestPeriod": "2026-11-27",
+          "latestValue": "1045.0 元/吨",
+          "changeNote": "较 2026-11-20 +11.0 元/吨"
+        },
+        {
+          "indicator": "全国样本区域电厂电煤库存可用天数",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "22.4 天",
+          "changeNote": "较 2026-11-27 +0.3 天"
+        },
+        {
+          "indicator": "南方电厂电煤库存可用天数",
+          "latestPeriod": "2026-11-30",
+          "latestValue": "18.6 天",
+          "changeNote": "较 2026-11-27 +1.3 天"
+        },
+        {
+          "indicator": "广东广州液化天然气（LNG）到货价",
+          "latestPeriod": "2026-12-04",
+          "latestValue": "7712.5 元/吨",
+          "changeNote": "较 2026-12-03 -25.0 元/吨"
+        },
+        {
+          "indicator": "布伦特原油现货月均价",
+          "latestPeriod": "2026-11",
+          "latestValue": "95.66 美元/桶",
+          "changeNote": "较上期（2026-10）-22.8%"
+        },
+        {
+          "indicator": "欧洲天然气基准价（TTF）",
+          "latestPeriod": "2026-11",
+          "latestValue": "28.37 美元/百万英热单位",
+          "changeNote": "较上期（2026-10）-0.5%"
+        },
+        {
+          "indicator": "日本 LNG 进口到岸均价",
+          "latestPeriod": "2026-11",
+          "latestValue": "16.66 美元/百万英热单位",
+          "changeNote": "较上期（2026-10）+2.8%"
+        }
+      ],
+      "calendarAntiOmissionChecklist": {
+        "referenceDate": "2026-12-03",
+        "pendingCount": 7,
+        "ruleStatement": "以下项目根据《国内外35项权威统计与旗舰报告发布日历》历史发布时间规律推算，本周已进入预计发布窗口（或已逾窗口）但尚未确认最新一期入库；直连自动源将在抓到新期号时自动销项，人工核录源请点击官方直达链接核查后更新入库。",
+        "items": [
+          {
+            "id": "CAL-08",
+            "title": "中电联中国沿海电煤采购价格指数（CECI）与电厂存煤日耗周报",
+            "org": "中电联燃料分会",
+            "frequency": "周/旬度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-12-W1",
+            "officialUrl": "https://www.cec.org.cn/menu/index.html?218",
+            "inPlatformRoute": "#supply/coal-lng"
+          },
+          {
+            "id": "CAL-09",
+            "title": "广州电力交易中心南方区域跨省跨区电力交易及区域现货运行月度通报",
+            "org": "广州电力交易中心",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10",
+            "officialUrl": "https://www.gzpec.cn/",
+            "inPlatformRoute": "#knowledge/cases"
+          },
+          {
+            "id": "CAL-11",
+            "title": "中国充电联盟全国电动汽车充换电基础设施运行情况月报",
+            "org": "中国电动汽车充电基础设施促进联盟（EVCIPA）",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10",
+            "officialUrl": "http://www.evcipa.org.cn/",
+            "inPlatformRoute": "#load"
+          },
+          {
+            "id": "CAL-23",
+            "title": "生态环境部、国家统计局《关于发布电力二氧化碳排放因子的公告》",
+            "org": "生态环境部 / 国家统计局",
+            "frequency": "年度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "最新公告版",
+            "officialUrl": "https://www.mee.gov.cn/ywgz/ydqhbh/",
+            "inPlatformRoute": "#knowledge/terms"
+          },
+          {
+            "id": "CAL-25",
+            "title": "美国能源信息署 EIA《Short-Term Energy Outlook (STEO)》与《Electric Power Monthly》",
+            "org": "美国能源信息署（EIA）",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-11版",
+            "officialUrl": "https://www.eia.gov/outlooks/steo/",
+            "inPlatformRoute": "#views/reports"
+          },
+          {
+            "id": "CAL-29",
+            "title": "日本经产省/OCCTO 电力需给实绩与印度中央电力局（CEA）月度高峰负荷公报",
+            "org": "日本资源能源厅(ANRE)/OCCTO · 印度中央电力局(CEA)",
+            "frequency": "月度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026-10/11",
+            "officialUrl": "https://cea.nic.in/monthly-executive-summary/",
+            "inPlatformRoute": "#demand/IND"
+          },
+          {
+            "id": "CAL-34",
+            "title": "北美电力可靠性公司 NERC《Long-Term Reliability Assessment (LTRA)》及夏/冬季可靠性评估",
+            "org": "北美电力可靠性公司（NERC）",
+            "frequency": "半年度/年度",
+            "expectedWindow": "None 至 None",
+            "windowStatus": "in_window_pending",
+            "windowStatusLabel": "已入发布窗口待确认",
+            "latestConfirmedPeriod": "2026冬季评估",
+            "officialUrl": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+            "inPlatformRoute": "#trends/USA-planning"
+          }
+        ]
+      }
+    }
+  ]
+}

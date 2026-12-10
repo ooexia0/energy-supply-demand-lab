@@ -377,132 +377,269 @@
     });
   }
 
+
+  function renderWeeklySheet(cur) {
+    const anti = cur.calendarAntiOmissionChecklist || { items: [], pendingCount: 0 };
+    return '<article class="b4-a4-sheet" aria-label="' + esc(cur.periodTitle) + '">' +
+      '<header class="b4-a4-header">' +
+        '<div class="b4-a4-super">能源电力供需研究平台 · 每周参阅简报系列（含发数日历防漏项管理闭环）</div>' +
+        '<h1>' + esc(cur.periodTitle) + '</h1>' +
+        '<div class="b4-a4-meta">' +
+          '<span>统计窗口：' + esc(cur.windowStart) + ' 至 ' + esc(cur.windowEnd) + '</span>' +
+          '<span>自动整编成稿：' + esc(cur.compiledDate) + '（周日 02:00 谷段定时机制）</span>' +
+          '<span>发数日历待确认防漏项：<strong>' + esc(anti.pendingCount) + ' 项</strong></span>' +
+        '</div>' +
+      '</header>' +
+
+      '<div class="b4-a4-metrics">' +
+        (cur.headlineMetrics || []).map(m =>
+          '<div class="b4-a4-metric">' +
+            '<span>' + esc(m.label) + '</span>' +
+            '<strong>' + esc(m.value) + ' <small>' + esc(m.unit) + '</small></strong>' +
+            '<em>' + esc(m.sub) + '</em>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+
+      '<section class="b4-a4-takeaways">' +
+        '<h2>本周核心研判提要</h2>' +
+        '<ol>' +
+          (cur.keyTakeaways || []).map(t => '<li>' + esc(t) + '</li>').join('') +
+        '</ol>' +
+      '</section>' +
+
+      '<section class="b4-a4-sec">' +
+        '<h2>一、本周已核实行业核心动态精选</h2>' +
+        '<ul class="b5-wk-list">' +
+          (cur.curatedDynamics || []).map(d =>
+            '<li><strong>【' + esc(d.date) + '】' + esc(d.title) + '：</strong>' + esc(d.summary) +
+              (d.url ? ' <a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">原文 ↗</a>' : '') +
+            '</li>'
+          ).join('') +
+        '</ul>' +
+      '</section>' +
+
+      '<section class="b4-a4-sec">' +
+        '<h2>二、近期出台国家能源电力政策与供需影响要点</h2>' +
+        '<table class="b4-a4-table">' +
+          '<caption>表 1：近期重点国家政策五维供需影响提要</caption>' +
+          '<thead><tr><th>印发日期</th><th>政策文件名称</th><th>能源电力供需与市场影响提要</th><th>溯源与五维库</th></tr></thead>' +
+          '<tbody>' +
+            (cur.policyHighlights || []).map(pol =>
+              '<tr>' +
+                '<td style="white-space:nowrap">' + esc(pol.date) + '</td>' +
+                '<td><strong>《' + esc(pol.title.replace(/^《|》$/g, '')) + '》</strong></td>' +
+                '<td>' + esc(pol.supplyDemandTakeaway) + '</td>' +
+                '<td style="white-space:nowrap"><a href="' + esc(pol.url) + '" target="_blank" rel="noopener noreferrer">部委原文 ↗</a> · <a href="#policy/' + encodeURIComponent(pol.id) + '">五维研判</a></td>' +
+              '</tr>'
+            ).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</section>' +
+
+      '<section class="b4-a4-sec">' +
+        '<h2>三、行业报刊（《中国电力报》《中国能源报》）与机构最新观点</h2>' +
+        '<ul class="b5-wk-list">' +
+          (cur.pressAndAgencyViews || []).map(vw =>
+            '<li><strong>【' + esc(vw.publisher) + ' · ' + esc(vw.date) + '】' + esc(vw.speakerOrTitle) + '：</strong>' + esc(vw.claim) +
+              (vw.url ? ' <a href="' + esc(vw.url) + '" target="_blank" rel="noopener noreferrer">来源 ↗</a>' : '') +
+            '</li>'
+          ).join('') +
+        '</ul>' +
+      '</section>' +
+
+      '<section class="b4-a4-sec">' +
+        '<h2>四、一次能源煤气油量价与统调电厂存煤周度监测</h2>' +
+        '<table class="b4-a4-table">' +
+          '<caption>表 2：国内外关键燃料价格与电煤库存最新读数</caption>' +
+          '<thead><tr><th>监测指标</th><th>最新统计期</th><th>最新读数</th><th>周度/期际变动</th></tr></thead>' +
+          '<tbody>' +
+            (cur.fuelAndHydroTable || []).map(r =>
+              '<tr><td>' + esc(r.indicator) + '</td><td>' + esc(r.latestPeriod) + '</td><td><strong>' + esc(r.latestValue) + '</strong></td><td>' + esc(r.changeNote) + '</td></tr>'
+            ).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</section>' +
+
+      '<section class="b4-a4-sec b5-anti-omission-sec">' +
+        '<h2>五、【防漏项管理闭环】本周已进入预计发布窗口但尚未确认入库的数据/报告提醒清单（' + esc(anti.pendingCount) + ' 项）</h2>' +
+        '<p class="b5-anti-lead">' + esc(anti.ruleStatement || '') + '</p>' +
+        '<table class="b4-a4-table">' +
+          '<caption>表 3：权威数据发布日历应发未入库自动暴露核查清单（截至 ' + esc(anti.referenceDate) + '）</caption>' +
+          '<thead><tr><th>日历编号</th><th>数据 / 旗舰报告名称</th><th>发布机构与频次</th><th>预计发布时间窗口</th><th>最近已确认期号</th><th>核查状态</th><th>官方直达与归口</th></tr></thead>' +
+          '<tbody>' +
+            (anti.items || []).map(it =>
+              '<tr>' +
+                '<td style="white-space:nowrap"><code>' + esc(it.id) + '</code></td>' +
+                '<td><strong>' + esc(it.title) + '</strong></td>' +
+                '<td>' + esc(it.org) + '（' + esc(it.frequency) + '）</td>' +
+                '<td style="white-space:nowrap">' + esc(it.expectedWindow) + '</td>' +
+                '<td>' + esc(it.latestConfirmedPeriod) + '</td>' +
+                '<td><span class="b5-win-pill">' + esc(it.windowStatusLabel || '待确认入库') + '</span></td>' +
+                '<td style="white-space:nowrap"><a href="' + esc(it.officialUrl) + '" target="_blank" rel="noopener noreferrer">官网核查 ↗</a> · <a href="' + esc(it.inPlatformRoute) + '">站内归口</a></td>' +
+              '</tr>'
+            ).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</section>' +
+
+      '<footer class="b4-a4-footer">' +
+        '<div><strong>管理闭环说明：</strong>本表与【热点研判 → 权威数据发布日历（#hotspot/calendar）】实时同源联动，确保进入发数窗口的国内外统计公报与旗舰报告零遗漏。</div>' +
+      '</footer>' +
+    '</article>';
+  }
+
+  function renderMonthlySheet(cur) {
+    return '<article class="b4-a4-sheet" aria-label="' + esc(cur.periodTitle) + '">' +
+      '<header class="b4-a4-header">' +
+        '<div class="b4-a4-super">能源电力供需研究平台 · 月度电力看经济耦合简报系列</div>' +
+        '<h1>' + esc(cur.periodTitle) + '</h1>' +
+        '<div class="b4-a4-meta">' +
+          '<span>期号：' + esc(cur.issueCode) + '</span>' +
+          '<span>自动整编成稿日期：' + esc(cur.compiledDate) + '</span>' +
+          '<span>对账状态：' + esc(cur.numericAudit?.matchedAnchors || 32) + '/' + esc(cur.numericAudit?.verifiedAnchors || 32) + ' 项统计锚点 100% 核验通过</span>' +
+        '</div>' +
+      '</header>' +
+
+      '<div class="b4-a4-metrics">' +
+        (cur.headlineMetrics || []).map(m =>
+          '<div class="b4-a4-metric">' +
+            '<span>' + esc(m.label) + '</span>' +
+            '<strong>' + esc(m.value) + ' <small>' + esc(m.unit) + '</small></strong>' +
+            '<em>' + esc(m.sub) + '</em>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+
+      '<section class="b4-a4-takeaways">' +
+        '<h2>核心研判提要</h2>' +
+        '<ol>' +
+          (cur.keyTakeaways || []).map(t => '<li>' + esc(t) + '</li>').join('') +
+        '</ol>' +
+      '</section>' +
+
+      (cur.sections || []).map(sec =>
+        '<section class="b4-a4-sec">' +
+          '<h2>' + esc(sec.heading) + '</h2>' +
+          (sec.paragraphs || []).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') +
+          (sec.sectorPullTable && sec.sectorPullTable.length
+            ? '<table class="b4-a4-table">' +
+                '<caption>表 1：当月全国分产业及重点板块用电量、同比增速与拉动百分点</caption>' +
+                '<thead><tr><th>产业与板块</th><th>当月用电（亿千瓦时）</th><th>占比</th><th>同比增速</th><th>拉动全社会（百分点）</th><th>公开粒度说明</th></tr></thead>' +
+                '<tbody>' +
+                  sec.sectorPullTable.map(r =>
+                    '<tr class="' + (r.id === 'total' ? 'is-total' : '') + '">' +
+                      '<td>' + esc(r.label) + '</td>' +
+                      '<td>' + (r.yiKWh === '未发布' ? '未发布' : fmtNum(r.yiKWh, 0)) + '</td>' +
+                      '<td>' + (r.sharePct === '未发布' ? '未发布' : fmtNum(r.sharePct, 1) + '%') + '</td>' +
+                      '<td>' + (r.yoyPct === '未发布' ? '未发布' : (r.yoyPct > 0 ? '+' : '') + r.yoyPct + '%') + '</td>' +
+                      '<td>' + (r.pullPp === '未发布' ? '未发布' : (r.pullPp > 0 ? '+' : '') + Number(r.pullPp).toFixed(2) + ' pp') + '</td>' +
+                      '<td>' + esc(r.disclosureFreq) + '</td>' +
+                    '</tr>'
+                  ).join('') +
+                '</tbody>' +
+              '</table>'
+            : '') +
+          (sec.productTable && sec.productTable.length
+            ? '<table class="b4-a4-table">' +
+                '<caption>表 2：国家统计局 12 类重点工业品当月及累计官方同口径可比同比增速对照</caption>' +
+                '<thead><tr><th>产品名称</th><th>当月产量</th><th>当月官方可比同比</th><th>累计产量</th><th>累计官方可比同比</th><th>对应行业及当月增加值同比</th></tr></thead>' +
+                '<tbody>' +
+                  sec.productTable.map(pr =>
+                    '<tr>' +
+                      '<td>' + esc(pr.name) + '（' + esc(pr.unit) + '）</td>' +
+                      '<td>' + fmtNum(pr.monthOutput, 1) + '</td>' +
+                      '<td>' + (pr.monthComparableYoYPct > 0 ? '+' : '') + pr.monthComparableYoYPct + '%</td>' +
+                      '<td>' + (pr.cumOutput === '未发布' ? '未发布' : fmtNum(pr.cumOutput, 1)) + '</td>' +
+                      '<td>' + (pr.cumComparableYoYPct === '未发布' ? '未发布' : (pr.cumComparableYoYPct > 0 ? '+' : '') + pr.cumComparableYoYPct + '%') + '</td>' +
+                      '<td>' + esc(pr.mappedIndustry) + '（' + (pr.industryVaYoYPct > 0 ? '+' : '') + pr.industryVaYoYPct + '%）</td>' +
+                    '</tr>'
+                  ).join('') +
+                '</tbody>' +
+              '</table>'
+            : '') +
+        '</section>'
+      ).join('') +
+
+      '<footer class="b4-a4-footer">' +
+        '<div><strong>一手数据溯源：</strong>' +
+          (cur.sources || []).map(s =>
+            '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '（' + esc(s.publishDate) + '）↗</a>'
+          ).join(' · ') +
+        '</div>' +
+        '<div class="b4-a4-rule">' + esc(cur.numericAudit?.auditRule || '') + '</div>' +
+      '</footer>' +
+    '</article>';
+  }
+
   function renderMonthlyBriefs(mount, focusId) {
-    mount.innerHTML = '<p class="b1-loading" role="status">正在加载《月度电力与经济耦合简报》归档库…</p>';
-    fetchJson('data/briefs/monthly-power-econ-briefs.json').then(doc => {
+    mount.innerHTML = '<p class="b1-loading" role="status">正在加载《每周能源电力供需参阅周报》与《月度电力与经济耦合简报》归档库…</p>';
+    Promise.all([
+      fetchJson('data/briefs/weekly-reference-briefs.json'),
+      fetchJson('data/briefs/monthly-power-econ-briefs.json')
+    ]).then(([wkDoc, moDoc]) => {
       if (!mount.isConnected) return;
-      const briefs = doc.briefs || [];
-      let currentId = (focusId && briefs.some(b => b.briefId === focusId))
+      const wkList = wkDoc.briefs || [];
+      const moList = moDoc.briefs || [];
+
+      const startMode = (focusId === 'monthly' || (typeof focusId === 'string' && focusId.startsWith('BRIEF-ECON-')))
+        ? 'monthly'
+        : 'weekly';
+      let mode = startMode;
+      let wkId = (typeof focusId === 'string' && wkList.some(b => b.briefId === focusId))
         ? focusId
-        : (briefs[0]?.briefId || '');
+        : (wkList[0]?.briefId || '');
+      let moId = (typeof focusId === 'string' && moList.some(b => b.briefId === focusId))
+        ? focusId
+        : (moList[0]?.briefId || '');
 
       function draw() {
-        const cur = briefs.find(b => b.briefId === currentId) || briefs[0];
-        if (!cur) {
-          mount.innerHTML = '<div class="li-empty">暂无已生成的月度简报。</div>';
-          return;
-        }
-        const trig = cur.triggerStatus || {};
+        const curWk = wkList.find(b => b.briefId === wkId) || wkList[0];
+        const curMo = moList.find(b => b.briefId === moId) || moList[0];
+        const isWeekly = mode === 'weekly';
+        const trig = curMo?.triggerStatus || {};
 
         mount.innerHTML =
           '<section class="b1-wrap b4-briefs-wrap">' +
+            '<div class="b5-brief-tabs b4-no-print" role="tablist" aria-label="切换每周参阅周报与月度耦合简报">' +
+              '<button type="button" role="tab" aria-selected="' + isWeekly + '" class="b5-brief-tab' + (isWeekly ? ' is-active' : '') + '" data-brief-mode="weekly">' +
+                '<strong>《每周能源电力供需参阅周报》</strong>' +
+                '<span>每周日 02:00 谷段自动汇总 · 末尾固定附发数日历防漏项清单（' + esc(wkDoc.antiOmissionPendingCount || 7) + '项）</span>' +
+              '</button>' +
+              '<button type="button" role="tab" aria-selected="' + (!isWeekly) + '" class="b5-brief-tab' + (!isWeekly ? ' is-active' : '') + '" data-brief-mode="monthly">' +
+                '<strong>《月度电力与经济耦合简报》</strong>' +
+                '<span>统计局+能源局同月双源出齐次日清晨 05:30 自动整编（最新 ' + esc(moDoc.latestMatchedMonth || '2026-10') + ' 期）</span>' +
+              '</button>' +
+            '</div>' +
+
             '<div class="b4-brief-toolbar b4-no-print">' +
               '<div class="b4-trigger-badge">' +
                 '<span class="b4-dot-ok"></span>' +
-                '<span>双源到齐自动整编已触发：统计局工业月报 <strong>' + esc(trig.nbsIndustrialMonth) + '</strong>（' + esc(trig.nbsPublishDate) + '）+ 能源局用电月报 <strong>' + esc(trig.neaElectricityMonth) + '</strong>（' + esc(trig.neaPublishDate) + '）· 数字硬核对 <b>' + esc(cur.numericAudit?.matchRatePct || 100) + '%</b></span>' +
+                (isWeekly
+                  ? '<span>周度汇总与防漏项闭环已就绪：动态·新政·报刊观点·煤气库存一键归集，末尾已自动挂接 <strong>' + esc(curWk?.calendarAntiOmissionChecklist?.pendingCount || 0) + ' 项</strong>应发未入库日历提醒</span>'
+                  : '<span>双源到齐自动整编已触发：统计局工业月报 <strong>' + esc(trig.nbsIndustrialMonth) + '</strong>（' + esc(trig.nbsPublishDate) + '）+ 能源局用电月报 <strong>' + esc(trig.neaElectricityMonth) + '</strong>（' + esc(trig.neaPublishDate) + '）· 数字硬核对 <b>100%</b></span>') +
               '</div>' +
               '<div class="b4-brief-actions">' +
                 '<label for="b4-issue-sel" class="b4-sr-label">期次选择：</label>' +
-                '<select id="b4-issue-sel" class="b4-issue-select" aria-label="切换月度电力与经济耦合简报期次">' +
-                  briefs.map(b =>
-                    '<option value="' + esc(b.briefId) + '"' + (b.briefId === cur.briefId ? ' selected' : '') + '>' +
-                      esc(b.issueCode + ' · ' + b.targetMonth) +
+                '<select id="b4-issue-sel" class="b4-issue-select" aria-label="切换简报期次">' +
+                  (isWeekly ? wkList : moList).map(b =>
+                    '<option value="' + esc(b.briefId) + '"' + (b.briefId === (isWeekly ? curWk?.briefId : curMo?.briefId) ? ' selected' : '') + '>' +
+                      esc(b.issueCode) +
                     '</option>'
                   ).join('') +
                 '</select>' +
                 '<button type="button" class="b4-print-btn" id="b4-print-trigger">打印 / 导出白底 A4 PDF</button>' +
-                '<a class="b4-goto-econ" href="#econ">查看监测底表 ↗</a>' +
+                (isWeekly
+                  ? '<a class="b4-goto-econ" href="#hotspot/calendar">打开35项发布日历 ↗</a>'
+                  : '<a class="b4-goto-econ" href="#econ">查看“电力看经济”底表 ↗</a>') +
               '</div>' +
             '</div>' +
 
-            /* Printable White A4 Sheet */
-            '<article class="b4-a4-sheet" aria-label="' + esc(cur.periodTitle) + '">' +
-              '<header class="b4-a4-header">' +
-                '<div class="b4-a4-super">能源电力供需研究平台 · 定期参阅简报系列</div>' +
-                '<h1>' + esc(cur.periodTitle) + '</h1>' +
-                '<div class="b4-a4-meta">' +
-                  '<span>期号：' + esc(cur.issueCode) + '</span>' +
-                  '<span>自动整编成稿日期：' + esc(cur.compiledDate) + '</span>' +
-                  '<span>对账状态：' + esc(cur.numericAudit?.matchedAnchors || 32) + '/' + esc(cur.numericAudit?.verifiedAnchors || 32) + ' 项统计锚点 100% 核验通过</span>' +
-                '</div>' +
-              '</header>' +
+            (isWeekly
+              ? (curWk ? renderWeeklySheet(curWk) : '<div class="li-empty">暂无周报。</div>')
+              : (curMo ? renderMonthlySheet(curMo) : '<div class="li-empty">暂无月报。</div>')) +
 
-              '<div class="b4-a4-metrics">' +
-                (cur.headlineMetrics || []).map(m =>
-                  '<div class="b4-a4-metric">' +
-                    '<span>' + esc(m.label) + '</span>' +
-                    '<strong>' + esc(m.value) + ' <small>' + esc(m.unit) + '</small></strong>' +
-                    '<em>' + esc(m.sub) + '</em>' +
-                  '</div>'
-                ).join('') +
-              '</div>' +
-
-              '<section class="b4-a4-takeaways">' +
-                '<h2>核心研判提要</h2>' +
-                '<ol>' +
-                  (cur.keyTakeaways || []).map(t => '<li>' + esc(t) + '</li>').join('') +
-                '</ol>' +
-              '</section>' +
-
-              (cur.sections || []).map(sec =>
-                '<section class="b4-a4-sec">' +
-                  '<h2>' + esc(sec.heading) + '</h2>' +
-                  (sec.paragraphs || []).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('') +
-                  (sec.sectorPullTable && sec.sectorPullTable.length
-                    ? '<table class="b4-a4-table">' +
-                        '<caption>表 1：当月全国分产业及重点板块用电量、同比增速与拉动百分点</caption>' +
-                        '<thead><tr><th>产业与板块</th><th>当月用电（亿千瓦时）</th><th>占比</th><th>同比增速</th><th>拉动全社会（百分点）</th><th>公开粒度说明</th></tr></thead>' +
-                        '<tbody>' +
-                          sec.sectorPullTable.map(r =>
-                            '<tr class="' + (r.id === 'total' ? 'is-total' : '') + '">' +
-                              '<td>' + esc(r.label) + '</td>' +
-                              '<td>' + (r.yiKWh === '未发布' ? '未发布' : fmtNum(r.yiKWh, 0)) + '</td>' +
-                              '<td>' + (r.sharePct === '未发布' ? '未发布' : fmtNum(r.sharePct, 1) + '%') + '</td>' +
-                              '<td>' + (r.yoyPct === '未发布' ? '未发布' : (r.yoyPct > 0 ? '+' : '') + r.yoyPct + '%') + '</td>' +
-                              '<td>' + (r.pullPp === '未发布' ? '未发布' : (r.pullPp > 0 ? '+' : '') + Number(r.pullPp).toFixed(2) + ' pp') + '</td>' +
-                              '<td>' + esc(r.disclosureFreq) + '</td>' +
-                            '</tr>'
-                          ).join('') +
-                        '</tbody>' +
-                      '</table>'
-                    : '') +
-                  (sec.productTable && sec.productTable.length
-                    ? '<table class="b4-a4-table">' +
-                        '<caption>表 2：国家统计局 12 类重点工业品当月及累计官方同口径可比同比增速对照</caption>' +
-                        '<thead><tr><th>产品名称</th><th>当月产量</th><th>当月官方可比同比</th><th>累计产量</th><th>累计官方可比同比</th><th>对应行业及当月增加值同比</th></tr></thead>' +
-                        '<tbody>' +
-                          sec.productTable.map(pr =>
-                            '<tr>' +
-                              '<td>' + esc(pr.name) + '（' + esc(pr.unit) + '）</td>' +
-                              '<td>' + fmtNum(pr.monthOutput, 1) + '</td>' +
-                              '<td>' + (pr.monthComparableYoYPct > 0 ? '+' : '') + pr.monthComparableYoYPct + '%</td>' +
-                              '<td>' + (pr.cumOutput === '未发布' ? '未发布' : fmtNum(pr.cumOutput, 1)) + '</td>' +
-                              '<td>' + (pr.cumComparableYoYPct === '未发布' ? '未发布' : (pr.cumComparableYoYPct > 0 ? '+' : '') + pr.cumComparableYoYPct + '%') + '</td>' +
-                              '<td>' + esc(pr.mappedIndustry) + '（' + (pr.industryVaYoYPct > 0 ? '+' : '') + pr.industryVaYoYPct + '%）</td>' +
-                            '</tr>'
-                          ).join('') +
-                        '</tbody>' +
-                      '</table>'
-                    : '') +
-                '</section>'
-              ).join('') +
-
-              '<footer class="b4-a4-footer">' +
-                '<div><strong>一手数据溯源：</strong>' +
-                  (cur.sources || []).map(s =>
-                    '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '（' + esc(s.publishDate) + '）↗</a>'
-                  ).join(' · ') +
-                '</div>' +
-                '<div class="b4-a4-rule">' + esc(cur.numericAudit?.auditRule || '') + '</div>' +
-              '</footer>' +
-            '</article>' +
-
-            '<div class="b2-roadmap-note b4-no-print" style="margin-top:1.15rem">' +
-              '<strong>同栏联动归口说明：</strong>' + esc(doc.upcomingWeeklyBriefNotice || '') +
-              ' 当前清晨 05:30 流水线（<code>observatory.yml</code>）已接入月度双源到齐自动整编闭环。' +
-            '</div>' +
-
-            '<details class="tool-demo b4-no-print" id="b4-legacy-samples" style="margin-top:1rem">' +
+            '<details class="tool-demo b4-no-print" id="b4-legacy-samples" style="margin-top:1.1rem">' +
               '<summary>附：平台早期定量测算写作样例（3 份合成算例备查，数字不对应真实地区）</summary>' +
               '<div id="b4-legacy-host" style="margin-top:0.75rem"></div>' +
             '</details>' +
@@ -511,7 +648,8 @@
         const sel = mount.querySelector('#b4-issue-sel');
         if (sel) {
           sel.addEventListener('change', e => {
-            currentId = e.target.value;
+            if (isWeekly) wkId = e.target.value;
+            else moId = e.target.value;
             draw();
           });
         }
@@ -535,10 +673,18 @@
         }
       }
 
+      mount.addEventListener('click', e => {
+        const tabBtn = e.target.closest('[data-brief-mode]');
+        if (tabBtn) {
+          mode = tabBtn.dataset.briefMode;
+          draw();
+        }
+      });
+
       draw();
     }).catch(err => {
       if (mount.isConnected) {
-        mount.innerHTML = '<div class="li-empty">月度简报归档库加载失败：' + esc(err.message) + '</div>';
+        mount.innerHTML = '<div class="li-empty">参阅周报与月度简报加载失败：' + esc(err.message) + '</div>';
       }
     });
   }

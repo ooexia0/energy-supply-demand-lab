@@ -58,6 +58,7 @@
     }
     if (page === 'graph') return ['knowledge-graph.js'];
     if (page === 'ontology' || page === 'literature') return ['knowledge-graph.js', 'literature-hub.js'];
+    if (page === 'short-term') return ['batch5-short-term.js'];
     if (page === 'trends') return ['domain-trends.js'];
     if (page === 'research') return ['research.js'];
     if (page === 'tools') {
@@ -157,6 +158,7 @@
     ]},
     study: {label:'深度研究', tabs:[
       ['briefs','参阅周报与月度简报'],
+      ['short-term','短期供需与迎峰保供专报 (11篇)'],
       ['trends','现状与趋势报告 (49篇)'],
       ['literature','文献与基准参数'],
       ['research','研究方法']
@@ -171,7 +173,7 @@
     ]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', econ:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', views:'views', knowledge:'knowledge', graph:'knowledge', ontology:'knowledge', trends:'study', literature:'study', research:'study', briefs:'study', tools:'tools'};
+    policy:'policy', views:'views', knowledge:'knowledge', graph:'knowledge', ontology:'knowledge', 'short-term':'study', trends:'study', literature:'study', research:'study', briefs:'study', tools:'tools'};
 
   function contextSwitchBar(page, focus) {
     let items = null;
@@ -462,6 +464,14 @@
         facts:[['期刊与权威报告','10+','套'],['已核录基准参数','36','项'],['更新机制','待审把关']],
         run:m => window.LabLiteratureHub.renderLiterature(m, focus)};
     },
+    'short-term'(focus) {
+      const ms = data().metaStats || {};
+      const stCnt = String(ms.shortTermReports || 11);
+      return {kicker:'深度研究 · 短期供需与迎峰保供跟踪专报', title:'国内外重点区域短期电力供需形势与迎峰保供跟踪专报（'+stCnt+' 篇）', badge:'real',
+        lead:'与 49 篇中长期（2030/2035/2060）趋势专论严格分层：国内设 9 篇高频保供专报（全国总体、南方区域总体、粤桂滇黔琼五省区，以及主要矛盾截然不同的华东受端［外来电落地与无光晚峰顶峰］与华北/西北送端［跨区直流外送、供热期“以热定电”调峰刚性与午间消纳受阻］独立成篇）；国外贴合官方月度统计普遍滞后 1—2 个月的客观频次，设 2 篇国际重点电网季度专报（欧美电网冬季充裕度、日印及东南亚电网季度供需），均支持一键导出白底 A4 PDF。',
+        facts:[['国内高频专报','9','篇'],['国际季度专报','2','篇'],['受端/送端拆分','华东·西北']],
+        run:m => window.LabBatch5ShortTerm.renderShortTermReports(m, focus)};
+    },
     trends(focus) {
       return {kicker:'深度研究 · 现状与趋势专论', title:'全球及主要国家分领域现状与趋势六维深度专论', badge:'real',
         lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-flash / reasoning_effort=max · 4轮专报自审，每周日凌晨谷段统一刷新） + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 2,360+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
@@ -613,11 +623,12 @@
     },
     briefs(focus) {
       const ms = data().metaStats || {};
-      const bCnt = String(ms.monthlyBriefsCount || 2);
-      const latestYm = String(ms.monthlyBriefLatestMonth || '2026-10');
-      return {kicker:'深度研究 · 定期参阅简报归档', title:'《月度电力与经济耦合简报》与定期参阅周报专区', badge:'real',
-        lead:'每日清晨 05:30 谷段自动扫描国家统计局规模以上工业能源月报与国家能源局全社会分产业用电月报，当同月双源数据双双出齐时自动执行三次产业与新动能拉动拆解、12 类重点工业品同口径产电对照、ERA5 冷暖度日与流域枯水还原及 100% 统计锚点硬核对，整编成稿并支持一键打印或导出白底 A4 PDF（早期 3 份定量方法合成写作样例保留于页底折叠备查）。',
-        facts:[['已整编月报',bCnt,'期'],['最新出齐期次',latestYm],['排版与导出','白底 A4 PDF']],
+      const wkCnt = String(ms.weeklyBriefsCount || 2);
+      const moCnt = String(ms.monthlyBriefsCount || 2);
+      const pendCnt = String(ms.weeklyAntiOmissionPending || ms.releaseCalendarPending || 7);
+      return {kicker:'深度研究 · 定期参阅周报与月度简报归口', title:'《每周能源电力供需参阅周报》与《月度电力与经济耦合简报》', badge:'real',
+        lead:'集中归口平台两套自动化定期研究成果：① 每周日凌晨 02:00 谷段自动汇总当周已核实动态、新出台国家政策、行业报刊与机构观点、煤气电厂存煤变化，并在末尾固定附列“本周已入发布窗口但尚未确认入库的数据/报告防漏项清单”（当前 '+pendCnt+' 项）生成《每周能源电力供需参阅周报》；② 每月中下旬统计局工业数据与能源局用电数据双双出齐次日清晨 05:30 自动整编《月度电力与经济耦合简报》，均支持一键打印导出白底 A4 PDF。',
+        facts:[['参阅周报/月报',wkCnt+'周·'+moCnt+'月','期'],['日历防漏项提醒',pendCnt,'项'],['排版与导出','白底 A4 PDF']],
         run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
     },
     tools(focus) {

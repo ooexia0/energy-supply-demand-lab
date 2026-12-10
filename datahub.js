@@ -440,6 +440,39 @@
         }
       } catch { /* optional */ }
 
+      try {
+        const st = await (await fetch('./data/short-term/short-term-reports.json')).json();
+        for (const r of (st.reports || [])) {
+          rows.push({
+            kind:'短期迎峰保供专报',
+            name:r.title,
+            region:r.regionRole,
+            freq:r.updateCadence,
+            value:r.tightnessLevel,
+            period:r.updatedDate,
+            source:'平台实测数据库与官方公报对账',
+            href:'#short-term/'+encodeURIComponent(r.id),
+            extra:r.coreContradiction+' '+(r.sections || []).map(s => s.body).join(' ')
+          });
+        }
+      } catch { /* optional */ }
+      try {
+        const wb = await (await fetch('./data/briefs/weekly-reference-briefs.json')).json();
+        for (const b of (wb.briefs || [])) {
+          rows.push({
+            kind:'每周参阅周报',
+            name:b.periodTitle,
+            region:'国内外综合',
+            freq:'每周日02:00自动汇总（附防漏项清单）',
+            value:'含 '+(b.calendarAntiOmissionChecklist?.pendingCount || 0)+' 项日历待确认提醒',
+            period:b.windowStart+' 至 '+b.windowEnd,
+            source:'平台周度多源自动整编',
+            href:'#briefs/'+encodeURIComponent(b.briefId),
+            extra:(b.keyTakeaways || []).join(' ')
+          });
+        }
+      } catch { /* optional */ }
+
       for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
       index = rows;
       return rows;
