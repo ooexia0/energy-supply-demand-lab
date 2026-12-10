@@ -1,0 +1,75 @@
+name: DeepSeek model and multi-round loop benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      refresh_flagship_cards:
+        description: 'Immediately re-synthesize flagship China cards with the winning model & optimal multi-round loop'
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: observatory-production
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  benchmark_and_calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run head-to-head DeepSeek Flash vs V4-Pro Max-Thinking & R1..R5 loop benchmark
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 scripts/benchmark_deepseek_models.py
+      - name: Refresh flagship China monographs with empirically calibrated winner & multi-round loop
+        if: ${{ inputs.refresh_flagship_cards != false }}
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 scripts/synthesize_domain_trends.py --mode draft-deepseek --trigger quarterly_routine --target CHN --domain ALL --workers 4 --auto-publish
+          python3 scripts/validate_domain_trends.py
+      - name: Commit benchmark report, active optimal config, and upgraded monographs
+        run: |
+          git add -- data/review/benchmarks/ docs/deepseek-benchmark-report.md data/trends/domain-trends.json data/review/trends/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Calibrate DeepSeek model & multi-round executive-briefing loop via live A/B benchmark"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep 8
+            done
+          fi
+      - name: Package website for immediate GitHub Pages release
+        run: |
+          python3 scripts/build_snapshot.py
+          python3 scripts/package_site.py
+          cp -- data/energy-statistics.csv _site/data/energy-statistics.csv
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: benchmark_and_calibrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publish calibrated site to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4

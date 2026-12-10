@@ -1,18 +1,9 @@
-"""Draft research notes for pending policies with DeepSeek and park them for review.
+"""Draft five-dimension executive-briefing research notes for policies with DeepSeek Max-Thinking loop.
 
-For each policy in data/policies.json whose reviewStatus is "pending" and that has
-no draft yet, the script reads the official text collected in
-data/policy-text/index.json and asks the model for two or three clause summaries
-and the effect on supply-demand modelling. Every summary must carry a verbatim
-quote from the official text; the script checks each quote against the source and
-records the result, so a reviewer can see at once which statements are grounded.
-
-Drafts go to data/review/policies/<id>.json with status "pending". Nothing is
-published here: a reviewer checks each draft against the original, edits it,
-sets status to "approved" and runs scripts/publish_policy_notes.py.
-
-Environment: DEEPSEEK_API_KEY (required), DEEPSEEK_MODEL, DEEPSEEK_BASE_URL.
-Python 3.10+, standard library only.
+Reads official policy texts from `data/policy-text/index.json`, runs a multi-round
+self-critique loop (`reasoning_effort="max"`) enforcing verbatim quote verification
+against the official text at every iteration round, and writes verified drafts to
+`data/review/policies/<id>.json`.
 """
 
 import argparse
@@ -25,7 +16,13 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from daily_digest import CHINA, STYLE, call_deepseek  # noqa: E402
+from daily_digest import CHINA, STYLE  # noqa: E402
+from deepseek_engine import (  # noqa: E402
+    EXECUTIVE_BRIEFING_CHARTER,
+    PIPELINE_SCENARIO_FRAMEWORKS,
+    get_scenario_settings,
+    run_iterative_briefing_loop,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "policies.json"
@@ -35,7 +32,6 @@ LIMIT_CHARS = 14000
 CJK = r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]"
 PAGE_NUMBER = re.compile(r"^[—\-－–]?\s*\d{1,3}\s*[—\-－–]?$")
 
-# Reviewed notes already on the site, used as style references.
 EXAMPLES = ["security-contract-50", "southern-market-715", "storage-1565", "grid-openness-52"]
 
 
@@ -89,7 +85,6 @@ def signatories(doc, number=""):
         found = agencies(paragraphs[k]) + found
         k -= 1
     if found and number.startswith("发改") and found[0] not in ("国家发展改革委", "国家发展改革委办公厅"):
-        # Long signature lists are sometimes cut at the top of the web page; the number names the lead agency.
         lead = "国家发展改革委办公厅" if number.startswith("发改办") else "国家发展改革委"
         found = [lead] + [a for a in found if a != lead]
     return found
@@ -99,43 +94,87 @@ def issuer_label(names):
     return "、".join(names[:2]) + f"等{len(names)}部门" if len(names) > 3 else "、".join(names)
 
 
+POLICY_SCHEMA_HINT = (
+    '{"analysis":{"targets":["具体受规制或适用市场主体"],"newExpressions":[{"term":"首次出现或实质收紧的制度新表述","note":"制度边际增量与定价/权责内涵","locator":"精确条款位置"}],'
+    '"macro":"80至180字专报定论式宏观制度定位（首句点破制度坐标与解决的机制失灵）","micro":"110至220字细面条款、准入/电价/调度调用/偏差考核传导链条拆解",'
+    '"supplyDemandImpact":"90至180字对电力负荷预测、ELCC有效容量、利用小时或现货边际成本研究的结构性影响"},'
+    '"highlights":[{"text":"不超过95字的高密度条款机制提炼","quote":"从官方原文一字不差连续复制的支撑原句（不超过80字）","locator":"精确条款位置"}],'
+    '"impact":"不超过135字的可操作模型测算校准指令（写清调哪个参数、设哪种情景、核哪项指标）","locator":"汇总条文位置","keyTerms":["关键词"],'
+    '"relevance":"high/medium/low","confidence":"high/medium/low","reviewNote":"复核提示"}'
+)
+
+
 def system_prompt(examples):
     style = STYLE.read_text(encoding="utf-8") if STYLE.exists() else ""
     shots = "\n\n".join(
         f"示例：{p['title']}\n要点：" + json.dumps(p["highlights"], ensure_ascii=False) +
         f"\n对供需研究的影响：{p['impact']}\n条文位置：{p.get('locator', '')}" for p in examples)
     return (
-        "你是能源电力智库的政策研究员，为能源电力供需研究平台整理国家政策的五维深度研究要点。分析须紧扣政策原文具体内容，"
-        "先明确政策面向的对象与新出现的关键表述，再开展宏观战略制度定位与细面条款机制剖析，最后落脚到对能源电力供需研究的影响。\n\n"
-        "工作要求：\n"
-        "1. 只依据给出的官方原文。不引用原文以外的数字、日期和机构，不推测原文没有写的内容。\n"
-        "2. highlights 写 2 至 3 条，每条不超过 90 字，用自己的话转述对供需研究最有用的条款：目标数字、实施时间、"
-        "适用对象、价格或交易规则、考核与约束。不写“为了贯彻”“具有重要意义”一类的背景。\n"
-        "3. 每条 highlight 附 quote：从原文中逐字摘录支撑这条转述的一句或半句，不超过 80 字，不得改写一个字；"
-        "附 locator：条款位置，例如“第十三条”“附件第二部分”。\n"
-        "4. impact 不超过 120 字，写研究人员据此应怎样调整测算：调整哪个参数、增加哪种情景、核对哪项数据。"
-        "文件与电力供需关系不大时，直说影响有限并说明原因，不要硬凑。\n"
-        "5. keyTerms 列 1 至 3 个在 highlights 中出现的关键词或数字，用于页面标注。\n"
-        "6. relevance 判断文件与电力供需研究的相关程度：high/medium/low。\n"
-        "7. reviewNote 写给复核人：哪些转述需要回原文重点核对，哪些地方你没有把握。原文被截断时说明。\n"
-        "8. 只输出一个 JSON 对象，不要输出任何解释。\n\n"
-        '输出格式：{"analysis":{"targets":["面向主体"],"newExpressions":[{"term":"新表述","note":"制度内涵","locator":"条款位置"}],'
-        '"macro":"宏观层面背景与制度定位分析","micro":"细面条款、权责与量化机制拆解","supplyDemandImpact":"对能源电力供需研究的影响"},'
-        '"highlights":[{"text":"关键条款转述","quote":"原文摘录","locator":"条款位置"}],'
-        '"impact":"测算操作提示","locator":"汇总条文位置","keyTerms":["关键词"],'
-        '"relevance":"high/medium/low","confidence":"high/medium/low","reviewNote":"复核提示"}\n\n'
-        f"以下是平台已发布的研究要点，写法和详略以此为准：\n\n{shots}\n\n以下是平台的写作规范，必须遵守：\n\n{style}"
+        "你是国家级能源电力规划智库的首席政策研究员，负责撰写国家能源电力政策的《五维决策专报研判》。\n\n"
+        f"{EXECUTIVE_BRIEFING_CHARTER}\n\n"
+        f"{PIPELINE_SCENARIO_FRAMEWORKS['policy_notes']}\n\n"
+        "硬性约束：\n"
+        "1. 严格只依据给出的官方政策原文，绝不引用原文以外的数字、日期、文号或推测未写明的细则。\n"
+        "2. highlights 提炼 2 至 3 条最具量化或规则约束力的核心条款（每条 text ≤95字），每条必须附一字不差的连续原文摘录 quote（≤80字，禁止改标点或加省略号）及精确条款位置 locator。\n"
+        "3. analysis 五个子字段必须首句立论、体现制度框架感与行业内行术语（统调机组、现货出清、容量补偿、绿电直连、聚合基线、偏差考核等），严禁写“为了贯彻落实”“具有重要意义”。\n"
+        "4. 只输出严格合法的 JSON 对象：\n"
+        f"{POLICY_SCHEMA_HINT}\n\n"
+        f"站内已核验标杆样例参考：\n\n{shots}\n\n平台专报写作规范：\n\n{style}"
     )
 
 
-def draft_one(item, doc, prompt, key, model, base):
+def draft_policy_with_loop(item, doc, prompt, key, model, base, rounds=3, keep_snapshots=False):
     text, truncated = source_text(doc)
     body = text[:LIMIT_CHARS] + ("\n……（原文较长，以下从略）" if truncated else "")
-    payload = {"title": item["title"], "issuer": item.get("issuer"), "number": item.get("number"),
-               "date": item.get("issuedDate") or item.get("date"), "text": body}
-    messages = [{"role": "system", "content": prompt},
-                {"role": "user", "content": "请整理这份政策的研究要点：\n" + json.dumps(payload, ensure_ascii=False)}]
-    result, usage = call_deepseek(key, model, base, messages)
+    payload = {
+        "title": item["title"],
+        "issuer": item.get("issuer"),
+        "number": item.get("number"),
+        "date": item.get("issuedDate") or item.get("date"),
+        "text": body,
+    }
+    user_prompt = "请按五维决策专报标准深度研判以下国家政策原文：\n" + json.dumps(payload, ensure_ascii=False)
+
+    def _extract_blocks(obj):
+        ana = obj.get("analysis") or {}
+        blocks = [
+            str(ana.get("macro") or ""),
+            str(ana.get("micro") or ""),
+            str(ana.get("supplyDemandImpact") or ""),
+            str(obj.get("impact") or ""),
+        ]
+        for h in (obj.get("highlights") or []):
+            if isinstance(h, dict) and h.get("text"):
+                blocks.append(str(h["text"]))
+        return [b for b in blocks if b.strip()]
+
+    def _extract_quotes(obj):
+        pairs = []
+        for h in (obj.get("highlights") or [])[:3]:
+            if isinstance(h, dict):
+                pairs.append((str(h.get("quote") or ""), text))
+        return pairs
+
+    result, loop_meta = run_iterative_briefing_loop(
+        api_key=key,
+        model=model,
+        system_prompt=prompt,
+        initial_user_prompt=user_prompt,
+        output_schema_hint=POLICY_SCHEMA_HINT,
+        extract_blocks_fn=_extract_blocks,
+        total_rounds=rounds,
+        effort="max",
+        base_url=base,
+        verbatim_quote_extractor=_extract_quotes,
+        min_total_chars=450,
+        max_total_chars=1700,
+        keep_all_snapshots=keep_snapshots,
+    )
+    return result, loop_meta, text, truncated
+
+
+def draft_one(item, doc, prompt, key, model, base, rounds=3):
+    result, loop_meta, text, truncated = draft_policy_with_loop(item, doc, prompt, key, model, base, rounds=rounds)
     plain = squeeze(text)
     highlights = []
     for raw in result.get("highlights", [])[:3]:
@@ -148,7 +187,11 @@ def draft_one(item, doc, prompt, key, model, base):
     return {
         "schemaVersion": 1, "id": item["id"], "title": item["title"], "url": item["url"],
         "category": item["category"], "status": "pending",
-        "generatedAt": datetime.now(CHINA).isoformat(timespec="seconds"), "model": model, "usage": usage,
+        "generatedAt": datetime.now(CHINA).isoformat(timespec="seconds"),
+        "model": loop_meta["model"],
+        "reasoningEffort": "max",
+        "loopRounds": rounds,
+        "usage": loop_meta,
         "sourceChars": len(text), "truncated": truncated,
         "analysis": result.get("analysis") if isinstance(result.get("analysis"), dict) else {},
         "highlights": highlights, "impact": impact,
@@ -159,12 +202,12 @@ def draft_one(item, doc, prompt, key, model, base):
         "reviewNote": str(result.get("reviewNote") or ""),
         "checks": {
             "quotesFound": f"{sum(h['quoteFound'] for h in highlights)}/{len(highlights)}",
-            "lengthOK": all(len(h["text"]) <= 110 for h in highlights) and 0 < len(impact) <= 160,
+            "lengthOK": all(len(h["text"]) <= 115 for h in highlights) and 0 < len(impact) <= 165,
         },
         "reviewChecklist": [
             "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
             "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
-            "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py",
+            "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布",
         ],
     }
 
@@ -173,13 +216,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--limit", type=int, default=6, help="maximum number of new drafts in this run")
     parser.add_argument("--id", action="append", default=[], help="draft only these policy ids (repeatable)")
+    parser.add_argument("--model", default="", help="override DeepSeek model name")
+    parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not key:
         print("DEEPSEEK_API_KEY is not set; skipping policy note drafts.")
         return
-    model = os.environ.get("DEEPSEEK_MODEL", "").strip() or "deepseek-flash"
+    model, rounds, _ = get_scenario_settings("policy_notes", args.model, args.loop_rounds)
     base = os.environ.get("DEEPSEEK_BASE_URL", "").strip() or "https://api.deepseek.com"
     catalog = json.loads(CATALOG.read_text(encoding="utf-8-sig"))
     texts = json.loads(TEXTS.read_text(encoding="utf-8"))["documents"]
@@ -190,7 +235,7 @@ def main():
     for item in sorted(catalog["items"], key=lambda p: p["date"], reverse=True):
         if args.id and item["id"] not in args.id:
             continue
-        if item["reviewStatus"] != "pending" or (REVIEW / f"{item['id']}.json").exists():
+        if not args.id and (item["reviewStatus"] != "pending" or (REVIEW / f"{item['id']}.json").exists()):
             continue
         doc = texts.get(item["id"])
         if not doc or len(source_text(doc)[0]) < 200:
@@ -205,11 +250,11 @@ def main():
     def work(pair):
         item, doc = pair
         try:
-            draft = draft_one(item, doc, prompt, key, model, base)
-        except Exception as error:  # One failed policy must not stop the others.
+            draft = draft_one(item, doc, prompt, key, model, base, rounds=rounds)
+        except Exception as error:
             return item["id"], f"failed: {error}"
         (REVIEW / f"{item['id']}.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        return item["id"], f"quotes {draft['checks']['quotesFound']}, relevance {draft['relevance']}"
+        return item["id"], f"model={draft['model']} rounds={rounds} quotes={draft['checks']['quotesFound']} score={draft['usage']['finalScore45']}"
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         for policy_id, status in pool.map(work, queue):
@@ -219,5 +264,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception as error:  # Drafting must never block the data refresh or the deployment.
+    except Exception as error:
         print("Policy note drafting failed:", error, file=sys.stderr)

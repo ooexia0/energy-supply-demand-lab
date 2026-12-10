@@ -660,7 +660,7 @@
       '<span class="dt-meta-pill">全文 <strong>' + chars.toLocaleString('zh-CN') + '</strong> 字 · 六维专论</span>'
     ];
     if (isDeepSeek) {
-      pills.push('<span class="dt-meta-pill is-ds">模型 <strong>' + esc(meta.model || 'deepseek-v4-pro') + '</strong> · 思考强度 <strong>' + esc(meta.reasoningEffort || 'max') + '</strong>' + (meta.reasoningTokens ? ' · 深度推理 <strong>' + Number(meta.reasoningTokens).toLocaleString('zh-CN') + '</strong> tokens' : '') + '</span>');
+      pills.push('<span class="dt-meta-pill is-ds">模型 <strong>' + esc(meta.model || 'deepseek') + '</strong> · 思考强度 <strong>' + esc(meta.reasoningEffort || 'max') + '</strong>' + (meta.roundsExecuted ? ' · <strong>' + Number(meta.roundsExecuted) + '轮</strong>专报自审' : '') + (meta.reasoningTokens ? ' · 深度推理 <strong>' + Number(meta.reasoningTokens).toLocaleString('zh-CN') + '</strong> tokens' : '') + '</span>');
     } else {
       pills.push('<span class="dt-meta-pill">统计锚点驱动 + 权威报告六维精编底稿（支持 Actions 云端 <code>deepseek-v4-pro · effort=max</code> 满血思考刷新）</span>');
     }

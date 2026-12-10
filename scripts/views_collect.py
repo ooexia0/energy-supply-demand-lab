@@ -31,8 +31,14 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from daily_digest import (BROWSER, CHINA, STYLE, call_deepseek, clean, fetch, gnews,  # noqa: E402
+from daily_digest import (BROWSER, CHINA, STYLE, clean, fetch, gnews,  # noqa: E402
                           normal, parse_feed, resolve_all)
+from deepseek_engine import (  # noqa: E402
+    EXECUTIVE_BRIEFING_CHARTER,
+    PIPELINE_SCENARIO_FRAMEWORKS,
+    get_scenario_settings,
+    run_iterative_briefing_loop,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -546,39 +552,60 @@ def quote_check(quote, text):
 
 # ---- extraction ----
 
+VIEWS_SCHEMA_HINT = (
+    '{"views":[{"sourceId":"a1","theme":"八大维度之一","speaker":"具体机构或实名专家","speakerRole":"单位与职务","relay":"转述媒体或空字符串",'
+    '"category":"分类编码","kind":"forecast/assessment/risk/advice","topics":["1至3个主题"],'
+    '"judgement":"不超过72字的专报式定论句（结论先行+量化区间/核心机理依据）","quote":"从正文一字不差连续复制的原话（严禁省略号拼接）",'
+    '"quoteZh":"外文引语的精准专业中文译文，中文则为空字符串","metric":{"name":"指标","value":"数值","unit":"单位","period":"时期"},"reviewNote":"复核提示"}],"skipped":"未收录原因"}'
+)
+
+
 def system_prompt():
     style = STYLE.read_text(encoding='utf-8') if STYLE.exists() else ''
     return (
-        '你是能源电力与关联产业研究平台的观点编辑。从给定文章正文中抽取围绕以下八大研究维度的明确判断，供研究员核对后收录：\n'
-        '1. 宏观能源电力战略；2. 算力电力与数字基建（AI数据中心耗电、算电协同、800V HVDC/固态变压器SST、液冷、现场燃机/柴发/SMR）；\n'
-        '3. 电力需求与终端电气化（全社会用电量、充换电、电动重卡、车网互动V2G、虚拟电厂、高载能绿电转型）；4. 发电装机与电源结构；\n'
-        '5. 电网投资与电力装备（两网投资、特高压、配电网、变压器与电力设备出海）；6. 新能源产业链与氢储（光伏反内卷、新型储能、构网型大储、固态电池、绿氢氨醇）；\n'
-        '7. 电力市场与电碳机制（现货/长协电价、容量与机制电价、绿电直连、全国碳市场、CBAM）；8. 一次能源与燃料市场。\n'
-        '收录标准：必须是明确机构（含政府部门、行业组织、《中国电力报》《中国能源报》等权威行业报刊评论员/专栏、国内外券商研究所、国际投行、咨询智库）'
-        '或署名个人（院士、高校学者、规划院/研究院专家、能源电力企业负责人、专栏作者）作出的判断、预测、风险提示或政策建议'
-        '（拒绝“业内”“机构研报”等未指明具体机构名称的匿名主体，拒绝纯个股买卖评级无行业供需/产业判断的内容）；同一篇文章最多抽取3条。\n'
-        '对于《中国电力报》（中国能源新闻网）和《中国能源报》刊发的文章：\n'
-        '  - 若为本报社论/评论员/观察专栏（如中能观察、中国能源观察、能聊能说），speaker 写具体专栏署名作者或“《中国电力报》评论员”/“《中国能源报》评论员”，category 归 cn-media；\n'
-        '  - 若为受邀专家署名撰稿或记者专访引述，speaker 写原发言专家姓名（speakerRole 写其单位与职务）或具体机构名称，category 按专家所属机构归入 cn-research / cn-official / cn-media 等，并在 relay 填写“中国电力报”或“中国能源报”。\n'
-        '引语 quote 必须从正文逐字复制一段连续原文（中文15–120字，英文一到两句），不得改写、拼接或加省略号。\n'
-        '若 quote 为英文或其他外文，必须同时在 quoteZh 给出准确平实的中文译文；中文引语则 quoteZh 设为空字符串。\n'
-        '媒体转述他人或券商研报观点时，speaker 写原发言人或具体券商/机构名称（若有署名分析师则在 speakerRole 注明），relay 写转述媒体。\n'
-        'theme 必须从 ' + json.dumps(THEMES, ensure_ascii=False) + ' 中选最贴切的一项。\n'
-        'category 取值：' + json.dumps(CATEGORIES, ensure_ascii=False) + '（国内券商归 cn-broker，高盛/大摩/瑞银/BNEF/Gartner/WoodMac等归 intl-broker）。\n'
-        'kind 取值：' + json.dumps(KINDS, ensure_ascii=False) + '。topics 从 ' + json.dumps(TOPICS, ensure_ascii=False) + ' 中选1–3个。\n'
-        '预测类若有数值，填 metric：{"name":指标,"value":数值或区间文字（不要重复写unit里的单位）,"unit":单位,"period":时间范围}，否则为 null。\n'
-        'judgement 是一句话判断，不超过76字，先说结论；措辞平实，严禁使用“赋能、抓手、助力、打造、聚焦、压舱石、重磅”等词。\n'
-        '只输出 JSON：{"views":[{"sourceId","theme","speaker","speakerRole","relay","category","kind","topics","judgement","quote","quoteZh","metric","reviewNote"}],"skipped":"简述未收录的原因"}。\n'
-        '没有符合标准的观点时 views 为空数组。\n\n写作规范摘要：\n' + style[:2500]
+        '你是能源电力供需研究平台的首席观点专报编辑，负责从行业权威报刊、机构报告与券商研报正文中提炼高浓缩专报论断。\n\n'
+        f'{EXECUTIVE_BRIEFING_CHARTER}\n\n'
+        f"{PIPELINE_SCENARIO_FRAMEWORKS['views_collect']}\n\n"
+        '八大研究维度 theme（必选其一）：' + json.dumps(THEMES, ensure_ascii=False) + '\n'
+        '机构分类 category（国内券商归 cn-broker，高盛/大摩/瑞银/BNEF/Gartner/WoodMac 等归 intl-broker）：' + json.dumps(CATEGORIES, ensure_ascii=False) + '\n'
+        '论断类型 kind：' + json.dumps(KINDS, ensure_ascii=False) + '；主题标签 topics（选1–3项）：' + json.dumps(TOPICS, ensure_ascii=False) + '\n'
+        '《中国电力报》《中国能源报》署名规则：本报社论/评论专栏 speaker 写专栏署名或“《中国电力报》评论员”/“《中国能源报》评论员”（归 cn-media）；'
+        '专访或署名专家文章 speaker 写原专家姓名（speakerRole 写单位职务），relay 填“中国电力报”或“中国能源报”。同一篇文章最多提取 3 条最具代表性判断。\n'
+        '严格只输出合法 JSON 对象：\n' + VIEWS_SCHEMA_HINT + '\n\n写作规范：\n' + style[:2600]
     )
 
 
-def extract(batch, key, model, base):
+def extract_views_with_loop(batch, key, model, base, rounds=3, keep_snapshots=False):
     payload = [{k: c.get(k, '') for k in ('id', 'title', 'publisher', 'date', 'category', 'text')} for c in batch]
-    messages = [{'role': 'system', 'content': system_prompt()},
-                {'role': 'user', 'content': '请从以下文章中抽取观点：\n' + json.dumps(payload, ensure_ascii=False)}]
-    result, usage = call_deepseek(key, model, base, messages)
-    return result, usage
+    by_id = {c['id']: c.get('text', '') for c in batch}
+    user_prompt = '请按专报论断提炼标准，从以下文章正文中抽取明确机构或实名专家判断：\n' + json.dumps(payload, ensure_ascii=False)
+
+    def _blocks(obj):
+        return [str(v.get('judgement') or '') for v in (obj.get('views') or []) if isinstance(v, dict) and v.get('judgement')]
+
+    def _quotes(obj):
+        pairs = []
+        for v in (obj.get('views') or []):
+            if isinstance(v, dict) and v.get('quote'):
+                src_txt = by_id.get(v.get('sourceId'), '')
+                pairs.append((str(v.get('quote') or ''), src_txt))
+        return pairs
+
+    return run_iterative_briefing_loop(
+        api_key=key,
+        model=model,
+        system_prompt=system_prompt(),
+        initial_user_prompt=user_prompt,
+        output_schema_hint=VIEWS_SCHEMA_HINT,
+        extract_blocks_fn=_blocks,
+        total_rounds=rounds,
+        effort='max',
+        base_url=base,
+        verbatim_quote_extractor=_quotes,
+        min_total_chars=60,
+        max_total_chars=2400,
+        keep_all_snapshots=keep_snapshots,
+    )
 
 
 def build_views(result, by_id):
@@ -604,7 +631,7 @@ def build_views(result, by_id):
             'relay': relay,
             'category': category, 'kind': raw.get('kind') if raw.get('kind') in KINDS else 'assessment',
             'topics': topics,
-            'judgement': judgement, 'quote': quote,
+            'judgement': judgement[:80], 'quote': quote,
             'quoteZh': str(raw.get('quoteZh') or '').strip(),
             'quoteCheck': check, 'metric': metric,
             'lengthWarning': len(judgement) > 76,
@@ -615,16 +642,15 @@ def build_views(result, by_id):
     return views
 
 
-# ---- main ----
-
-def run_batches(readable, key, model, base, size, workers):
+def run_batches(readable, key, model, base, size, workers, rounds=3):
     by_id = {c['id']: c for c in readable}
     batches = [readable[i:i + size] for i in range(0, len(readable), size)]
-    views, skipped, failures, usage = [], [], [], {}
+    views, skipped, failures = [], [], []
+    usage = {'roundsPerBatch': rounds, 'reasoningTokens': 0, 'totalTokens': 0, 'batches': 0}
 
     def one(batch):
         try:
-            return extract(batch, key, model, base), None
+            return extract_views_with_loop(batch, key, model, base, rounds=rounds), None
         except RuntimeError as error:
             return None, str(error)
 
@@ -633,13 +659,13 @@ def run_batches(readable, key, model, base, size, workers):
             if error:
                 failures.append(error[:300])
                 continue
-            result, used = outcome
+            result, loop_meta = outcome
             views += build_views(result, by_id)
             if result.get('skipped'):
                 skipped.append(str(result['skipped'])[:300])
-            for k, v in (used or {}).items():
-                if isinstance(v, (int, float)):
-                    usage[k] = usage.get(k, 0) + v
+            usage['reasoningTokens'] += int(loop_meta.get('reasoningTokens', 0))
+            usage['totalTokens'] += int(loop_meta.get('totalTokens', 0))
+            usage['batches'] += 1
     return views, skipped, failures, usage
 
 
@@ -650,6 +676,8 @@ def main():
     parser.add_argument('--limit', type=int, default=85, help='maximum new articles per run')
     parser.add_argument('--batch', type=int, default=5, help='articles per model request')
     parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--model', default='', help='override DeepSeek model name')
+    parser.add_argument('--loop-rounds', type=int, default=0, help='number of self-refinement rounds (3-5)')
     parser.add_argument('--name', default='', help='draft file name, defaults to today')
     parser.add_argument('--dry-run', action='store_true', help='collect and read articles without calling the model')
     args = parser.parse_args()
@@ -698,23 +726,21 @@ def main():
         print('No readable new articles; no draft written.')
         return
 
-    model = os.environ.get('DEEPSEEK_MODEL', '').strip() or 'deepseek-flash'
+    model, rounds, _ = get_scenario_settings('views_collect', args.model, args.loop_rounds)
     base = os.environ.get('DEEPSEEK_BASE_URL', '').strip() or 'https://api.deepseek.com'
-    views, skipped, failures, usage = run_batches(readable, key, model, base, args.batch, args.workers)
+    views, skipped, failures, usage = run_batches(readable, key, model, base, args.batch, args.workers, rounds=rounds)
     for n, view in enumerate(views, 1):
         view['id'] = f'{name}-{n:03d}'
     REVIEW.mkdir(parents=True, exist_ok=True)
     draft = {
         'schemaVersion': 1, 'date': name, 'status': 'pending',
-        'generatedAt': now.isoformat(timespec='seconds'), 'model': model, 'usage': usage,
+        'generatedAt': now.isoformat(timespec='seconds'),
+        'model': model, 'reasoningEffort': 'max', 'loopRounds': rounds, 'usage': usage,
         'window': {'days': args.days, 'byCategory': by_category, 'pressReadable': press_count},
-        'process': '大模型抽取起草，核对原文后发布',
+        'process': f'DeepSeek（{model} · effort=max · {rounds}轮专报自审迭代）抽取起草，原文核验后发布',
         'reviewChecklist': [
-            '逐条打开来源，核对发言主体（含《中国电力报》《中国能源报》受访专家/专栏作者及券商分析师）、研究维度（theme）、引语和数值与原文一致',
-            'quoteCheck 不是 exact 的条目，必须在原文中找到连续引语替换，找不到则 rejected',
-            '外文引语须核对 quoteZh 中文译文准确无误；删去只是转述事实、没有行业或供需判断的条目',
-            '聚合链接换成原始报道链接；每条 decision 改为 approved 或 rejected',
-            '全部处理后将 status 改为 approved，再运行 python scripts/publish_views.py',
+            '逐条打开来源，核对发言主体、研究维度（theme）、引语和数值与原文一致',
+            'quoteCheck 为 exact 的条目由 auto_publish_verified.py 自动转正，其余留待人工核对',
         ],
         'views': views, 'skipped': skipped, 'modelFailures': failures, 'feedWarnings': errors,
         'candidates': [{k: c.get(k, '') for k in ('id', 'category', 'title', 'publisher', 'date', 'url', 'aggregatorUrl', 'enrichError', 'text')}
@@ -722,7 +748,7 @@ def main():
     }
     target.write_text(json.dumps(draft, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     exact = sum(v['quoteCheck'] == 'exact' for v in views)
-    print(f'Draft with {len(views)} views ({exact} quotes found verbatim) written to {target.relative_to(ROOT)} for review.')
+    print(f'Draft with {len(views)} views ({exact} quotes found verbatim, model={model}, rounds={rounds}) written to {target.relative_to(ROOT)}.')
 
 
 if __name__ == '__main__':
