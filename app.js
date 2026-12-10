@@ -66,6 +66,9 @@
       if (focus === 'midlong-forecast') {
         return ['batch6-forecast.js'];
       }
+      if (focus === 'aidc-forecast') {
+        return ['aidc-4region.js'];
+      }
       if (focus === 'forecast' || focus === 'security') {
         return ['realtools.js', 'scenario.js', 'methods.js', 'batch6-forecast.js'];
       }
@@ -104,6 +107,12 @@
       action:'推演2026—2035多情景负荷',
       lead:'面向“十五五”（2030）至 2035 年规划前端宏观电力电量平衡研究：支持“全社会最大负荷”与“统调最高用电负荷”双口径一键切换（显式核算企业自备电厂与最高负荷时刻分布式光伏系数），一键联动【知识】栏表 1 各省升温 1℃ 负荷弹性与【政策】栏官方五年规划目标线同图对比；底层强制剥离 2025 基期三产/二产/居民中已包含的算力与充换电存量，页面下方固定附《四类新动能与基期行业用电去重对照矩阵表》（绿氢默认设为 2030—2035 远期可选开关）。',
       data:'全国、南方五省区及苏浙鲁川 2025 基期实绩，国内 19 套五年规划台账，中长期预测对比库，表 1 分省降温采暖弹性速查表。'},
+    {id:'aidc-forecast', tier:'step2', tab:'中美日欧算力用电预测', type:'跨国算力推演与机构比对', real:true,
+      title:'2028 / 2030 / 2035 / 2040 中美日欧算力用电多少？与各国官方预测差在哪？',
+      body:'统一清洗通信基站与挖矿边界，按通用云/AI训练/AI推理 IT 装机、液冷 PUE 演进与电网并网兑现率推演四国算力电量与负荷，同图比对 19 套国际政府、电网与智库预测。',
+      action:'推演四国算力与比对机构预测',
+      lead:'面向中、美、日、欧四大算力核心经济体（2028 · 2030 · 2035 · 2040 四个目标水平年）：统一剥离移动基站与加密货币挖矿口径（支持欧洲泛欧/欧盟EU-27、日本财年/公历、TWh/亿千瓦时切换），按传统云、AI训练（88.5%负荷率）、AI推理（73.0%负荷率）IT装机、液冷动态 PUE 与各国电网大负荷并网兑现率逐年推演电量、占全国总用电比重及公网统调/表后自供最高负荷，并同图逐条比对国家能源局、中电联、电规总院、信通院、IEA、美国能源部 LBNL、EPRI、NERC/EIA、BNEF、日本经产省 METI、广域机关 OCCTO、欧盟 JRC、Ember/ICIS、麦肯锡等 19 套权威预测。',
+      data:'中美日欧 2000—2025 发用电基线，站内 9 组算力实测负荷与 LBNL/信通院 PUE 基准，19 套国内外政府/电网/智库公开报告原文。'},
     {id:'load-balance', tier:'step2', tab:'实测8760h负荷持续曲线与尖峰特征', type:'8760h曲线与调节粗算对比', real:true,
       title:'算力、空调与充电叠加后，晚峰爬坡与尖峰 50 小时有多大？',
       body:'调用南方受端基准及 18 个国际电网全年逐时实测曲线，计算净负荷 3 小时爬坡与 LDC 尖峰前 50/300 小时规模，开展规划前端需求响应、4h 储能与气电顶峰粗略成本量级对比。',
@@ -184,6 +193,7 @@
       ['tools/forecast','短期12个月滚动预测'],
       ['tools/lmdi-econ','行业用电分解与产电传导'],
       ['tools/midlong-forecast','中长期多情景需求与负荷预测'],
+      ['tools/aidc-forecast','中美日欧算力用电预测'],
       ['tools/load-balance','实测8760h负荷持续曲线与尖峰特征'],
       ['tools/params','参数对比'],
       ['tools/fuel','专题快捷测算']
@@ -277,6 +287,7 @@
       'load-balance':['#eeeae0','#e2dccd','#8c5a2b'],
       'params':['#e8edf2','#d7e0ea','#2e5c82'],
       'midlong-forecast':['#e6eef4','#d4e2ee','#1b4d70'],
+      'aidc-forecast':['#e7eff0','#d3e3e6','#14525c'],
       fuel:['#efeadf','#e5ddcd','#8a6a3a'],
       econ:['#e2eee2','#d2e6ce','#618c6d'],
       forecast:['#e6ede5','#d9e5dc','#60837d'],
@@ -309,6 +320,11 @@
       const bar=[22,28,24,36,31,42,37,49,58,55,69,66,77];
       bar.forEach((h,i)=>{shape+='<rect x="'+(25+i*23)+'" y="'+(95-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i>8?'#629476':'#98bc9e')+'"/>'});
       shape+='<path d="M18 76L53 72 78 77 104 62 130 64 153 52 178 59 199 45 228 51 255 33 276 39 302 27 337 18" fill="none" stroke="#245f51" stroke-width="3" stroke-linecap="round"/><circle cx="337" cy="18" r="4" fill="#dbefc7" stroke="#245f51" stroke-width="2"/>';
+    } else if(id==='aidc-forecast'){
+      [[45,66,34,'#0b7d70'],[125,52,48,'#1b4d70'],[205,74,26,'#3f6e9e'],[285,84,16,'#c27716']].forEach(([x,y,h,c])=>{
+        shape+='<rect x="'+x+'" y="'+y+'" width="22" height="'+h+'" rx="2" fill="'+c+'" opacity=".85"/><rect x="'+(x+25)+'" y="'+(y-18)+'" width="22" height="'+(h+18)+'" rx="2" fill="'+c+'"/>';
+      });
+      [[68,44],[148,28],[228,54],[308,64]].forEach(([cx,cy])=>{shape+='<polygon points="'+cx+','+(cy-5)+' '+(cx+5)+','+cy+' '+cx+','+(cy+5)+' '+(cx-5)+','+cy+'" fill="#c27716" stroke="#fff" stroke-width="1.2"/>';});
     } else if(id==='midlong-forecast'){
       shape+='<polygon points="30,86 185,54 345,18 345,62 185,76 30,88" fill="#0b7d70" opacity=".15"/>';
       shape+='<path d="M30 86L108 73 185 58 265 42 345 26" fill="none" stroke="#1b4d70" stroke-width="3"/>';
@@ -411,7 +427,7 @@
     const core = tools.filter(t => t.tier === 'step2');
     const classic = tools.filter(t => t.tier !== 'step2');
     mount.innerHTML =
-      '<h2 class="s2-section-heading" style="margin-top:0">一、双尺度预测与核心回测检验工作台（6 套）<small>35+年 ERA5 极值分布拟合（GEV/POT 附 95% 置信区间）、分省如实滚动回测、“十五五”至 2035 双口径负荷与新动能去重</small></h2>' +
+      '<h2 class="s2-section-heading" style="margin-top:0">一、双尺度需求预测、跨国算力推演与核心回测工作台（7 套）<small>35+年 ERA5 极值分布拟合（GEV/POT 附 95% 置信区间）、分省如实滚动回测、“十五五”至 2035 双口径负荷与新动能去重</small></h2>' +
       '<div class="feature-grid feature-grid-3">'+core.map(toolCard).join('')+'</div>' +
       '<h2 class="s2-section-heading">二、专题快捷测算器（3 套）<small>气煤边际燃料成本价差、粤琼黔分行业月度用电拉动与广东月度火电电量平衡校核</small></h2>' +
       '<div class="feature-grid feature-grid-3">'+classic.map(toolCard).join('')+'</div>';
@@ -657,8 +673,8 @@
     tools(focus) {
       const t = tools.find(x => x.id === focus);
       if (!t) return {kicker:'定量工具', title:'双尺度预测与定量回测研究工具工作台',
-        lead:'全部九套定量工具均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年，WMO 30年常年值）ERA5 度日数与极值分布（GEV/POT）、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表、19 套国内五年规划台账及 36 项权威技术经济参数即时运算，全面执行样本外滚动回测如实披露与浏览器内存零留存保护。',
-        facts:[['核心预测与回测台','6','套'],['专题快捷测算','3','套'],['气象基线','36年·14站']], run:toolIndex};
+        lead:'全部十套定量工具均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年，WMO 30年常年值）ERA5 度日数与极值分布（GEV/POT）、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表、19 套国内五年规划台账及 36 项权威技术经济参数即时运算，全面执行样本外滚动回测如实披露与浏览器内存零留存保护。',
+        facts:[['核心预测与回测台','7','套'],['专题快捷测算','3','套'],['气象基线','36年·14站']], run:toolIndex};
       return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
           if (t.id === 'weather-norm') { window.LabStep2Tools.weatherNorm(m); return; }
@@ -666,6 +682,7 @@
           if (t.id === 'load-balance') { window.LabStep2Tools.loadBalance(m); return; }
           if (t.id === 'params') { window.LabStep2Tools.params(m); return; }
           if (t.id === 'midlong-forecast') { window.LabBatch6Forecast.renderMidLongForecast(m); return; }
+          if (t.id === 'aidc-forecast') { window.LabAidc4Region.render(m); return; }
           if (t.id === 'fuel') { window.LabHotspot.tool(m, 'hormuz-2026'); return; }
           const demo = {econ:['行业贡献分解的方法演示（合成数据）','用一组合成数据说明贡献分解的计算步骤，可以自行调整各部门占比和增速。'],
             forecast:['高温与春节错期的方法演示（合成数据）','用合成样本演示高温增量和春节错期月间转移的计算，以及滚动回测的做法。'],

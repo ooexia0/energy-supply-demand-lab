@@ -406,6 +406,7 @@
               '<button type="button" data-fc-mode="short" aria-pressed="true">一、短期预测对比表 · 今明两年（2026—2027年，' + stRows.length + ' 家权威机构）</button>' +
               '<button type="button" data-fc-mode="midlong" aria-pressed="false">二、中长期预测对比表 · 2030 / 2035 / 2060年（分列全社会与统调最高负荷，' + mlRows.length + ' 组情景）</button>' +
               '<button type="button" data-fc-mode="legacy" aria-pressed="false">三、分指标专题明细对照（现网 11 组完整存档）</button>' +
+              '<a href="#tools/aidc-forecast" class="kg-chip" style="text-decoration:none;font-weight:600;padding:0.42rem 0.85rem">专项工作台：中美日欧算力用电预测 (2028/2030/2035/2040) ↗</a>' +
             '</div>' +
           '</div>' +
           '<div id="b3-fc-host"></div>' +

@@ -58,6 +58,7 @@ python3 scripts/validate_batch3.py
 python3 scripts/validate_batch4.py
 python3 scripts/validate_batch5.py
 python3 scripts/validate_batch6.py
+python3 scripts/validate_aidc_4region.py
 python3 scripts/validate_snapshot_split.py
 ```
 
