@@ -459,6 +459,7 @@ def build():
         "monthlyBriefLatestMonth": json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("latestMatchedMonth", "2026-10") if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else "2026-10",
         "shortTermReports": len(json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8")).get("reports", [])) if (DATA / "short-term" / "short-term-reports.json").is_file() else 11,
         "weeklyBriefsCount": len(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 2,
+        "specialBriefsCount": len(json.loads((DATA / "briefs" / "special-research-reports.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "special-research-reports.json").is_file() else 1,
         "weeklyAntiOmissionPending": int(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("antiOmissionPendingCount", 7)) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 7,
         "weatherMonthlyRows": int(json.loads((DATA / "weather" / "latest.json").read_text(encoding="utf-8")).get("monthlyCsvRowCount", 6048)) if (DATA / "weather" / "latest.json").is_file() else 6048,
         "weatherHistoryStartYm": "1991-01",

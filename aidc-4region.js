@@ -474,6 +474,7 @@
             '<option value="eu27"' + (state.euBoundary === 'eu27' ? ' selected' : '') + '>严格欧盟 27 国口径（EU-27，对齐欧盟 JRC135926 立法口径）</option>' +
           '</select></label>' +
           '<button type="button" class="s2-btn" data-export-aidc>导出 2028/2030/2035/2040 预测与机构对标 CSV</button>' +
+          '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn" style="text-decoration:none">白底 A4 国际对标研究专报 ↗</a>' +
         '</div>';
 
       if (state.viewRegion === 'ALL') {

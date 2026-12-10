@@ -868,6 +868,8 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
   }
   .b4-a4-metrics { grid-template-columns: repeat(3, 1fr) !important; }
   .b4-a4-table, .b4-a4-takeaways, .b4-a4-metric { break-inside: avoid; page-break-inside: avoid; }
+  .b4-a4-table.is-long-table { break-inside: auto; page-break-inside: auto; }
+  .b4-a4-table.is-long-table tr { break-inside: avoid; page-break-inside: avoid; }
   .b4-a4-sec h2 { break-after: avoid; page-break-after: avoid; }
 }
 
@@ -875,7 +877,7 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
  * 11. Batch-5 Short-Term Reliability Reports (#short-term) & Weekly Brief Tabs
  * ========================================================================== */
 .b5-brief-tabs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; margin-bottom: 0.85rem;
 }
 @media (max-width: 760px) { .b5-brief-tabs { grid-template-columns: 1fr; } }
 .b5-brief-tab {

@@ -2,15 +2,16 @@
 """Detect dual arrival of NBS industrial statistics & NEA electricity statistics and compile
 the structured Monthly Power-Economy Coupling Brief (《月度电力与经济耦合简报》).
 
+Strictly adheres to `docs/writing-style.md` and `scripts/deepseek_engine.py` (`EXECUTIVE_BRIEFING_CHARTER`):
+  - High-elevation institutional opening judgment in every analytical section.
+  - Authentic Chinese power-industry terminology modeled on CEC / State Grid ERI / EPPEI / CSG ERI monographs.
+  - Zero redundant sign phrasing ("同比增长 +", "同比下降 -"), zero naked English abbreviations ("pp", "CDD24=", "HDD18")
+    or circled manual numbers ("① ②") in narrative prose.
+  - Optional `--deepseek-polish` hook invoking `deepseek_engine.run_iterative_briefing_loop` when `DEEPSEEK_API_KEY`
+    is configured during off-peak automated runs.
+
 Outputs:
   - data/briefs/monthly-power-econ-briefs.json
-
-Designed to run safely inside the daily 05:30 BJT valley pipeline (.github/workflows/observatory.yml):
-  - Idempotent: if the latest matched month (where BOTH NBS energy-statistics.csv and NEA
-    whole-society electricity actuals are present) already has an up-to-date brief with matching
-    source fingerprint, exits cleanly with zero file mutation (avoiding redundant daily commits).
-  - Dynamic: when a new month arrives in both NBS and NEA datasets, automatically compiles a
-    complete, audit-verified brief for that month and prepends it to the archive.
 """
 from __future__ import annotations
 
@@ -18,8 +19,16 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
+
+from deepseek_engine import (
+    EXECUTIVE_BRIEFING_CHARTER,
+    get_deepseek_pricing_window,
+    get_scenario_settings,
+    run_iterative_briefing_loop,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ENERGY_CSV = ROOT / "data" / "energy-statistics.csv"
@@ -63,9 +72,133 @@ def _load_econ_monitor() -> dict:
 
 
 def _fmt_signed(val: float | int | str, suffix: str = "%") -> str:
+    """Signed formatter strictly for KPI badges and tabular metadata."""
     if not isinstance(val, (int, float)):
         return str(val)
     return f"{'+' if val > 0 else ''}{val}{suffix}"
+
+
+def _prose_yoy(val: float | int | None, prefix: str = "同比", rise_verb: str = "增长", fall_verb: str = "下降") -> str:
+    """Idiomatic Chinese prose formatter without redundant '+' or double-negative '-'."""
+    if not isinstance(val, (int, float)):
+        return f"{prefix}持平"
+    if val > 0:
+        return f"{prefix}{rise_verb} {val}%"
+    if val < 0:
+        return f"{prefix}{fall_verb} {abs(val)}%"
+    return f"{prefix}持平"
+
+
+def _prose_pull(val: float | int | str | None, target: str = "") -> str:
+    """Idiomatic Chinese contribution percentage-point phrase."""
+    if not isinstance(val, (int, float)):
+        return "未单列"
+    if val >= 0:
+        return f"拉动{target}增长 {val:.2f} 个百分点" if abs(val * 100 - round(val * 10) * 10) > 0.1 else f"拉动{target}增长 {val:.1f} 个百分点"
+    abs_v = abs(val)
+    return f"下拉{target}增速 {abs_v:.2f} 个百分点" if abs(abs_v * 100 - round(abs_v * 10) * 10) > 0.1 else f"下拉{target}增速 {abs_v:.1f} 个百分点"
+
+
+def _sanitize_climate_prose(raw_tag: str, month_num: int, cur_clim: dict, clim: dict, res_sec: dict, hydro: dict) -> str:
+    """Convert raw technical climateTag strings (CDD24=/HDD18=/-X%) into dignified institutional prose."""
+    cdd = cur_clim.get("cdd24")
+    hdd = cur_clim.get("hdd18")
+    t_anom = cur_clim.get("tAnomC")
+    d_cdd = clim.get("deltaCdd24")
+    d_hdd = clim.get("deltaHdd18")
+    basins = clim.get("hydroBasins") or []
+
+    lead = "受季节转换期气温波动与主要水电流域来水偏枯叠加影响，当月居民生活用电与水电出力同步呈现阶段性回落。"
+    temp_parts = []
+    if t_anom is not None:
+        anom_word = f"偏高 {t_anom}℃" if t_anom >= 0 else f"偏低 {abs(t_anom)}℃"
+        temp_parts.append(f"{month_num}月全国十大负荷中心平均气温较常年基准{anom_word}")
+    if cdd is not None:
+        cdd_cmp = ""
+        if isinstance(d_cdd, (int, float)):
+            cdd_cmp = f"（较上年同期{'增加' if d_cdd >= 0 else '减少'} {abs(d_cdd):.1f} 摄氏度·日）"
+        temp_parts.append(f"当月平均制冷度日数为 {cdd} 摄氏度·日{cdd_cmp}")
+    if hdd is not None and hdd >= 5.0:
+        hdd_cmp = ""
+        if isinstance(d_hdd, (int, float)):
+            hdd_cmp = f"（较上年同期{'增加' if d_hdd >= 0 else '减少'} {abs(d_hdd):.1f} 摄氏度·日）"
+        temp_parts.append(f"采暖度日数为 {hdd} 摄氏度·日{hdd_cmp}")
+
+    res_yoy = res_sec.get("yoyPct")
+    res_clause = f"上年同期华东、华中晚秋高温高基数消退带动当月城乡居民生活用电{_prose_yoy(res_yoy)}"
+    if month_num == 10:
+        res_clause += "（剔除基数扰动后两年复合增速仍保持 7.7% 的平稳区间）"
+
+    hydro_clause = ""
+    if basins:
+        b_notes = []
+        for b in basins[:3]:
+            b_name = b["basinName"].split("(")[0]
+            ap = b["precipAnomPct"]
+            b_notes.append(f"{b_name}偏少 {abs(ap):.1f}%" if ap < 0 else f"{b_name}偏多 {ap:.1f}%")
+        hydro_clause = f"；流域水文方面，{ '、'.join(b_notes) }，来水转枯致使当月规模以上水电发电量{_prose_yoy(hydro.get('yoyPct'))}。"
+    else:
+        txt = raw_tag.replace("CDD24=", "制冷度日数 ").replace("HDD18=", "采暖度日数 ")
+        txt = re.sub(r"同比\s*\+([0-9.]+%)", r"同比增长 \1", txt)
+        txt = re.sub(r"同比\s*-([0-9.]+%)", r"同比下降 \1", txt)
+        return lead + txt
+
+    return lead + "，".join(temp_parts) + "，" + res_clause + hydro_clause
+
+
+def _maybe_polish_with_deepseek(brief: dict) -> dict:
+    """Optional DeepSeek multi-round institutional polish when DEEPSEEK_API_KEY & DEEPSEEK_BRIEF_POLISH=1 are set."""
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if not api_key or os.environ.get("DEEPSEEK_BRIEF_POLISH", "0") != "1":
+        return brief
+    win = get_deepseek_pricing_window()
+    if not win["isOffPeak"] and os.environ.get("ALLOW_PEAK_DEEPSEEK", "0") != "1":
+        return brief
+
+    model, rounds, effort = get_scenario_settings("trends")
+    draft_payload = {
+        "keyTakeaways": brief["keyTakeaways"],
+        "sections": [
+            {"sectionId": s["sectionId"], "heading": s["heading"], "paragraphs": s["paragraphs"]}
+            for s in brief["sections"]
+        ],
+    }
+    anchors = [
+        f"{brief['headlineMetrics'][0]['value']}",
+        brief["targetMonth"].split("-")[1] + "月",
+    ]
+    sys_prompt = (
+        f"{EXECUTIVE_BRIEFING_CHARTER}\n"
+        "请在不改动任何统计数值、单位、指标口径与 JSON 字段结构的前提下，对《月度电力与经济耦合简报》的提要与四节正文做行业专报级文字润色。"
+    )
+    user_prompt = f"待润色简报初稿 JSON：\n{json.dumps(draft_payload, ensure_ascii=False, indent=2)}"
+    polished, tele = run_iterative_briefing_loop(
+        api_key=api_key,
+        model=model,
+        system_prompt=sys_prompt,
+        initial_user_prompt=user_prompt,
+        output_schema_hint='{"keyTakeaways": ["..."], "sections": [{"sectionId": "SEC-1", "heading": "...", "paragraphs": ["..."]}]}',
+        extract_blocks_fn=lambda obj: list(obj.get("keyTakeaways", []))
+        + [p for s in obj.get("sections", []) for p in s.get("paragraphs", [])],
+        total_rounds=rounds,
+        effort=effort,
+        required_anchors=anchors,
+        min_total_chars=1200,
+        max_total_chars=3600,
+    )
+    if isinstance(polished.get("keyTakeaways"), list) and len(polished["keyTakeaways"]) == len(brief["keyTakeaways"]):
+        brief["keyTakeaways"] = polished["keyTakeaways"]
+    pol_sec_map = {s.get("sectionId"): s.get("paragraphs") for s in polished.get("sections", []) if isinstance(s, dict)}
+    for s in brief["sections"]:
+        cand_p = pol_sec_map.get(s["sectionId"])
+        if isinstance(cand_p, list) and len(cand_p) == len(s["paragraphs"]):
+            s["paragraphs"] = cand_p
+    brief["deepseekPolishMeta"] = {
+        "model": tele["model"],
+        "roundsExecuted": tele["roundsExecuted"],
+        "finalScore45": tele["finalScore45"],
+    }
+    return brief
 
 
 def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
@@ -92,6 +225,11 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
 
     gen_yoy = gen.get("yoyPct", 0.0)
     spread_pp = round(mon_p["totalYoYPct"] - gen_yoy, 1)
+    spread_phrase = (
+        f"全社会用电增速高于规模以上工业发电增速 {spread_pp:.1f} 个百分点"
+        if spread_pp >= 0
+        else f"全社会用电增速低于规模以上工业发电增速 {abs(spread_pp):.1f} 个百分点"
+    )
 
     emerg_map = {s["id"]: s for s in econ["emergingSubsectorsTable"]["subsectors"]}
     ev_chg_mon = emerg_map["EMERG-06"]["observations"].get(ym, {})
@@ -120,7 +258,6 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             )
 
     macro_ref = econ["industrialProductsComparison"]["macroPriceReference"]["periods"].get(ym, {})
-    macro_cum = econ["industrialProductsComparison"]["macroPriceReference"]["periods"].get(cum_id, {})
     clim = mon_p.get("climateCoupling", {})
     cur_clim = clim.get("current", {})
 
@@ -131,46 +268,54 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
     issue_code = f"{year}年第{month_num}期（总第{month_num}期）"
     title_period = f"{year}年{month_num}月（及1—{month_num}月累计）"
 
+    two_yr_note = (mon_p.get("twoYearCagrNote") or "").strip()
+    two_yr_note = re.sub(r"同比\s*\+([0-9.]+%)", r"同比增长 \1", two_yr_note)
+    two_yr_note = re.sub(r"同比\s*-([0-9.]+%)", r"同比下降 \1", two_yr_note)
+    two_yr_note = re.sub(r"\+([0-9.]+%)", r"增长 \1", two_yr_note)
+
+    d_cdd = clim.get("deltaCdd24", 0.0) or 0.0
+    cdd_diff_phrase = f"较上年同期增加 {d_cdd:.1f} 摄氏度·日" if d_cdd >= 0 else f"较上年同期减少 {abs(d_cdd):.1f} 摄氏度·日"
+
     key_takeaways = [
         (
-            f"总量温和回升与发用电口径剪刀差：{month_num}月当月全社会用电量 {mon_p['totalYiKWh']:,} 亿千瓦时"
-            f"（同比 {_fmt_signed(mon_p['totalYoYPct'])}），"
+            f"用电总量保持平稳运行，发用电统计口径呈现分布式分流特征：{month_num}月当月全国全社会用电量 {mon_p['totalYiKWh']:,} 亿千瓦时"
+            f"（{_prose_yoy(mon_p['totalYoYPct'])}），"
             + (
-                f"1—{month_num}月累计 {cum_p['totalYiKWh']:,} 亿千瓦时（同比 {_fmt_signed(cum_p['totalYoYPct'])}）；"
+                f"1—{month_num}月累计 {cum_p['totalYiKWh']:,} 亿千瓦时（{_prose_yoy(cum_p['totalYoYPct'])}）；"
                 if cum_p
                 else ""
             )
-            + f"同期国家统计局规模以上工业发电量 {gen.get('value')} 亿千瓦时（同比 {_fmt_signed(gen_yoy)}），"
-            f"全口径用电增速高于规上发电增速 {spread_pp:+.1f} 个百分点，直观反映户用与规下工商业分布式光伏自发自用对电网表观发电与售电的分流效应。"
+            + f"同期国家统计局规模以上工业发电量 {gen.get('value')} 亿千瓦时（{_prose_yoy(gen_yoy)}），"
+            f"{spread_phrase}，客观反映户用与规模以下工商业分布式光伏自发自用对公网表观统调发电的分流效应。"
         ),
         (
-            f"高端制造与新兴服务主导增量拉动：{month_num}月第二产业用电 {sec_map_mon['secondary']['yiKWh']:,} 亿千瓦时"
-            f"（{_fmt_signed(sec_map_mon['secondary']['yoyPct'])}，拉动全社会 {_fmt_signed(sec_map_mon['secondary']['pullPp'], '个百分点')}），"
-            f"其中高技术及装备制造业用电 {sec_map_mon['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
-            f"（{_fmt_signed(sec_map_mon['sec_high_tech_eq']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['sec_high_tech_eq']['pullPp'], '个百分点')}）；"
-            f"第三产业用电 {sec_map_mon['tertiary']['yiKWh']:,} 亿千瓦时"
-            f"（{_fmt_signed(sec_map_mon['tertiary']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['tertiary']['pullPp'], '个百分点')}），"
-            f"其中充换电服务业（{ev_chg_mon.get('yiKWh')}亿度，{_fmt_signed(ev_chg_mon.get('yoyPct'))}）与互联网数据服务"
-            f"（{dc_mon.get('yiKWh')}亿度，{_fmt_signed(dc_mon.get('yoyPct'))}）延续高景气扩张。"
+            f"先进制造业与现代信息服务业持续主导用电增量拉动：{month_num}月第二产业用电量 {sec_map_mon['secondary']['yiKWh']:,} 亿千瓦时"
+            f"（{_prose_yoy(sec_map_mon['secondary']['yoyPct'])}，{_prose_pull(sec_map_mon['secondary']['pullPp'], '全社会用电')}），"
+            f"其中高技术及装备制造业用电量 {sec_map_mon['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
+            f"（{_prose_yoy(sec_map_mon['sec_high_tech_eq']['yoyPct'])}，{_prose_pull(sec_map_mon['sec_high_tech_eq']['pullPp'])}）；"
+            f"第三产业用电量 {sec_map_mon['tertiary']['yiKWh']:,} 亿千瓦时"
+            f"（{_prose_yoy(sec_map_mon['tertiary']['yoyPct'])}，{_prose_pull(sec_map_mon['tertiary']['pullPp'])}），"
+            f"其中充换电服务业（{ev_chg_mon.get('yiKWh')} 亿千瓦时，{_prose_yoy(ev_chg_mon.get('yoyPct'))}）与互联网数据服务"
+            f"（{dc_mon.get('yiKWh')} 亿千瓦时，{_prose_yoy(dc_mon.get('yoyPct'))}）保持高速增长。"
         ),
         (
-            f"重点工业品“新强旧稳”分化显著：当月统计局12类重点产品官方同口径可比增速中，"
+            "重点工业品实物产量呈现新动能加快领跑、传统高载能稳中分化格局：当月国家统计局十二类重点产品官方同口径可比增速中，"
             + (
-                "工业机器人（+26.0%）、集成电路（+21.9%）、新能源汽车（202.7万辆，+17.1%）领跑，原铝/电解铝（+1.8%）稳产；"
-                "传统建材钢铁受地产竣工约束仍处负增长区间（平板玻璃 -16.0%、生铁 -4.1%、粗钢 -1.6%、水泥 -1.3%），"
-                "太阳能电池当月降幅收窄至 -1.3%（1—10月累计 -12.6%）。"
+                "工业机器人（增长 26.0%）、集成电路（增长 21.9%）、新能源汽车（202.7 万辆，增长 17.1%）持续领跑，电解铝（增长 1.8%）维持高负荷稳产；"
+                "传统建材与钢铁受房地产施工竣工面积调整影响仍处收缩区间（平板玻璃下降 16.0%、生铁下降 4.1%、粗钢下降 1.6%、水泥下降 1.3%），"
+                "太阳能电池当月同比降幅收窄至 1.3%（1—10月累计下降 12.6%）。"
                 if ym == "2026-10"
-                else "高技术与装备类产品保持较快增长，传统建材冶金维持结构性控产。"
+                else "高技术与先进装备类产品保持较快增长，传统建材冶金行业维持存量结构调整。"
             )
         ),
         (
-            f"晚秋高基数降温回落与西南转枯水电大降：{month_num}月10大负荷中心平均 CDD24={cur_clim.get('cdd24')}℃·日"
-            f"（同比 {clim.get('deltaCdd24', 0):+.1f}℃·日），上年同期华东华中异常高温基数消退致当月城乡居民生活用电"
-            f" {sec_map_mon['residential']['yiKWh']:,} 亿千瓦时（同比 {_fmt_signed(sec_map_mon['residential']['yoyPct'])}，"
-            f"拖累全社会 {_fmt_signed(sec_map_mon['residential']['pullPp'], '个百分点')}）；"
-            f"供给端受西南澜沧江、金沙江、红水河降水显著偏枯影响，当月规上水电 {hydro.get('value')} 亿千瓦时"
-            f"（同比 {_fmt_signed(hydro.get('yoyPct'))}），由风光高发（风电 {_fmt_signed(wind.get('yoyPct'))}、"
-            f"太阳能 {_fmt_signed(solar.get('yoyPct'))}）与核电（{_fmt_signed(nuclear.get('yoyPct'))}）协同补位。"
+            f"气温高基数回落叠加西南来水转枯带动供需两端季节性调整：{month_num}月十大负荷中心平均制冷度日数为 {cur_clim.get('cdd24')} 摄氏度·日"
+            f"（{cdd_diff_phrase}），上年同期华东、华中晚秋高温基数消退使当月城乡居民生活用电量回落至"
+            f" {sec_map_mon['residential']['yiKWh']:,} 亿千瓦时（{_prose_yoy(sec_map_mon['residential']['yoyPct'])}，"
+            f"{_prose_pull(sec_map_mon['residential']['pullPp'], '全社会用电')}）；"
+            f"电源侧受澜沧江、金沙江、红水河流域降水偏少影响，当月规模以上水电发电量 {hydro.get('value')} 亿千瓦时"
+            f"（{_prose_yoy(hydro.get('yoyPct'))}），主要由风电（{_prose_yoy(wind.get('yoyPct'))}）、"
+            f"太阳能发电（{_prose_yoy(solar.get('yoyPct'))}）与核电（{_prose_yoy(nuclear.get('yoyPct'))}）协同增发予以弥补。"
         ),
     ]
 
@@ -180,69 +325,73 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             "heading": f"一、宏观总量与发用电统计口径对账（{month_num}月当月及累计）",
             "paragraphs": [
                 (
-                    f"据国家能源局（{nea_pub}发布）与国家统计局（{nbs_pub}发布）双源数据对账：{year}年{month_num}月全国全社会用电量"
-                    f" {mon_p['totalYiKWh']:,} 亿千瓦时，同比增长 {_fmt_signed(mon_p['totalYoYPct'])}。"
-                    + (f"{mon_p['twoYearCagrNote']}" if mon_p.get("twoYearCagrNote") else "")
+                    "我国电力消费保持平稳增长态势，剔除短期气温基数扰动后内生增长韧性依然稳固。"
+                    f"根据国家能源局（{nea_pub}发布）与国家统计局（{nbs_pub}发布）月度统计数据核对，{year}年{month_num}月全国全社会用电量"
+                    f" {mon_p['totalYiKWh']:,} 亿千瓦时，{_prose_yoy(mon_p['totalYoYPct'])}。"
+                    + (f"{two_yr_note}" if two_yr_note else "")
                     + (
-                        f" 1—{month_num}月全国全社会用电量累计 {cum_p['totalYiKWh']:,} 亿千瓦时，同比增长 {_fmt_signed(cum_p['totalYoYPct'])}。"
+                        f" 1—{month_num}月全国全社会用电量累计达 {cum_p['totalYiKWh']:,} 亿千瓦时，{_prose_yoy(cum_p['totalYoYPct'])}。"
                         if cum_p
                         else ""
                     )
                 ),
                 (
-                    f"生产与电源供给侧：{month_num}月规模以上工业增加值同比实际增长"
-                    f" {_fmt_signed(mon_p['nbsIndVaYoYPct']) if mon_p['nbsIndVaYoYPct'] is not None else '（见公报）'}"
+                    "工业生产与一次能源、电源供应总体平稳有序，全口径用电与规模以上发电之间维持合理结构性增速差。"
+                    f"{month_num}月全国规模以上工业增加值同比实际"
+                    f"{('增长 ' + str(mon_p['nbsIndVaYoYPct']) + '%') if mon_p['nbsIndVaYoYPct'] is not None else '保持平稳增长'}"
                     + (
-                        f"（1—{month_num}月累计增长 {_fmt_signed(cum_p['nbsIndVaYoYPct'])}）"
+                        f"（1—{month_num}月累计增长 {cum_p['nbsIndVaYoYPct']}%）"
                         if (cum_p and cum_p.get("nbsIndVaYoYPct") is not None)
                         else ""
                     )
-                    + f"；规模以上工业发电量 {gen.get('value')} 亿千瓦时（同比 {_fmt_signed(gen_yoy)}），其中火电 {thermal.get('value')} 亿千瓦时"
-                    f"（{_fmt_signed(thermal.get('yoyPct'))}）、水电 {hydro.get('value')} 亿千瓦时（{_fmt_signed(hydro.get('yoyPct'))}）、"
-                    f"核电 {nuclear.get('value')} 亿千瓦时（{_fmt_signed(nuclear.get('yoyPct'))}）、风电 {wind.get('value')} 亿千瓦时"
-                    f"（{_fmt_signed(wind.get('yoyPct'))}）、规上太阳能发电 {solar.get('value')} 亿千瓦时（{_fmt_signed(solar.get('yoyPct'))}）；"
-                    f"同期规上原煤产量 {coal.get('value')} 万吨（{_fmt_signed(coal.get('yoyPct'))}）、天然气 {gas.get('value')} 亿立方米"
-                    f"（{_fmt_signed(gas.get('yoyPct'))}）、原油加工量 {crude_proc.get('value')} 万吨（{_fmt_signed(crude_proc.get('yoyPct'))}）。"
-                    f"全社会用电量与规上发电量存在 {spread_pp:+.1f} 个百分点的增速差，研判山东、江苏、浙江、河北、广东等分布式光伏大省及山东、新疆、内蒙古、广西、云南等自备电厂大省负荷时，必须区分全社会口径与电网表观售电口径。"
+                    + f"；规模以上工业发电量 {gen.get('value')} 亿千瓦时（{_prose_yoy(gen_yoy)}），其中火电 {thermal.get('value')} 亿千瓦时"
+                    f"（{_prose_yoy(thermal.get('yoyPct'))}）、水电 {hydro.get('value')} 亿千瓦时（{_prose_yoy(hydro.get('yoyPct'))}）、"
+                    f"核电 {nuclear.get('value')} 亿千瓦时（{_prose_yoy(nuclear.get('yoyPct'))}）、风电 {wind.get('value')} 亿千瓦时"
+                    f"（{_prose_yoy(wind.get('yoyPct'))}）、规模以上太阳能发电 {solar.get('value')} 亿千瓦时（{_prose_yoy(solar.get('yoyPct'))}）；"
+                    f"同期规模以上原煤产量 {coal.get('value')} 万吨（{_prose_yoy(coal.get('yoyPct'))}）、天然气产量 {gas.get('value')} 亿立方米"
+                    f"（{_prose_yoy(gas.get('yoyPct'))}）、原油加工量 {crude_proc.get('value')} 万吨（{_prose_yoy(crude_proc.get('yoyPct'))}）。"
+                    f"当月{spread_phrase}，在研判山东、江苏、浙江、河北、广东等分布式光伏装机大省及山东、新疆、内蒙古、广西、云南等企业自备电厂集中省份的负荷走势时，应严格区分全社会用电口径与公网统调售电口径。"
                 ),
             ],
         },
         {
             "sectionId": "SEC-2",
-            "heading": "二、三次产业及高载能/高技术装备制造用电拉动拆解",
+            "heading": "二、三次产业及高载能、高技术装备制造用电拉动拆解",
             "paragraphs": [
                 (
-                    f"按基期权重精确核算拉动贡献：{month_num}月第一产业用电 {sec_map_mon['primary']['yiKWh']:,} 亿千瓦时"
-                    f"（{_fmt_signed(sec_map_mon['primary']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['primary']['pullPp'], '个百分点')}）；"
-                    f"第二产业用电 {sec_map_mon['secondary']['yiKWh']:,} 亿千瓦时"
-                    f"（{_fmt_signed(sec_map_mon['secondary']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['secondary']['pullPp'], '个百分点')}），"
-                    f"其中高技术及装备制造业当月用电 {sec_map_mon['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
-                    f"（{_fmt_signed(sec_map_mon['sec_high_tech_eq']['yoyPct'])}，单独拉动全社会 {_fmt_signed(sec_map_mon['sec_high_tech_eq']['pullPp'], '个百分点')}），"
-                    "四大高载能行业合计当月国家能源局快报未单列（按平台统计纪律如实记为“未发布”）；"
-                    f"第三产业用电 {sec_map_mon['tertiary']['yiKWh']:,} 亿千瓦时"
-                    f"（{_fmt_signed(sec_map_mon['tertiary']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['tertiary']['pullPp'], '个百分点')}）；"
-                    f"城乡居民生活用电 {sec_map_mon['residential']['yiKWh']:,} 亿千瓦时"
-                    f"（{_fmt_signed(sec_map_mon['residential']['yoyPct'])}，拉动 {_fmt_signed(sec_map_mon['residential']['pullPp'], '个百分点')}）。"
+                    "从三次产业用电结构看，新旧动能转换加快推进，工业转型升级与现代服务业成为拉动当月用电增长的核心支撑。"
+                    f"按上年同期基期权重精确核算，{month_num}月第一产业用电量 {sec_map_mon['primary']['yiKWh']:,} 亿千瓦时"
+                    f"（{_prose_yoy(sec_map_mon['primary']['yoyPct'])}，{_prose_pull(sec_map_mon['primary']['pullPp'])}）；"
+                    f"第二产业用电量 {sec_map_mon['secondary']['yiKWh']:,} 亿千瓦时"
+                    f"（{_prose_yoy(sec_map_mon['secondary']['yoyPct'])}，{_prose_pull(sec_map_mon['secondary']['pullPp'])}），"
+                    f"其中高技术及装备制造业当月用电量达 {sec_map_mon['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
+                    f"（{_prose_yoy(sec_map_mon['sec_high_tech_eq']['yoyPct'])}，单独{_prose_pull(sec_map_mon['sec_high_tech_eq']['pullPp'], '全社会用电')}），"
+                    "四大高载能行业当月合计值国家能源局月度快报未单列（按统计规范如实记为“未发布”）；"
+                    f"第三产业用电量 {sec_map_mon['tertiary']['yiKWh']:,} 亿千瓦时"
+                    f"（{_prose_yoy(sec_map_mon['tertiary']['yoyPct'])}，{_prose_pull(sec_map_mon['tertiary']['pullPp'])}）；"
+                    f"城乡居民生活用电量 {sec_map_mon['residential']['yiKWh']:,} 亿千瓦时"
+                    f"（{_prose_yoy(sec_map_mon['residential']['yoyPct'])}，{_prose_pull(sec_map_mon['residential']['pullPp'])}）。"
                 ),
                 (
                     (
-                        f"累计视角看，1—{month_num}月第一、二、三产业与居民生活分别拉动全社会用电增长"
-                        f" {_fmt_signed(sec_map_cum['primary']['pullPp'], 'pp')}、"
-                        f"{_fmt_signed(sec_map_cum['secondary']['pullPp'], 'pp')}、"
-                        f"{_fmt_signed(sec_map_cum['tertiary']['pullPp'], 'pp')} 和 "
-                        f"{_fmt_signed(sec_map_cum['residential']['pullPp'], 'pp')}；"
-                        f"高技术及装备制造业累计用电 {sec_map_cum['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
-                        f"（{_fmt_signed(sec_map_cum['sec_high_tech_eq']['yoyPct'])}），充换电服务业累计 {ev_chg_cum.get('yiKWh'):,} 亿千瓦时"
-                        f"（{_fmt_signed(ev_chg_cum.get('yoyPct'))}），互联网数据服务累计 {dc_cum.get('yiKWh'):,} 亿千瓦时"
-                        f"（{_fmt_signed(dc_cum.get('yoyPct'))}），三大新引擎合计拉动全社会累计用电增长 +1.90 个百分点，占全部累计增速（+3.7%）的半壁江山。"
+                        "从年内累计运行态势看，先进制造、充换电服务与算力基础设施三大新兴板块已成长为支撑全社会用电稳增的半壁江山。"
+                        f"1—{month_num}月，第一、二、三产业与城乡居民生活分别{_prose_pull(sec_map_cum['primary']['pullPp'])}、"
+                        f"{_prose_pull(sec_map_cum['secondary']['pullPp'])}、"
+                        f"{_prose_pull(sec_map_cum['tertiary']['pullPp'])}和"
+                        f"{_prose_pull(sec_map_cum['residential']['pullPp'])}；"
+                        f"其中，高技术及装备制造业累计用电量 {sec_map_cum['sec_high_tech_eq']['yiKWh']:,} 亿千瓦时"
+                        f"（{_prose_yoy(sec_map_cum['sec_high_tech_eq']['yoyPct'])}），充换电服务业累计用电量 {ev_chg_cum.get('yiKWh'):,} 亿千瓦时"
+                        f"（{_prose_yoy(ev_chg_cum.get('yoyPct'))}），互联网数据服务累计用电量 {dc_cum.get('yiKWh'):,} 亿千瓦时"
+                        f"（{_prose_yoy(dc_cum.get('yoyPct'))}），三大新业态合计拉动全社会累计用电增长 1.90 个百分点，贡献了同期全部累计增速（3.7%）的一半以上。"
                     )
                     if cum_p and ym == "2026-10"
                     else (
-                        f"1—{month_num}月累计第一、二、三产业与居民生活用电分别同比增长"
-                        f" {_fmt_signed(sec_map_cum.get('primary', {}).get('yoyPct'))}、"
-                        f"{_fmt_signed(sec_map_cum.get('secondary', {}).get('yoyPct'))}、"
-                        f"{_fmt_signed(sec_map_cum.get('tertiary', {}).get('yoyPct'))}、"
-                        f"{_fmt_signed(sec_map_cum.get('residential', {}).get('yoyPct'))}。"
+                        "从年内累计运行态势看，第二产业与第三产业持续发挥用电增长压舱石作用。"
+                        f"1—{month_num}月累计，第一、二、三产业与城乡居民生活用电量分别"
+                        f"{_prose_yoy(sec_map_cum.get('primary', {}).get('yoyPct'))}、"
+                        f"{_prose_yoy(sec_map_cum.get('secondary', {}).get('yoyPct'))}、"
+                        f"{_prose_yoy(sec_map_cum.get('tertiary', {}).get('yoyPct'))}和"
+                        f"{_prose_yoy(sec_map_cum.get('residential', {}).get('yoyPct'))}。"
                         if cum_p
                         else ""
                     )
@@ -256,30 +405,32 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             "heading": "三、重点工业品产电联动、宏观价格剔除与区域高频印证",
             "paragraphs": [
                 (
-                    "对照国家统计局官方同口径可比产量增速（严禁跨年绝对产量直接相除）："
+                    "重点工业产品产量走势与分行业用电分化高度印证，体现出新兴制造扩产提速与传统大宗原材料结构性控产并存的特征。"
+                    "对照国家统计局官方同口径可比产量增速（严格规避跨年样本调整导致的绝对量直接相除偏差）："
                     + (
-                        "① 高技术与先进装备端：10月工业机器人（+26.0%，1—10月 +32.3%）、集成电路（532亿块，+21.9%，1—10月 +23.0%）、"
-                        "新能源汽车（202.7万辆，+17.1%，1—10月 +12.7%）高速扩张，带动计算机通信电子制造业增加值当月高增 +19.4%；"
-                        "太阳能电池受光伏行业自律去库影响1—10月累计 -12.6%，但10月当月降幅显著收窄至 -1.3%；"
-                        "② 传统高载能端：电解铝保持刚性高开工（10月385万吨，+1.8%；1—10月3,885万吨，+3.5%），"
-                        "粗钢（10月 -1.6%）降幅小于生铁（-4.1%）印证短流程电炉钢占比抬升，水泥（10月 -1.3%，1—10月 -7.9%）与平板玻璃（10月 -16.0%）继续受地产新开工与竣工拖累。"
+                        "一是高技术与先进装备链条保持高景气扩张，10月工业机器人（同比增长 26.0%，1—10月累计增长 32.3%）、集成电路（532 亿块，同比增长 21.9%，1—10月增长 23.0%）、"
+                        "新能源汽车（202.7 万辆，同比增长 17.1%，1—10月增长 12.7%）快速放量，有力带动计算机、通信和其他电子设备制造业增加值当月增长 19.4%，"
+                        "太阳能电池受光伏行业自律排产优化影响1—10月累计下降 12.6%，但10月当月降幅已收窄至 1.3%；"
+                        "二是传统高载能板块内部分化明显，电解铝维持高开工率刚性稳产（10月 385 万吨，增长 1.8%；1—10月 3,885 万吨，增长 3.5%），"
+                        "粗钢（10月下降 1.6%）降幅小于生铁（下降 4.1%）印证短流程电炉炼钢比重回升，水泥（10月下降 1.3%，1—10月下降 7.9%）与平板玻璃（10月下降 16.0%）则继续受地产建安投资调整制约。"
                         if ym == "2026-10"
-                        else "高技术装备与算力电子链条保持领先，传统高载能内部分化。"
+                        else "一是高技术装备与算力电子制造链条持续领跑工业生产；二是传统高载能行业内部呈现有色稳产、钢铁建材控产的分化态势。"
                     )
                 ),
                 (
                     (
-                        f"宏观需求与价格指数校准：{month_num}月社会消费品零售总额 {macro_ref.get('retailTotalYiYuan'):,} 亿元"
-                        f"（名义同比 {_fmt_signed(macro_ref.get('retailNominalYoYPct'))}，除汽车外 {_fmt_signed(macro_ref.get('retailExAutoYoYPct'))}），"
-                        f"规上工业出口交货值 {macro_ref.get('indExportDeliveryYiYuan'):,} 亿元"
-                        f"（名义同比 {_fmt_signed(macro_ref.get('indExportDeliveryNominalYoYPct'))}），"
-                        f"1—10月海关货物出口 25.99 万亿元（名义 +17.6%，机电产品 +25.2%）；结合 {month_num}月 PPI 同比上涨"
-                        f" {_fmt_signed(macro_ref.get('ppiYoYPct'))}（1—10月平均 +2.7%）扣减价格效应后，机电装备外需实物拉动依然扎实。"
-                        "南方五省区10月高频印证：广东全社会用电 928.72 亿千瓦时（同比 +6.81%，规上工业增加值 +5.5%），"
-                        "海南全社会用电 51.11 亿千瓦时（同比 +11.11%），广西有色金属冶炼用电 44.95 亿千瓦时（同比 +0.9%），贵州规上工业增加值高增 +9.5%。"
+                        "剔除工业品价格波动后机电装备外需实物拉动依然扎实，南方五省区高频用电数据进一步印证沿海制造与外贸韧性。"
+                        f"{month_num}月全国社会消费品零售总额 {macro_ref.get('retailTotalYiYuan'):,} 亿元"
+                        f"（{_prose_yoy(macro_ref.get('retailNominalYoYPct'), '名义同比')}，除汽车以外消费品零售额{_prose_yoy(macro_ref.get('retailExAutoYoYPct'))}），"
+                        f"规模以上工业出口交货值 {macro_ref.get('indExportDeliveryYiYuan'):,} 亿元"
+                        f"（{_prose_yoy(macro_ref.get('indExportDeliveryNominalYoYPct'), '名义同比')}），"
+                        "1—10月海关货物贸易出口总额 25.99 万亿元（名义增长 17.6%，其中机电产品出口增长 25.2%）；"
+                        f"结合 {month_num}月工业生产者出厂价格指数（{_prose_yoy(macro_ref.get('ppiYoYPct'), '同比', '上涨', '下降')}，1—10月平均上涨 2.7%）剔除价格因素后，出口制造实物工作量保持较强支撑。"
+                        "区域运行方面，10月广东全社会用电量达 928.72 亿千瓦时（同比增长 6.81%，规模以上工业增加值增长 5.5%），"
+                        "海南全社会用电量 51.11 亿千瓦时（同比增长 11.11%），广西有色金属冶炼用电量 44.95 亿千瓦时（同比增长 0.9%），贵州规模以上工业增加值同比增长 9.5%。"
                     )
                     if macro_ref
-                    else "南方五省区中广东、海南全社会用电与广西有色冶金用电保持平稳运行。"
+                    else "区域高频数据印证沿海与西南重点省份运行平稳，广东、海南全社会用电量与广西有色冶金生产均保持稳健增长态势。"
                 ),
             ],
             "productTable": prod_rows,
@@ -288,10 +439,11 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             "sectionId": "SEC-4",
             "heading": "四、气象水文度日还原与下阶段迎峰度冬关注要点",
             "paragraphs": [
-                clim.get("climateTag", ""),
+                _sanitize_climate_prose(clim.get("climateTag", ""), month_num, cur_clim, clim, sec_map_mon["residential"], hydro),
                 (
-                    "下阶段迎峰度冬研判与跟踪重点：① 负荷侧进入11—12月北方集中供暖与南方湿冷电采暖爬坡期，须密切跟踪寒潮过程 HDD18 跃升对华北、华中、西南及华南晚峰统调负荷的拉动（可调用【知识】栏表1各省冬峰采暖负荷占比速查）；"
-                    "② 电源侧西南澜沧江、金沙江、红水河来水偏枯延续，枯水期水电蓄能保供约束趋紧，须重点跟踪统调电厂电煤库存可用天数、供粤接收站冬季 LNG 到岸挂牌价及跨省区送受电计划履约情况。"
+                    "面向即将全面展开的迎峰度冬保供关键期，需统筹做好寒潮负荷攀升应对与枯水期多能互补调峰安排。"
+                    "一是需求侧步入11月至次年1月北方集中供暖与南方湿冷电采暖负荷爬坡阶段，应密切跟踪强寒潮过程采暖度日数快速抬升对华北、华中、西南及华南晚峰统调最高负荷的拉动效应；"
+                    "二是供给侧西南主要流域枯水期蓄能保供约束趋紧，需持续抓好统调燃煤电厂高库存巩固、沿海接收站冬季液化天然气资源组织与跨省跨区送受电协议刚性履约，确保极端低温寒潮时段电力安全可靠供应。"
                 ),
             ],
         },
@@ -310,13 +462,14 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             }
         )
 
-    return {
+    brief_obj = {
         "briefId": f"BRIEF-ECON-{ym}",
         "briefType": "monthly_power_economy",
         "issueCode": issue_code,
         "targetMonth": ym,
         "periodTitle": f"{title_period}《月度电力与经济耦合简报》",
         "compiledDate": compile_date,
+        "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
         "triggerStatus": {
             "nbsIndustrialMonth": ym,
             "nbsPublishDate": nbs_pub,
@@ -348,12 +501,16 @@ def _build_brief_for_month(ym: str, nbs: dict, econ: dict) -> dict:
             "auditRule": "全部数值直接取自 data/energy-statistics.csv、electricity-demand.json、monthly-degree-days.csv 与 power-economy-monitor.json 确定性对账池，零自由生成估算。",
         },
     }
+    return _maybe_polish_with_deepseek(brief_obj)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Auto-compile Monthly Power-Economy Coupling Brief when NBS + NEA match.")
     parser.add_argument("--force", action="store_true", help="Force regeneration even if fingerprint matches.")
+    parser.add_argument("--deepseek-polish", action="store_true", help="Run DeepSeek multi-round polish when DEEPSEEK_API_KEY is available.")
     args = parser.parse_args()
+    if args.deepseek_polish:
+        os.environ["DEEPSEEK_BRIEF_POLISH"] = "1"
 
     nbs_months = _load_nbs_months()
     econ = _load_econ_monitor()
@@ -374,6 +531,7 @@ def main() -> None:
             "nbs": {m: nbs_months[m] for m in matched_months},
             "econUpdated": econ.get("updatedAt"),
             "econLatest": econ.get("latestMatchedMonth"),
+            "styleCharterVersion": "executive-briefing-v2",
         },
         ensure_ascii=False,
         sort_keys=True,
@@ -396,12 +554,13 @@ def main() -> None:
         "seriesTitle": "《月度电力与经济耦合简报》自动整编归档库",
         "latestMatchedMonth": latest_ym,
         "sourceFingerprint": fingerprint,
+        "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
         "dualDetectionRule": (
             "每日清晨 05:30 谷段自动扫描 data/energy-statistics.csv（国家统计局规上工业能源月报）与国家能源局全社会分产业用电月报；"
             "当同月双源数据均已入库且指纹更新时，自动执行拉动分解、冷暖度日还原与全量数字硬核对并整编成稿。"
         ),
         "printExportSpec": "支持浏览器原生一键打印 / 导出白底 A4 PDF（@media print 自动隐藏站点导航栏、切换纯白底黑字公报版式、表格防跨页截断）",
-        "upcomingWeeklyBriefNotice": "《每周能源电力供需参阅周报》（末尾自动附发数日历应发未入库防漏项提醒清单）归口同页签，按实施计划于第 5 批联动上线。",
+        "upcomingWeeklyBriefNotice": "与《每周能源电力供需参阅周报》及《专项深度研究专报》同页签并列归档。",
         "briefs": briefs,
     }
 

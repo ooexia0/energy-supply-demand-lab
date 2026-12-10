@@ -91,8 +91,10 @@ jobs:
             python3 scripts/build_batch5_assets.py --scope domestic
           fi
           python3 scripts/build_batch1_assets.py
-          python3 scripts/generate_weekly_reference_brief.py
+          python3 scripts/generate_weekly_reference_brief.py --deepseek-polish
+          python3 scripts/build_special_aidc_report.py
           python3 scripts/validate_batch5.py
+          python3 scripts/validate_report_style.py
       - name: Safely rebase verified DeepSeek synthesis, rebuild snapshot, and push
         run: |
           python3 scripts/git_safe_commit_push.py \
