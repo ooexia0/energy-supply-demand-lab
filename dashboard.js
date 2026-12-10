@@ -81,19 +81,19 @@
         '<span class="gov-arch-step">01 · 动态与事件监测</span>' +
         '<h3>精选动态与热点研判</h3>' +
         '<p>自动化采集核验 2026 年 <strong>' + dgDays + '</strong> 日' + (dgCov ? '（日历覆盖 ' + dgCov + '%）' : '') + ' <strong>' + dgTotal + '</strong> 条精选动态，深度追踪算力用电与地缘燃料传导。</p>' +
-        '<div class="gov-arch-links"><a href="#hotspot/daily">2026 年精选动态归档 ↗</a><a href="#hotspot/aidc-power-2026">算力与用电 ↗</a><a href="#hotspot/hormuz-2026">霍尔木兹冲击 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#hotspot/daily">精选动态归档 ↗</a><a href="#hotspot/calendar">权威数据发布日历 ↗</a><a href="#hotspot/aidc-power-2026">算力与用电 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">02 · 多维实测数据底座</span>' +
         '<h3>全球' + econCount + '个经济体与国内' + provCount + '省数据库</h3>' +
         '<p>覆盖用电需求、一次能源与电气化率、气象水文度日数、18 电网与算力/冷暖曲线及 180 条 Wind 序列。</p>' +
-        '<div class="gov-arch-links"><a href="#demand/cn">全球与' + provCount + '省用电 ↗</a><a href="#world/elec">能源与电气化 ↗</a><a href="#supply">气象度日与保供 ↗</a><a href="#load">多维负荷曲线 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#data/sources-nav">84个一手数据源官网 ↗</a><a href="#demand/cn">全球与' + provCount + '省用电 ↗</a><a href="#world/elec">电气化率 ↗</a><a href="#supply">气象与保供 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">03 · 深度研判与知识体系</span>' +
-        '<h3>7×7 六维专论 · 政策 · 观点 · 图谱</h3>' +
+        '<h3>知识专栏 · 7×7 专报 · 政策 · 观点</h3>' +
         '<p>49 篇六维趋势专论（多轮思考合成）、<strong>' + polRev + '/' + polTotal + '</strong> 份政策五维研判、<strong>' + vwTotal + '</strong> 条原始观点与 ' + kgNodes + ' 词条图谱（' + kgConnected + ' 已连边 / ' + kgEdges + ' 条边）。</p>' +
-        '<div class="gov-arch-links"><a href="#trends">7×7现状与趋势专论 ↗</a><a href="#policy">国家政策库 ↗</a><a href="#views">原始观点库 ↗</a><a href="#graph">领域知识图谱 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#knowledge">知识专栏与图谱 ↗</a><a href="#knowledge/terms">30项专业口径 ↗</a><a href="#trends">49篇趋势报告 ↗</a><a href="#policy">政策库 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">04 · 定量模型与回测验证</span>' +
@@ -187,7 +187,7 @@
     const count=window.LabKnowledgeSources?.items?.length||0;
     return '<section class="db-pick"><div class="db-pick-kicker">实证研究专题 · 广东与云南</div><h3>汛末来水转枯，粤滇日前价差由正转负</h3>'+
       '<div class="db-pick-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南的日前均价差，元/兆瓦时。同期广东受电同比少 7.8 吉瓦，云南外送转弱。</p>'+
-      '<div class="db-pick-links"><a href="#knowledge/case-2247497265-1">查看受电、来水与负荷 →</a><a href="#knowledge">全部 10 个研究专题'+(count?'（'+count+' 篇资料）':'')+' →</a></div></section>';
+      '<div class="db-pick-links"><a href="#knowledge/case-2247497265-1">查看受电、来水与负荷 →</a><a href="#knowledge/cases">全部 10 个专题'+(count?'（'+count+' 篇实证案例）':'')+' →</a></div></section>';
   }
 
   function render(main,tools,art,toolCard,focus) {
@@ -216,7 +216,7 @@
       (window.LabViews?.homeSection ? window.LabViews.homeSection(data.views) : '')+
       '<section class="db-briefs"><div class="section-head"><div><h2>国家能源电力政策更新</h2><p>最新国家能源电力政策五维研判：涵盖适用对象、关键新表述、宏观与细面机制拆解、供需影响及部委官方权威解读。</p></div><a class="textlink" href="#policy">全部 '+polTotal+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
       '<section class="db-models"><div class="section-head"><div><h2>定量分析与回测研究工具</h2><p>核心定量模型直接调用站内实测序列、十年期度日数与 36 项权威技术经济基准计算，自带样本外回测误差与本地内存零留存保护。</p></div><a class="textlink" href="#tools">全部 '+tools.length+' 个工具 ↗</a></div><div class="feature-grid feature-grid-4">'+homeTools.map(toolCard).join('')+'</div></section>'+
-      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">全站数据与图谱统一入口</div><h3>全球 '+econCount+' 个经济体、国内 '+provCount+' 省发用电、多维负荷曲线与 '+kgNodes+' 词条（'+kgEdges+' 条边）知识图谱</h3><p>一站检索全球与分省用电平衡、终端电气化率、62 组煤油气量价、18 个国际电网与算力/冷暖曲线、180 项 Wind 序列及确定性传导知识图谱。</p><div class="db-pick-links"><a href="#data">打开全站数据目录与统一检索 →</a><a href="#graph">进入领域知识图谱 →</a></div></section></div></div>';
+      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">全站数据与图谱统一入口</div><h3>全球 '+econCount+' 个经济体、国内 '+provCount+' 省发用电、多维负荷曲线与 '+kgNodes+' 词条（'+kgEdges+' 条边）知识图谱</h3><p>一站检索全球与分省用电平衡、终端电气化率、62 组煤油气量价、18 个国际电网与算力/冷暖曲线、180 项 Wind 序列及确定性传导知识图谱。</p><div class="db-pick-links"><a href="#data">全站数据目录 →</a><a href="#data/sources-nav">84个一手数据源导航 →</a><a href="#knowledge">进入【知识】专栏与图谱 →</a></div></section></div></div>';
 
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);

@@ -277,6 +277,56 @@
           });
         }
       } catch {}
+      try {
+        const ct = await (await fetch('./data/knowledge/core-terms.json')).json();
+        const tMap = new Map((ct.sixThemes || []).map(x => [x.id, x.name]));
+        for (const t of ct.terms || []) {
+          rows.push({
+            kind:'知识专栏·名词口径',
+            name:t.term,
+            region:tMap.get(t.themeId) || '供需核心概念',
+            freq:'公式与实操准则',
+            value:t.id,
+            period:'长期规范',
+            source:t.authoritySource,
+            href:'#knowledge/terms-'+encodeURIComponent(t.themeId),
+            extra:['知识 统计口径 名词解释 术语', t.formulaOrRule, t.definition, t.typicalPitfall, t.usageGuide].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const rc = await (await fetch('./data/calendar/release-calendar.json')).json();
+        for (const c of rc.items || []) {
+          rows.push({
+            kind:'权威数据发布日历',
+            name:c.title,
+            region:c.scope === 'domestic' ? '国内权威发布' : '国际权威发布',
+            freq:c.frequency+' · '+c.windowRule,
+            value:'最新确认 '+c.latestConfirmedPeriod,
+            period:c.nextWindowStart+' ~ '+c.nextWindowEnd,
+            source:c.org,
+            href:'#hotspot/calendar',
+            extra:['发布日历 发数窗口 防漏项', c.category, c.keyMetricsAndBasisTip].join(' '),
+          });
+        }
+      } catch {}
+      try {
+        const ps = await (await fetch('./data/sources/primary-sources-directory.json')).json();
+        const cMap = new Map((ps.categories || []).map(x => [x.id, x.name]));
+        for (const s of ps.sites || []) {
+          rows.push({
+            kind:'一手数据源官网',
+            name:s.name,
+            region:s.region,
+            freq:s.frequency,
+            value:cMap.get(s.categoryId) || '官方一手门户',
+            period:'官方网站直达',
+            source:s.url,
+            href:'#data/sources-nav',
+            extra:['一手数据源 官网 取数 统计局 电网', s.keyData, s.basisTip].join(' '),
+          });
+        }
+      } catch {}
       for (const r of rows) r.search = expand(clean([r.kind, r.name, r.region, r.freq, r.source, r.period, r.extra].join(' ')));
       index = rows;
       return rows;
@@ -285,7 +335,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

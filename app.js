@@ -57,11 +57,13 @@
     hotspot: {label:'热点研判', tabs:[
       ['hotspot','热点总览'],
       ['hotspot/daily','2026年精选动态归档'],
+      ['hotspot/calendar','权威数据发布日历'],
       ['hotspot/aidc-power-2026','算力中心与用电'],
       ['hotspot/hormuz-2026','霍尔木兹海峡']
     ]},
     data: {label:'数据体系', tabs:[
       ['data','目录与检索'],
+      ['data/sources-nav','一手数据源导航'],
       ['demand','全球与31省用电'],
       ['world','各国能源与电气化'],
       ['atlas','分省发电地图'],
@@ -78,10 +80,14 @@
       ['views/reports','定期旗舰报告'],
       ['views/compare','多机构预测对照']
     ]},
+    knowledge: {label:'知识专栏', tabs:[
+      ['knowledge','知识总览与图谱检索'],
+      ['knowledge/terms','专业名词与统计口径'],
+      ['knowledge/cases','公众号实证案例库 (250篇)'],
+      ['ontology','图谱标准词表']
+    ]},
     study: {label:'深度研究', tabs:[
-      ['trends','现状与趋势专论'],
-      ['knowledge','实证研究专题'],
-      ['graph','领域知识图谱'],
+      ['trends','现状与趋势报告 (49篇)'],
       ['literature','文献与基准参数'],
       ['research','研究方法与简报']
     ]},
@@ -95,7 +101,7 @@
     ]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
-    policy:'policy', views:'views', trends:'study', knowledge:'study', graph:'study', literature:'study', ontology:'study', research:'study', briefs:'study', tools:'tools'};
+    policy:'policy', views:'views', knowledge:'knowledge', graph:'knowledge', ontology:'knowledge', trends:'study', literature:'study', research:'study', briefs:'study', tools:'tools'};
 
   function contextSwitchBar(page, focus) {
     let items = null;
@@ -316,6 +322,13 @@
 
   const views = {
     data(focus) {
+      if (focus === 'sources-nav') {
+        const sCnt = String(data().metaStats?.primarySourceSites || 84);
+        return {kicker:'数据体系 · 官方一手数据源导航', title:'国内外 '+sCnt+' 个权威一手数据源网站分类导航', badge:'real',
+          lead:'按日常取数场景分类梳理国家统计局、国家能源局、发改委、海关、水文气象部门、中电联、规划总院、各大电力交易中心与绿证平台，以及 IEA、Ember、Energy Institute、北美八大电网、欧洲 ENTSO-E 与各国输电运营商、日韩印澳东南亚官方统计门户共 '+sCnt+' 个一手官方网站（100% 排除二次转载门户），逐站附核心数据清单与统计口径提示。',
+          facts:[['官方一手源',sCnt,'个'],['国内 / 国际','42·42','个'],['业务分类','8','大类']],
+          run:m => window.LabBatch1Hub.renderPrimarySourcesNav(m)};
+      }
       if (focus) return {kicker:'数据体系', title:'统计数据表',
         lead:'按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。',
         run:m => window.LabResources.dataset(m, focus)};
@@ -372,6 +385,24 @@
         lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-flash / reasoning_effort=max · 4轮专报自审，每周日凌晨谷段统一刷新） + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 2,360+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
         facts:[['六维专论矩阵','7×7','篇'],['篇均深度篇幅','2,360+','字'],['白底导出图表','6','套']],
         run:m => window.LabDomainTrends.render(m, focus)};
+    },
+    knowledge(focus) {
+      const ms = data().metaStats || {};
+      const tCnt = String(ms.knowledgeTerms || 30);
+      const cCnt = String(window.LabKnowledgeSources?.items?.length || ms.knowledgeCases || 250);
+      const nCnt = String(ms.kgNodes || 600);
+      const eCnt = String(ms.kgEdges || 807);
+      if (typeof focus === 'string' && (focus === 'terms' || focus.startsWith('terms-'))) {
+        const preTheme = focus === 'terms' ? '' : focus.slice(6);
+        return {kicker:'知识专栏 · 专业名词与统计口径', title:'能源电力供需高频专业名词与统计口径辨析（首批 '+tCnt+' 项）', badge:'real',
+          lead:'聚焦每周撰写供需月报、迎峰保供专报与“十五五”规划对标最易混淆的高频专业概念，按供需分析六大主题系统梳理核算公式、权威统计归口、常见误用偏差量级与实操准则，并逐条挂载知识图谱规范实体编码。',
+          facts:[['首批核心词条',tCnt,'项'],['供需主题边界','6','大类'],['图谱实体挂载','100','%']],
+          run:m => window.LabBatch1Hub.renderKnowledgeTerms(m, preTheme)};
+      }
+      return {kicker:'知识专栏 · 知识图谱控边界', title:'能源电力供需知识专栏总览与图谱关联检索', badge:'real',
+        lead:'围绕能源电力供需分析六大主题（需求与负荷特性、一次能源量价与成本传导、电源结构与灵活调节、电力市场与电价机制、绿证与非化石能源消费核算、统计口径与规划方法），将 '+nCnt+' 节点（'+eCnt+' 条确定性边）知识图谱融入专栏首页作为可视化总检索入口，一站贯通首批 '+tCnt+' 项专业名词口径与完整恢复的 '+cCnt+' 篇公众号供需实证案例库。',
+        facts:[['专业名词口径',tCnt,'项'],['公众号实证库',cCnt,'篇'],['知识图谱节点',nCnt,'个']],
+        run:m => window.LabBatch1Hub.renderKnowledgeOverview(m)};
     },
     graph(focus) {
       let nodeId = '';
@@ -537,23 +568,29 @@
     for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
     document.body.dataset.page=page;
     document.body.dataset.group=group;
+    const isKnowledgeTerms = page==='knowledge' && typeof focus==='string' && (focus==='terms' || focus.startsWith('terms-'));
+    const isKnowledgeCases = page==='knowledge' && Boolean(focus) && !isKnowledgeTerms;
     const subCurrent = page==='tools'&&focus ? (classicToolIds.includes(focus) ? 'tools/fuel' : 'tools/'+focus)
       : page==='hotspot'&&focus ? 'hotspot/'+focus
+      : page==='data'&&focus==='sources-nav' ? 'data/sources-nav'
       : page==='views'&&(focus==='press'||focus==='cpnn'||focus==='zgnyb') ? 'views/press'
       : page==='views'&&focus==='broker' ? 'views/broker'
       : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus
-      : page==='ontology' ? 'graph'
+      : isKnowledgeTerms ? 'knowledge/terms'
+      : isKnowledgeCases ? 'knowledge/cases'
+      : page==='graph' ? 'knowledge'
+      : page==='ontology' ? 'ontology'
       : page==='briefs' ? 'research'
       : page;
     renderSubbar(group, subCurrent);
     renderTour(hash);
     let title=titles[page];
     if(page==='overview') window.LabDashboard.render(main, tools, art, toolCard, focus);
-    else if(page==='hotspot'||page==='knowledge') {
+    else if(page==='hotspot'||isKnowledgeCases) {
       main.innerHTML='<div class="bodywrap page-section"><div id="model-mount"></div></div>';
       const mount=main.querySelector('#model-mount');
       if(page==='hotspot'){window.LabHotspot.render(mount,focus);title=window.LabHotspot.title(focus);}
-      else window.LabKnowledge.render(mount,focus);
+      else {window.LabKnowledge.render(mount,focus==='cases'?'':focus);title='公众号供需实证案例库';}
     } else {
       const view=views[page](focus);
       const switchHtml = contextSwitchBar(page, focus);

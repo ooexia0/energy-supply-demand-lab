@@ -51,7 +51,7 @@
     return '<a title="'+escape(source.title+' · '+source.date)+'" href="#knowledge/'+itemRoute(source)+'">'+escape(shortTitle(source.title))+'</a>';
   }).join('')+'</span>';
   function crumbs(name){
-    return '<nav class="k-crumb" aria-label="当前位置">'+link('','研究专题')+'<span aria-hidden="true">/</span><span>'+escape(name)+'</span></nav>';
+    return '<nav class="k-crumb" aria-label="当前位置"><a href="#knowledge">知识专栏总览</a><span aria-hidden="true">/</span>'+link('cases','公众号实证案例库 (250篇)')+'<span aria-hidden="true">/</span><span>'+escape(name)+'</span></nav>';
   }
   function header(title,body,overline=''){
     return '<header class="k-lead">'+(overline?'<span>'+escape(overline)+'</span>':'')+'<h1>'+escape(title)+'</h1><p>'+escape(body)+'</p></header>';
@@ -99,7 +99,7 @@
       ['实发恢复滞后','20次风机覆冰过程','覆冰天气持续时间中位数为13小时，风电低出力为37.5小时。评估顶峰能力需覆盖融冰恢复期。',18]
     ];
     mount.innerHTML='<div class="labk">'+
-      '<header class="k-mast"><div class="k-mastcopy"><h1>研究专题</h1><p>'+entries.length+' 篇供需分析资料按 10 个研究问题整理，涉及负荷、燃料、来水、风光出力和省间交换如何共同改变电力平衡。每个专题列出关键数值、计算方法和适用条件。</p><div class="k-actions">'+link('data','查指标数据')+link('sources','检索研究条目')+link('regions','看南方五省区')+'</div></div>'+
+      '<header class="k-mast"><div class="k-mastcopy"><h1>公众号供需实证案例库（'+entries.length+' 篇）</h1><p>完整恢复以往版本沉淀的 '+entries.length+' 篇行业公众号供需实证分析资料，按 10 个核心研究问题系统整理，涉及负荷、燃料、来水、风光出力和省间交换如何共同改变电力平衡。每个专题列出关键数值、计算方法和适用条件。</p><div class="k-actions">'+link('data','查指标数据')+link('sources','检索研究条目')+link('regions','看南方五省区')+'</div></div>'+
       '<section class="k-cover h-feature"><div class="k-coverlabel">广东与云南 · 汛末供需变化</div><strong>粤滇日前价差由正转负</strong><div class="h-pair"><div><b>264</b><span>2026年7月</span></div><div><b>−14</b><span>10月上半月</span></div></div><p>广东减云南，元/兆瓦时</p>'+link(itemRoute(source),'查看受电、来水与负荷 →')+'</section></header>'+
       '<section class="h-index"><h2>按研究问题查阅</h2><div class="k-topicgrid">'+topics.map(t=>'<a class="k-topic" href="#knowledge/'+t.id+'"><strong>'+escape(t.title)+'</strong><span>'+escape(chapters[t.id].headline)+'</span></a>').join('')+'</div></section>'+
       table('供需研究常用数据',highlights,['研究问题','地区或时段','结果'])+

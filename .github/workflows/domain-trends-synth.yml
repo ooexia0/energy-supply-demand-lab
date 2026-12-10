@@ -89,7 +89,7 @@ jobs:
           python3 scripts/git_safe_commit_push.py \
             --rebuild-snapshot \
             --message "Weekly Sunday off-peak synthesis of anchor-verified DeepSeek briefing monographs" \
-            --paths data/trends/domain-trends.json data/review/trends
+            --paths data/trends/domain-trends.json data/review/trends data/review/reconciliation
       - name: Package website for immediate GitHub Pages release
         run: |
           python3 scripts/build_snapshot.py

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from synthesize_domain_trends import ALLOWED_TRIGGERS, ASEAN6_IDS, DOMAINS, TARGETS, validate_single_card
+from reconcile_prose_numbers import run_reconciliation
 
 ROOT = Path(__file__).resolve().parents[1]
 TRENDS_PATH = ROOT / "data" / "trends" / "domain-trends.json"
@@ -107,6 +108,9 @@ def main() -> int:
             for rc in r_data.get("cards", []):
                 validate_single_card(rc, valid_kg_ids)
             rev_checked += 1
+
+    # Batch 0c: Execute full-text prose number reconciliation in 2-week shadow mode
+    run_reconciliation(mode="shadow", trends_path=TRENDS_PATH)
 
     print(
         f"Domain trends verified: {len(cards)} Full-Matrix (7x7) DeepSeek iterative-loop monographs & 6 chart benchmark suites, "

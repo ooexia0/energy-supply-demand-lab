@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T08:28:11Z",
+  "mode": "shadow",
+  "shadowWindow": {
+    "start": "2026-12-10",
+    "end": "2026-12-24"
+  },
+  "hardGateThresholdPct": 5.0,
+  "circuitBreakerBatchRejectPct": 50.0,
+  "circuitBreakerTripped": false,
+  "readyForHardGate": true,
+  "totalCards": 49,
+  "cleanCards": 48,
+  "flaggedCards": 1,
+  "batchFlaggedPct": 2.0,
+  "totalExemptTokens": 536,
+  "totalCheckedTokens": 837,
+  "totalMatchedTokens": 836,
+  "totalUnmatchedTokens": 1,
+  "tokenMatchRatePct": 99.88,
+  "tokenUnmatchedRatePct": 0.12,
+  "matchTypeBreakdown": {
+    "unit_converted_match(energy_twh)": 61,
+    "exact_or_0.5ulp_match": 540,
+    "approx_2.5pct_match": 62,
+    "small_structural_integer": 59,
+    "unit_converted_match(power_gw)": 79,
+    "approx_2.5pct_match(energy_twh)": 28,
+    "approx_2.5pct_match(power_gw)": 7,
+    "unmatched": 1
+  },
+  "flaggedCardDetails": [
+    {
+      "cardId": "TREND-JPN-ENERGY",
+      "targetId": "JPN",
+      "domainId": "energy",
+      "exemptCount": 12,
+      "checkedCount": 19,
+      "matchedCount": 18,
+      "unmatchedCount": 1,
+      "pass": false,
+      "unmatchedSamples": [
+        {
+          "section": "outlookTrend",
+          "display": "4,500",
+          "value": 4500.0,
+          "tolerance": 0.5,
+          "isRangeEndpoint": false,
+          "matched": false,
+          "matchType": "unmatched",
+          "context": "以上提升，一次能源消费总量在4,500太瓦时上下小幅波动，化石能源占比"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-10T08:29:23Z",
+  "referenceDate": "2026-12-10",
+  "pendingWindowCount": 7,
+  "items": [
+    {
+      "id": "CAL-08",
+      "title": "中电联中国沿海电煤采购价格指数（CECI）与电厂存煤日耗周报",
+      "org": "中电联燃料分会",
+      "frequency": "周/旬度",
+      "expectedWindow": "2026-12-10 至 2026-12-12",
+      "latestConfirmedPeriod": "2026-12-W1",
+      "officialUrl": "https://www.cec.org.cn/menu/index.html?218",
+      "inPlatformRoute": "#supply/coal-lng"
+    },
+    {
+      "id": "CAL-09",
+      "title": "广州电力交易中心南方区域跨省跨区电力交易及区域现货运行月度通报",
+      "org": "广州电力交易中心",
+      "frequency": "月度",
+      "expectedWindow": "2026-12-05 至 2026-12-12",
+      "latestConfirmedPeriod": "2026-10",
+      "officialUrl": "https://www.gzpec.cn/",
+      "inPlatformRoute": "#knowledge/cases"
+    },
+    {
+      "id": "CAL-11",
+      "title": "中国充电联盟全国电动汽车充换电基础设施运行情况月报",
+      "org": "中国电动汽车充电基础设施促进联盟（EVCIPA）",
+      "frequency": "月度",
+      "expectedWindow": "2026-12-10 至 2026-12-13",
+      "latestConfirmedPeriod": "2026-10",
+      "officialUrl": "http://www.evcipa.org.cn/",
+      "inPlatformRoute": "#load"
+    },
+    {
+      "id": "CAL-23",
+      "title": "生态环境部、国家统计局《关于发布电力二氧化碳排放因子的公告》",
+      "org": "生态环境部 / 国家统计局",
+      "frequency": "年度",
+      "expectedWindow": "2026-12-10 至 2026-12-31",
+      "latestConfirmedPeriod": "最新公告版",
+      "officialUrl": "https://www.mee.gov.cn/ywgz/ydqhbh/",
+      "inPlatformRoute": "#knowledge/terms"
+    },
+    {
+      "id": "CAL-25",
+      "title": "美国能源信息署 EIA《Short-Term Energy Outlook (STEO)》与《Electric Power Monthly》",
+      "org": "美国能源信息署（EIA）",
+      "frequency": "月度",
+      "expectedWindow": "2026-12-08 至 2026-12-12",
+      "latestConfirmedPeriod": "2026-11版",
+      "officialUrl": "https://www.eia.gov/outlooks/steo/",
+      "inPlatformRoute": "#views/reports"
+    },
+    {
+      "id": "CAL-29",
+      "title": "日本经产省/OCCTO 电力需给实绩与印度中央电力局（CEA）月度高峰负荷公报",
+      "org": "日本资源能源厅(ANRE)/OCCTO · 印度中央电力局(CEA)",
+      "frequency": "月度",
+      "expectedWindow": "2026-12-05 至 2026-12-12",
+      "latestConfirmedPeriod": "2026-10/11",
+      "officialUrl": "https://cea.nic.in/monthly-executive-summary/",
+      "inPlatformRoute": "#demand/IND"
+    },
+    {
+      "id": "CAL-34",
+      "title": "北美电力可靠性公司 NERC《Long-Term Reliability Assessment (LTRA)》及夏/冬季可靠性评估",
+      "org": "北美电力可靠性公司（NERC）",
+      "frequency": "半年度/年度",
+      "expectedWindow": "2026-12-10 至 2026-12-20",
+      "latestConfirmedPeriod": "2026冬季评估",
+      "officialUrl": "https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx",
+      "inPlatformRoute": "#trends/USA-planning"
+    }
+  ]
+}

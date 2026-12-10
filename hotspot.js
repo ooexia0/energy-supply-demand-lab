@@ -630,6 +630,7 @@
       const data = window.LabIntelData || {};
       const topic = (data.hotspots?.topics || []).find(t => t.id === focus);
       if (focus === 'daily') renderDaily(mount, data);
+      else if (focus === 'calendar' && window.LabBatch1Hub?.renderReleaseCalendar) window.LabBatch1Hub.renderReleaseCalendar(mount);
       else if (topic) renderTopic(mount, data, topic);
       else renderIndex(mount, data);
     },
@@ -642,7 +643,7 @@
     },
     title(focus) {
       const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === focus);
-      return focus === 'daily' ? '2026年精选动态归档' : topic ? topic.short || topic.title : '热点研判';
+      return focus === 'daily' ? '2026年精选动态归档' : focus === 'calendar' ? '权威数据发布日历' : topic ? topic.short || topic.title : '热点研判';
     }
   };
 })();

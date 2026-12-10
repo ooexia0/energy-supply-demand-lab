@@ -56,7 +56,7 @@ if __name__ == "__main__":
         src_f = ROOT / "data" / "weather" / fname
         if src_f.is_file():
             (weather_site / fname).write_bytes(src_f.read_bytes())
-    for subdir in ("literature", "ontology", "ingest", "trends", "chunks"):
+    for subdir in ("literature", "ontology", "ingest", "trends", "chunks", "knowledge", "calendar", "sources"):
         src_d = ROOT / "data" / subdir
         if src_d.is_dir():
             copytree(src_d, SITE / "data" / subdir, dirs_exist_ok=True)

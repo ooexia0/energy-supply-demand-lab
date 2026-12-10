@@ -94,6 +94,7 @@ jobs:
           python3 scripts/validate_step2.py
           python3 scripts/validate_knowledge_graph.py
           python3 scripts/validate_domain_trends.py
+          python3 scripts/validate_batch1.py
           python3 scripts/validate_snapshot_split.py
       - name: Save refreshed observations with conflict-free rebase & snapshot rebuild
         run: |

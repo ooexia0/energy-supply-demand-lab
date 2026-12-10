@@ -214,7 +214,7 @@ const headEl = new MiniElement('head');
 const bodyEl = new MiniElement('body');
 bodyEl.append(mainEl, tourbarEl, subbarEl, tourStartEl, skipEl);
 
-const navLinks = ['overview', 'hotspot', 'data', 'policy', 'views', 'study', 'tools'].map(g => {
+const navLinks = ['overview', 'hotspot', 'data', 'policy', 'views', 'knowledge', 'study', 'tools'].map(g => {
   const a = new MiniElement('a');
   a.dataset.nav = g;
   return a;
@@ -378,8 +378,8 @@ async function flushAsync() {
   chunkFetchAllowed = true;
   const routes = [
     '#overview', '#overview/south',
-    '#hotspot', '#hotspot/aidc-power-2026', '#hotspot/hormuz-2026', '#hotspot/daily',
-    '#data', '#data/energy-statistics',
+    '#hotspot', '#hotspot/aidc-power-2026', '#hotspot/hormuz-2026', '#hotspot/daily', '#hotspot/calendar',
+    '#data', '#data/sources-nav', '#data/energy-statistics',
     '#demand', '#demand/cn',
     '#world', '#world/elec',
     '#energy', '#energy/intl-brent',
@@ -390,7 +390,7 @@ async function flushAsync() {
     '#policy', '#policy/vpp-357',
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
     '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
-    '#knowledge', '#graph', '#literature', '#ontology', '#research', '#briefs',
+    '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs',
     '#tools', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/load-balance', '#tools/params',
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];
