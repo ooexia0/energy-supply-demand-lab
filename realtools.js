@@ -258,10 +258,29 @@
     if (sample.length < 12) return {beta: 0, n: sample.length};
     return {beta: sample.reduce((s, r) => s + r.dT * r.resid, 0) / sample.reduce((s, r) => s + r.dT * r.dT, 0), n: sample.length};
   }
+  let bridgeCachePromise = null;
+  function loadTempBridge() {
+    if (!bridgeCachePromise) {
+      bridgeCachePromise = fetch('./data/forecast/dual-scale-forecast-benchmarks.json')
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null);
+    }
+    return bridgeCachePromise;
+  }
   async function forecastData(spec) {
-    const d = await loadAll([spec.cons, ...spec.temps]);
+    const [d, bridge] = await Promise.all([loadAll([spec.cons, ...spec.temps]), loadTempBridge()]);
     const y = scaled(d[spec.cons], 1e-4), T = new Map();
     for (const code of [...spec.temps].reverse()) for (const [k, v] of d[code]) T.set(k, v);
+    if (bridge) {
+      const bMap = spec.temps.includes('M5452145')
+        ? bridge.haikouTemperatureBridge?.bridgedMonthlySeries1996_2026
+        : (spec.temps.includes('M5452143') ? bridge.guangzhouTemperatureBridge?.bridgedMonthlySeries2024_2026 : null);
+      if (bMap) {
+        for (const [ym, obj] of Object.entries(bMap)) {
+          if (!T.has(ym) && Number.isFinite(Number(obj?.tMean))) T.set(ym, Number(obj.tMean));
+        }
+      }
+    }
     const rows = [];
     for (const k of [...y.keys()].sort()) {
       const b = shift(k, -12), g = trailingGrowth(y, k);

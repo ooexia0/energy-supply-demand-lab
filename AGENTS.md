@@ -24,6 +24,8 @@
 | 7 | `public-datasets.yml` | **每周一 08:15 & 每月 1/15 日 08:45** | `public-datasets-sync` | 全球与分省公开研究数据集定期同步（无大模型调用） |
 | 8 | `intl-reports-sync.yml` | **每月 2、16 日清晨 06:10**（`10 22 1,15 * *` UTC） | `intl-reports-tracking` | 国际权威机构公开报告目录与核验基准参数同步（无大模型调用） |
 | 9 | `deepseek-benchmark.yml` | 手动触发（`workflow_dispatch`） | `deepseek-benchmark-manual` | 分场景模型双盲对比评测与参数校准 |
+| 10 | `wednesday-knowledge-check.yml` | **每周三凌晨 03:00**（`0 19 * * 2` UTC） | `wednesday-knowledge-check` | 机制卡关联新规只读提醒与国内外 61 套规划外链可用性非阻塞巡检 |
+| 11 | `era5-35y-backfill.yml` | 手动触发（`workflow_dispatch`） | `weather-hydrology-sync` | 14 站 1991—至今 35+ 年 ERA5 冷暖度日数与流域降水十年分块断点续传回补（凑齐 1991—2020 标准 30 年常年值） |
 
 ## 三、自动发布收窄边界与每周人工抽查留痕红线
 
@@ -50,6 +52,12 @@ python3 scripts/validate_ontology.py
 python3 scripts/validate_step2.py
 python3 scripts/validate_knowledge_graph.py
 python3 scripts/validate_domain_trends.py
+python3 scripts/validate_batch1.py
+python3 scripts/validate_batch2.py
+python3 scripts/validate_batch3.py
+python3 scripts/validate_batch4.py
+python3 scripts/validate_batch5.py
+python3 scripts/validate_batch6.py
 python3 scripts/validate_snapshot_split.py
 ```
 

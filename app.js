@@ -63,6 +63,12 @@
     if (page === 'research') return ['research.js'];
     if (page === 'tools') {
       if (!focus || focus === 'fuel') return [];
+      if (focus === 'midlong-forecast') {
+        return ['batch6-forecast.js'];
+      }
+      if (focus === 'forecast' || focus === 'security') {
+        return ['realtools.js', 'scenario.js', 'methods.js', 'batch6-forecast.js'];
+      }
       if (['weather-norm', 'lmdi-econ', 'load-balance', 'params'].includes(focus)) {
         return ['knowledge-graph.js', 'knowledge-measurements.js', 'step2-tools.js'];
       }
@@ -74,25 +80,37 @@
   const byId = id => allSeries().find(s => s.id === id);
 
   const tools = [
-    {id:'weather-norm', tier:'step2', tab:'气象与日历还原', type:'气象还原与滚动回测', real:true,
+    {id:'weather-norm', tier:'step2', tab:'气象与春节日历还原', type:'35年常年值气象日历还原', real:true,
       title:'剔除气温与春节错期后，真实内生用电增速是多少？',
-      body:'联动 10 个重点省区月度电量、Open-Meteo 十年期逐月 CDD/HDD 度日数与法定春节停工窗口，输出常温同日历内生增速与过去 24 个月样本外滚动回测误差。',
+      body:'联动 10 个重点省区月度电量、Open-Meteo 1991—2026（35+年，WMO 30年常年值）逐月度日数与法定春节停工窗口，输出常温同日历内生增速与滚动回测误差。',
       action:'运行气象日历还原',
-      lead:'自动匹配 10 个重点负荷省区月度全社会用电量、ERA5 逐月降温/采暖度日数（CDD24/CDD26/HDD18）及 2016—2026 年法定春节停工复工落月权重与有效工作日表，执行透明分段回归，同屏对比表观同比、常温同日历内生增速与过去 24 个月严格样本外滚动回测 WAPE；支持本地非公开序列浏览器内存零留存即时还原。',
-      data:'10省区月度全社会用电量，Open-Meteo ERA5 2017—2026 逐月度日数，法定春节日历表。'},
-    {id:'lmdi-econ', tier:'step2', tab:'LMDI与产电传导', type:'结构分解与投入产出', real:true,
+      lead:'自动匹配 10 个重点负荷省区月度全社会用电量、1991—2026 年 ERA5 逐月降温/采暖度日数（CDD24/CDD26/HDD18，采用 1991—2020 标准 30 年常年值）及法定春节停工复工落月权重与有效工作日表，同屏对比表观同比、常温同日历内生增速与过去 24 个月严格样本外滚动回测 WAPE；支持本地非公开序列浏览器内存零留存即时还原。',
+      data:'10省区月度全社会用电量，Open-Meteo ERA5 1991—2026（6,048行）逐月度日数，法定春节日历表。'},
+    {id:'forecast', tier:'step2', tab:'短期12个月滚动预测', type:'短期滚动预测与极值迎峰校核', real:true,
+      title:'未来 12 个月各省用电多少？遇 10 年 / 20 年高温枯水晚峰缺不缺电？',
+      body:'补齐海口 2024 年缺失气温并扩展至全国及 11 个重点省区，采用 36 年 GEV / POT 极值分布拟合重现期附 95% 置信区间，如实披露分省滚动回测误差并校核晚峰有效容量。',
+      action:'运行短期预测与迎峰校核',
+      lead:'在现网粤琼月度推算与火电平衡工具基础上继承升级：利用 ERA5 29 年配对偏差订正无缝补齐海口 2024 与 2026 年缺失月均温，扩展覆盖全国及 11 个重点省区；基于 1991—2026 年 36 个年度块采用 GEV（L-矩）与 5 日去聚簇 POT-GPD 拟合 5/10/20 年一遇高温寒潮度日与四大水电流域枯水亏缺率（附 95% 置信区间），严格按晚高峰光伏 0%—5% 置信出力系数测算煤电利用小时、气电顶峰电量与有效容量差额，并分省如实披露回测误差区间。',
+      data:'11区域公开月度与年度全社会用电量，14站 1991—2026（18.38万条日度样本）ERA5 度日数与流域降水，海口/广州气温衔接序列。'},
+    {id:'lmdi-econ', tier:'step2', tab:'行业用电分解与产电传导', type:'结构分解与投入产出', real:true,
       title:'用电增长来自经济规模、产业结构还是单耗变化？',
       body:'提供全国、南方五省区与苏浙鲁川 10 地标准 LMDI 规模/结构/单耗无残差分解、重点工业品产电背离扫描及国家投入产出表 16 部门上下游用电拉动速算。',
       action:'运行 LMDI 与产业链分解',
       lead:'集成三项电力经济定量诊断模型：① 基于 2020 年不变价分产业增加值与分行业用电量的标准加法 LMDI（Ang 2005）规模、结构、单耗无残差分解；② 重点工业品实物产量与行业用电增速背离自动扫描；③ 基于国家统计局非竞争型投入产出表的 16 归并部门直接与完全电耗拉动速算（区分长期完全消耗与短期边际弹性）。',
       data:'国家统计局投入产出表（16归并部门），全国、南方五省区及苏浙鲁川 2020—2025 分产业不变价增加值与行业用电整编库。'},
-    {id:'load-balance', tier:'step2', tab:'8760h负荷与尖峰校核', type:'8760h曲线与尖峰LDC', real:true,
+    {id:'midlong-forecast', tier:'step2', tab:'中长期多情景需求与负荷预测', type:'“十五五”至2035双口径推演', real:true,
+      title:'“十五五”至 2035 年全社会与统调最高负荷怎么走？新动能如何去重？',
+      body:'输出全国、南方五省区及苏浙鲁川 2026—2035 逐年电量与双口径最高负荷，支持一键套用表 1 温敏弹性与叠加官方五年规划目标线，固定附四类新动能基期去重对照矩阵。',
+      action:'推演2026—2035多情景负荷',
+      lead:'面向“十五五”（2030）至 2035 年规划前端宏观电力电量平衡研究：支持“全社会最大负荷”与“统调最高用电负荷”双口径一键切换（显式核算企业自备电厂与最高负荷时刻分布式光伏系数），一键联动【知识】栏表 1 各省升温 1℃ 负荷弹性与【政策】栏官方五年规划目标线同图对比；底层强制剥离 2025 基期三产/二产/居民中已包含的算力与充换电存量，页面下方固定附《四类新动能与基期行业用电去重对照矩阵表》（绿氢默认设为 2030—2035 远期可选开关）。',
+      data:'全国、南方五省区及苏浙鲁川 2025 基期实绩，国内 19 套五年规划台账，中长期预测对比库，表 1 分省降温采暖弹性速查表。'},
+    {id:'load-balance', tier:'step2', tab:'实测8760h负荷持续曲线与尖峰特征', type:'8760h曲线与调节粗算对比', real:true,
       title:'算力、空调与充电叠加后，晚峰爬坡与尖峰 50 小时有多大？',
-      body:'调用南方受端基准及 18 个国际电网全年逐时曲线，叠加算力、暖通与无序/有序充电实测曲线，计算净负荷 3 小时最大爬坡、LDC 尖峰前 50/300 小时规模及枯水高温顶峰裕度。',
-      action:'叠加曲线与校核极端平衡',
-      lead:'调用南方受端典型省级电网及 18 个国际电网全年 8760 小时实测序列，按用户设定规模叠加智算训练/在线推理、降温采暖与电动汽车无序/分时有序充电曲线，扣除新增风光出力后计算全年净负荷、傍晚 3 小时最大爬坡及负荷持续曲线（LDC 尖峰前 50/100/300 小时容量与电量），并联动比选需求响应、4h 储能与气电顶峰经济性。',
+      body:'调用南方受端基准及 18 个国际电网全年逐时实测曲线，计算净负荷 3 小时爬坡与 LDC 尖峰前 50/300 小时规模，开展规划前端需求响应、4h 储能与气电顶峰粗略成本量级对比。',
+      action:'分析8760h尖峰与粗算对比',
+      lead:'基于南方受端基准及 18 个国际电网全年 8760 小时实测负荷曲线聚合分析持续负荷曲线（LDC）与傍晚 3 小时最大爬坡特征，并调用公开典型参数对需求响应、4h 储能与气电顶峰开展规划前端粗略成本量级对比（迎峰晚高峰光伏出力系数按 2.5%［0%—5% 区间］控制；非机组组合生产模拟，非工程投资决策依据，不含电网断面潮流约束）。',
       data:'18 个国际电网 2025—2026 逐时负荷，9 组算力中心实测曲线，10 组空调与热泵采暖实测曲线，站内已核验 ELCC 与造价基准。'},
-    {id:'params', tier:'step2', tab:'技术经济参数对比', type:'权威基准参数检索', real:true,
+    {id:'params', tier:'step2', tab:'参数对比', type:'权威基准参数检索', real:true,
       title:'源荷储造价、PUE、同时率与 ELCC 权威基准区间是多少？',
       body:'汇集 IEA、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联与国家部委公开文件中的 36 项关键技术经济基准参数与站内分省实证分布，支持区间可视化横比与 CSV 导出。',
       action:'检索对比技术经济参数',
@@ -104,15 +122,12 @@
     {id:'econ', tier:'classic', tab:'分省行业月度拉动', type:'电力与经济耦合', real:true, title:'谁在拉动粤琼黔月度用电增长？', body:'按广东、海南、贵州的分行业实际月度用电，计算各行业对当月用电增长的贡献，并与工业增加值增速对照。', action:'分解月度拉动',
       lead:'用省统计局公布的分行业用电量，计算各行业对用电增长的贡献，并与同月规上工业增加值增速对照。广东、海南为月度工业与非工业用电，贵州为分产业和分行业月度用电，另有广东制造业分行业年度数据。',
       data:'广东、海南月度全社会与工业用电量，贵州分产业和分行业月度用电（至2023年3月），广东制造业分行业年度用电，各省规上工业增加值同比。'},
-    {id:'forecast', tier:'classic', tab:'粤琼未来12月预测', type:'需求预测与平衡', real:true, title:'未来一年广东海南每月用电多少？', body:'以广东、海南实际月度用电为基础，按近期增速和夏季气温敏感度推算未来12个月，并给出回测误差。', action:'推算未来12月用电',
-      lead:'以上年同月实际用电量为基础，按最近6个月同比增速推算未来12个月，并用历年夏季气温与用电的关系修正高温影响。滚动回测只使用每个月之前已公布的数据。',
-      data:'广东、海南月度用电量，广州、海口月平均气温（至2025年12月）。'},
-    {id:'security', tier:'classic', tab:'广东月度火电校核', type:'保供与供需预警', real:true, title:'明年同月广东火电要发多少？', body:'用广东实际用电、分电源发电和火电装机，推算下一年同月火电需发电量，与历史最高利用水平比较。', action:'校核广东月度平衡',
-      lead:'用广东实际用电量、分电源发电量和火电装机，按用电增速、外来电、来水和新能源情景推算下一年同月火电需发电量，并与2019年以来同月最高利用小时比较，判断月度电量是否偏紧。',
-      data:'广东月度用电量、发电量及火电、水电、核电、风电、光伏分电源发电量，火电、风电、光伏装机。'}
+    {id:'security', tier:'classic', tab:'迎峰月度火电与保供校核', type:'保供与供需预警', real:true, title:'明年同月火电要发多少？极端高温枯水下有效容量够不够？', body:'完整保留广东月度火电利用小时平衡校核，并升级联动 11 省区 36 年 GEV 极值重现期与晚峰有效容量平衡校核。', action:'校核月度火电与迎峰容量',
+      lead:'完整保留现网广东月度分电源发电量与火电利用小时平衡校核，并在下方同步联动 11 省区 1991—2026 年 GEV/POT 重现期高温寒潮、送端流域枯水亏缺与晚峰光伏 0%—5% 置信出力系数的有效容量平衡校核。',
+      data:'广东月度用电量与分电源发电量、装机容量，14站 36 年 ERA5 极值分布拟合基准库。'}
   ];
   const toolIds = tools.map(t => t.id);
-  const classicToolIds = ['fuel', 'econ', 'forecast', 'security'];
+  const classicToolIds = ['fuel', 'econ', 'security'];
 
   // Governance-streamlined secondary navigation: orthogonal, zero duplicate sub-tabs
   const groups = {
@@ -164,12 +179,14 @@
       ['research','研究方法']
     ]},
     tools: {label:'定量工具', tabs:[
-      ['tools','工具工作台'],
-      ['tools/weather-norm','气象与日历还原'],
-      ['tools/lmdi-econ','LMDI与产电传导'],
-      ['tools/load-balance','8760h负荷与尖峰校核'],
-      ['tools/params','技术经济参数对比'],
-      ['tools/fuel','专题快捷测算 (4套)']
+      ['tools','工具总览'],
+      ['tools/weather-norm','气象与春节日历还原'],
+      ['tools/forecast','短期12个月滚动预测'],
+      ['tools/lmdi-econ','行业用电分解与产电传导'],
+      ['tools/midlong-forecast','中长期多情景需求与负荷预测'],
+      ['tools/load-balance','实测8760h负荷持续曲线与尖峰特征'],
+      ['tools/params','参数对比'],
+      ['tools/fuel','专题快捷测算']
     ]}
   };
   const pageGroup = {overview:'overview', hotspot:'hotspot', data:'data', econ:'data', demand:'data', world:'data', energy:'data', supply:'data', atlas:'data', load:'data', series:'data',
@@ -218,8 +235,8 @@
       items = [
         ['tools/fuel', '气电与煤电燃料成本价差'],
         ['tools/econ', '粤琼黔分行业月度用电拉动'],
-        ['tools/forecast', '粤琼未来 12 个月用电推算'],
-        ['tools/security', '广东月度火电电量平衡校核']
+        ['tools/security', '迎峰月度火电与有效容量保供校核'],
+        ['tools/forecast', '跳转：短期12个月滚动预测工作台 ↗']
       ];
     }
     if (!items) return '';
@@ -259,6 +276,7 @@
       'lmdi-econ':['#e6efe6','#d4e4d4','#2b6853'],
       'load-balance':['#eeeae0','#e2dccd','#8c5a2b'],
       'params':['#e8edf2','#d7e0ea','#2e5c82'],
+      'midlong-forecast':['#e6eef4','#d4e2ee','#1b4d70'],
       fuel:['#efeadf','#e5ddcd','#8a6a3a'],
       econ:['#e2eee2','#d2e6ce','#618c6d'],
       forecast:['#e6ede5','#d9e5dc','#60837d'],
@@ -291,6 +309,11 @@
       const bar=[22,28,24,36,31,42,37,49,58,55,69,66,77];
       bar.forEach((h,i)=>{shape+='<rect x="'+(25+i*23)+'" y="'+(95-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i>8?'#629476':'#98bc9e')+'"/>'});
       shape+='<path d="M18 76L53 72 78 77 104 62 130 64 153 52 178 59 199 45 228 51 255 33 276 39 302 27 337 18" fill="none" stroke="#245f51" stroke-width="3" stroke-linecap="round"/><circle cx="337" cy="18" r="4" fill="#dbefc7" stroke="#245f51" stroke-width="2"/>';
+    } else if(id==='midlong-forecast'){
+      shape+='<polygon points="30,86 185,54 345,18 345,62 185,76 30,88" fill="#0b7d70" opacity=".15"/>';
+      shape+='<path d="M30 86L108 73 185 58 265 42 345 26" fill="none" stroke="#1b4d70" stroke-width="3"/>';
+      shape+='<path d="M30 92L108 81 185 68 265 55 345 41" fill="none" stroke="#0b7d70" stroke-width="2.4" stroke-dasharray="5 3"/>';
+      shape+='<path d="M30 86L185 56 345 28" fill="none" stroke="#c27716" stroke-width="2" stroke-dasharray="3 3"/>';
     } else if(id==='forecast'){
       shape+='<path d="M163 58C200 48 212 54 236 42S295 35 348 12L348 69C306 73 281 71 243 72S194 65 163 58Z" fill="#accdc3"/><path d="M163 58C200 49 215 59 243 49S304 45 348 29L348 55C305 60 280 57 243 63S193 63 163 58Z" fill="#85b6a9"/><path d="M15 84C29 80 36 83 49 74S72 65 80 70 92 81 110 66 129 54 139 58 150 65 163 58" fill="none" stroke="#28655c" stroke-width="3"/><path d="M163 58C197 51 211 61 240 54S301 52 347 39" fill="none" stroke="#28655c" stroke-width="2.7" stroke-dasharray="5 5"/><path d="M163 12V97" stroke="#718f84" stroke-dasharray="3 4"/><circle cx="163" cy="58" r="4" fill="#e9f5e5" stroke="#28655c" stroke-width="2"/>';
     } else {
@@ -388,10 +411,10 @@
     const core = tools.filter(t => t.tier === 'step2');
     const classic = tools.filter(t => t.tier !== 'step2');
     mount.innerHTML =
-      '<h2 class="s2-section-heading" style="margin-top:0">一、核心定量分析与回测检验工作台<small>支持 24 个月样本外滚动回测、跨省 LMDI 无残差分解、8760h 尖峰 LDC 与浏览器内存零留存导入</small></h2>' +
-      '<div class="feature-grid feature-grid-4">'+core.map(toolCard).join('')+'</div>' +
-      '<h2 class="s2-section-heading">二、专题快捷测算器<small>燃料边际价差、分省月度拉动、趋势外推与广东月度火电平衡速算</small></h2>' +
-      '<div class="feature-grid feature-grid-4">'+classic.map(toolCard).join('')+'</div>';
+      '<h2 class="s2-section-heading" style="margin-top:0">一、双尺度预测与核心回测检验工作台（6 套）<small>35+年 ERA5 极值分布拟合（GEV/POT 附 95% 置信区间）、分省如实滚动回测、“十五五”至 2035 双口径负荷与新动能去重</small></h2>' +
+      '<div class="feature-grid feature-grid-3">'+core.map(toolCard).join('')+'</div>' +
+      '<h2 class="s2-section-heading">二、专题快捷测算器（3 套）<small>气煤边际燃料成本价差、粤琼黔分行业月度用电拉动与广东月度火电电量平衡校核</small></h2>' +
+      '<div class="feature-grid feature-grid-3">'+classic.map(toolCard).join('')+'</div>';
   }
 
   const views = {
@@ -633,21 +656,24 @@
     },
     tools(focus) {
       const t = tools.find(x => x.id === focus);
-      if (!t) return {kicker:'定量工具', title:'定量分析与回测研究工具工作台',
-        lead:'全部八个定量工具均在浏览器端直接调用平台实测统计序列、Open-Meteo 十年期逐月度日数、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表及 36 项权威技术经济基准参数即时运算。核心工作台全面附带样本外滚动回测误差检验及浏览器内存零留存本地文件读取保护。',
-        facts:[['核心回测模型','4','套'],['专题快捷测算','4','套'],['覆盖范围','10省·18电网']], run:toolIndex};
+      if (!t) return {kicker:'定量工具', title:'双尺度预测与定量回测研究工具工作台',
+        lead:'全部九套定量工具均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年，WMO 30年常年值）ERA5 度日数与极值分布（GEV/POT）、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表、19 套国内五年规划台账及 36 项权威技术经济参数即时运算，全面执行样本外滚动回测如实披露与浏览器内存零留存保护。',
+        facts:[['核心预测与回测台','6','套'],['专题快捷测算','3','套'],['气象基线','36年·14站']], run:toolIndex};
       return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
           if (t.id === 'weather-norm') { window.LabStep2Tools.weatherNorm(m); return; }
           if (t.id === 'lmdi-econ') { window.LabStep2Tools.lmdiEcon(m); return; }
           if (t.id === 'load-balance') { window.LabStep2Tools.loadBalance(m); return; }
           if (t.id === 'params') { window.LabStep2Tools.params(m); return; }
+          if (t.id === 'midlong-forecast') { window.LabBatch6Forecast.renderMidLongForecast(m); return; }
           if (t.id === 'fuel') { window.LabHotspot.tool(m, 'hormuz-2026'); return; }
           const demo = {econ:['行业贡献分解的方法演示（合成数据）','用一组合成数据说明贡献分解的计算步骤，可以自行调整各部门占比和增速。'],
             forecast:['高温与春节错期的方法演示（合成数据）','用合成样本演示高温增量和春节错期月间转移的计算，以及滚动回测的做法。'],
             security:['逐时保供校核的方法演示（合成数据）','平台暂无公开的逐时负荷与机组出力数据。以下用合成的典型日曲线演示逐时平衡、工程延期和移峰的测算步骤。']}[t.id];
           m.innerHTML = '<div id="tool-main"></div><details class="tool-demo"><summary>'+demo[0]+'</summary><p>'+demo[1]+'</p><div id="tool-demo"></div>'+(t.id==='security'?solarCase:'')+'</details>';
-          window.LabRealTools[t.id==='security'?'balance':t.id](m.querySelector('#tool-main'));
+          if (t.id === 'forecast') { window.LabBatch6Forecast.renderShortTermForecast(m.querySelector('#tool-main')); }
+          else if (t.id === 'security') { window.LabBatch6Forecast.renderPeakSecurityCheck(m.querySelector('#tool-main')); }
+          else { window.LabRealTools[t.id](m.querySelector('#tool-main')); }
           const box = m.querySelector('.tool-demo'), host = m.querySelector('#tool-demo');
           box.addEventListener('toggle', () => {
             if (!box.open || host.childElementCount) return;

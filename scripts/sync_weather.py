@@ -5,10 +5,17 @@ Implements the three-segment seamless series without API keys:
 2. Recent assimilated observation segment (T-5 .. T-1): Open-Meteo Forecast API (past_days=8).
 3. 14-day operational forecast segment (T .. T+13): Open-Meteo Forecast API (forecast_days=14).
 
+Batch 6 upgrade:
+- Preserves any pre-start_year (e.g., 1991–2016) historical records in both local `archive-cache/` and committed
+  `data/weather/monthly-degree-days.csv` so daily lightweight incremental runs (`--start-year 2017`) never truncate
+  the 35+ year (1991–present) series.
+- Computes monthly temperature and precipitation anomalies against the WMO standard 30-year baseline (`1991–2020`)
+  whenever 1991–2020 monthly history is available (falling back to 2018–2025 only if pre-2017 data is absent).
+
 Outputs:
-- data/weather/latest.json: Station metadata, 2017-present monthly CDD/HDD/temp/precipitation anomalies,
-  recent 45-day daily observations + 14-day ahead forecast with explicit tier tags.
-- data/weather/monthly-degree-days.csv: UTF-8-BOM researcher-ready monthly table across all 14 stations.
+- data/weather/latest.json: Station metadata, 2017-present monthly CDD/HDD/temp/precipitation anomalies (referenced
+  to 1991–2020 normals), recent 45-day daily observations + 14-day ahead forecast with explicit tier tags.
+- data/weather/monthly-degree-days.csv: UTF-8-BOM researcher-ready monthly table across all 14 stations (1991-present).
 """
 from __future__ import annotations
 
@@ -27,6 +34,7 @@ UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/craw
 ROOT = Path(__file__).resolve().parents[1]
 WEATHER_DIR = ROOT / "data" / "weather"
 CACHE_DIR = WEATHER_DIR / "archive-cache"
+CSV_PATH = WEATHER_DIR / "monthly-degree-days.csv"
 
 DAILY_VARS = ",".join([
     "temperature_2m_mean",
@@ -111,10 +119,10 @@ def parse_daily_block(payload: dict) -> dict[str, dict]:
     return out
 
 
-def fetch_archive_span(st: dict, span_start: str, span_end: str) -> dict[str, dict]:
+def fetch_archive_span(st: dict, span_start: str, span_end: str, sleep_sec: float = 0.8) -> dict[str, dict]:
     if span_start > span_end:
         return {}
-    time.sleep(0.8)
+    time.sleep(sleep_sec)
     params = urllib.parse.urlencode({
         "latitude": st["lat"],
         "longitude": st["lon"],
@@ -128,6 +136,36 @@ def fetch_archive_span(st: dict, span_start: str, span_end: str) -> dict[str, di
     for vals in parsed.values():
         vals["tier"] = "era5_final"
     return parsed
+
+
+def load_existing_monthly_csv() -> dict[str, dict[str, dict]]:
+    """Read previously committed monthly-degree-days.csv so incremental runs never drop pre-2017 backfilled history."""
+    by_station: dict[str, dict[str, dict]] = defaultdict(dict)
+    if not CSV_PATH.is_file():
+        return by_station
+    try:
+        rows = list(csv.DictReader(CSV_PATH.read_text(encoding="utf-8-sig").splitlines()))
+    except Exception:
+        return by_station
+    for r in rows:
+        sid = (r.get("station_id") or "").strip()
+        ym = (r.get("year_month") or "").strip()
+        if not sid or not ym:
+            continue
+        sol_raw = (r.get("solar_mj_m2_avg") or "").strip()
+        by_station[sid][ym] = {
+            "ym": ym,
+            "days": int(float(r.get("observed_days") or 30)),
+            "tMean": round(float(r.get("t_mean_c") or 0.0), 2),
+            "tMax": round(float(r.get("t_max_c") or 0.0), 2),
+            "tMin": round(float(r.get("t_min_c") or 0.0), 2),
+            "cdd24": round(float(r.get("cdd24") or 0.0), 1),
+            "cdd26": round(float(r.get("cdd26") or 0.0), 1),
+            "hdd18": round(float(r.get("hdd18") or 0.0), 1),
+            "precipMm": round(float(r.get("precip_mm") or 0.0), 1),
+            "solarMjAvg": round(float(sol_raw), 2) if sol_raw != "" else None,
+        }
+    return by_station
 
 
 def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict[str, dict], date]:
@@ -155,7 +193,8 @@ def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict
     else:
         cached_days.update(fetch_archive_span(st, start_date_str, era5_cutoff.isoformat()))
 
-    final_only = {k: v for k, v in sorted(cached_days.items()) if start_date_str <= k <= era5_cutoff.isoformat()}
+    # CRITICAL: Preserve any pre-start_year (e.g. 1991-2016) backfilled records already present in archive-cache!
+    final_only = {k: v for k, v in sorted(cached_days.items()) if k <= era5_cutoff.isoformat()}
     cache_file.write_text(json.dumps(final_only, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     time.sleep(0.25)
@@ -186,28 +225,31 @@ def fetch_station(st: dict, start_year: int, cst_today: date) -> tuple[str, dict
     return st["id"], dict(sorted(merged.items())), inferred_today
 
 
-def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) -> tuple[dict, list[list]]:
+def build_station_analytics(
+    st: dict,
+    days: dict[str, dict],
+    ref_today: date,
+    prior_monthly: dict[str, dict] | None = None,
+    latest_json_min_ym: str = "2017-01",
+) -> tuple[dict, list[list], str]:
     by_ym: dict[str, list[tuple[str, dict]]] = defaultdict(list)
     for d_key, rec in days.items():
         if rec["tier"] == "forecast_14d":
             continue
         by_ym[d_key[:7]].append((d_key, rec))
 
-    clim_temp: dict[str, list[float]] = defaultdict(list)
-    clim_prec: dict[str, list[float]] = defaultdict(list)
-    for ym, entries in by_ym.items():
-        yr = int(ym[:4])
-        mm = ym[5:7]
-        if 2018 <= yr <= 2025 and len(entries) >= 25:
-            clim_temp[mm].append(sum(x[1]["tMean"] for x in entries) / len(entries))
-            clim_prec[mm].append(sum(x[1]["precipMm"] for x in entries))
+    # Build raw monthly aggregates from daily data first
+    raw_monthly: dict[str, dict] = {}
+    if prior_monthly:
+        for ym, pm in prior_monthly.items():
+            raw_monthly[ym] = dict(pm)
 
-    monthly_rows = []
-    csv_rows = []
     for ym in sorted(by_ym.keys()):
         entries = by_ym[ym]
-        mm = ym[5:7]
         n_days = len(entries)
+        # Do not let a partial edge month from incremental cache overwrite a full 28-31 day committed historical month
+        if ym in raw_monthly and ym < latest_json_min_ym and n_days < 25 and raw_monthly[ym]["days"] >= 28:
+            continue
         t_avg = round(sum(x[1]["tMean"] for x in entries) / n_days, 2)
         t_max = round(max(x[1]["tMax"] for x in entries), 2)
         t_min = round(min(x[1]["tMin"] for x in entries), 2)
@@ -217,6 +259,55 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
         precip = round(sum(x[1]["precipMm"] for x in entries), 1)
         sol_vals = [x[1]["solarMj"] for x in entries if x[1]["solarMj"] is not None]
         solar_avg = round(sum(sol_vals) / len(sol_vals), 2) if sol_vals else None
+        raw_monthly[ym] = {
+            "ym": ym,
+            "days": n_days,
+            "tMean": t_avg,
+            "tMax": t_max,
+            "tMin": t_min,
+            "cdd24": cdd24,
+            "cdd26": cdd26,
+            "hdd18": hdd18,
+            "precipMm": precip,
+            "solarMjAvg": solar_avg,
+        }
+
+    # Prefer WMO standard 30-year baseline (1991-2020) when >= 20 years per month are available
+    wmo_temp: dict[str, list[float]] = defaultdict(list)
+    wmo_prec: dict[str, list[float]] = defaultdict(list)
+    recent_temp: dict[str, list[float]] = defaultdict(list)
+    recent_prec: dict[str, list[float]] = defaultdict(list)
+    for ym, rec in raw_monthly.items():
+        if rec["days"] < 25:
+            continue
+        yr = int(ym[:4])
+        mm = ym[5:7]
+        if 1991 <= yr <= 2020:
+            wmo_temp[mm].append(rec["tMean"])
+            wmo_prec[mm].append(rec["precipMm"])
+        if 2018 <= yr <= 2025:
+            recent_temp[mm].append(rec["tMean"])
+            recent_prec[mm].append(rec["precipMm"])
+
+    use_wmo_30y = all(len(wmo_temp.get(f"{m:02d}", [])) >= 20 for m in range(1, 13))
+    clim_temp = wmo_temp if use_wmo_30y else recent_temp
+    clim_prec = wmo_prec if use_wmo_30y else recent_prec
+    clim_label = "1991-2020 WMO 30-year ERA5 standard" if use_wmo_30y else "2018-2025 recent baseline"
+
+    monthly_rows = []
+    csv_rows = []
+    for ym in sorted(raw_monthly.keys()):
+        rec = raw_monthly[ym]
+        mm = ym[5:7]
+        n_days = rec["days"]
+        t_avg = rec["tMean"]
+        t_max = rec["tMax"]
+        t_min = rec["tMin"]
+        cdd24 = rec["cdd24"]
+        cdd26 = rec["cdd26"]
+        hdd18 = rec["hdd18"]
+        precip = rec["precipMm"]
+        solar_avg = rec["solarMjAvg"]
 
         base_t = sum(clim_temp[mm]) / len(clim_temp[mm]) if clim_temp[mm] else t_avg
         base_p = sum(clim_prec[mm]) / len(clim_prec[mm]) if clim_prec[mm] else precip
@@ -225,7 +316,7 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
         scaled_p = precip * (days_in_ref / n_days) if n_days < 25 else precip
         p_anom_pct = round(((scaled_p - base_p) / base_p) * 100.0, 1) if base_p > 5.0 else 0.0
 
-        monthly_rows.append({
+        row_obj = {
             "ym": ym,
             "days": n_days,
             "tMean": t_avg,
@@ -239,7 +330,9 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
             "precipAnomPct": p_anom_pct,
             "solarMjAvg": solar_avg,
             "partial": n_days < 27,
-        })
+        }
+        if ym >= latest_json_min_ym:
+            monthly_rows.append(row_obj)
         csv_rows.append([
             st["id"], st["name"], st["province"], st["group"], ym, n_days,
             t_avg, t_anom, t_max, t_min, cdd24, cdd26, hdd18, precip, p_anom_pct, solar_avg if solar_avg is not None else "",
@@ -279,6 +372,8 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
     latest_obs = next((x for x in reversed(recent_daily) if x["tier"] != "forecast_14d"), None)
     station_obj = {
         **st,
+        "climatologyBaseline": clim_label,
+        "historicalStartYm": min(raw_monthly.keys()) if raw_monthly else latest_json_min_ym,
         "latestObsDate": latest_obs["d"] if latest_obs else "",
         "latestObsTemp": latest_obs["tMean"] if latest_obs else None,
         "forecast14dSummary": {
@@ -295,7 +390,51 @@ def build_station_analytics(st: dict, days: dict[str, dict], ref_today: date) ->
         "monthly": monthly_rows,
         "dailyWindow": recent_daily,
     }
-    return station_obj, csv_rows
+    return station_obj, csv_rows, clim_label
+
+
+def write_weather_outputs(
+    stations_out: list[dict],
+    all_csv_rows: list[list],
+    cst_now: datetime,
+    ref_today: date,
+    clim_label: str,
+) -> None:
+    min_csv_ym = min((r[4] for r in all_csv_rows), default="1991-01")
+    payload = {
+        "schemaVersion": 2,
+        "updatedAt": cst_now.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+        "referenceDate": ref_today.isoformat(),
+        "source": "Open-Meteo Historical Weather API (ECMWF ERA5 / ERA5-Land) + Open-Meteo 14-Day Forecast API",
+        "sourceUrl": "https://open-meteo.com/en/docs/historical-weather-api",
+        "license": "CC-BY 4.0",
+        "climatologyBaseline": clim_label,
+        "monthlyCsvSpan": f"{min_csv_ym}..{max((r[4] for r in all_csv_rows), default='')}",
+        "monthlyCsvRowCount": len(all_csv_rows),
+        "degreeDayThresholds": {
+            "cdd24": "sum(max(0, T_mean - 24.0)) — 南方及全国舒适度制冷启动基准",
+            "cdd26": "sum(max(0, T_mean - 26.0)) — 公共建筑空调控温与尖峰制冷基准",
+            "hdd18": "sum(max(0, 18.0 - T_mean)) — 冬季采暖度日标准基准",
+        },
+        "tiers": {
+            "era5_final": "ERA5-Land / ERA5 历史定版再分析实测（T-6日及以前）",
+            "recent_obs": "近5日同化实况监测（T-5至T-1日）",
+            "forecast_14d": "未来14日数值气象预报（T至T+13日，不计入历史月度实绩）",
+        },
+        "stations": stations_out,
+    }
+
+    out_json = WEATHER_DIR / "latest.json"
+    out_json.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "station_id", "station_name", "province", "group", "year_month", "observed_days",
+            "t_mean_c", "t_anom_c", "t_max_c", "t_min_c", "cdd24", "cdd26", "hdd18",
+            "precip_mm", "precip_anom_pct", "solar_mj_m2_avg",
+        ])
+        writer.writerows(all_csv_rows)
 
 
 def main() -> int:
@@ -307,58 +446,38 @@ def main() -> int:
     cst_today = cst_now.date()
     WEATHER_DIR.mkdir(parents=True, exist_ok=True)
 
+    prior_csv_by_station = load_existing_monthly_csv()
+
     results_by_id: dict[str, dict[str, dict]] = {}
-    inferred_todays: list[date] = []
-    for st in STATIONS:
+    inferred_dates: list[date] = []
+    for idx, st in enumerate(STATIONS, 1):
+        print(f"[{idx}/{len(STATIONS)}] Syncing {st['name']} ({st['id']})...", flush=True)
         sid, merged_days, inf_today = fetch_station(st, args.start_year, cst_today)
         results_by_id[sid] = merged_days
-        inferred_todays.append(inf_today)
+        inferred_dates.append(inf_today)
 
-    ref_today = sorted(inferred_todays)[len(inferred_todays) // 2] if inferred_todays else cst_today
+    ref_today = min(inferred_dates) if inferred_dates else cst_today
     stations_out = []
-    all_csv_rows = []
+    all_csv_rows: list[list] = []
+    clim_labels: set[str] = set()
     for st in STATIONS:
-        st_obj, c_rows = build_station_analytics(st, results_by_id[st["id"]], ref_today)
+        st_obj, rows, c_lbl = build_station_analytics(
+            st,
+            results_by_id[st["id"]],
+            ref_today,
+            prior_monthly=prior_csv_by_station.get(st["id"]),
+        )
         stations_out.append(st_obj)
-        all_csv_rows.extend(c_rows)
+        all_csv_rows.extend(rows)
+        clim_labels.add(c_lbl)
 
-    # Keep latest.json compact: trim station monthly inside latest.json to 2020+ while monthly-degree-days.csv holds full 2017+
-    for st_obj in stations_out:
-        st_obj["monthly"] = [m for m in st_obj["monthly"] if m["ym"] >= "2020-01"]
+    active_clim = "1991-2020 WMO 30-year ERA5 standard" if "1991-2020 WMO 30-year ERA5 standard" in clim_labels else next(iter(clim_labels), "2018-2025 recent baseline")
+    write_weather_outputs(stations_out, all_csv_rows, cst_now, ref_today, active_clim)
 
-    payload = {
-        "schemaVersion": 1,
-        "updatedAt": cst_now.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-        "referenceToday": ref_today.isoformat(),
-        "source": "Open-Meteo ERA5 Historical Archive API + Forecast Assimilation API",
-        "methodology": {
-            "tiers": {
-                "era5_final": "T-6日及以前：ERA5再分析历史定版实况（用于历史电量气象还原与同口径同比）",
-                "recent_obs": "T-5日至昨日：数值天气预报零时次同化实况（无缝填补ERA5滞后空窗期，5日后自动覆盖为定版）",
-                "forecast_14d": "今日至未来14天：逐日气象预报值（仅用于迎峰度夏/度冬保供压力预判，不计入历史统计实绩）",
-            },
-            "degreeDays": "日均温 T_mean 采暖度日 HDD18 = max(0, 18 - T_mean)；降温度日提供 CDD24 = max(0, T_mean - 24) 与 CDD26 = max(0, T_mean - 26) 双基准；流域降水距平以 2018—2025 同月均值为常年基线。",
-        },
-        "stationCount": len(stations_out),
-        "stations": stations_out,
-    }
-
-    (WEATHER_DIR / "latest.json").write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
+    print(
+        f"Saved {WEATHER_DIR / 'latest.json'} ({len(stations_out)} stations, baseline={active_clim}) "
+        f"and {CSV_PATH} ({len(all_csv_rows)} station-months)."
     )
-
-    csv_path = WEATHER_DIR / "monthly-degree-days.csv"
-    with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow([
-            "station_id", "station_name", "province", "group", "year_month", "observed_days",
-            "t_mean_c", "t_anom_c", "t_max_c", "t_min_c", "cdd24", "cdd26", "hdd18",
-            "precip_mm", "precip_anom_pct", "solar_mj_m2_avg",
-        ])
-        writer.writerows(all_csv_rows)
-
-    print(f"Synced {len(stations_out)} weather & basin stations (2017–{ref_today} + 14d forecast). Monthly rows: {len(all_csv_rows)}")
     return 0
 
 

@@ -68,11 +68,11 @@ if __name__ == "__main__":
 
     weather_site = SITE / "data" / "weather"
     weather_site.mkdir(parents=True, exist_ok=True)
-    for fname in ("latest.json", "monthly-degree-days.csv"):
+    for fname in ("latest.json", "monthly-degree-days.csv", "era5-extremes-1991-2026.json"):
         src_f = ROOT / "data" / "weather" / fname
         if src_f.is_file():
             (weather_site / fname).write_bytes(src_f.read_bytes())
-    for subdir in ("literature", "ontology", "ingest", "trends", "chunks", "knowledge", "calendar", "sources", "planning", "views", "econ", "briefs", "short-term"):
+    for subdir in ("literature", "ontology", "ingest", "trends", "chunks", "knowledge", "calendar", "sources", "planning", "views", "econ", "briefs", "short-term", "forecast"):
         src_d = ROOT / "data" / subdir
         if src_d.is_dir():
             copytree(src_d, SITE / "data" / subdir, dirs_exist_ok=True)

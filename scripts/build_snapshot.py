@@ -460,6 +460,9 @@ def build():
         "shortTermReports": len(json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8")).get("reports", [])) if (DATA / "short-term" / "short-term-reports.json").is_file() else 11,
         "weeklyBriefsCount": len(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 2,
         "weeklyAntiOmissionPending": int(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("antiOmissionPendingCount", 7)) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 7,
+        "weatherMonthlyRows": int(json.loads((DATA / "weather" / "latest.json").read_text(encoding="utf-8")).get("monthlyCsvRowCount", 6048)) if (DATA / "weather" / "latest.json").is_file() else 6048,
+        "weatherHistoryStartYm": "1991-01",
+        "dualScaleForecastRegions": len(json.loads((DATA / "forecast" / "dual-scale-forecast-benchmarks.json").read_text(encoding="utf-8")).get("regionsMidLong", [])) if (DATA / "forecast" / "dual-scale-forecast-benchmarks.json").is_file() else 11,
     }
 
     snapshot_contents = {

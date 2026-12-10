@@ -367,7 +367,7 @@
   }
 
   async function renderWeatherNorm(mount) {
-    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载分省月度电量序列与 Open-Meteo 十年期逐月度日数底表…</p></div>';
+    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载分省月度电量序列与 Open-Meteo 1991—2026 年（35+年，WMO 1991—2020 标准 30 年常年值）逐月度日数底表…</p></div>';
     let edJson, ddByStation;
     try {
       [edJson, ddByStation] = await Promise.all([
@@ -1128,7 +1128,7 @@
       // while added renewables/storage contribute ELCC (Solar 6.5%, Wind 16% or 8% under heat-calm).
       const baseFirmCap = basePeak * 1.08;
       const hydroLossMW = state.extremeMode === 'dry_heat_compound' ? basePeak * 0.095 : 0;
-      const solarElccMW = state.addSolarMW * 0.065;
+      const solarElccMW = state.addSolarMW * 0.025;
       const windElccMW = state.addWindMW * (state.extremeMode === 'normal' ? 0.16 : 0.08);
       const totalFirmCap = baseFirmCap - hydroLossMW + solarElccMW + windElccMW;
       const eveningMarginMW = totalFirmCap - grossPeak;
@@ -1144,6 +1144,9 @@
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
+        '<div class="gov-guardrail-box" role="note" style="margin:0">' +
+          '<strong>【方法与专业边界声明】</strong> 本工具基于实测负荷曲线聚合分析与公开典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。' +
+        '</div>' +
         privacyBannerHtml(state.customCurve ? state.customCurve.label : '', 'data-clear-curve') +
         '<div class="s2-toolbar">' +
           '<label>基准电网逐时序列（' + fmt(nHours, 0) + ' 小时） <select data-grid>' +
@@ -1169,7 +1172,7 @@
             '<small><select data-evmode style="font-size:0.76rem"><option value="unmanaged"' + (state.evMode === 'unmanaged' ? ' selected' : '') + '>无序自然充电（19—21时晚峰高度叠加）</option><option value="managed"' + (state.evMode === 'managed' ? ' selected' : '') + '>分时电价引导有序充电（70%转移至零点后深谷）</option></select></small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>新增光伏并网装机</span><output>' + fmt(state.addSolarMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addSolarMW" min="0" max="40000" step="1000" value="' + state.addSolarMW + '">' +
-            '<small>压低午间净负荷，按高渗透边际 ELCC=6.5% 计晚峰有效容量</small></div>' +
+            '<small>压低午间净负荷，迎峰晚高峰光伏出力系数按 2.5%（0%—5% 经验控制区间）计有效容量</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>新增风电并网装机</span><output>' + fmt(state.addWindMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addWindMW" min="0" max="25000" step="500" value="' + state.addWindMW + '">' +
             '<small>常态按 ELCC=16% 计，高温静稳场景自动折减至 8%</small></div>' +

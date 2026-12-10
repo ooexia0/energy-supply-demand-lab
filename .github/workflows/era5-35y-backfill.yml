@@ -1,0 +1,52 @@
+name: One-time / Manual 35-Year ERA5 Weather Backfill (1991-Present)
+on:
+  workflow_dispatch:
+    inputs:
+      start_year:
+        description: 'Backfill start year (1991 for WMO 1991-2020 30-year standard climatology)'
+        type: number
+        default: 1991
+      force_refetch:
+        description: 'Ignore cached decade checkpoints and re-download all 10-year chunks'
+        type: boolean
+        default: false
+
+# Shares concurrency group with weather-hydrology-sync so manual backfill never collides with daily 15-min incremental sync
+concurrency:
+  group: weather-hydrology-sync
+  cancel-in-progress: false
+
+permissions: {}
+jobs:
+  backfill_35y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore Open-Meteo ERA5 decade archive cache
+        uses: actions/cache@v4
+        with:
+          path: data/weather/archive-cache
+          key: open-meteo-era5-35y-${{ inputs.start_year || 1991 }}-${{ github.run_id }}
+          restore-keys: |
+            open-meteo-era5-35y-${{ inputs.start_year || 1991 }}-
+            open-meteo-era5-
+      - name: Execute decade-chunked resumable ERA5 backfill (1991-2000, 2001-2010, 2011-2020, 2021-present)
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ inputs.force_refetch }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python3 scripts/backfill_era5_35y.py --start-year "${{ inputs.start_year || 1991 }}" $FORCE_FLAG
+      - name: Commit 35-year degree-days table and annual/POT extremes archive
+        run: |
+          python3 scripts/git_safe_commit_push.py \
+            --message "Backfill 1991-present 35+ year ERA5 degree-days, WMO 1991-2020 normals, and extreme series" \
+            --paths data/weather/latest.json data/weather/monthly-degree-days.csv data/weather/era5-extremes-1991-2026.json
