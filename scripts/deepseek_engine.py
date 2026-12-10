@@ -32,9 +32,9 @@ CONFIG_PATH = ROOT / "data" / "review" / "benchmarks" / "active-deepseek-config.
 
 DEFAULT_SCENARIO_CONFIG: dict[str, dict[str, Any]] = {
     "trends": {"model": "deepseek-flash", "rounds": 4, "reasoning_effort": "max"},
-    "policy_notes": {"model": "deepseek-flash", "rounds": 3, "reasoning_effort": "max"},
-    "daily_digest": {"model": "deepseek-flash", "rounds": 3, "reasoning_effort": "max"},
-    "views_collect": {"model": "deepseek-flash", "rounds": 3, "reasoning_effort": "max"},
+    "policy_notes": {"model": "deepseek-v4-pro", "rounds": 4, "reasoning_effort": "max"},
+    "daily_digest": {"model": "deepseek-flash", "rounds": 4, "reasoning_effort": "max"},
+    "views_collect": {"model": "deepseek-flash", "rounds": 4, "reasoning_effort": "max"},
 }
 
 BANNED_CLICHES: tuple[str, ...] = (

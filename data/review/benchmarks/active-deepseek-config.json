@@ -1,0 +1,31 @@
+{
+  "updatedAt": "2026-12-09",
+  "benchmarkRunUrl": "https://github.com/ooexia0/energy-supply-demand-lab/actions/runs/48437657386",
+  "selectionMethod": "45-pt deterministic domain audit + 55-pt dual-model anonymized blind cross-judge across R1..R5 at reasoning_effort=max",
+  "scenarios": {
+    "trends": {
+      "model": "deepseek-flash",
+      "rounds": 4,
+      "reasoning_effort": "max",
+      "verifiedScore100": 93.8
+    },
+    "policy_notes": {
+      "model": "deepseek-v4-pro",
+      "rounds": 4,
+      "reasoning_effort": "max",
+      "verifiedScore100": 87.15
+    },
+    "daily_digest": {
+      "model": "deepseek-flash",
+      "rounds": 4,
+      "reasoning_effort": "max",
+      "verifiedScore100": 91.06
+    },
+    "views_collect": {
+      "model": "deepseek-flash",
+      "rounds": 4,
+      "reasoning_effort": "max",
+      "verifiedScore100": 74.12
+    }
+  }
+}
