@@ -34,13 +34,7 @@ jobs:
         run: python3 scripts/validate_ingest.py
       - name: Commit updated literature metadata catalog
         run: |
-          git add -- data/literature/catalog.json data/review/literature/
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh academic literature metadata catalog and review hints"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/archive_old_drafts.py
+          python3 scripts/git_safe_commit_push.py \
+            --message "Refresh academic literature metadata catalog and review hints" \
+            --paths data/literature/catalog.json data/review/literature data/review/archive-manifest.json

@@ -14,7 +14,7 @@ on:
         options: [weekly, semimonthly, all, map, curves, demand, datacenter, world, hvac]
 
 concurrency:
-  group: observatory-production
+  group: public-datasets-sync
   cancel-in-progress: false
 
 permissions: {}
@@ -57,18 +57,12 @@ jobs:
           python3 scripts/validate_public_research.py
           python3 scripts/build_snapshot.py
           python3 scripts/validate_snapshot_split.py
-      - name: Commit updated public datasets
+      - name: Commit updated public datasets with conflict-free rebase & snapshot rebuild
         run: |
-          git add -- assets/public-data/ data/snapshot.js data/chunks/
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh scheduled public research datasets"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/git_safe_commit_push.py \
+            --rebuild-snapshot \
+            --message "Refresh scheduled public research datasets" \
+            --paths assets/public-data
       - name: Prepare public website
         run: |
           python3 scripts/package_site.py

@@ -31,13 +31,6 @@ jobs:
           python3 scripts/validate_ontology.py
       - name: Commit updated report and parameter catalogs
         run: |
-          git add -- data/literature/intl-reports.json data/literature/verified-parameters.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh international open report metadata and verified benchmark parameters"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/git_safe_commit_push.py \
+            --message "Refresh international open report metadata and verified benchmark parameters" \
+            --paths data/literature/intl-reports.json data/literature/verified-parameters.json

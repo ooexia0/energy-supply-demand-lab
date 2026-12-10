@@ -327,12 +327,13 @@ def enrich_card_to_monograph(card: dict) -> dict:
 
     total_chars = sum(len(v) for v in sec.values())
     card["sections"] = sec
-    card["reviewBadge"] = "多源统计锚点与权威报告结构化六维深度综论 | 2026Q4"
+    card["reviewBadge"] = "结构化模板草稿（未经模型合成，仅供异常待审参考） | 2026Q4"
     card["synthesisMeta"] = {
-        "engine": "platform-anchor-monograph-v2",
+        "engine": "quarantined-template-fallback",
         "model": "deterministic-anchor-monograph",
-        "reasoningEffort": "structured-6d",
+        "reasoningEffort": "none",
         "reasoningTokens": 0,
         "charCount": total_chars,
+        "quarantinedTemplateFallback": True,
     }
     return card

@@ -63,29 +63,36 @@
   }
 
   function buildArchMatrix(data) {
-    const dgTotal = data.digest?.stats?.totalItems || 220;
-    const dgDays = data.digest?.stats?.totalDays || 113;
-    const polTotal = data.policies?.stats?.total || (data.policies?.items || []).length || 118;
-    const polRev = data.policies?.stats?.reviewed || 116;
-    const vwTotal = data.views?.stats?.totalCount || (data.views?.views || []).length || 501;
+    const ms = data.metaStats || {};
+    const dgTotal = ms.digestItems ?? data.digest?.stats?.totalItems ?? (data.digest?.days || []).reduce((n, d) => n + (d.items?.length || 0), 0);
+    const dgDays = ms.digestDays ?? data.digest?.stats?.totalDays ?? (data.digest?.days || []).length;
+    const dgCov = ms.digestCoveragePct ?? '';
+    const econCount = ms.worldEconomies ?? 35;
+    const provCount = ms.chinaProvinces ?? 31;
+    const kgNodes = ms.kgNodes ?? 600;
+    const kgConnected = ms.kgConnectedNodes ?? 520;
+    const kgEdges = ms.kgEdges ?? 807;
+    const polTotal = data.policies?.stats?.total ?? (data.policies?.items || []).length;
+    const polRev = data.policies?.stats?.reviewed ?? polTotal;
+    const vwTotal = data.views?.stats?.totalCount ?? (data.views?.views || []).length;
 
     return '<div class="gov-arch-grid" role="navigation" aria-label="平台四大核心能力分层导航">' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">01 · 动态与事件监测</span>' +
-        '<h3>每日动态与热点研判</h3>' +
-        '<p>自动化采集核验 2026 全年 <strong>' + dgDays + '</strong> 日 <strong>' + dgTotal + '</strong> 条动态，深度追踪算力用电与地缘燃料传导。</p>' +
-        '<div class="gov-arch-links"><a href="#hotspot/daily">全年动态归档 ↗</a><a href="#hotspot/aidc-power-2026">算力与用电 ↗</a><a href="#hotspot/hormuz-2026">霍尔木兹冲击 ↗</a></div>' +
+        '<h3>精选动态与热点研判</h3>' +
+        '<p>自动化采集核验 2026 年 <strong>' + dgDays + '</strong> 日' + (dgCov ? '（日历覆盖 ' + dgCov + '%）' : '') + ' <strong>' + dgTotal + '</strong> 条精选动态，深度追踪算力用电与地缘燃料传导。</p>' +
+        '<div class="gov-arch-links"><a href="#hotspot/daily">2026 年精选动态归档 ↗</a><a href="#hotspot/aidc-power-2026">算力与用电 ↗</a><a href="#hotspot/hormuz-2026">霍尔木兹冲击 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">02 · 多维实测数据底座</span>' +
-        '<h3>全球35国与国内31省数据库</h3>' +
+        '<h3>全球' + econCount + '个经济体与国内' + provCount + '省数据库</h3>' +
         '<p>覆盖用电需求、一次能源与电气化率、气象水文度日数、18 电网与算力/冷暖曲线及 180 条 Wind 序列。</p>' +
-        '<div class="gov-arch-links"><a href="#demand/cn">全球与31省用电 ↗</a><a href="#world/elec">能源与电气化 ↗</a><a href="#supply">气象度日与保供 ↗</a><a href="#load">多维负荷曲线 ↗</a></div>' +
+        '<div class="gov-arch-links"><a href="#demand/cn">全球与' + provCount + '省用电 ↗</a><a href="#world/elec">能源与电气化 ↗</a><a href="#supply">气象度日与保供 ↗</a><a href="#load">多维负荷曲线 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
         '<span class="gov-arch-step">03 · 深度研判与知识体系</span>' +
         '<h3>7×7 六维专论 · 政策 · 观点 · 图谱</h3>' +
-        '<p>49 篇六维趋势专论（支持 DeepSeek Max 满血思考）、<strong>' + polRev + '/' + polTotal + '</strong> 份政策五维研判、<strong>' + vwTotal + '</strong> 条原始观点与 600 节点图谱。</p>' +
+        '<p>49 篇六维趋势专论（多轮思考合成）、<strong>' + polRev + '/' + polTotal + '</strong> 份政策五维研判、<strong>' + vwTotal + '</strong> 条原始观点与 ' + kgNodes + ' 词条图谱（' + kgConnected + ' 已连边 / ' + kgEdges + ' 条边）。</p>' +
         '<div class="gov-arch-links"><a href="#trends">7×7现状与趋势专论 ↗</a><a href="#policy">国家政策库 ↗</a><a href="#views">原始观点库 ↗</a><a href="#graph">领域知识图谱 ↗</a></div>' +
       '</div>' +
       '<div class="gov-arch-card">' +
@@ -97,10 +104,10 @@
     '</div>' +
     '<div class="gov-pipeline-strip" aria-label="自动化数据与研判流水线运行状态">' +
       '<span class="gov-pipe-tag"><i></i>分层错峰自动化流水线（DeepSeek 谷段调用）</span>' +
-      '<span>热点总览与每日动态：<strong>每日 05:30 谷段更新（' + dgTotal + ' 条）</strong></span>' +
-      '<span>观点·政策五维·7×7专论：<strong>每周日凌晨谷段统一更新</strong></span>' +
+      '<span>热点总览与精选动态：<strong>每日 05:30 谷段更新（' + dgTotal + ' 条 · 覆盖 ' + dgDays + ' 天）</strong></span>' +
+      '<span>观点·政策五维 / 7×7专论：<strong>周六 02:00-02:35 / 周日 02:00 谷段错峰更新</strong></span>' +
       '<span>气象度日数·公开源抓取：<strong>每日 06:40 及原频率同步</strong></span>' +
-      '<span>DeepSeek 思考引擎：<strong>Flash / V4-Pro (effort=max · 4轮自审)</strong></span>' +
+      '<span>DeepSeek 思考引擎：<strong>多轮迭代打磨 + 提前停轮节流</strong></span>' +
     '</div>';
   }
 
@@ -119,8 +126,8 @@
     if (!flat.length) return '';
     return '<section class="gov-home-digest" aria-label="最新每日动态要闻">' +
       '<div class="section-head">' +
-        '<div><h2>每日动态要闻</h2><p>每日 05:30（DeepSeek 谷段）从国家部委、统计公报、行业两报与国际权威机构自动采集提炼，经原文核验后自动入库，支持按月份回溯 2026 全年动态。</p></div>' +
-        '<a class="textlink" href="#hotspot/daily">浏览全年 ' + totalDays + ' 日 / ' + totalItems + ' 条归档 ↗</a>' +
+        '<div><h2>近期精选动态要闻</h2><p>每日 05:30（DeepSeek 谷段）从国家部委、统计公报、行业两报与国际权威机构自动采集提炼，经一手原发出处核验并拦截二次转载门户后入库（每周抽查留痕）；现已收录 2026 年精选动态 ' + totalItems + ' 条（覆盖 ' + totalDays + ' 天）。</p></div>' +
+        '<a class="textlink" href="#hotspot/daily">浏览 2026 年精选动态归档（' + totalDays + ' 日 / ' + totalItems + ' 条）↗</a>' +
       '</div>' +
       '<div class="gov-digest-cards">' +
         flat.map(item => {
@@ -191,10 +198,15 @@
     if(data.digest?.days?.[0]?.date) dates.push(data.digest.days[0].date);
     dates.sort();
     const polTotal = data.policies?.stats?.total ?? (data.policies?.items||[]).length;
+    const ms = data.metaStats || {};
+    const econCount = ms.worldEconomies ?? 35;
+    const provCount = ms.chinaProvinces ?? 31;
+    const kgNodes = ms.kgNodes ?? 600;
+    const kgEdges = ms.kgEdges ?? 807;
     const coreTools=tools.filter(t=>t.tier==='step2');
     const homeTools=coreTools.length?coreTools:tools.slice(0,4);
 
-    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据与定量实证研究</div><h1>能源电力供需<em>研究平台</em></h1><p>系统贯通全球 35 个主要经济体与国内 31 省区能源电力实测数据库、每日动态自动化监测、7×7 分领域现状趋势六维专论、国家政策五维研判、各方原始观点与样本外滚动回测模型工具。</p></div><div class="db-asof"><span>最新同步截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions" target="_blank" rel="noopener noreferrer">GitHub Actions 分层错峰巡检与发布 ↗</a></div></header>'+
+    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据与定量实证研究</div><h1>能源电力供需<em>研究平台</em></h1><p>系统贯通全球 '+econCount+' 个主要经济体与国内 '+provCount+' 省区能源电力实测数据库、每日动态自动化监测、7×7 分领域现状趋势六维专论、国家政策五维研判、各方原始观点与样本外滚动回测模型工具。</p></div><div class="db-asof"><span>最新同步截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions" target="_blank" rel="noopener noreferrer">GitHub Actions 分层错峰巡检与发布 ↗</a></div></header>'+
       buildArchMatrix(data)+
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
       '<div class="db-wrap db-paper">'+
@@ -204,7 +216,7 @@
       (window.LabViews?.homeSection ? window.LabViews.homeSection(data.views) : '')+
       '<section class="db-briefs"><div class="section-head"><div><h2>国家能源电力政策更新</h2><p>最新国家能源电力政策五维研判：涵盖适用对象、关键新表述、宏观与细面机制拆解、供需影响及部委官方权威解读。</p></div><a class="textlink" href="#policy">全部 '+polTotal+' 份政策 ↗</a></div><div class="db-policy-grid">'+(policyHighlights(data.policies)||'<p>政策条目待同步。</p>')+'</div></section>'+
       '<section class="db-models"><div class="section-head"><div><h2>定量分析与回测研究工具</h2><p>核心定量模型直接调用站内实测序列、十年期度日数与 36 项权威技术经济基准计算，自带样本外回测误差与本地内存零留存保护。</p></div><a class="textlink" href="#tools">全部 '+tools.length+' 个工具 ↗</a></div><div class="feature-grid feature-grid-4">'+homeTools.map(toolCard).join('')+'</div></section>'+
-      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">全站数据与图谱统一入口</div><h3>全球 35 国、国内 31 省发用电、多维负荷曲线与 600 节点知识图谱</h3><p>一站检索全球与分省用电平衡、终端电气化率、62 组煤油气量价、18 个国际电网与算力/冷暖曲线、180 项 Wind 序列及确定性传导知识图谱。</p><div class="db-pick-links"><a href="#data">打开全站数据目录与统一检索 →</a><a href="#graph">进入领域知识图谱 →</a></div></section></div></div>';
+      '<div class="db-row db-row-end">'+researchPick()+'<section class="db-datahint"><div class="db-pick-kicker">全站数据与图谱统一入口</div><h3>全球 '+econCount+' 个经济体、国内 '+provCount+' 省发用电、多维负荷曲线与 '+kgNodes+' 词条（'+kgEdges+' 条边）知识图谱</h3><p>一站检索全球与分省用电平衡、终端电气化率、62 组煤油气量价、18 个国际电网与算力/冷暖曲线、180 项 Wind 序列及确定性传导知识图谱。</p><div class="db-pick-links"><a href="#data">打开全站数据目录与统一检索 →</a><a href="#graph">进入领域知识图谱 →</a></div></section></div></div>';
 
     market(main.querySelector('#home-market'),series);
     window.LabMap.render(main.querySelector('#home-map'),focus);

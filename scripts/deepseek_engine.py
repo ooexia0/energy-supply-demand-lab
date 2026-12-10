@@ -410,48 +410,87 @@ def audit_briefing_text(
         fidelity_ratio = quote_ratio
     else:
         fidelity_ratio = anchor_ratio
-    anchor_quote_score = round(15.0 * fidelity_ratio, 2)
 
-    # 4. Authentic terminology score (moderate, natural target — no stuffing incentive!)
+    # Calibrated 15-pt Fidelity & Quantitative Attribution Rubric (A-4: expert-benchmark calibration):
+    # - 11.5 pts for verbatim anchor/quote accuracy;
+    # - 3.5 pts for cross-section quantitative grounding & restraint on unquantified hedging ("大幅/显著/诸多/大量" without nearby figures)
+    quant_blocks = sum(1 for b in non_empty_blocks if re.search(r"\d+(?:\.\d+)?\s*(?:%|亿|万|GW|TWh|MW|元|吨|千瓦|百分点|倍)", b))
+    quant_block_ratio = quant_blocks / max(1, len(non_empty_blocks))
+    unquant_hedges = 0
+    for sent in re.split(r"[。！？]", joined):
+        if re.search(r"(大幅|显著|明显|诸多|大量|急剧)", sent) and not re.search(r"\d", sent):
+            unquant_hedges += 1
+    quant_precision_pts = max(0.0, 2.2 * quant_block_ratio + 1.3 * max(0.0, 1.0 - unquant_hedges / 5.0))
+    anchor_quote_score = round(min(15.0, 11.5 * fidelity_ratio + quant_precision_pts), 2)
+
+    # 4. Calibrated 12-pt Authentic Terminology & Multi-Facet Coverage (no trivial 18-term ceiling!)
+    facet_groups = (
+        ("全社会用电量", "最大用电负荷", "统调最高负荷", "用电结构", "新旧动能", "峰谷差", "负荷率", "同时率"),
+        ("发电装机", "非化石能源", "主力电源", "兜底保供", "灵活调节", "有效装机容量", "可靠出力", "新能源消纳"),
+        ("西电东送", "跨省跨区", "余缺互济", "分时段平衡", "极端天气", "源网荷储协同", "终端电气化"),
+        ("全国统一电力市场", "中长期交易", "电力现货市场", "分时价格信号", "容量电价", "绿证", "虚拟电厂"),
+    )
+    facets_covered = sum(1 for grp in facet_groups if any(w in joined for w in grp))
     if min_total_chars >= 1200:
-        term_target_ratio = min(1.0, (0.7 * min(1.0, unique_terms / 18.0) + 0.3 * min(1.0, term_density_per_1k / 8.5)))
+        term_target_ratio = (
+            0.55 * min(1.0, unique_terms / 28.0)
+            + 0.25 * min(1.0, term_density_per_1k / 12.5)
+            + 0.20 * (facets_covered / 4.0)
+        )
     else:
-        term_target_ratio = min(1.0, (0.6 * min(1.0, unique_terms / 7.0) + 0.4 * min(1.0, term_density_per_1k / 10.0)))
-    terminology_score = round(12.0 * term_target_ratio, 2)
+        term_target_ratio = (
+            0.60 * min(1.0, unique_terms / 11.0)
+            + 0.25 * min(1.0, term_density_per_1k / 14.0)
+            + 0.15 * min(1.0, facets_covered / 3.0)
+        )
+    terminology_score = round(12.0 * min(1.0, term_target_ratio), 2)
 
-    # 5. Discipline & Idiomatic Naturalness score (10 pts): penalizes clichés, AI coinages, and lead acronyms!
+    # 5. Calibrated 10-pt Editorial Conciseness & Sentence/Section Balance
     boundary_violations = re.findall(r"变电站选址|继电保护整定|电磁暂态仿真", joined)
     length_ok = min_total_chars <= total_chars <= max_total_chars
+    overlong_clauses = sum(1 for s in re.split(r"[。；！？\n]", joined) if len(s.strip()) > 95)
+    sec_spread_penalty = 0.0
+    if len(non_empty_blocks) >= 4:
+        lens = [len(b) for b in non_empty_blocks]
+        mean_l = sum(lens) / len(lens)
+        max_dev = max(abs(x - mean_l) / max(1.0, mean_l) for x in lens)
+        if max_dev > 0.22:
+            sec_spread_penalty = min(1.6, (max_dev - 0.22) * 3.2)
     disc = 10.0
     disc -= min(6.0, 2.0 * len(cliches_found))
     disc -= min(7.5, 2.5 * len(coinages_found))
     disc -= min(4.0, 1.5 * len(lead_bare_acronyms))
     disc -= 3.0 * len(boundary_violations)
+    disc -= min(1.8, 0.45 * overlong_clauses)
+    disc -= sec_spread_penalty
     if not length_ok:
         disc -= 2.0
     discipline_score = round(max(0.0, disc), 2)
 
-    # 6. High-level institutional framing & paragraph flow score (8 pts)
+    # 6. Calibrated 8-pt Institutional Framing, Causal Depth & Anti-Repetition
     weak_openers = 0
     idiomatic_openers = 0
     for b in non_empty_blocks:
         first_sent = b.split("。")[0].strip()
-        if re.match(r"^(近年来，随着|随着我国|众所周知|目前来看，随着)", first_sent):
+        if re.match(r"^(近年来，随着|随着我国|众所周知|目前来看，随着|在全球能源)", first_sent):
             weak_openers += 1
-        if len(first_sent) >= 18 and re.search(
+        if 18 <= len(first_sent) <= 68 and re.search(
             r"(保持|呈现|总体|转向|成为|优化|加快|提升|凸显|偏紧|转换|统筹|协同|迈向|放缓|领跑|突破|步入|面临)",
             first_sent,
         ):
             idiomatic_openers += 1
     opener_ratio = idiomatic_openers / max(1, len(non_empty_blocks))
-    structured_flow = len(re.findall(r"(一是|二是|三是|一方面|另一方面|但|同时|从.+看|分.+看)", joined))
-    grams = [joined[i:i + 6] for i in range(0, max(0, len(joined) - 6), 3) if not re.search(r"\s", joined[i:i + 6])]
+    enumerated_measures = len(re.findall(r"(一是|二是|三是|四是)", joined))
+    causal_markers = len(re.findall(r"(受.+影响|得益于|源于|制约|带动|拉动|传导|衔接)", joined))
+    grams = [joined[i:i + 6] for i in range(0, max(0, len(joined) - 6), 2) if not re.search(r"\s", joined[i:i + 6])]
     uniq_gram_ratio = len(set(grams)) / max(1, len(grams))
+    non_rep_factor = max(0.0, min(1.0, (uniq_gram_ratio - 0.86) / 0.12))
     struct_raw = (
-        4.2 * min(1.0, opener_ratio / 0.85)
+        3.2 * min(1.0, opener_ratio / 0.95)
         - 1.2 * weak_openers
-        + 2.3 * min(1.0, structured_flow / max(2.0, len(non_empty_blocks) * 0.8))
-        + 1.5 * min(1.0, uniq_gram_ratio / 0.92)
+        + 1.8 * min(1.0, enumerated_measures / 3.0)
+        + 1.4 * min(1.0, causal_markers / max(4.0, len(non_empty_blocks) * 1.3))
+        + 1.6 * non_rep_factor
     )
     structure_score = round(max(0.0, min(8.0, struct_raw)), 2)
 
@@ -472,6 +511,10 @@ def audit_briefing_text(
         )
     if cliches_found:
         diagnostics.append(f"出现了空泛套话词汇：{cliches_found}，请删去并改为平实专业的行业表述")
+    if unquant_hedges >= 2:
+        diagnostics.append(f"存在 {unquant_hedges} 处未配具体数据支撑的程度虚词（如『大幅/显著/明显/大量』），请补充底表定量数据或改用审慎平实表述")
+    if overlong_clauses >= 2:
+        diagnostics.append(f"存在 {overlong_clauses} 处超过95字的超长句，请按行业专报习惯适当断句分号切分，增强可读性")
     if total_chars < min_total_chars:
         diagnostics.append(f"总篇幅偏短（当前 {total_chars} 字，要求不少于 {min_total_chars} 字）")
     elif total_chars > max_total_chars:
@@ -640,6 +683,23 @@ def run_iterative_briefing_loop(
             "critique": critique_obj if isinstance(critique_obj, dict) else {},
         })
 
+        # Early-stopping rule (A-4): once hardPass & idiomatic check pass, stop early if 2 consecutive refinement rounds yield <= 0.15 pt gain
+        if (
+            r >= 3
+            and r < total_rounds
+            and audit["hardPass"]
+            and not audit["coinagesFound"]
+            and not audit["leadBareAcronyms"]
+        ):
+            g_prev = round_records[-2]["deterministicScore45"] - round_records[-3]["deterministicScore45"]
+            g_curr = round_records[-1]["deterministicScore45"] - round_records[-2]["deterministicScore45"]
+            if g_prev <= 0.15 and g_curr <= 0.15:
+                print(
+                    f"  [EARLY-STOP] Converged at round {r}/{total_rounds} "
+                    f"(two consecutive gains {g_prev:+.2f}, {g_curr:+.2f} <= 0.15; score45={audit['deterministicScore45']})."
+                )
+                break
+
     assert best_output is not None
     sel_r = best_key[3]
     summary_telemetry = {
@@ -647,7 +707,9 @@ def run_iterative_briefing_loop(
         "model": round_records[-1]["model"],
         "requestedModel": model,
         "reasoningEffort": effort,
-        "roundsExecuted": total_rounds,
+        "roundsExecuted": len(round_records),
+        "configuredMaxRounds": total_rounds,
+        "earlyStopped": len(round_records) < total_rounds,
         "selectedRound": sel_r,
         "initialScore45": round_records[0]["deterministicScore45"],
         "finalScore45": round_records[sel_r - 1]["deterministicScore45"],

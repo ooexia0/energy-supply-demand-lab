@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "weekTag": "2026-W50",
+  "windowStart": "2026-12-03",
+  "windowEnd": "2026-12-10",
+  "allowedAutoPublishScopes": [
+    "digest",
+    "policies",
+    "views"
+  ],
+  "quarantinedSecondaryRepostsThisRun": {
+    "digest": 0,
+    "views": 5
+  },
+  "historicalSecondaryRepostInventory": {
+    "digest": 7,
+    "views": 38
+  },
+  "recentPublishedCounts": {
+    "digest7d": 48,
+    "views7d": 79,
+    "policies7d": 116
+  },
+  "sampledDigest": [
+    {
+      "date": "2026-12-07",
+      "title": "伊朗受控通行制度下，非伊朗船舶通行继续增加",
+      "publisher": "Lloyd's List Intelligence",
+      "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "IEA称今年全球煤炭需求创新高，明年走势取决于LNG运输恢复",
+      "publisher": "财联社",
+      "url": "https://www.cls.cn/detail/2479851"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "国家电网应对北方大范围雨雪降温，启动黄色预警保供",
+      "publisher": "国有资产监督管理委员会",
+      "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时",
+      "publisher": "凤凰网财经",
+      "url": "https://news.ifeng.com/c/8ybC1hAzOMn"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "全国虚拟电厂最大调节能力达2042.8万千瓦",
+      "publisher": "经济日报",
+      "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml"
+    }
+  ],
+  "sampledViews": [
+    {
+      "id": "2026-12-09-018",
+      "speaker": "美国能源信息署（EIA）",
+      "judgement": "EIA预计2027年布伦特原油均价85美元/桶，全球液体燃料需求增长190万桶/日。",
+      "quote": "leading to a forecast Brent crude oil spot price average of $85 per barrel in 2027",
+      "publisher": "Oklahoma Energy Today",
+      "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
+    },
+    {
+      "id": "2026-12-09-023",
+      "speaker": "Li Xing、Li Xuan",
+      "judgement": "《中国日报》撰稿人认为中国绿色技术产能反映的是全球需求尚未释放，而非结构性过剩。",
+      "quote": "They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand.",
+      "publisher": "cwibc.co.id",
+      "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
+    },
+    {
+      "id": "view-cpnn-2026-014",
+      "speaker": "凡鹏飞",
+      "judgement": "《电网公平开放监管办法》升格为部门规章并明确业主垫资接网工程投产2年内回购时限，将电网公平开放从服务要求压实为刚性法定义务。",
+      "quote": "现场检查、资料查阅、数据调取、信用约束与行政处罚共同发力，让监管既有力度，也有精度。对电网企业而言，公平开放不再只是服务要求，更是必须履行的法定义务。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261204_1931372.html"
+    },
+    {
+      "id": "view-20261208-256",
+      "speaker": "蒋莉萍",
+      "judgement": "新能源全面入市后，价格信号、交易规则与系统价值计量机制创新的紧迫性已超过硬件建设，不应将公共安全成本无差别转嫁市场主体。",
+      "quote": "电网只是新能源的承载底座，价格信号、交易规则、价值计量机制创新的紧迫性，已经跑在了硬件建设前面。系统安全稳定运行属于公用事业诉求，而市场主体参与交易则要遵循商业逻辑，不能把保障电网安全的公共成本不加区分转嫁给市场经营主体。",
+      "publisher": "财联社 / 我的钢铁网",
+      "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
+    },
+    {
+      "id": "2026-12-09-012",
+      "speaker": "中信建投",
+      "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
+      "quote": "长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。",
+      "publisher": "大河财立方",
+      "url": "https://www.dahecube.com/live/906098.html"
+    }
+  ],
+  "sampledPolicies": [
+    {
+      "id": "auto-30f99d3608fb9c79",
+      "title": "关于第三监管周期区域电网输电价格及有关事项的通知(发改价格〔2023〕532号)",
+      "number": "发改价格〔2023〕532号",
+      "reviewedOn": "2026-12-10",
+      "impact": "测算跨区送受电成本时，将区域电网电量电价与线损、经省级输配电价传导的容量电价分开计入；对京津唐交易电量单列，不计华北电网电量电费。核对附件中送受端所在区域和省份的电价水平。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202305/t20230515_1355741.html"
+    },
+    {
+      "id": "auto-8577727f644a693c",
+      "title": "《煤炭行政处罚办法》 2023年第9号令",
+      "number": "国家发展改革委令第9号",
+      "reviewedOn": "2026-12-08",
+      "impact": "对供需测算的影响有限。办法只规定煤炭行政处罚的种类、管辖和程序，不涉及煤炭产能、产量或价格，现有供需测算参数无需调整。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202401/t20240116_1363292.html"
+    },
+    {
+      "id": "auto-62c46521ab36650f",
+      "title": "关于促进退役风电、光伏设备循环利用的指导意见(发改环资〔2023〕1030号)",
+      "number": "发改环资〔2023〕1030号",
+      "reviewedOn": "2026-12-10",
+      "impact": "供需测算无需调整出力或价格参数。可在风电场改造升级情景中单列一项：改造期间机组停运时段和增容投产时间，核对改造项目清单与退役设备处置进度，评估对局部高峰出力的影响；文件未给改造规模，暂不量化。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202308/t20230817_1359879.html"
+    },
+    {
+      "id": "auto-a9d574a47a4b3c76",
+      "title": "关于建立全国统一电力市场评价制度的通知(发改办体改〔2025〕1032号)",
+      "number": "发改办体改〔2025〕1032号",
+      "reviewedOn": "2026-12-08",
+      "impact": "评价指标体系尚未出台，现有测算参数暂不调整。评价报告发布后可核对两类数据：跨省跨区交易规模，用于校准省间余缺互济假设；容量电价和辅助服务对顶峰电源的激励效果，用于设定顶峰出力情景。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251217_1402475.html"
+    }
+  ]
+}

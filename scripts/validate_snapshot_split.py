@@ -6,7 +6,7 @@ Verifies:
 2. Complete on-demand chunks (`data/chunks/policies.{json,js}` and `data/chunks/views.{json,js}`)
    exist and match source JSON counts & schema 1-for-1.
 3. Exact statistical parity between lightweight首屏 stubs (`_isStub: true`) and full chunks.
-4. Real Node.js browser-VM execution across ALL 35 primary & secondary routes:
+4. Real Node.js browser-VM execution across ALL 52 primary & secondary routes:
    - `#overview` renders 100% synchronously with ZERO chunk requests on first screen.
    - `#policy`, `#views` (+ all sub-tabs), `#data`, and `#trends` dynamically hydrate full chunks
      via `window.LabEnsureChunk` with zero uncaught errors and identical masthead facts before/after hydration.
@@ -374,7 +374,7 @@ async function flushAsync() {
     return JSON.stringify({title: p.title, lead: p.lead, facts: p.facts});
   });
 
-  // 3. Now allow on-demand chunk fetching and exercise ALL 35 primary & secondary routes!
+  // 3. Now allow on-demand chunk fetching and exercise ALL 52 primary & secondary routes!
   chunkFetchAllowed = true;
   const routes = [
     '#overview', '#overview/south',
@@ -412,6 +412,10 @@ async function flushAsync() {
   }
   if (sandbox.LabIntelData.views._isStub) {
     throw new Error('views chunk failed to hydrate on #views');
+  }
+  const ms = sandbox.LabIntelData.metaStats;
+  if (!ms || ms.kgNodes < 600 || ms.kgEdges < 807 || ms.kgIsolatedNodes !== (ms.kgNodes - ms.kgConnectedNodes)) {
+    throw new Error('Invalid or missing dynamic metaStats in snapshot.js: ' + JSON.stringify(ms));
   }
   if (sandbox.LabIntelData.policies.items.length !== expectedPolTotal) {
     throw new Error('Hydrated policies count mismatch');

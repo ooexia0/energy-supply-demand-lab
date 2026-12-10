@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "archivedEntries": [
+    {
+      "file": "draft-2026-12-10-us_eu_adequacy_release-IND-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-IND-ENERGY",
+        "TREND-IND-DEMAND",
+        "TREND-IND-GENERATION",
+        "TREND-IND-PLANNING",
+        "TREND-IND-INDUSTRY",
+        "TREND-IND-FORECAST",
+        "TREND-IND-BUSINESS"
+      ],
+      "sizeBytes": 126538,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-10-quarterly_routine-CHN-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "quarterly_routine",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-CHN-ENERGY",
+        "TREND-CHN-DEMAND",
+        "TREND-CHN-GENERATION",
+        "TREND-CHN-PLANNING",
+        "TREND-CHN-INDUSTRY",
+        "TREND-CHN-FORECAST",
+        "TREND-CHN-BUSINESS"
+      ],
+      "sizeBytes": 113657,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-10-iea_flagship_release-ASEAN-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "iea_flagship_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-ASEAN-ENERGY",
+        "TREND-ASEAN-DEMAND",
+        "TREND-ASEAN-GENERATION",
+        "TREND-ASEAN-PLANNING",
+        "TREND-ASEAN-INDUSTRY",
+        "TREND-ASEAN-FORECAST",
+        "TREND-ASEAN-BUSINESS"
+      ],
+      "sizeBytes": 121336,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-10-china_cec_nbs_release-CHN-demand.json",
+      "date": "2026-12-10",
+      "status": "pending_human_review",
+      "triggerEvent": "china_cec_nbs_release",
+      "cardCount": 1,
+      "cardIds": [
+        "TREND-CHN-DEMAND"
+      ],
+      "sizeBytes": 18793,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-10-china_cec_nbs_release-CHN,WRL-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "china_cec_nbs_release",
+      "cardCount": 14,
+      "cardIds": [
+        "TREND-WRL-ENERGY",
+        "TREND-WRL-DEMAND",
+        "TREND-WRL-GENERATION",
+        "TREND-WRL-PLANNING",
+        "TREND-WRL-INDUSTRY",
+        "TREND-WRL-FORECAST",
+        "TREND-WRL-BUSINESS",
+        "TREND-CHN-ENERGY",
+        "TREND-CHN-DEMAND",
+        "TREND-CHN-GENERATION",
+        "TREND-CHN-PLANNING",
+        "TREND-CHN-INDUSTRY"
+      ],
+      "sizeBytes": 263648,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-us_eu_adequacy_release-USA-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-USA-ENERGY",
+        "TREND-USA-DEMAND",
+        "TREND-USA-GENERATION",
+        "TREND-USA-PLANNING",
+        "TREND-USA-INDUSTRY",
+        "TREND-USA-FORECAST",
+        "TREND-USA-BUSINESS"
+      ],
+      "sizeBytes": 63645,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-us_eu_adequacy_release-JPN-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-JPN-ENERGY",
+        "TREND-JPN-DEMAND",
+        "TREND-JPN-GENERATION",
+        "TREND-JPN-PLANNING",
+        "TREND-JPN-INDUSTRY",
+        "TREND-JPN-FORECAST",
+        "TREND-JPN-BUSINESS"
+      ],
+      "sizeBytes": 62616,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-us_eu_adequacy_release-IND-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-IND-ENERGY",
+        "TREND-IND-DEMAND",
+        "TREND-IND-GENERATION",
+        "TREND-IND-PLANNING",
+        "TREND-IND-INDUSTRY",
+        "TREND-IND-FORECAST",
+        "TREND-IND-BUSINESS"
+      ],
+      "sizeBytes": 65445,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-us_eu_adequacy_release-EU-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-EU-ENERGY",
+        "TREND-EU-DEMAND",
+        "TREND-EU-GENERATION",
+        "TREND-EU-PLANNING",
+        "TREND-EU-INDUSTRY",
+        "TREND-EU-FORECAST",
+        "TREND-EU-BUSINESS"
+      ],
+      "sizeBytes": 61633,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-quarterly_routine-CHN-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "quarterly_routine",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-CHN-ENERGY",
+        "TREND-CHN-DEMAND",
+        "TREND-CHN-GENERATION",
+        "TREND-CHN-PLANNING",
+        "TREND-CHN-INDUSTRY",
+        "TREND-CHN-FORECAST",
+        "TREND-CHN-BUSINESS"
+      ],
+      "sizeBytes": 63928,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-iea_flagship_release-WRL-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "iea_flagship_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-WRL-ENERGY",
+        "TREND-WRL-DEMAND",
+        "TREND-WRL-GENERATION",
+        "TREND-WRL-PLANNING",
+        "TREND-WRL-INDUSTRY",
+        "TREND-WRL-FORECAST",
+        "TREND-WRL-BUSINESS"
+      ],
+      "sizeBytes": 63731,
+      "archivedOn": "2026-12-10"
+    },
+    {
+      "file": "draft-2026-12-09-iea_flagship_release-ASEAN-ALL.json",
+      "date": "2026-12-09",
+      "status": "auto_published",
+      "triggerEvent": "iea_flagship_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-ASEAN-ENERGY",
+        "TREND-ASEAN-DEMAND",
+        "TREND-ASEAN-GENERATION",
+        "TREND-ASEAN-PLANNING",
+        "TREND-ASEAN-INDUSTRY",
+        "TREND-ASEAN-FORECAST",
+        "TREND-ASEAN-BUSINESS"
+      ],
+      "sizeBytes": 64200,
+      "archivedOn": "2026-12-10"
+    }
+  ],
+  "updatedAt": "2026-12-10",
+  "totalArchivedFiles": 12
+}

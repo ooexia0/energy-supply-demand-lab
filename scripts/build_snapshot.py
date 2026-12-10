@@ -200,7 +200,7 @@ def _write_chunk(name, obj):
     (CHUNKS / f"{name}.json").write_bytes(json_bytes)
     js_body = (
         "window.LabIntelChunks=window.LabIntelChunks||{};"
-        f"window.LabIntelChunks.{name}=" + _safe_json_text(obj) + ";\n"
+        f"window.LabIntelChunks[{json.dumps(name)}]=" + _safe_json_text(obj) + ";\n"
     )
     (CHUNKS / f"{name}.js").write_text(js_body, encoding="utf-8")
     return digest
@@ -394,20 +394,60 @@ def build():
     views_hash = _write_chunk("views", views)
     digest_hash = _write_chunk("digest", digest)
 
+    import datetime as _dt
     digest_days = digest.get("days", [])
+    total_dg_items = sum(len(d.get("items", [])) for d in digest_days)
+    dates_2026 = sorted(d["date"] for d in digest_days if str(d.get("date", "")).startswith("2026-"))
+    if dates_2026:
+        span_cal_days = (_dt.date.fromisoformat(dates_2026[-1]) - _dt.date(2026, 1, 1)).days + 1
+        cov_pct = round(len(dates_2026) / max(1, span_cal_days) * 100, 1)
+    else:
+        span_cal_days = 365
+        cov_pct = 0.0
+
     digest_stub = {
         "schemaVersion": 1,
         "_isStub": len(digest_days) > 5,
         "_chunkHash": digest_hash,
         "stats": {
             "totalDays": len(digest_days),
-            "totalItems": sum(len(d.get("items", [])) for d in digest_days),
+            "days2026": len(dates_2026),
+            "spanCalendarDays2026": span_cal_days,
+            "coveragePct2026": cov_pct,
+            "totalItems": total_dg_items,
             "months": sorted({d["date"][:7] for d in digest_days}, reverse=True),
         },
         "days": digest_days[:5],
     }
 
+    kg_path = DATA / "knowledge-graph.json"
+    ont_path = DATA / "ontology" / "entity-glossary.json"
+    tr_path = DATA / "trends" / "domain-trends.json"
+    kg_obj = json.loads(kg_path.read_text(encoding="utf-8")) if kg_path.is_file() else {}
+    ont_obj = json.loads(ont_path.read_text(encoding="utf-8")) if ont_path.is_file() else {}
+    tr_obj = json.loads(tr_path.read_text(encoding="utf-8")) if tr_path.is_file() else {}
+    kg_nodes_list = kg_obj.get("nodes", [])
+    kg_connected = sum(1 for n in kg_nodes_list if int(n.get("degree") or 0) > 0)
+    kg_total_nodes = len(kg_nodes_list)
+    meta_stats = {
+        "kgNodes": kg_total_nodes,
+        "kgConnectedNodes": kg_connected,
+        "kgIsolatedNodes": max(0, kg_total_nodes - kg_connected),
+        "kgEdges": len(kg_obj.get("edges", [])),
+        "ontologyCategories": len(ont_obj.get("categorySummary") or ont_obj.get("entities") or {}),
+        "ontologyEntities": int(ont_obj.get("totalEntities") or kg_total_nodes),
+        "digestDays": len(digest_days),
+        "digestItems": total_dg_items,
+        "digestSpanCalendarDays": span_cal_days,
+        "digestCoveragePct": cov_pct,
+        "policiesTotal": len(raw_full["policies"].get("items", [])),
+        "policiesReviewed": sum(1 for p in raw_full["policies"].get("items", []) if p.get("reviewStatus") == "reviewed"),
+        "viewsTotal": len(views.get("views", [])),
+        "trendsCards": len(tr_obj.get("cards", [])),
+    }
+
     snapshot_contents = {
+        "metaStats": meta_stats,
         "policies": _build_policies_stub(raw_full["policies"], policies_hash),
         "energy": raw_full["energy"],
         "provinces": raw_full["provinces"],

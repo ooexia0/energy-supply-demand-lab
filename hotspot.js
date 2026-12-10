@@ -264,15 +264,16 @@
     const days = data.digest?.days || [];
     const totalDays = data.digest?.stats?.totalDays || days.length;
     const totalItems = data.digest?.stats?.totalItems || days.reduce((n, d) => n + (d.items?.length || 0), 0);
+    const covPctHome = data.digest?.stats?.coveragePct2026 || Math.round(totalDays / 344 * 100);
     const latest = days[0];
     const pulseBar = (dailyOv && dailyOv.brief)
       ? '<div class="gov-hotspot-pulse"><span>当日供需热点总览 · ' + esc(dayLabel(dailyOv.date || '')) + '（每日 05:30 谷段自动更新）</span><p>' + esc(dailyOv.brief) + '</p></div>'
       : '';
-    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日 05:30 谷段自动化更新</div><h1>热点研判与全年动态归档</h1><p>针对正在发生的能源事件，结合权威公开报道、平台实测数据与情景测算工具，判断其对国际和国内能源电力供需的影响；热点总览与每日动态于每日清晨 DeepSeek 谷段定时采集、四轮自审提炼并经原文核验自动归档。</p></div>' +
-      (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态 · 全年已归档 ' + totalDays + ' 日 / ' + totalItems + ' 条</span><strong>' + dayLabel(latest.date) + ' · 最新 ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>浏览与按月检索全部动态 →</em></a>' : '') + '</header>' +
+    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日 05:30 谷段自动化更新</div><h1>热点研判与 2026 年精选动态归档</h1><p>针对正在发生的能源事件，结合权威公开报道、平台实测数据与情景测算工具，判断其对国际和国内能源电力供需的影响；热点总览与精选动态于每日清晨 DeepSeek 谷段定时采集提炼，经一手原发出处核验自动入库并纳入每周人工抽查。</p></div>' +
+      (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">2026 年精选动态 · ' + totalItems + ' 条（覆盖 ' + totalDays + ' 天 · 占年初至今 ' + covPctHome + '%）</span><strong>' + dayLabel(latest.date) + ' · 最新 ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>浏览与按月检索全部精选动态 →</em></a>' : '') + '</header>' +
       pulseBar +
       '<h2 class="hs-h2">深度专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>专题更新于 ' + esc(t.updated) + (t.latestLinkedDate ? ' · 最新关联动态 ' + esc(t.latestLinkedDate) : '') + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
-      '<div class="hs-h2row"><h2 class="hs-h2">近期每日动态精选</h2><a href="#hotspot/daily">查看 2026 全年 ' + totalItems + ' 条归档动态 →</a></div><p class="hs-sub">每日 05:30（DeepSeek 谷段时段）从国家发改委、国家能源局、国家统计局、中国电力报、中国能源报、IEA、EIA、Ember 等一手渠道自动采集，经 DeepSeek 四轮专报自审与确定性原文校验后自动入库发布。</p>' +
+      '<div class="hs-h2row"><h2 class="hs-h2">近期精选动态</h2><a href="#hotspot/daily">查看 2026 年精选动态（' + totalItems + ' 条，覆盖 ' + totalDays + ' 天） →</a></div><p class="hs-sub">每日 05:30（DeepSeek 谷段时段）从国家发改委、国家能源局、国家统计局、中国电力报、中国能源报、IEA、EIA、Ember 等一手渠道自动采集，拦截二次转载门户并经原文核验后入库。</p>' +
       (days.length ? digestDays(days.slice(0, 3), topics) : '<p class="hs-sub">暂无已发布的动态。</p>') + '</section>';
   }
 
@@ -299,18 +300,24 @@
       limitDays: 25
     };
 
+    const dates2026 = allDays.map(d => d.date).filter(dt => dt && dt.startsWith('2026-')).sort();
+    const calSpanDays = dates2026.length
+      ? Math.max(1, Math.round((new Date(dates2026.at(-1) + 'T00:00:00Z') - new Date('2026-01-01T00:00:00Z')) / 86400000) + 1)
+      : 365;
+    const covPct = dates2026.length ? Math.round(dates2026.length / calSpanDays * 100) : 0;
+
     mount.innerHTML =
-      '<section class="hs" aria-label="每日动态">' +
-        '<nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>每日动态（2026 全年归档）</nav>' +
+      '<section class="hs" aria-label="2026年精选动态归档">' +
+        '<nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>2026 年精选动态归档</nav>' +
         '<header class="section-intro">' +
-          '<h1>每日动态与历史全量归档</h1>' +
-          '<p>已贯通每日定时采集、原文链接核验与自动入库发布闭环，并系统回溯接入 2026 年 1—12 月全周期国家能源电力政策发布、月度统计快报、国际机构旗舰动态与重大供需事件，每条均附一手出处链接。</p>' +
+          '<h1>2026 年精选动态归档（' + totalItems + ' 条 · 覆盖 ' + allDays.length + ' 天）</h1>' +
+          '<p>聚焦国家能源电力重要政策印发、月度统计快报发布、国际权威机构旗舰报告与重大供需事件开展精选摘编，每条均附一手出处链接（非逐日无差别流水账；当前有记录天数覆盖 2026 年初至今 ' + calSpanDays + ' 天的 ' + covPct + '%）。</p>' +
         '</header>' +
         '<div class="gov-digest-toolbar">' +
           '<div class="gov-digest-stats">' +
-            '<span>累计归档发布日：<strong>' + allDays.length + '</strong> 日</span>' +
-            '<span>已核验动态总计：<strong>' + totalItems + '</strong> 条</span>' +
-            '<span>时间跨度：<strong>' + (months.at(-1) || '2026-01') + ' 至 ' + (months[0] || '2026-12') + '</strong></span>' +
+            '<span>精选收录条数：<strong>' + totalItems + '</strong> 条</span>' +
+            '<span>有记录天数：<strong>' + allDays.length + '</strong> 天（占年初至今 ' + calSpanDays + ' 天的 <strong>' + covPct + '%</strong>）</span>' +
+            '<span>月份范围：<strong>' + (months.at(-1) || '2026-01') + ' 至 ' + (months[0] || '2026-12') + '</strong></span>' +
           '</div>' +
           '<div class="gov-digest-search-row">' +
             '<input type="search" class="gov-digest-input" data-dg-q placeholder="输入关键词检索标题、摘要或来源机构（如：用电量、算力、煤电、LNG、EIA、现货）…" aria-label="检索每日动态">' +
@@ -635,7 +642,7 @@
     },
     title(focus) {
       const topic = (window.LabIntelData?.hotspots?.topics || []).find(t => t.id === focus);
-      return focus === 'daily' ? '每日动态与全年归档' : topic ? topic.short || topic.title : '热点研判';
+      return focus === 'daily' ? '2026年精选动态归档' : topic ? topic.short || topic.title : '热点研判';
     }
   };
 })();

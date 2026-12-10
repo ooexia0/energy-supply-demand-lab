@@ -1456,6 +1456,7 @@ def main() -> int:
             existing_ds_by_id[dc["cardId"]] = dc
 
     merged_cards = []
+    quarantined_fallbacks = []
     for base_c in all_baseline_cards:
         cid = base_c["cardId"]
         if cid in existing_ds_by_id:
@@ -1465,7 +1466,23 @@ def main() -> int:
             merged_cards.append(ds_c)
         else:
             validate_single_card(base_c, valid_kg_ids)
-            merged_cards.append(base_c)
+            quarantined_fallbacks.append(base_c)
+
+    if quarantined_fallbacks:
+        REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+        q_path = REVIEW_DIR / f"quarantined-template-candidates-{today}.json"
+        q_path.write_text(json.dumps({
+            "schemaVersion": 2,
+            "generatedAt": today,
+            "status": "quarantined_template_fallback",
+            "reason": "Template fallback outputs are strictly isolated from live domain-trends.json (A-3).",
+            "cardCount": len(quarantined_fallbacks),
+            "cards": quarantined_fallbacks,
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError(
+            f"Refusing to publish {len(quarantined_fallbacks)} template-fallback card(s) into live domain-trends.json; "
+            f"candidates quarantined to {q_path.relative_to(ROOT)}"
+        )
 
     avg_chars = sum(sum(len(v) for v in c["sections"].values()) for c in merged_cards) // len(merged_cards)
     ds_cnt = sum(1 for c in merged_cards if "deepseek" in str((c.get("synthesisMeta") or {}).get("engine") or ""))

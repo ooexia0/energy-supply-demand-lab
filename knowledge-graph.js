@@ -279,7 +279,9 @@
   ];
 
   async function renderExplorer(mount, initialFocus) {
-    mount.innerHTML = '<div class="kg-wrap"><p class="rt-empty">正在加载一期确定性领域知识图谱（596 个规范实体 · 806 条可机械验证关系）…</p></div>';
+    const _ms = window.LabIntelData?.metaStats;
+    const _statHint = _ms ? ('（' + _ms.kgNodes + ' 个规范实体 · ' + _ms.kgEdges + ' 条可机械验证关系）') : '';
+    mount.innerHTML = '<div class="kg-wrap"><p class="rt-empty">正在加载确定性领域知识图谱' + _statHint + '…</p></div>';
     let kg;
     try {
       kg = await loadGraph();
@@ -306,10 +308,10 @@
       const cNode = sub.center || kg.nodes[0];
       const q = searchText.trim().toLowerCase();
       const matchingNodes = kg.nodes.filter(n =>
-        n.degree > 0 &&
+        (n.degree > 0 || Boolean(q)) &&
         (catFilter === 'all' || n.category === catFilter) &&
-        (!q || (n.label + ' ' + n.id + ' ' + n.code).toLowerCase().includes(q))
-      ).sort((a, b) => b.degree - a.degree).slice(0, 60);
+        (!q || (n.label + ' ' + n.id + ' ' + (n.code || '')).toLowerCase().includes(q))
+      ).sort((a, b) => (b.degree - a.degree) || a.id.localeCompare(b.id)).slice(0, 60);
 
       const pathResult = findTransmissionPath(kg, pathStart, pathGoal);
 
@@ -323,7 +325,7 @@
           '<label>检索定位 <input type="text" data-search value="' + esc(searchText) + '" placeholder="搜政策文号、省份、行业、指标编码…" style="width:190px"></label>' +
           '<label>中心实体 <select data-center style="max-width:250px">' +
             (matchingNodes.some(n => n.id === centerId) ? '' : '<option value="' + esc(cNode.id) + '" selected>' + esc(cNode.label) + '</option>') +
-            matchingNodes.map(n => '<option value="' + esc(n.id) + '"' + (n.id === centerId ? ' selected' : '') + '>[' + esc(CAT_META[n.category]?.label.slice(0, 2) || '') + '] ' + esc(n.label) + ' (' + n.degree + ')</option>').join('') +
+            matchingNodes.map(n => '<option value="' + esc(n.id) + '"' + (n.id === centerId ? ' selected' : '') + '>[' + esc(CAT_META[n.category]?.label.slice(0, 2) || '') + '] ' + esc(n.label) + (n.degree > 0 ? ' (' + n.degree + ')' : ' [暂未建立关联]') + '</option>').join('') +
           '</select></label>' +
           '<label>展开跳数 <select data-hops><option value="1"' + (hops === 1 ? ' selected' : '') + '>1 跳直接关联</option><option value="2"' + (hops === 2 ? ' selected' : '') + '>1—2 跳传导关联</option></select></label>' +
           '<a class="s2-btn is-ghost" href="#ontology" style="text-decoration:none">对照七类标准词表 ↗</a>' +
@@ -365,7 +367,9 @@
                     (nb.route ? '<a href="' + esc(nb.route) + '" style="font-size:0.75rem;color:#0d5c52">原页↗</a>' : '') + '</div>' +
                   '<div class="kg-edge-ev">' + esc(item.edge.evidence) + '</div>' +
                 '</div>';
-              }).join('') : '<p class="rt-empty">当前筛选关系类型下暂无直接边。</p>') +
+              }).join('') : (cNode.degree === 0
+                ? '<p class="rt-empty">该实体属于标准词表预注册节点（编码 <code>' + esc(cNode.id) + '</code>），当前纯规则关系库中<strong>暂未建立关联连边</strong>。</p>'
+                : '<p class="rt-empty">当前筛选关系类型下暂无直接边。</p>')) +
             '</div>' +
           '</div>' +
         '</div>' +

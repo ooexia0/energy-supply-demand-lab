@@ -1,9 +1,9 @@
 name: Views collection
 on:
   schedule:
-    # Weekly unified off-peak DeepSeek batch (Slot 1/3):
-    # Saturday 18:00 UTC = Sunday 02:00 Beijing time (deep-night + weekend 24h off-peak double guarantee).
-    - cron: '0 18 * * 6'
+    # Weekly Saturday off-peak DeepSeek batch:
+    # Friday 18:00 UTC = Saturday 02:00 Beijing time (weekend 24h off-peak + deep-night double guarantee, decoupled from Sunday trends queue).
+    - cron: '0 18 * * 5'
   workflow_dispatch:
     inputs:
       days:
@@ -20,7 +20,7 @@ on:
         default: ''
 
 concurrency:
-  group: observatory-production
+  group: views-weekly-offpeak
   cancel-in-progress: false
 
 permissions: {}
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect weekly views with DeepSeek Off-Peak Thinking and auto-publish exact verbatim quotes
+      - name: Collect weekly views with DeepSeek Off-Peak Thinking and auto-publish primary-source exact quotes
         timeout-minutes: 40
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -49,16 +49,10 @@ jobs:
         run: |
           python3 scripts/views_collect.py --days "$DAYS" --limit "$LIMIT" --per-feed 20 --name "$NAME"
           python3 scripts/auto_publish_verified.py
-          python3 scripts/build_snapshot.py
-      - name: Save published views and review queue
+          python3 scripts/archive_old_drafts.py
+      - name: Safely rebase source updates, rebuild snapshot, and push
         run: |
-          git add -- data/views.json data/review/views/ data/snapshot.js data/chunks/
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Weekly off-peak collection and publication of exact-quote verified institutional views"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 10
-            done
-          fi
+          python3 scripts/git_safe_commit_push.py \
+            --rebuild-snapshot \
+            --message "Weekly Saturday off-peak collection of primary-source verified institutional views" \
+            --paths data/views.json data/review/views data/review/spotcheck data/review/archive-manifest.json

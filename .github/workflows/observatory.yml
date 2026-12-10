@@ -23,7 +23,7 @@ on:
         default: true
 
 concurrency:
-  group: observatory-production
+  group: observatory-daily-main
   cancel-in-progress: false
 
 permissions: {}
@@ -66,8 +66,10 @@ jobs:
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/daily_digest.py
-      - name: Auto-publish deterministically verified digests, hotspot overview, exact-quote views, and policy 5D notes
-        run: python3 scripts/auto_publish_verified.py
+      - name: Auto-publish deterministically verified primary-source items and prune >90d drafts
+        run: |
+          python3 scripts/auto_publish_verified.py
+          python3 scripts/archive_old_drafts.py
       - name: Validate and assemble browser data
         run: |
           python3 scripts/build_ontology_glossary.py
@@ -93,19 +95,12 @@ jobs:
           python3 scripts/validate_knowledge_graph.py
           python3 scripts/validate_domain_trends.py
           python3 scripts/validate_snapshot_split.py
-      - name: Save refreshed observations
+      - name: Save refreshed observations with conflict-free rebase & snapshot rebuild
         run: |
-          git add -- data/ assets/public-data/
-          if [ -d assets/policies ]; then git add -- assets/policies/; fi
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh energy, policy, daily digest, hotspot overview, and deterministic knowledge graph observations"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/git_safe_commit_push.py \
+            --rebuild-snapshot \
+            --message "Refresh energy, policy, 2026 curated digest, hotspot overview, and deterministic knowledge graph observations" \
+            --paths data assets/public-data assets/policies
       - name: Prepare public website
         run: |
           python3 scripts/package_site.py

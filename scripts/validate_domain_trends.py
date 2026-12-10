@@ -3,7 +3,10 @@
 Enforces:
 1. Complete 7x7 matrix coverage (WRL, CHN, USA, EU, JPN, IND, ASEAN ×
    energy, demand, generation, planning, industry, forecast, business = 49 cards).
-2. Explicit provenance badge `[多源数据与报告 AI 综合提炼 · 人工复核定稿 | ...]` distinct from `#views` raw quotes.
+2. Strict engine & badge isolation (A-3): EVERY live card in `data/trends/domain-trends.json` MUST be produced
+   by `engine == "deepseek-iterative-briefing-loop"` with an explicit DeepSeek multi-round synthesis badge.
+   Template fallback outputs (`deterministic-anchor-monograph` / `platform-anchor-monograph-v2`) are strictly
+   rejected from production `domain-trends.json` and quarantined to `data/review/trends/` only.
 3. Strict trigger-event whitelist enforcement.
 4. 100% of `boundEntityIds` and `computedAnchors[].refEntityId` must exist in `data/knowledge-graph.json`.
 5. Numeric consistency: pre-computed anchor values must match live `world-energy.json` / `electricity-demand.json`
@@ -45,8 +48,19 @@ def main() -> int:
     assert got_pairs == expected_pairs, f"7x7 matrix mismatch: missing {expected_pairs - got_pairs}"
 
     for card in cards:
+        meta = card.get("synthesisMeta") or {}
+        engine = meta.get("engine")
+        assert engine == "deepseek-iterative-briefing-loop", (
+            f"{card['cardId']} blocked from live production: expected engine=='deepseek-iterative-briefing-loop', "
+            f"got {engine!r} (template fallback output is strictly prohibited from live domain-trends.json)"
+        )
+        assert not meta.get("quarantinedTemplateFallback"), (
+            f"{card['cardId']} blocked: quarantined template fallback card found in production domain-trends.json"
+        )
         badge = str(card.get("reviewBadge") or "")
-        assert ("DeepSeek 专报级多轮思考合成" in badge or "DeepSeek 深度思考合成" in badge or "多源统计锚点与权威报告结构化六维深度综论" in badge), f"{card['cardId']} invalid synthesis badge: {badge}"
+        assert ("DeepSeek 专报级多轮思考合成" in badge or "DeepSeek 深度思考合成" in badge), (
+            f"{card['cardId']} invalid production synthesis badge (template fallback badges not allowed): {badge}"
+        )
         validate_single_card(card, valid_kg_ids)
         for anc in card.get("computedAnchors", []):
             assert anc.get("refEntityId") in valid_kg_ids, f"{card['cardId']} anchor refEntityId {anc.get('refEntityId')} not in KG"
@@ -83,11 +97,11 @@ def main() -> int:
     assert len(ind_m.get("columns", [])) == 6 and len(ind_m.get("rows", [])) == 7
     assert len(biz_m.get("columns", [])) == 6 and len(biz_m.get("rows", [])) == 7
 
-    # Also validate any review queue drafts if present
+    # Also validate any review queue draft-*.json files if present (skip archive-manifest.json)
     rev_dir = ROOT / "data" / "review" / "trends"
     rev_checked = 0
     if rev_dir.is_dir():
-        for rf in sorted(rev_dir.glob("*.json")):
+        for rf in sorted(rev_dir.glob("draft-*.json")):
             r_data = json.loads(rf.read_text("utf-8"))
             assert r_data.get("triggerEvent") in ALLOWED_TRIGGERS
             for rc in r_data.get("cards", []):
@@ -95,8 +109,8 @@ def main() -> int:
             rev_checked += 1
 
     print(
-        f"Domain trends verified: {len(cards)} Full-Matrix (7x7) synthesis cards & 6 chart benchmark suites, "
-        f"100% Knowledge Graph entity provenance & live dataset numeric match passed (review drafts checked: {rev_checked})."
+        f"Domain trends verified: {len(cards)} Full-Matrix (7x7) DeepSeek iterative-loop monographs & 6 chart benchmark suites, "
+        f"100% engine assertion, KG provenance & live dataset numeric match passed (review drafts checked: {rev_checked})."
     )
     return 0
 

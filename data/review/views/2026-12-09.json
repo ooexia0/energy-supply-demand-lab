@@ -125,7 +125,8 @@
     "date": "2026-12-09 12:53",
     "url": "https://www.sina.cn/news/detail/5374197484491060.html"
    },
-   "sourceId": "a7"
+   "sourceId": "a7",
+   "quarantineReason": "secondary_repost_portal"
   },
   {
    "id": "2026-12-09-004",
@@ -238,7 +239,8 @@
     "date": "2026-12-09 09:11",
     "url": "https://m.sohu.com/a/1112231812_121157270?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
    },
-   "sourceId": "a21"
+   "sourceId": "a21",
+   "quarantineReason": "secondary_repost_portal"
   },
   {
    "id": "2026-12-09-008",
@@ -370,7 +372,8 @@
     "date": "2026-12-09 08:16",
     "url": "https://finance.ifeng.com/c/8yhxkplyo3R"
    },
-   "sourceId": "a31"
+   "sourceId": "a31",
+   "quarantineReason": "secondary_repost_portal"
   },
   {
    "id": "2026-12-09-012",

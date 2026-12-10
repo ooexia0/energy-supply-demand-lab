@@ -56,7 +56,7 @@
     overview: {label:'总览'},
     hotspot: {label:'热点研判', tabs:[
       ['hotspot','热点总览'],
-      ['hotspot/daily','每日动态 (全年归档)'],
+      ['hotspot/daily','2026年精选动态归档'],
       ['hotspot/aidc-power-2026','算力中心与用电'],
       ['hotspot/hormuz-2026','霍尔木兹海峡']
     ]},
@@ -122,7 +122,7 @@
       label = '图谱与规范词表';
       current = page;
       items = [
-        ['graph', '1—2 跳交互关联子图与传导路径追踪 (600节点·806边)'],
+        ['graph', '1—2 跳交互关联子图与传导路径追踪 (' + ((data().metaStats?.kgNodes) || 600) + '节点·' + ((data().metaStats?.kgEdges) || 807) + '边)'],
         ['ontology', '七大类标准实体词表与一期确定性映射规则']
       ];
     } else if (page === 'research' || page === 'briefs') {
@@ -154,13 +154,13 @@
       ['overview','各省发电结构有何差异？选择能源类型、地区和统计期。'],
       ['hotspot/aidc-power-2026','全国算力用电迈向年增千亿度，“算电协同”如何化解东西部错配与高密负荷？'],
       ['hotspot/hormuz-2026','霍尔木兹海峡局势对我国燃料成本和电力供需有多大影响？'],
-      ['hotspot/daily','2026 全年 113 个发布日、220 条能源电力供需动态如何按月与按主题回溯检索？'],
+      ['hotspot/daily','2026 年精选动态归档（已收录 ' + (data().digest?.stats?.totalItems || data().metaStats?.digestItems || 230) + ' 条 · 覆盖 ' + (data().digest?.stats?.totalDays || data().metaStats?.digestDays || 114) + ' 天）如何按月与按主题回溯检索？'],
       ['demand/cn','中国全年用电首破 10 万亿千瓦时，31 省区谁在净受入、谁在净外送？对比全球 35 国与国内分省用电。'],
       ['world/elec','中国终端用能电气化率如何超越欧美？对比全球 35 国工业、建筑与交通电气化进程。'],
       ['energy/intl-brent','国际原油、欧洲 TTF 气价、日本 LNG 与动力煤价格如何变化？比较全球、中国及省区数据。'],
       ['load/hvac','欧美、东南亚与国内空调降温及冬季电采暖负荷曲线有何差异？查看分项实测与气温弹性。'],
-      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看 116 份已核验政策五维研判与官方解读。'],
-      ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？查阅 501 条机构原始引语与预测对照。'],
+      ['policy'+(policy ? '/'+encodeURIComponent(policy.id) : ''),'国家政策面向哪些主体、有哪些制度新表述？查看 ' + (data().policies?.stats?.reviewed || data().metaStats?.policiesReviewed || 116) + ' 份已核验政策五维研判与官方解读。'],
+      ['views/compare','各方对用电需求、装机结构和油煤价格的预测有何异同？查阅 ' + (data().views?.stats?.totalCount || data().metaStats?.viewsTotal || 501) + ' 条机构原始引语与预测对照。'],
       ['trends/CHN-demand','全球与中美欧日印东盟在七大核心领域的现状与 2030/2035 中长期趋势如何？阅读 49 篇六维深度专论。'],
       ['knowledge','以往研究怎样分析来水、燃料和省间交换？按 10 个问题查阅。'],
       ['tools/weather-norm','剔除高温冷冬与春节错期后，重点省区真实内生用电增速是多少？'],
@@ -376,15 +376,23 @@
     graph(focus) {
       let nodeId = '';
       try { nodeId = decodeURIComponent(focus || ''); } catch { nodeId = ''; }
+      const ms = data().metaStats || {};
+      const nCnt = String(ms.kgNodes || 600);
+      const eCnt = String(ms.kgEdges || 807);
+      const pCnt = String(data().policies?.stats?.total || ms.policiesTotal || 118);
       return {kicker:'深度研究 · 领域知识图谱', title:'能源电力供需领域知识图谱与传导路径穿透', badge:'real',
-        lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、36 项权威技术经济参数、118 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 600 个规范实体与 806 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
-        facts:[['规范实体节点','600','个'],['确定性有向边','806','条'],['单视图渲染上限','28','节点']],
+        lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、36 项权威技术经济参数、' + pCnt + ' 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 ' + nCnt + ' 个规范实体与 ' + eCnt + ' 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
+        facts:[['规范实体节点',nCnt,'个'],['确定性有向边',eCnt,'条'],['单视图渲染上限','28','节点']],
         run:m => window.LabKnowledgeGraph.renderExplorer(m, nodeId)};
     },
     ontology() {
+      const ms = data().metaStats || {};
+      const cCnt = String(ms.ontologyCategories || 7);
+      const nCnt = String(ms.ontologyEntities || ms.kgNodes || 600);
+      const eCnt = String(ms.kgEdges || 807);
       return {kicker:'深度研究 · 图谱标准词表', title:'能源电力供需领域知识图谱标准实体词表',
         lead:'预先规范地理与电网/流域区域、国民经济归并行业、一次能源与关键矿产、源荷储技术主体、市场机制与国家政策、核心期刊与机构源、统计观测序列与技术经济参数共七大类唯一实体编码，并锁定一期四类 100% 结构化可机械验证的有向关系规则。',
-        facts:[['标准实体大类','7','类'],['规范编码实体','600','项'],['确定性有向边','806','条']],
+        facts:[['标准实体大类',cCnt,'类'],['规范编码实体',nCnt,'项'],['确定性有向边',eCnt,'条']],
         run:m => window.LabLiteratureHub.renderOntology(m)};
     },
     atlas(focus) {

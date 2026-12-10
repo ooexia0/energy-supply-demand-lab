@@ -9,7 +9,7 @@ on:
         default: true
 
 concurrency:
-  group: observatory-production
+  group: deepseek-benchmark-manual
   cancel-in-progress: false
 
 permissions: {}
@@ -40,16 +40,11 @@ jobs:
           python3 scripts/validate_domain_trends.py
       - name: Commit benchmark report, active optimal config, and upgraded monographs
         run: |
-          git add -- data/review/benchmarks/ docs/deepseek-benchmark-report.md data/trends/domain-trends.json data/review/trends/
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Calibrate DeepSeek model & multi-round executive-briefing loop via live A/B benchmark"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/archive_old_drafts.py --keep-latest-trends 2
+          python3 scripts/git_safe_commit_push.py \
+            --rebuild-snapshot \
+            --message "Calibrate DeepSeek model & multi-round executive-briefing loop via live A/B benchmark" \
+            --paths data/review/benchmarks docs/deepseek-benchmark-report.md data/trends/domain-trends.json data/review/trends
       - name: Package website for immediate GitHub Pages release
         run: |
           python3 scripts/build_snapshot.py

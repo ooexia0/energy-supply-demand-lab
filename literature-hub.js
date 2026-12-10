@@ -261,11 +261,21 @@
 
   async function renderOntology(mount) {
     mount.innerHTML = '<p class="s1-notice">正在读取领域知识图谱七类标准实体词表…</p>';
-    let ont;
-    try { ont = await loadOntology(); } catch {
+    let ont, kg = null;
+    try {
+      [ont, kg] = await Promise.all([
+        loadOntology(),
+        (window.LabKnowledgeGraph && typeof window.LabKnowledgeGraph.load === 'function'
+          ? window.LabKnowledgeGraph.load().catch(() => null)
+          : fetch('./data/knowledge-graph.json').then(r => r.ok ? r.json() : null).catch(() => null))
+      ]);
+    } catch {
       mount.innerHTML = '<p class="s1-notice is-guard">领域知识图谱标准实体词表加载失败。</p>';
       return;
     }
+    const degMap = new Map((kg?.nodes || []).map(n => [n.id, Number(n.degree || 0)]));
+    const connectedTotal = kg?.nodes ? kg.nodes.filter(n => Number(n.degree || 0) > 0).length : (window.LabIntelData?.metaStats?.kgConnectedNodes || 520);
+    const isolatedTotal = Math.max(0, Number(ont.totalEntities || 0) - connectedTotal);
     const cats = Object.entries(ont.categorySummary || {});
     let curCat = 'tech_agent', kw = '';
 
@@ -284,7 +294,7 @@
       mount.innerHTML = `
         <div class="s1-wrap">
           <div class="s1-notice">
-            <strong>一期纯规则可机械验证图谱规范（共 7 大类、${ont.totalEntities} 个唯一标准编码实体）</strong>：${esc(ont.designPolicy)}
+            <strong>纯规则可机械验证图谱规范（共 7 大类、${ont.totalEntities} 个唯一标准编码实体；其中 ${connectedTotal} 个已建立图谱连边，${isolatedTotal} 个预注册词表节点标注“暂未建立关联”）</strong>：${esc(ont.designPolicy)}
             <a class="s1-btn" style="margin-left:0.5rem" download href="./data/ontology/entity-glossary.json">下载完整标准实体词表 JSON ↓</a>
           </div>
           <div class="s1-kpi-grid">
@@ -341,10 +351,16 @@
                       item.unit && `单位: ${item.unit}`,
                       (item.aliases && item.aliases.length) && `别名: ${item.aliases.join(' / ')}`,
                     ].filter(Boolean).join(' · ');
-                    let jump = '—';
-                    if (item.id.startsWith('METRIC-LS-') && item.code) jump = `<a href="#series/${encodeURIComponent(item.code)}">查看序列 ↗</a>`;
-                    else if (item.id.startsWith('POL-DOC-')) jump = `<a href="#policy/${encodeURIComponent(item.id.slice(8))}">政策全文 ↗</a>`;
-                    else if (item.id.startsWith('PARAM-')) jump = `<a href="#literature/params">参数出处 ↗</a>`;
+                    const deg = degMap.has(item.id) ? degMap.get(item.id) : null;
+                    const links = [];
+                    if (deg !== null) {
+                      if (deg > 0) links.push(`<a href="#graph/${encodeURIComponent(item.id)}">图谱关联 (${deg}条) ↗</a>`);
+                      else links.push('<span class="s1-tag is-neutral" title="已预注册标准实体编码，当前纯规则关系库中尚未建立有向连边">暂未建立关联</span>');
+                    }
+                    if (item.id.startsWith('METRIC-LS-') && item.code) links.push(`<a href="#series/${encodeURIComponent(item.code)}">查看序列 ↗</a>`);
+                    else if (item.id.startsWith('POL-DOC-')) links.push(`<a href="#policy/${encodeURIComponent(item.id.slice(8))}">政策全文 ↗</a>`);
+                    else if (item.id.startsWith('PARAM-')) links.push(`<a href="#literature/params">参数出处 ↗</a>`);
+                    const jump = links.length ? links.join(' · ') : '<span class="s1-tag is-neutral">暂未建立关联</span>';
                     return `<tr>
                       <td><code>${esc(item.id)}</code></td>
                       <td><strong>${esc(item.name)}</strong></td>

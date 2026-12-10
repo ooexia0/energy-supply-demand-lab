@@ -40,13 +40,6 @@ jobs:
         run: python3 scripts/sync_weather.py --start-year "${{ inputs.start_year || 2017 }}"
       - name: Commit updated weather and degree-day series
         run: |
-          git add -- data/weather/latest.json data/weather/monthly-degree-days.csv
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh daily weather, degree-days, and basin hydrology observations"
-            for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
-              sleep 8
-            done
-          fi
+          python3 scripts/git_safe_commit_push.py \
+            --message "Refresh daily weather, degree-days, and basin hydrology observations" \
+            --paths data/weather/latest.json data/weather/monthly-degree-days.csv
