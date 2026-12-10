@@ -260,14 +260,19 @@
 
   function renderIndex(mount, data) {
     const topics = data.hotspots?.topics || [];
+    const dailyOv = data.hotspots?.dailyOverview || null;
     const days = data.digest?.days || [];
     const totalDays = data.digest?.stats?.totalDays || days.length;
     const totalItems = data.digest?.stats?.totalItems || days.reduce((n, d) => n + (d.items?.length || 0), 0);
     const latest = days[0];
-    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日动态自动化监测</div><h1>热点研判与全年动态归档</h1><p>针对正在发生的能源事件，结合权威公开报道、平台实测数据与情景测算工具，判断其对国际和国内能源电力供需的影响；同时每日自动采集、原文核验并归档全年能源电力供需动态。</p></div>' +
+    const pulseBar = (dailyOv && dailyOv.brief)
+      ? '<div class="gov-hotspot-pulse"><span>当日供需热点总览 · ' + esc(dayLabel(dailyOv.date || '')) + '（每日 05:30 谷段自动更新）</span><p>' + esc(dailyOv.brief) + '</p></div>'
+      : '';
+    mount.innerHTML = '<section class="hs" aria-label="热点研判"><header class="hs-mast"><div class="hs-mastcopy"><div class="hs-kicker">热点研判 · 每日 05:30 谷段自动化更新</div><h1>热点研判与全年动态归档</h1><p>针对正在发生的能源事件，结合权威公开报道、平台实测数据与情景测算工具，判断其对国际和国内能源电力供需的影响；热点总览与每日动态于每日清晨 DeepSeek 谷段定时采集、四轮自审提炼并经原文核验自动归档。</p></div>' +
       (latest ? '<a class="hs-cover" href="#hotspot/daily"><span class="hs-coverlabel">每日动态 · 全年已归档 ' + totalDays + ' 日 / ' + totalItems + ' 条</span><strong>' + dayLabel(latest.date) + ' · 最新 ' + latest.items.length + ' 条</strong><span>' + esc(latest.items[0].title) + '</span><em>浏览与按月检索全部动态 →</em></a>' : '') + '</header>' +
-      '<h2 class="hs-h2">深度专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>更新于 ' + esc(t.updated) + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
-      '<div class="hs-h2row"><h2 class="hs-h2">近期每日动态精选</h2><a href="#hotspot/daily">查看 2026 全年 ' + totalItems + ' 条归档动态 →</a></div><p class="hs-sub">每日定时从国家发改委、国家能源局、国家统计局、中国电力报、中国能源报、IEA、EIA、Ember 等一手渠道自动采集，经 DeepSeek 推理初筛与确定性原文校验后自动入库发布。</p>' +
+      pulseBar +
+      '<h2 class="hs-h2">深度专题研判</h2><div class="hs-topics">' + topics.map(t => '<a class="hs-topic" href="#hotspot/' + esc(t.id) + '"><span class="hs-topic-kicker">' + esc(t.kicker) + '</span><strong>' + esc(t.title) + '</strong><p>' + esc(t.dek) + '</p><span class="hs-topic-meta"><em>' + esc(t.status) + '</em>专题更新于 ' + esc(t.updated) + (t.latestLinkedDate ? ' · 最新关联动态 ' + esc(t.latestLinkedDate) : '') + '<b>' + (t.tags || []).map(esc).join(' · ') + '</b></span></a>').join('') + '</div>' +
+      '<div class="hs-h2row"><h2 class="hs-h2">近期每日动态精选</h2><a href="#hotspot/daily">查看 2026 全年 ' + totalItems + ' 条归档动态 →</a></div><p class="hs-sub">每日 05:30（DeepSeek 谷段时段）从国家发改委、国家能源局、国家统计局、中国电力报、中国能源报、IEA、EIA、Ember 等一手渠道自动采集，经 DeepSeek 四轮专报自审与确定性原文校验后自动入库发布。</p>' +
       (days.length ? digestDays(days.slice(0, 3), topics) : '<p class="hs-sub">暂无已发布的动态。</p>') + '</section>';
   }
 

@@ -8,6 +8,7 @@ Aligned strictly with the authentic institutional style and terminology of:
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import re
@@ -209,6 +210,66 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
     raise ValueError("Model output did not contain a valid JSON object")
 
 
+
+BJT = dt.timezone(dt.timedelta(hours=8))
+
+
+class OffPeakWindowGuardError(RuntimeError):
+    """Raised when a scheduled automation task attempts to call DeepSeek during weekday peak hours."""
+
+
+def get_deepseek_pricing_window(now_utc: dt.datetime | None = None) -> dict[str, Any]:
+    """Return DeepSeek API peak/off-peak pricing status under official rules.
+
+    Official DeepSeek API schedule (https://api-docs.deepseek.com/quick_start/pricing/):
+      - Peak hours: Monday–Friday 01:00–04:00 UTC (09:00–12:00 BJT) and 06:00–10:00 UTC (14:00–18:00 BJT).
+      - Off-peak hours (50% discount): All other hours on weekdays (18:00–09:00 BJT & 12:00–14:00 BJT),
+        plus Saturday & Sunday all day (24h).
+    """
+    ts_utc = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
+    ts_bjt = ts_utc.astimezone(BJT)
+    wd = ts_bjt.weekday()  # 0=Mon .. 6=Sun
+    hr_min = ts_bjt.hour * 60 + ts_bjt.minute
+    is_peak = False
+    minutes_until_offpeak = 0
+    if wd < 5:
+        if 9 * 60 <= hr_min < 12 * 60:
+            is_peak = True
+            minutes_until_offpeak = 12 * 60 - hr_min
+        elif 14 * 60 <= hr_min < 18 * 60:
+            is_peak = True
+            minutes_until_offpeak = 18 * 60 - hr_min
+    return {
+        "pricingWindow": "peak" if is_peak else "off_peak",
+        "isOffPeak": not is_peak,
+        "minutesUntilOffPeak": minutes_until_offpeak,
+        "utcIso": ts_utc.isoformat(timespec="seconds"),
+        "bjtIso": ts_bjt.isoformat(timespec="seconds"),
+    }
+
+
+def enforce_offpeak_if_required() -> dict[str, Any]:
+    """Enforce off-peak execution when DEEPSEEK_ENFORCE_OFFPEAK=1 (set on scheduled GitHub Actions jobs)."""
+    win = get_deepseek_pricing_window()
+    enforce = os.environ.get("DEEPSEEK_ENFORCE_OFFPEAK", "").strip().lower() in {"1", "true", "yes"}
+    if not enforce or win["isOffPeak"]:
+        return win
+    wait_min = int(win["minutesUntilOffPeak"])
+    if 0 < wait_min <= 20:
+        wait_sec = wait_min * 60 + 15
+        print(
+            f"[OFF-PEAK GUARD] Current BJT {win['bjtIso']} is {wait_min} min before off-peak window; "
+            f"sleeping {wait_sec}s to enter DeepSeek off-peak pricing...",
+            flush=True,
+        )
+        time.sleep(wait_sec)
+        return get_deepseek_pricing_window()
+    raise OffPeakWindowGuardError(
+        f"Scheduled DeepSeek call blocked during weekday peak pricing window (BJT {win['bjtIso']}; "
+        f"{wait_min} min until next off-peak window). Retaining last verified snapshot."
+    )
+
+
 def call_deepseek_max(
     api_key: str,
     model: str,
@@ -219,6 +280,7 @@ def call_deepseek_max(
     timeout: int = 260,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Invoke DeepSeek API with maximum thinking intensity (`reasoning_effort='max'`)."""
+    win = enforce_offpeak_if_required()
     url = base_url.rstrip("/") + "/chat/completions"
     body: dict[str, Any] = {
         "model": model,
@@ -265,6 +327,8 @@ def call_deepseek_max(
                 "totalTokens": int(usage.get("total_tokens") or 0),
                 "latencySec": elapsed,
                 "reasoningChars": len(reasoning_txt),
+                "pricingWindow": win["pricingWindow"],
+                "calledAtBJT": win["bjtIso"],
             }
             return parsed, telemetry
         except HTTPError as exc:
@@ -592,6 +656,7 @@ def run_iterative_briefing_loop(
         "completionTokens": sum(x["completionTokens"] for x in round_records),
         "totalTokens": sum(x["totalTokens"] for x in round_records),
         "totalLatencySec": round(sum(x["latencySec"] for x in round_records), 2),
+        "pricingWindow": get_deepseek_pricing_window()["pricingWindow"],
         "charCount": round_records[sel_r - 1]["totalChars"],
         "uniqueDomainTerms": round_records[sel_r - 1]["uniqueDomainTerms"],
         "roundHistory": round_records,

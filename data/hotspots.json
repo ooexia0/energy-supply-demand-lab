@@ -566,7 +566,8 @@
           "url": "#demand/cn",
           "kind": "data"
         }
-      ]
+      ],
+      "latestLinkedDate": "2026-12-09"
     },
     {
       "id": "hormuz-2026",
@@ -1030,7 +1031,13 @@
           "url": "#resources/observations",
           "kind": "data"
         }
-      ]
+      ],
+      "latestLinkedDate": "2026-12-09"
     }
-  ]
+  ],
+  "dailyOverview": {
+    "date": "2026-12-09",
+    "itemCount": 8,
+    "brief": "广东2027年度中长期交易均价483.07元/兆瓦时，同比涨29.8%；三部门修订印发《售电公司管理办法》，强化履约保障与按日监测；广东电力交易中心发布2027年度零售合同签订风险提示。"
+  }
 }

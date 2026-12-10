@@ -96,11 +96,11 @@
       '</div>' +
     '</div>' +
     '<div class="gov-pipeline-strip" aria-label="自动化数据与研判流水线运行状态">' +
-      '<span class="gov-pipe-tag"><i></i>自动化获取与核验闭环已全线贯通</span>' +
-      '<span>每日动态自动采集核验：<strong>' + dgTotal + ' 条（2026-01至12全覆盖）</strong></span>' +
-      '<span>Open-Meteo ERA5 度日数：<strong>每日 06:40 同步</strong></span>' +
-      '<span>两报/券商/国际观点：<strong>' + vwTotal + ' 条逐字核验</strong></span>' +
-      '<span>DeepSeek 思考引擎：<strong>deepseek-v4-pro (effort=max)</strong></span>' +
+      '<span class="gov-pipe-tag"><i></i>分层错峰自动化流水线（DeepSeek 谷段调用）</span>' +
+      '<span>热点总览与每日动态：<strong>每日 05:30 谷段更新（' + dgTotal + ' 条）</strong></span>' +
+      '<span>观点·政策五维·7×7专论：<strong>每周日凌晨谷段统一更新</strong></span>' +
+      '<span>气象度日数·公开源抓取：<strong>每日 06:40 及原频率同步</strong></span>' +
+      '<span>DeepSeek 思考引擎：<strong>Flash / V4-Pro (effort=max · 4轮自审)</strong></span>' +
     '</div>';
   }
 
@@ -119,7 +119,7 @@
     if (!flat.length) return '';
     return '<section class="gov-home-digest" aria-label="最新每日动态要闻">' +
       '<div class="section-head">' +
-        '<div><h2>每日动态要闻</h2><p>每日自动从国家部委、统计公报、行业两报与国际权威机构采集初筛，经原文核验后自动入库，支持按月份回溯 2026 全年动态。</p></div>' +
+        '<div><h2>每日动态要闻</h2><p>每日 05:30（DeepSeek 谷段）从国家部委、统计公报、行业两报与国际权威机构自动采集提炼，经原文核验后自动入库，支持按月份回溯 2026 全年动态。</p></div>' +
         '<a class="textlink" href="#hotspot/daily">浏览全年 ' + totalDays + ' 日 / ' + totalItems + ' 条归档 ↗</a>' +
       '</div>' +
       '<div class="gov-digest-cards">' +
@@ -194,7 +194,7 @@
     const coreTools=tools.filter(t=>t.tier==='step2');
     const homeTools=coreTools.length?coreTools:tools.slice(0,4);
 
-    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据与定量实证研究</div><h1>能源电力供需<em>研究平台</em></h1><p>系统贯通全球 35 个主要经济体与国内 31 省区能源电力实测数据库、每日动态自动化监测、7×7 分领域现状趋势六维专论、国家政策五维研判、各方原始观点与样本外滚动回测模型工具。</p></div><div class="db-asof"><span>最新同步截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions" target="_blank" rel="noopener noreferrer">GitHub Actions 每日定时巡检与发布 ↗</a></div></header>'+
+    main.innerHTML='<div class="db-observatory"><div class="db-wrap"><header class="db-intro"><div><div class="db-eyebrow"><i></i>公开数据与定量实证研究</div><h1>能源电力供需<em>研究平台</em></h1><p>系统贯通全球 35 个主要经济体与国内 31 省区能源电力实测数据库、每日动态自动化监测、7×7 分领域现状趋势六维专论、国家政策五维研判、各方原始观点与样本外滚动回测模型工具。</p></div><div class="db-asof"><span>最新同步截至</span><strong>'+escape((dates.at(-1)||'待同步').slice(0,10))+'</strong><a href="https://github.com/ooexia0/energy-supply-demand-lab/actions" target="_blank" rel="noopener noreferrer">GitHub Actions 分层错峰巡检与发布 ↗</a></div></header>'+
       buildArchMatrix(data)+
       '<div class="db-stage"><section class="db-map" id="home-map" aria-label="全国分省发电与南方五省区专题地图"></section><aside class="db-market" id="home-market"></aside></div></div></div>'+
       '<div class="db-wrap db-paper">'+

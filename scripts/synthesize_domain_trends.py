@@ -31,6 +31,7 @@ from pathlib import Path
 
 from trends_monograph_expander import enrich_card_to_monograph
 from deepseek_engine import (
+    OffPeakWindowGuardError,
     EXECUTIVE_BRIEFING_CHARTER,
     TREND_DOMAIN_FRAMEWORKS,
     get_scenario_settings,
@@ -43,6 +44,7 @@ REVIEW_DIR = ROOT / "data" / "review" / "trends"
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 
 ALLOWED_TRIGGERS = {
+    "weekly_routine": "每周日凌晨谷段统一例行统计与研判刷新",
     "quarterly_routine": "季度/年度例行统计刷新",
     "iea_flagship_release": "IEA 年度《世界能源展望（WEO）》或《Electricity》旗舰报告发布",
     "china_cec_nbs_release": "国内中电联年度/半年度全国电力供需形势报告或国家统计公报发布",
@@ -1333,7 +1335,7 @@ def main() -> int:
     parser.add_argument("--mode", choices=["seed-verified", "draft-deepseek"], default="seed-verified")
     parser.add_argument("--target", default="ALL", help="ALL, single target ID, or comma-separated IDs like CHN,WRL")
     parser.add_argument("--domain", choices=["ALL", *DOMAINS.keys()], default="ALL")
-    parser.add_argument("--trigger", choices=list(ALLOWED_TRIGGERS.keys()), default="quarterly_routine")
+    parser.add_argument("--trigger", choices=list(ALLOWED_TRIGGERS.keys()), default="weekly_routine")
     parser.add_argument("--model", default="", help="override DeepSeek model name (defaults to active-deepseek-config.json winner)")
     parser.add_argument("--effort", choices=["max"], default="max")
     parser.add_argument("--loop-rounds", type=int, default=0, help="multi-round self-refinement count (3-5)")
@@ -1396,19 +1398,39 @@ def main() -> int:
                 )
                 return cand
 
+            offpeak_blocked = False
             with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-                futs = {pool.submit(_synth_one, card): card["cardId"] for card in selected_cards}
+                futs = {pool.submit(_synth_one, card): card for card in selected_cards}
                 for fut in as_completed(futs):
-                    cid = futs[fut]
-                    res_card = fut.result()
-                    drafted_map[cid] = res_card
-                    m_info = res_card["synthesisMeta"]
-                    print(
-                        f"  [LOOP-{rounds}R {m_info['model']}] {cid}: {m_info['charCount']} chars | "
-                        f"score45 {m_info.get('initialScore45')}->{m_info.get('finalScore45')} | "
-                        f"terms={m_info.get('uniqueDomainTerms')} | reasoning={m_info.get('reasoningTokens')} tokens"
-                    )
-            drafted = [drafted_map[c["cardId"]] for c in selected_cards]
+                    base_c = futs[fut]
+                    cid = base_c["cardId"]
+                    try:
+                        res_card = fut.result()
+                        drafted_map[cid] = res_card
+                        m_info = res_card["synthesisMeta"]
+                        print(
+                            f"  [LOOP-{rounds}R {m_info['model']}] {cid}: {m_info['charCount']} chars | "
+                            f"score45 {m_info.get('initialScore45')}->{m_info.get('finalScore45')} | "
+                            f"terms={m_info.get('uniqueDomainTerms')} | reasoning={m_info.get('reasoningTokens')} tokens"
+                        )
+                    except OffPeakWindowGuardError as guard_err:
+                        print(f"  [OFF-PEAK GUARD] {guard_err}")
+                        offpeak_blocked = True
+                        break
+                    except Exception as exc:
+                        fallback_c = existing_ds_by_id.get(cid)
+                        if fallback_c is not None:
+                            fb_copy = dict(fallback_c)
+                            fb_copy["computedAnchors"] = base_c["computedAnchors"]
+                            fb_copy["triggerEvent"] = args.trigger
+                            drafted_map[cid] = fb_copy
+                            print(f"  [WARN] {cid} transient error ({exc}); retained previous verified monograph.")
+                        else:
+                            raise
+            if offpeak_blocked:
+                print("Scheduled run deferred to off-peak window; keeping existing verified domain-trends.json unchanged.")
+                return 0
+            drafted = [drafted_map[c["cardId"]] for c in selected_cards if c["cardId"] in drafted_map]
 
         for c in drafted:
             c["triggerEvent"] = args.trigger
@@ -1454,7 +1476,7 @@ def main() -> int:
         "edition": "2026Q4",
         "synthesisPolicy": {
             "batch": f"完整 7×7 全矩阵六维决策专论（49 篇，篇均 {avg_chars:,} 字；含 {ds_cnt} 篇 DeepSeek Max 满血思考合成 + 6 套高清白底交互图表）",
-            "refreshCadence": "底层交互图表随公开源自动同步；文字专论采取 Python 统计锚点预计算 + 分领域专报级提示词 + DeepSeek 最高思考强度（effort=max）多轮自我审校迭代 + 站内实体 ID 与数值硬性校验自动上线机制。",
+            "refreshCadence": "底层交互图表随公开源原频率自动抓取同步；文字专论采取每周日凌晨谷段统一刷新机制（Python 统计锚点预计算 + 分领域专报级提示词 + DeepSeek 最高思考强度 effort=max 四轮自审迭代 + 站内实体 ID 与数值硬性校验自动上线）。",
             "boundaryNotice": "本专栏每篇均为跨来源六维结构化决策专论（如实展示实际采用模型、最高思考强度 effort=max、自我审校轮数与思考 tokens）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
             "allowedManualTriggers": ALLOWED_TRIGGERS,
         },

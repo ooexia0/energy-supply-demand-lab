@@ -214,7 +214,7 @@ def draft_one(item, doc, prompt, key, model, base, rounds=3):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--limit", type=int, default=6, help="maximum number of new drafts in this run")
+    parser.add_argument("--limit", type=int, default=16, help="maximum number of new drafts in this weekly off-peak run")
     parser.add_argument("--id", action="append", default=[], help="draft only these policy ids (repeatable)")
     parser.add_argument("--model", default="", help="override DeepSeek model name")
     parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")

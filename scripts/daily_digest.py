@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deepseek_engine import (  # noqa: E402
     EXECUTIVE_BRIEFING_CHARTER,
     PIPELINE_SCENARIO_FRAMEWORKS,
+    OffPeakWindowGuardError,
     call_deepseek_max,
     get_scenario_settings,
     run_iterative_briefing_loop,
@@ -250,7 +251,8 @@ def hotspot_topics():
 
 
 DIGEST_SCHEMA_HINT = (
-    '{"items":[{"title":"不超过30字的专报判断式陈述句","summary":"140至250字行业专报摘编：先准确交代核心数据与同比变化，再说明主要结构特征或政策规则，最后平实点明对电力供需形势、保供调节或燃料成本的影响",'
+    '{"overviewBrief":"100至180字专报式当日供需热点总览导语：提炼当日国内外电力供需形势、燃料量价变化与重点政策市场动向",'
+    '"items":[{"title":"不超过30字的专报判断式陈述句","summary":"140至250字行业专报摘编：先准确交代核心数据与同比变化，再说明主要结构特征或政策规则，最后平实点明对电力供需形势、保供调节或燃料成本的影响",'
     '"topics":["从给定主题中选1至3个"],"region":"全球/全国/南方区域/具体省区","sourceIds":["c1"],'
     '"hotspot":"相关热点专题id或null","confidence":"high/medium/low","reviewNote":"复核提示"}],"skipped":"简述未收录的主要原因"}'
 )
@@ -375,7 +377,7 @@ def main():
                "candidates": [{k: c.get(k, "") for k in ("id", "title", "publisher", "date", "snippet", "text")} for c in candidates]}
     try:
         result, loop_meta = draft_digest_with_loop(key, model, base, payload, rounds=rounds)
-    except RuntimeError as error:
+    except (OffPeakWindowGuardError, RuntimeError) as error:
         print(error)
         return
     items = build_items(result, candidates, hotspots)
@@ -396,6 +398,7 @@ def main():
             "按 docs/writing-style.md 核对专报提炼性与术语准确性",
             "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布",
         ],
+        "overviewBrief": str(result.get("overviewBrief") or "").strip()[:260],
         "items": items,
         "skipped": result.get("skipped", ""),
         "dataNotes": notes,

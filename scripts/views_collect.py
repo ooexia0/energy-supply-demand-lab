@@ -671,9 +671,9 @@ def run_batches(readable, key, model, base, size, workers, rounds=3):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--days', type=int, default=2, help='look-back window in days (use 365 for full-year backfill)')
-    parser.add_argument('--per-feed', type=int, default=12, help='items kept from each feed')
-    parser.add_argument('--limit', type=int, default=85, help='maximum new articles per run')
+    parser.add_argument('--days', type=int, default=8, help='look-back window in days (8 days for weekly cadence; 365 for full-year backfill)')
+    parser.add_argument('--per-feed', type=int, default=20, help='items kept from each feed')
+    parser.add_argument('--limit', type=int, default=120, help='maximum new articles per run')
     parser.add_argument('--batch', type=int, default=5, help='articles per model request')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--model', default='', help='override DeepSeek model name')
@@ -729,6 +729,9 @@ def main():
     model, rounds, _ = get_scenario_settings('views_collect', args.model, args.loop_rounds)
     base = os.environ.get('DEEPSEEK_BASE_URL', '').strip() or 'https://api.deepseek.com'
     views, skipped, failures, usage = run_batches(readable, key, model, base, args.batch, args.workers, rounds=rounds)
+    if not views and failures:
+        print('No views extracted (all batches failed or deferred by off-peak guard):', failures[0])
+        return
     for n, view in enumerate(views, 1):
         view['id'] = f'{name}-{n:03d}'
     REVIEW.mkdir(parents=True, exist_ok=True)

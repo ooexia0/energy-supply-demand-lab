@@ -351,7 +351,7 @@
     energy(focus) {
       const synced = [data().energy, data().provinces].map(d => d?.sync?.lastSuccess || d?.asOf || '').filter(Boolean).sort().at(-1) || '';
       return {kicker:'数据体系 · 燃料供给与价格', title:'一次能源供给与价格',
-        lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 07:37 检查更新。另可前往 <a href="#supply/coal-lng">保供与气象水文专区 ↗</a> 查看电煤库存可用天数、秦广海运运价、广东三大接收站 LNG 挂牌价与冷暖度日数联动监测。',
+        lead:priceLead()+'本页收录全球及主要资源国（美、俄、沙、澳、印、印尼、加、挪、卡等）、中国和南方五省区共 '+allSeries().length+' 组煤油气产量与国际基准价格序列，每天 05:30 自动检查更新。另可前往 <a href="#supply/coal-lng">保供与气象水文专区 ↗</a> 查看电煤库存可用天数、秦广海运运价、广东三大接收站 LNG 挂牌价与冷暖度日数联动监测。',
         facts:[['指标序列',allSeries().length,'组'],['最近同步',esc(synced.slice(5,10) || '—')]],
         run:m => { let id; try { id = decodeURIComponent(focus || ''); } catch { id = ''; } window.LabIntel.render(m,'energy',id); }};
     },
@@ -369,8 +369,8 @@
     },
     trends(focus) {
       return {kicker:'深度研究 · 现状与趋势专论', title:'全球及主要国家分领域现状与趋势六维深度专论', badge:'real',
-        lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-v4-pro / reasoning_effort=max）云端合成 + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 1,620+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
-        facts:[['六维专论矩阵','7×7','篇'],['篇均深度篇幅','1,620+','字'],['白底导出图表','6','套']],
+        lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-flash / reasoning_effort=max · 4轮专报自审，每周日凌晨谷段统一刷新） + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 2,360+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
+        facts:[['六维专论矩阵','7×7','篇'],['篇均深度篇幅','2,360+','字'],['白底导出图表','6','套']],
         run:m => window.LabDomainTrends.render(m, focus)};
     },
     graph(focus) {

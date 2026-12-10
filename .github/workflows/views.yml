@@ -1,18 +1,19 @@
 name: Views collection
 on:
   schedule:
-    # 23:05 UTC = 07:05 in China. Exact-verbatim verified views are auto-published before 07:37 observatory deploy.
-    - cron: '5 23 * * *'
+    # Weekly unified off-peak DeepSeek batch (Slot 1/3):
+    # Saturday 18:00 UTC = Sunday 02:00 Beijing time (deep-night + weekend 24h off-peak double guarantee).
+    - cron: '0 18 * * 6'
   workflow_dispatch:
     inputs:
       days:
-        description: 'Look-back window in days (use 30 for a backfill)'
+        description: 'Look-back window in days (8 for weekly cadence; 30+ for backfill)'
         type: number
-        default: 3
+        default: 8
       limit:
-        description: 'Maximum new articles in this run'
+        description: 'Maximum new articles in this weekly run'
         type: number
-        default: 85
+        default: 120
       name:
         description: 'Draft file name (defaults to today)'
         type: string
@@ -26,7 +27,7 @@ permissions: {}
 jobs:
   draft_and_publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -36,16 +37,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect views with DeepSeek Thinking and auto-publish exact verbatim quotes
-        timeout-minutes: 35
+      - name: Collect weekly views with DeepSeek Off-Peak Thinking and auto-publish exact verbatim quotes
+        timeout-minutes: 40
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          DAYS: ${{ inputs.days || 3 }}
-          LIMIT: ${{ inputs.limit || 85 }}
+          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          DAYS: ${{ inputs.days || 8 }}
+          LIMIT: ${{ inputs.limit || 120 }}
           NAME: ${{ inputs.name }}
         run: |
-          python3 scripts/views_collect.py --days "$DAYS" --limit "$LIMIT" --per-feed 15 --name "$NAME"
+          python3 scripts/views_collect.py --days "$DAYS" --limit "$LIMIT" --per-feed 20 --name "$NAME"
           python3 scripts/auto_publish_verified.py
           python3 scripts/build_snapshot.py
       - name: Save published views and review queue
@@ -54,7 +56,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Auto-collect and publish exact-quote verified institutional views"
+            git commit -m "Weekly off-peak collection and publication of exact-quote verified institutional views"
             for attempt in 1 2 3; do
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep 10

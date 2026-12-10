@@ -110,6 +110,9 @@ def auto_publish_digests() -> tuple[int, int]:
             added_items += 1
             day_added += 1
 
+        ov_brief = trim_clean(draft.get("overviewBrief", ""), 240)
+        if ov_brief and len(ov_brief) >= 24:
+            existing_day["overviewBrief"] = ov_brief
         if existing_day["items"]:
             days_by_date[day_date] = existing_day
         if day_added > 0 and draft.get("status") == "pending":
@@ -119,6 +122,35 @@ def auto_publish_digests() -> tuple[int, int]:
 
     digest["days"] = sorted(days_by_date.values(), key=lambda d: d["date"], reverse=True)[:400]
     digest_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Synchronize Hotspot Overview (`data/hotspots.json`) daily pulse & topic latest linked dates
+    hs_path = DATA / "hotspots.json"
+    if hs_path.exists() and digest["days"]:
+        hs = json.loads(hs_path.read_text(encoding="utf-8"))
+        latest_d = digest["days"][0]
+        brief_txt = str(latest_d.get("overviewBrief") or "").strip()
+        if not brief_txt:
+            top_titles = [it["title"].rstrip("。；;") for it in latest_d.get("items", [])[:3] if it.get("title")]
+            brief_txt = "；".join(top_titles) + "。" if top_titles else ""
+        new_ov = {
+            "date": latest_d["date"],
+            "itemCount": len(latest_d.get("items", [])),
+            "brief": brief_txt,
+        }
+        hs_changed = hs.get("dailyOverview") != new_ov
+        hs["dailyOverview"] = new_ov
+        for topic in hs.get("topics", []):
+            tid = topic.get("id")
+            newest_link = next(
+                (d["date"] for d in digest["days"] if any(it.get("hotspot") == tid for it in d.get("items", []))),
+                None,
+            )
+            if newest_link and topic.get("latestLinkedDate") != newest_link:
+                topic["latestLinkedDate"] = newest_link
+                hs_changed = True
+        if hs_changed:
+            hs_path.write_text(json.dumps(hs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     total_items = sum(len(d["items"]) for d in digest["days"])
     return added_items, total_items
 

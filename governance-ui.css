@@ -380,3 +380,25 @@
   margin-top: 1.1rem;
   text-align: center;
 }
+
+.gov-hotspot-pulse {
+  margin: 0 0 1.4rem;
+  padding: 0.9rem 1.15rem;
+  border-left: 3px solid #0b7d70;
+  background: rgba(11, 125, 112, 0.055);
+  border-radius: 0 8px 8px 0;
+}
+.gov-hotspot-pulse > span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7d70;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.3rem;
+}
+.gov-hotspot-pulse > p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink, #1b2422);
+}
