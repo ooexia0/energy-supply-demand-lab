@@ -4,7 +4,7 @@
  "title": "关于进一步加快电力现货市场建设工作的通知(发改办体改〔2023〕813号)",
  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202311/t20231101_1361704.html",
  "category": "market",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-08T19:54:34+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -61,5 +61,8 @@
   "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
   "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
   "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
- ]
+ ],
+ "reviewedBy": "agent",
+ "reviewSummary": "逐条回原文核对：连续运行一年以上并按出清结果调度结算可按程序转正式运行、福建浙江及八省节点（原文为“力争在2023年底前开展长周期结算试运行”，“力争”已保留）、2030年新能源全面参与市场节点与“价格接受者”结算安排均与原文一致。库内旧稿“其他非试点省份2023年底前普遍开展长周期结算试运行”超出原文，原文为“其他地区（除西藏外）……力争在2023年底前具备结算试运行条件”，已一并更正。平台日期2023-11-01为发改委网站发布日，正文落款为2023年10月12日，不改动。",
+ "publishedAt": "2026-12-10T13:43:56+08:00"
 }

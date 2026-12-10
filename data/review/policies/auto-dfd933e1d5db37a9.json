@@ -4,7 +4,7 @@
  "title": "关于加强绿色电力证书与节能降碳政策衔接大力促进非化石能源消费的通知(发改环资〔2024〕113号)",
  "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202402/t20240202_1363856.html",
  "category": "transition",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-08T19:54:34+08:00",
  "model": "deepseek-flash",
  "usage": {
@@ -62,5 +62,8 @@
   "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
   "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
   "按 docs/writing-style.md 修改措辞，核对完成后将 status 改为 approved，再运行 python scripts/publish_policy_notes.py"
- ]
+ ],
+ "reviewedBy": "agent",
+ "reviewSummary": "非化石能源不纳入能耗总量和强度调控、十四五省级节能目标责任评价考核扣除可再生能源核电消费量、跨省绿证抵扣原则上不超过所需节能量50%且按绿证流向计入受端不再计入送端、绿证仅可交易一次并禁止第三方收储转卖、不得摊派购买任务和限制跨省交易、价格由市场形成，均与原文一致。库内旧稿“严禁重复扣除”程度重于原文“避免重复扣除”，按原文口径改写。发文机关按落款补全为国家发展改革委、国家统计局、国家能源局。",
+ "publishedAt": "2026-12-10T13:43:56+08:00"
 }
