@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
-"""Unified DeepSeek Max-Thinking & Multi-Round Executive-Briefing Engine.
+"""Unified DeepSeek Max-Thinking & Multi-Round Industry-Briefing Engine.
 
-Provides:
-1. Hard-enforced maximum thinking intensity (`thinking={"type": "enabled"}`, `reasoning_effort="max"`)
-   across both `deepseek-flash` and `deepseek-v4-pro` with full token & latency telemetry.
-2. Scenario-specific executive-briefing (`专报式`) prompts tailored to 10 distinct energy & power
-   research scenarios (`trends:energy`, `trends:demand`, `trends:generation`, `trends:planning`,
-   `trends:industry`, `trends:forecast`, `trends:business`, `policy_notes`, `daily_digest`, `views_collect`).
-3. Programmatic domain-quality auditor (checking anchor/quote fidelity, 90+ power-system professional
-   terms, banned PR clichés, lead-sentence framing sharpness, and cross-section redundancy).
-4. Multi-round adversarial self-refinement loop (`run_iterative_briefing_loop`, configurable 3–5 rounds)
-   with monotonic verified-checkpoint protection so quality strictly improves without losing data anchors.
+Aligned strictly with the authentic institutional style and terminology of:
+  - 中国电力企业联合会（《全国电力供需形势分析预测报告》）
+  - 国网能源研究院（《中国电力供需分析报告》《中国能源电力发展展望》）
+  - 电力规划设计总院（《中国电力发展报告》）与南方电网能源发展研究院
 """
 from __future__ import annotations
 
@@ -26,8 +20,6 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_PATH = ROOT / "docs" / "writing-style.md"
 UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-
-# Empirical model routing configuration (automatically updated/verified by benchmark_deepseek_models.py)
 CONFIG_PATH = ROOT / "data" / "review" / "benchmarks" / "active-deepseek-config.json"
 
 DEFAULT_SCENARIO_CONFIG: dict[str, dict[str, Any]] = {
@@ -37,100 +29,108 @@ DEFAULT_SCENARIO_CONFIG: dict[str, dict[str, Any]] = {
     "views_collect": {"model": "deepseek-flash", "rounds": 4, "reasoning_effort": "max"},
 }
 
+# 1. Empty PR clichés & filler transitions
 BANNED_CLICHES: tuple[str, ...] = (
-    "赋能", "抓手", "助力", "打造", "深耕", "持续发力", "全方位", "多维度",
-    "注入强劲动能", "谱写新篇章", "迈上新台阶", "值得注意的是", "值得一提的是",
+    "赋能", "抓手", "打造", "深耕", "全方位", "多维度",
+    "注入强劲动能", "谱写新篇章", "值得注意的是", "值得一提的是",
     "不难看出", "由此可见", "综上所述", "总而言之", "总的来说", "众所周知",
     "显而易见", "蝴蝶效应", "黑天鹅", "灰犀牛", "风暴眼", "主动脉", "按下加速键",
-    "压舱石", "重磅", "震撼", "史诗级", "颠覆性", "本文将", "让我们", "下面我们",
+    "重磅", "震撼", "史诗级", "颠覆性", "本文将", "让我们", "下面我们",
 )
 
-# 92 canonical energy & power planning / market economics domain terms across 6 sub-disciplines
+# 2. Unnatural AI coinages, stiff translationese & software-manual phrasing (strictly forbidden!)
+AWKWARD_AI_COINAGES: tuple[str, ...] = (
+    "结构极化", "增量结构极化", "部门极化", "总量平台", "形态尖峰化",
+    "耦合窗口", "水文耦合窗口", "跨区互济刚性", "互济刚性", "断面刚性", "送受电刚性",
+    "三层实证链", "实证链", "外生脉冲", "内生中枢", "ELCC折减", "ELCC衰减",
+    "LDC尖峰", "LDC前50", "LMP出清", "Dunkelflaute", "规划前端须把", "单一序列",
+)
+
+# 3. Authentic, idiomatic Chinese power-industry vocabulary (modeled on CEC / SGERI / EPPEI / NEA reports)
 POWER_DOMAIN_LEXICON: tuple[str, ...] = (
-    # 1. Load & demand characteristics
-    "全社会用电量", "最大统调负荷", "统调负荷", "负荷率", "同时率", "峰谷差", "峰谷差率",
-    "夏冬双峰", "日内双峰", "午间深谷", "鸭子曲线", "净负荷", "晚峰爬坡", "3小时爬坡",
-    "负荷持续曲线", "LDC", "尖峰负荷", "度日数", "CDD", "HDD", "气温弹性", "气象还原",
-    "春节错期", "常温同日历", "内生增速", "电力消费弹性系数",
-    # 2. Generation & adequacy
-    "统调装机", "有效承载容量", "ELCC", "置信出力", "可靠容量", "利用小时", "最小技术出力",
-    "深度调峰", "顶峰裕度", "顶峰能力", "备用率", "旋转备用", "来水距平", "季调节", "年调节",
-    "枯水期", "汛期", "弃风弃光", "消纳裕度", "容量充裕度", "基荷电源", "灵活性调节资源",
-    # 3. Inter-regional & grid balance front-end
-    "西电东送", "跨省区送受电", "送受电曲线", "余缺互济", "源荷逆向分布", "受端电网", "送端基地",
-    "分省发用电平衡", "电量缺口", "电力硬缺口", "异步互联", "外受电比例",
-    # 4. Macro-industry & IO coupling
-    "LMDI", "规模效应", "结构效应", "单耗效应", "单位GDP电耗", "单位增加值电耗",
-    "投入产出", "完全耗电系数", "直接耗电系数", "四大高载能", "高载能行业",
-    "高技术及装备制造", "新三样", "产电背离", "终端电气化率", "电能替代", "清洁电气化",
-    # 5. Power market & pricing mechanisms
-    "现货市场", "日前现货", "实时现货", "节点边际电价", "LMP", "分区电价", "负电价",
-    "出清价格", "边际定价机组", "两部制电价", "容量电价", "容量市场", "容量补偿",
-    "分时电价", "峰谷价差", "中长期合同", "机制电价", "差价合约", "CfD", "购电协议", "PPA",
-    # 6. Emerging business models & carbon coupling
-    "虚拟电厂", "VPP", "需求响应", "聚合基线", "绿电直连", "算电协同", "PUE",
-    "独立储能", "构网型储能", "容量租赁", "一次调频", "辅助服务", "车网互动", "V2G", "V1G",
-    "绿证", "碳排放双控", "CBAM", "电碳耦合",
+    # Demand & load characteristics
+    "全社会用电量", "最大用电负荷", "统调最高负荷", "最大负荷", "平稳较快增长",
+    "用电结构", "新旧动能", "传统高载能", "高载能行业", "高技术及装备制造",
+    "充换电服务", "互联网数据服务", "算力中心", "数据中心", "现代服务业",
+    "迎峰度夏", "迎峰度冬", "夏冬双峰", "峰谷差", "负荷率", "同时率",
+    "气温波动", "基数效应", "内生增长", "电力消费弹性",
+    # Supply, capacity & system balance
+    "发电装机", "非化石能源", "新增装机", "新增发电量", "主力电源",
+    "支撑性", "调节性电源", "煤电", "兜底保供", "灵活调节", "深度调峰",
+    "有效装机容量", "可靠出力", "置信出力", "利用小时", "来水偏枯", "流域来水",
+    "水库蓄能", "新能源消纳", "弃风弃光", "总体平衡", "紧平衡", "高峰时段",
+    "供需偏紧", "顶峰保供", "顶峰能力", "备用裕度",
+    # Inter-regional & planning
+    "西电东送", "跨省跨区", "余缺互济", "错峰互济", "送受端",
+    "电量与电力", "分时段平衡", "极端天气", "源网荷储协同", "新型电力系统",
+    "终端电气化", "电能替代", "单位GDP能耗", "单位GDP电耗",
+    # Market mechanisms & emerging business
+    "全国统一电力市场", "中长期交易", "电力现货市场", "分时价格信号", "容量电价",
+    "容量补偿", "分时电价", "峰谷价差", "绿电交易", "绿证", "碳排放双控",
+    "虚拟电厂", "需求侧响应", "新型储能", "抽水蓄能", "车网互动", "绿电直连",
 )
 
-EXECUTIVE_BRIEFING_CHARTER = """【专报式语言与框架总纲（硬性执行）】
-1. 角色与文体定位：你正在撰写呈送国家级能源电力规划院总工办与电网企业战略智库的《能源电力供需决策参阅专报》。文风必须体现“高提炼性、强框架感、硬核机理穿透、纯正内行语汇”，绝不写平铺直叙的教科书综述、新闻通稿或空泛评论。
-2. 提炼性铁律（首句定论先行）：每个章节/段落/条目的第一句话，必须是高度凝练的【机制性或结构性定论句】，一针见血点破核心供需矛盾、结构张力或趋势拐点；后续句子用精确统计锚点、同比/复合变幅与因果链条做严密支撑。严禁以“近年来”“随着……推进”“在……背景下”等空洞背景铺垫开篇。
-3. 框架性铁律（二元/三元张力与五环闭环）：善于用结构化张力框架统摄复杂事实（如“电量总体宽裕与尖峰时段硬缺口并存”“装机占比跃升与有效承载容量ELCC折减错配”“气象度日数外生脉冲与产业转型内生中枢剥离”“现货分时边际信号与容量固定成本回收双轨协同”），严格按【总量锚点→结构极化→物理/价格传导机理→刚性约束阈值→量化测算/规划落点】推进逻辑。
-4. 纯正行业术语：必须精准使用能源电力规划与市场经济学术语（如全社会用电量、最大统调负荷、负荷率、同时率、净负荷鸭子曲线、晚峰3小时爬坡、LDC尖峰前50/300小时、CDD/HDD度日数弹性、常温同日历内生增速、有效承载容量ELCC、煤电最小技术出力与深度调峰、流域来水距平、季调节库容、跨省送受电刚性、LMDI规模/结构/单耗效应、完全耗电系数、节点/分区现货边际电价LMP、负电价出清、两部制容量电价、绿电物理直连、PPA/CfD、虚拟电厂聚合基线、车网互动V1G/V2G等）。
-5. 禁用套话黑名单（出现即判定不合格）：严禁出现“赋能、抓手、助力、打造、深耕、持续发力、全方位、多维度、注入强劲动能、压舱石（须改称基荷与容量支撑电源）、值得注意的是、值得一提的是、不难看出、由此可见、综上所述、总而言之、黑天鹅、灰犀牛、重磅、史诗级、本文将、让我们”等词汇。
-6. 规划前端职责边界：严格聚焦宏观能源平衡、负荷需求特性、电源结构充裕度、时段供需平衡校核与电价市场机制；严禁越界臆测具体500kV/220kV变电站选址布点、输电断面N-1电磁暂态潮流仿真或继电保护整定。"""
+EXECUTIVE_BRIEFING_CHARTER = """【能源电力行业专报写作总则（对标中电联、国网能源院、电规总院专报语态）】
+1. 角色与语感定位：你是在中国电力企业联合会（中电联）、国网能源研究院、电力规划设计总院或南方电网能源院工作多年的资深供需研究专家，正在执笔呈送行业主管部门与电网集团领导的《能源电力供需形势与规划研究专报》。行文必须**庄重平实、提炼站位高、框架层次清晰、用词纯正顺口**——要让国内能源电力行业专家一读就觉得是“行内人写的成熟专报”。
+2. 提炼站位与首句要求：
+   - 每一部分首句直接给出**高层级、符合行业共识话语体系的总体判断**（例如：“我国电力消费保持平稳较快增长，呈现总量稳增、结构优化、新旧动能加快转换的运行态势”“当前全国电力供需总体紧平衡，保供主要矛盾已从传统的年度电量总量不足，转向阶段性、区域性、时段性电力平衡偏紧”）。
+   - 提炼主矛盾要站在**宏观经济韧性、产业结构升级、保供安全与绿色转型统筹、源网荷储协同、全国统一电力市场建设**的全局高度，切忌把局部算法名词、公式缩写或过于细碎的技术指标硬塞进首句总判断。
+3. 框架组织要求：
+   - 严格遵循国内权威专报的成熟论证脉络：**“总体态势定性 → 核心统计指标与同比/阶段变化支撑 → 分产业/分区域/分电源结构剖析 → 阶段性或深层次制约因素 → 规划与政策着力点（可用‘一是……二是……三是……’清晰展开）”**。
+4. 遣词造句铁律（必须用纯正国内行业通用词，严禁生造概念词与翻译腔）：
+   - ✅ 推荐使用的地道行业表达：全社会用电量、统调最高用电负荷、平稳较快增长、总量稳增、结构优化、新旧动能转换、传统高载能行业用电增速放缓、高技术及装备制造业领跑、充换电服务与算力中心等新业态从“边际增量”成长为“核心增量”、迎峰度夏/迎峰度冬、夏冬双峰特征趋显、最大负荷增速快于用电量增速、系统峰谷差持续拉大、清洁能源从“补充电源”向“主力电源”加速转变、高峰时段有效装机容量（或可靠出力）相对不足、煤电由电量主体向兜底保供与灵活调节电源转型、极端高温寒潮与流域来水偏枯叠加、跨省跨区错峰余缺互济、电量与电力并重、常态与极端天气情景兼顾、源网荷储协同配置、中长期合同压舱与现货市场分时价格信号衔接、容量电价机制、虚拟电厂与需求侧响应。
+   - ❌ 严禁出现的生造词、翻译腔与软件说明书腔（出现即不合格）：严禁自造`总量平台`、`增量结构极化`、`结构极化`、`日内形态尖峰化`、`气象—水文耦合窗口`、`跨区互济刚性`、`断面刚性`、`三层实证链`、`外生脉冲`、`内生中枢`、`单一序列`等生僻拗口词；严禁在中文总判断里裸甩`ELCC折减`、`LDC前50小时`、`LMP出清`、`Dunkelflaute`等英文缩写（确需提及国际指标时，一律写自然中文，如“新能源高峰时段可靠出力系数偏低”“尖峰负荷持续时间短但峰值高”“节点电价”）；严禁出现`赋能、抓手、打造、深耕、全方位、多维度、值得注意的是、综上所述、黑天鹅、重磅、史诗级`等空泛套话。
+5. 业务职责边界：聚焦宏观能源平衡、电力需求研判、电源结构转型、电力电量平衡与电力市场机制研究；不跨界臆测具体电压等级变电站选址布点、输电断面电磁暂态潮流计算或继电保护整定。"""
 
 TREND_DOMAIN_FRAMEWORKS: dict[str, str] = {
-    "energy": """【细分场景专属框架：一次能源发展、安全边界与电气化转换】
-- 必须纳入考量的核心因素：①一次能源消费总量增速与单位GDP能耗强度；②煤、油、气分品种自给率、进口通道集中度及地缘溢价暴露风险；③一次能源投入发电转换的比重与火电/核电热力学转换损耗结构；④终端能源消费电气化率（TFEC，注意区分中电联口径与国际IEA/Enerdata口径）及清洁电能占终端比重；⑤化工原料用煤/用油等非电刚性边界。
-- 达标结论标准：必须定量揭示“本土资源安全底线—发电转换效率跃迁—终端电能替代斜率”三者间的耦合关系与2030/2035量化演进区间。""",
+    "energy": """【场景分析要点：能源发展现状与趋势（对标《中国能源电力发展展望》专报口径）】
+- 重点分析因素：①一次能源消费总量走势与单位GDP能耗下降态势；②煤炭兜底保障与清洁高效利用、油气增储上产与对外依存安全边界、非化石能源消费比重提升节奏；③一次能源向电力转换的比重提升（发电用能占一次能源比重）；④工业、建筑、交通等终端部门电能替代深度与终端用能电气化率（注意区分中电联口径与国际能源署口径）；⑤石化化工原料用能等非电利用客观规律。
+- 结论提炼标准：立足“先立后破、统筹能源安全保障与绿色低碳转型”，清晰界定传统化石能源峰值平台期特征、非化石能源替代主体地位及终端电气化提升路径。""",
 
-    "demand": """【细分场景专属框架：电力需求增长动能、负荷特性与气象日历剥离】
-- 必须纳入考量的核心因素：①全社会用电量（或发电侧总需求）表观增速 vs 剔除降温/采暖度日数（CDD/HDD）与春节错期后的常温同日历内生增速；②一产、二产（高载能vs高技术装备）、三产（智算/数据中心vs充换电服务）与城乡居民四部门增长贡献率极化；③电量增速与最大统调负荷增速的剪刀差（统调负荷率升降）；④高比例分布式光伏与空调/采暖/无序充电叠加下的日内双峰、午间深谷与晚峰爬坡特性。
-- 达标结论标准：必须剥离外生极端气温脉冲与内生经济动能，明确给出需求增长中枢、尖峰化斜率（如LDC尖峰前50/300小时特征）及核心拉动极。""",
+    "demand": """【场景分析要点：电力需求发展与负荷特性（对标中电联《全国电力供需形势分析预测报告》口径）】
+- 重点分析因素：①全社会用电量（或国际可比发电侧用电需求）增长态势，客观区分气温波动、上年基数、节假日错期等短期扰动因素与宏观经济拉动的内生用电增长韧性；②三次产业及居民生活用电结构演变——传统高载能行业（钢铁、建材、有色、化工）用电进入峰值平台期或增速放缓，高技术及装备制造业、互联网数据服务（算力中心）、充换电服务业等新动能用电快速增长并拉动增量贡献率提升；③负荷特性变化——迎峰度夏、迎峰度冬期间最大负荷屡创新高，夏冬双峰特征凸显，最大负荷增速快于用电量增速，系统日内峰谷差拉大、尖峰负荷持续时间短但峰值高。
+- 结论提炼标准：用顺畅地道的行业判断概括“用电总量韧性、产业新旧动能转换、负荷尖峰化与季节双峰特征”，切忌使用“结构极化”“总量平台”“形态尖峰化”等生造词。""",
 
-    "generation": """【细分场景专属框架：电源装机演进、有效可靠容量（ELCC）与系统调节裕度】
-- 必须纳入考量的核心因素：①风光水核气煤年度装机净新增与老旧机组净退役双向演变；②名义装机占比、实际发电量占比、尖峰保供时段有效承载容量（ELCC/置信出力）三者的结构性剪刀差；③新能源高渗透下的弃风弃光率、午间现货负电价时长与系统消纳红线；④煤电/气电利用小时数走低背景下的最小技术出力改造、深度调峰定位与容量成本回收；⑤流域来水丰枯波动与季调节水库、核电基荷、抽蓄及新型储能的时空互补性。
-- 达标结论标准：必须穿透“名义装机高速扩张但极端时段有效顶峰裕度依然偏紧”的物理机理，明确调节电源与长时/短时储能的配置匹配准则。""",
+    "generation": """【场景分析要点：电源建设与供应结构转型（对标电规总院《中国电力发展报告》口径）】
+- 重点分析因素：①发电装机总规模跨越与新增装机结构，风电、太阳能发电装机快速增长，清洁能源加速由“补充电源”向“主力电源”演进，新增非化石能源发电量成为满足全社会新增用电量的主体；②装机占比、发电量占比与高峰时段可靠出力之间的结构性差异——新能源出力受天气影响波动较大，在晚峰及极端天气时段有效供应能力弱于传统电源；③煤电功能定位由常规主力发电电源向基础保障性和系统调节性电源转型（利用小时变化、灵活性改造与兜底保供作用），气电顶峰调节、常规水电丰枯特性、核电安全有序发展、抽水蓄能与新型储能协同配置；④局部地区新能源消纳压力与合理利用率边界。
+- 结论提炼标准：站在系统安全保供与清洁转型协同的高度，讲清“新能源装机与电量快速增长”同“高峰时段可靠支撑能力与灵活调节资源仍需夯实”之间的辩证关系。""",
 
-    "planning": """【细分场景专属框架：中长期能源电力规划、复合极端保供与源网荷储时序协同】
-- 必须纳入考量的核心因素：①2025实绩基线对照2030/2035法定规划核心指标（非化石能源占比、新能源装机、电气化率、绿电考核）的达标进度与剩余攻坚斜率；②“极端高温/寒潮 + 流域连续枯水 + 晚峰无光低风（Dunkelflaute）”多灾害复合场景下的系统顶峰硬缺口校核；③大型风光基地/海风投产周期与跨省区送受电通道、受端本地支撑电源建设时序匹配性；④碳排放双控全面转向地方与重点行业绿电消费硬约束的传导路径。
-- 达标结论标准：必须提炼出规划期（如“十五五”及2035远景）最刚性的物理与制度约束边界，指出传统确定性电量平衡向概率性8760h容量充裕度校核升级的具体抓点。""",
+    "planning": """【场景分析要点：能源电力中长期规划与供需平衡（对标“十五五”电力规划前期研究专报口径）】
+- 重点分析因素：①2025年发展实绩基线与2030年（“十五五”期末）非化石能源占比、新能源装机规模、电网投资与电气化水平等核心规划目标的衔接节奏；②全国及重点区域电力供需形势演变——由传统的年度电量总量短缺，转向阶段性、区域性、时段性电力供需偏紧；③迎峰度夏持续高温、迎峰度冬寒潮冰冻与主要水电流域来水偏枯、风光小发叠加情景下的保供风险应对；④大型风光基地开发、跨省跨区输电通道送受电协同、受端省份支撑性电源建设与配电网承载力提升；⑤能耗双控向碳排放双控全面转型对绿电消费与电源布局的引导。
+- 结论提炼标准：高层级提炼规划期统筹发展和安全的核心任务，从电源结构优化、跨省区余缺互济、电网承载与灵活调节能力建设、需求侧资源挖潜等方面提出条理清晰的规划建议。""",
 
-    "industry": """【细分场景专属框架：宏观经济产业演进、LMDI三因子分解与投入产出电耗传导】
-- 必须纳入考量的核心因素：①单位GDP电耗与宏观电力消费弹性系数偏离历史均值（如>1.0或<0.8）的深层成因；②基于不变价增加值的LMDI经济规模效应、产业结构效应、行业单耗效应三因子正负贡献拆解；③钢铁/建材/有色/化工四大高载能存量平台期（及绿电铝西移/东南亚镍冶炼等空间重构）vs 高技术装备制造、新三样、半导体晶圆与AI算力服务业的边际电耗拉动；④基于投入产出表的上下游完全耗电乘数与重点工业品“实物产量—行业用电”背离诊断。
-- 达标结论标准：必须讲清电耗强度升降背后的真实产业换挡逻辑，严防将“终端电气化替代与制造链深化推升电耗”误判为粗放式能效倒退。""",
+    "industry": """【场景分析要点：宏观经济产业发展与产电关系（对标行业“电力看经济”与结构分析专报口径）】
+- 重点分析因素：①宏观经济增长与电力消费弹性系数变化成因（解析为何在产业转型期电力消费增速高于或接近GDP增速）；②经济规模扩张、产业结构优化升级、重点行业单位产值电耗变化三方面对用电增长的拉动与抵消作用；③传统四大高载能行业存量优化与区域布局调整（如向清洁能源富集地区转移），先进制造业（电气机械、计算机通信电子、汽车制造）与数字经济现代服务业对用电增长的支撑引领；④高耗能工业品实物产量与用电走势对照及终端各环节电能替代的拉动效应。
+- 结论提炼标准：深入浅出讲透“产业向新向绿升级”与“电力消费弹性阶段性抬升、单位GDP电耗演变”的内在经济逻辑，语言平实严谨。""",
 
-    "forecast": """【细分场景专属框架：多权威机构中长期需求预测分歧归因与滚动修正范式】
-- 必须纳入考量的核心因素：①IEA、EIA、Ember、NERC、ENTSO-E、中电联及头部研究机构对2026—2030用电需求预测扇形带（保守下限/共识中枢/高增上限）的离散区间；②2022→2024→2026连续多轮上调（或欧洲下修后企稳）预测中枢的误差归因（如AIDC算力集群报装爆发、热泵与电动车渗透率非线性拐点、极端热浪度日数基准漂移、高气价工业外迁）；③高/基准/低情景切换的关键宏观与技术假设阈值（如PUE、算力上架率、GDP弹性）。
-- 达标结论标准：必须给出清晰的2030需求预测区间锚点、不同机构预测偏差的方法论根源，以及提升滚动预测样本外回测精度（降低WAPE）的参数校准建议。""",
+    "forecast": """【场景分析要点：中长期电力需求预测与多机构展望比较（对标中电联、国网能源院、IEA等展望报告）】
+- 重点分析因素：①国内外权威机构（中电联、国网能源院、电规总院、IEA、EIA、Ember等）对2026—2030年电力需求总量与年均复合增速的预测区间（保守、基准、高增长情景）；②近年各主要机构连续上调（或欧洲阶段性下调后企稳）中长期用电预测中枢的核心原因——人工智能算力基础设施扩张超预期、新能源汽车与终端电能替代提速、极端高温寒潮天气常态化推升降温采暖用电；③不同预测情景之间的关键边界条件差异（宏观经济增速、高载能达峰节奏、算力能效水平与电气化推进力度）。
+- 结论提炼标准：清晰梳理主流机构共识中枢与分歧焦点，指出新形势下完善中长期电力需求预测应重点关注的增量驱动变量与情景设置思路。""",
 
-    "business": """【细分场景专属框架：电力市场价格信号、容量回收机制与新兴业态商业化闭环】
-- 必须纳入考量的核心因素：①日前/实时现货市场节点（LMP）或分区出清价格的日内峰谷价差拉大趋势与午间零/负电价频次；②煤电/气电/抽蓄/独立储能的固定成本回收机制（两部制容量电价、容量市场拍卖出清价与边际ELCC折算规则）；③虚拟电厂（VPP）与工商业需求响应的资源聚合规模、基线核定与偏差结算机制；④高密算力中心绿电物理直连、跨省绿电PPA、双向差价合约（CfD）及核电/燃机源荷共址模式；⑤独立储能多元收益栈（容量租赁+现货套利+调频辅助服务）与车网互动（V1G/V2G）商业化成熟度痛点。
-- 达标结论标准：必须清晰界定各类新兴业态从“政策试点驱动”迈向“市场化价差内生盈利”的制度堵点与临界价差阈值。""",
+    "business": """【场景分析要点：电力市场建设与新兴业态发展（对标全国统一电力市场与新业态发展专报口径）】
+- 重点分析因素：①中长期交易稳价保供、电力现货市场连续运行（发掘分时价格信号、反映日内供需宽紧变化）与辅助服务市场深化；②煤电、抽水蓄能容量电价机制落地及新型储能成本疏导探索，保障系统可靠容量与调节资源合理收益；③虚拟电厂与需求侧响应资源聚合规模化发展（从试点接入走向市场化常态调用）；④算力中心等增量负荷绿电交易、绿证核发抵扣、多年期绿电购电协议及源网荷储一体化/绿电就近消纳模式探索；⑤独立储能多元收益模式与新能源汽车有序充电、车网互动试点推进。
+- 结论提炼标准：准确概括电力体制改革深化与新兴业态从“政策示范引导”迈向“市场机制驱动、常态化商业运营”的进展、体制机制堵点与完善方向。""",
 }
 
 PIPELINE_SCENARIO_FRAMEWORKS: dict[str, str] = {
-    "policy_notes": """【细分场景专属框架：国家能源电力政策五维专报研判】
-- 必须考量的分析维度：
-  1. 规制与适用主体（targets）：精准锁定受约束或获益的具体市场主体（如统调煤电机组、独立新型储能、虚拟电厂运营商、省级电网企业、电力交易机构、高载能增量项目、算力枢纽用户）；
-  2. 制度增量与关键新表述（newExpressions）：敏锐识别较既有政策首次提出或实质收紧/放宽的标志性制度表述、量化红线或定价公式，并标明精确条文位置；
-  3. 宏观顶层制度定位（macro）：首句定论点明该文件在新型电力系统建设、全国统一电力市场、电碳协同或保供安全体系中的制度坐标，解决什么存量机制失灵；
-  4. 细面条款与传导机制拆解（micro）：深入拆解准入门槛、电价形成与成本分摊路径、调度调用顺位、计量结算基线及考核问责闭环；
-  5. 对供需与规划前端研究的影响（supplyDemandImpact & impact）：给出具体可执行的模型校准指令——研究人员在负荷预测、有效容量ELCC折算、分电源利用小时、燃料边际成本或尖峰平衡校核中应调整哪个参数、增设哪种政策情景、跟踪哪项核验指标。
-- 原文保真红线：每条 highlight 所附 quote 必须从政策正文中【一字不差连续摘录】（严禁自行删字、改标点或用省略号拼接），确保程序化子串精确匹配 100% 通过。""",
+    "policy_notes": """【场景分析要点：国家能源电力政策五维专报研判】
+- 五维拆解要求：
+  1. 适用与规制主体（targets）：准确列出文件直接规范或赋能的市场主体（如燃煤发电企业、新能源项目业主、电网企业、电力交易机构、售电公司、虚拟电厂运营商、新型储能企业、重点用能单位）；
+  2. 关键制度新表述（newExpressions）：提炼文件首次明确或较以往政策实质深化的关键制度表述、量化指标或权责边界，并注明准确条文位置；
+  3. 宏观制度定位（macro）：站在构建新型电力系统、推进全国统一电力市场建设或强化能源保供安全的高度，简明点出文件的出台背景与制度定位；
+  4. 核心机制与条款拆解（micro）：清晰梳理准入条件、电价形成与成本疏导方式、交易与调度衔接规则、考核监管要求等实操机制；
+  5. 对电力供需分析与规划研判的参考意义（supplyDemandImpact & impact）：说明在开展用电需求预测、电源装机与有效供应能力评估、分时段电力电量平衡或市场电价分析时，应重点关注的参数变化或情景设置。
+- 原文引语硬红线：每条 highlight 的 quote 必须从政策原文中【一字不差连续复制】（不超过80字，严禁改动字词标点或用省略号拼接）。""",
 
-    "daily_digest": """【细分场景专属框架：每日能源电力供需决策专报要闻】
-- 选材与过滤标准：严选国家部委正式政策与规划、统计局/能源局/中电联/IEA/EIA/Ember权威发用电与装机量价实绩、迎峰度夏/度冬最高统调负荷与来水电煤保供异动、现货市场与容量电价重要出清结果、算力用电与南方五省区关键供需动态；坚决剔除企业公关宣传、股价涨跌、一般人事变动与空洞会议通稿。
-- 专报要闻三层结构：
-  1. 标题（≤30字）：判断式精准陈述句，直接亮出“主体 + 核心量价实绩或关键机制动作”（严禁用疑问句或虚词标题）；
-  2. 摘要（140—260字）：首句直陈核心统计实绩/政策硬核动作（含统计期、绝对量、同比/环比变幅与单位）；中段交代结构分化或规则细项；末句点明该动态对区域电力供需平衡、顶峰裕度、燃料边际成本或负荷特性的传导指向。""",
+    "daily_digest": """【场景分析要点：每日能源电力供需动态专报摘编】
+- 选材标准：精选国家部委政策发布、权威机构（国家统计局、国家能源局、中电联、电网企业、IEA、EIA、Ember等）发用电与装机量价统计、迎峰度夏/度冬保供与负荷动态、电力现货与容量市场重要进展、算力与新业态用电及南方五省区重要供需信息；剔除企业宣传软文、股价涨跌与一般人事动态。
+- 专报摘编格式：
+  1. 标题（不超过30字）：庄重平实的陈述句，直接写清“发布主体/地区 + 核心事实或关键指标变化”；
+  2. 摘要（140—250字）：先准确交代核心数据、同比变化与时间口径，再简述主要结构亮点或规则内容，最后用一句平实专业的行业语言点明其对电力供需形势、保供调节或燃料成本的影响。""",
 
-    "views_collect": """【细分场景专属框架：权威机构、券商与《中国电力报》《中国能源报》核心论断专报摘编】
-- 主体穿透与收录标准：只提取具备明确机构署名（政府能源主管部门、行业协会、规划院/能源院、《中国电力报》《中国能源报》评论专栏、国内外头部券商与国际投行、国际权威能源组织）或实名专家（院士、院长、首席研究员）的实质性行业供需判断、量化预测、系统风险预警或市场机制改革建议。剔除“业内人士”等匿名泛称及纯个股盈利预测。
-- 专报论断提炼标准（judgement ≤72字）：首句直击核心定论，浓缩“核心判断 + 关键量化锚点/时间窗口/传导依据”，体现专报提炼感，零公关套话。
-- 原文引语铁律（quote）：必须从文章正文中【连续逐字复制】最具信息密度的原话（中文 18—115 字，英文 1—2 句完整原句并在 quoteZh 附精准专业中文译文），不得增删改任何一个字，不得使用省略号拼接。""",
+    "views_collect": """【场景分析要点：权威机构、行业两报与专家核心观点摘编】
+- 收录标准：只收录政府部门、行业组织（如中电联）、权威规划研究机构（国网能源院、电规总院、水电总院、南网能源院等）、《中国电力报》《中国能源报》评论专栏、国内外知名券商投行与国际能源组织，或实名院士专家对能源电力供需、装机转型、电网投资、算力用电、电力市场与燃料走势作出的明确判断或定量预测。
+- 提炼要求：judgement（不超过72字）用庄重、精炼、顺畅的行业专报语言概括其核心结论与关键数据依据；quote 必须从文章正文中【连续逐字原样摘录】，严禁改写或加省略号拼接。""",
 }
 
 
@@ -152,7 +152,7 @@ def get_scenario_settings(scenario_group: str, cli_model: str = "", cli_rounds: 
     env_model = os.environ.get("DEEPSEEK_MODEL", "").strip()
     model = cli_model or env_model or str(cfg.get("model") or "deepseek-flash")
     env_rounds = int(os.environ.get("DEEPSEEK_LOOP_ROUNDS", "0") or 0)
-    rounds = cli_rounds or env_rounds or int(cfg.get("rounds") or 3)
+    rounds = cli_rounds or env_rounds or int(cfg.get("rounds") or 4)
     return model, max(1, min(5, rounds)), "max"
 
 
@@ -249,22 +249,23 @@ def audit_briefing_text(
     max_total_chars: int = 999999,
     verbatim_quotes: list[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
-    """Deterministic 45-point domain & executive-briefing quality auditor.
-
-    Evaluates:
-      - anchor_quote_score (0..15): exact statistical anchor & verbatim quote fidelity
-      - terminology_score  (0..12): unique power-planning terminology breadth & density
-      - discipline_score   (0..10): zero banned PR clichés & strict length compliance
-      - structure_score    (0..8) : lead-sentence conclusion sharpness, contrast framing, low repetition
-    """
+    """Deterministic 45-point industry-briefing auditor aligned with CEC / SGERI / EPPEI standards."""
     non_empty_blocks = [str(b or "").strip() for b in text_blocks if str(b or "").strip()]
     joined = "\n".join(non_empty_blocks)
     total_chars = sum(len(b) for b in non_empty_blocks)
 
-    # 1. Cliché scan
+    # 1. Scan banned clichés & awkward AI coinages
     cliches_found = [w for w in BANNED_CLICHES if w in joined]
+    coinages_found = [w for w in AWKWARD_AI_COINAGES if w in joined]
+    # Also flag bare English acronym jargon in lead sentences
+    lead_bare_acronyms = []
+    for b in non_empty_blocks:
+        s0 = b.split("。")[0]
+        found_ac = re.findall(r"\b(?:ELCC|LDC|LMP|CDD|HDD|Dunkelflaute)\b", s0)
+        if found_ac:
+            lead_bare_acronyms.extend(found_ac)
 
-    # 2. Terminology coverage
+    # 2. Authentic Chinese industry terminology coverage
     terms_matched = [t for t in POWER_DOMAIN_LEXICON if t in joined]
     unique_terms = len(terms_matched)
     term_density_per_1k = round(unique_terms / max(0.35, total_chars / 1000.0), 2)
@@ -311,41 +312,45 @@ def audit_briefing_text(
         fidelity_ratio = anchor_ratio
     anchor_quote_score = round(15.0 * fidelity_ratio, 2)
 
-    # 4. Terminology score (target: >=18 unique terms for long monograph, or density >=12/1k for short notes)
+    # 4. Authentic terminology score (moderate, natural target — no stuffing incentive!)
     if min_total_chars >= 1200:
-        term_target_ratio = min(1.0, (0.65 * min(1.0, unique_terms / 22.0) + 0.35 * min(1.0, term_density_per_1k / 11.0)))
+        term_target_ratio = min(1.0, (0.7 * min(1.0, unique_terms / 18.0) + 0.3 * min(1.0, term_density_per_1k / 8.5)))
     else:
-        term_target_ratio = min(1.0, (0.5 * min(1.0, unique_terms / 9.0) + 0.5 * min(1.0, term_density_per_1k / 14.0)))
+        term_target_ratio = min(1.0, (0.6 * min(1.0, unique_terms / 7.0) + 0.4 * min(1.0, term_density_per_1k / 10.0)))
     terminology_score = round(12.0 * term_target_ratio, 2)
 
-    # 5. Discipline score (banned clichés + length bounds + boundary violations)
+    # 5. Discipline & Idiomatic Naturalness score (10 pts): penalizes clichés, AI coinages, and lead acronyms!
     boundary_violations = re.findall(r"变电站选址|继电保护整定|电磁暂态仿真", joined)
     length_ok = min_total_chars <= total_chars <= max_total_chars
     disc = 10.0
-    disc -= min(7.5, 2.5 * len(cliches_found))
+    disc -= min(6.0, 2.0 * len(cliches_found))
+    disc -= min(7.5, 2.5 * len(coinages_found))
+    disc -= min(4.0, 1.5 * len(lead_bare_acronyms))
     disc -= 3.0 * len(boundary_violations)
     if not length_ok:
-        disc -= 2.5
+        disc -= 2.0
     discipline_score = round(max(0.0, disc), 2)
 
-    # 6. Lead-sentence framing & structural contrast score (8 pts)
+    # 6. High-level institutional framing & paragraph flow score (8 pts)
     weak_openers = 0
-    strong_openers = 0
+    idiomatic_openers = 0
     for b in non_empty_blocks:
         first_sent = b.split("。")[0].strip()
-        if re.match(r"^(近年来|随着|在当前|自\d{4}年以来，随着|众所周知|目前来看，随着)", first_sent):
+        if re.match(r"^(近年来，随着|随着我国|众所周知|目前来看，随着)", first_sent):
             weak_openers += 1
-        if len(first_sent) >= 16 and re.search(r"(转向|错配|并存|分化|主导|跃升|收紧|极化|重构|承压|突破|中枢|刚性|剪刀差|双轨|筑底|领跑|倒逼|瓶颈|矛盾)", first_sent):
-            strong_openers += 1
-    opener_ratio = strong_openers / max(1, len(non_empty_blocks))
-    contrast_markers = len(re.findall(r"(但|然而|与此同时|相较于|反观|一方面|另一方面|剪刀差|错配|背离|由.+转向.+)", joined))
-    # 4-gram repetition penalty across blocks
+        if len(first_sent) >= 18 and re.search(
+            r"(保持|呈现|总体|转向|成为|优化|加快|提升|凸显|偏紧|转换|统筹|协同|迈向|放缓|领跑|突破|步入|面临)",
+            first_sent,
+        ):
+            idiomatic_openers += 1
+    opener_ratio = idiomatic_openers / max(1, len(non_empty_blocks))
+    structured_flow = len(re.findall(r"(一是|二是|三是|一方面|另一方面|但|同时|从.+看|分.+看)", joined))
     grams = [joined[i:i + 6] for i in range(0, max(0, len(joined) - 6), 3) if not re.search(r"\s", joined[i:i + 6])]
     uniq_gram_ratio = len(set(grams)) / max(1, len(grams))
     struct_raw = (
         4.2 * min(1.0, opener_ratio / 0.85)
         - 1.2 * weak_openers
-        + 2.3 * min(1.0, contrast_markers / max(2.0, len(non_empty_blocks) * 0.9))
+        + 2.3 * min(1.0, structured_flow / max(2.0, len(non_empty_blocks) * 0.8))
         + 1.5 * min(1.0, uniq_gram_ratio / 0.92)
     )
     structure_score = round(max(0.0, min(8.0, struct_raw)), 2)
@@ -354,19 +359,23 @@ def audit_briefing_text(
 
     diagnostics: list[str] = []
     if missing_anchors:
-        diagnostics.append(f"遗漏或改动了必引预计算统计锚点：{', '.join(missing_anchors)}（必须原样精确嵌入正文）")
+        diagnostics.append(f"遗漏或改动了必引预计算统计锚点：{', '.join(missing_anchors)}（必须原样准确引用）")
     if failed_quotes:
-        diagnostics.append(f"以下 quote 未在原文中逐字精确匹配（可能被改写或加了省略号）：{failed_quotes}")
+        diagnostics.append(f"以下 quote 未在原文中逐字精确匹配：{failed_quotes}")
+    if coinages_found:
+        diagnostics.append(
+            f"出现了生硬的AI自造词或非行业惯用表述：{coinages_found}！必须全部改写为中电联、国网能源院、电规总院常用的自然行业表述"
+        )
+    if lead_bare_acronyms:
+        diagnostics.append(
+            f"段落首句总判断中裸甩了英文缩写 {sorted(set(lead_bare_acronyms))}，显得生硬偏技术，须改为规范中文表述（如『高峰时段可靠出力』『有效装机容量』『节点电价』）"
+        )
     if cliches_found:
-        diagnostics.append(f"出现了专报禁用套话词汇：{cliches_found}，必须全部删除并改写为具体机制表述")
-    if weak_openers > 0 or opener_ratio < 0.8:
-        diagnostics.append("部分段落首句仍属平铺直叙背景铺垫，未做到『首句即高提炼度结构性定论』")
-    if unique_terms < (18 if min_total_chars >= 1200 else 8):
-        diagnostics.append(f"行业核心专业术语覆盖偏少（当前仅 {unique_terms} 项），须强化负荷特性/ELCC/度日数/LMDI/现货边际定价等内行词汇表达")
+        diagnostics.append(f"出现了空泛套话词汇：{cliches_found}，请删去并改为平实专业的行业表述")
     if total_chars < min_total_chars:
-        diagnostics.append(f"总篇幅偏短（当前 {total_chars} 字，要求不少于 {min_total_chars} 字），论证展开不够充分")
+        diagnostics.append(f"总篇幅偏短（当前 {total_chars} 字，要求不少于 {min_total_chars} 字）")
     elif total_chars > max_total_chars:
-        diagnostics.append(f"总篇幅超限（当前 {total_chars} 字，要求不超过 {max_total_chars} 字），须去水凝练")
+        diagnostics.append(f"总篇幅超限（当前 {total_chars} 字，要求不超过 {max_total_chars} 字），请精简凝练")
 
     return {
         "deterministicScore45": det_total,
@@ -378,41 +387,45 @@ def audit_briefing_text(
         "uniqueDomainTerms": unique_terms,
         "matchedTermsSample": terms_matched[:18],
         "clichesFound": cliches_found,
+        "coinagesFound": coinages_found,
+        "leadBareAcronyms": lead_bare_acronyms,
         "missingAnchors": missing_anchors,
         "failedQuotes": failed_quotes,
-        "hardPass": (not missing_anchors) and (not failed_quotes) and (not boundary_violations) and (total_chars >= min_total_chars * 0.85),
+        "hardPass": (
+            (not missing_anchors)
+            and (not failed_quotes)
+            and (not coinages_found)
+            and (not boundary_violations)
+            and (total_chars >= min_total_chars * 0.85)
+        ),
         "diagnostics": diagnostics,
     }
 
 
 ROUND_EDITORIAL_DIRECTIVES: dict[int, str] = {
     2: (
-        "【第 2 轮自我审校焦点：专报立论提炼与张力框架重构】\n"
-        "请以国家级能源规划院专报总编标准，对第 1 轮初稿开展严苛自我挑刺与重写：\n"
-        "1. 检查每一段/每一项的首句：凡是平铺直叙写背景、罗列一般事实的首句，一律重构为点破核心结构矛盾或趋势拐点的『高提炼度定论句』；\n"
-        "2. 强化分析框架感：明确构建『总量与结构』『名义装机与有效容量ELCC』『外生气象脉冲与内生增长中枢』『短期扰动与中长期刚性约束』等对比张力框架，消除流水账叙事；\n"
-        "3. 修正程序化体检发现的全部问题。"
+        "【第 2 轮自我审校：拔高提炼站位与理顺专报框架】\n"
+        "请以中电联、国网能源研究院、电规总院年度报告主编的视角审视第 1 轮初稿：\n"
+        "1. 审视每部分首句的提炼层级是否足够高：首句应站在宏观供需格局、新旧动能转换、保供安全与绿色转型统筹的高度给出庄重平实的总体判断，不要把过于琐碎的局部技术名词或算式步骤放到首句；\n"
+        "2. 理顺段落内部的专报层次（总体判断 → 核心数据与阶段对比 → 分产业/分区域/分电源拆解 → 规划或机制着力点），修正程序化体检指出的问题。"
     ),
     3: (
-        "【第 3 轮自我审校焦点：电力物理/市场传导机理深化与内行语汇淬炼】\n"
-        "请在上一轮稿件基础上继续做深一层行业机理穿透与专业语汇升级：\n"
-        "1. 凡是只写了『增长较快』『压力较大』『推动转型』等表层结论处，必须向下穿透一层物理或经济传导机制（如负荷率变化、晚峰3小时净负荷爬坡、LDC尖峰前50/300小时容量裕度、度日数气温弹性、流域来水距平、现货节点边际电价LMP、两部制容量成本回收、LMDI结构/单耗效应）；\n"
-        "2. 将残留的泛化大众词汇全面替换为精准的能源电力规划内行术语，彻底清零一切套话虚词；\n"
-        "3. 检查各维度/各条目之间是否存在同质化车轱辘话，确保每一部分各有独特增量信息。"
+        "【第 3 轮自我审校（核心语感润色轮）：全面去除生造词、翻译腔与机器味，对齐国内权威行业机构表达习惯】\n"
+        "请逐句默读上一轮稿件，按『国网能源院、中电联、电规总院资深专家日常写专报怎么说话』的标准彻底润色：\n"
+        "1. 坚决清零一切生造概念词和别扭表达！例如：绝不说『总量平台、增量结构极化、日内形态尖峰化』，应说『全社会用电量迈上十万亿千瓦时台阶后保持平稳较快增长，用电结构持续优化、新旧动能加快转换，夏冬双峰与日内峰谷差拉大特征趋显』；\n"
+        "   绝不说『极端气象—水文耦合窗口下的短时尖峰功率短缺、ELCC折减与跨区互济刚性』，应说『全国电力供需总体紧平衡，保供主要矛盾已由年度电量不足转向阶段性、区域性、时段性电力平衡偏紧；受新能源高峰可靠出力偏低影响，在迎峰度夏持续高温、度冬寒潮与流域来水偏枯叠加时段，局部顶峰保供与省间错峰互济压力突出』；\n"
+        "   绝不说『把需求预测从单一序列升级为三层实证链』这类像软件说明书的话，应说『电力需求研判与供需规划需由单纯侧重年度电量平衡，转向电量与电力并重、常态与极端天气情景兼顾，用好一是……二是……三是……清晰提出规划工作着力点』；\n"
+        "2. 消除乱甩英文缩写（ELCC、LDC、LMP等在总判断中一律改用地道中文专业词汇），让全文读起来自然流畅、沉稳老练。"
     ),
     4: (
-        "【第 4 轮自我审校焦点：量化阈值闭环、锚点引语零误差核验与专报成稿打磨】\n"
-        "请按正式呈阅决策专报终稿标准完成第 4 轮精修：\n"
-        "1. 逐字核对所有预计算统计锚点数字（或政策/文章原文逐字引语 quote），确保 100% 严丝合缝、无任何小数位漂移或擅自改写；\n"
-        "2. 补齐中长期研判与风险瓶颈中的『关键定量阈值与结论翻转条件』（即在何种来水、气温、燃料价差或政策参数下供需紧平衡格局会发生切换）；\n"
-        "3. 压缩冗余修饰语，提升单句信息密度与节奏干脆度，拿出可直接刊发的高水准专报定稿。"
+        "【第 4 轮自我审校：统计锚点/原文引语零误差核对与终稿文字精修】\n"
+        "请完成呈阅前的最终核校：\n"
+        "1. 逐项核对所有预计算统计锚点数值（或政策/报道原文逐字引语 quote），确保数字、单位、统计口径 100% 准确无误；\n"
+        "2. 删去跨章节重复论述，确保六部分各有侧重、衔接自然、字数匀称，输出可直接刊发的成熟行业专报定稿。"
     ),
     5: (
-        "【第 5 轮自我审校焦点：总工终审压力测试与跨维度自洽性极致校准】\n"
-        "请执行最终轮总工级终审校核：\n"
-        "1. 交叉检验全文前后定量数据、增速口径与因果链条是否 100% 逻辑自洽；\n"
-        "2. 核查规划与测算落点是否严守供需平衡与规划前端边界、建议是否具体到可操作的模型参数或校核切片；\n"
-        "3. 在不损失任何锚点与核心论据的前提下，对字句做最终淬炼润色。"
+        "【第 5 轮自我审校：终审通读与细节打磨】\n"
+        "通读全文核查前后数据口径一致性与语句顺畅度，做最终微调定稿。"
     ),
 }
 
@@ -424,7 +437,7 @@ def run_iterative_briefing_loop(
     initial_user_prompt: str,
     output_schema_hint: str,
     extract_blocks_fn: Callable[[dict[str, Any]], list[str]],
-    total_rounds: int = 3,
+    total_rounds: int = 4,
     effort: str = "max",
     base_url: str = "https://api.deepseek.com",
     required_anchors: list[Any] | None = None,
@@ -433,16 +446,13 @@ def run_iterative_briefing_loop(
     max_total_chars: int = 999999,
     keep_all_snapshots: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Execute a 3-to-5 round DeepSeek Max-Thinking self-critique & refinement loop.
-
-    Returns `(best_verified_output, loop_telemetry)`.
-    """
+    """Execute a multi-round DeepSeek Max-Thinking self-critique & idiomatic-polish loop."""
     total_rounds = max(1, min(5, int(total_rounds)))
     round_records: list[dict[str, Any]] = []
     snapshots: dict[int, dict[str, Any]] = {}
 
     best_output: dict[str, Any] | None = None
-    best_key: tuple[int, float, int] = (-1, -1.0, -1)
+    best_key: tuple[int, int, float, int] = (-1, -1, -1.0, -1)
 
     current_output: dict[str, Any] = {}
     current_audit: dict[str, Any] = {}
@@ -455,16 +465,17 @@ def run_iterative_briefing_loop(
             ]
         else:
             directive = ROUND_EDITORIAL_DIRECTIVES.get(r, ROUND_EDITORIAL_DIRECTIVES[4])
-            diag_lines = "\n".join(f"  - {d}" for d in current_audit.get("diagnostics", [])) or "  - 硬性锚点与基础规范已达标，请重点围绕本轮审校焦点进一步拔高专报提炼锐度、分析框架张力与机理穿透深度。"
+            diag_lines = "\n".join(f"  - {d}" for d in current_audit.get("diagnostics", [])) or (
+                "  - 硬性数据锚点与基础规范已达标，请重点围绕本轮审校要求拔高提炼层级、润色行业语感，使行文更贴近中电联、国网能源院与电规总院专报水准。"
+            )
             refine_user_prompt = (
                 f"{directive}\n\n"
-                f"【原始任务输入与硬性锚点/原文材料（一切事实与引语以此为准，严禁偏离）】：\n{initial_user_prompt}\n\n"
-                f"【上一轮（第 {r - 1} 轮）生成稿件】：\n{json.dumps(current_output, ensure_ascii=False)}\n\n"
-                f"【程序化质量体检反馈（第 {r - 1} 轮客观得分 {current_audit.get('deterministicScore45')}/45，覆盖行业术语 {current_audit.get('uniqueDomainTerms')} 项）】：\n{diag_lines}\n\n"
-                "请先在内部深度思考链（thinking）中逐条剖析上一轮稿件的薄弱环节与改进方案，随后输出升级后的 JSON 对象。\n"
-                "注意：必须在输出的顶层 JSON 中额外附带字段 "
-                '"_roundCritique": {"defectsIdentified": ["指出上轮2至4处具体不足"], "upgradesApplied": ["说明本轮实质性提升点"]}，'
-                f"其余业务字段严格保持原定输出格式：{output_schema_hint}"
+                f"【原始任务输入与硬性统计锚点/原文材料（所有数据与引语必须严格以此为准）】：\n{initial_user_prompt}\n\n"
+                f"【上一轮（第 {r - 1} 轮）文稿】：\n{json.dumps(current_output, ensure_ascii=False)}\n\n"
+                f"【程序化审校反馈】：\n{diag_lines}\n\n"
+                "请先在内部深度思考链（thinking）中逐段挑出不够地道、生硬造词或提炼层级不足的句子并拟定改写方案，随后输出优化后的完整 JSON 对象。\n"
+                '必须在顶层 JSON 中附带 "_roundCritique": {"defectsIdentified": ["指出上轮2至4处不够地道或层级不足的具体表述"], "upgradesApplied": ["说明本轮如何按国内权威机构专报语态进行了改写提升"]}，'
+                f"其余业务字段严格保持原定格式：{output_schema_hint}"
             )
             messages = [
                 {"role": "system", "content": system_prompt},
@@ -494,7 +505,9 @@ def run_iterative_briefing_loop(
         if keep_all_snapshots:
             snapshots[r] = json.loads(json.dumps(parsed, ensure_ascii=False))
 
-        rank_key = (1 if audit["hardPass"] else 0, audit["deterministicScore45"] + 0.15 * r, r)
+        # Prefer rounds >= 3 (after the Round-3 idiomatic polish pass!) whenever hardPass is true
+        polished_tier = 1 if (r >= 3 and not audit["coinagesFound"] and not audit["leadBareAcronyms"]) else 0
+        rank_key = (1 if audit["hardPass"] else 0, polished_tier, audit["deterministicScore45"] + 0.35 * r, r)
         if rank_key >= best_key:
             best_key = rank_key
             best_output = json.loads(json.dumps(parsed, ensure_ascii=False))
@@ -516,27 +529,29 @@ def run_iterative_briefing_loop(
             "totalChars": audit["totalChars"],
             "hardPass": audit["hardPass"],
             "clichesFound": audit["clichesFound"],
+            "coinagesFound": audit["coinagesFound"],
             "missingAnchors": audit["missingAnchors"],
             "critique": critique_obj if isinstance(critique_obj, dict) else {},
         })
 
     assert best_output is not None
+    sel_r = best_key[3]
     summary_telemetry = {
         "engine": "deepseek-iterative-briefing-loop",
         "model": round_records[-1]["model"],
         "requestedModel": model,
         "reasoningEffort": effort,
         "roundsExecuted": total_rounds,
-        "selectedRound": best_key[2],
+        "selectedRound": sel_r,
         "initialScore45": round_records[0]["deterministicScore45"],
-        "finalScore45": round_records[best_key[2] - 1]["deterministicScore45"],
-        "scoreGain45": round(round_records[best_key[2] - 1]["deterministicScore45"] - round_records[0]["deterministicScore45"], 2),
+        "finalScore45": round_records[sel_r - 1]["deterministicScore45"],
+        "scoreGain45": round(round_records[sel_r - 1]["deterministicScore45"] - round_records[0]["deterministicScore45"], 2),
         "reasoningTokens": sum(x["reasoningTokens"] for x in round_records),
         "completionTokens": sum(x["completionTokens"] for x in round_records),
         "totalTokens": sum(x["totalTokens"] for x in round_records),
         "totalLatencySec": round(sum(x["latencySec"] for x in round_records), 2),
-        "charCount": round_records[best_key[2] - 1]["totalChars"],
-        "uniqueDomainTerms": round_records[best_key[2] - 1]["uniqueDomainTerms"],
+        "charCount": round_records[sel_r - 1]["totalChars"],
+        "uniqueDomainTerms": round_records[sel_r - 1]["uniqueDomainTerms"],
         "roundHistory": round_records,
     }
     if keep_all_snapshots:

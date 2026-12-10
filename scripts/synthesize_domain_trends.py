@@ -1182,21 +1182,49 @@ SECTION_KEYS = (
 )
 
 TARGET_SPATIAL_FOCUS = {
-    "WRL": "发达经济体（北美/欧盟/日韩负荷复苏与负电价并存）vs 新兴亚洲（中国/印度/东盟重化制造、算力与热带制冷增量主导）的跨区域双轨分化",
-    "CHN": "南方五省区（粤港澳大湾区受端高密算力与气电顶峰、云南/贵州高比例水电丰枯转换及西电东送刚性送受电）与长三角、京津冀、西北新能源送端基地的跨区结构分化",
-    "USA": "PJM（北弗吉尼亚吉瓦级AIDC算力走廊与容量拍卖跳涨）、ERCOT（得州风光储爆发与极端寒潮高温孤网边际定价）、CAISO（加州鸭子曲线午间负电价与晚峰4h储能爬坡）三大RTO对比",
-    "EU": "西北欧高风电/核电区（德国工业高气价承压与海风通道滞后、法国核电基荷修复、北欧水电盈余）与南欧高光伏区（西班牙伊比利亚午间零负电价与跨国联络线瓶颈）分化",
-    "JPN": "50Hz/60Hz东西异频电网弱互联格局下，关西/九州核电重启低电价洼地（吸引熊本台积电晶圆厂）与东京首都圈/北海道（千岁Rapidus半导体与算力集群）气电边际定价分化",
-    "IND": "西北部拉贾斯坦/古吉拉特风光基地与南部制造/IT邦（马哈拉施特拉、泰米尔纳德、卡纳塔克）输电外送断面、农业灌溉交叉补贴配网损耗及日落晚峰煤电顶峰压力分化",
-    "ASEAN": "新加坡/马来西亚柔佛跨境算力枢纽、越南北部电子出口制造基地（PDP8缺电风险与DPPA直购电）、印尼镍矿冶炼自备煤电孤网与老挝水电跨境送电的次区域异质性",
+    "WRL": "欧美日成熟经济体（用电温和回升、高比例新能源消纳压力凸显）与亚洲新兴市场（中国、印度、东盟制造业升级与生活用电较快增长）的区域分化",
+    "CHN": "南方五省区（广东等受端负荷中心新动能用电活跃、顶峰需求大，云南贵州水电比重大、丰枯出力差异明显，依托西电东送通道开展跨省区余缺互济）与长三角、京津冀负荷中心及三北新能源富集送端省份的格局差异",
+    "USA": "北美主要区域电网分化：PJM区域受数据中心集中投运拉动容量需求攀升、得州电网（ERCOT）风光装机高增但面临极端寒潮高温调峰考验、加州电网（CAISO）午间光伏大发与傍晚快速爬坡并存",
+    "EU": "西北欧与南欧电力格局差异：德国等制造业大国受气价与网架制约用电恢复偏慢、法国核电出力修复带动电力净外送、西班牙等南欧地区光伏装机快增带来午间消纳与跨国互联需求",
+    "JPN": "东西部异频电网互联容量有限背景下，关西与九州依托核电重启形成相对电价优势（吸引半导体等制造业布局），而首都圈及北海道面临算力与工业新增负荷集中接入、气电调节成本较高的差异",
+    "IND": "西北部风光资源富集邦与南部、西部工商业负荷大邦之间的跨区输电消纳衔接，以及农业灌溉用电补贴、配网线损治理与夏季傍晚降温高峰保供的区域差异",
+    "ASEAN": "东盟内部发展梯度差异：新加坡与马来西亚柔佛算力及现代服务业用电集中、越南电子纺织出口制造业带动用电高速增长、印尼资源加工型工业自备电源比重高，以及澜湄流域跨境水电互济格局",
 }
 
 TRENDS_SCHEMA_HINT = (
-    '{"currentStatus":"300至430字专报定论段","historicalTrend":"300至430字演进与驱动因子分解段",'
-    '"structuralDivergence":"300至430字区域/分省与终端部门极化段","outlookTrend":"300至430字2026-2035多情景与翻转阈值段",'
-    '"keyBottlenecks":"300至430字物理平衡与市场机制刚性瓶颈段","planningImplications":"300至430字规划前端与量化测算操作落点段",'
+    '{"currentStatus":"300至420字，现状总体判断与核心指标分析","historicalTrend":"300至420字，近年发展演变脉络与主要驱动因素分析",'
+    '"structuralDivergence":"300至420字，分区域/分省格局与分产业部门结构特征","outlookTrend":"300至420字，十五五及2030-2035年中长期趋势展望",'
+    '"keyBottlenecks":"300至420字，面临的主要矛盾、保供消纳与体制机制制约","planningImplications":"300至420字，对需求研判、供需规划与政策机制的启示建议",'
     '"boundEntityIds":["保留至少3项候选实体ID"]}'
 )
+
+
+def extract_pure_factual_material(base_card: dict) -> list[str]:
+    """Extract only objective statistical figures & regional facts, stripping all template commentary."""
+    raw_secs = base_card.get("sections") or {}
+    facts = []
+    for k in ("currentStatus", "historicalTrend", "structuralDivergence", "outlookTrend", "keyBottlenecks"):
+        txt = str(raw_secs.get(k) or "")
+        # Split into sentences and keep only factual sentences before boilerplate tails
+        for sent in txt.split("。"):
+            s = sent.strip()
+            if not s:
+                continue
+            if any(skip in s for skip in (
+                "从平台预计算统计锚点底表横向校核",
+                "拉长至五到十年周期审视",
+                "综合国内外权威规划文件与旗舰展望报告基准情景",
+                "上述物理硬约束与价格疏导机制摩擦表明",
+                "总体来看，电力供需平衡与保供重点已由",
+                "三维实证范式",
+                "调用【工具",
+                "耦合窗口",
+            )):
+                continue
+            # Replace any lingering technical jargon inside raw regional notes
+            s = s.replace("极化", "分化").replace("耦合", "联动")
+            facts.append(s + "。")
+    return facts
 
 
 def build_trend_prompts(base_card: dict) -> tuple[str, str]:
@@ -1204,31 +1232,33 @@ def build_trend_prompts(base_card: dict) -> tuple[str, str]:
     tgt_id = base_card["targetId"]
     dom_framework = TREND_DOMAIN_FRAMEWORKS.get(dom_id, TREND_DOMAIN_FRAMEWORKS["demand"])
     spatial_hint = TARGET_SPATIAL_FOCUS.get(tgt_id, "")
+    style_doc = (ROOT / "docs" / "writing-style.md").read_text("utf-8") if (ROOT / "docs" / "writing-style.md").is_file() else ""
 
     sys_prompt = (
-        "你是国家级能源电力规划设计总院与电网战略智库的首席专报主笔。"
-        "你必须以最高深度思考强度撰写呈送决策层的《能源电力供需六维深度研判专报》。\n\n"
+        "你是在中国电力企业联合会（中电联）、国网能源研究院、电力规划设计总院长期从事电力供需与规划研究的资深专家，"
+        "正在撰写《能源电力供需形势与中长期规划研究专报》。请严格按国内权威行业机构专报的庄重、平实、高站位、纯正内行语感行文。\n\n"
         f"{EXECUTIVE_BRIEFING_CHARTER}\n\n"
-        f"{dom_framework}"
+        f"{dom_framework}\n\n"
+        f"行业专报写作规范与正反示例（务必对照自查）：\n{style_doc}"
     )
 
     user_prompt = (
-        f"请围绕【{base_card['targetName']} · {base_card['domainName']}】撰写六维决策参阅专论（全文总篇幅控制在 1,850—2,550 中文字符，每维 300—430 字）。\n\n"
-        "六维专报框架与写作红线：\n"
-        "1. 每一维度的首句必须是高度提炼的【专报定论句】（直接揭示核心结构特征、量价剪刀差或供需矛盾转移方向），严禁使用背景铺垫开场；\n"
-        "2. 六个维度各司其职、零车轱辘话重复：\n"
-        "   - currentStatus（一、核心量价与结构现状全景）：以最新预计算统计锚点立论，界定总量体量、结构份额、人均/单耗坐标及统计口径边界；\n"
-        "   - historicalTrend（二、五至十年演进脉络与驱动因子分解）：拆解2015—2020—2025—2026阶段增速换挡，剥离经济规模、产业结构、单耗效率与气象外生脉冲贡献；\n"
-        f"   - structuralDivergence（三、区域/分省格局与终端部门结构分化）：重点穿透【{spatial_hint}】及工/商/居/算力部门极化；\n"
-        "   - outlookTrend（四、2026—2030/2035中长期多情景趋势研判）：锚定保守/基准/高增情景量化区间，明确关键假设分水岭与结论翻转阈值；\n"
-        "   - keyBottlenecks（五、关键物理刚性约束与体制机制瓶颈）：直击有效承载容量ELCC衰减、晚峰3小时爬坡、极端度日数叠加枯水、跨区断面刚性或容量/现货价格传导堵点；\n"
-        "   - planningImplications（六、对电力供需规划前端与量化测算的启示）：落实到气象春节还原、LMDI/投入产出弹性、8760h LDC尖峰50/300h裕度校核及技术经济参数取值准则（严守供需与规划前端边界）。\n"
-        "3. 预计算统计锚点硬约束：下方 computedAnchors 中的核心数值必须原样精确嵌入正文（小数位一致），严禁编造未经核实的数字；\n"
-        "4. 只输出严格合法的 JSON 对象：\n"
+        f"请围绕【{base_card['targetName']} · {base_card['domainName']}】撰写六部分行业研究专报（全文 1,850—2,450 字，每部分 300—420 字）。\n\n"
+        "各部分定位与写作要求：\n"
+        "1. 每部分首句直接给出【站位准确、表述自然的行业总体判断】，后文结合统计数据、结构变化和实际运行机制展开，切忌生造概念词或堆砌英文缩写；\n"
+        "2. 六个部分层次递进、避免重复：\n"
+        "   - currentStatus（一、核心量价与结构现状全景）：概括当前总体发展态势、全国/全球体量地位、结构比重及主要统计口径说明；\n"
+        "   - historicalTrend（二、五至十年演进脉络与驱动因子分解）：梳理“十三五”“十四五”以来的阶段性增速变化与关键转折点，分析经济增长、产业转型、电能替代与气温波动等因素的拉动作用；\n"
+        f"   - structuralDivergence（三、区域/分省格局与终端部门结构分化）：结合【{spatial_hint}】，剖析区域间供需格局差异及工业、高技术制造、现代服务业（算力、充换电）、居民生活等部门的用电/电源分化特征；\n"
+        "   - outlookTrend（四、2026—2030/2035中长期多情景趋势研判）：结合权威规划与主流机构展望，研判“十五五”及中长期发展区间、演进节奏及影响走势快慢的关键条件；\n"
+        "   - keyBottlenecks（五、关键物理刚性约束与体制机制瓶颈）：从行业发展全局提炼供需保供、系统消纳调节、跨区错峰互济、燃料供应或电价成本疏导等方面的突出矛盾（例如从年度电量平衡转向高峰时段电力平衡偏紧、极端天气与来水偏枯叠加考验等）；\n"
+        "   - planningImplications（六、对电力供需规划前端与量化测算的启示）：按行业规划专报规范（可用“一是……二是……三是……”），从完善需求研判（做好气温与节假日因素还原、跟踪新兴负荷）、强化分时段电力电量平衡校核、统筹支撑调节电源与跨省互济、健全市场价格机制等方面提出务实建议。\n"
+        "3. 数据准确性硬要求：下方 computedAnchors 中的预计算核心统计数值必须在正文中原样准确引用（数字与小数位保持一致），不得编造未经核实的数字；\n"
+        "4. 只输出合法的 JSON 对象：\n"
         f"{TRENDS_SCHEMA_HINT}\n\n"
         f"必引预计算统计锚点底表（computedAnchors）：{json.dumps(base_card['computedAnchors'], ensure_ascii=False)}\n"
         f"允许绑定的站内图谱实体ID（boundEntityIds，保留至少3项）：{json.dumps(base_card['boundEntityIds'], ensure_ascii=False)}\n"
-        f"参考底稿事实素材（仅提取核实数据与背景事实，须按专报体彻底重构提炼）：{json.dumps(base_card['sections'], ensure_ascii=False)}"
+        f"可供引用的经核实客观数据与区域事实清单（严禁照搬句式，仅选用其中核实数据支撑你的行业专报论述）：{json.dumps(extract_pure_factual_material(base_card), ensure_ascii=False)}"
     )
     return sys_prompt, user_prompt
 
