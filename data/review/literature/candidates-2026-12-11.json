@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-11T19:37:10+08:00",
+  "candidateCount": 6,
+  "items": [
+    {
+      "id": "cr-10.1016/j.gloei.2026.08.005",
+      "title": "A modified Energy Valley Optimizer: A robust metaheuristic for global and composite optimization with application to economic load dispatch",
+      "authors": [
+        "Fattah Khaled",
+        "Salhi Ahmed",
+        "Mouassa Souhil",
+        "Bosisio Alessandro"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-10",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.08.005",
+      "url": "https://doi.org/10.1016/j.gloei.2026.08.005",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.08.005",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129512",
+      "title": "Cooperative contextual MARL for adaptive context selection and uncertainty calibration in station-level EV load forecasting",
+      "authors": [
+        "Wang Xinlin",
+        "Wang Hao",
+        "Almashor Mahathir"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129512",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129512",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115759",
+      "title": "US sanctions and renewable energy transitions: Cross-country evidence",
+      "authors": [
+        "Lei Yifei",
+        "Chen Xiang",
+        "Zhang Qiang",
+        "Nian Victor"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115759",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115759",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oa-10.1016/j.aej.2024.06.092",
+      "title": "Power system resilience and strategies for a sustainable infrastructure: A review",
+      "authors": [
+        "Asit Mohanty",
+        "Agileswari K. Ramasamy",
+        "Renuga Verayiah",
+        "Satabdi Bastia"
+      ],
+      "journal": "Alexandria Engineering Journal",
+      "pubDate": "2024-07-06",
+      "year": 2024,
+      "doi": "10.1016/j.aej.2024.06.092",
+      "url": "https://doi.org/10.1016/j.aej.2024.06.092",
+      "oaUrl": "https://www.sciencedirect.com/science/article/pii/S1110016824006963/pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The increasing occurrence of severe vulnerabilities, such as natural catastrophes and man-made attacks, has resulted in a corresponding rise in power outages on a global scale. Given the growing recognition of such exceptional occurrences, there is a pressing need to examine the matters pertaining to resilience and the mitigation of risks. This study presents a comprehensive overview of the current state-of-the-art in power system resiliency, as well as an exploration of the measures required to ensure a sustainabl…",
+      "candidateHint": "",
+      "citedBy": 165
+    },
+    {
+      "id": "arxiv-2612.17091v1",
+      "title": "Parametric Identification of Inverter-based Resources Using Nonlinear Optimization",
+      "authors": [
+        "N. Balihodzic",
+        "A. Mesanovic",
+        "M. Cosovic"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-10",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.17091v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.17091v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "The increasing penetration of inverter-based resources necessitates advanced control strategies for their integration into the power grid. However, manufacturers typically provide grid operators with proprietary black-box models, which traditionally restrict system-wide analysis to time-domain simulations and increase the simulation complexity when heterogeneous proprietary models are used. This lack of model transparency precludes the direct application of eigenvalue analysis and other frequency-domain methods, si…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.14347v1",
+      "title": "Network Composition of Local Neural Operators for Predicting Power System Dynamics Across Topologies",
+      "authors": [
+        "Zongqi Hu",
+        "Ahmed Mesfer Alkhudaydi",
+        "Bai Cui"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.14347v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.14347v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Power system dynamic surrogate models that have an accurate dynamic safety prediction under given system topology may fail to generalize to a new topology. We propose a composition framework by using Newton iteration to overcome this gap by considering causality-aware DeepONet and composing via topology. This model is trained with local information to learn the dynamic response of grid-forming IBR and data center load, which does not rely on topology, with the input and output predicted through model and network al…",
+      "candidateHint": "",
+      "citedBy": 0
+    }
+  ]
+}

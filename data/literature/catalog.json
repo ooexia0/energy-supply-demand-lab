@@ -1,10 +1,147 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T01:34:44+08:00",
+  "updatedAt": "2026-12-11T19:37:10+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 52,
-  "oaCount": 29,
+  "paperCount": 58,
+  "oaCount": 33,
   "papers": [
+    {
+      "id": "cr-10.1016/j.gloei.2026.08.005",
+      "title": "A modified Energy Valley Optimizer: A robust metaheuristic for global and composite optimization with application to economic load dispatch",
+      "authors": [
+        "Fattah Khaled",
+        "Salhi Ahmed",
+        "Mouassa Souhil",
+        "Bosisio Alessandro"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-10",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.08.005",
+      "url": "https://doi.org/10.1016/j.gloei.2026.08.005",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.08.005",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.17091v1",
+      "title": "Parametric Identification of Inverter-based Resources Using Nonlinear Optimization",
+      "authors": [
+        "N. Balihodzic",
+        "A. Mesanovic",
+        "M. Cosovic"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-10",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.17091v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.17091v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "The increasing penetration of inverter-based resources necessitates advanced control strategies for their integration into the power grid. However, manufacturers typically provide grid operators with proprietary black-box models, which traditionally restrict system-wide analysis to time-domain simulations and increase the simulation complexity when heterogeneous proprietary models are used. This lack of model transparency precludes the direct application of eigenvalue analysis and other frequency-domain methods, si…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129512",
+      "title": "Cooperative contextual MARL for adaptive context selection and uncertainty calibration in station-level EV load forecasting",
+      "authors": [
+        "Wang Xinlin",
+        "Wang Hao",
+        "Almashor Mahathir"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129512",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129512",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115759",
+      "title": "US sanctions and renewable energy transitions: Cross-country evidence",
+      "authors": [
+        "Lei Yifei",
+        "Chen Xiang",
+        "Zhang Qiang",
+        "Nian Victor"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115759",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115759",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.14347v1",
+      "title": "Network Composition of Local Neural Operators for Predicting Power System Dynamics Across Topologies",
+      "authors": [
+        "Zongqi Hu",
+        "Ahmed Mesfer Alkhudaydi",
+        "Bai Cui"
+      ],
+      "journal": "arXiv Preprint (eess.SY)",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.14347v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.14347v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Power system dynamic surrogate models that have an accurate dynamic safety prediction under given system topology may fail to generalize to a new topology. We propose a composition framework by using Newton iteration to overcome this gap by considering causality-aware DeepONet and composing via topology. This model is trained with local information to learn the dynamic response of grid-forming IBR and data center load, which does not rely on topology, with the input and output predicted through model and network al…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "cr-10.1016/j.joule.2026.102783",
       "title": "A glocalized battery circular economy amidst the EU black mass export ban",
@@ -644,7 +781,7 @@
       ],
       "abstract": "The rapid growth of artificial intelligence (AI) is driving an unprecedented increase in the electricity demand of AI data centers, raising emerging challenges for electric power grids. Understanding the characteristics of AI data-center loads and their interactions with the grid is therefore critical for ensuring both reliable power-system operation and sustainable AI development. This paper provides a comprehensive review and vision of this evolving landscape. Specifically, this paper (1) presents an overview of …",
       "candidateHint": "",
-      "citedBy": 204
+      "citedBy": 205
     },
     {
       "id": "cr-10.1109/tpwrs.2026.3702854",
@@ -874,7 +1011,7 @@
       ],
       "abstract": "To understand if renewables stabilize or destabilize electricity prices, we simulate European power markets as projected by the National Energy and Climate Plans for 2030 but replicating the historical variability in electricity demand, the prices of fossil fuels and weather. We propose a β -sensitivity metric, defined as the projected increase in the average annual price of electricity when the price of natural gas increases by 1 euro. We show that annual power prices spikes would be more moderate because the β -s…",
       "candidateHint": "Deployment of solar photovoltaic and wind technologies exceeding 30% of the 2030 target would lower it further, below 0.",
-      "citedBy": 91
+      "citedBy": 89
     },
     {
       "id": "oa-10.1016/j.apenergy.2025.125287",
@@ -903,7 +1040,7 @@
       ],
       "abstract": "Electrification is expected to accelerate the low-carbon transition in building operations globally. However, the extent to which building electrification reduces carbon emissions depends on the decarbonization of electricity. This study is the first to evaluate how the operational carbon intensity of commercial buildings has changed since 2000 and to assess the decarbonization impact of building electrification across different countries via the decomposing structural decomposition method. The key findings indicat…",
       "candidateHint": "The key findings indicate that (1) the operational carbon intensity of commercial buildings showed a decreasing trend, with a sharper decline after 2011 (average annual decrease across 16 countries: −3.8 % per year).",
-      "citedBy": 60
+      "citedBy": 61
     },
     {
       "id": "oa-10.1016/j.joule.2024.11.016",
@@ -931,7 +1068,7 @@
       ],
       "abstract": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity. Although fully commercial, many challenges remain in achieving the required scale-up, relating to integrating wind farms into wider technical, economic, social, and natural systems. We review the main challenges, outline existing solutions, and propose future research needed to overcome existing problems. Although the techno-economic challenges of grid and market integration are seen as s…",
       "candidateHint": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity.",
-      "citedBy": 180
+      "citedBy": 182
     },
     {
       "id": "oa-10.1038/s41467-024-54853-3",
@@ -961,7 +1098,7 @@
       ],
       "abstract": "As energy systems transform to rely on renewable energy and electrification to mitigate climate change, they encounter stronger year-to-year variability in energy supply and demand. Yet, most infrastructure planning relies on a single weather year, risking a potential lack of robustness. In this paper, we optimize capacity layouts for a European energy system under net-zero CO2 emissions for 62 different weather years. Subsequently, we fix the layouts and optimize their operation in every other weather year to asse…",
       "candidateHint": "Our analysis shows a variation of ± 10% in total system costs across weather years.",
-      "citedBy": 126
+      "citedBy": 120
     },
     {
       "id": "oa-10.1093/biosci/biae087",
@@ -992,7 +1129,7 @@
       ],
       "abstract": "We are on the brink of an irreversible climate disaster. This is a global emergency beyond any doubt. Much of the very fabric of life on Earth is imperiled. We are stepping into a critical and unpredictable new phase of the climate crisis. For many years, scientists, including a group of more than 15,000, have sounded the alarm about the impending dangers of climate change driven by increasing greenhouse gas emissions and ecosystem change (Ripple et al. 2020). For half a century, global warming has been correctly p…",
       "candidateHint": "As of 2022, global fossil fuel combustion and industrial processes account for approximately 90% of these emissions, whereas land-use change, primarily deforestation, accounts for approximately 10% (supplemental figure S2).",
-      "citedBy": 653
+      "citedBy": 651
     },
     {
       "id": "oa-10.1038/s41558-024-02104-0",
@@ -1019,7 +1156,7 @@
       ],
       "abstract": "Climate change mitigation requires the large-scale deployment of carbon capture and storage (CCS). Recent plans indicate an eight-fold increase in CCS capacity by 2030, yet the feasibility of CCS expansion is debated. Using historical growth of CCS and other policy-driven technologies, we show that if plans double between 2023 and 2025 and their failure rates decrease by half, CCS could reach 0.37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways. Staying on-track to 2 °C would r…",
       "candidateHint": "37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways.",
-      "citedBy": 257
+      "citedBy": 258
     },
     {
       "id": "oa-10.51594/estj.v5i8.1460",
@@ -1079,7 +1216,7 @@
       ],
       "abstract": "Resource adequacy, or ensuring that electricity supply reliably meets demand, is more challenging for wind- and solar-based electricity systems than fossil-fuel-based ones. Here, we investigate how the number of years of past weather data used in designing least-cost systems relying on wind, solar, and energy storage affects resource adequacy. We find that nearly 40 years of weather data are required to plan highly reliable systems (e.g., zero lost load over a decade). In comparison, this same adequacy could be att…",
       "candidateHint": "In comparison, this same adequacy could be attained with 15 years of weather data when additionally allowing traditional dispatchable generation to supply 5 % of electricity demand.",
-      "citedBy": 95
+      "citedBy": 94
     },
     {
       "id": "oa-10.1049/stg2.12185",
@@ -1108,6 +1245,35 @@
       "abstract": "The authors explore the various obstacles and possible approaches that the UK may take to fulfil its goal of having net‐zero greenhouse gas emissions by 2050. The paper thoroughly examines several aspects of this project, such as the modernisation of infrastructure, the energy transition, the economic effects, the obstacles to research and development, changes in behaviour, and the frameworks for policy and regulation. With a 44% decrease from 1990 levels by 2021, it showcases the UK's noteworthy achievement in low…",
       "candidateHint": "With a 44% decrease from 1990 levels by 2021, it showcases the UK's noteworthy achievement in lowering emissions and its ambitious initiatives, such as the £12 billion Ten Point Plan, to accelerate this development.",
       "citedBy": 76
+    },
+    {
+      "id": "oa-10.1016/j.aej.2024.06.092",
+      "title": "Power system resilience and strategies for a sustainable infrastructure: A review",
+      "authors": [
+        "Asit Mohanty",
+        "Agileswari K. Ramasamy",
+        "Renuga Verayiah",
+        "Satabdi Bastia"
+      ],
+      "journal": "Alexandria Engineering Journal",
+      "pubDate": "2024-07-06",
+      "year": 2024,
+      "doi": "10.1016/j.aej.2024.06.092",
+      "url": "https://doi.org/10.1016/j.aej.2024.06.092",
+      "oaUrl": "https://www.sciencedirect.com/science/article/pii/S1110016824006963/pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The increasing occurrence of severe vulnerabilities, such as natural catastrophes and man-made attacks, has resulted in a corresponding rise in power outages on a global scale. Given the growing recognition of such exceptional occurrences, there is a pressing need to examine the matters pertaining to resilience and the mitigation of risks. This study presents a comprehensive overview of the current state-of-the-art in power system resiliency, as well as an exploration of the measures required to ensure a sustainabl…",
+      "candidateHint": "",
+      "citedBy": 165
     },
     {
       "id": "oa-10.1016/j.apenergy.2024.123749",
@@ -1191,7 +1357,7 @@
       ],
       "abstract": "The study investigates the impact of data normalization on the prediction of electricity consumption in buildings using four multilayer Artificial Neural Networks (ANN) algorithms: Long Short-Term Memory Networks (LSTM), Levenberg–Marquardt Back-propagation (LMBP), Recurrent Neural Networks (RNN), and General Regression Neural Network (GRNN). Four data normalization approaches, Min-Max Scaling, Mean, Z-score, and Gaussian function were assessed on experimental datasets. The LSTM algorithm, when combined with Min-Ma…",
       "candidateHint": "",
-      "citedBy": 401
+      "citedBy": 400
     },
     {
       "id": "oazh-W3205653965",
