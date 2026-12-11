@@ -2,6 +2,246 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-11",
+      "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
+      "items": [
+        {
+          "title": "国家能源局修订新型储能项目管理规范，突出并网调用与市场参与",
+          "summary": "新型储能项目管理规则进一步健全，并网运行与市场参与机制加快完善。12月11日，国家能源局发布《新型储能项目管理规范（征求意见稿）》，对现行暂行规范进行修订，覆盖规划管理、备案建设、并网运行、监测监督等环节。规范明确实行备案管理，备案满两年未开工且未办其他手续的须在线说明；清单制管理的电网侧独立储能纳入年度建设计划，鼓励新能源配建储能与新能源统一接入、一体化调控，完善参与中长期、现货和辅助服务市场细则。规范要求结合电力供需平衡、新能源利用率目标和电价承受能力推进项目建设，有利于充实系统调节资源、支撑迎峰度夏度冬顶峰保供。",
+          "topics": [
+            "政策",
+            "新能源",
+            "电力市场"
+          ],
+          "sources": [
+            {
+              "title": "上游价格改善尚未形成广泛的利润增长｜宏观晚6点",
+              "publisher": "Jiemian.com",
+              "date": "2026-12-11 18:18",
+              "url": "https://www.jiemian.com/article/15437261.html"
+            },
+            {
+              "title": "国家能源局公开征求《新型储能项目管理规范》意见",
+              "publisher": "中国能源新闻网",
+              "date": "2026-12-11 16:14",
+              "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261211_1932678.html"
+            }
+          ],
+          "region": "全国"
+        },
+        {
+          "title": "广东印发“十五五”能源规划，2030年装机达3.65亿千瓦",
+          "summary": "广东“十五五”能源规划明确清洁电源与调节能力目标。12月10日，省发展改革委、能源局印发《广东省能源发展“十五五”规划》，提出到2030年电力总装机达3.65亿千瓦，非化石能源电量占全社会用电量比重提升至50%。规划突出算电协同与绿电直连，鼓励数据中心与清洁电源签订中长期购电协议，到2030年虚拟电厂调节能力达500万千瓦、需求侧响应达最大负荷5%。2026年上半年全省309家数据中心用电量59.74亿千瓦时、同比增长21.15%，算力负荷加快释放，对局部电力平衡和配网承载提出更高要求。",
+          "topics": [
+            "政策",
+            "电力供需",
+            "新能源"
+          ],
+          "sources": [
+            {
+              "title": "广东“十五五”能源规划：2030年省内电力总装机达到3.65亿千瓦",
+              "publisher": "中国煤炭资源网",
+              "date": "2026-12-11 15:41",
+              "url": "https://www.sxcoal.com/news/detail/2131293305176260609"
+            }
+          ],
+          "region": "广东省",
+          "hotspot": "aidc-power-2026"
+        },
+        {
+          "title": "海南电网“十五五”投资460亿元，封关后负荷五创新高",
+          "summary": "海南自贸港封关运作后用电需求加快释放，南方电网以主网架升级和配网加固提升海岛保供韧性。“十五五”期间海南电网基础设施投资安排460亿元，较“十四五”增长68%，2026年基建投资预计达110亿元、创历史新高；总投资57亿元的海南500千伏“口”字型省域数字电网建成投运后，岛内电力输送能力提升超4倍。封关运作一年来，全省电力负荷五次刷新历史新高，最高负荷同比上涨10.4%，电力供应保持稳定。公司同步推进台风走廊线路抗风改造、配网防风加固和非直供小区抄表到户，提升台风等极端天气下的供电保障能力。",
+          "topics": [
+            "电力供需",
+            "南方区域"
+          ],
+          "sources": [
+            {
+              "title": "向海图强 电力铿锵——南方电网高质量服务海南自贸港建设",
+              "publisher": "经济参考报",
+              "date": "2026-12-11 17:43",
+              "url": "http://jjckb.xinhuanet.com/20261211/6fd5d727ad294397879ccf16a5a4916b/c.html"
+            }
+          ],
+          "region": "海南省"
+        },
+        {
+          "title": "阿拉善60万千瓦/240万千瓦时独立储能项目完成倒送电",
+          "summary": "大型独立储能项目加快落地，区域调节资源持续充实。12月10日，阿拉善定远营60万千瓦/240万千瓦时独立新型储能项目完成倒送电、全站设备带电，进入设备调试阶段。项目采用磷酸铁锂技术，建设120套5兆瓦/20.062兆瓦时储能单元，经220千伏线路接入500千伏定远营变电站；作为电网侧独立储能，不与风光电源配套，可实现独立并网、独立调度、独立参与辅助服务，投运后按低谷储电、高峰送电方式参与调峰调频，平抑新能源出力波动。截至目前，阿拉善盟储能并网规模达384万千瓦/1225万千瓦时，为提升新能源消纳能力和顶峰保供提供支撑。",
+          "topics": [
+            "新能源",
+            "电力供需"
+          ],
+          "sources": [
+            {
+              "title": "600MW/2400MWh！阿拉善定远营独立新型储能项目成功倒送电",
+              "publisher": "世纪新能源网",
+              "date": "2026-12-11 15:50",
+              "url": "https://www.ne21.com/news/show-236412.html"
+            }
+          ],
+          "region": "内蒙古自治区"
+        },
+        {
+          "title": "国铁北京局辖区电厂存煤可耗20天以上，电煤运输保持高位",
+          "summary": "北方电煤运输通道保持高位运行，重点电厂存煤处于合理水平。随着气温下降、南方地区电煤用量增加，河北唐山港曹妃甸港区与海事部门联动开通绿色通道，优先保障电煤运输船舶进出港，煤炭码头实行全天候不间断作业。11月以来，国铁北京局丰台西站开行电煤列车612列，北京铁路物流中心累计装运电煤92.7万吨、接卸电煤148.6万吨，辖区内电厂电煤可耗天数稳定在20天以上。铁路部门对库存偏低电厂实行“一厂一策”动态保供，并落实防冻、优先装卸等措施，为迎峰度冬电煤稳定供应提供支撑。",
+          "topics": [
+            "煤炭",
+            "电力供需"
+          ],
+          "sources": [
+            {
+              "title": "河北曹妃甸港区：畅通能源大通道 电煤保供暖寒冬",
+              "publisher": "中国能源新闻网",
+              "date": "2026-12-11 17:19",
+              "url": "https://www.cpnn.com.cn/dianlituku/202612/t20261211_1932706.html"
+            },
+            {
+              "title": "北京铁路加强电煤保供，为百姓温暖过冬提供运力支撑",
+              "publisher": "京报网",
+              "date": "2026-12-11 15:56",
+              "url": "https://xinwen.bjd.com.cn/content/s6b1bacb9e4b0e42f8f0406ab.html"
+            }
+          ],
+          "region": "全国"
+        },
+        {
+          "title": "摩根士丹利预计2027年动力煤均价升至860—870元/吨",
+          "summary": "机构对2027年动力煤价格中枢的判断小幅上移。摩根士丹利12月9日发布报告称，2027年相对炼焦煤更看好动力煤，供给增长受限而需求保持韧性，动力煤均价由2026年的850元/吨升至860—870元/吨。该行预测2027年国内煤炭产量同比增长1.8%至35.1亿吨，进口总量下降2%至约3.31亿吨；需求同比增长约0.7%至约42.5亿吨，电力部门消费大体稳定、化工需求扩张，建材需求偏弱。水电恢复与新能源装机可能替代部分煤电，但用电需求增长和夏季降温需求形成对冲。动力煤供需总体平衡偏紧，需关注煤电燃料成本变化及疏导压力。",
+          "topics": [
+            "煤炭",
+            "电力供需"
+          ],
+          "sources": [
+            {
+              "title": "大摩：2027年动力煤优于焦煤，维持中国神华H股等5只增持，A股因溢价维持与大市同步",
+              "publisher": "FX168财经",
+              "date": "2026-12-11 12:53",
+              "url": "https://www.fx168news.com/article/1125241"
+            }
+          ],
+          "region": "全国"
+        },
+        {
+          "title": "霍尔木兹海峡油轮触雷多发，国际油价单日下跌逾4%",
+          "summary": "霍尔木兹海峡通航风险与中东冲突降温预期交织，国际油价单日下跌4%—5%。12月11日，伊朗伊斯兰革命卫队海军称，两艘油轮在海峡触雷起火，分别位于阿曼加纳姆岛以北和海峡东部水域；伊朗海军另通报一艘油轮在海峡东部触雷后失去航行能力。同日，受以色列总理内塔尼亚胡下台、美国众议院通过限制对伊动武决议影响，市场对中东冲突升级的预期降温，WTI、布伦特原油期货价格同步走低。海峡通航风险与地缘政治变化并存，油价短期波动加大，需密切关注对国内燃料成本的传导影响。",
+          "topics": [
+            "原油",
+            "航运",
+            "霍尔木兹海峡"
+          ],
+          "sources": [
+            {
+              "title": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
+              "publisher": "Anadolu Ajansı",
+              "date": "2026-12-11 18:40",
+              "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614"
+            },
+            {
+              "title": "IRGC says two oil tankers hit naval mines in Strait of Hormuz, sparking fires",
+              "publisher": "The Times of Israel",
+              "date": "2026-12-11 18:26",
+              "url": "https://www.timesofisrael.com/liveblog_entry/irgc-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-sparking-fires/"
+            },
+            {
+              "title": "Iran says two oil tankers hit naval mines in Strait of Hormuz",
+              "publisher": "Arab News",
+              "date": "2026-12-11 18:21",
+              "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"
+            },
+            {
+              "title": "Yet another tanker hits naval mine, catches fire in Hormuz",
+              "publisher": "Mehr News Agency",
+              "date": "2026-12-11 16:30",
+              "url": "https://en.mehrnews.com/news/250040/Yet-another-tanker-hits-naval-mine-catches-fire-in-Hormuz"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        },
+        {
+          "title": "国际能源署下调2027年石油供应过剩预期至250万桶/日",
+          "summary": "国际能源署收窄2027年全球石油供应过剩预期，供应端扰动成为主要变量。12月11日发布的月度石油市场报告将2027年全球石油供应过剩预期由380万桶/日下调至250万桶/日，约相当于全球需求的2.4%。该机构表示，俄罗斯炼厂和港口遭袭、霍尔木兹海峡油轮遇袭事件增多，使全球十大产油国中七个国家的供应波动加大；俄罗斯11月原油产量因乌克兰袭击下降近9%。供应过剩预期收窄对油价中枢形成一定支撑，但短期价格仍受地缘局势主导，需关注对国内燃料成本的传导影响。",
+          "topics": [
+            "原油",
+            "国际",
+            "霍尔木兹海峡"
+          ],
+          "sources": [
+            {
+              "title": "Russia's oil output plunges almost 9% in November on Ukrainian strikes, IEA says",
+              "publisher": "Reuters",
+              "date": "2026-12-11 18:13",
+              "url": "https://www.reuters.com/business/energy/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says-2026-12-11/"
+            },
+            {
+              "title": "IEA cuts 2027 oil surplus forecast to 2.5 million bpd as attacks hit supply",
+              "publisher": "PrimeXBT",
+              "date": "2026-12-11 18:02",
+              "url": "https://primexbt.com/news/iea-cuts-2027-oil-surplus-forecast-to-2-5-million-bpd-as-attacks-hit-supply/"
+            },
+            {
+              "title": "IEA Warns of Rising Supply Risks as 2027 Global Oil Surplus Narrows to 2.5 Million Barrels Per Day",
+              "publisher": "BigGo Finance",
+              "date": "2026-12-11 17:55",
+              "url": "https://finance.biggo.com/news/23f1c05b-e92c-4913-beb4-cc4c33077854"
+            },
+            {
+              "title": "World oil market to see smaller surplus in 2027, IEA says",
+              "publisher": "93.3 The Drive",
+              "date": "2026-12-11 17:41",
+              "url": "https://www.933thedrive.com/2026/12/11/world-oil-market-to-see-smaller-surplus-in-2027-iea-says/"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        },
+        {
+          "title": "美国能源信息署拟要求数据中心申报用电需求",
+          "summary": "算力负荷快速增长背景下，数据中心用电统计与监测逐步纳入电力需求管理基础工作。美国能源信息署12月11日提出建立年度数据中心用电调查与报告制度，拟要求全美1800余座在运数据中心申报自身及配套基础设施用电量。该调查名为“数据中心能源消费调查”，征求意见期至2027年1月26日，重点评估报告必要性及统计口径。科技企业数据中心能耗信息长期不够透明，用电统计与电网规划、电价机制的衔接重要性上升，对我国开展算力中心用电监测和需求预测具有参考价值。",
+          "topics": [
+            "电力供需",
+            "政策"
+          ],
+          "sources": [
+            {
+              "title": "U.S. Plans to Mandate that Data Centers Report Their Power Demand",
+              "publisher": "Industrial Info Resources",
+              "date": "2026-12-11 18:05",
+              "url": "https://www.industrialinfo.com/news/article/us-plans-to-mandate-that-data-centers-report-their-power-demand--365480"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "aidc-power-2026"
+        },
+        {
+          "title": "得州电网提示算力负荷扩张，2032年用电需求或增至三倍",
+          "summary": "算力等大型负荷集中接入，加快抬高区域电网尖峰负荷水平。美国得克萨斯州电力可靠性委员会近日表示，受数据中心建设推动，得州2032年用电需求可能增至当前的三倍。该机构在州与社区影响报告中调查了429个拟建大型负荷项目，其中多数为数据中心；开发方申请电网容量177.4吉瓦，合计毛峰值需求预计到2032年达184.3吉瓦，相当于得州电网历史最高负荷（2026年7月22日的91.1吉瓦）的两倍左右。数据中心负荷集中接入将抬高系统尖峰水平，对电源充裕度、输配电扩建和负荷并网管理提出更高要求。",
+          "topics": [
+            "电力供需",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "ERCOT says Texas power demand could triple by 2032 as data centers expand",
+              "publisher": "TradingView",
+              "date": "2026-12-11 14:33",
+              "url": "https://www.tradingview.com/news/cryptobriefing:e98534243094b:0-ercot-says-texas-power-demand-could-triple-by-2032-as-data-centers-expand/"
+            },
+            {
+              "title": "Texas power demand could triple over next 8 years on data center boom, grid operator says",
+              "publisher": "Reuters",
+              "date": "2026-12-11 12:17",
+              "url": "https://www.reuters.com/business/energy/ercot-review-texas-data-centers-disqualifies-18-projects-2026-12-11/"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "aidc-power-2026"
+        }
+      ],
+      "overviewBrief": "国内迎峰度冬保供与“十五五”能源电力部署同步展开：国家能源局修订新型储能项目管理规范，广东印发“十五五”能源规划，海南电网负荷五创新高，北方电煤运输保持高位。国际方面，霍尔木兹海峡油轮触雷多发，油价单日下跌4%以上，国际能源署下调2027年石油供应过剩预期；美国拟建立数据中心用电年度调查，得州2032年用电需求或增至当前三倍，算力负荷对电网规划的影响加深。"
+    },
+    {
       "date": "2026-12-10",
       "process": "大模型初选起草，核对原文后发布",
       "items": [

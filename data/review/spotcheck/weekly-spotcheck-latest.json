@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "weekTag": "2026-W50",
-  "windowStart": "2026-12-03",
-  "windowEnd": "2026-12-10",
+  "windowStart": "2026-12-04",
+  "windowEnd": "2026-12-11",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,8 +17,8 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 48,
-    "views7d": 79,
+    "digest7d": 53,
+    "views7d": 65,
     "policies7d": 116
   },
   "sampledDigest": [
@@ -35,6 +35,12 @@
       "url": "https://www.cls.cn/detail/2479851"
     },
     {
+      "date": "2026-12-11",
+      "title": "霍尔木兹海峡油轮触雷多发，国际油价单日下跌逾4%",
+      "publisher": "Anadolu Ajansı",
+      "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614"
+    },
+    {
       "date": "2026-12-09",
       "title": "国家电网应对北方大范围雨雪降温，启动黄色预警保供",
       "publisher": "国有资产监督管理委员会",
@@ -45,12 +51,6 @@
       "title": "西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时",
       "publisher": "凤凰网财经",
       "url": "https://news.ifeng.com/c/8ybC1hAzOMn"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "全国虚拟电厂最大调节能力达2042.8万千瓦",
-      "publisher": "经济日报",
-      "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml"
     }
   ],
   "sampledViews": [
@@ -79,20 +79,20 @@
       "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261204_1931372.html"
     },
     {
-      "id": "view-20261208-256",
-      "speaker": "蒋莉萍",
-      "judgement": "新能源全面入市后，价格信号、交易规则与系统价值计量机制创新的紧迫性已超过硬件建设，不应将公共安全成本无差别转嫁市场主体。",
-      "quote": "电网只是新能源的承载底座，价格信号、交易规则、价值计量机制创新的紧迫性，已经跑在了硬件建设前面。系统安全稳定运行属于公用事业诉求，而市场主体参与交易则要遵循商业逻辑，不能把保障电网安全的公共成本不加区分转嫁给市场经营主体。",
-      "publisher": "财联社 / 我的钢铁网",
-      "url": "https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html"
-    },
-    {
       "id": "2026-12-09-012",
       "speaker": "中信建投",
       "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
       "quote": "长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。",
       "publisher": "大河财立方",
       "url": "https://www.dahecube.com/live/906098.html"
+    },
+    {
+      "id": "2026-12-09-015",
+      "speaker": "IEA",
+      "judgement": "IEA预计2027年全球石油供应1.081亿桶/日、需求1.043亿桶/日，过剩约380万桶/日。",
+      "quote": "The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million.",
+      "publisher": "Energy News Beat",
+      "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/"
     }
   ],
   "sampledPolicies": [

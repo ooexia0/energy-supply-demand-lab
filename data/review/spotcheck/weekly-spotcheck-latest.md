@@ -1,25 +1,25 @@
 # 自动发布内容每周人工抽查台账（2026-W50）
 
-- **统计窗口**：`2026-12-03` 至 `2026-12-10`
+- **统计窗口**：`2026-12-04` 至 `2026-12-11`
 - **自动发布允许范围**：仅限 `digest`（精选动态）、`views`（原文逐字核验观点）、`policies`（单篇政策五维提要）；【知识】机制卡、速查表与五年规划台账严禁自动发布
-- **近 7 日自动入库量**：动态 `48` 条 · 观点 `79` 条 · 政策要点 `116` 份
+- **近 7 日自动入库量**：动态 `53` 条 · 观点 `65` 条 · 政策要点 `116` 份
 - **本轮拦截隔离的二次转载门户候选**：动态 `0` 条 · 观点 `5` 条（已拦截搜狐/新浪财经/东财/网易/同花顺等二次转载源直接入库）
 
 ## 一、近 7 日精选动态抽查样本
 
 - [ ] `2026-12-07` **伊朗受控通行制度下，非伊朗船舶通行继续增加**（来源：Lloyd's List Intelligence · [原文核对](https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026)）
 - [ ] `2026-12-07` **IEA称今年全球煤炭需求创新高，明年走势取决于LNG运输恢复**（来源：财联社 · [原文核对](https://www.cls.cn/detail/2479851)）
+- [ ] `2026-12-11` **霍尔木兹海峡油轮触雷多发，国际油价单日下跌逾4%**（来源：Anadolu Ajansı · [原文核对](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614)）
 - [ ] `2026-12-09` **国家电网应对北方大范围雨雪降温，启动黄色预警保供**（来源：国有资产监督管理委员会 · [原文核对](http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html)）
 - [ ] `2026-12-08` **西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时**（来源：凤凰网财经 · [原文核对](https://news.ifeng.com/c/8ybC1hAzOMn)）
-- [ ] `2026-12-10` **全国虚拟电厂最大调节能力达2042.8万千瓦**（来源：经济日报 · [原文核对](http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml)）
 
 ## 二、近 7 日各方观点逐字引语抽查样本
 
 - [ ] `2026-12-09-018` **美国能源信息署（EIA）**：EIA预计2027年布伦特原油均价85美元/桶，全球液体燃料需求增长190万桶/日。 （原文引语：「leading to a forecast Brent crude oil spot price average of $85 p」 · 来源：Oklahoma Energy Today · [原文核对](https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/)）
 - [ ] `2026-12-09-023` **Li Xing、Li Xuan**：《中国日报》撰稿人认为中国绿色技术产能反映的是全球需求尚未释放，而非结构性过剩。 （原文引语：「They argue that production exceeding current demand does not nece」 · 来源：cwibc.co.id · [原文核对](https://cwibc.co.id/en/china-green-tech-trade-dispute)）
 - [ ] `view-cpnn-2026-014` **凡鹏飞**：《电网公平开放监管办法》升格为部门规章并明确业主垫资接网工程投产2年内回购时限，将电网公平开放从服务要求压实为刚性法定义务。 （原文引语：「现场检查、资料查阅、数据调取、信用约束与行政处罚共同发力，让监管既有力度，也有精度。对电网企业而言，公平开放不再只是服务要求，更是」 · 来源：中国电力报（中国能源新闻网） · [原文核对](https://www.cpnn.com.cn/news/zngc/202612/t20261204_1931372.html)）
-- [ ] `view-20261208-256` **蒋莉萍**：新能源全面入市后，价格信号、交易规则与系统价值计量机制创新的紧迫性已超过硬件建设，不应将公共安全成本无差别转嫁市场主体。 （原文引语：「电网只是新能源的承载底座，价格信号、交易规则、价值计量机制创新的紧迫性，已经跑在了硬件建设前面。系统安全稳定运行属于公用事业诉求，」 · 来源：财联社 / 我的钢铁网 · [原文核对](https://news.mysteel.com/a/26120308/F0E38F51EC2C138E.html)）
 - [ ] `2026-12-09-012` **中信建投**：中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。 （原文引语：「长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。」 · 来源：大河财立方 · [原文核对](https://www.dahecube.com/live/906098.html)）
+- [ ] `2026-12-09-015` **IEA**：IEA预计2027年全球石油供应1.081亿桶/日、需求1.043亿桶/日，过剩约380万桶/日。 （原文引语：「The IEA’s November report has 2027 supply at 108.1 million barrel」 · 来源：Energy News Beat · [原文核对](https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/)）
 
 ## 三、近 7 日政策五维提要抽查样本
 

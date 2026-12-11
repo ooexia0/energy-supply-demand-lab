@@ -1,0 +1,1053 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-11",
+ "status": "published",
+ "generatedAt": "2026-12-11T19:04:13+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 36.11,
+  "finalScore45": 36.88,
+  "scoreGain45": 0.77,
+  "reasoningTokens": 73266,
+  "completionTokens": 85765,
+  "totalTokens": 160189,
+  "totalLatencySec": 333.97,
+  "pricingWindow": "off_peak",
+  "charCount": 2700,
+  "uniqueDomainTerms": 16,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 19377,
+    "completionTokens": 21830,
+    "totalTokens": 37966,
+    "latencySec": 95.75,
+    "deterministicScore45": 36.11,
+    "anchorQuoteScore15": 13.86,
+    "terminologyScore12": 10.22,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.48,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2466,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 6439,
+    "completionTokens": 9696,
+    "totalTokens": 28960,
+    "latencySec": 37.55,
+    "deterministicScore45": 36.51,
+    "anchorQuoteScore15": 13.86,
+    "terminologyScore12": 10.22,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.43,
+    "uniqueDomainTerms": 15,
+    "totalChars": 2642,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "总览导语以“呈现……并行的特征”式罗列开篇，停留在新闻摘要层面，未先给出国内迎峰度冬保供与转型政策同步推进、国际航运风险扰动的总体定性。",
+      "海南条目摘要直接以460亿元投资和负荷数据开篇，缺少“封关运作后用电需求加快释放、海岛电网保供韧性提升”的总体判断，数据与结论之间层次不顺。",
+      "广东条目“算力负荷对局部供需平衡影响上升”表述笼统、站位偏低，未落到“算力用电成为用电增长重要增量、对局部电力平衡和配电网承载能力提出更高要求”的行业判断。",
+      "阿拉善储能条目以时间地点直述开篇，未先点明电网侧大型独立储能对区域调节资源的意义；国际能源署条目“下行空间受限”等表述偏口语，需改为“对国际油价形成支撑”等规范说法。"
+     ],
+     "upgradesApplied": [
+      "各条统一改为“总体判断先行”，从保供格局、调节资源配置、算力负荷影响、燃料成本传导等角度给出宏观定性，再以核心数据与同比变化支撑，最后落到对供需平衡或燃料成本的平实影响判断。",
+      "按“总体判断—核心数据—结构或规则特征—规划机制着力点”重排段落层次，删除“发出信号”“密集落地”等媒体化表述，替换为“总体紧平衡”“充实系统调节资源”“对国际油价形成支撑”等行业通用语。",
+      "标题统一为“主体＋核心事实或指标变化”的判断式陈述句，控制在30字以内；摘要严格控制140—250字区间。",
+      "严格保留原材料数字口径（460亿元、68%、10.4%、59.74亿千瓦时、21.15%、250万桶/日等），未新增材料以外事实。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 25232,
+    "completionTokens": 28637,
+    "totalTokens": 48219,
+    "latencySec": 109.05,
+    "deterministicScore45": 35.92,
+    "anchorQuoteScore15": 13.82,
+    "terminologyScore12": 10.18,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.37,
+    "uniqueDomainTerms": 15,
+    "totalChars": 2721,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮总览以“美国及得州围绕数据中心用电统计与负荷激增的动向”收尾，“动向”系媒体用词，句式偏新闻综述，未按专报习惯提炼为“统计监测—需求预测—电网规划”的判断主线。",
+      "上轮霍尔木兹条目“通航安全风险继续累积”“原油海运通道稳定性面临较高风险”搭配生硬，且未纳入同日国际油价明显回落的价格信号，地缘风险与燃料成本传导链条不完整。",
+      "上轮得州条目“正在改变区域电网的负荷形态和充裕度要求”属术语拼接，“充裕度要求”不够地道，未回到负荷增长与电网规划安排的行业表述。",
+      "上轮阿拉善条目“区域顶峰保供与新能源消纳能力同步增强”对尚处调试阶段的项目表述超前；储能规范条目“规范将储能布局与电力供需平衡、新能源消纳目标衔接”主语搭配生硬。"
+     ],
+     "upgradesApplied": [
+      "总览导语按“国内保供与‘十五五’部署—国际油气—算力负荷”三层重写，删去“动向”等媒体化措辞，以“算力负荷对需求预测和电网规划的影响加深”收束。",
+      "霍尔木兹条目改用“通航安全风险持续加大”“安全稳定运行面临较大不确定性”，并纳入油价明显下跌、跌幅超过4%的市场反应，形成“地缘风险—价格波动—燃料成本”完整链条。",
+      "得州条目改为“数据中心等大型负荷集中接入，对区域电网负荷增长和规划安排提出新要求”；阿拉善条目改为“区域电网调节资源进一步充实，为提升新能源消纳能力和顶峰保供提供支撑”。",
+      "储能规范条目改为“规范要求结合电力供需平衡、新能源利用率目标和电价承受能力推进项目建设”，并按原文修正为“实行清单制管理的电网侧独立储能纳入年度建设计划”，避免“鼓励”误读。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 22218,
+    "completionTokens": 25602,
+    "totalTokens": 45044,
+    "latencySec": 91.62,
+    "deterministicScore45": 36.88,
+    "anchorQuoteScore15": 14.34,
+    "terminologyScore12": 10.27,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.27,
+    "uniqueDomainTerms": 16,
+    "totalChars": 2700,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "原导语“国际油价单日明显回落”与原第7条“WTI、布伦特原油价格明显下跌”两处以“明显”程度副词代替定量表述，即程序审校指出的未配数据支撑程度虚词。",
+      "原第10条“数据中心负荷集中接入将大幅抬高系统尖峰负荷水平”中“大幅”缺定量锚定，未利用已有184.3吉瓦对91.1吉瓦历史最高负荷的对比讲清量级。",
+      "原第1、2条摘要直接以发布日期开篇，缺“总体定性—数据支撑”的专报首句；第5条以“随着气温下降”平铺直叙，提炼层级不足。",
+      "原第7条首句“通航安全风险持续加大”与后文“冲突降温、油价回落”逻辑衔接不顺，未交代“风险与降温预期交织”的主线。"
+     ],
+     "upgradesApplied": [
+      "导语改为“油价单日下跌4%以上”，第7条改为“国际油价单日下跌4%—5%”并在正文标明WTI、布伦特口径，彻底删去“明显”。",
+      "第10条改用“申报毛峰值需求相当于历史最高负荷的两倍左右”的定量对比，删去“大幅”。",
+      "第1、2条补写判断式首句（“新型储能项目管理规则进一步健全”“广东‘十五五’能源规划明确清洁电源与调节能力目标”），第5条改为“北方电煤运输通道保持高位运行，重点电厂存煤处于合理水平”，与后文20天可耗天数呼应。",
+      "第7条首句重构为“通航风险与中东冲突降温预期交织”，使判断与后文事实一致；全篇按“总体定性—数据支撑—影响点明”脉络统一打磨，摘要字数控制在140—250字。"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "国内迎峰度冬保供与“十五五”能源电力部署同步展开：国家能源局修订新型储能项目管理规范，广东印发“十五五”能源规划，海南电网负荷五创新高，北方电煤运输保持高位。国际方面，霍尔木兹海峡油轮触雷多发，油价单日下跌4%以上，国际能源署下调2027年石油供应过剩预期；美国拟建立数据中心用电年度调查，得州2032年用电需求或增至当前三倍，算力负荷对电网规划的影响加深。",
+ "items": [
+  {
+   "title": "国家能源局修订新型储能项目管理规范，突出并网调用与市场参与",
+   "summary": "新型储能项目管理规则进一步健全，并网运行与市场参与机制加快完善。12月11日，国家能源局发布《新型储能项目管理规范（征求意见稿）》，对现行暂行规范进行修订，覆盖规划管理、备案建设、并网运行、监测监督等环节。规范明确实行备案管理，备案满两年未开工且未办其他手续的须在线说明；清单制管理的电网侧独立储能纳入年度建设计划，鼓励新能源配建储能与新能源统一接入、一体化调控，完善参与中长期、现货和辅助服务市场细则。规范要求结合电力供需平衡、新能源利用率目标和电价承受能力推进项目建设，有利于充实系统调节资源、支撑迎峰度夏度冬顶峰保供。",
+   "topics": [
+    "政策",
+    "新能源",
+    "电力市场"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "文件为征求意见稿，备案管理、清单制和市场参与条款可能调整；需跟踪各省项目库实施细则及一体化调用落地情况。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "上游价格改善尚未形成广泛的利润增长｜宏观晚6点",
+     "publisher": "Jiemian.com",
+     "date": "2026-12-11 18:18",
+     "url": "https://www.jiemian.com/article/15437261.html",
+     "feed": "统计与规划发布"
+    },
+    {
+     "title": "国家能源局公开征求《新型储能项目管理规范》意见",
+     "publisher": "中国能源新闻网",
+     "date": "2026-12-11 16:14",
+     "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261211_1932678.html",
+     "feed": "官方发布"
+    },
+    {
+     "title": "《新型储能项目管理规范》征求意见：备案管理，两年未开工须说明，鼓励新能源配储一体化调用",
+     "publisher": "新浪财经",
+     "date": "2026-12-11 11:32",
+     "url": "https://finance.sina.com.cn/roll/2026-12-11/doc-inkctqzq6002148.shtml",
+     "feed": "统计与规划发布"
+    }
+   ]
+  },
+  {
+   "title": "广东印发“十五五”能源规划，2030年装机达3.65亿千瓦",
+   "summary": "广东“十五五”能源规划明确清洁电源与调节能力目标。12月10日，省发展改革委、能源局印发《广东省能源发展“十五五”规划》，提出到2030年电力总装机达3.65亿千瓦，非化石能源电量占全社会用电量比重提升至50%。规划突出算电协同与绿电直连，鼓励数据中心与清洁电源签订中长期购电协议，到2030年虚拟电厂调节能力达500万千瓦、需求侧响应达最大负荷5%。2026年上半年全省309家数据中心用电量59.74亿千瓦时、同比增长21.15%，算力负荷加快释放，对局部电力平衡和配网承载提出更高要求。",
+   "topics": [
+    "政策",
+    "电力供需",
+    "新能源"
+   ],
+   "region": "广东省",
+   "hotspot": "aidc-power-2026",
+   "confidence": "high",
+   "reviewNote": "省级规划为中长期文件，需跟踪年度指标分解、数据中心绿电直连项目落地及现货市场规则衔接。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "广东“十五五”能源规划：2030年省内电力总装机达到3.65亿千瓦",
+     "publisher": "中国煤炭资源网",
+     "date": "2026-12-11 15:41",
+     "url": "https://www.sxcoal.com/news/detail/2131293305176260609",
+     "feed": "电力供需"
+    }
+   ]
+  },
+  {
+   "title": "海南电网“十五五”投资460亿元，封关后负荷五创新高",
+   "summary": "海南自贸港封关运作后用电需求加快释放，南方电网以主网架升级和配网加固提升海岛保供韧性。“十五五”期间海南电网基础设施投资安排460亿元，较“十四五”增长68%，2026年基建投资预计达110亿元、创历史新高；总投资57亿元的海南500千伏“口”字型省域数字电网建成投运后，岛内电力输送能力提升超4倍。封关运作一年来，全省电力负荷五次刷新历史新高，最高负荷同比上涨10.4%，电力供应保持稳定。公司同步推进台风走廊线路抗风改造、配网防风加固和非直供小区抄表到户，提升台风等极端天气下的供电保障能力。",
+   "topics": [
+    "电力供需",
+    "南方区域"
+   ],
+   "region": "海南省",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "企业投资与负荷数据来自媒体报道，建议与省级能源主管部门及电网运行数据复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "向海图强 电力铿锵——南方电网高质量服务海南自贸港建设",
+     "publisher": "经济参考报",
+     "date": "2026-12-11 17:43",
+     "url": "http://jjckb.xinhuanet.com/20261211/6fd5d727ad294397879ccf16a5a4916b/c.html",
+     "feed": "南方区域"
+    }
+   ]
+  },
+  {
+   "title": "阿拉善60万千瓦/240万千瓦时独立储能项目完成倒送电",
+   "summary": "大型独立储能项目加快落地，区域调节资源持续充实。12月10日，阿拉善定远营60万千瓦/240万千瓦时独立新型储能项目完成倒送电、全站设备带电，进入设备调试阶段。项目采用磷酸铁锂技术，建设120套5兆瓦/20.062兆瓦时储能单元，经220千伏线路接入500千伏定远营变电站；作为电网侧独立储能，不与风光电源配套，可实现独立并网、独立调度、独立参与辅助服务，投运后按低谷储电、高峰送电方式参与调峰调频，平抑新能源出力波动。截至目前，阿拉善盟储能并网规模达384万千瓦/1225万千瓦时，为提升新能源消纳能力和顶峰保供提供支撑。",
+   "topics": [
+    "新能源",
+    "电力供需"
+   ],
+   "region": "内蒙古自治区",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "项目尚处设备调试阶段，实际并网时间、调用方式和调节能力需跟踪。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "600MW/2400MWh！阿拉善定远营独立新型储能项目成功倒送电",
+     "publisher": "世纪新能源网",
+     "date": "2026-12-11 15:50",
+     "url": "https://www.ne21.com/news/show-236412.html",
+     "feed": "统计与规划发布"
+    }
+   ]
+  },
+  {
+   "title": "国铁北京局辖区电厂存煤可耗20天以上，电煤运输保持高位",
+   "summary": "北方电煤运输通道保持高位运行，重点电厂存煤处于合理水平。随着气温下降、南方地区电煤用量增加，河北唐山港曹妃甸港区与海事部门联动开通绿色通道，优先保障电煤运输船舶进出港，煤炭码头实行全天候不间断作业。11月以来，国铁北京局丰台西站开行电煤列车612列，北京铁路物流中心累计装运电煤92.7万吨、接卸电煤148.6万吨，辖区内电厂电煤可耗天数稳定在20天以上。铁路部门对库存偏低电厂实行“一厂一策”动态保供，并落实防冻、优先装卸等措施，为迎峰度冬电煤稳定供应提供支撑。",
+   "topics": [
+    "煤炭",
+    "电力供需"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "港口与铁路数据为阶段性统计，需持续跟踪南方电厂库存、日耗及煤价变化。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "河北曹妃甸港区：畅通能源大通道 电煤保供暖寒冬",
+     "publisher": "中国能源新闻网",
+     "date": "2026-12-11 17:19",
+     "url": "https://www.cpnn.com.cn/dianlituku/202612/t20261211_1932706.html",
+     "feed": "燃料价格"
+    },
+    {
+     "title": "北京铁路加强电煤保供，为百姓温暖过冬提供运力支撑",
+     "publisher": "京报网",
+     "date": "2026-12-11 15:56",
+     "url": "https://xinwen.bjd.com.cn/content/s6b1bacb9e4b0e42f8f0406ab.html",
+     "feed": "燃料价格"
+    }
+   ]
+  },
+  {
+   "title": "摩根士丹利预计2027年动力煤均价升至860—870元/吨",
+   "summary": "机构对2027年动力煤价格中枢的判断小幅上移。摩根士丹利12月9日发布报告称，2027年相对炼焦煤更看好动力煤，供给增长受限而需求保持韧性，动力煤均价由2026年的850元/吨升至860—870元/吨。该行预测2027年国内煤炭产量同比增长1.8%至35.1亿吨，进口总量下降2%至约3.31亿吨；需求同比增长约0.7%至约42.5亿吨，电力部门消费大体稳定、化工需求扩张，建材需求偏弱。水电恢复与新能源装机可能替代部分煤电，但用电需求增长和夏季降温需求形成对冲。动力煤供需总体平衡偏紧，需关注煤电燃料成本变化及疏导压力。",
+   "topics": [
+    "煤炭",
+    "电力供需"
+   ],
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "投行预测，非官方统计；需结合国内煤炭供需、长协价格机制及进口政策复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "大摩：2027年动力煤优于焦煤，维持中国神华H股等5只增持，A股因溢价维持与大市同步",
+     "publisher": "FX168财经",
+     "date": "2026-12-11 12:53",
+     "url": "https://www.fx168news.com/article/1125241",
+     "feed": "燃料价格"
+    }
+   ]
+  },
+  {
+   "title": "霍尔木兹海峡油轮触雷多发，国际油价单日下跌逾4%",
+   "summary": "霍尔木兹海峡通航风险与中东冲突降温预期交织，国际油价单日下跌4%—5%。12月11日，伊朗伊斯兰革命卫队海军称，两艘油轮在海峡触雷起火，分别位于阿曼加纳姆岛以北和海峡东部水域；伊朗海军另通报一艘油轮在海峡东部触雷后失去航行能力。同日，受以色列总理内塔尼亚胡下台、美国众议院通过限制对伊动武决议影响，市场对中东冲突升级的预期降温，WTI、布伦特原油期货价格同步走低。海峡通航风险与地缘政治变化并存，油价短期波动加大，需密切关注对国内燃料成本的传导影响。",
+   "topics": [
+    "原油",
+    "航运",
+    "霍尔木兹海峡"
+   ],
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "油轮事件细节主要由伊朗方面发布，船舶身份、货载与伤亡情况尚未独立核实；油价跌幅不同来源报道为4%—5%，需以交易所收盘数据复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-11 18:40",
+     "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614",
+     "feed": "International"
+    },
+    {
+     "title": "IRGC says two oil tankers hit naval mines in Strait of Hormuz, sparking fires",
+     "publisher": "The Times of Israel",
+     "date": "2026-12-11 18:26",
+     "url": "https://www.timesofisrael.com/liveblog_entry/irgc-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-sparking-fires/",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says two oil tankers hit naval mines in Strait of Hormuz",
+     "publisher": "Arab News",
+     "date": "2026-12-11 18:21",
+     "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101",
+     "feed": "International"
+    },
+    {
+     "title": "Yet another tanker hits naval mine, catches fire in Hormuz",
+     "publisher": "Mehr News Agency",
+     "date": "2026-12-11 16:30",
+     "url": "https://en.mehrnews.com/news/250040/Yet-another-tanker-hits-naval-mine-catches-fire-in-Hormuz",
+     "feed": "International"
+    },
+    {
+     "title": "Oil Tanker Catches Fire in Eastern Strait of Hormuz",
+     "publisher": "WANA News Agency",
+     "date": "2026-12-11 14:54",
+     "url": "https://wanaen.com/oil-tanker-catches-fire-in-eastern-strait-of-hormuz-3/",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says oil tanker hit sea mine near Strait of Hormuz",
+     "publisher": "AzerNews",
+     "date": "2026-12-11 14:00",
+     "url": "https://www.azernews.az/region/269014.html",
+     "feed": "International"
+    },
+    {
+     "title": "内塔利亚胡下台、众议院限制对伊动武决议，WTI、布伦特跌超5%_外汇动态报道",
+     "publisher": "汇通财经",
+     "date": "2026-12-11 17:01",
+     "url": "https://www.fx678.com/202612111701519092.shtml",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "Oil prices slide 4% after Netanyahu departs as Israeli PM",
+     "publisher": "www.thenationalnews.com",
+     "date": "2026-12-11 16:34",
+     "url": "https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slide-4-after-netanyahu-departs-as-israeli-pm/",
+     "feed": "International"
+    },
+    {
+     "title": "Oil falls after U.S. House vote to curb Iran war, Netanyahu ouster",
+     "publisher": "CNBC",
+     "date": "2026-12-11 11:40",
+     "url": "https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html",
+     "feed": "International"
+    }
+   ]
+  },
+  {
+   "title": "国际能源署下调2027年石油供应过剩预期至250万桶/日",
+   "summary": "国际能源署收窄2027年全球石油供应过剩预期，供应端扰动成为主要变量。12月11日发布的月度石油市场报告将2027年全球石油供应过剩预期由380万桶/日下调至250万桶/日，约相当于全球需求的2.4%。该机构表示，俄罗斯炼厂和港口遭袭、霍尔木兹海峡油轮遇袭事件增多，使全球十大产油国中七个国家的供应波动加大；俄罗斯11月原油产量因乌克兰袭击下降近9%。供应过剩预期收窄对油价中枢形成一定支撑，但短期价格仍受地缘局势主导，需关注对国内燃料成本的传导影响。",
+   "topics": [
+    "原油",
+    "国际",
+    "霍尔木兹海峡"
+   ],
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "high",
+   "reviewNote": "月度报告预测随地缘局势调整，需与美国能源信息署、石油输出国组织月报及实际装船数据比对。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Russia's oil output plunges almost 9% in November on Ukrainian strikes, IEA says",
+     "publisher": "Reuters",
+     "date": "2026-12-11 18:13",
+     "url": "https://www.reuters.com/business/energy/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says-2026-12-11/",
+     "feed": "International"
+    },
+    {
+     "title": "IEA cuts 2027 oil surplus forecast to 2.5 million bpd as attacks hit supply",
+     "publisher": "PrimeXBT",
+     "date": "2026-12-11 18:02",
+     "url": "https://primexbt.com/news/iea-cuts-2027-oil-surplus-forecast-to-2-5-million-bpd-as-attacks-hit-supply/",
+     "feed": "International"
+    },
+    {
+     "title": "IEA Warns of Rising Supply Risks as 2027 Global Oil Surplus Narrows to 2.5 Million Barrels Per Day",
+     "publisher": "BigGo Finance",
+     "date": "2026-12-11 17:55",
+     "url": "https://finance.biggo.com/news/23f1c05b-e92c-4913-beb4-cc4c33077854",
+     "feed": "International"
+    },
+    {
+     "title": "World oil market to see smaller surplus in 2027, IEA says",
+     "publisher": "93.3 The Drive",
+     "date": "2026-12-11 17:41",
+     "url": "https://www.933thedrive.com/2026/12/11/world-oil-market-to-see-smaller-surplus-in-2027-iea-says/",
+     "feed": "International"
+    },
+    {
+     "title": "IEA lowers 2027 oil supply forecast by 1.3M bpd",
+     "publisher": "Breakingthenews.net",
+     "date": "2026-12-11 17:15",
+     "url": "https://breakingthenews.net/Article/IEA-lowers-2027-oil-supply-forecast-by-1.3M-bpd/67751746",
+     "feed": "International"
+    },
+    {
+     "title": "Oil Market Report - December 2026",
+     "publisher": "IEA - International Energy Agency",
+     "date": "2026-12-11 17:00",
+     "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+     "feed": "International"
+    },
+    {
+     "title": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+     "publisher": "CNBC",
+     "date": "2026-12-11 17:00",
+     "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+     "feed": "International"
+    },
+    {
+     "title": "IEA Cuts Estimates for Global Oil Supply on Mideast, Russia Wars",
+     "publisher": "Bloomberg.com",
+     "date": "2026-12-11 17:00",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-11/iea-cuts-estimates-for-global-oil-supply-on-mideast-russia-wars",
+     "feed": "International"
+    }
+   ]
+  },
+  {
+   "title": "美国能源信息署拟要求数据中心申报用电需求",
+   "summary": "算力负荷快速增长背景下，数据中心用电统计与监测逐步纳入电力需求管理基础工作。美国能源信息署12月11日提出建立年度数据中心用电调查与报告制度，拟要求全美1800余座在运数据中心申报自身及配套基础设施用电量。该调查名为“数据中心能源消费调查”，征求意见期至2027年1月26日，重点评估报告必要性及统计口径。科技企业数据中心能耗信息长期不够透明，用电统计与电网规划、电价机制的衔接重要性上升，对我国开展算力中心用电监测和需求预测具有参考价值。",
+   "topics": [
+    "电力供需",
+    "政策"
+   ],
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "high",
+   "reviewNote": "提案阶段，最终统计范围、强制力和发布频率待定。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "U.S. Plans to Mandate that Data Centers Report Their Power Demand",
+     "publisher": "Industrial Info Resources",
+     "date": "2026-12-11 18:05",
+     "url": "https://www.industrialinfo.com/news/article/us-plans-to-mandate-that-data-centers-report-their-power-demand--365480",
+     "feed": "International Grid & Power"
+    }
+   ]
+  },
+  {
+   "title": "得州电网提示算力负荷扩张，2032年用电需求或增至三倍",
+   "summary": "算力等大型负荷集中接入，加快抬高区域电网尖峰负荷水平。美国得克萨斯州电力可靠性委员会近日表示，受数据中心建设推动，得州2032年用电需求可能增至当前的三倍。该机构在州与社区影响报告中调查了429个拟建大型负荷项目，其中多数为数据中心；开发方申请电网容量177.4吉瓦，合计毛峰值需求预计到2032年达184.3吉瓦，相当于得州电网历史最高负荷（2026年7月22日的91.1吉瓦）的两倍左右。数据中心负荷集中接入将抬高系统尖峰水平，对电源充裕度、输配电扩建和负荷并网管理提出更高要求。",
+   "topics": [
+    "电力供需",
+    "国际"
+   ],
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "high",
+   "reviewNote": "开发商申报容量不等于实际并网负荷，需关注得州电网后续并网审核与负荷预测修正。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "ERCOT says Texas power demand could triple by 2032 as data centers expand",
+     "publisher": "TradingView",
+     "date": "2026-12-11 14:33",
+     "url": "https://www.tradingview.com/news/cryptobriefing:e98534243094b:0-ercot-says-texas-power-demand-could-triple-by-2032-as-data-centers-expand/",
+     "feed": "International Grid & Power"
+    },
+    {
+     "title": "Texas power demand could triple over next 8 years on data center boom, grid operator says",
+     "publisher": "Reuters",
+     "date": "2026-12-11 12:17",
+     "url": "https://www.reuters.com/business/energy/ercot-review-texas-data-centers-disqualifies-18-projects-2026-12-11/",
+     "feed": "International Grid & Power"
+    }
+   ]
+  }
+ ],
+ "skipped": "未收录企业宣传与金融行情类条目（特锐德算力中心设备合同、协鑫能科算电协同宣传、电网设备ETF结募及相关电网投资评论、绿色电力ETF行情），无实质正文或信息不足条目（法国天然气参考价调整、欧洲天然气价格涨跌快讯、江西绿电直连、越南数据中心电价、SpaceX数据中心供电、邛崃工业用电量），以及与供需平衡关联较弱的国家能源局拟废止128项行业标准、南方电网“电鸿+AI”技术发布、石油输出国组织合作宣言十周年等；湖北电网抗冰改造属局部运维动态，优先级低于全国性供需与燃料价格信息。",
+ "dataNotes": [
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-11-30为1009.8元/吨，比上期（2026-11-20）下降1.0%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-11-30为6844.9元/吨，比上期（2026-11-20）下降5.7%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-11-30为6165元/吨，比上期（2026-11-20）下降12.8%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-04为1070元/吨，比上期（2026-11-27）上升0.5%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  },
+  {
+   "text": "云南动力煤批发均价（周度）2026-11-29为770.6元/吨，比上期（2026-11-22）下降0.1%。",
+   "series": "yn-thermal-coal",
+   "source": "云南省商务厅",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/yunnan/html/301651/2026/12/4/1796369410472.html"
+  }
+ ],
+ "feedWarnings": [],
+ "candidates": [
+  {
+   "title": "Air pollution from data centers’ power use linked to premature deaths",
+   "publisher": "The Morning Sun",
+   "date": "2026-12-11 19:02",
+   "url": "https://www.themorningsun.com/2026/12/11/air-pollution-from-data-centers-power-use-linked-to-premature-deaths/",
+   "feed": "International Grid & Power",
+   "snippet": "The Morning Sun",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMzhENm9VejBJUWFZRHRqQ09CU3BmTWo5ZDYzUEZwa2Zjbm0wQUc1Mjd1WUUzaEhueHhabXFLVEd4bmUyQkdjSWdFODNFd2tLUU1zMzN5RUdPX2pvNU1zZDhxNFU4aGg1Q0hBb2t0TExfYS1Ldk93ejJfcjk4RUhHZWJWRVNmajZhZFNEWl9HRnRQR1dFQThGZWV1VkxLMGRWZU1JeEJvam00LTd2Q0FF?oc=5",
+   "text": "Thank you for providing your email! Offer includes Standard Digital Access. Hurry, this deal won't last long! You'll also receive our daily email newsletters with the latest headlines from The Morning Sun. By continuing, you agree to our Terms of Use , Privacy Policy , and to receive emails from The Morning Sun. Already have an account? Log in",
+   "id": "c1"
+  },
+  {
+   "title": "法国天然气价格又要涨了！2027年1月起参考价格上涨3.9%",
+   "publisher": "欧洲头条",
+   "date": "2026-12-11 18:59",
+   "url": "https://www.xinouzhou.com/wenzhang/194298-fa-guo-tian-ran-qi-jia-ge-you-yao-zhang-le-2027nian1yue-qi-can-kao-jia-ge-shang-zhang3-9",
+   "feed": "燃料价格",
+   "snippet": "欧洲头条",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNEc5VW9rRlhtTEtwSXBwbDBjaDJESUxjc1NLVUhLNTF2Q2FqQzVPaTZKV0RmZUNqb2ZRMTlhOEZzaVVJa0JsSHVuM0ZpUzhTZDhmRFMxTk5ZcVRJY3hFTWFUTlF3amRWT2syblloSjFPaEpXRW5ZQU5CTUp3MmotOVVMaENWUGU0eldmY2o0WHcxLW5LeDZ5TUg3UF9WZmJvRnQ2WjhPNFEyc19jSmhONV9mS1l2T3U3cUZlMG53X2ZCNExFY2VTLXBR?oc=5",
+   "text": "暂无评论，快来抢沙发吧！首评可提升互动曝光。",
+   "id": "c2"
+  },
+  {
+   "title": "Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-11 18:40",
+   "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNelJZY1IyeHo0MVVCREoxUW1fSjYyUzRZOGFySjZmeExoMlQxWVdKbUlkTFIwMW9wbUd3VWpsbDVTdEU1TFY0Q1lEczNsWWFYRzdsZHE4ZENrV0ROekp4N0lrQWNfRVdCZEprbG5qYnRtVV9FTmh0ZzZITGoyblJ6dEQ0YkcxOTRvWlJHRVhJTUh5YzVEbkRmRGs5T2hEZl9yQUNhTDJvVEVfd2dPS1JxQ3prZ2Q0SHhxS0wwNGp3?oc=5",
+   "text": "EDITION Middle East Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz Revolutionary Guard Navy warns vessels against using ‘unauthorized’ shipping routes through strategic waterway Mohammad Sio 11 December 2026 • Update : 11 December 2026 ISTANBUL Two oil tankers caught fire after hitting naval mines in the Strait of Hormuz on Friday, Iran's Islamic Revolutionary Guard Corps Navy said. In a statement carried by Iranian state broadcaster IRIB, the IRGC navy said the navy did not identify the tankers or provide details about their crews, cargoes or possible casualties. Both incidents occurred in waters off Oman's Musandam Peninsula. The navy warned that tankers using “unauthorized routes” through the Strait of Hormuz with their positioning systems switched off risk striking naval mines, resulting in explosions and fires. The latest incidents follow a series of similar maritime incidents reported by Iranian authorities in the strategic waterway in recent months. Tensions over Strait of Hormuz The incidents come amid a US naval blockade of Iranian ports and",
+   "id": "c3"
+  },
+  {
+   "title": "IRGC says two oil tankers hit naval mines in Strait of Hormuz, sparking fires",
+   "publisher": "The Times of Israel",
+   "date": "2026-12-11 18:26",
+   "url": "https://www.timesofisrael.com/liveblog_entry/irgc-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-sparking-fires/",
+   "feed": "International",
+   "snippet": "The Times of Israel",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZ0hhLXg0ZnJkY013elo2RWQxWXpZckhzSmtrQVNxV1hZckRpaXltaUo2cXk3aHp5Z2xhaHZxLWhqTGk4Q3NHMmhrSlN1MlNPMFVxdmpzOHVZVzJsMDBCMUdrcFE0Y08wM3dNWHBncVk2WjVIeVl3QzM2aXkyLTF3TGRYZmFpTUxCTjRtcUEtZENmdk5VeTdzbGFzcXFzVGNLMkpNcnR5UW42UTQ0aHB4OUJTT2JYWHFmNzE1VDJLbw?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c4"
+  },
+  {
+   "title": "Iran says two oil tankers hit naval mines in Strait of Hormuz",
+   "publisher": "Arab News",
+   "date": "2026-12-11 18:21",
+   "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101",
+   "feed": "International",
+   "snippet": "Arab News",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVTRoTWU5c004b3JWeDVZYlBSNkJzWWlyRUt3R0JXWExoU25zYTdwbmFuMDJ0WkhvUWJLSzZsQm4xOW1CVjR1MkNwbXZUakxPek9XaGpmc3N3bFFhRVZuNkFmSXZMZkUwcnI5Z1VoeG9FMTVRQmYzVXhGcWViRXAzZFZ3c2xyMHRKdDRLYVdNOFkwV08xcENJZE1reXJELXRsVy03cG9OWGthQQ?oc=5",
+   "text": "https://arab.news/r623j Iran’s Revolutionary Guards navy said two oil tankers had struck ‌naval ‌mines in ‌the Strait of Hormuz, triggering explosions and severe fires, one north of ‌Oman’s Ghanam ‌Island and ‌the ‌other in the eastern part ‌of the strait, state TV reported on Friday. Reuters could not independently verify the report.",
+   "id": "c5"
+  },
+  {
+   "title": "上游价格改善尚未形成广泛的利润增长｜宏观晚6点",
+   "publisher": "Jiemian.com",
+   "date": "2026-12-11 18:18",
+   "url": "https://www.jiemian.com/article/15437261.html",
+   "feed": "统计与规划发布",
+   "snippet": "Jiemian.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5wd2hlVUVzRE5ZM0c5eHNWSDc1Q2NPWndCMmhuRnducHNvdWJOUFlLNWV2NUNRYWhqanh4c0FrRHdSZTFhY05GcWFCVjU4TU9KTjlUY0ZMbG0?oc=5",
+   "text": "上游价格改善尚未形成广泛的利润增长｜宏观晚6点 去年全国粮食总产量72235万吨，国家能源局修订《新型储能项目管理规范》 向社会公开征求意见……以下是界面新闻整理的12月11日宏观要闻、机构观点和财经数据。 国家能源局修订《新型储能项目管理规范》 向社会公开征求意见 为规范新型储能项目管理，促进新型储能高质量发展，支撑构建新型电力系统，根据《中华人民共和国能源法》《企业投资项目核准和备案管理条例》《关于加快推动新型储能发展的指导意见》《“十五五”新型储能实施方案》等法律法规和政策文件有关要求，国家能源局对现行《新型储能项目管理规范（暂行）》（国能发科技规〔2021〕47号）进行了修订，现向社会公开征求意见。 河南印发三年行动计划，发力新一代智能制造 河南省政府办公厅近日印发《河南省加快发展新一代智能制造行动计划（2026—2028年）》，旨在全面提升制造业智能化、绿色化、融合化水平，为加快建设制造强省和数智强省提供有力支撑。《行动计划》要求，到2028年，建成覆盖重点行业、重点环节的工业大模型矩阵，推出100个工业智能体，打造50个工业领域高质量数据集，建设150个“人工智能+制造”典型应用场景，争创50家国家卓越级、领航级智能工厂，规模以上工业企业数字化生产设备普及率达到65%，建成全国重要的新一代智能制造创新高地。 澳洲会计师公会：超六成中国内地受访企业表示所在企业已在多个业务领域应用AI 澳洲会计师公会发布的《2026年商业科技应用调查》显示，中国内地企业迈入人工智能（AI）应用的新阶段，从采用通用AI工具，逐步向垂直领域大语言模型等更先进的应用模式升级。数据显示，中国内地在AI智能体以及定制化、自研AI工具的应用普及率上，均全面领跑所有受访市场。调查显示，60%的中国内地受访者表示，其所在企业已在多个业务领域应用AI或将其深度融入业务运营，高于56%的调查均值。同时，约三分之一的中国内地受访者将 “提升重复性任务的准确性与效率” 视为AI的首要收益，该比例居所有受访市场之首，显示出企业利用AI实现提质增效的务实导向。 财政部拟于12月18日续发1100亿元3年期附息国债“260022” 去年全国粮食总产量72235万吨，国家能源局修订《新型储能项目管理规范》 向社会公开征求意见……以下是界面新闻整理的12月11日宏观要闻、机构观点和财经数据。 原创新闻 辛圆 · 2026/12/11 18:00 来源：界面新闻 国家能源局修订《新型储能项目管理规范》 向社会公开征求意见 为规范新型储能项目管理，促进新型储能高质量发展，支撑构建新型电力系统，根据《中华人民",
+   "id": "c6"
+  },
+  {
+   "title": "Russia's oil output plunges almost 9% in November on Ukrainian strikes, IEA says",
+   "publisher": "Reuters",
+   "date": "2026-12-11 18:13",
+   "url": "https://www.reuters.com/business/energy/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says-2026-12-11/",
+   "feed": "International",
+   "snippet": "Reuters",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaW9jVTVoQmpzdzZORmprMUcwNGJJNEppQ3BFRng1Y01pQjZoYXdsckx1U2xqYWc5U3ZlcXVlaGZtc2RiOVl5eVlTc2dsNW1KR09hZEQ4Wl9wVmZSMEY5X2dTbmNnQzAxbEtrdVpaLTNuaDZ0OEliU2RCNWEyTVhueXlLcERneTNGSm9ENmNQa3VDeGVsUUdmOVZtZWdMTkg5T1BiMFF3cXdabFp6dU1FeXdjWl9BRmtOV1NBSTR2b0s?oc=5",
+   "enrichError": "HTTP Error 401: HTTP Forbidden",
+   "id": "c7"
+  },
+  {
+   "title": "欧洲天然气价格连跌，逼近第四周下跌；库存低位限制跌幅 提供者 Investing.com",
+   "publisher": "英为财情 Investing.com",
+   "date": "2026-12-11 18:11",
+   "url": "https://cn.investing.com/news/commodities-news/article-3710645",
+   "feed": "燃料价格",
+   "snippet": "英为财情 Investing.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9udDl1VllCazBNa05uRGFfSE1PMEhuajJHbDVpWlpXV21RS2xHWm9VeUZqd2cyemRRREtKN1BXUEJvb05tTm1tQjYyc3B0X1BfT2VvVnZERmZCNmpoam9lQzhNZVphT1B1YnN2QWtUaw?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c8"
+  },
+  {
+   "title": "重抗冰 除树障，湖北电网“防字当头”战寒潮",
+   "publisher": "Sohu",
+   "date": "2026-12-11 18:10",
+   "url": "https://m.sohu.com/a/1113534202_121372103?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "电力供需",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSnFjYzlqUUJSeVptandrLWJnZE5oYkxoRk9STXM1YVJaWTByYmJiblE0TmNqUUxxZTdLWVpDdVlMbnU1Vlg3WVo3bFREa1ZQTkdRRzV1QTZNbzhrSXVlNE9TeFptYldjVVlITE81RnN3dW5NX09Wd3c0UXAyVndYdzdNOXpTTloyVDNlTA?oc=5",
+   "text": "重抗冰 除树障，湖北电网“防字当头”战寒潮 湖北日报讯（通讯员陈洁露、汪云龙）12月10日，在湖北省荆州市至黄冈市红安县沿线，电力工作人员依托1000千伏荆武二回线路智慧化改造后的在线监测装置，实时监测导线舞动、线夹温度和覆冰情况，发现异常及时处置，坚持“防字当头”，全力迎战寒潮。 今夏，湖北用电负荷三创新高，据气象研判，受超强厄尔尼诺现象影响，今冬可能出现阶段性寒潮和极端低温，电力保供面临严峻考验。湖北电网作为全国电网过境的“立交桥”，安全稳定运行事关全国电力供应大局。为此，国网湖北省电力有限公司提前部署迎峰度冬工作，以抗冰防冰为重点，突出抗冰、除树障、强巡视，全力筑牢秋冬全省生产生活用电防线。 主网重融冰，国网湖北电力强化对易覆冰区、微气象区的输变电设备的差异化抗冰改造，全面提升设备设防标准。 “这次我们对22基耐张塔加装960片无线测温传感器，同时安装泄漏电流在线监测装置和智能间隔棒。”现场技术人员吕田浩介绍，智能间隔棒相当于在导线上加装传感器和摄像头，可实时感知导线幅值、舞动等工况；无线测温传感器则通过后台平台监测每个线夹温度，“线路电流增大时线夹温度会升高，一旦单个线夹温度异常系统就会报警，我们可以及时开展带电作业或停电消缺，类似于一种预警功能。” 国网湖北电力员工对宜昌市夷陵区重点输电线路和易覆冰区段开展特巡，全力保障电网安全运行。（陶桃） 据介绍，荆武一二线是华中“日”字型环网的重要组成部分，且该线路部分区段沿线穿越三级舞动区、易覆冰区等多重治理区域，建设智慧线路是提升状态感知、异常预警和隐患处置能力，保障电网安全稳定运行的必要举措。 智慧化线路建设完工后，检修人员将一改往日冬天爬冰卧雪多次巡检的工作模式，可远程通过线路上动态感知设备及时获取各项数据，精益化开展消缺工作，也将为今冬抗冰防冰、迎峰度冬电力保供提供有力支撑。 在荆门，投运年限较长的220千伏双郢一回线是今冬差异化抗冰改造的重点。该线路横跨湖北省钟祥市4个行政区，是荆门市电网的重要组成部分。由于投运年限长，该线路存在设备老化、部分金具锈蚀严重等问题，且部分线路穿越胡集山区，抗冰防灾能力存在短板。 “我们拆除了34基老旧杆塔，新组立35基杆塔，将拉线塔更换为更加稳定的自立式铁塔，增加了部分重点区段导线的对地距离。同步更换瓷瓶、金具等。”现场工作负责人刘成介绍，本次改造同步落实抗冰治理举措，更换两基跨江塔金具锈蚀的绝缘子，全线安装66支间隔棒并对线路螺栓全面紧固。 改造完成后，杆塔从原来的平均塔重5吨，提升至现在的15吨，结构强度大幅增强，有效抗覆冰防倾倒。 与改造同步推进的，是一张覆盖全省",
+   "id": "c9"
+  },
+  {
+   "title": "U.S. Plans to Mandate that Data Centers Report Their Power Demand",
+   "publisher": "Industrial Info Resources",
+   "date": "2026-12-11 18:05",
+   "url": "https://www.industrialinfo.com/news/article/us-plans-to-mandate-that-data-centers-report-their-power-demand--365480",
+   "feed": "International Grid & Power",
+   "snippet": "Industrial Info Resources",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQX1F5aVo0ZHhIOGRBcjBuTkNTS3R4cC05eHhRaUIxUVRCZEE5R1VMc0p1Y2gyZEd5ZlRqS3lkVG5RZWl6RjY2QVRvNzNqN0JkVTFScGFhM0llNmh4TEpjMWNuTXpPOEVYRjZZaGZtT3NvUjd4RDM5dkdjd013dVZSZ3JSbFNERnNUUFBGMFFzQ05MTnoxZ241czNRVFJMeVRMTHZQeXh0X2pnNTRHLWc1a3Z3LWQ0QQ?oc=5",
+   "text": "Industrial Manufacturing Over 1,800 Operational U.S. Data Centers Could be Mandated to Report Usage at Data Centers and All Supporting Infrastructure Released Friday, December 11, 2026 Written by Paul Wiseman for IIR News Intelligence (Sugar Land, Texas) The U.S. Energy Information Administration (EIA) has proposed assembling a yearly report that would mandate that data centers report their power demand. The effort comes in response to longstanding critiques that tech companies have not been transparent of data center energy use -- particularly as ratepayers see escalating electricity costs and there's concern that data centers are a contributing factor. Data center power demands are rising almost weekly, and the U.S. Energy Information Administration (EIA) has proposed assembling a yearly report that would give some sense of just how much that is. Between now and January 26, 2027, the agency will be taking comments about this proposed report, the Data Center Energy Consumption Survey . It's asking for input on whether the report is deemed necessary, and on some of its finer points. ",
+   "id": "c10"
+  },
+  {
+   "title": "IEA cuts 2027 oil surplus forecast to 2.5 million bpd as attacks hit supply",
+   "publisher": "PrimeXBT",
+   "date": "2026-12-11 18:02",
+   "url": "https://primexbt.com/news/iea-cuts-2027-oil-surplus-forecast-to-2-5-million-bpd-as-attacks-hit-supply/",
+   "feed": "International",
+   "snippet": "PrimeXBT",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTnJZMVhROXI3eE1FMDRfR2taanN6XzRJNHJQb01RMEZEd3c4UkJTWUhaLS1wSzZYQlJjZ2dvSEhVa1VXUXl0blU0eDdQMER0eVp2V3ZzVXRXSnRnLS1xbGNVVGVsd3FkMndVNlcwRWFkdEphcU9zWlMwT1UyN1JrZk1rVERSQXl5ajgwdTVQZHlNdDJHZHdPUGllSjBfNVdZenFTQg?oc=5",
+   "text": "Commodities News IEA cuts 2027 oil surplus forecast to 2.5 million bpd as attacks hit supply Topics in article Oil (WTI) The International Energy Agency now expects a smaller global oil surplus in 2027 than it did before. The Iran war and the Ukraine conflict are hampering supply while demand expands. The agency also says rebuilding drawn-down inventories could take until 2028. The world oil market is likely to see a smaller surplus in 2027 than previously thought, the International Energy Agency (IEA) said on Friday. The agency pointed to the Iran war and the Ukraine conflict, which hamper the supply outlook while demand expands. In its monthly report, the IEA said global supply will exceed demand by 2.5 million barrels per day in 2027 , versus a surplus of 3.8 million bpd previously expected. A surplus of 2.5 million bpd equals about 2.4% of world demand . The lower supply outlook follows a spike in attacks on Russian oil refineries and ports and an increase in strikes on tankers in the Strait of Hormuz. Meanwhile, the latest rise in attacks in the Gulf has weighed on a recovery in",
+   "id": "c11"
+  },
+  {
+   "title": "IEA Warns of Rising Supply Risks as 2027 Global Oil Surplus Narrows to 2.5 Million Barrels Per Day",
+   "publisher": "BigGo Finance",
+   "date": "2026-12-11 17:55",
+   "url": "https://finance.biggo.com/news/23f1c05b-e92c-4913-beb4-cc4c33077854",
+   "feed": "International",
+   "snippet": "BigGo Finance",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9sMi1BY05HZVlzcjN1WWZxY291c1FwQjNsbEZ1dDZVWTY1ejBmSE5WX05uQmVWTFBUbTNfWG9nRmJNbmdvNWF1YXdnWWFrbXNNcm4zYjFyVGVoSF9Cd3hqS0VZdURNSGtxRXVVUkFUTWxLbERMV2c?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c12"
+  },
+  {
+   "title": "Vietnam business group seeks clarification over data center power price",
+   "publisher": "TNGlobal",
+   "date": "2026-12-11 17:52",
+   "url": "https://technode.global/2026/12/11/vietnam-business-group-seeks-clarification-over-data-center-power-price/",
+   "feed": "International Grid & Power",
+   "snippet": "TNGlobal",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZWU3TjNJTGhzZ2NFaVY0T3VhR1RGWTJxZDhNbjZSd3V2dVl5Mi1rQTMyREdfYWZUdHVHTWFMd3BwS0xmZkFvcFQ1eng3VzN0TFBFZmZVMXMzS2s2YkpQSkZYN2NtTlVuZVVSaFdJYWU3akg1Q0ZONkZQdi1scVRZbUMwTW9GY05KSFpJLW1teFktcjIzNS1rQVNHbGFCdzVHZVpiaFpMMl96cTg?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c13"
+  },
+  {
+   "title": "向海图强 电力铿锵——南方电网高质量服务海南自贸港建设",
+   "publisher": "经济参考报",
+   "date": "2026-12-11 17:43",
+   "url": "http://jjckb.xinhuanet.com/20261211/6fd5d727ad294397879ccf16a5a4916b/c.html",
+   "feed": "南方区域",
+   "snippet": "经济参考报",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNb1VqNnRrbjVVVHFXTkpnRjIteXUySkktcVIxYURRUTVkdmtTYXczTWs5bGxMcHZhb1RoUVZRYlJ1NS1CWkxpbkxTSHB5MDNmS2FHZGwySHNuYS1BUTRXdzBGTk5ueTFjRXNIZGNZNmoxZ3J3MkExWW13YlJocTVkdw?oc=5",
+   "text": "电力是基础性、先导性产业，是海南自贸港行稳致远的重要能源底座。中国南方电网公司以“十五五”期间460亿元海南电网基础设施投资高质量落地为总抓手，推动海南电网从“够用”向“好用”、从“保量”向“提质”稳步变革。海南自贸港全岛封关运作一年来，一张网架更强、抗灾更韧、服务更优、绿色更足的现代化海岛电网，正在琼州大地加速成型。 海岛建电网，先天条件特殊：一次能源资源有限，岛域空间狭长分散。 南方电网公司党组把海南电网高质量发展摆在突出位置。一方面，明确“十五五”期间投资460亿元建设海南电网，投资额较“十四五”增长68%；另一方面，创新组建“460网省联合指挥部”，568名专兼职骨干汇聚海南，25家三级单位与海南基层电网单位“一对一”结对共建，675项共建任务清单逐项落地，“1+25”网省地三级联动体系高效统筹调配资源。 政企协同同步打通堵点卡点。192个电网重点项目纳入省级重大项目督办清单，电网建设成效纳入市县政府考核责任书，电网建设按下快进键——2026年全年基建投资预计创历史新高，达110亿元。 变化，体现在网架升级上：随着总投资57亿元的海南500千伏“口”字型省域数字电网建成投运，岛内终于有了自己的500千伏主网架，电力输送能力提升超4倍，相当于铺就四条横贯全岛的“电力高速通道”。封关运作后，全岛经济活跃度持续攀升，海南电力负荷五次刷新历史新高，最高负荷同比上涨10.4%，全省电力供应保持稳定。 海南电网公司施工人员正在东方CZ7、CZ9海上风电接入系统工程开展耐张塔引流线制作安装。（宋印官 摄） 变化，体现在韧性增强上：海南岛常年直面台风、暴雨等极端天气考验。文昌至海口这条90公里长的“台风走廊”，关键线路按50年一遇抗风标准改造提升，形成可复制推广的“文昌范式”；配网加固“一线一策”，全年预计投产主配网防风加固项目771项；在海口、文昌等10个市县111个乡镇实施架空线路入地改造，沿海强风区96个乡镇已完成改造。“早些年台风过境，抢修复电往往要好几天。‘一镇一缆’改造，让基层防灾更有底气。”海口演丰镇党委副书记李斯说。 变化，体现在非直供小区一户一表改造上：目前全岛8350个小区中，4236个由物业代管供电，存在公摊电费核算不清、配电设备老化失修、充电桩落地难等问题。海南电网按照“三年任务、两年完成”目标自我加压，2027年前将完成不少于3285个非直供小区抄表到户改造，2028年底前实现全省居民小区抄表改造到户全覆盖。“现在用了多少电，心里有了明白账，再也不用为公摊电费产生矛盾。”海口金碧·大地豪庭小区业主高洋说。 变化，体现在营商环境日趋向好中：海南电",
+   "id": "c14"
+  },
+  {
+   "title": "World oil market to see smaller surplus in 2027, IEA says",
+   "publisher": "93.3 The Drive",
+   "date": "2026-12-11 17:41",
+   "url": "https://www.933thedrive.com/2026/12/11/world-oil-market-to-see-smaller-surplus-in-2027-iea-says/",
+   "feed": "International",
+   "snippet": "93.3 The Drive",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNLTFsTUgxT0ZnMkxMSWs1eW1YcGNHUWYwRC1lN0Y1MmZXZXNjdVdISTg5RUV4a0lkTjVVdUlXU1lVN2lkcGVWZTNLUHAxNFB2dFdUS1d4V292Ml93cGRyZEMwMGZmQm8xSVZMMThTckRKLUU3REdJS2NWeFhFeGtnZ2lGN3g5RGxsUnl4a0dzdmVyRHdJLUJ5b2dYSnI?oc=5",
+   "text": "You are using an outdated browser. Please upgrade your browser to improve your experience. LONDON, Dec 11 (Reuters) – The world oil market is likely to see a smaller surplus in 2027 than previously thought, the International Energy Agency ​said on Friday, as the Iran war and ‌Ukraine conflict hamper the supply outlook while demand expands. Global supply will exceed demand by 2.5 million barrels per day in 2027, the IEA said in a monthly report, versus a surplus of 3.8 million bpd previously expected. ‌A ​surplus of 2.5 million bpd is ⁠equal to about 2.4% of ⁠world demand. The reduced supply outlook for 2027 follows a spike in attacks on Russian oil refineries and ports and an increase in strikes on tankers in the Strait of ​Hormuz. The latest rise in attacks in the Gulf has weighed on a recovery in the region’s oil flows ⁠since they were disrupted by ⁠the start of the Iran war in late ​February. “Increasingly widespread attacks on tankers, ports and energy infrastructure have intensified ​recently, resulting in more volatile supply from seven ‌of the world’s 10 largest oil producers,",
+   "id": "c15"
+  },
+  {
+   "title": "河北曹妃甸港区：畅通能源大通道 电煤保供暖寒冬",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-11 17:19",
+   "url": "https://www.cpnn.com.cn/dianlituku/202612/t20261211_1932706.html",
+   "feed": "燃料价格",
+   "snippet": "中国能源新闻网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE83MGI1bjY1MXVUWlc3MkliQUhuNnB4R0syNUpmUDNSQmdvZVpYQUlnNmh2SjZuNVNwUUQ0RWdPX2NnRkNUc21TRE9BamZRbTRMVkhEWHVQdVdfQ2ZxekZobDBoaldBWUpybWpqMzZzWi1nUQ?oc=5",
+   "text": "来源： 新华社 时间： 2026-12-11 17:16 近日，随着气温下降，南方地区电煤用量明显增加。作为我国“北煤南运”主枢纽港之一的河北省唐山港曹妃甸港区与海事部门联动，开通绿色通道，优先保障电煤运输船舶进出港，煤炭码头实行全天候不间断作业，全力保障南方电煤稳定供应。（ 杨世尧 ） 12月10日，多艘轮船靠泊在唐山港曹妃甸港区国投曹妃甸港口有限公司煤炭码头装货。 12月10日，唐山港曹妃甸港区国投曹妃甸港口有限公司的智能泊车机将满载煤炭的车皮送入翻车机房卸载。 12月10日，一艘轮船靠泊在唐山港曹妃甸港区国投曹妃甸港口有限公司煤炭码头准备装货。 12月10日，一艘轮船靠泊在唐山港曹妃甸港区国投曹妃甸港口有限公司煤炭码头准备装货。 12月10日，一艘轮船靠泊在唐山港曹妃甸港区国投曹妃甸港口有限公司煤炭码头准备装货。 国务院新闻办公室批准中国能源新闻网登载新闻业务的函：国新办发函[2000]232号。 京ICP备15017366号-1 《中华人民共和国电信与信息服务业务经营许可证》 编号：京ICP证090268号 京公网安备 11010202010453号 违法和不良信息举报电话：010-63414947 中华人民共和国互联网新闻信息服务许可证 编号：10120170021 互联网举报中心 广告直拨：赵飞 13511058150",
+   "id": "c16"
+  },
+  {
+   "title": "IEA lowers 2027 oil supply forecast by 1.3M bpd",
+   "publisher": "Breakingthenews.net",
+   "date": "2026-12-11 17:15",
+   "url": "https://breakingthenews.net/Article/IEA-lowers-2027-oil-supply-forecast-by-1.3M-bpd/67751746",
+   "feed": "International",
+   "snippet": "Breakingthenews.net",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY05vWWdzTmYxMjZ6bU5ianAxTGNzYThNbmlNSXJaV3dCSVBCUDJLMDhITnYxaE9nNUpyVG9HUVJDMmlOVHdmY0s0UlJOQ1J1Zll2SWlyakMxaXJGam1ZSUcxcXJ3WnFhOW53SWRaSkZ2WU9UNngtbXd4VnVpZHBPM0lVRXZBcThRcGJWV2R4dGlDSU94SVBR?oc=5",
+   "text": "",
+   "id": "c17"
+  },
+  {
+   "title": "内塔利亚胡下台、众议院限制对伊动武决议，WTI、布伦特跌超5%_外汇动态报道",
+   "publisher": "汇通财经",
+   "date": "2026-12-11 17:01",
+   "url": "https://www.fx678.com/202612111701519092.shtml",
+   "feed": "中东局势与油气",
+   "snippet": "汇通财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HbzRUVXNKT284TThzSy11WS0zMG5fRGNhMTVJLTFmbU9TOVppYmgxY2lOZ01sVTJZTmVaTnpDY1NNeXN6NUxkWFRkSzdTNUFnYTV6a3JGV1FMdw?oc=5",
+   "text": "下载汇通财经APP，全球资讯一手掌握 日元回吐干预涨幅，美债4.9%高位下的政策对冲局限 黄金与白银前景：哪种在2027年布局更优？ 荷兰TTF跌至75欧元附近，回暖预期压制需求 任何在本网站刊载的信息包括但不限于资讯、评论、预测、图表、指标、信号等只作为参考，您须自主做出投资决定，并对该决定负责。本网站所含数据未必实时、准确，所以价格可能并不准确且可能与实际市场价格行情存在差异，该价格仅为指示性价格反映行情走势，不宜为交易目的使用。投资者依据本网站提供的信息、资料及图表等信息进行交易行为所造成的损失与本网站无关。 栏目推荐 数据接口 意见反馈 关于我们 信用承诺",
+   "id": "c18"
+  },
+  {
+   "title": "Oil Market Report - December 2026",
+   "publisher": "IEA - International Energy Agency",
+   "date": "2026-12-11 17:00",
+   "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+   "feed": "International",
+   "snippet": "IEA - International Energy Agency",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4tQXowWXFuNVBmRWE2anY5QkZaZFNFb2E3UmhHRUZTNEpFUVBGZzNnVFV6YUluczd3NE9qZFNyMmFDNlhQQTZwRnZsd0JDQXVGM0tVVzFacFQtVXBFYURMS25NQTVFM1RRNUVn?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c19"
+  },
+  {
+   "title": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+   "publisher": "CNBC",
+   "date": "2026-12-11 17:00",
+   "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+   "feed": "International",
+   "snippet": "CNBC",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUmNweFI3Z0tLTTNYRkgtLVQ1c1BOc28tU3d4aXJ3VGIxN3Q5NWlzd2x5enhaQmwxbW5wS2MtblpfMi1kdEhIbThFSDR1dXJzX19CbFlZWlVLa2pPeENsWlFlMl9xRzVHYzVxTUxEcG1HZ1lHQ3BvOHpJa1dieHVYeEtyTdIBiAFBVV95cUxQRVNleUpQWkFVeWZ5aEwybTVZYV90ZGx5VUx6N3gwQm9YTTYyQ3BRVFR2RUZ4dEFYVTkycDNjUVZHRm5WYU0yN2lKcVRNaHF2ZGtjemVOZFdFQ1lFLUcxclhidjV4MVdEX2VtTXFQUGNPTk5DX1ZpMU53SElpLVhJNXpkdG5OaDhW?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c20"
+  },
+  {
+   "title": "IEA Cuts Estimates for Global Oil Supply on Mideast, Russia Wars",
+   "publisher": "Bloomberg.com",
+   "date": "2026-12-11 17:00",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-11/iea-cuts-estimates-for-global-oil-supply-on-mideast-russia-wars",
+   "feed": "International",
+   "snippet": "Bloomberg.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcVB1MnJ6WXZMLU54bTR2bEJDR1E4ZTVMZ29ESGVldlk2SFk1Tk9FbGRaRS1ILTNXTVdHYUJ2S1N0b2F4N1Z4cW9nX0lqaWV6NkQxVnB4X2dMRnRvcklUb1NxRFVGNklpQmd3MmtyYXd5STM4cFVWQWNmYk5fbnJtTDM0QUQySFV0Z0xEZV9EU1I0Z2wxbnFFV2hBa0F0ZWtsMXhYNThzNlNWZkxsTmJHVzNXQ1U?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c21"
+  },
+  {
+   "title": "Oil prices slide 4% after Netanyahu departs as Israeli PM",
+   "publisher": "www.thenationalnews.com",
+   "date": "2026-12-11 16:34",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slide-4-after-netanyahu-departs-as-israeli-pm/",
+   "feed": "International",
+   "snippet": "www.thenationalnews.com",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMlczQjAwX0Z1MVBXREFUa0RQMllFd3VEZ3B6UHJRYTNNOE05R1p0SWhhTm8wWjF3TEJyYkFNWUNqMk1HV0pXRUtrUGpaM2JLeGtQeVJYTS16TUp1ZDV4anIwcklVcUp3d0t5Q3IteWhyUDhwZGRvNXFNbG1VdEJycFdQYXZOSjVlNE5TOF9SY2VYa0MtekRUT3AwQ0phOGJTRjRYRjVfRVdVS0Z4VG5SU19RclVIeTg?oc=5",
+   "text": "Sticky Menu Search News Business Opinion Future Climate Health Culture Lifestyle Sport Puzzles Newsletters TN Magazine User My Profile Saved articles Newsletters Sign out Register User Sign in User Sign in (sticky header) Register Sign in AI Summarise Listen to article Play/Pause Play in English Play/Pause Play in Arabic Listen to article Save article Share article Link Copy link X Share on X Facebook Share on Facebook LinkedIn Share on LinkedIn WhatsApp Share on WhatsApp Bluesky Share on Blue Sky Threads Share on Threads Mail Share on Email Printer Print Share native Other Close Print Options Choose how you want to print Print with images Print without images Business Energy Smoke rises from a tanker near the Strait of Hormuz. Oil markets have been on edge since the beginning of Iran war in February. Reuters Show caption: Smoke rises from a tanker near the Strait of Hormuz. Oil mar… Oil prices slide sharply after Netanyahu departs as Israeli PM Market is pricing in a lower risk of escalation in Middle East conflict amid political changes in Tel Aviv Fareed Rahman December 11, 2026 A",
+   "id": "c22"
+  },
+  {
+   "title": "Yet another tanker hits naval mine, catches fire in Hormuz",
+   "publisher": "Mehr News Agency",
+   "date": "2026-12-11 16:30",
+   "url": "https://en.mehrnews.com/news/250040/Yet-another-tanker-hits-naval-mine-catches-fire-in-Hormuz",
+   "feed": "International",
+   "snippet": "Mehr News Agency",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOUs2R3pKTk9BTXYzSkp3RFpHakZRZ2tpR3lVTW5IR0k0ejFfUndSTVlFMXo1TmxPaXM0NW9pX2FJaWxPQ0tPQWFaRU1ET2hOMGhYNlcwU1h6T1ViUHVCdzFqbDNFQ3JFMFVTanhXaFFVaTk5aGRaeXhSa2NDZWdqR1VwaXI2dzBPVUVoOTZOTlIzX1JmcXVvaA?oc=5",
+   "text": "TEHRAN, Dec. 11 (MNA) – The naval forces of the Iranian army said in a statement on Friday that one more oil tanker caught fire and was disabled after striking a naval mine in the eastern Strait of Hormuz. According to the Army Navy's statement issued on Friday morning, the tanker had entered a prohibited area in the eastern Strait of Hormuz without complying with announced regulations, after deactivating its positioning systems and attempting to conceal its route. The Army Navy said the vessel caught fire following the mine strike and was unable to continue sailing. It added that maritime incidents involving non-compliant vessels had increased in recent days, warning that vessels failing to use the designated safe passage through the Strait of Hormuz would face fires and similar incidents. In recent days, the IRGC Navy and the Iranian Army have reported several incidents involving oil tankers and other vessels described as non-compliant in the Strait of Hormuz.",
+   "id": "c23"
+  },
+  {
+   "title": "国家能源局公开征求《新型储能项目管理规范》意见",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-11 16:14",
+   "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261211_1932678.html",
+   "feed": "官方发布",
+   "snippet": "中国能源新闻网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1GQm5RWENyTWxUTWxkTTFoOFBiRlp3RG5rVVNSMEY1cm1sbFZnYkkwLTdmYWJ3R2xja0k5bEU0X0txY005QnY0dktBbHFsMEE3QkRDTDczTkY2UjlpVjcwei01bWZtc09YOHgwbkFrcWs?oc=5",
+   "text": "来源： 国家能源局 时间： 2026-12-11 16:14 12月11日，国家能源局发布《新型储能项目管理规范》（征求意见稿）。本规范适用于除抽水蓄能外，输入电力并以化学能、机械能、电能、热能、氢（ 氨、醇 ）物质等形式存储，以输出电力为主要形式，并为电力系统提供服务的储能项目。为规范新型储能项目管理，促进新型储能高质量发展，支撑构建新型电力系统， 现向社会公开征求意见。 国家能源局综合司关于向社会公开征求《新型储能项目管理规范》意见的公告 为规范新型储能项目管理，促进新型储能高质量发展，支撑构建新型电力系统，根据《中华人民共和国能源法》《企业投资项目核准和备案管理条例》《关于加快推动新型储能发展的指导意见》《“十五五”新型储能实施方案》等法律法规和政策文件有关要求，国家能源局对现行《新型储能项目管理规范（暂行）》（国能发科技规〔2021〕47号）进行了修订，现向社会公开征求意见。 欢迎有关单位和社会各界人士提出宝贵意见建议，自本公告发布之日起30日内将书面意见发送至联系邮箱，并在邮件标题注明“XXX（单位或个人）关于《新型储能项目管理规范》的反馈意见”。 联系邮箱：nengxiaochuneng@nea.gov.cn。 附件：《新型储能项目管理规范》（征求意见稿） 国务院新闻办公室批准中国能源新闻网登载新闻业务的函：国新办发函[2000]232号。 京ICP备15017366号-1 《中华人民共和国电信与信息服务业务经营许可证》 编号：京ICP证090268号 京公网安备 11010202010453号 违法和不良信息举报电话：010-63414947 中华人民共和国互联网新闻信息服务许可证 编号：10120170021 互联网举报中心 广告直拨：赵飞 13511058150",
+   "id": "c24"
+  },
+  {
+   "title": "电网建设与智能化升级持续推进 电网设备ETF富国结募在即",
+   "publisher": "21财经",
+   "date": "2026-12-11 16:10",
+   "url": "https://m.21jingji.com/article/20261211/herald/588e9b85a23813310bcdde40a3dab8b1.html",
+   "feed": "电力供需",
+   "snippet": "21财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORkxSM0UtemxWalZzWDRUWjF1d1ktV3d0UTNYWG5QY3JobmJnNnhGWmV6cmpVRG41TEh5ZHUwcGtNdnY3QzJhcnlDOV9hS2N0ZTFQamZLOGVfZGxVRHpPVTdyZWtZWHhuUVdmNTdSRzhrTXlyMW9tanVfc0dfTnF1aG5UQ05tbTdXaHA3Zg?oc=5",
+   "text": "电网建设与智能化升级持续推进 电网设备ETF富国结募在即 随着冬季用电高峰临近，能源电力保供工作加快部署。2026年10月30日，国家能源局在新闻发布会上介绍了迎峰度冬保供举措，包括督促各类保供电源、电网和储能项目按期建设、投产，指导重点地区细化保供措施，并指导电力企业做好雨雪冰冻灾害应对准备。 从跨区域电力互济到重点地区供电保障，迎峰度冬对电力供给、输配电网络可靠性和调度响应能力提出更高要求。补强主网架、更新设备和推进智能化改造，也是提升电网长期供电保障能力的重要措施。 围绕电网建设与产业升级带来的产业机遇，电网设备ETF富国（基金代码：562220，认购代码：562223）跟踪恒生A股电网设备指数，将于12月11日结束募集，为投资者一键布局电网设备产业链提供指数化投资工具。 政策明确建设方向，电网建设与智能化升级协同推进 电网建设是季节性电力保供的基础，也是构建新型电力系统的重要环节。随着分布式新能源、新型储能等多元主体接入，电力系统需要提升跨区域输电和局部供电保障能力，并同步推进网架建设与数字化、智能化改造，提升监测和调度能力。 政策层面，2024年2月， 国家发展改革委 、国家能源局联合印发《关于新形势下配电网高质量发展的指导意见》，明确要持续提升配电自动化有效覆盖率，加快设备状态智能监测分析等技术应用，并定下到2030年基本完成配电网柔性化、智能化、数字化转型的目标。当年7月，两部门又与国家数据局联合印发《加快构建新型电力系统行动方案（2024—2027年）》，将优化加强电网主网架、配电网高质量发展和智慧化调度体系建设列入重点专项行动。从配电网补短板到主网架强支撑，再到调度体系智慧化，政策脉络指向的是同一件事：电网投资不是单点发力，而是输、配、调多个环节同步推进。 中国电力企业联合会发布的报告显示，2026年前三季度，全国电网完成投资4594亿元，同比增长4.9%。其中，三季度投资同比增长6.8%，增速较二季度提高22.1%。随着部分特高压交流工程开工，1000千伏电网投资同比增长2.6倍。 从 上市公司 业绩看，2026年第三季度，国内主网一次设备板块代表性公司归母净利润同比增长33.8%。 华泰证券 指出，2026年前三季度，随着特高压等业务收入占比提升，主网一次设备厂商的毛利率也有所改善。 整体来看，电网投资增长与设备采购需求释放，或为电网设备产业链提供支撑。随着主网架补强、特高压建设及配电网改造推进，相关设备领域有望迎来更多发展机遇。 电网建设涵盖输变电设备、配电设备、电网自动化及通信配套等多个环节。面对产业链多元投资机会，指数化工具为投资者提",
+   "id": "c25"
+  },
+  {
+   "title": "北京铁路加强电煤保供，为百姓温暖过冬提供运力支撑",
+   "publisher": "京报网",
+   "date": "2026-12-11 15:56",
+   "url": "https://xinwen.bjd.com.cn/content/s6b1bacb9e4b0e42f8f0406ab.html",
+   "feed": "燃料价格",
+   "snippet": "京报网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFAyYnh2UkxxWk56OFFvUUUyT2J1ZVRLaFFnX0tnVVd3TF84LWpmdUx0Ulh6Nnk3bzFuX1lPbVpBdWhQSkNXVEUzbU55dUV3cnkwb3FEYnMzaER2cEJmSmViZ1B6RDY4anU0R3ZwdGFLcVF2dw?oc=5",
+   "text": "受冷空气影响，近日北京地区气温明显下降。国铁北京局组织北京铁路物流中心、丰台西站等运输单位加强电煤装卸和中转运输保障。今年11月以来，丰台西站共计开行电煤列车612列， 北京铁路物流中心累计装运电煤92.7万吨、接卸电煤148.6万吨，辖区内电厂电煤可耗天数稳定在20天以上， 为百姓温暖过冬提供了可靠的运力支撑。 北京铁路物流中心承担北京市房山区、河北省张家口市等地10余家电厂的电煤保供任务，该中心建立常态化对接机制，每日摸排电厂电煤库存、日均消耗、机组运行状态，对库存偏低电厂实行重点盯控，做到“一厂一策”动态保供。 在装卸组织上，该中心执行电煤运输“优先受理、优先配空、优先装车、优先挂运、优先放行”五优先保障措施，提升电煤列车运输效率；组织辖区内万全西、沙城、孔家庄、宣化等装车网点主动对接煤炭生产企业，根据电厂对不同煤种的具体需求科学供应，确保按需足量供给；针对当前严寒天气，组织专业力量在装车点提前喷洒防冻液，从源头做好防冻防护，严防电煤冻结造成卸车困难、车辆积压。 为确保电煤运输“最后一公里”高效有序，该中心与各电厂签订铁路专用线运输协议，明确列车在厂内停留时限，提升电煤卸车效率。同时，督促电厂定期检修翻车机、输送带等卸煤设备，建立设备“健康档案”，保障电煤运输链条不断档、不卡壳。 丰台西站是连接京广、京沪、京九、丰沙等8条铁路干线的重要铁路枢纽，大量电煤列车在此汇聚，再转运至各大电厂。该站开辟电煤运输“绿色通道”，实行组织、挂运、放行“三优先”，压缩电煤列车在站停留时间，加强货检作业， 重点查看车门关闭、封堵状态，发现撒漏及时处置，确保电煤运输安全高效。 为满足辖区内华能北京热电厂燃煤供热需求，丰台西站下辖百子湾站主动对接企业负责人，根据电厂卸车进度科学制定取送车作业计划，安排调车对位，实现电煤快取、快送、快卸，源源不断保障电厂燃煤供给。",
+   "id": "c26"
+  },
+  {
+   "title": "600MW/2400MWh！阿拉善定远营独立新型储能项目成功倒送电",
+   "publisher": "世纪新能源网",
+   "date": "2026-12-11 15:50",
+   "url": "https://www.ne21.com/news/show-236412.html",
+   "feed": "统计与规划发布",
+   "snippet": "世纪新能源网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBvZmpPdU9pejczVmdOXzJOc2FRQzJmOWpOSG5hNG82WmhXZm9MVFBtRVpCWFRFbWRWZ2FycG96dWpZczcyODZzQnJQSUZiYm9rdGhucg?oc=5",
+   "text": "服务介绍 服务对比 建站服务 精美商铺 该项目采用成熟稳定的磷酸铁锂储能技术，建设120套5兆瓦/20.062兆瓦时储能单元，配套建设标准化220千伏升压站，通过单回220千伏送出线路接入500千伏定远营变电站220千伏侧。 12月10日，位于阿拉善左旗巴彦浩特镇的阿拉善定远营60万千瓦/240万千瓦时独立新型储能项目顺利完成倒送电工作，全站设备成功带电，标志着该项目正式进入设备调试阶段，为后续并网投运、参与电网调峰服务奠定坚实基础。 该项目采用成熟稳定的磷酸铁锂储能技术，建设120套5兆瓦/20.062兆瓦时储能单元，配套建设标准化220千伏升压站，通过单回220千伏送出线路接入500千伏定远营变电站220千伏侧。 中国电建湖北省电力规划设计研究院有限公司项目经理黄光虎说：“该项目是阿拉善左旗重点推进的大型独立新型储能项目，团队将有序开展设备校验、系统联调等各项工作，全力保障项目如期并网投运。” 作为电网侧独立储能项目，该项目不与风电、 光伏 电源配套建设，建成后可实现独立并网、独立调度、独立参与电力辅助服务。项目投运后，将根据电网负荷变化和新能源发电波动，开展低谷储电、高峰送电作业，有效参与电网调峰、调频，平抑风光发电间歇性、波动性影响，持续提升区域电网承载能力，拓展绿电就地消纳空间。 截至目前，全盟储能项目并网规模达384万千瓦/1225万千瓦时，千万千瓦级清洁能源大基地建设有序推进，储能基础设施布局持续完善。阿拉善盟能源局党组成员、副局长谷青表示，大型独立储能项目的加快建设、有序推进，是阿拉善盟完善电网调节能力、破解新能源消纳难题的重要举措。项目并网将有效推进全盟储能布局优化，持续充实区域电网调节资源，为后续提升绿电综合消纳能力、夯实电力保供基础、推动“风光储”一体化协同高质量发展提供有力支撑。 联系电话: 400-825-5929",
+   "id": "c27"
+  },
+  {
+   "title": "广东“十五五”能源规划：2030年省内电力总装机达到3.65亿千瓦",
+   "publisher": "中国煤炭资源网",
+   "date": "2026-12-11 15:41",
+   "url": "https://www.sxcoal.com/news/detail/2131293305176260609",
+   "feed": "电力供需",
+   "snippet": "中国煤炭资源网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43Q0pEX3pLQ2JzUjVXLXZ2ZkZQM2pETVZGRUFPZzZkeVBqRHlrODBwWnFIOUJRWXZnelE4OFFOajZQQ2t5dGJOZVB6akNlTmMzbjM4QVpZY25oN3o5RUh6N2JsNVY?oc=5",
+   "text": "沁源瓦斯事故持续影响：山西各地区煤矿停产情况跟进（2026.12.4） 极端天气制约煤矿发运 煤价短期易获得支撑 大秦线11月运量同比降幅创近两年来新低 12月10日，广东省发展改革委、广东省能源局正式印发《广东省能源发展“十五五”规划》。规划提出到2030年省内电力总装机达到3.65亿千瓦，非化石能源消费比重达到35.1%，非化石能源电量占全社会用电量比重提升至50%，力争“十五五”末年度新增用电量基本由新增清洁能源电量覆盖。 在电力消费侧，规划将算电协同与绿电直连置于融合发展的突出位置。算力方面，鼓励数据中心与可再生能源发电及核电企业签订长期购售电协议，支持数据中心认购绿色电力证书，开展韶关枢纽数据中心集群源网荷储一体化建设，支持在海上风电、核电等清洁电力富集区域布局电算业主合作的数据中心，并探索数据中心绿电直连。这一部署对应的是算力负荷的快速膨胀：2026年上半年，广东309家数据中心总用电量达59.74亿千瓦时，同比增长21.15%，韶关数据中心用电量增幅达409.10%。绿电直连则指向园区场景，规划支持各类园区推广负荷聚合服务、虚拟电厂、源网荷储一体化和综合能源服务，支持出口型企业和园区建设可溯源绿电供应专线。 调节资源与清洁电源开发同步设定量化目标。到2030年，全省虚拟电厂调节能力达到500万千瓦以上，需求侧响应能力达到最大用电负荷的5%。海上风电按规范有序原则推进场址开发，推动与海洋牧场、海洋油气、绿色氢氨醇、海上能源岛等融合发展。核电方面继续推进沿海新一代核电滚动开发，探索核能在供热、供汽和数据中心等场景的综合利用示范。 广东是全国负荷第一大省，也是电力现货市场先行区，2027年年度交易中核电全电量入市、虚拟电厂与储能参与市场的规则已先行落地。此次规划将算电协同、绿电直连和源网荷储一体化从局部试点提升为五年期的制度安排，售电公司、园区能源运营主体和聚合服务商在零售侧的角色由此获得了明确的规划依据。 如有任何疑问，请联系我们 news@fwenergy.com 或致电0351-8214333。",
+   "id": "c28"
+  },
+  {
+   "title": "‘OPEC’s declaration of cooperation, a tool for oil market stability, energy security’",
+   "publisher": "Tehran Times",
+   "date": "2026-12-11 15:28",
+   "url": "https://www.tehrantimes.com/news/533024/OPEC-s-declaration-of-cooperation-a-tool-for-oil-market-stability",
+   "feed": "International",
+   "snippet": "Tehran Times",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWTBOUzBHZzJYdXZnYzJ2RDFrWDRwaDQ0a2tnVlNkcWx0MmVNQ2NsUEFjSy1sNEJhOGxOd3QxME5YbFFoUkczRGticWZheHFDb2drS1JaN0Z5ZlkyWkxSOEpQWEtPODBZUi02WEFjQjZ1akdvczJfY0xfTURvVl9BdjBMU0N5R1c5Mm5nU1VSRThGWHU2c25wdmdDeV9CV19IZVl6V2QyWE4?oc=5",
+   "text": "TEHRAN- In a message on the occasion of the 10th anniversary of the \"Declaration of Cooperation\" published by the Secretariat of the Organization of the Petroleum Exporting Countries (OPEC), the Acting Minister of Oil emphasized: The Islamic Republic of Iran considers this declaration an important tool for promoting the stability of global oil markets, strengthening international energy security, and contributing to the sustainable growth of the world economy. According to Shana, OPEC's Secretariat published Hamid Bovard's view on the social media platform X on Wednesday (December 9). Publishing the views of oil ministers of member countries is part of the OPEC Secretariat's program to commemorate a decade of cooperation between member and non-member producers of the organization. Thursday (December 10), marked the 10th anniversary of the ratification of the Declaration of Cooperation. OPEC's Secretariat has described this event as a turning point in the history of international energy cooperation. According to OPEC's Secretariat, this declaration brought together member and non-memb",
+   "id": "c29"
+  },
+  {
+   "title": "特锐德：签5.5亿至5.8亿元算力中心设备合同",
+   "publisher": "Sohu",
+   "date": "2026-12-11 15:04",
+   "url": "https://m.sohu.com/a/1113426140_153054?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "算力与新型负荷",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOS0x0QVJsSUIybEN2M3VFWklOSWxHQV8xUDFReEVRYXYxWmxqczFSNUczRHZKdFFTQzh2VjhqSXIweDhQci1YeTc4SmI4UFpGYy0tcGlHTkpUTTViem93cEdsbHlGNU45U1dMcGhnZml3eW12OUtPQ3FWbFZYNlJ5X2QxYlpzdmNn?oc=5",
+   "text": "特锐德：签5.5亿至5.8亿元算力中心设备合同 12月11日，特锐德（300001）发布公告称，全资公司川开电气有限公司与互联网企业B于近日签署算力中心电力模块设备集中采购合同，合同总金额预估为5.5亿元至5.8亿元（含税），实际合同总价以实际生效订单为准。 合同标的涵盖电力模块、低压开关柜等核心变配电设备，覆盖中低压配电、变压器、UPS不间断供电及智能监控等算力中心供电全链路环节，公司承担供电系统整体集成与成套交付，合同有效期至2027年12月31日。交易对手方名称及部分条款因涉及商业秘密豁免披露，公司与对方不存在关联关系；2024年双方曾签订1.1亿元项目合同，已于2026年1月履行完毕。 同日公司另披露，国家电网2026年华北区域第二次联合采购10kV变压器等设备项目公示推荐中标候选人，公司为部分项目推荐中标候选人，预计中标总金额约1.87亿元。公司称，算力中心合同属日常经营合同，无需经董事会或股东会审议；国网项目尚处公示阶段，最终中标结果存在不确定性。",
+   "id": "c30"
+  },
+  {
+   "title": "邛崃工业用电量同比增长近50%，增速居成都市各区（市）县第一",
+   "publisher": "Sohu",
+   "date": "2026-12-11 14:57",
+   "url": "https://m.sohu.com/a/1113417353_355475?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+   "feed": "电力供需",
+   "snippet": "Sohu",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOXzI5endpTExNWllLM0NPX0Jka184eVhDNHU5bnloM245SzkyZlhibTZUTXd0VUc5UklHU081S2xJRW5KMVRVM2ttOGVNR3hMTGhqMkZjcFpjNmhQMzV3T0VWblFHeGFmMXMwMTM4eGdxN3o5RGxMVmxkNVNxZ0Z2Zk80VGUtQ0xM?oc=5",
+   "text": "",
+   "id": "c31"
+  },
+  {
+   "title": "Oil Tanker Catches Fire in Eastern Strait of Hormuz",
+   "publisher": "WANA News Agency",
+   "date": "2026-12-11 14:54",
+   "url": "https://wanaen.com/oil-tanker-catches-fire-in-eastern-strait-of-hormuz-3/",
+   "feed": "International",
+   "snippet": "WANA News Agency",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE40YmtJX0pDbnBmLWtlTHpCT2RILXhFRXNoZl8tRUNTd2RaSGlYN1U0SkIyZUZtbnNJekJpVFlYM3dNZ25ZMS1BengxSUdRcVJtYzFuZ21Bb1JiVE53OU15OXJhYlVEeW9fS1NyUjFQQkZ6TG9aeVBJLTgzWkhiZw?oc=5",
+   "text": "WANA (Dec 11) – An oil tanker caught fire and was disabled after striking a naval mine in the eastern Strait of Hormuz, Iran’s Army Navy said. According to the Army Navy, the tanker had entered a prohibited area in the eastern Strait of Hormuz without complying with announced regulations, after deactivating its positioning systems and attempting to conceal its route. The Army Navy said the vessel caught fire following the mine strike and was unable to continue sailing. It added that maritime incidents involving non-compliant vessels had increased in recent days, warning that vessels failing to use the designated safe passage through the Strait of Hormuz would face fires and similar incidents. In recent days, the IRGC Navy and the Iranian Army have reported several incidents involving oil tankers and other vessels described as non-compliant in the Strait of Hormuz. WANA . ALL RIGHTS RESERVED 2023",
+   "id": "c32"
+  },
+  {
+   "title": "江西：有序推动多用户绿电直连发展",
+   "publisher": "国际太阳能光伏网",
+   "date": "2026-12-11 14:46",
+   "url": "https://solar.in-en.com/html/solar-2466206.shtml",
+   "feed": "算力与新型负荷",
+   "snippet": "国际太阳能光伏网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4wUzVpS0R1VTNDQUhuS243M1hPUjBjNUw5TDVvdG96M1ZnbF9lTVZYa3l3UjVBcXZ1S0piQzZ6dkg5NW1GaWlvcVBhN3dkb1VQbDhOWG5Yc0dzbXV2?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c33"
+  },
+  {
+   "title": "ERCOT says Texas power demand could triple by 2032 as data centers expand",
+   "publisher": "TradingView",
+   "date": "2026-12-11 14:33",
+   "url": "https://www.tradingview.com/news/cryptobriefing:e98534243094b:0-ercot-says-texas-power-demand-could-triple-by-2032-as-data-centers-expand/",
+   "feed": "International Grid & Power",
+   "snippet": "TradingView",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOeDJNRVVucDFvVkhmUEU0MGtBSUQwTkdUSDIzTVN3cDFLRE5PeFFyaG9vM25UcnFuNWJVeC1fOTNUbHh4OVR4SENaR2RTYXNXVWFsZVVqdkpmZU5tbHQyQUhfQ3hmYlVtLUtDcERfTzhHQlJUdF94RDVZVXg2eExZNHdGbF9fdVdDTmxUOUZQQ001Qm9jMnpMSnlSbjc2T2tidzI3Tm5CY3VPZVlKYVpvZVJKek1NOEhURjdybmhRenAzWi1uZVFfd3Z3X2lmeVpLS3laVA?oc=5",
+   "text": "Search EN Get started ERCOT says Texas power demand could triple by 2032 as data centers expand Less than 1 min read Texas may need a much bigger grid, and soon. The Electric Reliability Council of Texas (ERCOT) said Thursday that data center development could triple electricity demand in the state by 2032, Reuters reported. The grid operator released the projection after a review that also detailed $4 trillion in capital spending plans. The findings come from ERCOT's State and Community Impact Report, which surveyed 429 proposed large-load facilities. Most of them are data centers, the server warehouses being built across the country to run artificial intelligence. Developers told ERCOT they are seeking 177.4 GW of grid capacity. Their combined gross peak demand is projected to reach 184.3 GW by 2032. The Texas grid's all-time peak is 91.1 GW, set on July 22, 2026. The developers' projection alone is about twice that record, so total system demand could triple. Most of the facilities are targeting energization, the point at which they connect and start drawing power, by the end of 2",
+   "id": "c34"
+  },
+  {
+   "title": "国家能源局发布公告！拟废止128项行业标准",
+   "publisher": "21财经",
+   "date": "2026-12-11 14:23",
+   "url": "https://m.21jingji.com/article/20261211/herald/281ba77f46b5b3e19c0bf973910294ab.html",
+   "feed": "官方发布",
+   "snippet": "21财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdTM0S0NZYWVHSU5nRFY3TXFnX1ZQbjY0aEppS1BMRUZjWUFuTkVodlpjR09xcUZocGxiVGpFLU9FcHQ1eEJiNVNHMDhDZXRmQnpIdHFVMW10alpFOUd1RXp5X0V2M0VBdkJmRVNjWVZyVWJOcUNJMC1ENXBwSHVLb25XQkdIQ0h6NHB3QQ?oc=5",
+   "text": "12月11日，国家能源局发布公告，拟废止《分布式电源接入电网运行控制规范》等128项行业标准。 国家能源局综合司关于向社会公开征求《分布式电源接入电网运行控制规范》等128项行业标准废止意见的公告 根据《行业标准管理办法》《能源标准化管理办法》有关规定，我局组织开展了标准复审，《分布式电源接入电网运行控制规范》NB/T 33010—2014等128项行业标准由于转化为国家标准、标准整合修订、原技术或产品已退出使用等原因，拟按程序废止。 现就拟废止的128项行业标准公开征求意见，请于2026年12月18日前参照附件2形式将意见反馈至联系邮箱：nb_standard@126.com。逾期不予受理。",
+   "id": "c35"
+  },
+  {
+   "title": "Iran says oil tanker hit sea mine near Strait of Hormuz",
+   "publisher": "AzerNews",
+   "date": "2026-12-11 14:00",
+   "url": "https://www.azernews.az/region/269014.html",
+   "feed": "International",
+   "snippet": "AzerNews",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIVHpBNWVJVWhIeHlxQ0NlY1FCTkpRTTYyRUxYZEg3ZXc3M29BOHJuNHlnU0cyVlB0MU1BMmJ3M19OZXZvenpoOFd1cnE3dUdLZEJhMA?oc=5",
+   "text": "Iran's Islamic Revolutionary Guard Corps (IRGC) has reported that an oil tanker struck a sea mine and caught fire near the Strait of Hormuz. According to Iran's Fars News Agency, the incident occurred in the eastern part of the strategic waterway. In a statement, the IRGC Navy said the tanker caught fire after hitting a sea mine while navigating through the area. Iranian military officials claimed that the vessel had switched off its Automatic Identification System (AIS) in an attempt to conceal its passage through a route that Tehran had not authorised. The IRGC said the tanker was attempting to transit the Strait of Hormuz without following the passage arrangements imposed by Iranian authorities. The circumstances surrounding the incident, including the vessel's identity, the extent of the damage and the status of its crew, have yet to be independently confirmed. Here we are to serve you with news right now. It does not cost much, but worth your attention. Choose to support open, independent, quality journalism and subscribe on a monthly basis. By subscribing to our online newspape",
+   "id": "c36"
+  },
+  {
+   "title": "SpaceX data center moves forward, but questions remain about power supply",
+   "publisher": "12News",
+   "date": "2026-12-11 13:49",
+   "url": "https://www.12news.com/article/news/community/data-centers/spacex-data-center-moves-forward-questions-remain-about-power-supply-wilcox-arizona/75-6a77cdd9-eb1a-4288-8792-b3567d191008",
+   "feed": "International Grid & Power",
+   "snippet": "12News",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPUTVaSlRCbTRGRHVfNGtQWnFzMnlzcXNNdm5CMmZ5QTNUMWVZTmhlWnB4RktiLUNpdG05OWliQ2MxTjhXV283bXc2SERoaW5haVJTVmdmME9YMEZ5MVgwcTkwMWlvQ0lqaURYNlI4bFc3QU91bEN5YXFYbE9VLVFmM0hCLWx2T2t5akh2eElBQ1VVRHAyVzZLOXJlTXFUSlJpNjZ0eGt4UEN6cHFPUi1KWlA1U3pOLUxKM3pseFFxVmgzTkZkT3Fod0lNTXhIZVBxZFRuMmx2VndXVnQ0Tm5mZjc1U0d5VVNIVTlfU3gtT2ZQMDJtbk53ZWMyb3lHVHh1Wk0wWFdhTDNOclQ1Yk5j?oc=5",
+   "enrichError": "The read operation timed out",
+   "id": "c37"
+  },
+  {
+   "title": "协鑫能科算电协同实践入编权威产业报告_公司新闻",
+   "publisher": "证券之星",
+   "date": "2026-12-11 13:12",
+   "url": "https://finance.stockstar.com/SS2026121100018822.shtml",
+   "feed": "算力与新型负荷",
+   "snippet": "证券之星",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9SR2JmZjdOUDVUMXV1MnU0NDh0OGxJTUhNQ1dlSlVLeGF3MEFhbEkyMVlPSG9pZEZqbVdRUGhsX0N6NjFQbFlXSEVBMmg2Rm1jUEFYWms4M3c0LXBPa1FGTk9aajc?oc=5",
+   "enrichError": "HTTP Error 567: Unknown Status",
+   "id": "c38"
+  },
+  {
+   "title": "[天下财经]欧洲天然气价格上涨 德国家庭转向热泵取暖",
+   "publisher": "CCTV节目官网",
+   "date": "2026-12-11 13:10",
+   "url": "https://tv.cctv.com/2026/12/11/VIDEtoGvUm9Ra8NtbJDoh00o261211.shtml",
+   "feed": "燃料价格",
+   "snippet": "CCTV节目官网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MYjRCdzVxUGgtMFU3c0RpNlE3VVdPX2ZDZ1JyYjJkOTNjZDFpckRLNktCR2lTUmpxelVIQ2l2WkZ4cUNxcjI2ekFFbDlTTTJLbUw5QW50SFI0X3JMZW9CUXJSczk2OGthRGNTeURmS3NzczVXeVE?oc=5",
+   "text": "欧洲天然气价格上涨，德国家庭转向热泵取暖。",
+   "id": "c39"
+  },
+  {
+   "title": "12:56:24【绿电直连与算电协同步入增长快车道，绿色电力ETF易方达（562960）标的指数逆势飘红】",
+   "publisher": "财联社",
+   "date": "2026-12-11 12:56",
+   "url": "https://www.cls.cn/detail/2559508",
+   "feed": "算力与新型负荷",
+   "snippet": "财联社",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9tcVV6bl81M1U0X2duMEdsc2VuUC1DY3RrMWRsM05GczJicFROMHlLcTR6Wm04R1l1dHpONWs3WXlnR1ZCNmJWeg?oc=5",
+   "text": "",
+   "id": "c40"
+  },
+  {
+   "title": "大摩：2027年动力煤优于焦煤，维持中国神华H股等5只增持，A股因溢价维持与大市同步",
+   "publisher": "FX168财经",
+   "date": "2026-12-11 12:53",
+   "url": "https://www.fx168news.com/article/1125241",
+   "feed": "燃料价格",
+   "snippet": "FX168财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9TM1owNkRsQkhHWHJQX3cxVV9xVXRDTDJLa1piVzdCWHR6bElEQm5WaWZ0RlhnNW9pVkZDaERZOENqczd4YmF4UlFOdUFCRmVTNnE0?oc=5",
+   "text": "登录 / 注册 FX168财经网 > 资讯 > 正文 > 大摩：2027年动力煤优于焦煤，维持中国神华H股等5只增持，A股因溢价维持与大市同步 lg ... 2026-12-11 12:24:01 格隆汇 lg ... 格隆汇 lg ... 关注 0 0 获赞 粉丝 喜欢 0 0 收藏 举报 — 分享 — 摘要： 看好精选动力煤标的的盈利韧性与防御性收益：具备低成本、强资产负债表、较高长协覆盖与一体化运营的生产商，更有能力在大宗价格波动中维持现金回报 据格隆汇得悉，摩根士丹利于12月9日发布报告称， 2027年，该行相对炼焦煤更看好动力煤。供给增长受限而需求具韧性，支撑动力煤价格；国内产量恢复与进口上升则压制炼焦煤。部分动力煤生产商还可提供具吸引力的防御性收益敞口。 该行认为2027年动力煤比炼焦煤更具韧性 。5月底山西煤矿事故引发的供给扰动之后，产量正逐步恢复，但更严格的安全执法与矿企不愿超核定产能生产，应会限制反弹幅度。我们预计具韧性的需求与较低的进口将支撑2027年动力煤均价860–870元/吨，2026年为850元/吨。相反，国内供给恢复与进口上升将缓解炼焦煤基本面，均价从约1900元/吨降至1750–1800元/吨。 动力煤供给增长应保持温和，而需求坚挺： 该行预测国内产量同比增长1.8%至35.1亿吨，主要反映山西煤矿复产，部分被进口总量下降 2%(至约 3.31 亿吨)所抵消。有限的新增净产能与资源枯竭也应限制中期供给增长。该行预计2027年需求同比增长约0.7%至约42.5亿吨，受电力部门消费大体稳定、化工需求扩张支撑，尽管建材需求持续疲弱。水电潜在恢复与新能源装机可能替代部分煤电，但底层用电需求增长与夏季降温需求应形成对冲。 炼焦煤的供需平衡相对不利，因供给恢复快于需求： 该行预计国内洗煤产量回升约4%至4.53亿吨，进口增长8%至约1.47亿吨，受蒙古口岸通关恢复与俄罗斯发货增加支撑。两者合计使总供给提升约5%至6.0亿吨。下游需求仍受地产相关钢铁疲弱制约：该行预测生铁产量再降1.5%至约8.03亿吨，制造业与出口仅能部分对冲。 该行看好精选动力煤标的的盈利韧性与防御性收益：具备低成本、强资产负债表、较高长协覆盖与一体化运营的生产商，更有能力在大宗价格波动中维持现金回报。当投资者寻求防御性收益敞口时，这些特征也可能吸引资金流入。 维持中国神华-H、中煤能源-H、陕西煤业、兖矿能源-H与兖煤澳洲的「增持」评级，对山西焦煤维持「与大市同步」。 上行风险包括煤炭需求强于预期、国内实现煤价高于预期、非煤业务贡献更强；下行风险包括煤炭需求弱于预期、国内",
+   "id": "c41"
+  },
+  {
+   "title": "Texas power demand could triple over next 8 years on data center boom, grid operator says",
+   "publisher": "Reuters",
+   "date": "2026-12-11 12:17",
+   "url": "https://www.reuters.com/business/energy/ercot-review-texas-data-centers-disqualifies-18-projects-2026-12-11/",
+   "feed": "International Grid & Power",
+   "snippet": "Reuters",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaUsza3l1QUpEY0VCYnpDSXcyTzVGOTg1UmNsem5SXzhPUFdRenpGZUZiUlBQMGxUbGxVdDFWVEFmN3I4M0dDZ2pjNjk5T01idzlQaDVxcGw4MlNUREJsbURTTldGNlp6eWp5cUM0TEhNbjN0dUVYSUVUeUdJRTNCVUladGpZWTV0dFRyNVBKWkhtaUpOOTFJU3hsZmk2UWlPT2s2U2hxaGFXRkh6?oc=5",
+   "enrichError": "HTTP Error 401: HTTP Forbidden",
+   "id": "c42"
+  },
+  {
+   "title": "南方电网以“电鸿+AI”探路 “六网”协同底座搭建",
+   "publisher": "东方财富网",
+   "date": "2026-12-11 12:13",
+   "url": "https://emwap.eastmoney.com/a/202612113952764875.html",
+   "feed": "南方区域",
+   "snippet": "东方财富网",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4Y0tUTDAzeTlSUW5jZGJKVFJhbFRLZ0xJNUV4WmVzZFJ2bjBLdUxlZy1tS0xzdzhNQmdkMWFOYWh3eTV3MGhCdWxLR1RyQVI2N05oeG56Z2JnbnZfbHhWSnZ6Zw?oc=5",
+   "text": "近日，由南方电网数字电网集团有限公司（以下简称“南网数字集团”）主办的“电鸿+AI”筑基赋能“六网”协同专家研讨暨媒体见面会在北京举行。与会专家围绕“电鸿+AI”如何夯实“六网”协同的数字底座、如何支撑“六网”协同共进深入研讨，探寻跨行业基础设施互联互通、协同运行的新路径。 随着海量分布式 新能源 和新型负荷加快接入，传统配电网正从被动控制型配电网演变为有源配电网，而传统AI受软硬件框架和生态制约，依赖云端集中算力，无法下沉至硬件资源有限的 电力 工控终端，形成“ 算法上不去、硬件跑不动、稳定性难保障 ”的鸿沟。 南方电网数字电网研究院股份有限公司（以下简称“南网数研院”）总经理胡荣指出，南方电网基于“电鸿+AI”中间件框架，通过 底座电鸿化 （电力统一物联操作系统）、 终端智能化 ，推动电力工控模式从事后响应向主动防御跃升。“电鸿+AI”不止于技术产品，更在于探索底座型、枢纽型、生态型的实践路径。面向“六网”协同，南方电网坚持自主可控筑牢技术安全根基，坚持开放赋能拓展跨域应用边界，坚持生态共享支撑“六网”协同发展，推动生态合作从终端适配向场景共创升级。 设备连接上了，如何让连接产生的 数据安全 流通、有效利用，并进一步转化为智能应用，是“六网”协同需要解决的另一项基础课题。数据的规模与质量，首先取决于底座连接的广度。 据南网数研院电鸿运营中心高级经理、二级领军专业技术专家杜韶辉介绍，电鸿已从南方电网内部研究走向行业通用底座，升级为“ 开源电鸿 ”， 华润电力 、中广核、天津能源等已发布基于 开源电鸿 的发行版。 开源电鸿 提出“骨干企业牵头、开源聚力、生态共建、全链协同”的发展范式，以真实业务场景和采购需求牵引生态建设。 随着更多行业接入，跨主体、跨行业的数据流通需求随之产生。南网数研院数据公司数据流通事业部总经理曹熙介绍，南方电网依托电鸿、可信数据空间以及 人工智能 中试基地打通数据产生、采集、汇聚、应用全链路，并探索布局“词元工厂”、能源行业智能体协同平台和词元计费模式，推动数据、算力、模型、场景协同。 数据有了流通渠道，还需要经过真实场景验证，才能转化为可靠的产业应用。 南网数字 集团人工智能试研院副总经理周志烽介绍，国家人工智能应用中试基地（能源领域电力方向）已积累 超140万条电力专用评测数据集 ，组织开展200多个场景安全测试；联合华为、全球计算联盟举办首个行业算子大赛，形成 近680个有效算子 ，挑选近100个贡献给开源社区。中试基地链接产业链上下游130多家企业，为全社会提供带有电力行业属性的算力、数据、模型、场景、工具链等要素的研发及试验环境",
+   "id": "c43"
+  },
+  {
+   "title": "Oil falls after U.S. House vote to curb Iran war, Netanyahu ouster",
+   "publisher": "CNBC",
+   "date": "2026-12-11 11:40",
+   "url": "https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html",
+   "feed": "International",
+   "snippet": "CNBC",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1sSTBmUi1VNm9Td2FvMnpPSVhNWE5kR18ybDg2ZDZxMDUyeVM3eG1xYWJucHRsbFNETkN6eGRlUVRDY2FWR3VUWnc2VTh3dExKSmxsN0xrSmJnazhkZUJaTnhlN1FjOEZYMWx5V3M0Zm1nalp0NUhma9IBfkFVX3lxTFBNcG5zcUFFWVRVUTJrdnJQR0FQOE5rVWE4cllaRUs2TzJSOEwydFczTk9ORHlVWnFDNDhoNFZJdWRSNTJxdzk2ZnE4YnJ3ejZRWEFoYzcxTWs4QmpTQ0hmTnNxdXpRYWFLeVVxYXhBc3l4RG83MklndzBEMTJ1QQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c44"
+  },
+  {
+   "title": "《新型储能项目管理规范》征求意见：备案管理，两年未开工须说明，鼓励新能源配储一体化调用",
+   "publisher": "新浪财经",
+   "date": "2026-12-11 11:32",
+   "url": "https://finance.sina.com.cn/roll/2026-12-11/doc-inkctqzq6002148.shtml",
+   "feed": "统计与规划发布",
+   "snippet": "新浪财经",
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02dDRadHU2cnBJM3Vlb0VxdnE4aDBKVlBkbkVDYndGbWdpSTVsTWU5ZmNQbGNVZU5VYWQ2NUdSVWVfVzd2YkZsdlZSZW8tcHQzMGNXT25nR3l6ZVFtcGVfOC14Ui1VZ3hYNzIteXFVOHl5NjVUaDdoNA?oc=5",
+   "text": "「 储能与电力市场 」 获悉， 12月11日，国家能源局发布关于向社会公开征求《新型储能项目管理规范》（以下简称《管理规范》）意见的公告。包括 规划管理、备案建设、并网运行、监测监督 等环节。 适用于除抽水蓄能外，输入电力并以化学能、机械能、电能、热能、氢（氨、醇）物质等形式存储，以输出电力为主要形式，并为电力系统提供服务的储能项目。 型储能项目备案满 两年未开工且未办其他手续的 ，须在投资项目 在线平台说明；不再实施的，撤回备案信息 。 鼓励省级能源主管部门采用 项目库 的方式，做好本地区新型储能项目管理。 实行 清单制管理 的电网侧独立新型储能 纳入年度建设计划。 鼓励 新能源配建储能与新能源统一接入方案，实现一体化调控 。 加快推进完善新型储能 参与中长期、现货和辅助服务市场有关细则 ，促进新型储能公平高效 参与各类电力市场 。 鼓励配置新型储能的新能源大基地作为一个整体，共同参与跨省区中长期市场 。 鼓励各地因地制宜推动 配建储能可作为独立运行主体参与电力市场。 鼓励各类创新应用场景和技术路线发展，完善政策机制和标准体系，并结合发展实际与需要适时滚动和调整。 明确新型储能发展目标、建设布局和本地区新型储能在 电力保供、新能源消纳和电网安全稳定运行 等方面的作用；结合电力供需平衡、新能源利用率目标和电价承受能力，推动新型储能项目建设，指导本地区新型储能发展。 鼓励省级能源主管部门采用 项目库 的方式，做好本地区新型储能项目管理。 实行 清单制管理 的电网侧独立新型储能 纳入年度建设计划 ，管理要求按清单管理有关规定执行。 新型储能项目实行 备案管理 。 根据实际需要实行 分级备案。 新型储能项目备案内容应包括：项目单位基本情况、项目名称、建设地点、建设规模、建设内容、项目总投资额、项目符合产业政策声明等。 新型储能项目备案的 建设规模包含功率和容量 ，功率包括交流侧额定放电功率和交流侧额定充电功率，容量包括交流侧额定放电能量和交流侧额定充电能量。 新型储能项目备案后 两年内未开工建设或者未办理任何其他手续的 ，项目单位应当通过投资项目在线平台作出说明，如果 不再继续实施 ，应当撤回已备案信息。 废旧动力电池在新型储能领域的应用，应当严格遵守相关法律、行政法规规定，满足强制性标准要求。 鼓励新能源配建储能与新能源 统一接入方案，实现一体化调控 。 新型储能项目应符合国家新型储能接入电网的技术标准和规范等有关要求，交流侧功率和容量 不得大于备案功率和容量 。项目单位要认真做好涉网设备管理， 不得擅自停运和调整参数 。 省级能源主管部门会同国家能源局派出机构充分",
+   "id": "c45"
+  }
+ ],
+ "publishedAt": "2026-12-11T19:12:38+08:00"
+}

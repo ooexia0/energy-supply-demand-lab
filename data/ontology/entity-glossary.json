@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T21:06:45+08:00",
+  "updatedAt": "2026-12-11T19:12:39+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 157
+      "count": 168
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 283
     }
   },
-  "totalEntities": 600,
+  "totalEntities": 611,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2287,6 +2287,60 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-167315a845941067",
+        "policyId": "auto-167315a845941067",
+        "name": "关于核定雁淮、扎青特高压直流工程输电价格的通知(发改价格〔2022〕1777号)",
+        "docNumber": "发改价格〔2022〕1777号",
+        "date": "2022-12-06",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-b6674620e05d3b60",
+        "policyId": "auto-b6674620e05d3b60",
+        "name": "关于进一步做好新增可再生能源消费不纳入能源消费总量控制有关工作的通知(发改运行〔2022〕1258号)",
+        "docNumber": "发改运行〔2022〕1258号",
+        "date": "2022-11-16",
+        "category": "transition",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-42cce787742c8b7f",
+        "policyId": "auto-42cce787742c8b7f",
+        "name": "关于促进光伏产业链健康发展有关事项的通知(发改办运行〔2022〕788号)",
+        "docNumber": "发改办运行〔2022〕788号",
+        "date": "2022-10-28",
+        "category": "planning",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-c373ed2472cb7e59",
+        "policyId": "auto-c373ed2472cb7e59",
+        "name": "印发《关于加快建立统一规范的碳排放统计核算体系实施方案》的通知(发改环资〔2022〕622号)",
+        "docNumber": "发改环资〔2022〕622号",
+        "date": "2022-08-19",
+        "category": "transition",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-cb559468a8447916",
+        "policyId": "auto-cb559468a8447916",
+        "name": "关于开展水电气暖领域涉企违规收费自查自纠工作的通知(发改价格〔2022〕1116号)",
+        "docNumber": "发改价格〔2022〕1116号",
+        "date": "2022-07-26",
+        "category": "planning",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-d72b77a0e796baeb",
+        "policyId": "auto-d72b77a0e796baeb",
+        "name": "关于进一步推动新型储能参与电力市场和调度运用的通知(发改办运行〔2022〕475号)",
+        "docNumber": "发改办运行〔2022〕475号",
+        "date": "2022-06-07",
+        "category": "flex",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-auto-980c7de31c64bfca",
         "policyId": "auto-980c7de31c64bfca",
         "name": "关于印发“十四五”可再生能源发展规划的通知(发改能源〔2021〕1445号)",
@@ -2305,12 +2359,30 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-768b68c9f598d34e",
+        "policyId": "auto-768b68c9f598d34e",
+        "name": "关于完善进口液化天然气接收站气化服务定价机制的指导意见(发改价格〔2022〕768号)",
+        "docNumber": "发改价格〔2022〕768号",
+        "date": "2022-05-26",
+        "category": "supply",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-reliability-50",
         "policyId": "reliability-50",
         "name": "电力可靠性管理办法（暂行）",
         "docNumber": "国家发展改革委令第50号（2022年）",
         "date": "2022-04-24",
         "category": "planning",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-5bdf66f51fdff94a",
+        "policyId": "auto-5bdf66f51fdff94a",
+        "name": "关于核定宁绍、酒湖、锡泰特高压直流工程输电价格的通知(发改价格〔2022〕558号)",
+        "docNumber": "发改价格〔2022〕558号",
+        "date": "2022-04-12",
+        "category": "market",
         "subType": "official_document"
       },
       {
@@ -2446,6 +2518,12 @@
         "subType": "predecessor_cited_document"
       },
       {
+        "id": "POL-REF-发改价格-2022-964号",
+        "name": "前序引用政策文件（发改价格〔2022〕964号）",
+        "docNumber": "发改价格〔2022〕964号",
+        "subType": "predecessor_cited_document"
+      },
+      {
         "id": "POL-REF-发改价格规-2017-2269号",
         "name": "前序引用政策文件（发改价格规〔2017〕2269号）",
         "docNumber": "发改价格规〔2017〕2269号",
@@ -2548,6 +2626,12 @@
         "subType": "predecessor_cited_document"
       },
       {
+        "id": "POL-REF-国发-2022-12号",
+        "name": "前序引用政策文件（国发〔2022〕12号）",
+        "docNumber": "国发〔2022〕12号",
+        "subType": "predecessor_cited_document"
+      },
+      {
         "id": "POL-REF-国发-2024-12号",
         "name": "前序引用政策文件（国发〔2024〕12号）",
         "docNumber": "国发〔2024〕12号",
@@ -2581,6 +2665,12 @@
         "id": "POL-REF-国能新能-2013-433号",
         "name": "前序引用政策文件（国能新能〔2013〕433号）",
         "docNumber": "国能新能〔2013〕433号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能综通安全-2022-37号",
+        "name": "前序引用政策文件（国能综通安全〔2022〕37号）",
+        "docNumber": "国能综通安全〔2022〕37号",
         "subType": "predecessor_cited_document"
       },
       {
