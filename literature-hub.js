@@ -227,7 +227,7 @@
       body.innerHTML = `
         <div class="s1-notice is-guard">
           <strong>公开仓库与本地非公开数据双重防呆红线（对应仓库 <code>data/ingest/README.md</code>）</strong><br>
-          1. <code>data/ingest/</code> 目录<strong>仅限离线整编导入已公开发布的聚合统计资料与公开学术文献参数</strong>（提交前须通过 <code>python3 scripts/validate_ingest.py</code> 来源完整性与敏感特征词阻断校验）。<br>
+          1. <code>data/ingest/</code> 目录<strong>仅限离线整编导入已公开发布的聚合统计资料与公开学术文献参数</strong>（入库前须通过自动化来源完整性核验与敏感特征词阻断检查）。<br>
           2. <strong>严禁放入</strong>任何未公开内部统计快报、调度台账、企业户号报装明细或标有“内部参阅/秘密/未公开”的资料。<br>
           3. 研究人员手头非公开业务表格未来在定量工具中统一通过浏览器原生 <code>FileReader</code> <strong>纯本地内存即时读取运算（零网络请求、绝不写入 localStorage 本地存储，关闭页面即彻底清空）</strong>。
         </div>

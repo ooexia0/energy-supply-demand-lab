@@ -904,7 +904,7 @@
             </dl>
             <div class="pl-download">
               <a download href="./assets/public-data/china-provincial-demand.csv">下载 31 省全社会用电 CSV ↓</a>
-              <a href="#atlas">前往 31 省分电源发电地图 →</a>
+              <a href="#atlas/${esc(state.cnCode || '44')}">前往 31 省供需与电源地图 →</a>
               <a href="#load/hvac">前往各电网空调降温采暖负荷 →</a>
             </div>
           </section>

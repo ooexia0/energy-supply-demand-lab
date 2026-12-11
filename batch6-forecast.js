@@ -394,12 +394,11 @@
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         privacyNoticeHtml(state.customMemory ? state.customMemory.label : '', 'data-b6-clear') +
-        '<div class="gov-guardrail-box" style="margin:0">' +
-          '<strong>【35+ 年 ERA5 气象基线回补与方法继承说明】</strong> ' +
+        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【35+ 年 ERA5 气象基线与 GEV/POT 极值拟合口径说明】</strong>（点击展开方法细节）</summary><div>' +
           '① 已通过独立十年分块脚本回补 14 站 <strong>1991-01 至 2026-12（36 个年度块、183,778 条站点日度实测、6,048 行月度序列）</strong>，采用 WMO <code>1991—2020</code> 标准 30 年常年值，不挤占每日 15 分钟轻量同步；' +
           '② 已利用 ERA5 海口站 29 年（1996—2025）逐月配对偏差校准<strong>无缝补齐 <code>M5452145</code> 缺失的 2024 年全部 12 个月及 2026 年 1—11 月均温（共补齐 ' + (hkBridge.patchedMonthsCount || 23) + ' 个月）</strong>；' +
           '③ 鉴于 36 年样本对 20 年一遇（p=0.05）期望超越仅 <code>1.80 次</code>，重现期统一采用 <strong>GEV（L-矩/PWM）与 POT-GPD（5日去聚簇）极值分布拟合附 600 次 Bootstrap 95% 置信区间</strong>，迎峰晚高峰光伏置信出力系数严格锁定在 <strong><code>0%—5%</code></strong>。' +
-        '</div>' +
+        '</div></details>' +
         '<div class="s2-subtabs" role="group" aria-label="选择预测与迎峰校核省区">' +
           regions.map(r => '<button type="button" data-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + (r.id === 'gd' || r.id === 'hn' ? ' · 月度至26-10' : '') + '</button>').join('') +
         '</div>' +
@@ -824,7 +823,7 @@
     }
 
     return '<div class="s2-legend"><span><i style="background:#0b7d70"></i>当前设定情景全社会用电量</span><span><i style="background:#94b8b0"></i>保守—高算力电气化情景扇区</span>' +
-      (showPlanOverlay ? '<span><i style="background:#c27716"></i>第 3 批官方五年规划与权威基准目标线</span>' : '') + '</div>' +
+      (showPlanOverlay ? '<span><i style="background:#c27716"></i>官方五年规划与权威基准目标线</span>' : '') + '</div>' +
       '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2025至2035年多情景全社会用电量预测与官方规划目标对比">' + svg + '</svg>';
   }
 
@@ -896,7 +895,7 @@
   }
 
   async function renderMidLongForecast(mount) {
-    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载“十五五”至 2035 年 11 省区多情景预测底表、第 2 批经验弹性与第 3 批官方规划目标线…</p></div>';
+    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载“十五五”至 2035 年 11 省区多情景预测底表、经验弹性基准与官方五年规划目标线…</p></div>';
     let bench;
     try {
       bench = await loadBenchmarks();
@@ -994,10 +993,9 @@
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
-        '<div class="gov-guardrail-box" style="margin:0">' +
-          '<strong>【中长期（2026—2035）预测方法边界与去重铁律】</strong> ' +
+        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【中长期（2026—2035）预测方法边界与基期新动能去重铁律】</strong>（点击展开详情）</summary><div>' +
           '本工作台用于规划前端宏观电力电量与最高负荷多情景推演（非逐时机组组合模拟、不含输配电网架断面潮流校核）。算法底层<strong>强制先行剥离 2025 年基期行业中已包含的存量算力中心（' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh）与存量充换电（' + fmt(b.stock2025EvTotalYiKwh, 1) + ' 亿kWh）</strong>后再独立叠加新动能轨迹——若不剥离直接重算，仅 2030 年即会虚增电量约 <strong>+' + fmt(activeTraj.doubleCountError2030, 1) + ' 亿kWh</strong>。' +
-        '</div>' +
+        '</div></details>' +
         '<div class="s2-subtabs" role="group" aria-label="选择中长期预测区域或省区">' +
           regions.map(r => '<button type="button" data-ml-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + '</button>').join('') +
         '</div>' +
@@ -1010,7 +1008,7 @@
             '<option value="whole"' + (state.caliberMode === 'whole' ? ' selected' : '') + '>全社会最大负荷口径（含自备电厂与分布式自发自用还原）</option>' +
             '<option value="dispatch"' + (state.caliberMode === 'dispatch' ? ' selected' : '') + '>统调最高用电负荷口径（电网直调保供平衡口径）</option>' +
           '</select></label>' +
-          '<label><input type="checkbox" data-ml-plan' + (state.showPlanOverlay ? ' checked' : '') + '> 叠加第 3 批官方五年规划目标线</label>' +
+          '<label><input type="checkbox" data-ml-plan' + (state.showPlanOverlay ? ' checked' : '') + '> 叠加官方五年规划目标线</label>' +
           '<button type="button" class="s2-btn is-ghost" data-apply-t1 title="调用【知识】栏表1已核验的本省升温1℃负荷弹性，并置入36年POT十年一遇极端高温温差">一键套用表1本省温敏弹性 (+' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃)</button>' +
           '<button type="button" class="s2-btn" data-export-ml>导出 2025—2035 逐年双口径 CSV</button>' +
         '</div>' +
@@ -1055,7 +1053,7 @@
         '</div>' +
         '<div class="s2-grid2">' +
           '<div class="s2-card"><h3>' + esc(reg.name) + ' 2025—2035 年全社会用电量多情景轨迹与官方规划目标线对比（亿千瓦时）</h3>' +
-            '<p class="s2-sub">' + esc(reg.officialPlanOverlay?.note || '') + ' <a href="#policy/cn-plans">查阅第 3 批规划台账 ↗</a> · <a href="#views/compare">多机构中长期预测对比 ↗</a></p>' +
+            '<p class="s2-sub">' + esc(reg.officialPlanOverlay?.note || '') + ' <a href="#policy/cn-plans">查阅五年规划台账 ↗</a> · <a href="#views/compare">多机构中长期预测对比 ↗</a></p>' +
             renderMidLongDemandSvg(allScenTraj, activeTraj, reg.officialPlanOverlay, state.showPlanOverlay) +
           '</div>' +
           '<div class="s2-card"><h3>' + esc(reg.name) + ' 2025—2035 年“全社会最大负荷”与“统调最高用电负荷”双口径演进（万千瓦）</h3>' +

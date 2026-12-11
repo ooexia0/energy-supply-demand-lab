@@ -154,7 +154,7 @@
       ['econ','“电力看经济”监测'],
       ['demand','全球与31省用电'],
       ['world','各国能源与电气化'],
-      ['atlas','分省发电地图'],
+      ['atlas','分省供需地图'],
       ['energy','燃料供给与价格'],
       ['supply','保供与气象水文'],
       ['load','多维负荷曲线'],
@@ -513,7 +513,7 @@
     },
     trends(focus) {
       return {kicker:'深度研究 · 现状与趋势专论', title:'全球及主要国家分领域现状与趋势六维深度专论', badge:'real',
-        lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用“Python 统计锚点预计算锁定 + DeepSeek 最大思考强度（deepseek-flash / reasoning_effort=max · 4轮专报自审，每周日凌晨谷段统一刷新） + 站内图谱实体 ID 与数值硬性校验”机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 2,360+ 字）与 6 套可导出高清白底 SVG/PNG 交互图表，并与 #views 原始观点引语严格区分。',
+        lead:'依托全站实测数据库、权威旗舰报告与定量回测底座，采用统计锚点预计算锁定与图谱实体数值校验机制，完整覆盖全球、中国（含南方五省区）、美国、欧盟、日本、印度、东盟十国 7 大代表性对象在能源发展、电力需求、电源建设、能源电力规划、经济产业发展、需求预测专题比较、新兴业态与市场机制 7 大领域的 49 篇六维深度专论（篇均 2,360+ 字）与 6 套可导出高清白底交互图表，并与 #views 原始观点引语严格区分。',
         facts:[['六维专论矩阵','7×7','篇'],['篇均深度篇幅','2,360+','字'],['白底导出图表','6','套']],
         run:m => window.LabDomainTrends.render(m, focus)};
     },
@@ -574,9 +574,9 @@
         run:m => window.LabLiteratureHub.renderOntology(m)};
     },
     atlas(focus) {
-      return {kicker:'数据体系 · 分省发电地图', title:'分省发电量与电源结构',
-        lead:'<span data-lead>内地 31 个省级地区的月度和年度发电量，分总量、煤电、水电、核电、风电和太阳能六项。</span>数据来自 Ember 对国家统计局等公开资料的整理。切换到南方五省区专题后，可另查原煤、原油和天然气产量。',
-        facts:[['省级地区','31','个'],['电源类别','6','类'],['月度数据起始','2016','年']],
+      return {kicker:'数据体系 · 分省供需与电源图谱', title:'中国 31 省电力供需平衡与多维实测地图',
+        lead:'整合内地 31 个省级地区年度电力供需差额（净受入/净外送与自给率）、全社会用电与“十四五”增速、27 省负荷温敏弹性、流域来水特征及月度/年度分电源出力（<span data-lead>分总量、煤电、水电、核电、风电和太阳能六项</span>）；支持地图与分省排行视图切换，切换到南方五省区专题可另查原煤、原油与天然气产量。',
+        facts:[['省级地区','31','个'],['分析视角','4','维'],['月度序列起始','2016','年']],
         run:m => { m.innerHTML='<div class="pg-dark"><section class="db-map" id="atlas-map" aria-label="全国分省发电与南方五省区专题地图"></section></div>'; window.LabMap.render(m.querySelector('#atlas-map'), focus); atlasLead(); }};
     },
     load(focus) {
@@ -667,7 +667,7 @@
       const spCnt = String(ms.specialBriefsCount || 3);
       const pendCnt = String(ms.weeklyAntiOmissionPending || ms.releaseCalendarPending || 7);
       return {kicker:'深度研究 · 定期参阅简报与专项研究专报归口', title:'《每周参阅周报》《月度电经耦合简报》与《专项深度研究专报》', badge:'real',
-        lead:'集中归口平台三类白底 A4 可打印研究成果：一是每周日凌晨 02:00 谷段自动汇总当周已核实动态、国家新政、行业报刊与机构观点、煤气库存变化，并在末尾固定附列发数日历防漏项清单（当前 '+pendCnt+' 项）的《每周能源电力供需参阅周报》；二是每月中下旬统计局工业月报与能源局用电月报双双出齐次日清晨 05:30 自动整编的《月度电力与经济耦合简报》；三是覆盖四大新动能跨国比较的 '+spCnt+' 篇《专项深度研究专报》（第1号中美日欧算力用电预测与19套机构对标、第2号新能源汽车充换电与车网互动、第3号绿氢与工业终端电能替代）。',
+        lead:'集中归口平台三类白底 A4 可打印研究成果：一是按周汇总已核实动态、国家新政、行业报刊与机构观点、煤气库存变化，并在末尾固定附列发数日历防漏项清单（当前 '+pendCnt+' 项）的《每周能源电力供需参阅周报》；二是每月中下旬统计局工业月报与能源局用电月报出齐后同步整编的《月度电力与经济耦合简报》；三是覆盖核心新动能跨国比较的 '+spCnt+' 篇《专项深度研究专报》（第1号中美日欧算力用电预测与19套机构对标、第2号新能源汽车充换电与车网互动、第3号绿氢与工业终端电能替代）。',
         facts:[['周报/月报/专刊',wkCnt+'周·'+moCnt+'月·'+spCnt+'专刊','期'],['日历防漏项提醒',pendCnt,'项'],['排版与导出','白底 A4 PDF']],
         run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
     },
@@ -687,7 +687,7 @@
           if (t.id === 'fuel') { window.LabHotspot.tool(m, 'hormuz-2026'); return; }
           const demo = {econ:['行业贡献分解的方法演示（合成数据）','用一组合成数据说明贡献分解的计算步骤，可以自行调整各部门占比和增速。'],
             forecast:['高温与春节错期的方法演示（合成数据）','用合成样本演示高温增量和春节错期月间转移的计算，以及滚动回测的做法。'],
-            security:['逐时保供校核的方法演示（合成数据）','平台暂无公开的逐时负荷与机组出力数据。以下用合成的典型日曲线演示逐时平衡、工程延期和移峰的测算步骤。']}[t.id];
+            security:['典型日逐时保供与移峰方法演示（合成算例）','平台 18 个电网与算力/暖通实测逐时负荷详见【数据 · 多维负荷曲线】；以下用典型日合成算例演示逐时平衡、工程投产错期与需求侧移峰步骤。']}[t.id];
           m.innerHTML = '<div id="tool-main"></div><details class="tool-demo"><summary>'+demo[0]+'</summary><p>'+demo[1]+'</p><div id="tool-demo"></div>'+(t.id==='security'?solarCase:'')+'</details>';
           if (t.id === 'forecast') { window.LabBatch6Forecast.renderShortTermForecast(m.querySelector('#tool-main')); }
           else if (t.id === 'security') { window.LabBatch6Forecast.renderPeakSecurityCheck(m.querySelector('#tool-main')); }
@@ -728,11 +728,33 @@
     });
   }
   function endTour(){touring=false;location.hash='#overview';if(lastRoute==='#overview')render();document.querySelector('#tour-start').focus();}
+  const subbarClusters = {
+    data: [
+      ['目录', ['data', 'data/sources-nav']],
+      ['宏观与需求', ['econ', 'demand', 'world']],
+      ['供给与曲线', ['atlas', 'energy', 'supply', 'load', 'series']]
+    ],
+    tools: [
+      ['总览与还原', ['tools', 'tools/weather-norm', 'tools/lmdi-econ']],
+      ['短期保供', ['tools/forecast', 'tools/fuel']],
+      ['中长期与新动能', ['tools/midlong-forecast', 'tools/aidc-forecast', 'tools/load-balance', 'tools/params']]
+    ]
+  };
   function renderSubbar(group, current) {
     const g = groups[group];
     subbar.hidden = !g.tabs;
     if (!g.tabs) { subbar.replaceChildren(); return; }
-    subbar.innerHTML = '<div class="subbar-inner"><span class="subbar-label">'+g.label+'</span>'+g.tabs.map(([href,label]) => '<a href="#'+href+'"'+(href===current?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</div>';
+    const tabMap = new Map(g.tabs);
+    const clusters = subbarClusters[group];
+    const linksHtml = clusters
+      ? clusters.map(([cat, keys]) =>
+          '<span class="subbar-cluster"><span class="subbar-cat">' + cat + '</span>' +
+          keys.filter(k => tabMap.has(k)).map(href =>
+            '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + tabMap.get(href) + '</a>'
+          ).join('') + '</span>'
+        ).join('')
+      : g.tabs.map(([href, label]) => '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
+    subbar.innerHTML = '<div class="subbar-inner"><span class="subbar-label">' + g.label + '</span>' + linksHtml + '</div>';
   }
   render._seq = 0;
   function render() {

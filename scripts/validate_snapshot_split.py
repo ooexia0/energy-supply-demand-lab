@@ -426,7 +426,7 @@ async function flushAsync() {
     '#world', '#world/elec',
     '#energy', '#energy/intl-brent',
     '#supply', '#supply/weather', '#supply/coal-lng',
-    '#atlas', '#atlas/south',
+    '#atlas', '#atlas/south', '#atlas/44', '#atlas/15',
     '#load', '#load/dc', '#load/hvac',
     '#series',
     '#policy', '#policy/vpp-357', '#policy/cn-plans', '#policy/intl-plans', '#policy/plan-compare',

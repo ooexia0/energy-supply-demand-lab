@@ -466,8 +466,69 @@ def build():
         "dualScaleForecastRegions": len(json.loads((DATA / "forecast" / "dual-scale-forecast-benchmarks.json").read_text(encoding="utf-8")).get("regionsMidLong", [])) if (DATA / "forecast" / "dual-scale-forecast-benchmarks.json").is_file() else 11,
     }
 
+    # Keep 31-province multi-dimensional supply-demand atlas summary synced
+    import build_provincial_atlas_summary
+    build_provincial_atlas_summary.main()
+
+    def _lead_snippet(txt, lim=126):
+        t = str(txt or "").strip()
+        return (t[:lim] + "…") if len(t) > lim else t
+
+    sp_list = []
+    if (DATA / "briefs" / "special-research-reports.json").is_file():
+        sp_obj = json.loads((DATA / "briefs" / "special-research-reports.json").read_text(encoding="utf-8"))
+        for b in (sp_obj.get("briefs") or sp_obj.get("reports") or [])[:4]:
+            secs = b.get("sections") or []
+            lead = b.get("executiveSummary") or (secs[0].get("paragraphs", [""])[0] if secs else "")
+            sp_list.append({
+                "id": b["briefId"],
+                "issue": b.get("issueCode", ""),
+                "title": b.get("periodTitle", ""),
+                "lead": _lead_snippet(lead, 128),
+            })
+
+    per_list = []
+    if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file():
+        mo_obj = json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8"))
+        for b in (mo_obj.get("briefs") or [])[:2]:
+            tk = (b.get("coreTakeaways") or b.get("highlights") or [""])[0]
+            per_list.append({
+                "id": b["briefId"],
+                "tag": "月度电经耦合简报",
+                "date": b.get("compiledDate", ""),
+                "title": b.get("periodTitle", ""),
+                "lead": _lead_snippet(tk, 118),
+            })
+    if (DATA / "briefs" / "weekly-reference-briefs.json").is_file():
+        wk_obj = json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8"))
+        for b in (wk_obj.get("briefs") or [])[:2]:
+            tk = (b.get("coreTakeaways") or b.get("highlights") or ["跟踪当周部委新政、省间现货价差、流域来水与国际燃料波动。"])[0]
+            per_list.append({
+                "id": b["briefId"],
+                "tag": "每周参阅周报",
+                "date": b.get("compiledDate", ""),
+                "title": b.get("periodTitle") or b.get("title") or b.get("issueCode", ""),
+                "lead": _lead_snippet(tk, 118),
+            })
+
+    st_list = []
+    if (DATA / "short-term" / "short-term-reports.json").is_file():
+        st_obj = json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8"))
+        for r in (st_obj.get("reports") or [])[:6]:
+            st_list.append({
+                "id": r["id"],
+                "region": r.get("regionName") or r.get("region") or "区域保供",
+                "title": r.get("title", ""),
+                "lead": _lead_snippet(r.get("headlineJudgment") or r.get("summary") or "", 115),
+            })
+
     snapshot_contents = {
         "metaStats": meta_stats,
+        "flagshipBriefs": {
+            "specials": sp_list,
+            "periodic": per_list,
+            "shortTerm": st_list,
+        },
         "policies": _build_policies_stub(raw_full["policies"], policies_hash),
         "energy": raw_full["energy"],
         "provinces": raw_full["provinces"],

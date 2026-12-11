@@ -58,25 +58,25 @@
       '<div class="b1-wrap">' +
         '<section class="b1-pillars" aria-label="知识专栏四大核心板块">' +
           '<a class="b1-pillar is-live" href="#knowledge/terms">' +
-            '<span class="b1-badge live">第1批已上线 · ' + termCnt + ' 项高频词条</span>' +
+            '<span class="b1-badge live">口径辨析 · ' + termCnt + ' 项高频词条</span>' +
             '<h3>专业名词与统计口径</h3>' +
             '<p>系统辨析发—上—受—售—全社会五级损耗扣减闭环、全社会/统调/网供负荷、同时率、置信容量 ELCC、水文保证率、煤耗法与当量法、节点电价与竞价空间、136号文机制电量、绿证分类与电力碳因子。</p>' +
             '<b>查阅 ' + termCnt + ' 项词条与换算公式 →</b>' +
           '</a>' +
           '<a class="b1-pillar is-live" href="#knowledge/mechanisms">' +
-            '<span class="b1-badge live">第2批人工核准 · ' + mechCnt + ' 项核心制度</span>' +
+            '<span class="b1-badge live">原文核准 · ' + mechCnt + ' 项核心制度</span>' +
             '<h3>市场与政策机制详解</h3>' +
             '<p>逐项拆解天然气上下游价格联动、电煤长协双轨、全国统一市场“1+N”、省间与南方区域现货衔接、136号文2025-06-01新老划断、煤电抽蓄容量电价、绿证无偿划转边界与非化石跨省抵扣（附依据文号与周三新规巡检）。</p>' +
             '<b>查阅 ' + mechCnt + ' 项核心机制详解卡 →</b>' +
           '</a>' +
           '<a class="b1-pillar is-live" href="#knowledge/tables">' +
-            '<span class="b1-badge live">第2批一手溯源 · 首 ' + tblCnt + ' 张核心表</span>' +
+            '<span class="b1-badge live">逐格溯源 · ' + tblCnt + ' 张核心表</span>' +
             '<h3>通用经验结论速查表</h3>' +
             '<p>上线表1（全国及27省降温采暖负荷占比与1℃气温弹性）、表2（电煤与现货LNG价格向成本及现货分时传导系数）、表8（春节假期不同产业结构省份负荷回落与元宵复工），逐格附一手出处链接，无出处严格标“待核”。</p>' +
             '<b>打开 3 张经验速查表与 CSV 导出 →</b>' +
           '</a>' +
           '<a class="b1-pillar is-live" href="#knowledge/cases">' +
-            '<span class="b1-badge live">存量完整恢复 · ' + caseCnt + ' 篇实证</span>' +
+            '<span class="b1-badge live">运行复盘 · ' + caseCnt + ' 篇实证</span>' +
             '<h3>公众号供需实证案例库</h3>' +
             '<p>完整恢复 2019—2026 年 10 大供需研究专题、南方五省区运行复盘、' + caseCnt + ' 篇实证分析条目与 388+ 条实测指标值（含各省气温负荷弹性、汛末来水与粤滇现货价差、风机覆冰恢复滞后等）。</p>' +
             '<b>进入 10 大研究问题与 ' + caseCnt + ' 篇案例 →</b>' +

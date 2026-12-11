@@ -138,7 +138,7 @@
       ['coal', 'dir', coalDirect, '#7d8c94'],
       ['oil', 'pwr', oilToPwr, '#b5653b'],
       ['oil', 'dir', oilDirect, '#c77a52'],
-      ['gas', 'pwr', gasToPwr, '#3b7ea1'],
+      ['gas', 'pwr', gasToPwr, '#5a8f99'],
       ['gas', 'dir', gasDirect, '#5c9bb8'],
       ['clean', 'pwr', cleanToPwr, '#1b8a6b'],
       ['clean', 'dir', cleanDirect, '#4ba88d']

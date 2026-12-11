@@ -739,10 +739,7 @@
                 ? (curMo ? renderMonthlySheet(curMo) : '<div class="li-empty">暂无月报。</div>')
                 : (curSp ? renderSpecialSheet(curSp) : '<div class="li-empty">暂无专项专报。</div>'))) +
 
-            '<details class="tool-demo b4-no-print" id="b4-legacy-samples" style="margin-top:1.1rem">' +
-              '<summary>附：平台早期定量测算写作样例（3 份合成算例备查，数字不对应真实地区）</summary>' +
-              '<div id="b4-legacy-host" style="margin-top:0.75rem"></div>' +
-            '</details>' +
+
           '</section>';
 
         const sel = mount.querySelector('#b4-issue-sel');

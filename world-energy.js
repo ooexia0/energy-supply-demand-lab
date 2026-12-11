@@ -12,7 +12,7 @@
     ['nuclear', '核能', '#7d5ba6'],
     ['hydro', '水能', '#2b7ea1'],
     ['wind', '风能', '#21967a'],
-    ['solar', '太阳能', '#6bbd5b'],
+    ['solar', '太阳能', '#e09f2d'],
     ['biofuels', '生物燃料', '#9ab07c'],
   ];
 
@@ -23,7 +23,7 @@
     ['nuclear', '核电', '#7d5ba6'],
     ['hydro', '水电', '#2b7ea1'],
     ['wind', '风电', '#21967a'],
-    ['solar', '光伏', '#6bbd5b'],
+    ['solar', '光伏', '#e09f2d'],
     ['bioenergy', '生物质发电', '#9ab07c'],
     ['otherRenew', '地热及其他可再生', '#51a3a3'],
   ];
@@ -35,7 +35,7 @@
     ['capNuclear', '核电装机', '#7d5ba6'],
     ['capHydro', '水电装机', '#2b7ea1'],
     ['capWind', '风电装机', '#21967a'],
-    ['capSolar', '光伏装机', '#6bbd5b'],
+    ['capSolar', '光伏装机', '#e09f2d'],
     ['capBio', '生物质装机', '#9ab07c'],
     ['capOtherRenew', '其他可再生装机', '#51a3a3'],
   ];

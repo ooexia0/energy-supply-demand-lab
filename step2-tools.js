@@ -1144,9 +1144,8 @@
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
-        '<div class="gov-guardrail-box" role="note" style="margin:0">' +
-          '<strong>【方法与专业边界声明】</strong> 本工具基于实测负荷曲线聚合分析与公开典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。' +
-        '</div>' +
+        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【方法与专业边界声明】</strong>（规划前端调节资源量级对比边界，点击展开）</summary><div>本工具基于实测负荷曲线聚合分析与公开典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。' +
+        '</div></details>' +
         privacyBannerHtml(state.customCurve ? state.customCurve.label : '', 'data-clear-curve') +
         '<div class="s2-toolbar">' +
           '<label>基准电网逐时序列（' + fmt(nHours, 0) + ' 小时） <select data-grid>' +
