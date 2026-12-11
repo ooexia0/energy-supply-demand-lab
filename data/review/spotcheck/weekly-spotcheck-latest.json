@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "weekTag": "2026-W50",
-  "windowStart": "2026-12-04",
-  "windowEnd": "2026-12-11",
+  "windowStart": "2026-12-05",
+  "windowEnd": "2026-12-12",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,8 +17,8 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 53,
-    "views7d": 65,
+    "digest7d": 51,
+    "views7d": 55,
     "policies7d": 116
   },
   "sampledDigest": [
@@ -71,14 +71,6 @@
       "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
     },
     {
-      "id": "view-cpnn-2026-014",
-      "speaker": "凡鹏飞",
-      "judgement": "《电网公平开放监管办法》升格为部门规章并明确业主垫资接网工程投产2年内回购时限，将电网公平开放从服务要求压实为刚性法定义务。",
-      "quote": "现场检查、资料查阅、数据调取、信用约束与行政处罚共同发力，让监管既有力度，也有精度。对电网企业而言，公平开放不再只是服务要求，更是必须履行的法定义务。",
-      "publisher": "中国电力报（中国能源新闻网）",
-      "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261204_1931372.html"
-    },
-    {
       "id": "2026-12-09-012",
       "speaker": "中信建投",
       "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
@@ -93,6 +85,14 @@
       "quote": "The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million.",
       "publisher": "Energy News Beat",
       "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/"
+    },
+    {
+      "id": "view-cpnn-2026q4-001",
+      "speaker": "冯聪聪",
+      "judgement": "前7个月全国超400家售电公司退市暴露分散监管短板，新版《售电公司管理办法》确立跨部门数据互通与线索闭环的协同监管机制。",
+      "quote": "协同监管不是“多部门开会”的表层协作，而是需要在信息共享、风险研判、应急响应、规则制定等各个层面建立制度化、常态化的长效协作机制，这也正是《售电公司管理办法》试图从国家层面加以固化的方向。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932099.html"
     }
   ],
   "sampledPolicies": [
