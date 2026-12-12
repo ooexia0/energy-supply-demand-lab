@@ -130,6 +130,7 @@ def validate_hotspots(data):
         for text in texts:
             check(len(text) <= 330, f"hotspots: paragraph longer than 330 characters in {tid}")
             cited += re.findall(r"\[([a-z0-9-]+)\]", text)
+        check(isinstance(topic.get("timeline"), list) and len(topic["timeline"]) >= 4, f"hotspots: timeline {tid}")
         cited += [ref for event in topic.get("timeline", []) for ref in event["src"]]
         missing = sorted(set(cited) - sources.keys())
         check(not missing, f"hotspots: unknown sources {missing} in {tid}")

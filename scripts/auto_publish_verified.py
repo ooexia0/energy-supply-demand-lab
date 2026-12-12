@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -536,6 +537,14 @@ def main() -> None:
         f"policies: +{p_add} verbatim-verified 5D notes (reviewed {p_tot}) | "
         f"spotcheck={spot_md.relative_to(ROOT)}"
     )
+
+
+    try:
+        import evolve_hotspots
+        evolve_hotspots.main_programmatic(use_deepseek=bool(os.environ.get("DEEPSEEK_API_KEY")))
+    except Exception as exc:
+        print(f"[auto_publish_verified] evolve_hotspots error: {exc}", file=sys.stderr)
+        raise
 
 
 if __name__ == "__main__":

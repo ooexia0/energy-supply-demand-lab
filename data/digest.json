@@ -27,7 +27,8 @@
               "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261211_1932678.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "广东印发“十五五”能源规划，2030年装机达3.65亿千瓦",
@@ -63,7 +64,8 @@
               "url": "http://jjckb.xinhuanet.com/20261211/6fd5d727ad294397879ccf16a5a4916b/c.html"
             }
           ],
-          "region": "海南省"
+          "region": "海南省",
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "阿拉善60万千瓦/240万千瓦时独立储能项目完成倒送电",
@@ -80,7 +82,8 @@
               "url": "https://www.ne21.com/news/show-236412.html"
             }
           ],
-          "region": "内蒙古自治区"
+          "region": "内蒙古自治区",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "国铁北京局辖区电厂存煤可耗20天以上，电煤运输保持高位",
@@ -103,7 +106,8 @@
               "url": "https://xinwen.bjd.com.cn/content/s6b1bacb9e4b0e42f8f0406ab.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "摩根士丹利预计2027年动力煤均价升至860—870元/吨",
@@ -266,7 +270,8 @@
               "date": "2026-12-10 13:01",
               "url": "http://www.cb.com.cn/index/show/gs10/cv/cv135504482038"
             }
-          ]
+          ],
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "贵州市场化交易电量首破千亿千瓦时 交易周期全覆盖",
@@ -299,7 +304,8 @@
               "date": "2026-12-10 07:52",
               "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261210_3325672.shtml"
             }
-          ]
+          ],
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "甘肃常乐六台百万千瓦机组满发 顶峰保供",
@@ -425,7 +431,8 @@
               "url": "https://www.sxcoal.com/news/detail/2130500678626930689"
             }
           ],
-          "region": "南方区域"
+          "region": "南方区域",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "三部门修订印发《售电公司管理办法》，强化履约保障与按日监测",
@@ -460,7 +467,8 @@
               "url": "https://wap.stockstar.com/detail/IG2026120900015416"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "广东电力交易中心发布2027年度零售合同签订风险提示",
@@ -555,7 +563,8 @@
               "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "河北电网侧独立储能容量电价征求意见：200元/千瓦·年、6小时封顶",
@@ -573,7 +582,8 @@
               "url": "https://mcn.solarbe.com/news/20261209/50040905.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         }
       ]
     },
@@ -784,7 +794,8 @@
               "url": "http://china.zjol.com.cn/gnxw/202612/t20261208_32075197.shtml"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "云南2026年绿电交易电量与主体数量双翻番",
@@ -802,7 +813,8 @@
               "url": "https://www.sxcoal.com/news/detail/2130113455656701953"
             }
           ],
-          "region": "南方区域"
+          "region": "南方区域",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "陕西采暖季最大负荷预计4300万千瓦，20台火电停机备用",
@@ -820,7 +832,8 @@
               "url": "https://www.sxcoal.com/news/detail/2130102956551933954"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "乌兰察布600万千瓦风电基地第二批首台风机并网",
@@ -899,7 +912,8 @@
               "date": "2026-12-07",
               "url": "https://www.ceweekly.cn/news/important/2026/1207/504103.html"
             }
-          ]
+          ],
+          "hotspot": "winter-supply-2026"
         },
         {
           "title": "国际能源署：中东油气累计供应损失28亿桶、600亿立方米",
@@ -1056,7 +1070,8 @@
               "url": "https://solar.in-en.com/html/solar-2466093.shtml"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "河北电网侧独立储能容量电价征求意见，200元/千瓦·年",
@@ -1080,7 +1095,8 @@
               "url": "https://www.gessey.com/h-nd-52910.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "广州前三季度全社会用电量1068.82亿千瓦时，同比增长5.94%",
@@ -1161,7 +1177,8 @@
               "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "《电网公平开放监管办法》升格为部门规章并明确业主垫资接网工程投产2年内回购时限，将电网公平开放从服务要求压…",
@@ -1178,7 +1195,8 @@
               "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261204_1931372.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         }
       ]
     },
@@ -1234,7 +1252,8 @@
               "url": "https://stock.cfi.cn/p20261203002768.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "预计2030年全国用电量达13.5万亿度（五年增3.1万亿度）；传统高耗能用电趋零，AI算力、电动车充电与…",
@@ -1270,7 +1289,8 @@
               "url": "https://www.stdaily.com/web/gdxw/2026-12/03/content_623707.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         }
       ]
     },
@@ -1294,7 +1314,8 @@
               "url": "https://www.csm.org.cn/col/col6371/art/2026/art_281fb4370bb80835771b623cb7286162.html"
             }
           ],
-          "region": "南方区域"
+          "region": "南方区域",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "2030年全国V2G聚合可调规模目标5000万千瓦；破局需消除输配电价重复计征、统一车桩协议，并优先在公交…",
@@ -1311,7 +1332,8 @@
               "url": "https://www.chinaev100.com/focus/detail/736?catid=44"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "EIA《今日能源》专题：Nevada relies on neighboring states fo",
@@ -1351,7 +1373,8 @@
               "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "国家能源局印发《国家能源局关于修订印发《供电企业信息公开实施办法》的通知》",
@@ -1403,7 +1426,8 @@
               "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261201_1930662.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "2030年全国电力供应充裕度须达1.1以上，需构建常规电源为主、新型储能配合的新能源置信出力可靠容量空间",
@@ -1420,7 +1444,8 @@
               "url": "https://www.cpnn.com.cn/news/hy/202612/t20261201_1930702.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "EIA《今日能源》专题：Hawaii imports fuel to supplement its",
@@ -1499,7 +1524,8 @@
               "url": "http://m.cyol.com/gb/news/articles/2026-11/28/content_JQmQP6SxNj.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
         }
       ]
     },
@@ -1568,7 +1594,8 @@
               "url": "https://cn.solarbe.com/news/20261125/50040160.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "EIA《今日能源》专题：Almost 60% of primary energy used for",
@@ -1648,7 +1675,8 @@
               "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "EIA《今日能源》专题：U.S. natural gas inventories end injec",
@@ -1705,7 +1733,8 @@
               "url": "http://paper.people.com.cn/zgnyb/pc/content/202611/16/content_30191939.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         }
       ]
     },
@@ -1728,7 +1757,8 @@
               "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"
             }
           ],
-          "region": "全国"
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
         },
         {
           "title": "国际能源署月报预计四季度全球石油供应过剩每日170万桶",

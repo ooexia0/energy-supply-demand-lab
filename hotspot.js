@@ -239,7 +239,9 @@
   function chartCard(spec) {
     const isDc = spec.series.some(s => s.src === 'inline' || s.src.startsWith('dc:'));
     const codes = spec.series.map(s => s.src.replace(/^(lab|intel|dc):/, '')).join('、');
-    const tail = isDc
+    const tail = spec.tailHref
+      ? ' <a href="' + esc(spec.tailHref) + '">' + esc(spec.tailLabel || '查看关联实测专区 →') + '</a>'
+      : isDc
       ? ' <a href="#load/dc">查看数据中心负荷专区 →</a>'
       : ' 数据：本平台历史观测 ' + esc(codes) + '。<a href="#resources/observations">查看原始序列</a>';
     return '<figure class="hs-chart" data-chart="' + esc(spec.id) + '"><figcaption><strong>' + esc(spec.title) + '</strong><span>' + esc(spec.unit) + '</span></figcaption><div class="hs-legend">' + legend(spec) + '</div><div class="hs-plot"><div class="hs-loading">正在读取数据…</div></div><p class="hs-chart-note">' + esc(spec.note || '') + tail + '</p></figure>';
@@ -452,7 +454,7 @@
     mount.innerHTML = '<article class="hs hs-article" aria-label="' + esc(topic.title) + '"><nav class="hs-crumb"><a href="#hotspot">热点研判</a><span>/</span>' + esc(topic.short || topic.title) + '</nav>' +
       '<header class="hs-mast hs-mast-topic"><div class="hs-mastcopy"><div class="hs-kicker">' + esc(topic.kicker) + '</div><h1>' + esc(topic.title) + '</h1><p>' + esc(topic.dek) + '</p><div class="hs-meta"><span class="hs-status">' + esc(topic.status) + '</span><span>更新于 ' + esc(topic.updated) + '</span><span>' + topic.sources.length + ' 项参考资料</span></div></div><div class="hs-stats" aria-live="polite"><div class="hs-loading">正在读取最新数据…</div></div></header>' +
       '<section class="hs-block"><h2 class="hs-h2">核心判断</h2><div class="hs-judgments">' + topic.judgments.map((j, i) => '<div class="hs-judgment"><span class="hs-num">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(j.head) + '</h3><p>' + r(j.body) + '</p></div>').join('') + '</div></section>' +
-      '<section class="hs-block"><h2 class="hs-h2">' + esc(topic.id === 'aidc-power-2026' ? '算力建设如何传导至电力供需' : '冲击如何传到电力系统') + '</h2><ol class="hs-chain">' + topic.chain.map(c => '<li><strong>' + esc(c.stage) + '</strong><p>' + r(c.text) + '</p></li>').join('') + '</ol></section>' +
+      '<section class="hs-block"><h2 class="hs-h2">' + esc(topic.chainTitle || (topic.id === 'aidc-power-2026' ? '算力建设如何传导至电力供需' : '冲击如何传到电力系统')) + '</h2><ol class="hs-chain">' + topic.chain.map(c => '<li><strong>' + esc(c.stage) + '</strong><p>' + r(c.text) + '</p></li>').join('') + '</ol></section>' +
       (topic.id === 'aidc-power-2026' ? '<section class="hs-block" style="padding:0.85rem 1.05rem;background:#eef6f3;border:1px solid #b8d8ce;border-radius:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:0.8rem;flex-wrap:wrap"><div><strong>【交互预测与国际对标工作台】</strong> 推演中、美、日、欧 2028 · 2030 · 2035 · 2040 四水平年算力耗电、液冷 PUE 演进与并网约束，并同图比对 IEA、DOE/LBNL、OCCTO、欧盟 JRC 等 19 套权威预测。</div><div style="display:flex;gap:0.5rem;flex-wrap:wrap"><a href="#tools/aidc-forecast" class="s2-btn" style="text-decoration:none">进入中美日欧算力预测工作台 ↗</a><a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn" style="text-decoration:none">审阅白底 A4 对标研究专报 ↗</a></div></div></section>' : '') + '<section class="hs-block"><h2 class="hs-h2">数据观察</h2><div class="hs-charts">' + topic.charts.map(chartCard).join('') + '</div></section>' +
       (topic.model?.type ? '<section class="hs-block" id="hs-tool"><h2 class="hs-h2">情景测算：' + esc(topic.model.title) + '</h2><div class="hs-tool"><div class="hs-loading">正在初始化测算参数…</div></div></section>' : '') +
       '<div class="hs-two"><section class="hs-block"><h2 class="hs-h2">局势脉络</h2><ol class="hs-timeline">' + topic.timeline.map(e => '<li><time>' + esc(e.date) + '</time><p>' + esc(e.text) + e.src.map(id => r('[' + id + ']')).join('') + '</p></li>').join('') + '</ol></section>' +

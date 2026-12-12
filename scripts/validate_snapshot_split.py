@@ -437,6 +437,8 @@ async function flushAsync() {
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];
 
+  const dynamicHotspotRoutes = (sandbox.LabIntelData.hotspots?.topics || []).map(t => '#hotspot/' + t.id);
+  for (const hr of dynamicHotspotRoutes) { if (!routes.includes(hr)) routes.push(hr); }
   for (const r of routes) {
     locationObj.hash = r;
     await flushAsync();
@@ -518,5 +520,10 @@ async function flushAsync() {
     )
 
 
+    import validate_hotspots_evolution
+    validate_hotspots_evolution.main()
+
+
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     main()
