@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "weekTag": "2026-W50",
-  "windowStart": "2026-12-05",
-  "windowEnd": "2026-12-12",
+  "windowStart": "2026-12-06",
+  "windowEnd": "2026-12-13",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,9 +17,9 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 69,
-    "views7d": 136,
-    "policies7d": 124
+    "digest7d": 68,
+    "views7d": 132,
+    "policies7d": 98
   },
   "sampledDigest": [
     {
