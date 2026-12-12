@@ -49,7 +49,7 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check beautifulsoup4==4.13.5
           if ! command -v pdftotext >/dev/null || ! command -v antiword >/dev/null || ! command -v libreoffice >/dev/null; then
-            sudo apt-get update -qq
+            sudo apt-get update -qq || true
             sudo apt-get install -y --no-install-recommends poppler-utils antiword libreoffice-writer libreoffice-calc fonts-noto-cjk
           fi
       - name: Retrieve official policy texts and attachments
