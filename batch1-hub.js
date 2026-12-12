@@ -287,13 +287,16 @@
                 '</div>' +
                 '<h3>' + esc(led.title || '全国及重点区域/省级电力交易中心现货市场运行状态、出清规则与2026实测基准台账') + '</h3>' +
               '</header>' +
-              '<div class="b1-formula">' +
-                '<strong>全国最新统计实绩（' + esc(ns.period || '2026年1—10月') + '）：</strong>' +
-                '全国市场交易电量 <strong>' + Number(ns.totalMarketYiKwh || 64971).toLocaleString('zh-CN') + ' 亿千瓦时</strong>（同比 +' + esc(ns.totalMarketYoYPct) + '%），' +
-                '其中电力现货市场累计交易电量 <strong>' + Number(ns.spotTotalYiKwh || 7151).toLocaleString('zh-CN') + ' 亿千瓦时</strong>' +
-                '（省内现货 ' + Number(ns.intraProvSpotYiKwh || 6501).toLocaleString('zh-CN') + ' 亿千瓦时、省间及区域现货 ' + Number(ns.interProvAndRegionalSpotYiKwh || 650).toLocaleString('zh-CN') + ' 亿千瓦时；10月单月现货 ' + esc(ns.octSingleMonthSpotYiKwh) + ' 亿千瓦时），绿电交易 ' + Number(ns.greenPowerYtdYiKwh || 2830).toLocaleString('zh-CN') + ' 亿千瓦时。' +
-                (ns.sourceUrl ? ' <a href="' + esc(ns.sourceUrl) + '" target="_blank" rel="noopener noreferrer">国家能源局统计原文 ↗</a>' : '') +
-                '<div class="b1-td-sub" style="margin-top:.35rem">' + esc(ns.byGridZone || '') + '</div>' +
+              '<div class="lum-spot-banner">' +
+                '<div class="b1-formula" style="margin:0">' +
+                  '<strong>全国最新统计实绩（' + esc(ns.period || '2026年1—10月') + '）：</strong>' +
+                  '全国市场交易电量 <strong>' + Number(ns.totalMarketYiKwh || 64971).toLocaleString('zh-CN') + ' 亿千瓦时</strong>（同比 +' + esc(ns.totalMarketYoYPct) + '%），' +
+                  '其中电力现货市场累计交易电量 <strong>' + Number(ns.spotTotalYiKwh || 7151).toLocaleString('zh-CN') + ' 亿千瓦时</strong>' +
+                  '（省内现货 ' + Number(ns.intraProvSpotYiKwh || 6501).toLocaleString('zh-CN') + ' 亿千瓦时、省间及区域现货 ' + Number(ns.interProvAndRegionalSpotYiKwh || 650).toLocaleString('zh-CN') + ' 亿千瓦时；10月单月现货 ' + esc(ns.octSingleMonthSpotYiKwh) + ' 亿千瓦时），绿电交易 ' + Number(ns.greenPowerYtdYiKwh || 2830).toLocaleString('zh-CN') + ' 亿千瓦时。' +
+                  (ns.sourceUrl ? ' <a href="' + esc(ns.sourceUrl) + '" target="_blank" rel="noopener noreferrer">国家能源局统计原文 ↗</a>' : '') +
+                  '<div class="b1-td-sub" style="margin-top:.35rem">' + esc(ns.byGridZone || '') + '</div>' +
+                '</div>' +
+                '<img class="lum-spot-diorama" src="./assets/diorama/claude_spot_card.jpg" width="640" height="360" loading="lazy" alt="光伏储能与电力现货出清波形手绘插图">' +
               '</div>' +
               '<div class="b1-toolbar" style="margin:.75rem 0 .5rem">' +
                 '<div class="b1-pills" role="group" aria-label="按现货运行阶段筛选">' +

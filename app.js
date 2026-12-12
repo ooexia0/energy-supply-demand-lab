@@ -284,16 +284,16 @@
   const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
   function art(id) {
     const schemes={
-      'weather-norm':['#e5f0ed','#d4e5e0','#0d5c52'],
-      'lmdi-econ':['#e6efe6','#d4e4d4','#2b6853'],
-      'load-balance':['#eeeae0','#e2dccd','#8c5a2b'],
-      'params':['#e8edf2','#d7e0ea','#2e5c82'],
-      'midlong-forecast':['#e6eef4','#d4e2ee','#1b4d70'],
-      'aidc-forecast':['#e7eff0','#d3e3e6','#14525c'],
-      fuel:['#efeadf','#e5ddcd','#8a6a3a'],
-      econ:['#e2eee2','#d2e6ce','#618c6d'],
-      forecast:['#e6ede5','#d9e5dc','#60837d'],
-      security:['#eeeade','#e9e6d5','#817e5e']
+      'weather-norm':['#FAF9F5','#ECE7DC','#252320'],
+      'lmdi-econ':['#FAF9F5','#ECE7DC','#252320'],
+      'load-balance':['#FAF9F5','#ECE7DC','#252320'],
+      'params':['#FAF9F5','#ECE7DC','#252320'],
+      'midlong-forecast':['#FAF9F5','#ECE7DC','#252320'],
+      'aidc-forecast':['#FAF9F5','#ECE7DC','#252320'],
+      fuel:['#FAF9F5','#ECE7DC','#252320'],
+      econ:['#FAF9F5','#ECE7DC','#252320'],
+      forecast:['#FAF9F5','#ECE7DC','#252320'],
+      security:['#FAF9F5','#ECE7DC','#252320']
     };
     const [bg,grid]=schemes[id]||schemes.forecast;
     let shape='<rect width="370" height="112" fill="'+bg+'"/>';
@@ -301,39 +301,39 @@
     for(let y=16;y<112;y+=20) shape+='<path d="M0 '+y+'H370" stroke="'+grid+'"/>';
     if(id==='weather-norm') {
       shape+='<path d="M18 78L52 60 86 84 120 44 154 70 188 34 222 65 256 30 290 54 324 28 352 42" fill="none" stroke="#90a8a1" stroke-width="2" stroke-dasharray="4 3"/>';
-      shape+='<path d="M18 72L52 66 86 68 120 58 154 56 188 49 222 50 256 43 290 42 324 37 352 35" fill="none" stroke="#0b7d70" stroke-width="3"/>';
-      [42,120,188,256,324].forEach((x,i)=>{const h=[14,-16,22,18,-12][i];shape+='<rect x="'+(x-5)+'" y="'+(h>0?94-h:94)+'" width="10" height="'+Math.abs(h)+'" fill="'+(h>0?'#d97724':'#3f6e9e')+'" opacity=".8"/>';});
+      shape+='<path d="M18 72L52 66 86 68 120 58 154 56 188 49 222 50 256 43 290 42 324 37 352 35" fill="none" stroke="#5E948B" stroke-width="3"/>';
+      [42,120,188,256,324].forEach((x,i)=>{const h=[14,-16,22,18,-12][i];shape+='<rect x="'+(x-5)+'" y="'+(h>0?94-h:94)+'" width="10" height="'+Math.abs(h)+'" fill="'+(h>0?'#C96442':'#5E948B')+'" opacity=".8"/>';});
     } else if(id==='lmdi-econ') {
-      const steps=[[24,38,54,'#1c5c52'],[84,22,16,'#d97724'],[144,16,8,'#d97724'],[204,16,12,'#2e7d9b'],[264,20,8,'#d97724'],[320,20,72,'#1c5c52']];
+      const steps=[[24,38,54,'#2A2824'],[84,22,16,'#C96442'],[144,16,8,'#C96442'],[204,16,12,'#2e7d9b'],[264,20,8,'#C96442'],[320,20,72,'#2A2824']];
       steps.forEach(([x,y,h,c])=>{shape+='<rect x="'+x+'" y="'+y+'" width="28" height="'+h+'" rx="2" fill="'+c+'"/>';});
     } else if(id==='load-balance') {
-      shape+='<rect x="210" y="14" width="54" height="84" fill="#d97724" opacity=".12"/>';
-      shape+='<path d="M16 82C58 84 94 56 142 52S188 76 216 68 252 24 274 22 318 46 352 66" fill="none" stroke="#0b7d70" stroke-width="3"/>';
-      shape+='<path d="M16 78C58 80 94 46 142 36S196 38 232 34 274 20 292 22 326 48 352 64" fill="none" stroke="#d97724" stroke-width="2" stroke-dasharray="4 3"/>';
+      shape+='<rect x="210" y="14" width="54" height="84" fill="#C96442" opacity=".12"/>';
+      shape+='<path d="M16 82C58 84 94 56 142 52S188 76 216 68 252 24 274 22 318 46 352 66" fill="none" stroke="#5E948B" stroke-width="3"/>';
+      shape+='<path d="M16 78C58 80 94 46 142 36S196 38 232 34 274 20 292 22 326 48 352 64" fill="none" stroke="#C96442" stroke-width="2" stroke-dasharray="4 3"/>';
     } else if(id==='params') {
       [[26,75,185,120],[48,110,255,172],[70,60,210,145],[92,135,315,228]].forEach(([y,x1,x2,xm])=>{
-        shape+='<rect x="24" y="'+(y-3)+'" width="320" height="6" rx="3" fill="#d5dfe8"/><rect x="'+x1+'" y="'+(y-3)+'" width="'+(x2-x1)+'" height="6" rx="3" fill="#6898ba"/><circle cx="'+xm+'" cy="'+y+'" r="5" fill="#1b4d70" stroke="#fff" stroke-width="1.6"/>';
+        shape+='<rect x="24" y="'+(y-3)+'" width="320" height="6" rx="3" fill="#d5dfe8"/><rect x="'+x1+'" y="'+(y-3)+'" width="'+(x2-x1)+'" height="6" rx="3" fill="#5E948B"/><circle cx="'+xm+'" cy="'+y+'" r="5" fill="#2A2824" stroke="#fff" stroke-width="1.6"/>';
       });
     } else if(id==='fuel') {
       const gas=[44,45,44,47,70,84,80,76,70,66,68,69,67], coal=[27,28,27,28,31,33,32,32,33,32,31,32,32];
-      gas.forEach((h,i)=>{shape+='<rect x="'+(22+i*26)+'" y="'+(100-h)+'" width="9" height="'+h+'" rx="1.5" fill="'+(i>3?'#cf914a':'#dcb68a')+'"/><rect x="'+(32+i*26)+'" y="'+(100-coal[i])+'" width="9" height="'+coal[i]+'" rx="1.5" fill="#7f9c8d"/>';});
+      gas.forEach((h,i)=>{shape+='<rect x="'+(22+i*26)+'" y="'+(100-h)+'" width="9" height="'+h+'" rx="1.5" fill="'+(i>3?'#C96442':'#E5C3AC')+'"/><rect x="'+(32+i*26)+'" y="'+(100-coal[i])+'" width="9" height="'+coal[i]+'" rx="1.5" fill="#7FA69E"/>';});
       shape+='<path d="M117 10V105" stroke="#8a6a3a" stroke-dasharray="3 4"/>';
     } else if(id==='econ') {
       const bar=[22,28,24,36,31,42,37,49,58,55,69,66,77];
-      bar.forEach((h,i)=>{shape+='<rect x="'+(25+i*23)+'" y="'+(95-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i>8?'#629476':'#98bc9e')+'"/>'});
-      shape+='<path d="M18 76L53 72 78 77 104 62 130 64 153 52 178 59 199 45 228 51 255 33 276 39 302 27 337 18" fill="none" stroke="#245f51" stroke-width="3" stroke-linecap="round"/><circle cx="337" cy="18" r="4" fill="#dbefc7" stroke="#245f51" stroke-width="2"/>';
+      bar.forEach((h,i)=>{shape+='<rect x="'+(25+i*23)+'" y="'+(95-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i>8?'#5E948B':'#C8DBD6')+'"/>'});
+      shape+='<path d="M18 76L53 72 78 77 104 62 130 64 153 52 178 59 199 45 228 51 255 33 276 39 302 27 337 18" fill="none" stroke="#2A2824" stroke-width="3" stroke-linecap="round"/><circle cx="337" cy="18" r="4" fill="#dbefc7" stroke="#2A2824" stroke-width="2"/>';
     } else if(id==='aidc-forecast'){
-      [[45,66,34,'#0b7d70'],[125,52,48,'#1b4d70'],[205,74,26,'#3f6e9e'],[285,84,16,'#c27716']].forEach(([x,y,h,c])=>{
+      [[45,66,34,'#5E948B'],[125,52,48,'#2A2824'],[205,74,26,'#5E948B'],[285,84,16,'#C96442']].forEach(([x,y,h,c])=>{
         shape+='<rect x="'+x+'" y="'+y+'" width="22" height="'+h+'" rx="2" fill="'+c+'" opacity=".85"/><rect x="'+(x+25)+'" y="'+(y-18)+'" width="22" height="'+(h+18)+'" rx="2" fill="'+c+'"/>';
       });
-      [[68,44],[148,28],[228,54],[308,64]].forEach(([cx,cy])=>{shape+='<polygon points="'+cx+','+(cy-5)+' '+(cx+5)+','+cy+' '+cx+','+(cy+5)+' '+(cx-5)+','+cy+'" fill="#c27716" stroke="#fff" stroke-width="1.2"/>';});
+      [[68,44],[148,28],[228,54],[308,64]].forEach(([cx,cy])=>{shape+='<polygon points="'+cx+','+(cy-5)+' '+(cx+5)+','+cy+' '+cx+','+(cy+5)+' '+(cx-5)+','+cy+'" fill="#C96442" stroke="#fff" stroke-width="1.2"/>';});
     } else if(id==='midlong-forecast'){
-      shape+='<polygon points="30,86 185,54 345,18 345,62 185,76 30,88" fill="#0b7d70" opacity=".15"/>';
-      shape+='<path d="M30 86L108 73 185 58 265 42 345 26" fill="none" stroke="#1b4d70" stroke-width="3"/>';
-      shape+='<path d="M30 92L108 81 185 68 265 55 345 41" fill="none" stroke="#0b7d70" stroke-width="2.4" stroke-dasharray="5 3"/>';
-      shape+='<path d="M30 86L185 56 345 28" fill="none" stroke="#c27716" stroke-width="2" stroke-dasharray="3 3"/>';
+      shape+='<polygon points="30,86 185,54 345,18 345,62 185,76 30,88" fill="#5E948B" opacity=".15"/>';
+      shape+='<path d="M30 86L108 73 185 58 265 42 345 26" fill="none" stroke="#2A2824" stroke-width="3"/>';
+      shape+='<path d="M30 92L108 81 185 68 265 55 345 41" fill="none" stroke="#5E948B" stroke-width="2.4" stroke-dasharray="5 3"/>';
+      shape+='<path d="M30 86L185 56 345 28" fill="none" stroke="#C96442" stroke-width="2" stroke-dasharray="3 3"/>';
     } else if(id==='forecast'){
-      shape+='<path d="M163 58C200 48 212 54 236 42S295 35 348 12L348 69C306 73 281 71 243 72S194 65 163 58Z" fill="#accdc3"/><path d="M163 58C200 49 215 59 243 49S304 45 348 29L348 55C305 60 280 57 243 63S193 63 163 58Z" fill="#85b6a9"/><path d="M15 84C29 80 36 83 49 74S72 65 80 70 92 81 110 66 129 54 139 58 150 65 163 58" fill="none" stroke="#28655c" stroke-width="3"/><path d="M163 58C197 51 211 61 240 54S301 52 347 39" fill="none" stroke="#28655c" stroke-width="2.7" stroke-dasharray="5 5"/><path d="M163 12V97" stroke="#718f84" stroke-dasharray="3 4"/><circle cx="163" cy="58" r="4" fill="#e9f5e5" stroke="#28655c" stroke-width="2"/>';
+      shape+='<path d="M163 58C200 48 212 54 236 42S295 35 348 12L348 69C306 73 281 71 243 72S194 65 163 58Z" fill="#D8E6E2"/><path d="M163 58C200 49 215 59 243 49S304 45 348 29L348 55C305 60 280 57 243 63S193 63 163 58Z" fill="#9EC2BA"/><path d="M15 84C29 80 36 83 49 74S72 65 80 70 92 81 110 66 129 54 139 58 150 65 163 58" fill="none" stroke="#2A2824" stroke-width="3"/><path d="M163 58C197 51 211 61 240 54S301 52 347 39" fill="none" stroke="#2A2824" stroke-width="2.7" stroke-dasharray="5 5"/><path d="M163 12V97" stroke="#718f84" stroke-dasharray="3 4"/><circle cx="163" cy="58" r="4" fill="#e9f5e5" stroke="#2A2824" stroke-width="2"/>';
     } else {
       const colors=['#d8e1ca','#bbcda6','#a4b88d','#e0c585','#ce9d58','#b8713b'];
       for(let row=0;row<5;row++)for(let col=0;col<23;col++){
