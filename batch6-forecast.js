@@ -422,7 +422,7 @@
           '<div class="s2-slider"><div class="s2-slider-top"><span>内生基础用电增速</span><output data-o="growthPct">' + signed(state.growthPct, 1) + '%</output></div>' +
             '<input type="range" data-sl="growthPct" min="-3" max="14" step="0.1" value="' + state.growthPct + '">' +
             '<small>默认取近期已公布滚动同比（' + signed(reg.defaultTrailingGrowthPct, 2) + '%）</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>额外手动气温微调 ΔT</span><output data-o="manualDeltaT">' + signed(state.manualDeltaT, 1) + ' ℃</output></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>额外手动气温微调</span><output data-o="manualDeltaT">' + signed(state.manualDeltaT, 1) + ' ℃</output></div>' +
             '<input type="range" data-sl="manualDeltaT" min="-2.0" max="2.5" step="0.1" value="' + state.manualDeltaT + '">' +
             '<small>叠加在所选 GEV 重现期情景之上的盛夏均温偏移</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>迎峰晚高峰光伏置信出力系数</span><output data-o="eveningPvPct">' + fmt(state.eveningPvPct, 1) + '%</output></div>' +
@@ -457,7 +457,7 @@
                 '<option value="gevPeakMonthHdd18"' + (state.gevMetric === 'gevPeakMonthHdd18' ? ' selected' : '') + '>冬峰单月最高采暖度日 HDD18</option>' +
               '</select>' +
             '</div>' +
-            '<p class="s2-sub">GEV(L-矩)参数：位置 μ=' + fmt(activeGev.mu, 2) + '，尺度 σ=' + fmt(activeGev.sigma, 2) + '，形状 ξ=' + fmt(activeGev.xi, 3) + '（L-偏度 τ3=' + fmt(activeGev.lSkewnessTau3, 3) + '）；同步配套 5 日去聚簇 POT-GPD 盛夏日均温极值（u=' + fmt(potSummer.threshold, 1) + '℃，10年一遇 ' + fmt(potSummer.returnLevels?.T10yr?.potEstimate, 2) + '℃，20年一遇 ' + fmt(potSummer.returnLevels?.T20yr?.potEstimate, 2) + '℃）。</p>' +
+            '<p class="s2-sub">广义极值分布（线性矩法）拟合参数：位置参数 ' + fmt(activeGev.mu, 2) + '，尺度参数 ' + fmt(activeGev.sigma, 2) + '，形状参数 ' + fmt(activeGev.xi, 3) + '（样本线性偏度 ' + fmt(activeGev.lSkewnessTau3, 3) + '）；同步配套 5 日去聚簇 POT-GPD 盛夏日均温极值（u=' + fmt(potSummer.threshold, 1) + '℃，10年一遇 ' + fmt(potSummer.returnLevels?.T10yr?.potEstimate, 2) + '℃，20年一遇 ' + fmt(potSummer.returnLevels?.T20yr?.potEstimate, 2) + '℃）。</p>' +
             renderGevReturnSvg(activeGev, gevUnit, stFit.stationName + ' 36年 GEV 极值重现期曲线') +
           '</div>' +
         '</div>' +
@@ -997,7 +997,7 @@
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【中长期（2026—2035）预测方法边界与基期新动能去重铁律】</strong>（点击展开详情）</summary><div>' +
-          '本工作台用于规划前端宏观电力电量与最高负荷多情景推演（非逐时机组组合模拟、不含输配电网架断面潮流校核）。算法底层<strong>强制先行剥离 2025 年基期行业中已包含的存量算力中心（' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh）与存量充换电（' + fmt(b.stock2025EvTotalYiKwh, 1) + ' 亿kWh）</strong>后再独立叠加新动能轨迹——若不剥离直接重算，仅 2030 年即会虚增电量约 <strong>+' + fmt(activeTraj.doubleCountError2030, 1) + ' 亿kWh</strong>。' +
+          '本模型用于规划前端宏观电力电量与最高负荷多情景推演（非逐时机组组合模拟、不含输配电网架断面潮流校核）。算法底层<strong>强制先行剥离 2025 年基期行业中已包含的存量算力中心（' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh）与存量充换电（' + fmt(b.stock2025EvTotalYiKwh, 1) + ' 亿kWh）</strong>后再独立叠加新动能轨迹——若不剥离直接重算，仅 2030 年即会虚增电量约 <strong>+' + fmt(activeTraj.doubleCountError2030, 1) + ' 亿kWh</strong>。' +
         '</div></details>' +
         '<div class="s2-subtabs" role="group" aria-label="选择中长期预测区域或省区">' +
           regions.map(r => '<button type="button" data-ml-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + '</button>').join('') +
@@ -1018,7 +1018,7 @@
         (state.table1AppliedToast ? (
           '<div class="s2-privacy-bar" style="padding:0.55rem 0.9rem">' +
             '<div>已联动套用【知识】栏《表 1》<strong>' + esc(reg.name) + '</strong>夏季升温 1℃ 最高负荷弹性 <strong>' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃</strong>（' + esc(reg.table1Provenance?.summerCoolingShare || '') + '）及 36 年极值拟合十年一遇盛夏温差 <strong>+' + fmt(state.extremeTempDeltaC, 2) + '℃</strong>。 <a href="#knowledge/tables">查看表 1 逐格出处 ↗</a></div>' +
-            '<button type="button" class="s2-btn is-ghost" data-reset-temp>恢复常温基准 (ΔT=0℃)</button>' +
+            '<button type="button" class="s2-btn is-ghost" data-reset-temp>恢复常温基准（0℃）</button>' +
           '</div>'
         ) : '') +
         '<div class="s2-sliders">' +
@@ -1043,7 +1043,7 @@
           '<div class="s2-slider"><div class="s2-slider-top"><span>最高负荷时刻表后分布式光伏出力系数</span><output data-mo="dpvAtPeakPct">' + fmt(state.dpvAtPeakPct, 1) + '%</output></div>' +
             '<input type="range" data-msl="dpvAtPeakPct" min="0" max="35" step="0.5" value="' + state.dpvAtPeakPct + '">' +
             '<small>晚峰日落后统调最高负荷时刻取 0%—5%（午间高峰对比可拉至 25%—35%）</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>迎峰极端气候温升情景 ΔT</span><output data-mo="extremeTempDeltaC">' + signed(state.extremeTempDeltaC, 2) + ' ℃</output></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>迎峰极端气候温升情景</span><output data-mo="extremeTempDeltaC">' + signed(state.extremeTempDeltaC, 2) + ' ℃</output></div>' +
             '<input type="range" data-msl="extremeTempDeltaC" min="-1.0" max="3.0" step="0.1" value="' + state.extremeTempDeltaC + '">' +
             '<small>按表1弹性 ' + fmt(state.summerElastPctPerC, 1) + '%/℃ 修正最高负荷</small></div>' +
         '</div>' +

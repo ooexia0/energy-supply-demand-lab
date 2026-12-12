@@ -449,13 +449,13 @@
       wrap.innerHTML =
         synergyBarHtml(
           '跨工具协同与内存态数据总线',
-          '串联上游 <strong>气象与春节日历还原</strong>（剥离气温与春节噪音后的常温内生增速）、<strong>10省 LMDI 与 16 部门投入产出表</strong>（历史单耗趋势与产业链完全拉动系数）及 <strong>“电力看经济”高频监测主表</strong>，输出可直接一键送入 <strong>多模型预测交叉对账台</strong>。',
+          '串联上游 <strong>气象与春节日历还原</strong>（剥离气温与春节噪音后的常温内生增速）、<strong>10省 LMDI 与 16 部门投入产出表</strong>（历史单耗趋势与产业链完全拉动系数）及 <strong>“电力看经济”高频监测主表</strong>，输出可直接一键送入 <strong>多模型组合预测与规划目标比对</strong>。',
           linkChip('#tools/weather-norm', '上游：气象日历还原') +
           linkChip('#tools/lmdi-econ', '上游：LMDI与16部门产电传导') +
           linkChip('#econ', '数据：“电力看经济”高频主表') +
-          linkChip('#tools/model-ensemble', '下游：多模型交叉对账总控台'),
+          linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
           '<button type="button" class="s2-btn is-ghost" id="b7-ec-pull-wn">' + (wnBus ? '拉取已运行气象还原 (' + esc(wnBus.provName) + ' ' + signed(wnBus.normalizedYoY, 2) + '%)' : '套用2026最新气象还原基准') + '</button>' +
-          '<button type="button" class="s2-btn" id="b7-ec-push-ens">推送至多模型对账台 →</button>',
+          '<button type="button" class="s2-btn" id="b7-ec-push-ens">送入多模型组合预测比对 →</button>',
           state.notice
         ) +
         '<div class="s2-subtabs" role="tablist">' +
@@ -491,15 +491,15 @@
           '</div>' +
           '<div class="s2-sliders">' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>宏观 GDP 目标年均增速（2026—2030）</span><output>' + fmt(state.gdpCagr, 2) + '%/年</output></div>' +
-              '<input type="range" id="b7-ec-gdp" min="2.5" max="8.0" step="0.1" value="' + state.gdpCagr + '"><small>“十四五”不变价实绩 CAGR：' + fmt(cal.histGdpCagr, 2) + '%/年</small></div>' +
-            '<div class="s2-slider"><div class="s2-slider-top"><span>四大高载能行业增速差（相对 GDP）</span><output>' + signed(state.heDeltaPp, 1) + ' pp</output></div>' +
+              '<input type="range" id="b7-ec-gdp" min="2.5" max="8.0" step="0.1" value="' + state.gdpCagr + '"><small>“十四五”不变价实绩年均复合增速：' + fmt(cal.histGdpCagr, 2) + '%/年</small></div>' +
+            '<div class="s2-slider"><div class="s2-slider-top"><span>四大高载能行业增速差（相对 GDP）</span><output>' + signed(state.heDeltaPp, 1) + ' 个百分点</output></div>' +
               '<input type="range" id="b7-ec-he" min="-4.0" max="2.5" step="0.1" value="' + state.heDeltaPp + '"><small>负值代表钢铁建材传统高载能压降出清，正值代表绿电铝硅扩产</small></div>' +
-            '<div class="s2-slider"><div class="s2-slider-top"><span>高技术及装备制造增速差（相对 GDP）</span><output>' + signed(state.eqDeltaPp, 1) + ' pp</output></div>' +
+            '<div class="s2-slider"><div class="s2-slider-top"><span>高技术及装备制造增速差（相对 GDP）</span><output>' + signed(state.eqDeltaPp, 1) + ' 个百分点</output></div>' +
               '<input type="range" id="b7-ec-eq" min="-1.0" max="6.5" step="0.1" value="' + state.eqDeltaPp + '"><small>电子半导体、新能源车、光伏锂电及高端装备新质生产力动能</small></div>' +
-            '<div class="s2-slider"><div class="s2-slider-top"><span>现代服务业与算力信息增速差</span><output>' + signed(state.tertDeltaPp, 1) + ' pp</output></div>' +
+            '<div class="s2-slider"><div class="s2-slider-top"><span>现代服务业与算力信息增速差</span><output>' + signed(state.tertDeltaPp, 1) + ' 个百分点</output></div>' +
               '<input type="range" id="b7-ec-tert" min="-1.5" max="4.5" step="0.1" value="' + state.tertDeltaPp + '"><small>含信息传输软件算力中心、充换电服务与现代商贸文旅</small></div>' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>单位增加值电耗年均演进率（单耗效应）</span><output>' + signed(state.intDriftPct, 2) + '%/年</output></div>' +
-              '<input type="range" id="b7-ec-int" min="-2.5" max="1.5" step="0.05" value="' + state.intDriftPct + '"><small>工艺节能降耗（负）与终端电能替代深化（正）的净单耗漂移</small></div>' +
+              '<input type="range" id="b7-ec-int" min="-2.5" max="1.5" step="0.05" value="' + state.intDriftPct + '"><small>工艺节能降耗（负）与终端电能替代深化（正）的净单耗年均演进</small></div>' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>电→经反馈：供电/能耗双控电量上限增速</span><output>' + fmt(state.supplyCapCagr, 2) + '%/年</output></div>' +
               '<input type="range" id="b7-ec-cap" min="2.5" max="9.5" step="0.1" value="' + state.supplyCapCagr + '"><small>下调至低于无约束用电增速时，实时模拟缺电对分产业 GDP 的反向拖累</small></div>' +
           '</div>' +
@@ -558,8 +558,8 @@
             '<div class="s2-kpi"><span>反演隐含不变价 GDP 增速</span><strong style="color:#0D6E5E">' + signed(rev.impliedGdpYoY, 2) + '<small>%</small></strong><em>反演置信带 [' + fmt(rev.ciLow, 2) + '%, ' + fmt(rev.ciHigh, 2) + '%]</em></div>' +
             '<div class="s2-kpi"><span>反演规上/二产增加值增速</span><strong>' + signed(rev.impliedIndVaYoY, 2) + '<small>%</small></strong><em>按各省二产内部高载能与高技术增加值权重合成</em></div>' +
             '<div class="s2-kpi"><span>当前隐含电力消费弹性系数</span><strong>' + fmt(rev.impliedElasticity, 2) + '</strong><em>“十四五”实测平均弹性 ' + fmt(cal.apparentElast20_25, 2) + '</em></div>' +
-            '<div class="s2-kpi"><span>10省区样本外反演回测 MAE</span><strong>' + fmt(rev.mae, 2) + '<small>个百分点</small></strong><em>仅用 2020—2024 标定，盲测 2025 真实 GDP 增速</em></div>' +
-            '<div class="s2-kpi"><span>最新高频全国全社会参考</span><strong>' + esc(latestPem.periodLabel || '2026年10月') + '</strong><em>点击顶栏可一键导入气象日历还原台实时结果</em></div>' +
+            '<div class="s2-kpi"><span>10省区样本外反演平均绝对误差</span><strong>' + fmt(rev.mae, 2) + '<small>个百分点</small></strong><em>仅用 2020—2024 标定，盲测 2025 真实 GDP 增速</em></div>' +
+            '<div class="s2-kpi"><span>最新高频全国全社会参考</span><strong>' + esc(latestPem.periodLabel || '2026年10月') + '</strong><em>点击顶栏可一键导入度日数气象校正与春节日历调整模型实时结果</em></div>' +
           '</div>' +
           '<div class="s2-sliders">' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>气象春节还原后全社会用电同比</span><output>' + signed(state.revTotalElecYoY, 2) + '%</output></div>' +
@@ -570,19 +570,19 @@
               '<input type="range" id="b7-rev-eq" min="-4.0" max="22.0" step="0.2" value="' + state.revEqElecYoY + '"><small>每度电支撑增加值约为四大高载能的 3.8—6.5 倍</small></div>' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>第三产业（含算力与现代服务）用电同比</span><output>' + signed(state.revTertElecYoY, 1) + '%</output></div>' +
               '<input type="range" id="b7-rev-tert" min="-2.0" max="18.0" step="0.2" value="' + state.revTertElecYoY + '"><small>第三产业占全国 GDP 比重超 54%，是景气反演压舱石</small></div>' +
-            '<div class="s2-slider"><div class="s2-slider-top"><span>表后分布式光伏与自备电厂隐性电量修正</span><output>' + signed(state.revBtmPvOffsetPp, 2) + ' pp</output></div>' +
+            '<div class="s2-slider"><div class="s2-slider-top"><span>表后分布式光伏与自备电厂隐性电量修正</span><output>' + signed(state.revBtmPvOffsetPp, 2) + ' 个百分点</output></div>' +
               '<input type="range" id="b7-rev-btm" min="-0.5" max="1.5" step="0.05" value="' + state.revBtmPvOffsetPp + '"><small>鲁苏浙冀粤午间工商业屋顶光伏自发自用会压低电网表观售电增速</small></div>' +
           '</div>' +
           '<div class="s2-grid2">' +
             '<div class="s2-card"><h3>10 省区严格样本外景气反演回测（2020—2024 标定 → 盲测 2025 实际 GDP 增速）</h3>' +
               '<div class="s2-legend">' +
                 '<span><i style="background:#2A2824;width:10px;height:10px;display:inline-block;margin-right:4px"></i>统计局公布 2025 实际 GDP 增速</span>' +
-                '<span><i style="background:#C96442;width:10px;height:10px;display:inline-block;margin-right:4px"></i>分行业电量结构反演 GDP 增速（MAE = ' + fmt(rev.mae, 2) + ' pp）</span>' +
+                '<span><i style="background:#C96442;width:10px;height:10px;display:inline-block;margin-right:4px"></i>分行业电量结构反演 GDP 增速（平均绝对误差 ' + fmt(rev.mae, 2) + ' 个百分点）</span>' +
               '</div>' +
               buildBacktestSvg(rev.backtestRows, reg.regionCode) +
             '</div>' +
             '<div class="s2-card"><h3>' + esc(reg.name) + ' 分板块“电耗权重 vs 增加值权重”错配纠偏明细</h3>' +
-              '<p class="s2-sub">直接用全社会总电量增速线性外推 GDP 极易受高载能波动误导；本表按各省分板块不变价 GDP 权重与单耗漂移逐项还原。</p>' +
+              '<p class="s2-sub">直接用全社会总电量增速线性外推 GDP 极易受高载能波动误导；本表按各省分板块不变价 GDP 权重与单耗年均演进逐项还原。</p>' +
               '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>产业板块</th><th>电量权重</th><th>GDP权重</th><th>修正后用电增速</th><th>反演板块增加值增速</th></tr></thead><tbody>' +
                 rev.sectorInversions.map(si =>
                   '<tr><td style="text-align:left">' + esc(si.name) + '</td><td>' + fmt(si.elecWeightPct, 1) + '%</td><td><strong>' + fmt(si.gdpWeightPct, 1) + '%</strong></td><td>' + signed(si.inputElecYoY, 2) + '%</td><td><strong style="color:#0D6E5E">' + signed(si.impliedGdpYoY, 2) + '%</strong></td></tr>'
@@ -942,14 +942,14 @@
       wrap.innerHTML =
         synergyBarHtml(
           'LEAP 自下而上终端能流树 × 跨工具联动',
-          '严格遵循 SEI LEAP（Low Emissions Analysis Platform）四级部门能流核算（<code>终端活动水平 × 有用能强度 ÷ 热功效率增益 × 电能替代份额</code>），底数对齐中电联《中国电气化年度发展报告 2026》与全球 35 国平衡表，可一键导入 <strong>中美日欧算力用电预测台</strong> 算力结果，并向 <strong>多模型交叉对账台</strong> 输出自下而上全社会用电量。',
+          '底数对齐中国电力企业联合会《中国电气化年度发展报告 2026》与全球 35 国终端能源平衡表，可一键导入 <strong>数据中心与算力用电需求推演</strong> 算力结果，并向 <strong>多模型组合预测与规划目标比对</strong> 输出自下而上全社会用电量。',
           linkChip('#world/elec', '数据：全球35国电气化率') +
-          linkChip('#tools/aidc-forecast', '上游：中美日欧算力预测') +
+          linkChip('#tools/aidc-forecast', '上游：数据中心与算力用电需求推演') +
           linkChip('#briefs/SPECIAL-H2-ELEC-2028-2040', '专报：绿氢与工业电能替代') +
           linkChip('#briefs/SPECIAL-EV-V2G-2028-2040', '专报：车网互动与交通电动化') +
-          linkChip('#tools/model-ensemble', '下游：多模型交叉对账总控台'),
+          linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
           '<button type="button" class="s2-btn is-ghost" id="b7-lp-pull-aidc">' + (aidcBus ? '同步已运行算力台 (35年 ' + fmt(aidcBus.cn2035Yi, 0) + ' 亿度)' : '从四国算力基准同步算力电量') + '</button>' +
-          '<button type="button" class="s2-btn" id="b7-lp-push-ens">送入多模型对账台 →</button>',
+          '<button type="button" class="s2-btn" id="b7-lp-push-ens">送入多模型组合预测比对 →</button>',
           state.notice
         ) +
         '<div class="s2-subtabs">' +
@@ -1277,14 +1277,14 @@
       wrap.innerHTML =
         synergyBarHtml(
           '规划前端需求侧资源聚合 × 现有工具协同',
-          '直接调用 <strong>参数对比台</strong> 已核验同时率与 VPP/储能基准参数、<strong>中长期双口径负荷预测台</strong> 分省统调峰值及 <strong>8760h 负荷持续曲线</strong> 尖峰 50 小时特征，测算结果一键回传 <strong>多模型交叉对账台</strong> 冲减净统调峰值。（严守规划前端边界：不替代配电网台区重过载潮流校核与 8760h 机组组合模拟）',
+          '直接调用 <strong>电力技术经济基准参数对比</strong> 已核验同时率与 VPP/储能基准参数、<strong>中长期电力电量需求情景预测</strong> 分省统调峰值及 <strong>8760h 负荷持续曲线</strong> 尖峰 50 小时特征，测算结果一键回传 <strong>多模型组合预测与规划目标比对</strong> 冲减净统调峰值。（严守规划前端边界：不替代配电网台区重过载潮流校核与 8760h 机组组合模拟）',
           linkChip('#tools/params', '上游：40项权威核验参数库') +
           linkChip('#tools/load-balance', '上游：8760h尖峰50h持续曲线') +
           linkChip('#tools/midlong-forecast', '上游：双口径统调负荷预测') +
           linkChip('#tools/security', '联动：迎峰保供有效容量校核') +
-          linkChip('#tools/model-ensemble', '下游：多模型对账总控台'),
+          linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
           '<button type="button" class="s2-btn is-ghost" id="b7-fd-sync">套用参数库推荐核验值</button>' +
-          '<button type="button" class="s2-btn" id="b7-fd-push">送入多模型对账冲减峰值 →</button>',
+          '<button type="button" class="s2-btn" id="b7-fd-push">送入多模型组合预测冲减峰值 →</button>',
           state.notice
         ) +
         '<div class="s2-toolbar">' +
@@ -1358,7 +1358,7 @@
       bindById(wrap, 'b7-fd-hrs', 'change', e => { state.peakCallHoursYr = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-fd-sync', 'click', () => {
         state.evHomeManagedPct = 60; state.evFastV2gPct = 35; state.aidcBatchShiftPct = 25; state.commHvacDrPct = 30; state.indFlexPct = 40; state.peakCallHoursYr = 40;
-        state.notice = '已套用【参数对比台】IEA/NREL/中电联核验同时率与广东/华东日前邀约响应补偿基准（' + fmt(verified.vppSubsidyKwh, 1) + ' 元/kWh，年调用 40h）。';
+        state.notice = '已套用【电力技术经济基准参数对比】IEA/NREL/中电联核验同时率与广东/华东日前邀约响应补偿基准（' + fmt(verified.vppSubsidyKwh, 1) + ' 元/kWh，年调用 40h）。';
         redraw();
       });
       bindById(wrap, 'b7-fd-push', 'click', () => { location.hash = '#tools/model-ensemble'; });
@@ -1504,7 +1504,7 @@
           '<text x="' + h.cx + '" y="' + (yAt(cum) - 7).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1E1B">' + fmt(cum, 3) + ' 元/度</text>' +
           '<text x="' + h.cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2A2824">' + esc(h.label) + '</text>';
       }).join('');
-      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="双省电碳算综合用能成本构成对比">' + grid + bars + '</svg>';
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="双省绿电与碳排放综合用能成本构成对比">' + grid + bars + '</svg>';
     }
 
     function buildMatchSvg(east, west) {
@@ -1551,8 +1551,8 @@
           linkChip('#atlas', '数据：31省供需与跨省通道地图') +
           linkChip('#hotspot/aidc-power-2026', '热点：算力建设与算电协同') +
           linkChip('#knowledge/mechanisms', '知识：136号文与绿电直连机制') +
-          linkChip('#tools/aidc-forecast', '联动：中美日欧算力预测'),
-          '<button type="button" class="s2-btn is-ghost" id="b7-gp-csv">导出双省电碳算比选 CSV</button>',
+          linkChip('#tools/aidc-forecast', '联动：数据中心与算力用电需求推演'),
+          '<button type="button" class="s2-btn is-ghost" id="b7-gp-csv">导出双省绿电与碳排放因子比选 CSV</button>',
           state.notice
         ) +
         '<div class="s2-toolbar">' +
@@ -1602,7 +1602,7 @@
             buildMatchSvg(east, west) +
           '</div>' +
         '</div>' +
-        '<div class="s2-card"><h3>“东数西算 / 东产西移”双省电—碳—算协同定量比选台账（载体：' + esc(proj.name) + '）</h3>' +
+        '<div class="s2-card"><h3>“东数西算 / 东产西移”双省绿电消纳与用电碳排放成本定量比选台账（载体：' + esc(proj.name) + '）</h3>' +
           '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>对标维度</th><th>' + esc(pEast.name) + '（主选省）</th><th>' + esc(pWest.name) + '（对标省）</th><th>两地差值与产业协同规划启示</th></tr></thead><tbody>' +
             '<tr><td style="text-align:left">2025 全社会用电 / 发电自给率</td><td>' + fmt(pEast.demand2025, 0) + ' 亿度 / ' + fmt(pEast.selfSuff, 1) + '%</td><td>' + fmt(pWest.demand2025, 0) + ' 亿度 / ' + fmt(pWest.selfSuff, 1) + '%</td><td style="text-align:left">' + esc(pEast.role) + ' vs ' + esc(pWest.role) + '</td></tr>' +
             '<tr><td style="text-align:left">本地清洁发电占比 / 含跨省通道综合清洁率</td><td>' + fmt(pEast.cleanPct, 1) + '% / <strong>' + fmt(east.blendedCleanPct, 1) + '%</strong></td><td>' + fmt(pWest.cleanPct, 1) + '% / <strong>' + fmt(west.blendedCleanPct, 1) + '%</strong></td><td style="text-align:left">' + (east.incoming.length ? pEast.name + '计入 ' + east.incoming.map(c => c.label).join('、') + ' 清洁来电' : '以省内电源及区域联络线平衡为主') + '</td></tr>' +
@@ -1763,7 +1763,7 @@
       const h30 = horizons[2];
       let diagText = '';
       if (h30.mA > h30.mB * 1.03) {
-        diagText = '自上而下产电耦合高于双口径去重模型 ' + fmt(h30.mA - h30.mB, 0) + ' 亿度：主因宏观 GDP 弹性外推隐含了传统高载能同步扩张，建议在【双向耦合台】适度下调高载能增速差。';
+        diagText = '自上而下产电耦合高于双口径去重模型 ' + fmt(h30.mA - h30.mB, 0) + ' 亿度：主因宏观 GDP 弹性外推隐含了传统高载能同步扩张，建议在【投入产出与电力经济耦合预测】中适度下调高载能行业增速差。';
       } else if (h30.mC > h30.mA * 1.03) {
         diagText = '自下而上 LEAP 能流模型高于宏观产电耦合 ' + fmt(h30.mC - h30.mA, 0) + ' 亿度：反映交通电动化、热泵替代与算力/绿氢加速突破了历史传统单耗弹性，建议上调单耗正漂移。';
       } else {
@@ -1851,7 +1851,7 @@
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
-          '全站多模型集成对账总控台（内存态已捕获 ' + activeRuns + ' 个工具实时输出）',
+          '多模型组合预测与规划目标比对（内存态已捕获 ' + activeRuns + ' 个工具实时输出）',
           '将 <strong>① 自上而下电力—经济双向耦合</strong>、<strong>② 双口径传统内生 + 四大新动能扣基期去重</strong>、<strong>③ 自下而上 LEAP 终端多部门电气化能流树</strong> 与 <strong>④ 国家/省级五年规划锚点及需求侧柔性削峰</strong> 置于同一坐标系交叉校验，彻底打通站内现有工具链。',
           linkChip('#tools/econ-coupling', '模型A：电力—经济双向耦合') +
           linkChip('#tools/midlong-forecast', '模型B：双口径新动能去重预测') +
@@ -1870,12 +1870,12 @@
           '<button type="button" class="s2-btn is-ghost" id="b7-me-csv">导出多模型对账总表 CSV</button>' +
         '</div>' +
         '<div class="s2-kpis">' +
-          '<div class="s2-kpi"><span>2030 多模型集成全社会用电</span><strong style="color:#0D6E5E">' + fmt(h30.ens, 0) + '<small>亿kWh</small></strong><em>“十五五”集成 CAGR ' + signed(ensCagr30, 2) + '%/年</em></div>' +
+          '<div class="s2-kpi"><span>2030 多模型集成全社会用电</span><strong style="color:#0D6E5E">' + fmt(h30.ens, 0) + '<small>亿kWh</small></strong><em>“十五五”组合预测年均增速 ' + signed(ensCagr30, 2) + '%/年</em></div>' +
           '<div class="s2-kpi"><span>2030 三大模型预测极差带</span><strong>' + fmt(h30.lo, 0) + '—' + fmt(h30.hi, 0) + '</strong><em>相对离散度 ' + fmt(h30.spreadPct, 2) + '%' + (h30.planAnchor ? ' · 规划锚点 ' + fmt(h30.planAnchor, 0) : '') + '</em></div>' +
           '<div class="s2-kpi"><span>2035 多模型集成全社会用电</span><strong>' + fmt(h35.ens, 0) + '<small>亿kWh</small></strong><em>区间 [' + fmt(h35.lo, 0) + ', ' + fmt(h35.hi, 0) + '] 亿kWh</em></div>' +
           '<div class="s2-kpi"><span>2030 全社会 → 公网统调峰值</span><strong>' + fmt(h30.wholePeakWanKw, 0) + ' → ' + fmt(h30.rawDispatchPeakWanKw, 0) + '</strong><em>万千瓦（扣除表后自备与分布式午后贡献）</em></div>' +
           '<div class="s2-kpi"><span>2030 扣柔性响应后净统调峰值</span><strong style="color:#0D6E5E">' + fmt(h30.netDispatchPeakWanKw, 0) + '<small>万千瓦</small></strong><em>需求侧可靠削峰冲减 -' + fmt(h30.flexShaveWanKw, 0) + ' 万千瓦</em></div>' +
-          '<div class="s2-kpi"><span>上游模型实时接入状态</span><strong>' + activeRuns + ' / 5<small>已激活</small></strong><em>未单独打开的工作台自动采用实测标定基线</em></div>' +
+          '<div class="s2-kpi"><span>上游模型实时接入状态</span><strong>' + activeRuns + ' / 5<small>已激活</small></strong><em>未单独运行的子模型自动采用实测标定基线</em></div>' +
         '</div>' +
         '<div class="s2-sliders">' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>模型 A 权重：自上而下电力—经济双向耦合</span><output>' + fmt(syn.wA * 100, 0) + '%</output></div>' +

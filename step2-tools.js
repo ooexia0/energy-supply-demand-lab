@@ -433,21 +433,21 @@
             '<div class="s2-kpi"><span>常温同日历还原内生增速</span><strong>' + signed(last.normalizedYoY, 2) + '<small>%</small></strong><em>还原电量 ' + fmt(last.normalizedVol, 1) + ' 亿千瓦时</em></div>' +
             '<div class="s2-kpi"><span>当月气温与日历合计扰动</span><strong>' + signed(last.weatherEffect + last.calendarEffect, 2) + '<small>百分点</small></strong><em>气象 ' + signed(last.weatherEffect, 2) + ' / 日历 ' + signed(last.calendarEffect, 2) + '</em></div>' +
             '<div class="s2-kpi"><span>降温 / 采暖度日敏感度</span><strong>+' + fmt(m.bCdd * 10, 2) + ' / +' + fmt(m.bHdd * 10, 2) + '<small>%/10度日</small></strong><em>样本 n=' + m.n + '，残差解释 R²=' + fmt(m.r2 * 100, 1) + '%</em></div>' +
-            '<div class="s2-kpi"><span>过去 ' + res.backtest.length + ' 个月滚动回测 WAPE</span><strong>' + fmt(res.wape.full, 2) + '<small>%</small></strong><em>较朴素趋势外推（' + fmt(res.wape.trend, 2) + '%）误差改善 ' + signed(res.wape.full - res.wape.trend, 2) + ' pct</em></div>' +
+            '<div class="s2-kpi"><span>过去 ' + res.backtest.length + ' 个月滚动回测 WAPE</span><strong>' + fmt(res.wape.full, 2) + '<small>%</small></strong><em>较朴素趋势外推（' + fmt(res.wape.trend, 2) + '%）误差改善 ' + signed(res.wape.full - res.wape.trend, 2) + ' 个百分点</em></div>' +
           '</div>' +
           '<div class="s2-grid2">' +
-            '<div class="s2-card"><h3>原始同比增速 vs 常温同日历内生增速（近 36 期）</h3><p class="s2-sub">实线剥离了当月较上年同月的度日数差（Δ' + state.cddMode.toUpperCase() + '、ΔHDD18）及春节停工复工窗口跨月错位效应，反映宏观与产业真实内生用电景气。</p>' + renderDualLineSvg(res.rows) + '</div>' +
+            '<div class="s2-card"><h3>原始同比增速 vs 常温同日历内生增速（近 36 期）</h3><p class="s2-sub">实线剥离了当月较上年同月的制冷与采暖度日数差值及春节停工复工窗口跨月错位效应，反映宏观与产业真实内生用电景气。</p>' + renderDualLineSvg(res.rows) + '</div>' +
             '<div class="s2-card"><h3>气象度日波动与春节/工作日历错期拉动分解（近 18 期）</h3><p class="s2-sub">正值表示今年同月更热（或更冷）及有效工作日更多从而推高表观同比；负值表示凉夏暖冬或春节落在本月造成表观增速压降。</p>' + renderFactorBarsSvg(res.rows) + '</div>' +
           '</div>' +
           '<div class="s2-grid2">' +
             '<div class="s2-card"><h3>过去 ' + res.backtest.length + ' 个月严格样本外滚动回测检验（' + esc(res.backtest[0]?.ym || '') + ' 至 ' + esc(res.backtest.at(-1)?.ym || '') + '）</h3>' +
-              '<p class="s2-sub">每一回测月 t 仅使用 t−1 月及以前已公布的历史样本重新拟合弹性系数，严禁未来信息泄露。</p>' +
+              '<p class="s2-sub">每一回测月仅使用上月及以前已公布的历史样本重新拟合敏感系数，严禁未来信息泄露。</p>' +
               '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>回测对比模型</th><th>加权绝对百分比误差（WAPE）</th><th>相对基准改善幅度</th></tr></thead><tbody>' +
                 '<tr><td>① 朴素近6月趋势外推（无日历与气象修正）</td><td>' + fmt(res.wape.trend, 2) + '%</td><td>基准</td></tr>' +
                 '<tr><td>② 趋势 + 春节停工窗口与有效工作日历修正</td><td>' + fmt(res.wape.cal, 2) + '%</td><td>' + signed(res.wape.cal - res.wape.trend, 2) + ' 个百分点</td></tr>' +
                 '<tr class="is-total"><td>③ 趋势 + 春节日历 + 实测 CDD/HDD 度日数联合修正</td><td>' + fmt(res.wape.full, 2) + '%</td><td>' + signed(res.wape.full - res.wape.trend, 2) + ' 个百分点</td></tr>' +
               '</tbody></table></div>' +
-              '<p class="s2-sub" style="margin-top:0.65rem">当前省区标定方程：<code>ΔYoY_resid = ' + signed(m.b0, 2) + ' + ' + fmt(m.bCdd, 4) + '·Δ' + state.cddMode.toUpperCase() + ' + ' + fmt(m.bHdd, 4) + '·ΔHDD18 ' + signed(m.bCny, 3) + '·ΔCNY + ' + fmt(m.bWd, 3) + '·ΔWorkdays</code></p>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:0.45rem;margin-top:0.65rem;padding:0.55rem;background:#FAF9F5;border:1px solid #E5DFD3;border-radius:7px;font-size:0.77rem">' + '<div><span style="color:#6E685F;display:block">回归基准常数项</span><strong>' + signed(m.b0, 2) + ' 百分点</strong></div>' + '<div><span style="color:#6E685F;display:block">制冷度日弹性系数</span><strong>' + fmt(m.bCdd * 10, 3) + ' %/10度日</strong></div>' + '<div><span style="color:#6E685F;display:block">采暖度日弹性系数</span><strong>' + fmt(m.bHdd * 10, 3) + ' %/10度日</strong></div>' + '<div><span style="color:#6E685F;display:block">春节错期回归系数</span><strong>' + signed(m.bCny, 3) + '</strong></div>' + '<div><span style="color:#6E685F;display:block">有效工作日系数</span><strong>' + signed(m.bWd, 3) + ' %/日</strong></div>' + '</div>' +
             '</div>' +
             '<div class="s2-card"><h3>最近 12 期月度电量气象还原与日历修正明细表</h3>' +
               '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>月份</th><th>实绩(亿kWh)</th><th>原始同比</th><th>气象效应</th><th>日历/春节</th><th>还原内生同比</th></tr></thead><tbody>' +
@@ -697,10 +697,10 @@
           '</div>' +
           '<div class="s2-kpis">' +
             '<div class="s2-kpi"><span>全社会用电总增量（' + esc(labelName) + '）</span><strong>' + signed(lmdi.dTotal, 1) + '<small>亿kWh</small></strong><em>增速 ' + signed(lmdi.elecGrowthPct, 1) + '%，电力弹性系数 ' + fmt(lmdi.elasticity, 2) + '</em></div>' +
-            '<div class="s2-kpi"><span>① 经济增长规模效应（ΔE_act）</span><strong>' + signed(lmdi.sumAct, 1) + '<small>亿kWh</small></strong><em>不变价GDP增长 ' + signed(lmdi.gdpGrowthPct, 1) + '%</em></div>' +
-            '<div class="s2-kpi"><span>② 产业结构调整效应（ΔE_str）</span><strong>' + signed(lmdi.sumStr, 1) + '<small>亿kWh</small></strong><em>' + (lmdi.sumStr >= 0 ? '高载能/制造业比重上升正拉动' : '第三产业及轻结构转型节电') + '</em></div>' +
-            '<div class="s2-kpi"><span>③ 部门单耗强度效应（ΔE_int）</span><strong>' + signed(lmdi.sumInt, 1) + '<small>亿kWh</small></strong><em>' + (lmdi.sumInt >= 0 ? '新兴电气化深化推升单位产值电耗' : '技术节能与产能升级降低单耗') + '</em></div>' +
-            '<div class="s2-kpi"><span>④ 城乡居民生活贡献（ΔE_res）</span><strong>' + signed(lmdi.dRes, 1) + '<small>亿kWh</small></strong><em>占全社会总增量的 ' + fmt(lmdi.dTotal !== 0 ? lmdi.dRes / lmdi.dTotal * 100 : 0, 1) + '%</em></div>' +
+            '<div class="s2-kpi"><span>① 经济增长规模效应</span><strong>' + signed(lmdi.sumAct, 1) + '<small>亿kWh</small></strong><em>不变价GDP增长 ' + signed(lmdi.gdpGrowthPct, 1) + '%</em></div>' +
+            '<div class="s2-kpi"><span>② 产业结构调整效应</span><strong>' + signed(lmdi.sumStr, 1) + '<small>亿kWh</small></strong><em>' + (lmdi.sumStr >= 0 ? '高载能/制造业比重上升正拉动' : '第三产业及轻结构转型节电') + '</em></div>' +
+            '<div class="s2-kpi"><span>③ 部门单耗强度效应</span><strong>' + signed(lmdi.sumInt, 1) + '<small>亿kWh</small></strong><em>' + (lmdi.sumInt >= 0 ? '新兴电气化深化推升单位产值电耗' : '技术节能与产能升级降低单耗') + '</em></div>' +
+            '<div class="s2-kpi"><span>④ 城乡居民生活贡献</span><strong>' + signed(lmdi.dRes, 1) + '<small>亿kWh</small></strong><em>占全社会总增量的 ' + fmt(lmdi.dTotal !== 0 ? lmdi.dRes / lmdi.dTotal * 100 : 0, 1) + '%</em></div>' +
           '</div>' +
           '<div class="s2-grid2">' +
             '<div class="s2-card"><h3>标准加法 LMDI（Ang 2005）增量瀑布分解图</h3><p class="s2-sub">生产性用电按三次产业及二产内部（四大高载能、高技术装备、其他工建）五部门对数平均权重精确分解为规模、结构、单耗三项，与居民用电增量严格闭合。</p>' + renderWaterfallSvg(lmdi, state.customLmdi ? '基期' : yr0, state.customLmdi ? '报告期' : yrT) + '</div>' +
@@ -714,7 +714,7 @@
             '</div>' +
           '</div>' +
           '<div class="s2-card"><h3>全国、南方五省区与苏浙鲁川十地横向对标（' + yr0 + '→' + yrT + ' 各效应拉动全社会用电增长百分点）</h3>' +
-            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>地区</th><th>分组</th><th>全社会用电增速</th><th>电力消费弹性</th><th>规模效应拉动(pct)</th><th>结构效应拉动(pct)</th><th>单耗效应拉动(pct)</th><th>居民拉动(pct)</th></tr></thead><tbody>' +
+            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>地区</th><th>分组</th><th>全社会用电增速</th><th>电力消费弹性</th><th>规模效应拉动（百分点）</th><th>结构效应拉动（百分点）</th><th>单耗效应拉动（百分点）</th><th>居民拉动（百分点）</th></tr></thead><tbody>' +
               crossRows.map(c =>
                 '<tr' + (c.name === reg.name ? ' style="background:#eef7f4;font-weight:600"' : '') + '><td>' + esc(c.name) + '</td><td>' + esc(c.group) + '</td><td>' + signed(c.totPct, 1) + '%</td><td>' + fmt(c.elast, 2) + '</td><td>' + signed(c.actShare, 2) + '</td><td>' + signed(c.strShare, 2) + '</td><td>' + signed(c.intShare, 2) + '</td><td>' + signed(c.resShare, 2) + '</td></tr>'
               ).join('') +
@@ -740,8 +740,8 @@
         );
         contentHtml =
           '<div class="s2-card"><h3>重点行业“实物产量 / 不变价增加值 — 行业用电量”交叉印证与产电背离扫描</h3>' +
-            '<p class="s2-sub">自动计算行业用电增速与实物产量（或分行业可比价增加值）增速之差（<code>Δ = 用电增速 − 产出增速</code>）：差值超过 ±2.5 个百分点标记为显著产电背离，辅助识别产能利用率变动、短流程替代或新兴算力基荷刚性。</p>' +
-            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>地区</th><th>重点工业品 / 细分行业</th><th>实物产量或增加值同比</th><th>对应行业用电同比</th><th>产电增速差(pct)</th><th>状态诊断与机理说明</th></tr></thead><tbody>' +
+            '<p class="s2-sub">自动计算行业用电同比增速与实物产量（或分行业不变价增加值）同比增速之差（行业用电增速减去产出增速）：差值超过 ±2.5 个百分点标记为显著产电背离，辅助识别产能利用率变动、短流程替代或新兴算力基荷刚性。</p>' +
+            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>地区</th><th>重点工业品 / 细分行业</th><th>实物产量或增加值同比</th><th>对应行业用电同比</th><th>产电增速差（百分点）</th><th>状态诊断与机理说明</th></tr></thead><tbody>' +
               allOutputs.map(row => {
                 const absGap = Math.abs(row.gap);
                 const badge = absGap >= 3.0 ? '<span class="s2-tag is-warn">' + (row.gap > 0 ? '电快于产' : '产快于电') + '</span> ' : '<span class="s2-tag">产电咬合</span> ';
@@ -1387,7 +1387,7 @@
           '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>参数名称与编码</th><th>类别 / 地区</th><th>推荐基准值</th><th>合理区间</th><th>单位</th><th>边界条件与权威出处核对</th></tr></thead><tbody>' +
             filtered.map(it =>
               '<tr>' +
-                '<td><strong>' + esc(it.name) + '</strong><br><small style="color:#5c746e"><code>' + esc(it.paramId) + '</code> → <code>' + esc(it.entityId) + '</code></small>' +
+                '<td><strong>' + esc(it.name) + '</strong>' +
                   (it.paramId.startsWith('PARAM-') ? ' <button type="button" class="kg-chip" style="padding:0.1rem 0.45rem;font-size:0.73rem" data-kg-param="' + esc(it.paramId) + '">图谱溯源</button>' : '') + '</td>' +
                 '<td><span class="s2-tag">' + esc(it.category) + '</span><br><small>' + esc(it.region) + '</small></td>' +
                 '<td><strong>' + esc(it.recommendedBase) + '</strong></td>' +

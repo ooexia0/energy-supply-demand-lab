@@ -146,7 +146,8 @@ class MiniElement {
   get innerHTML() {
     let sub = '';
     for (const c of this.children) {
-      if (c._innerHTML) sub += c._innerHTML;
+      const ch = c.innerHTML;
+      if (ch) sub += ch;
     }
     return this._innerHTML + sub;
   }
@@ -198,11 +199,16 @@ class MiniElement {
     if (!sel) return null;
     if (sel.startsWith('#')) {
       const targetId = sel.slice(1).replace(/\\/g, '');
-      for (const c of this.children) {
-        if (c.id === targetId) return c;
-        const deep = c.querySelector(sel);
-        if (deep) return deep;
-      }
+      const findId = node => {
+        for (const c of node.children) {
+          if (c.id === targetId) return c;
+          const d = findId(c);
+          if (d) return d;
+        }
+        return null;
+      };
+      const found = findId(this);
+      if (found) return found;
     }
     // Always return a connected MiniElement proxy so downstream module renders succeed cleanly
     const proxy = new MiniElement('div');
@@ -433,7 +439,7 @@ async function flushAsync() {
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
     '#short-term', '#short-term/ST-EC-08', '#short-term/ST-NW-09', '#short-term/ST-INTL-10', '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
     '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs', '#briefs/WEEKLY-2026-W50', '#briefs/BRIEF-ECON-2026-10', '#briefs/SPECIAL-AIDC-2028-2040', '#briefs/SPECIAL-EV-V2G-2028-2040', '#briefs/SPECIAL-H2-ELEC-2028-2040', '#briefs/SPECIAL-15FYP-2026-2030',
-    '#tools', '#tools/pe-gap-elasticity', '#tools/pe-shift-index', '#tools/pe-chain-did', '#tools/pe-midas-reconcile', '#tools/econ-coupling', '#tools/leap-forecast', '#tools/flex-demand', '#tools/green-power-carbon', '#tools/model-ensemble', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/midlong-forecast', '#tools/aidc-forecast', '#tools/load-balance', '#tools/params',
+    '#tools', '#tools/pe-gap-elasticity', '#tools/pe-elasticity', '#tools/pe-shift-index', '#tools/pe-prosperity', '#tools/pe-anomaly', '#tools/pe-chain-did', '#tools/pe-dea', '#tools/pe-did', '#tools/pe-midas-reconcile', '#tools/pe-ramp', '#tools/pe-reconcile', '#tools/econ-coupling', '#tools/leap-forecast', '#tools/flex-demand', '#tools/green-power-carbon', '#tools/model-ensemble', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/midlong-forecast', '#tools/aidc-forecast', '#tools/load-balance', '#tools/params',
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];
 

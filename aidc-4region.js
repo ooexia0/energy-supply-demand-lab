@@ -451,7 +451,7 @@
 
       const topControlsHtml =
         '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【跨国口径对齐与物理约束建模原则】</strong>（统一剥离基站与加密货币耗电，点击展开详情）</summary><div>' +
-          '① 四国基期均已<strong>统一剥离移动通信基站耗电与独立加密货币挖矿耗电</strong>，对齐至“通用云与企业级 IDC + AI 智算中心”可比口径（中国 2025 实绩 <code>170 TWh = 1,700 亿kWh</code> 与全站中长期工作台 100% 严丝合缝；美国锚定 DOE/LBNL <code>176 TWh</code>；日本锚定 OCCTO 法定新增登记还原全口径；欧洲支持泛欧与欧盟 EU-27 切换）；' +
+          '① 四国基期均已<strong>统一剥离移动通信基站耗电与独立加密货币挖矿耗电</strong>，对齐至“通用云与企业级 IDC + AI 智算中心”可比口径（中国 2025 实绩 <code>170 TWh = 1,700 亿kWh</code> 与中长期电力电量需求情景预测模型 100% 衔接一致；美国锚定 DOE/LBNL <code>176 TWh</code>；日本锚定 OCCTO 法定新增登记还原全口径；欧洲支持泛欧与欧盟 EU-27 切换）；' +
           '② 物理链路按<strong>“传统云 / AI训练（88.5%负荷率）/ AI推理（73.0%负荷率）IT功率 × 液冷驱动动态 PUE × 电网并网排队兑现率”</strong>逐年推演至 <strong>2028 · 2030 · 2035 · 2040</strong> 四个水平年，并同步比对 19 套国内外政府、电网与智库预测（原报告未单列年份一律如实标“未单列”）。' +
         '</div></details>' +
         '<div class="s2-subtabs" role="group" aria-label="选择经济体视角">' +
@@ -473,7 +473,7 @@
             '<option value="eu27"' + (state.euBoundary === 'eu27' ? ' selected' : '') + '>严格欧盟 27 国口径（EU-27，对齐欧盟 JRC135926 立法口径）</option>' +
           '</select></label>' +
           '<button type="button" class="s2-btn" data-export-aidc>导出 2028/2030/2035/2040 预测与机构对标 CSV</button>' +
-          '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn is-ghost" style="text-decoration:none">白底 A4 专报 ↗</a><a href="#tools/leap-forecast" class="s2-btn" style="text-decoration:none">同步至 LEAP 终端能流台 ↗</a>' +
+          '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn is-ghost" style="text-decoration:none">白底 A4 专报 ↗</a><a href="#tools/leap-forecast" class="s2-btn" style="text-decoration:none">同步至终端部门能源需求预测（LEAP） ↗</a>' +
         '</div>';
 
       if (window.LabToolBus && trajs.CN) {
