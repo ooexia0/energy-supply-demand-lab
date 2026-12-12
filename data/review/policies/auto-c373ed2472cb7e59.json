@@ -1,0 +1,197 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-c373ed2472cb7e59",
+ "title": "印发《关于加快建立统一规范的碳排放统计核算体系实施方案》的通知(发改环资〔2022〕622号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202208/t20220819_1333231.html",
+ "category": "transition",
+ "status": "published",
+ "generatedAt": "2026-12-12T17:59:53+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 3,
+  "configuredMaxRounds": 4,
+  "earlyStopped": true,
+  "selectedRound": 3,
+  "initialScore45": 25.46,
+  "finalScore45": 24.8,
+  "scoreGain45": -0.66,
+  "reasoningTokens": 14906,
+  "completionTokens": 19232,
+  "totalTokens": 39571,
+  "totalLatencySec": 176.1,
+  "pricingWindow": "off_peak",
+  "charCount": 986,
+  "uniqueDomainTerms": 3,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3238,
+    "completionTokens": 4386,
+    "totalTokens": 9964,
+    "latencySec": 44.55,
+    "deterministicScore45": 25.46,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.28,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.43,
+    "uniqueDomainTerms": 3,
+    "totalChars": 895,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 6162,
+    "completionTokens": 7761,
+    "totalTokens": 15016,
+    "latencySec": 68.94,
+    "deterministicScore45": 24.82,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.2,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.32,
+    "uniqueDomainTerms": 3,
+    "totalChars": 1004,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“作为碳达峰碳中和‘1+N’政策体系中基础性数据制度安排”用词偏文件说明腔，未直接提炼“部门分割、方法不统一、区域不可比”这一行业共识性机制矛盾，站位高度不足",
+      "supplyDemandImpact首句从“统一核算体系将提升电力行业碳排放数据的准确性与可比性”落笔，提炼层级较低，没有站在煤电转型与新能源消纳经济性评估、电力市场与碳市场协同定价的高度给出判断",
+      "micro段落直接以“全国及省级地区碳排放总量核算由国家统计局统一制定方法”切入，缺少首句立论和层次分明的“核算方法—监督管理”脉络",
+      "impact字段直接使用“电碳耦合模型”“电源规划模型”等偏技术工具化表述，与专报平实语态不符"
+     ],
+     "upgradesApplied": [
+      "macro以“国家发展改革委、国家统计局、生态环境部联合印发本方案”开篇，直接点明制度转变和部门权责边界，突出统一核算对碳市场、绿色金融、考核履约的数据支撑定位",
+      "supplyDemandImpact改为“碳排放统计核算体系统一，是煤电转型与新能源消纳经济性评估、电力市场与碳市场协同定价的基础条件”立论，再展开碳成本与经济性影响",
+      "micro按“统一方法、分级审核”总体判断，分“地区总量核算—行业企业核算—产品核算—排放因子库”和“审核备案—数据管理”两个层次梳理，脉络更清晰",
+      "impact删除模型化表述，改用“电源规划与市场电价测算”等国内行业通用语态，保留参数更新、情景设置、指标校核的可操作指令"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5506,
+    "completionTokens": 7085,
+    "totalTokens": 14591,
+    "latencySec": 62.61,
+    "deterministicScore45": 24.8,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.22,
+    "disciplineScore10": 7.95,
+    "structureScore8": 0.83,
+    "uniqueDomainTerms": 3,
+    "totalChars": 986,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上一轮analysis.micro句式偏长，部分内容超出220字规范，且缺少分号切分，读感不够沉稳；",
+      "“2023年初建成”与原文“到2023年”表述不一致，易产生时间误读；",
+      "supplyDemandImpact定性表述偏多，未明确给出参数更新、情景设置和校核指标，可操作性不足；",
+      "个别表述如“基础条件”“协同定价”略显空泛，未完全对接电力供需研究的参数测算习惯"
+     ],
+     "upgradesApplied": [
+      "micro按行业专报习惯拆分为短句，并补入“数据可得、方法可行、结果可比”原则，行文更流畅；",
+      "将“2023年初建成”纠正为“2023年初步建成”，与原文目标表述严格一致；",
+      "supplyDemandImpact明确“统一核算口径”情景、排放因子参数更新和碳价对煤电利用小时数及现货出清电价影响的校核，增强可操作性；",
+      "总判断和宏观定位改用“部门方法不衔接、地区口径不可比、数据披露不充分”等规范表述，使制度定位与专报语态更贴合"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 3112,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "国家统计局、生态环境部、市场监管总局、行业主管部门及碳达峰碳中和工作领导小组及其办公室",
+   "省级及以下地方人民政府统计、生态环境、发展改革等部门",
+   "电力、钢铁、有色、建材、石化、化工、建筑等重点行业企业",
+   "碳排放权交易、绿色金融、绿色采购、固定资产投资等领域相关机构",
+   "重点产品碳核算机构及第三方核查机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "统一规范的碳排放统计核算体系",
+    "note": "首次以专项方案明确2023年初步建成、2025年进一步完善，由国家统计局统一制定全国及省级地区核算方法，结束部门方法分散、地区口径不一的局面",
+    "locator": "第二部分主要目标、第三部分第（三）条"
+   },
+   {
+    "term": "国家温室气体排放因子数据库",
+    "note": "首次明确由生态环境部、国家统计局牵头建立并常态化更新，统筹推进排放因子测算，改变以往排放因子分散发布状态，为电力等重点行业核算提供统一基础数据",
+    "locator": "第四部分第（八）条"
+   },
+   {
+    "term": "碳排放相关核算方法分级审核备案机制",
+    "note": "首次明确全国及省级地区、重点行业和产品碳排放核算方法以及国家温室气体清单编制方案须报碳达峰碳中和工作领导小组审核，碳排放权交易、绿色金融、绿色采购、固定资产投资等领域核算方法须报领导小组办公室备案",
+    "locator": "第五部分第（十二）（十三）条"
+   }
+  ],
+  "macro": "碳排放统计核算长期存在部门方法不衔接、地区口径不可比、数据披露不充分等问题。本方案以统一规范体系加以系统解决，明确国家统计局统一制定全国及省级地区碳排放统计核算方法，生态环境部、市场监管总局会同行业主管部门制修订电力等重点行业核算标准，关键核算成果须报碳达峰碳中和工作领导小组审核。该制度安排为全国碳市场配额分配、绿色电力环境价值认定、地区达峰考核提供可比、可核的数据基础。",
+  "micro": "碳排放统计核算实行统一方法、分级审核。全国及省级地区年度总量核算由国家统计局统一制定方法并组织，省级以下地区参照制定。电力等重点行业企业核算标准由生态环境部、市场监管总局会同行业主管部门制修订，企业按所属主要行业核算并纳入报告核查。重点产品核算优先聚焦电力、钢铁、电解铝等，成熟方法形成国家标准。全国及省级地区核算方法、重点行业和产品核算方法、国家温室气体清单编制方案须报碳达峰碳中和工作领导小组审核；碳排放权交易、绿色金融、绿色采购、固定资产投资等领域核算方法须报领导小组办公室备案；省级以下地区碳排放数据由所在省级领导小组管理。",
+  "supplyDemandImpact": "核算体系统一后，电网排放因子、煤电碳排放参数和产品碳足迹口径趋于一致，为电源规划中碳约束情景、煤电利用小时数及市场边际成本分析提供可比基准。国家温室气体排放因子数据库常态化更新，电力行业碳排放强度参数应与目标年测算同步校核；电力等重点产品碳核算覆盖，将影响绿电消费环境价值认定与碳市场配额成本传导。建议在电源结构优化和现货市场电价测算中设置“统一核算口径”情景，核验碳约束对煤电排序和新能源消纳边际成本的影响。"
+ },
+ "highlights": [
+  {
+   "text": "国家统计局统一制定全国及省级地区碳排放统计核算方法，组织开展年度碳排放总量核算，明确相关部门和地方的统计责任。",
+   "quote": "由国家统计局统一制定全国及省级地区碳排放统计核算方法，明确有关部门和地方对能源活动、工业生产过程、排放因子、电力输入输出等相关基础数据的统计责任",
+   "locator": "第三部分第（三）条第一句",
+   "quoteFound": true
+  },
+  {
+   "text": "生态环境部、市场监管总局会同行业主管部门组织制修订电力等重点行业碳排放核算方法和国家标准，有序推进重点行业企业碳排放报告与核查机制。",
+   "quote": "由生态环境部、市场监管总局会同行业主管部门组织制修订电力、钢铁、有色、建材、石化、化工、建筑等重点行业碳排放核算方法及相关国家标准",
+   "locator": "第三部分第（四）条第一句",
+   "quoteFound": true
+  },
+  {
+   "text": "生态环境部、国家统计局牵头建立国家温室气体排放因子数据库，常态化、规范化更新，为碳排放核算提供基础数据支撑。",
+   "quote": "由生态环境部、国家统计局牵头建立国家温室气体排放因子数据库，统筹推进排放因子测算，提高精准度，扩大覆盖范围",
+   "locator": "第四部分第（八）条第一句",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电源碳排放测算与市场电价校核中，按国家温室气体排放因子数据库最新值更新火电碳排放因子及电网排放因子；设置“统一核算口径”情景，校核碳价对煤电变动成本、边际机组排序和现货出清电价的影响；将2023年初步建成、2025年进一步完善两个节点作为参数更新情景，跟踪重点产品碳核算标准对绿电消费环境价值认定的影响。",
+ "locator": "第三部分第（三）（四）条、第四部分第（八）条、第五部分第（十二）（十三）条",
+ "keyTerms": [
+  "国家温室气体排放因子数据库"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家统计局",
+  "生态环境部"
+ ],
+ "reviewNote": "原文通知落款日期为2022年4月22日，印发日期为2022年8月19日；文号以发改环资〔2022〕622号为准。各highlight摘录均逐字取自输入文本，未改动标点或删节拼接。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

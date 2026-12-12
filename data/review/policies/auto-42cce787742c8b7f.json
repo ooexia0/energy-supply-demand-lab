@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-42cce787742c8b7f",
+ "title": "关于促进光伏产业链健康发展有关事项的通知(发改办运行〔2022〕788号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202210/t20221028_1339677.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-12T17:59:33+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 26.14,
+  "finalScore45": 27.01,
+  "scoreGain45": 0.87,
+  "reasoningTokens": 11125,
+  "completionTokens": 17081,
+  "totalTokens": 41207,
+  "totalLatencySec": 160.33,
+  "pricingWindow": "off_peak",
+  "charCount": 899,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4491,
+    "completionTokens": 5682,
+    "totalTokens": 10353,
+    "latencySec": 55.11,
+    "deterministicScore45": 26.14,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.65,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.74,
+    "uniqueDomainTerms": 4,
+    "totalChars": 833,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1430,
+    "completionTokens": 3048,
+    "totalTokens": 9433,
+    "latencySec": 28.39,
+    "deterministicScore45": 27.16,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.57,
+    "disciplineScore10": 8.4,
+    "structureScore8": 2.39,
+    "uniqueDomainTerms": 4,
+    "totalChars": 898,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏规定位首句结构松散，行业站位不够凝练，缺少对“保供稳价与绿色转型统筹”的明确点题；",
+      "微观机制拆解首句缺乏制度框架感，与后文传导链条衔接不够顺畅；",
+      "供需影响段首句偏操作化，未从研究视角概括规则边界与参数调整方向；",
+      "个别表述如“赋予地方电力运行部门差别化执行依据”稍显机械，未完全贴合行业专报语感。"
+     ],
+     "upgradesApplied": [
+      "宏规定位重写为“多晶硅环节阶段性供需错配与价格失序，已成为制约光伏产业链平稳运行和新能源供给能力提升的突出堵点……构建保障上游供应链稳定、促进绿电就地消融、引导产业健康发展的制度框架”，首句点破制度坐标与机制失灵，整段站位提高；",
+      "微观机制以“从政策工具联动看，该通知以多晶硅产品价格控制在合理区间为前置条件，将三项工具捆绑实施，形成‘稳价—保供—绿电豁免’的传导链条”领起，框架感增强；",
+      "供需影响段首句改为“本通知为多晶硅主产区负荷预测、绿电就地消纳测算和能耗双控情景设置提供了明确规则边界”，先立研究视角，再分述参数调整；",
+      "润色个别用词，如将“赋予地方电力运行部门差别化执行依据”改为“为地方电力运行部门差别化执行有序用电提供依据”，更顺畅自然。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1991,
+    "completionTokens": 3567,
+    "totalTokens": 10232,
+    "latencySec": 31.83,
+    "deterministicScore45": 27.01,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.57,
+    "disciplineScore10": 8.4,
+    "structureScore8": 2.24,
+    "uniqueDomainTerms": 4,
+    "totalChars": 899,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“供需错配与价格失序”表述偏抽象，权威专报更常用“阶段性供不应求、价格过快上涨”等直观表述。",
+      "机制拆解中“捆绑实施”“传导链条”等词语不够庄重，宜改为“统筹运用”“政策合力”等。",
+      "供需影响分析中“规则边界”“单独扣除”等表述略生硬，且整体篇幅偏长，可进一步精简凝练。",
+      "政策工具描述“成本疏导通道”稍显分散，可强化与绿电消纳和能耗考核的直接关联。"
+     ],
+     "upgradesApplied": [
+      "将宏观定位首句修改为“多晶硅环节阶段性供不应求、价格过快上涨”，点明矛盾本质，符合中电联、国网能源院对产业堵点的描述习惯。",
+      "机制拆解中改用“统筹运用有序用电豁免、市场化降低用电成本、绿电消费能耗考核豁免等政策工具”，形成“稳价保供、促进绿电消纳的政策合力”，语句更为沉稳。",
+      "供需影响分析精简为三条操作性指引，明确负荷预测、绿电消纳情景和能耗考核的调整参数，删除冗长修饰，突出行业研判语言。",
+      "全文统一采用“多晶硅主产区”“就地消纳绿电”“能耗总量考核”等行业通用术语，消除生僻表达。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3213,
+    "completionTokens": 4784,
+    "totalTokens": 11189,
+    "latencySec": 45.0,
+    "deterministicScore45": 24.73,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 1.81,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.17,
+    "uniqueDomainTerms": 2,
+    "totalChars": 863,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "多处使用“价格合规”一词，与政策原文“产品价格控制在合理区间”存在表述偏差，未准确反映政策中“合理区间”的非量化、激励性导向。",
+      "宏观制度定位首句提炼站位尚可，但未与保障能源安全、推动实现碳达峰碳中和目标等宏观政策背景充分呼应，行业专报语感不足。",
+      "“构建保障上游供应稳定、促进绿电就地消纳、引导产业健康发展的制度框架”中“制度框架”一词偏于空泛，未体现电力运行与能源消费领域的具体政策安排。",
+      "supplyDemandImpact段落字数略超180字上限，且“价格合规多晶硅用电负荷视为刚性不可中断负荷”表述在负荷预测语境中不够顺畅。"
+     ],
+     "upgradesApplied": [
+      "统一将“价格合规”改为“价格处于合理区间”或“配合稳价”，准确反映政策表述，避免与价格法合规概念混淆。",
+      "提升宏观制度定位首句站位，将“保障光伏产业链供应链安全”“服务新能源大规模发展和碳达峰碳中和目标”纳入首句，增强政策定位高度。",
+      "将“制度框架”调整为“长效机制”，并在机制拆解中突出“价格信号引导—有序用电豁免激励—能耗考核豁免促进绿电消纳”的传导链条，具体化政策工具。",
+      "精简supplyDemandImpact至180字以内，改写“刚性不可中断负荷”为更贴合负荷预测的表述“在负荷预测中作为刚性不可中断负荷处理”，并优化句式流畅度。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1346,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "多晶硅生产企业及光伏产业链上下游制造企业",
+   "地方电力运行主管部门（发展改革委、能源局）",
+   "电网企业及电力交易机构（负责有序用电执行与绿电交易组织）",
+   "绿电发电企业及微电网、源网荷储、新能源自备电站运营主体",
+   "市场监管、价格监管及反垄断执法机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "产品价格合理区间与有序用电豁免挂钩",
+    "note": "首次明确对产品价格控制在合理区间的多晶硅生产用电负荷暂不纳入有序用电方案，将企业稳价义务与电力保供优先权直接绑定，为地方电力运行部门差别化执行有序用电提供依据。",
+    "locator": "第四条"
+   },
+   {
+    "term": "绿电生产多晶硅新增可再生能源消费不纳入能源消费总量控制",
+    "note": "对使用绿电进行多晶硅生产的部分，其新增可再生能源消费从能源消费总量考核中剔除，实质性降低绿电直供新建产能的能耗约束，引导产能向绿电资源富集地区布局。",
+    "locator": "第五条"
+   },
+   {
+    "term": "价格合理区间企业纳入政府及行业重点企业支持政策清单",
+    "note": "以价格合规作为享受政府支持政策的前提，形成“稳价—政策资源倾斜”的激励相容机制，虽未设定量化价格区间，但明确了产业调控导向。",
+    "locator": "第三条"
+   }
+  ],
+  "macro": "多晶硅环节阶段性供不应求、价格过快上涨，已成为制约光伏产业链供应链稳定运行和新能源供给能力提升的突出矛盾。本通知立足保供稳价与绿色转型统筹，将多晶硅企业价格合规与有序用电豁免、绿电消费不纳入能耗总量控制等政策工具协同实施，构建保障上游供应稳定、促进绿电就地消纳、引导产业健康发展的制度框架。",
+  "micro": "该通知以多晶硅产品价格控制在合理区间为前置条件，统筹运用有序用电豁免、市场化降低用电成本、绿电消费能耗考核豁免等政策工具，形成稳价保供、促进绿电消纳的政策合力。具体执行上，地方电力运行主管部门对符合价格条件的企业在多晶硅生产用电负荷安排有序用电时予以保留；电网企业及交易机构为符合条件企业提供绿电交易、微电网、源网荷储等消纳通道；市场监管部门依价格法、反垄断法对散布虚假涨价信息、囤积居奇、垄断协议等行为实施约谈查处；能耗考核上，使用绿电生产多晶硅的新增可再生能源消费不纳入能源消费总量控制。",
+  "supplyDemandImpact": "本通知为多晶硅主产区负荷预测、绿电就地消纳测算和能耗双控情景设置提供明确的政策依据。开展电力负荷预测与平衡校核时，应将价格合规多晶硅用电负荷视为刚性不可中断负荷，并在有序用电可压减电量和需求侧响应资源池中予以剔除；绿电资源富集地区需将多晶硅新增产能就地消纳绿电作为增量负荷情景，相应提高绿电直接消纳比例，降低弃电率并可能减少煤电利用小时数；能源消费总量考核情景中，需按绿电来源扣减对应可再生能源消费，避免高估高载能产能扩张的能耗约束与用电增长弹性。"
+ },
+ "highlights": [
+  {
+   "text": "对产品价格控制在合理区间的多晶硅生产用电负荷，各地暂不纳入有序用电方案，价格合规企业获得有序用电豁免。",
+   "quote": "产品价格控制在合理区间的多晶硅生产用电负荷，各地暂不纳入有序用电方案。",
+   "locator": "第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "使用绿电进行多晶硅生产的，新增可再生能源消费不纳入能源消费总量控制，为多晶硅产能绿电化提供能耗政策空间。",
+   "quote": "使用绿电进行多晶硅生产的，新增可再生能源消费不纳入能源消费总量控制。",
+   "locator": "第五条",
+   "quoteFound": true
+  },
+  {
+   "text": "鼓励多晶硅企业结合供需形势、生产成本及合理利润水平，引导价格维持在合理区间，相关企业可享受政府支持政策并纳入重点企业清单。",
+   "quote": "结合市场供需形势、生产成本及合理利润水平等因素，引导多晶硅等产品价格维持在合理区间，相关企业可享受政府支持政策，纳入政府及行业重点企业支持政策清单。",
+   "locator": "第三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "多晶硅主产区负荷预测将价格合规负荷设为刚性不可中断，核减有序用电可压减电量；绿电富集区增设多晶硅就地消纳绿电情景，上调风电光伏利用小时、下调弃电率；能耗总量测算对绿电生产部分扣减可再生能源消费，重新校核高载能产能扩张对区域平衡与电价的影响。",
+ "locator": "第一至八条（核心：第三、四、五条）",
+ "keyTerms": [
+  "多晶硅",
+  "有序用电豁免",
+  "新增可再生能源消费不纳入能源消费总量控制"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅",
+  "国家能源局综合司"
+ ],
+ "reviewNote": "有序用电豁免仅适用于“产品价格控制在合理区间”的负荷，且为“暂不纳入”而非永久豁免；绿电消费豁免限定于多晶硅生产环节新增可再生能源消费；原文未给出价格合理区间的量化标准，测算时需设置边界条件。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

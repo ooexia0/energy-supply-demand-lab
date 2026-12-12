@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-cb559468a8447916",
+ "title": "关于开展水电气暖领域涉企违规收费自查自纠工作的通知(发改价格〔2022〕1116号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202207/t20220726_1331404.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-12T18:00:05+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 22.95,
+  "finalScore45": 24.28,
+  "scoreGain45": 1.33,
+  "reasoningTokens": 12238,
+  "completionTokens": 18597,
+  "totalTokens": 46176,
+  "totalLatencySec": 172.29,
+  "pricingWindow": "off_peak",
+  "charCount": 849,
+  "uniqueDomainTerms": 0,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4611,
+    "completionTokens": 5975,
+    "totalTokens": 11433,
+    "latencySec": 56.63,
+    "deterministicScore45": 22.95,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 0.0,
+    "disciplineScore10": 8.55,
+    "structureScore8": 1.6,
+    "uniqueDomainTerms": 0,
+    "totalChars": 813,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2893,
+    "completionTokens": 4509,
+    "totalTokens": 11863,
+    "latencySec": 39.7,
+    "deterministicScore45": 22.8,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 0.0,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.6,
+    "uniqueDomainTerms": 0,
+    "totalChars": 849,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观制度定位首句仍停留在‘具体部署’层面，未充分提炼为降低企业用能成本、优化营商环境、服务稳住经济大盘的制度性安排；",
+      "supplyDemandImpact中‘释放正向激励’等措辞偏政策宣传，欠缺行业专报常用的‘扩大有效用电需求、提高终端电价透明度’等专业表达；",
+      "micro部分平铺直叙三阶段，未将分阶段自查自纠与价格行为纠偏、清单制长效管理的内在逻辑充分揭开，突出传导链条不足。"
+     ],
+     "upgradesApplied": [
+      "将宏观定位提升为全国统一大市场建设背景下降低企业用能成本的专项整治部署，首句点破解决投资界面不清、转供电加价等机制失灵问题；",
+      "供需影响改写为按新增接电规模和转供电电价规范化两条路径展开，明确对工商业用电需求及负荷预测的结构性修正方向，用词转为内行稳重的‘扩大合理用电需求’‘提升终端到户电价透明度’；",
+      "重组micro逻辑，按‘分阶段组织—接入工程与红线内收费清理—非电网直供电行为规范—清单制长效机制’顺序展开，突出价格监管的约束与纠偏作用。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2677,
+    "completionTokens": 4353,
+    "totalTokens": 11873,
+    "latencySec": 41.34,
+    "deterministicScore45": 24.15,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 0.0,
+    "disciplineScore10": 7.95,
+    "structureScore8": 3.4,
+    "uniqueDomainTerms": 0,
+    "totalChars": 827,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "原稿中“形成对红线外接入工程收费的清理刚性”表述生硬，行业专报中宜用“明晰成本承担边界、规范价外收费”等自然措辞。",
+      "宏观定位中“破解供水供电供气供暖行业投资界面不清、成本分摊不实、转供电环节加价等机制失灵问题”的“机制失灵”略显抽象，可具体化为“投资界面与成本边界不清、重复收费、加价不规范等突出问题”。",
+      "供需影响部分“新增工商业用户接电门槛下降”中“门槛”一词不够规范，应改为“接电成本下降、接电周期缩短”。",
+      "顶层 impact 字段仅写“设置两种情景……复核工商业电量弹性系数”，调参方向不明确，应补充具体修正变量与情景划分。"
+     ],
+     "upgradesApplied": [
+      "将宏观定位调整为“具体行动部署”并直接点明针对问题，符合专报定论式首句习惯，避免抽象套话。",
+      "微观拆解采用“重点核查五类行为”的条理式表达，并纳入“清单制管理”“按期上报金额统计”等监管要求，强化行业术语与流程清晰度。",
+      "供需影响部分引入“分行业电量弹性校核”“线损率修正”“接电周期缩短情景”等具体研判维度，贴近负荷预测与电价敏感性分析实操。",
+      "全面消除“清理刚性”“门槛”“机制失灵”等生硬表述，改用“成本承担边界”“价外收费”“用电意愿”等国内权威机构常用词。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2057,
+    "completionTokens": 3760,
+    "totalTokens": 11007,
+    "latencySec": 34.62,
+    "deterministicScore45": 24.28,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 0.0,
+    "disciplineScore10": 7.95,
+    "structureScore8": 3.53,
+    "uniqueDomainTerms": 0,
+    "totalChars": 849,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "supplyDemandImpact中“边际上有利于扩大有效用电需求”的“边际上”一词偏学术，专报语感可更平实。",
+      "supplyDemandImpact中“电价敏感性分析中，可将终端到户电价下行因素纳入电量弹性校核”句式略显机械，不够流畅。",
+      "newExpressions第一条note中“对特许经营收费提出限期取消要求”表述略显概括，未点出“明确取消时间、不得无限期收取”的原文内涵。",
+      "macro中“主要针对……突出问题”的机制归纳可稍作强化，明确点出与国办函〔2020〕129号的落地关系。"
+     ],
+     "upgradesApplied": [
+      "将“边际上有利于”调整为“对扩大有效用电需求形成正向拉动”，更符合行业专报表述习惯。",
+      "将电价敏感性分析表述优化为“应结合终端到户电价规范化下调预期，对高耗能行业和一般工商业用户分别设置电量弹性校核情景”，语句更顺畅、指向更明确。",
+      "将note调整为“对特许经营协议方式收取的入网费等专项建设费用，要求明确取消时间、不得无限期收取”，紧贴原文要求。",
+      "强化macro首句“落实国务院涉企违规收费专项整治部署、推动国办函〔2020〕129号落地见效”，并将列举问题与“降低实体经济用能成本、稳定市场预期”目标衔接，提高站位。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 2606,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "供水供电供气供暖企业及其所属或委托单位",
+   "非电网直供电主体",
+   "建设单位及新建商品房、保障性住房开发企业",
+   "地方政府及相关部门、机构",
+   "代收水电气暖费用的单位及个人",
+   "终端用户（非电网直供电终端用户、商品房买受人）"
+  ],
+  "newExpressions": [
+   {
+    "term": "供水供电供气供暖企业投资界面延伸至用户建筑区划红线，红线外接入工程费用不得由用户承担；以入网费等名目收取的专项建设费用应逐步取消并明确取消时间",
+    "note": "将国办函〔2020〕129号确立的投资界面规则纳入此次涉企收费自查自纠，对特许经营协议方式收取的入网费等专项建设费用，要求明确取消时间、不得无限期收取，进一步明晰接入工程成本承担边界，规范企业价外收费行为。",
+    "locator": "二、（一）"
+   },
+   {
+    "term": "新建商品房、保障性住房等建筑区划红线内管线及配套设备设施建设安装费用统一纳入房屋开发建设成本，不得向买受人另行收取",
+    "note": "明确红线内配套建设安装费用的成本归集渠道，阻断价外收费通道，属于国办函〔2020〕129号清理规范的清单化落地，避免将建设成本转嫁给终端购房者。",
+    "locator": "二、（二）"
+   },
+   {
+    "term": "非电网直供电主体不得在终端用户电费中加收其他费用、转嫁自用电费或公共设施运行维护费；具备表计条件的按政府销售电价执行，不具备的公平分摊",
+    "note": "细化非电网直供电环节收费负面清单，禁止转嫁公共用电及运维成本，压缩转供电环节不合理加价空间，强化终端到户电价规范，与现行销售电价及转供电价格政策相衔接。",
+    "locator": "二、（四）"
+   }
+  ],
+  "macro": "本通知是落实国务院涉企违规收费专项整治部署、推动国办函〔2020〕129号落地见效的具体行动安排，着力解决接网工程投资界面与成本承担边界不清、已计入定价成本费用重复收取、转供电环节不合理加价等突出问题，通过规范水电气暖领域收费行为，促进降低实体经济用能成本，稳定市场预期。",
+  "micro": "省级发展改革部门牵头，会同住房城乡建设、能源部门制定实施方案，分调查摸排、集中整改、工作总结三个阶段推进。重点核查五类行为：一是在红线外接入工程中向用户转嫁费用或违规收取入网费等；二是红线内建设安装费用重复计取或未纳入开发成本；三是将已计入定价成本的运维费用另行向用户收取；四是非电网直供电主体在终端用户电费中加价或转嫁公共用电费用；五是超范围收取计量装置费用、代收加价等。对保留的收费项目实行清单制管理，清单之外一律不得收取。各地需按期上报问题明细、整改措施及金额统计。",
+  "supplyDemandImpact": "接入工程收费规范后，新增工商业用户接电成本下降、接电周期缩短，对扩大有效用电需求形成正向拉动；非电网直供电加价清理后，部分转供用户逐步改为直供，到户电价更贴近目录电价，中小企业用电意愿改善。区域负荷预测中，应关注新装用户增长节奏加快和转供改直供带来的线损修正；电价敏感性分析中，应结合终端到户电价规范化下调预期，对高耗能行业和一般工商业用户分别设置电量弹性校核情景。"
+ },
+ "highlights": [
+  {
+   "text": "供水供电供气供暖企业投资界面延伸至用户建筑区划红线，红线外费用不得由用户承担；以入网费等名目收取的专项建设费用应逐步取消并明确取消时间。",
+   "quote": "供水供电供气供暖企业的投资界面应延伸至用户建筑区划红线，除法律法规和相关政策另有规定外，不得由用户承担建筑区划红线外发生的任何费用。",
+   "locator": "二、（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "新建商品房、保障性住房等红线内供水供电供气供暖管线及配套设备设施建设安装费用统一纳入房屋开发建设成本，不得另外向买受人收取。",
+   "quote": "新建商品房、保障性住房等建筑区划红线内供水供电供气供暖管线及配套设备设施的建设安装费用统一纳入房屋开发建设成本，不得另外向买受人收取。",
+   "locator": "二、（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "非电网直供电主体不得在终端用户电费中加收其他费用，不得转嫁自用电费、公共设施运行维护费；具备表计条件的按政府销售电价执行。",
+   "quote": "非电网直供电主体不得在终端用户电费中加收其他费用。",
+   "locator": "二、（四）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在分行业用电量预测中，将非电网直供电终端到户电价按规范要求适度下调，并据此调高高耗能行业与一般工商业电量弹性；在区域负荷预测中，分别设置新装用户接电周期缩短与转供改直供线损修正两种情景，核对新增负荷及电量。",
+ "locator": "二、（一）（二）（三）（四）（五）；三、组织实施（一）（二）（三）",
+ "keyTerms": [
+  "建筑区划红线",
+  "投资界面",
+  "非电网直供电"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "住房城乡建设部",
+  "国家能源局"
+ ],
+ "reviewNote": "本通知为专项整治部署，未新设价格规则，引用时需结合国办函〔2020〕129号及地方清理方案；涉及非电网直供电加价条款，注意与现行销售电价及转供电价格政策衔接，关注后续地方自查自纠报告的量化结果。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

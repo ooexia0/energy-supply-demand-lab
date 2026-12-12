@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-cc672c0c55245031",
+ "title": "关于进一步做好电网企业代理购电工作的通知(发改办价格〔2022〕1047号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202301/t20230110_1346271.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-12T17:56:57+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 24.21,
+  "finalScore45": 24.06,
+  "scoreGain45": -0.15,
+  "reasoningTokens": 9089,
+  "completionTokens": 14762,
+  "totalTokens": 37732,
+  "totalLatencySec": 145.69,
+  "pricingWindow": "off_peak",
+  "charCount": 931,
+  "uniqueDomainTerms": 1,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 787,
+    "completionTokens": 1932,
+    "totalTokens": 6342,
+    "latencySec": 22.18,
+    "deterministicScore45": 24.21,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 1.53,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.93,
+    "uniqueDomainTerms": 1,
+    "totalChars": 785,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4062,
+    "completionTokens": 5724,
+    "totalTokens": 11803,
+    "latencySec": 58.17,
+    "deterministicScore45": 23.48,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 1.48,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.7,
+    "uniqueDomainTerms": 1,
+    "totalChars": 973,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位首句‘确立过渡期渐进退坡路径’中的‘渐进退坡’表述不够切合电力行业政策语态，宜改为‘代理购电范围逐步缩小、用户直接入市稳步推进’等国内行业通用表述。",
+      "micro部分按条款顺序罗列，缺乏‘保供责任—市场化衔接—监管约束’的结构化分层，段落内部的专报框架不够清晰。",
+      "supplyDemandImpact首句直接写测算动作，未先给出‘代理购电范围逐步收窄、直接交易用户规模扩大’的总体结构性判断，提炼层级偏低。",
+      "个别表述如‘行政性统购统销范围’、‘市场价格发现’偏生硬或偏学术，宜统一为‘代理购电规模’、‘市场价格形成’等纯正行业用语。"
+     ],
+     "upgradesApplied": [
+      "将宏观制度定位改写为‘在延续代理购电制度框架基础上，进一步明确代理购电范围逐步缩小、用户直接入市稳步推进的过渡期安排’，首句点破制度坐标与过渡期衔接功能。",
+      "micro部分按‘保供责任—市场化衔接—监管约束’三层结构重组，先从居民农业保底供电与低价电量优先匹配切入，再过渡到10千伏及以上用户入市与采购方式优化，最后落到预测偏差季度报告与电价形成不当干预约束，符合机构专报框架。",
+      "supplyDemandImpact首句先给结构性判断‘代理购电范围收窄、直接市场用户规模扩大’，再展开负荷预测、价格形成和预测校核三个层次，提升提炼站位。",
+      "全文统一为‘代理购电规模’‘居民农业保底供电’‘用户直接参与市场’等国内行业常用表述，去除生硬表述与伪学术腔调。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1523,
+    "completionTokens": 2986,
+    "totalTokens": 9363,
+    "latencySec": 26.7,
+    "deterministicScore45": 23.79,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 1.49,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.55,
+    "uniqueDomainTerms": 1,
+    "totalChars": 904,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "analysis.micro 中市场化衔接部分长句未断句，超过行业专报可读长度",
+      "analysis.supplyDemandImpact 中价格配置规则影响长句未断句",
+      "analysis.macro 中“过渡期安排”表述略显口语化，可调整为“阶段性制度特征”",
+      "highlights 第一条中“推动更多工商业用户承担市场化价格波动”表述不够精准，宜改为“引导更多工商业用户按市场化方式形成用电价格”"
+     ],
+     "upgradesApplied": [
+      "将 micro 和 supplyDemandImpact 中的长句按语义用分号切分，保持行业专报断句节奏",
+      "将“过渡期安排”替换为“阶段性制度特征”，使宏观定位更符合国内机构行文习惯",
+      "将“承担市场化价格波动”调整为“按市场化方式形成用电价格”，更准确传递直接入市的价格形成机制内涵",
+      "整体语感对齐国网能源院、中电联专报表述，未发现生造词、翻译腔或英文缩写"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2717,
+    "completionTokens": 4120,
+    "totalTokens": 10224,
+    "latencySec": 38.64,
+    "deterministicScore45": 24.06,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 1.48,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.83,
+    "uniqueDomainTerms": 1,
+    "totalChars": 931,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮macro首句冗长，未能立即点明制度坐标与解决的机制失灵",
+      "micro分点表述略显机械，行业语感不够流畅",
+      "supplyDemandImpact与newExpressions存在重复表述，聚焦性不足"
+     ],
+     "upgradesApplied": [
+      "macro首句直接定性代理购电制度为过渡期兜底安排，并指出其解决的价格信号失真问题",
+      "micro采用“保供责任—市场化衔接—监管约束”的连贯表述，增强专报行文流畅度",
+      "supplyDemandImpact突出对负荷预测和价格测算的具体影响，减少与制度表述的重复"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 940,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "电网企业（国家电网有限公司、中国南方电网有限责任公司、内蒙古电力（集团）有限责任公司）",
+   "省级价格主管部门及省级发展改革委",
+   "10千伏及以上工商业用户",
+   "代理购电用户（居民、农业用户和代理购电工商业用户）",
+   "参与代理购电市场化采购的发电企业"
+  ],
+  "newExpressions": [
+   {
+    "term": "鼓励支持10千伏及以上的工商业用户直接参与电力市场，逐步缩小代理购电用户范围",
+    "note": "首次以国家发展改革委办公厅文件形式明确按电压等级划界，引导10千伏及以上工商业用户退出代理购电、直接参与市场交易，确立代理购电范围有序收窄的政策路径，推动用户侧形成市场化价格信号。",
+    "locator": "通知第二条“逐步优化代理购电制度”"
+   },
+   {
+    "term": "电网企业代理购电用户用电规模预测偏差情况每季度报省级价格主管部门",
+    "note": "将代理购电用户用电规模预测偏差情况纳入省级价格主管部门常态化监管，强化过程监督，倒逼电网企业提升负荷预测的科学性与准确性，为代理购电偏差考核与价格形成提供数据基础。",
+    "locator": "通知第三条“加强事中事后监管”"
+   },
+   {
+    "term": "坚持低价电量（含偏差电费）优先匹配居民、农业用电，保持居民、农业用电价格基本稳定",
+    "note": "延续代理购电保底供电定位，明确低价电量与偏差电费优先保障居民、农业用户，防止市场价格波动向保障性用户传导，巩固居民、农业用电价格稳定。",
+    "locator": "通知第一条“保障用户安全可靠用电”"
+   }
+  ],
+  "macro": "电网企业代理购电制度是电力市场化改革过渡期的兜底安排，旨在为暂未直接入市的用户提供稳定价格环境。本通知在保持政策连续性的同时，明确代理购电范围有序收窄、10千伏及以上工商业用户逐步直接入市的导向，着力解决代理购电范围边界模糊、用户入市不充分可能造成的市场价格信号失真问题，推动代理购电与直接交易平稳衔接，为全国统一电力市场建设夯实用户侧基础。",
+  "micro": "保供责任上，电网企业须保障代理购电制度平稳运行，确保居民、农业用户和代理购电工商业用户安全可靠供电；坚持低价电量（含偏差电费）优先匹配居民、农业用电，保持其价格基本稳定。市场化衔接上，各地要适应当地电力市场发展进程，鼓励支持10千伏及以上工商业用户直接参与市场，逐步缩小代理购电用户范围；优化代理购电市场化采购方式，完善集中竞价交易和挂牌交易制度，规范挂牌交易价格形成机制。监管约束上，电网企业每季度向省级价格主管部门报送代理购电用户用电规模预测偏差情况；省级价格主管部门跟踪制度执行并牵头解决新问题，不得对代理购电用户电价形成进行不当干预。",
+  "supplyDemandImpact": "代理购电范围有序收窄将改变用户侧市场化程度，直接交易用户比例上升使工商业负荷对电价信号的响应更加灵敏，短期负荷预测需区分代理购电用户与直接交易用户的行为差异。电网企业按季报送的代理购电规模预测偏差可校核月度、季度负荷预测准确性。低价电量优先保障居民农业用户，将压缩代理购电市场化采购电量的可用规模并影响其价格形成，宜在代理购电价格分析中单独模拟保障性电量留存后剩余电量的成本传导路径。"
+ },
+ "highlights": [
+  {
+   "text": "鼓励支持10千伏及以上工商业用户直接参与电力市场，逐步缩小代理购电用户范围，引导更多工商业用户按市场化方式形成用电价格。",
+   "quote": "鼓励支持10千伏及以上的工商业用户直接参与电力市场，逐步缩小代理购电用户范围。",
+   "locator": "通知第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "电网企业代理购电用户用电规模预测偏差情况每季度报省级价格主管部门，将预测准确性纳入常态化监管。",
+   "quote": "预测偏差情况每季度报省级价格主管部门。",
+   "locator": "通知第三条",
+   "quoteFound": true
+  },
+  {
+   "text": "坚持低价电量（含偏差电费）优先匹配居民、农业用电，保持居民、农业用电价格基本稳定。",
+   "quote": "坚持低价电量（含偏差电费）优先匹配居民、农业用电，保持居民、农业用电价格基本稳定。",
+   "locator": "通知第一条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在代理购电用户负荷预测中，按10千伏及以上工商业用户逐年退出代理购电的节奏调减代理购电用户基数，并设置低、中、高三种预测偏差情景校核短期负荷预测；在电价测算中，将代理购电市场化采购电量与直接交易电量分开列示，重点核验低价电量与偏差电费优先保障居民、农业用户后，剩余代购电量受市场价格波动影响的幅度。",
+ "locator": "通知第一条、第二条、第三条",
+ "keyTerms": [
+  "电网企业代理购电",
+  "10千伏及以上工商业用户直接参与电力市场"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅"
+ ],
+ "reviewNote": "已逐字核对原文引语，确保无误；全文未引用809号文件具体内容；政策执行起始日为2023年1月1日；已按专报语态润色，避免生造词与翻译腔。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

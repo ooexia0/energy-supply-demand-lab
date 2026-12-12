@@ -1,0 +1,227 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-5bdf66f51fdff94a",
+ "title": "关于核定宁绍、酒湖、锡泰特高压直流工程输电价格的通知(发改价格〔2022〕558号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202204/t20220412_1321938.html",
+ "category": "market",
+ "status": "published",
+ "generatedAt": "2026-12-12T18:02:17+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 26.95,
+  "finalScore45": 28.24,
+  "scoreGain45": 1.29,
+  "reasoningTokens": 10793,
+  "completionTokens": 17105,
+  "totalTokens": 39753,
+  "totalLatencySec": 163.97,
+  "pricingWindow": "off_peak",
+  "charCount": 1017,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5245,
+    "completionTokens": 6541,
+    "totalTokens": 10769,
+    "latencySec": 68.75,
+    "deterministicScore45": 26.95,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.75,
+    "disciplineScore10": 7.5,
+    "structureScore8": 0.64,
+    "uniqueDomainTerms": 4,
+    "totalChars": 921,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1738,
+    "completionTokens": 3345,
+    "totalTokens": 9374,
+    "latencySec": 31.07,
+    "deterministicScore45": 28.17,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.67,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.49,
+    "uniqueDomainTerms": 4,
+    "totalChars": 1003,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏段首句‘核心价格机制’站位可进一步提升，未明确点出全国统一电力市场体系与跨区资源优化配置的制度坐标。",
+      "个别长句超过95字，如原impact字段及macro后半部分表述，影响专报可读性。",
+      "micro中‘形成线损控制与终端成本联动’略显生硬，不够贴近行业平实语感。",
+      "supplyDemandImpact首句直接落到测算步骤，总体判断层级不足。"
+     ],
+     "upgradesApplied": [
+      "宏观定位首句改为‘跨省跨区专项工程输电价格机制是全国统一电力市场体系中实现跨区资源优化配置和投资回收的基础性价格制度’，提升制度框架感。",
+      "对原impact和macro超长句进行断句处理，采用分号或短句分隔，增强节奏感。",
+      "micro表述调整为‘形成降损增效与终端成本联动的双向激励’，更符合行业专报用语。",
+      "supplyDemandImpact首句提升为总体判断，明确该价格核定对电力电量平衡测算的结构性意义，再展开具体参数设定。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1139,
+    "completionTokens": 2824,
+    "totalTokens": 9131,
+    "latencySec": 24.7,
+    "deterministicScore45": 28.24,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.66,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.57,
+    "uniqueDomainTerms": 4,
+    "totalChars": 1017,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“基础性价格制度”表述不够鲜明，且“激励相容”偏学术化，未充分体现国内行业专报对全国统一电力市场建设的定位。",
+      "supplyDemandImpact中“有利于准确评估通道高峰时段可靠供电能力”与输电价格核定的直接联系表述不够精准，易产生歧义。",
+      "部分句子存在轻微翻译腔或冗余，如“为后续成本监审和价格校核提供支撑”可更简练。"
+     ],
+     "upgradesApplied": [
+      "将宏观定位改写为“跨省跨区专项工程输电价格机制是推进全国统一电力市场建设、促进跨区资源优化配置和保障重大输电工程投资回收的重要价格制度安排”，并删除“激励相容”等学术用语，改为“形成降损增效与终端用电成本联动的双向激励约束”。",
+      "调整供需影响部分，将“准确评估通道高峰时段可靠供电能力”改为“为受端省份电力电量平衡测算和跨区送电成本疏导提供明确参数，有助于评估跨区通道高峰时段电力保供价值”，更贴近行业专报语态。",
+      "对个别冗词进行精简，如“为后续成本监审和价格校核提供支撑”改为“为后续成本监审和价格校核提供数据基础”，使行文更沉稳。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2671,
+    "completionTokens": 4395,
+    "totalTokens": 10479,
+    "latencySec": 39.45,
+    "deterministicScore45": 27.81,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.68,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.12,
+    "uniqueDomainTerms": 4,
+    "totalChars": 990,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "newExpressions 第一项 note 中“锁定线损率”用词不够规范，行业定价文件通常表述为“核定线损率”或“核价线损率”。",
+      "macro 中“解决跨区通道投资回收与线损成本疏导机制不健全、电网降损激励不足等问题”表述略显冗长，提炼层级可进一步提升。",
+      "micro 中“形成降损增效与终端用电成本联动的双向激励约束”中“联动”一词偏市场化口语，可用“衔接”或直接表述为“双向激励”。",
+      "supplyDemandImpact 中“设置实际线损率高于或低于核价线损率各1个百分点的敏感性情景”过于具体，宜改为区间情景，并强化对供需研究视角的呼应。"
+     ],
+     "upgradesApplied": [
+      "将“锁定线损率”统一改为“核定线损率”，并调整相关表述为“对应核定线损率”。",
+      "macro 精简为三句话，直接点明制度坐标、政策工具与制度作用，删除过程性冗余表述。",
+      "micro 重新组织语句，行业用语更规范，如“形成降损增效、用户分享收益的双向激励”，避免“联动”等口语化用词。",
+      "supplyDemandImpact 从电力供需研究角度提升表述，突出对分省平衡测算、有效受入电量折算和高峰保供评估的指导意义，敏感性情景改为“设置线损偏差敏感性区间”。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 489,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "国家电网公司及所属宁绍、酒湖、锡泰特高压直流工程运营企业",
+   "江苏省、浙江省、湖南省、内蒙古自治区、甘肃省、宁夏回族自治区发展改革委",
+   "上述特高压直流工程输电服务受端电力用户",
+   "参与可再生能源增量现货交易的市场主体"
+  ],
+  "newExpressions": [
+   {
+    "term": "含线损的跨省跨区专项工程单一制电量电价",
+    "note": "三条直流工程均按单一制电量电价核定，价格含税且含输电环节线损，分别锁定线损率4.26%、4.14%、3.32%，将线损成本直接计入输电价格，不再另行结算线损电量，简化了跨区电能交易成本构成。",
+    "locator": "第一条、第二条、第三条"
+   },
+   {
+    "term": "线损偏差风险收益分享机制",
+    "note": "实际线损率高于定价线损率的风险由电网企业承担，低于核价线损率的收益由电网企业和电力用户各分享50%，既压实电网企业降损责任，又让电力用户分享降损红利，形成双向激励约束。",
+    "locator": "第四条"
+   },
+   {
+    "term": "年度成本与运行数据报送义务",
+    "note": "电网企业每年6月底前报送上年度资产、运维成本、收入、输送电量、线损率、线损收益分享及可再生能源增量现货交易等数据，为跨区专项工程成本监审和价格校核提供数据基础。",
+    "locator": "第五条"
+   }
+  ],
+  "macro": "跨省跨区专项工程输电价格机制是推进全国统一电力市场建设、促进跨区资源优化配置和保障重大输电工程投资回收的重要价格制度安排。本通知依据《跨省跨区专项工程输电价格定价办法》核定宁绍、酒湖、锡泰三条特高压直流输电价格，以含线损固定电价与线损偏差收益分享相结合的方式，解决跨区通道投资回收与线损成本疏导机制不健全、电网降损激励不足等问题，进一步强化跨区输电价格信号的透明性与激励约束。",
+  "micro": "价格形成方面，三条直流工程均按单一制电量电价核定：宁绍4.88分/千瓦时、酒湖6.37分/千瓦时、锡泰4.83分/千瓦时；价格均含税、含输电环节线损，并对应锁定线损率4.26%、4.14%、3.32%。风险收益分担方面，实际线损率高于定价线损率的风险由电网企业承担，低于核价线损率的收益由电网企业和电力用户各分享50%，形成降损增效与终端用电成本联动的双向激励约束。监管约束方面，电网企业须于每年6月底前报送上年度资产、运维成本、收入、输送电量、线损率、线损收益分享及可再生能源增量现货交易等数据，为后续成本监审和价格校核提供数据基础。",
+  "supplyDemandImpact": "宁绍、酒湖、锡泰直流输电价格的核定，为受端省份电力电量平衡测算和跨区送电成本疏导提供明确参数，有助于评估跨区通道高峰时段电力保供价值。在受端落地电价测算中，应将三条直流输电价格作为固定加价项，并按锁定线损率折算各通道的有效输送能力；同时可设置实际线损率高于或低于核价线损率各1个百分点的敏感性情景，分析线损收益分享机制对电网企业跨区送电调度与报价行为的影响。利用年度报送数据，可跟踪通道输送电量、利用小时及可再生能源增量现货交易对受端保供的支撑作用。"
+ },
+ "highlights": [
+  {
+   "text": "宁绍、酒湖、锡泰特高压直流输电价格分别为每千瓦时4.88分、6.37分、4.83分，均含税、含输电环节线损；对应线损率分别为4.26%、4.14%、3.32%。",
+   "quote": "宁绍特高压直流输电价格为每千瓦时4.88分（含税，含输电环节线损，线损率4.26%）。",
+   "locator": "第一条（宁绍）、第二条、第三条",
+   "quoteFound": true
+  },
+  {
+   "text": "实际运行中输电线损率超过定价线损率的风险由电网企业承担，低于核价线损率的收益由电网企业和电力用户各分享50%。",
+   "quote": "上述工程实际运行中输电线损率超过定价线损率带来的风险由电网企业承担，低于核价线损率产生的收益由电网企业和电力用户各分享50%。",
+   "locator": "第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "电网企业须于每年6月底前报送上年度资产、运维成本、收入、输送电量、线损率、线损收益分享及可再生能源增量现货交易等数据。",
+   "quote": "电网企业要于每年6月底前，向我委报送上一年度工程资产、运维成本、收入、输送电量、线损率、线损收益分享、可再生能源增量现货交易等与输电价格相关的数据及有关情况。",
+   "locator": "第五条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在受端落地电价测算中，将4.88、6.37、4.83分/千瓦时按对应通道计入；线损率以4.26%、4.14%、3.32%为基准，设置±1个百分点敏感性。重点核验线损收益分享对电网企业跨区送电调度与报价行为的影响，并利用年度报送数据评估通道利用小时和新能源增量现货交易对高峰保供的贡献。",
+ "locator": "第一条至第五条",
+ "keyTerms": [
+  "特高压直流",
+  "线损收益分享"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委"
+ ],
+ "reviewNote": "三条价格及线损率均以原文第一至三条为准，线损偏差分享和报送义务见第四、五条；请勿据此推定其他跨区工程价格水平。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

@@ -1,0 +1,235 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-b6674620e05d3b60",
+ "title": "关于进一步做好新增可再生能源消费不纳入能源消费总量控制有关工作的通知(发改运行〔2022〕1258号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202211/t20221116_1341323.html",
+ "category": "transition",
+ "status": "published",
+ "generatedAt": "2026-12-12T17:57:13+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 28.0,
+  "finalScore45": 29.55,
+  "scoreGain45": 1.55,
+  "reasoningTokens": 10796,
+  "completionTokens": 17082,
+  "totalTokens": 41352,
+  "totalLatencySec": 161.55,
+  "pricingWindow": "off_peak",
+  "charCount": 896,
+  "uniqueDomainTerms": 7,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2295,
+    "completionTokens": 3504,
+    "totalTokens": 8209,
+    "latencySec": 37.76,
+    "deterministicScore45": 28.0,
+    "anchorQuoteScore15": 12.54,
+    "terminologyScore12": 5.2,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.86,
+    "uniqueDomainTerms": 5,
+    "totalChars": 806,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4562,
+    "completionTokens": 6187,
+    "totalTokens": 12620,
+    "latencySec": 59.19,
+    "deterministicScore45": 27.33,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 5.1,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.48,
+    "uniqueDomainTerms": 5,
+    "totalChars": 874,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“破解了可再生能源绿色价值未能在用能侧显性化、高载能行业绿色转型受总量约束的机制障碍”属于分析性措辞偏强，与专报庄重平实的定性表述略有出入，且“首次以绿证为统一凭证”未体现“基本凭证”的政策原意。",
+      "supplyDemandImpact首句“推高绿色电力中长期合同与现货溢价”属于市场响应的过于确定推断，应改为“对绿电支付意愿与电价水平产生结构性影响”。",
+      "micro按“初步数、最终数、核定数”罗列月份易使段落呈现流程清单式语感，宜提炼为分阶段核算与校验闭环。",
+      "targets中未单列国家能源局、国家统计局及地方统计部门等核算实施主体，影响五维主体覆盖的完整性。"
+     ],
+     "upgradesApplied": [
+      "将macro首句提升为“能耗双控考核中首次建立新增可再生能源消费‘总量扣减、强度计入’的差异化统计制度”，突出制度坐标与解决机制，删去评价性较强的“破解”表述。",
+      "将supplyDemandImpact首句改写为“绿色电力消费将加快由被动消纳转向主动采购”，把价格效应表述为“形成结构性影响”，符合行业研判分寸。",
+      "将micro按“核算依据—凭证核发—数据校验—考核实施”的专报链条重组，避免流程清单式堆叠。",
+      "targets补充国家能源局、国家统计局等核算主体，并区分持有绿证的各类用户与绿证交易主体。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1745,
+    "completionTokens": 3489,
+    "totalTokens": 10181,
+    "latencySec": 32.34,
+    "deterministicScore45": 29.24,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.44,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.5,
+    "uniqueDomainTerms": 7,
+    "totalChars": 907,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 中“解决了绿色用能价值未能在能源消费总量约束下显性化的问题”表述偏学术，且“政策与全国绿证体系衔接”的表述不够紧凑。",
+      "micro 部分句子堆砌过长，如“国家能源局和国家统计局负责全国及地方可再生电力消费量与被扣除新增量的分年度核算、核定”略显拗口。",
+      "supplyDemandImpact 中“将对绿色电力中长期合同价格与区域消纳空间形成结构性影响”属于泛化表述，可以更具体指出对系统负荷特性和省间交易流向的影响。",
+      "impact 指令中“校验绿色电力需求响应与省间交易流向变化”未明确具体指标，且未与电力电量平衡模型直接挂钩。"
+     ],
+     "upgradesApplied": [
+      "macro 改写为‘该通知在能耗双控考核中首次建立新增可再生能源消费总量扣减、强度计入的差异化制度，以绿证为基本凭证，打通可再生电力生产、发证、消费与考核闭环，推动绿色电力消费从能耗总量约束中剥离，显性化绿色用能价值’，首句直接点明制度坐标，语感更接近权威专报。",
+      "micro 拆分为两个层次，先讲基数扣除与绿证核发，再讲数据核算与考核监管，用‘国家能源局会同国家统计局’等规范表述，消除长句堆砌。",
+      "supplyDemandImpact 改为‘高载能行业、数据中心等用户对绿色电力的支付意愿提升，进而影响绿色电力中长期合同价格、区域消纳空间及系统负荷特性’，并明确在规划研究中增设绿证价格变量，量化对可再生电力消纳和峰谷差的影响。",
+      "impact 指令细化为‘锁定各省2020年基数，逐年扣除新增量；在电力市场仿真中引入绿证价格参数，设置强、弱两种绿电偏好情景，校验高载能用户绿电购买行为对系统峰谷差、省间交易电量及绿电交易均价的影响’，更具可操作性。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2194,
+    "completionTokens": 3902,
+    "totalTokens": 10342,
+    "latencySec": 32.26,
+    "deterministicScore45": 29.55,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.46,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.34,
+    "uniqueDomainTerms": 7,
+    "totalChars": 896,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句过长且包含“显性化绿色用能价值”等略显生造的表述，不符合统领性判断应简洁庄重的要求。",
+      "micro 部分连续长句未用分号或句号合理断句，影响专报可读性。",
+      "supplyDemandImpact 中“动态校核风电、光伏、水电的消纳空间、利用小时数以及高载能用户绿电消费对系统峰谷差的影响”层次稍显平铺，宜前置情景设置、突出校核指标。",
+      "impact 中“校验高载能用户绿电购买行为对系统峰谷差、省间交易电量及绿电交易均价的影响”表述略笼统，可明确分别校核绿电交易量与价格信号。"
+     ],
+     "upgradesApplied": [
+      "macro 首句拆分为两句，以“该通知在能耗双控考核中首次建立新增可再生能源消费总量扣减、强度计入的差异化制度”点破制度坐标，后续用“政策将绿色电力消费从能耗总量约束中剥离……是能耗双控逐步转向碳排放双控的基础性核算安排”完成定性。",
+      "micro 按“存量扣除基数—绿证核发与消费认定—数据核算与报送—地方组织实施”顺序分句，每句以分号或句号结束，避免单句超过95字。",
+      "supplyDemandImpact 先明确“在分区域可再生电力需求预测中应前置绿证价格、总量扣除松紧度等情景”，再衔接校核消纳空间、利用小时数及系统峰谷差影响。",
+      "impact 将原“校验高载能用户绿电购买行为对系统峰谷差、省间交易电量及绿电交易均价的影响”细化为“分别校核绿电交易电量、省间交易电量及绿证价格对市场均衡的影响”，使测算指向更清晰。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1497,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "省级人民政府节能主管部门",
+   "国家能源局、国家统计局及地方能源、统计部门",
+   "可再生能源发电企业（风电、太阳能发电、水电、生物质发电、地热能发电等）",
+   "电网企业和有关行业协会",
+   "国家可再生能源信息管理中心与电力交易机构",
+   "持有或受让绿证的各类电力用户",
+   "绿证交易市场主体"
+  ],
+  "newExpressions": [
+   {
+    "term": "以绿证作为可再生能源电力消费量认定的基本凭证",
+    "note": "首次在国家级制度中明确绿证作为可再生电力消费量认定的基本凭证，并将持有当年度绿证作为省级区域和企业消费量核算基准，实现环境权益与能耗总量扣除的闭环管理。",
+    "locator": "二、（一）"
+   },
+   {
+    "term": "以2020年消费量为基数、逐年扣除“十四五”新增量",
+    "note": "确立“增量扣减、存量不追溯”的核算口径，为地方节能目标任务分解和能耗总量年度平衡提供稳定、可预期的边界。",
+    "locator": "一、（二）"
+   },
+   {
+    "term": "新增可再生能源电力消费量总量扣除但仍计入能耗强度",
+    "note": "首次在节能评价考核中形成“总量豁免、强度计入”的差异化安排，兼顾用能绿色化激励与能效提升约束。",
+    "locator": "四、（一）"
+   }
+  ],
+  "macro": "该通知在能耗双控考核中首次建立新增可再生能源消费总量扣减、强度计入的差异化制度，以绿证作为基本凭证，打通可再生能源发电、发证、消费与考核的闭环。政策将绿色电力消费从能耗总量约束中剥离，为高载能行业和新兴用能主体留出用能空间；同时与全国绿证体系衔接，是能耗双控逐步转向碳排放双控的基础性核算安排。",
+  "micro": "政策以2020年各省可再生能源电力消费量为基数，仅对“十四五”期间逐年新增量从能源消费总量中扣除，存量部分仍按现有考核执行。绿证核发覆盖全部可再生能源发电项目，由国家可再生能源信息管理中心依据电网基础数据向发电企业核发；省级区域和企业须持有当年度绿证，作为消费量核算基准。国家能源局会同国家统计局负责全国及地方可再生电力消费量、被扣除新增量的分年度核算与核定，建立数据报送和复议制度。地方节能主管部门在分解节能目标时，统筹新增可再生能源消费扣减因素；地方有关部门对虚假交易、伪造篡改数据等行为依法依规处理。",
+  "supplyDemandImpact": "新增可再生能源消费总量扣减政策将推动绿色电力由保障性消纳转向市场化主动采购，高载能行业、数据中心等用户对绿色电力的支付意愿提升，进而影响绿色电力中长期合同价格、区域消纳空间及系统负荷特性。规划研究中应区分物理消纳电量与绿证环境权益，在分区域可再生电力需求预测中前置绿证价格、总量扣除松紧度等情景，校核风电、光伏、水电的消纳空间与利用小时数，并量化高载能用户绿电消费对系统峰谷差的影响。"
+ },
+ "highlights": [
+  {
+   "text": "以各地区2020年可再生能源电力消费量为基数，“十四五”期间每年较上一年新增的可再生能源电力消费量，在全国和地方能源消费总量考核时予以扣除。",
+   "quote": "以各地区2020年可再生能源电力消费量为基数，“十四五”期间每年较上一年新增的可再生能源电力消费量，在全国和地方能源消费总量考核时予以扣除。",
+   "locator": "一、（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "绿证是可再生能源电力消费的凭证，省级区域及企业可再生能源消费量均以持有当年度绿证作为核算基准。",
+   "quote": "可再生能源绿色电力证书（以下简称“绿证”）是可再生能源电力消费的凭证。各省级行政区域可再生能源消费量以本省各类型电力用户持有的当年度绿证作为相关核算工作的基准。",
+   "locator": "二、（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "在“十四五”省级节能目标责任评价考核中，新增可再生能源电力消费量从能源消费总量中扣除，但仍纳入能耗强度考核。",
+   "quote": "在“十四五”省级人民政府节能目标责任评价考核中，将新增可再生能源电力消费量从各地区能源消费总量中扣除，但仍纳入能耗强度考核。",
+   "locator": "四、（一）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算时锁定各省2020年可再生电力消费量为扣减基数，逐年滚动扣除新增量；在电力市场仿真中引入绿证价格参数，设置强、弱两种绿电消费偏好情景，分别校核绿电交易电量、省间交易电量及绿证价格对市场均衡的影响；在能源消费总量核算中，对比扣减前后对高载能行业用能约束的松紧变化。",
+ "locator": "一、（二）；二、（一）、（二）；三、（二）；四、（一）；五、（一）、（二）",
+ "keyTerms": [
+  "能耗强度考核",
+  "可再生能源电力消费量",
+  "节能目标责任评价考核"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家统计局",
+  "国家能源局"
+ ],
+ "reviewNote": "文件落款日期为2022年8月15日，通知文号日期为2022年11月16日，引用时以正文内容为准，不标注具体发文日；后续绿证全覆盖、能耗双控向碳排放双控转变等政策演进需同步参照。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

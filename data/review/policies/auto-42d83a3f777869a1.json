@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-42d83a3f777869a1",
+ "title": "关于做好2023年电力中长期合同签订履约工作的通知(发改运行〔2022〕1861号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202212/t20221222_1343756.html",
+ "category": "market",
+ "status": "published",
+ "generatedAt": "2026-12-12T17:57:14+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 22.48,
+  "finalScore45": 27.12,
+  "scoreGain45": 4.64,
+  "reasoningTokens": 11497,
+  "completionTokens": 18260,
+  "totalTokens": 50206,
+  "totalLatencySec": 162.44,
+  "pricingWindow": "off_peak",
+  "charCount": 1011,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2939,
+    "completionTokens": 4516,
+    "totalTokens": 10951,
+    "latencySec": 42.78,
+    "deterministicScore45": 22.48,
+    "anchorQuoteScore15": 10.22,
+    "terminologyScore12": 2.6,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.71,
+    "uniqueDomainTerms": 3,
+    "totalChars": 1009,
+    "hardPass": false,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3017,
+    "completionTokens": 4728,
+    "totalTokens": 13241,
+    "latencySec": 45.67,
+    "deterministicScore45": 25.38,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 1.73,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.33,
+    "uniqueDomainTerms": 2,
+    "totalChars": 1009,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮部分quote未逐字精确匹配且超出80字限制，如分时段条款引用原文出现截断错误。",
+      "微观机制拆解中使用了“签约侧”“分时段侧”“跨省区侧”等生硬造词，不符合行业专报行文习惯。",
+      "宏观定位首句提炼层级不足，未充分突出中长期合同“压舱石”定位及其与现货市场衔接的统筹考虑。",
+      "供需影响部分“基准情景”等表述偏模型化，缺乏行业专报话语特征。"
+     ],
+     "upgradesApplied": [
+      "逐字核对原文，将每条highlight的quote压缩至80字以内并保证连续精确匹配。",
+      "将“签约侧”等改为“签约环节”“分时段交易方面”“跨省区交易方面”等规范表达。",
+      "宏观定位首句强化制度坐标与机制失灵研判，突出“压舱石、稳定器”功能和现货衔接导向。",
+      "供需影响改用“测算边界条件”“分档情景”等业内常用表述，增强专报语感。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2220,
+    "completionTokens": 4058,
+    "totalTokens": 12679,
+    "latencySec": 33.82,
+    "deterministicScore45": 26.09,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 2.59,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.18,
+    "uniqueDomainTerms": 3,
+    "totalChars": 1028,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "原稿宏观定位中“以电力中长期合同‘压舱石、稳定器’功能为制度坐标”的“制度坐标”表述略显抽象，行业专报更习惯直接点明“以稳定中长期合同、发挥压舱石作用为主线”。",
+      "原稿“高耗能企业交易价格不受燃煤基准价上浮20%限制”的机制提炼写为“取消高耗能企业参与市场交易的价格上限约束”，易被误解为完全取消上限，原文仅放开上浮20%的限制。",
+      "原稿供需影响部分“负荷曲线按尖峰、深谷至少5段重构”中“重构”带有技术说明书腔，行业专报宜用“划分”或“细化”。",
+      "原稿供需影响部分首句直接进入技术要点，缺少一句总体定性判断，专报语态应先立论再展开。"
+     ],
+     "upgradesApplied": [
+      "宏观定位改为“紧扣电力中长期合同‘压舱石、稳定器’作用，以稳定中长期合同、发挥压舱石作用为主线”，更加自然庄重。",
+      "将“取消价格上限约束”改为“价格不受燃煤基准价上浮20%限制，上浮空间进一步打开”，准确反映规则实质。",
+      "将“重构”统一改为“划分”，并通篇打磨用词，去除技术说明书痕迹，使表述贴近中电联、国网能源院专报习惯。",
+      "供需影响部分首句增加“在开展用电需求预测和电力平衡分析时，应更加注重分时段曲线和尖峰负荷特性”的总体判断，提升提炼层级。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3321,
+    "completionTokens": 4958,
+    "totalTokens": 13335,
+    "latencySec": 40.17,
+    "deterministicScore45": 27.12,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 3.47,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.33,
+    "uniqueDomainTerms": 4,
+    "totalChars": 1011,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句提炼层级一般，未直接点出制度坐标与解决的机制失灵",
+      "micro部分存在“分时段交易时段数量”等重复表述，行文不够简练",
+      "supplyDemandImpact字数略超上限，部分表述可进一步压缩",
+      "highlights第一条text可更紧凑，突出量化底线"
+     ],
+     "upgradesApplied": [
+      "macro改为专报定论式表述，首句点明以强化电力中长期合同“压舱石、稳定器”作用为主线、针对机制短板",
+      "micro消除重复时段表述，改为“分时段交易方面”，整体语句更顺畅",
+      "supplyDemandImpact压缩至规定字数内，突出对负荷曲线、可调度电量和电价预测的结构性影响",
+      "highlights text进一步精炼，聚焦签约比例和时段划分等量化规则"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 4518,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "市场化电力用户（含高耗能企业）",
+   "燃煤发电企业",
+   "新能源发电企业",
+   "电网企业",
+   "电力交易机构",
+   "电力调度机构",
+   "地方政府电力主管部门"
+  ],
+  "newExpressions": [
+   {
+    "term": "市场化电力用户与燃煤发电企业中长期合同签约比例量化底线",
+    "note": "明确市场化用户年度合同电量高于上一年度用电量80%、全年高于90%；燃煤发电企业年度不低于上一年实际发电量80%、月度及以上不低于90%，水电和新能源占比较高省份可适当放宽，通过量化指标压实高比例签约责任。",
+    "locator": "一（一）"
+   },
+   {
+    "term": "分时段签约时段数量由3—5段增加至5段以上并明确尖峰、深谷时段",
+    "note": "首次对交易时段数量提出“5段以上”的明确要求，并要求结合用电负荷与新能源出力特性明确尖峰、深谷时段，分时段签约规模、比例均不得低于上一年度，推动中长期合同曲线更加精细并与现货市场有效衔接。",
+    "locator": "二（一）"
+   },
+   {
+    "term": "高耗能企业交易价格不受燃煤基准价上浮20%限制",
+    "note": "高耗能企业交易价格上浮空间进一步打开，供应紧张时可优先出清其他企业交易电量，同时优先推动高耗能用户落实可再生能源消纳责任权重，以价格信号引导合理用电并强化绿电消纳责任。",
+    "locator": "四（三）"
+   }
+  ],
+  "macro": "该通知以强化电力中长期合同“压舱石、稳定器”作用为主线，针对年度签约覆盖不足、时段划分粗放、跨省区合同机制不健全及高耗能电价约束偏紧等机制短板，从高比例签约、分时段签约、跨省区机制、价格形成、灵活调整、履约监管六个方面系统施策，推动中长期与现货市场有效衔接，稳定供需预期、提升电力保供能力，是新型电力系统下电力市场化保供制度的重要完善。",
+  "micro": "签约环节明确市场化用户年度合同电量高于上年用电量80%、全年高于90%，燃煤发电企业年度不低于上年实际发电量80%、月度及以上不低于90%，水电和新能源占比较高省份可适当放宽。分时段交易方面，交易时段数量由3—5段增至5段以上，按需明确尖峰、深谷时段，分时段签约规模、比例不得低于上年度。跨省区交易中，未明确送电主体的优先发电计划年度签约比例不低于年度送电规模90%。价格机制上，鼓励合同设立交易电价与煤、气价格联动条款，高耗能企业交易价格不受燃煤基准价上浮20%限制，绿电价格分别明确电能量价格和环境价值。偏差结算按“照付不议、偏差结算”原则建立机制，现货运行期间偏差电量按现货规则结算。",
+  "supplyDemandImpact": "在用电需求预测和电力平衡分析中，应将中长期合同签约比例作为关键边界条件，按80%、90%设置情景，测算合同覆盖下的可调度电量与高峰时段缺口；负荷曲线需按尖峰、深谷至少5段细化，校核尖峰时段可签约电量与可用出力的匹配性；高耗能电价不设上限与峰谷价差拉大对高峰负荷有抑制作用，需求响应潜力评估应纳入价格信号；燃煤、燃气价格联动条款为燃料成本传导提供通道，电价预测需设置燃料价格波动情景。"
+ },
+ "highlights": [
+  {
+   "text": "市场化用户年度中长期合同签约电量高于上年用电量80%、全年高于90%；燃煤发电企业年度不低于80%、月度及以上不低于90%，水电和新能源占比较高省份可适当放宽。",
+   "quote": "市场化电力用户2023年年度中长期合同签约电量应高于上一年度用电量的80%，并通过后续季度、月度、月内合同签订，保障全年中长期合同签约电量高于上一年度用电量的90%。",
+   "locator": "一（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "分时段签约时段数量由3—5段增至5段以上，按需明确尖峰、深谷时段，2023年分时段签约规模、比例均不得低于上一年度。",
+   "quote": "交易时段数量由3—5段增加至5段以上，结合各地实际用电负荷与新能源出力特性，按需明确划分尖峰、深谷时段。",
+   "locator": "二（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "高耗能企业交易价格不受燃煤基准价上浮20%限制，供应紧张时优先出清其他企业电量，并优先推动落实可再生能源消纳责任权重。",
+   "quote": "高耗能企业交易价格不受燃煤基准价上浮20%限制。",
+   "locator": "四（三）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在年度电力平衡测算中，将市场化用户中长期合同签约率设为80%、90%两档，煤电设为80%、90%，测算合同覆盖下可调度电量与缺口；负荷曲线按尖峰、深谷至少5段划分，评估峰谷价差拉大和高耗能价格上浮空间对尖峰负荷的削减量；偏差结算成本按“照付不议”规则计入发电侧报价策略；跨省区优先发电计划签约率按90%测算省间送电能力。",
+ "locator": "主要条款：一（一）（三）、二（一）（二）、三（二）、四（三）（四）、五（三）、六（二）",
+ "keyTerms": [
+  "分时段签约"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "复核提示：原文落款日期为2022年12月2日，与标题标注2022-12-21不一致，引用时应以原文落款为准；分时段签约“规模、比例均不得低于上一年度”未给出上年具体数值，测算时需结合实际数据设定；高耗能企业目录清单由地方动态完善，模型中需按地方清单口径识别用户。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "publishedAt": "2026-12-12T18:02:17+08:00"
+}

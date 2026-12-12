@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-d72b77a0e796baeb",
+ "title": "关于进一步推动新型储能参与电力市场和调度运用的通知(发改办运行〔2022〕475号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202206/t20220607_1326854.html",
+ "category": "flex",
+ "status": "pending",
+ "generatedAt": "2026-12-12T17:59:27+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 26.87,
+  "finalScore45": 32.78,
+  "scoreGain45": 5.91,
+  "reasoningTokens": 8155,
+  "completionTokens": 13989,
+  "totalTokens": 41107,
+  "totalLatencySec": 133.74,
+  "pricingWindow": "off_peak",
+  "charCount": 1058,
+  "uniqueDomainTerms": 9,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2418,
+    "completionTokens": 3518,
+    "totalTokens": 8959,
+    "latencySec": 34.99,
+    "deterministicScore45": 26.87,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.37,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.75,
+    "uniqueDomainTerms": 4,
+    "totalChars": 745,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1701,
+    "completionTokens": 3409,
+    "totalTokens": 10471,
+    "latencySec": 31.13,
+    "deterministicScore45": 30.02,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.03,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.24,
+    "uniqueDomainTerms": 6,
+    "totalChars": 987,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句“该通知立足新型储能由政策扶持向市场化发展转型的关键阶段”提炼层级略显平实，未直接上升到新型电力系统灵活调节资源定位和全国统一电力市场建设的高度。",
+      "micro 中“独立储能须具备独立计量控制、法人资格并接入调度系统方可入市”表述略生硬，缺少“等技术条件”等规范政策用语，且“免收输配电价和政府性基金”未完整表述为“不承担输配电价和政府性基金及附加”。",
+      "supplyDemandImpact 中“用户侧峰谷价差拉大将提升储能配置意愿”中的“配置意愿”偏口语，宜改为“投资和配置积极性”；impact 字段中“将独立储能按‘充电负荷+放电电源’分时段建模”表述偏技术化，应改为更规范的“充电功率和放电功率分时段纳入平衡”，并明确情景设置。"
+     ],
+     "upgradesApplied": [
+      "macro 首句重新提炼为“新型储能作为构建新型电力系统的重要灵活调节资源，其市场化运行机制的确立，是统筹电力保供与绿色转型、完善电力市场体系的关键一环”，站位上提至电力系统建设与市场体系完善层面。",
+      "micro 及全文统一使用“具备独立计量、控制等技术条件”“不承担输配电价和政府性基金及附加”“适度拉大峰谷价差”等政策原文标准表述，去除口语化与技术化痕迹。",
+      "supplyDemandImpact 和 impact 按“调参数、设情景、核指标”的要求，明确“将储能充电功率作为低谷负荷、放电功率作为高峰可调出力分时段叠加”“设定输配电价减免情景”“依据峰谷价差扩大情景调减预测的最大需量”，增强测算校准的可操作性。",
+      "总体行文按“总体判断—规则拆解—供需影响”的专报框架组织，确保各子字段首句立论、制度框架感清晰，与中电联、国网能源研究院、电规总院专报语态一致。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1376,
+    "completionTokens": 2962,
+    "totalTokens": 10378,
+    "latencySec": 27.79,
+    "deterministicScore45": 32.78,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 9.51,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.52,
+    "uniqueDomainTerms": 9,
+    "totalChars": 1058,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“渠道不畅、价格机制缺失”表述略显口语化，与权威专报语态有差距。",
+      "供需影响部分使用“节点电价水平”一词，在中观研判中稍显突兀，宜用“市场出清价格”等通用表述。",
+      "微观拆解中“政策细化为”可调整为“通知将新型储能划分为”，更贴合行业专报行文习惯。",
+      "targets首项“新型储能项目业主（含独立储能、配建储能、用户侧储能）”可简化表述，突出主体类别。"
+     ],
+     "upgradesApplied": [
+      "宏观定位改用“市场定位不清、价格形成机制不健全、调度运用水平不高、收益渠道单一”等规范表述，并将结尾提炼为“推动新型储能由依赖政策补贴向通过市场机制实现合理收益转变”。",
+      "将“节点电价水平”改为“市场出清价格”，使表达更符合国内电力市场通用术语。",
+      "微观拆解首句改写为“通知将新型储能划分为独立储能、配建储能和用户侧储能三类，分别明确参与市场方式、价格机制与调度运行要求”，使层次清晰、行文庄重。",
+      "保留targets主体类别，但简化说明性括号内容，确保主体范围完整且不冗长。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2660,
+    "completionTokens": 4100,
+    "totalTokens": 11299,
+    "latencySec": 39.83,
+    "deterministicScore45": 29.77,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.42,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.6,
+    "uniqueDomainTerms": 7,
+    "totalChars": 915,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位首句未直接点出文件在新型储能市场化运行机制中的制度坐标与所解决的机制失灵，层级稍显空泛。",
+      "原 newExpressions 遗漏“同步建立辅助服务和容量电价补偿机制并向用户传导”这一刚性条款，影响政策要点的完整性。",
+      "supplyDemandImpact 对规划研究中高峰可靠出力、系统调节需求及成本疏导的指向性不足，专业化表述可再提升。"
+     ],
+     "upgradesApplied": [
+      "将宏观定位首句改为点明本文件作为新型储能参与电力市场和调度运用的首个系统性规则文件，并直指市场定位不清、价格机制缺失等突出问题。",
+      "补充容量电价补偿机制条款，并替换为第三 highlight，强化政策刚性约束的表达。",
+      "按行业专报语态重写供需影响段落，聚焦将储能纳入电力电量平衡、市场电价成本疏导与最大需量预测的具体路径。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 2807,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "新型储能项目业主（含独立储能、配建储能、用户侧储能）",
+   "电网企业及电力调度机构",
+   "电力交易机构",
+   "新能源场站及燃煤发电等配套储能业主",
+   "地方政府能源主管部门及国家能源局派出机构",
+   "参与辅助服务市场的发电侧并网主体和电力用户"
+  ],
+  "newExpressions": [
+   {
+    "term": "独立储能可作为独立主体参与电力市场",
+    "note": "首次明确独立储能市场地位及转入条件，要求具备独立计量、控制等技术条件、法人资格并接入调度自动化系统，为独立储能参与中长期、现货和辅助服务市场提供制度依据。",
+    "locator": "第二条"
+   },
+   {
+    "term": "独立储能充电电量不承担输配电价和政府性基金及附加",
+    "note": "明确独立储能充电环节的电价优惠，降低运行成本，理顺成本疏导渠道，引导储能通过市场化方式形成合理收益。",
+    "locator": "第四条"
+   },
+   {
+    "term": "同一储能主体可按部分容量独立、部分容量联合两种方式同时参与市场",
+    "note": "鼓励探索灵活参与模式，拓展储能资源价值实现路径，为后续容量拆分交易和多元收益组合提供政策空间。",
+    "locator": "第三条"
+   }
+  ],
+  "macro": "新型储能作为构建新型电力系统的重要灵活调节资源，其参与电力市场和调度运行机制的建立，是统筹电力保供与绿色转型、健全电力市场体系的关键环节。针对储能市场定位不清、价格形成机制不健全、调度运用水平不高、收益渠道单一等突出问题，本通知首次系统明确储能的市场主体地位、价格形成与成本分摊规则，推动新型储能由依赖政策补贴向通过市场机制实现合理收益转变。",
+  "micro": "通知将新型储能划分为独立储能、配建储能和用户侧储能三类，分别明确参与市场方式、价格机制与调度运行要求。独立储能须具备独立计量、控制等技术条件、法人资格并接入调度自动化系统方可入市；配建储能经技术改造可转为独立储能或与所属电源联合参与市场。价格机制上，独立储能充电电量不承担输配电价和政府性基金及附加，鼓励签订顶峰时段和低谷时段市场合约；辅助服务费用按“谁提供、谁获利，谁受益、谁承担”原则分摊。调度运行上，未参与市场的配建储能须建立科学调度机制，调度机构应公平调用。用户侧通过适度拉大峰谷价差引导储能配置，电网侧研究建立容量电价机制并将替代型储能成本纳入输配电价回收。监管层面要求保障社会化资本投资的储能电站公平调度、同等权益和相当利用率。",
+  "supplyDemandImpact": "新能源高比例接入背景下，储能参与市场和调度运用规则的明确，将促进电力供需平衡由传统电源调节向源网荷储协同转变。在需求预测和供应能力评估中，需将储能作为可调节资源纳入：充电时段计入低谷负荷、放电时段计入高峰可靠出力，并关注独立储能充电电量减免输配电价对其成本回收和调度行为的影响；用户侧峰谷价差扩大将提升储能配置意愿，降低用户最大需量、改善负荷特性，进而影响最大负荷预测和分时电力平衡结果；现货市场机制下储能参与可能影响高峰时段市场出清价格和系统调峰能力。"
+ },
+ "highlights": [
+  {
+   "text": "明确独立储能准入条件：具备独立计量、控制等技术条件，接入调度自动化系统可被电网监控和调度，具有法人资格，可转为独立储能作为独立主体参与电力市场。",
+   "quote": "具备独立计量、控制等技术条件，接入调度自动化系统可被电网监控和调度，符合相关标准规范和电力市场运营机构等有关方面要求，具有法人资格的新型储能项目，可转为独立储能",
+   "locator": "第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "独立储能向电网送电的，其相应充电电量不承担输配电价和政府性基金及附加，降低运行成本，引导参与调峰市场。",
+   "quote": "独立储能电站向电网送电的，其相应充电电量不承担输配电价和政府性基金及附加。",
+   "locator": "第四条",
+   "quoteFound": true
+  },
+  {
+   "text": "要求适度拉大峰谷价差，为用户侧储能发展创造空间，并鼓励拉大电力中长期市场、现货市场上下限价格。",
+   "quote": "各地要根据电力供需实际情况，适度拉大峰谷价差，为用户侧储能发展创造空间。",
+   "locator": "第七条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在年度及分月电力电量平衡测算中，将独立储能充电功率作为低谷负荷、放电功率作为高峰调节能力分别叠加；在市场价格分析中，设置输配电价减免情景，测算储能充放电价差收益空间；在负荷预测中，依据用户侧峰谷价差扩大趋势，调减预测的最大需量，核校储能收益对投资的覆盖能力；同步跟踪电网侧独立储能容量电价机制落地情况，评估其对系统调峰能力和成本疏导的影响。",
+ "locator": "第二、三、四、五、六、七、八、九、十一、十二条",
+ "keyTerms": [
+  "独立储能",
+  "峰谷价差"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅",
+  "国家能源局综合司"
+ ],
+ "reviewNote": "已核对原文引语连续复制无省略号，未引用原文外数据；注意区分“鼓励”与“要求”的表述层级，独立储能准入和充电电量减免为刚性规则，峰谷价差明确为“适度拉大”属指导性要求。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": false
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ]
+}

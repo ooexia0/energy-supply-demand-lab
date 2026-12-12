@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-167315a845941067",
+ "title": "关于核定雁淮、扎青特高压直流工程输电价格的通知(发改价格〔2022〕1777号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202212/t20221206_1343327.html",
+ "category": "market",
+ "status": "pending",
+ "generatedAt": "2026-12-12T17:56:53+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 28.63,
+  "finalScore45": 31.87,
+  "scoreGain45": 3.24,
+  "reasoningTokens": 8840,
+  "completionTokens": 15145,
+  "totalTokens": 37366,
+  "totalLatencySec": 141.62,
+  "pricingWindow": "off_peak",
+  "charCount": 814,
+  "uniqueDomainTerms": 6,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1349,
+    "completionTokens": 2668,
+    "totalTokens": 6799,
+    "latencySec": 28.33,
+    "deterministicScore45": 28.63,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 3.96,
+    "disciplineScore10": 8.71,
+    "structureScore8": 1.59,
+    "uniqueDomainTerms": 3,
+    "totalChars": 811,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1914,
+    "completionTokens": 3580,
+    "totalTokens": 9556,
+    "latencySec": 34.28,
+    "deterministicScore45": 30.29,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 4.93,
+    "disciplineScore10": 8.6,
+    "structureScore8": 2.07,
+    "uniqueDomainTerms": 4,
+    "totalChars": 769,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句“该通知依据……核定……是……具体举措”直接陈述政策动作，未上升到跨区资源优化配置与全国统一电力市场建设的高度，提炼层级不足。",
+      "micro 中“降低电网降低线损的积极性风险由电网承担”表述生涩绕口，不符合国内专报平实顺畅的表达习惯。",
+      "supplyDemandImpact 首句直接进入参数设定，缺乏对研究意义的提炼性交代，行业专报惯常先明确研究定位再给参数。",
+      "impact 语句偏长且小数位不统一，可进一步压缩并统一为相同精度。"
+     ],
+     "upgradesApplied": [
+      "macro 首句改写为“跨省跨区专项工程输电价格是促进电力资源大范围优化配置、支撑跨区电力交易平稳运行的重要价格机制”，从全国统一电力市场与资源优化配置全局高度点明制度坐标。",
+      "micro 线损偏差机制改为直接分情形表述：“若实际线损率高于定价线损率，超出的损耗成本由电网企业自行承担；若低于定价线损率，节约的线损收益由电网企业与电力用户各分享50%”，语言平实清晰。",
+      "supplyDemandImpact 先给出“统筹输电价格与线损率作为基础边界”的研究定位，再列具体参数与测算方向。",
+      "impact 压缩为约100字，统一参数精度为元/千瓦时四舍五入至四位小数，并将线损偏离情景、核算指标表述得更简洁。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1819,
+    "completionTokens": 3494,
+    "totalTokens": 9672,
+    "latencySec": 29.84,
+    "deterministicScore45": 29.5,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 4.86,
+    "disciplineScore10": 7.97,
+    "structureScore8": 1.98,
+    "uniqueDomainTerms": 4,
+    "totalChars": 825,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "micro中的“形成激励相容的线损管控机制”略显生硬，未使用国内监管语态惯用的“激励约束”表述。",
+      "macro首句提炼层级不足，未直接点破线损偏差成本分担规则缺失的制度空白，仅停留在“重要价格机制”层面。",
+      "supplyDemandImpact中“应将统筹输电价格与线损率作为基础边界”句式不够顺畅，可调整为“统筹运用输电价格与核价线损率”以更符合专业行文。",
+      "targets中“购售电主体（受输电价格及线损机制间接约束）”表述略显冗长，可做简化，避免重复界定。"
+     ],
+     "upgradesApplied": [
+      "将“形成激励相容的线损管控机制”改写为“形成促进降损的激励约束机制”，用词更贴近价格监管文件表述习惯。",
+      "macro首句改为点明制度坐标与解决的机制失灵：“跨省跨区专项工程输电价格是跨区电力交易的基础价格参数……此次建立线损偏差风险收益共担规则，填补了线损偏差成本在电网企业与用户之间分担不清晰的制度空白”，从而提升提炼层级。",
+      "supplyDemandImpact改为“应统筹运用输电价格与核价线损率，作为送端标煤折价、受端落地电价测算的基础边界”，行文更顺畅。",
+      "targets中简化为“参与跨省跨区交易的购售电主体”，避免冗余括注，保持专报简洁风格。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3758,
+    "completionTokens": 5403,
+    "totalTokens": 11339,
+    "latencySec": 49.17,
+    "deterministicScore45": 31.87,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 6.71,
+    "disciplineScore10": 8.26,
+    "structureScore8": 2.21,
+    "uniqueDomainTerms": 6,
+    "totalChars": 814,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "supplyDemandImpact 中“作为送端标煤折价、受端落地电价测算的基础边界”一句引入了与原文无关的“标煤折价”，且不符合落地电价测算通行表述。",
+      "targets 中“参与跨省跨区交易的购售电主体”指代笼统，未按发电企业、售电公司、电力用户等主体类别细分。",
+      "impact 中“过网价”一词口语化，与行业专报严谨语态不符，应使用“输电价格”。",
+      "macro 首句未明确嵌入全国统一电力市场建设宏观背景，提炼站位可再提升。"
+     ],
+     "upgradesApplied": [
+      "macro 首句改写为“在全国统一电力市场建设背景下，跨省跨区专项工程输电价格是形成受端落地电价的基础参数，直接关系跨区电力资源优化配置与送受端利益协调”，提升站位与制度框架感。",
+      "supplyDemandImpact 删除“送端标煤折价”，聚焦输电价格、核价线损率对受端落地电量与价格的影响，表述更聚焦更规范。",
+      "targets 细化为“国家电网有限公司及所属运营电网企业”“参与交易的发电企业、售电公司和电力用户”“相关省级价格主管部门”，主体范围更明确。",
+      "impact 将“过网价”改为“输电价格”，并补充“迎峰度夏度冬高负荷时段应重点校核送电通道利用水平”，增强对供需研究的可操作性。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 360,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "国家电网有限公司及所属运营雁淮、扎青特高压直流工程的电网企业",
+   "参与相关跨省跨区交易的发电企业、售电公司和电力用户",
+   "陕西省、内蒙古自治区、辽宁省、吉林省、黑龙江省、江苏省、山东省发展改革委"
+  ],
+  "newExpressions": [
+   {
+    "term": "雁淮特高压直流工程输电价格为每千瓦时3.59分（含税，含输电环节线损，线损率2.77%）",
+    "note": "首次核定该工程输电价格和核价线损率，明确价格含税并含输电环节线损，为跨区交易结算提供直接依据。",
+    "locator": "第一条"
+   },
+   {
+    "term": "扎青特高压直流工程输电价格为每千瓦时4.12分（含税，含输电环节线损，线损率2.69%）",
+    "note": "首次核定该工程输电价格和核价线损率，体现不同直流工程投资与运行成本差异，为跨区交易提供价格基准。",
+    "locator": "第二条"
+   },
+   {
+    "term": "实际线损率超过定价线损率风险由电网企业承担，低于定价线损率收益由电网企业和电力用户各分享50%",
+    "note": "建立线损偏差风险收益共担机制，超过核价线损率的风险由电网企业承担，低于核价线损率的收益由电网企业与电力用户各分享50%，形成降损激励约束。",
+    "locator": "第三条"
+   }
+  ],
+  "macro": "在全国统一电力市场建设背景下，跨省跨区专项工程输电价格是形成受端落地电价的基础参数，直接关系跨区电力资源优化配置与送受端利益协调。此次核定雁淮、扎青两条特高压直流输电价格，并明确线损偏差风险收益共担规则，填补了线损偏差成本在电网企业与用户之间分担不清晰的制度空白，有利于稳定跨区交易价格预期，提升跨区余缺互济与资源优化配置效率。",
+  "micro": "两条直流工程均实行单一制电量电价，输电价格含税并已包含输电环节线损费用，按实际输送电量结算，不另行收取容量电价。核价线损率是价格构成中的固定参数；实际运行线损率超过核价线损率时，超出损耗对应的成本由电网企业自行承担；低于核价线损率时，节约的线损收益由电网企业与电力用户各分享50%，形成促进降损的激励约束机制。上述价格自通知印发之日起执行。",
+  "supplyDemandImpact": "在开展跨省跨区送电成本测算、受端落地电价分析及区域电力电量平衡校核时，应将核定的输电价格与核价线损率作为基础边界。雁淮直流输电价格每千瓦时3.59分、线损率2.77%，扎青直流每千瓦时4.12分、线损率2.69%，需据此对送端上网电量折减形成受端落地电量和价格。实际线损率偏离核价值将改变电网企业收益和用户购电成本，进而影响跨区交易电量安排与送电调度优先序。"
+ },
+ "highlights": [
+  {
+   "text": "雁淮特高压直流工程输电价格为每千瓦时3.59分，含税并含输电环节线损，线损率2.77%。",
+   "quote": "雁淮特高压直流工程输电价格为每千瓦时3.59分（含税，含输电环节线损，线损率2.77%）。",
+   "locator": "第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "扎青特高压直流工程输电价格为每千瓦时4.12分，含税并含输电环节线损，线损率2.69%。",
+   "quote": "扎青特高压直流工程输电价格为每千瓦时4.12分（含税，含输电环节线损，线损率2.69%）。",
+   "locator": "第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "实际线损率超过定价线损率风险由电网企业承担，低于定价线损率收益由电网企业和电力用户各分享50%。",
+   "quote": "上述工程实际运行中输电线损率超过定价线损率带来的风险由电网企业承担，低于核价线损率产生的收益由电网企业和电力用户各分享50%。",
+   "locator": "第三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "电力电量平衡测算中，将雁淮、扎青直流输电价格分别设为0.0359元/千瓦时、0.0412元/千瓦时，按核价线损率2.77%、2.69%对送端电量折减形成受端落地电量；另设实际线损率偏离核价值±0.5个百分点情景，核算电网线损损益、用户购电成本变化及对跨区交易电量、落地价格的影响。迎峰度夏度冬高负荷时段应重点校核送电通道利用水平。",
+ "locator": "第一条、第二条、第三条及文末执行日期",
+ "keyTerms": [
+  "雁淮特高压直流",
+  "扎青特高压直流",
+  "线损率"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委"
+ ],
+ "reviewNote": "通知落款日期为2022年11月23日，执行起始日按“自印发之日起执行”认定。两条直流工程起点与落点原文未载明，但不影响价格机制研判。线损偏差风险收益共担机制未明确实际线损率统计口径和结算周期，研究时宜以电网企业披露的实际运行线损率为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ]
+}
