@@ -112,9 +112,9 @@ def build_rag_corpus() -> dict[str, Any]:
         "nav:architecture",
         "M00_platform_architecture",
         "平台架构总览",
-        "能源电力供需研究平台八大栏目、68篇专报、15大定量工具与全站导航索引",
+        "能源电力供需研究平台八大栏目、68篇专报、19大定量工具与全站导航索引",
         "#overview",
-        "平台架构 栏目 导航 全部内容 功能 模块 目录 68篇报告 15个工具 八大栏目",
+        "平台架构 栏目 导航 全部内容 功能 模块 目录 68篇报告 19个工具 八大栏目",
         "本平台包含八大核心栏目：1)【总览】(#overview, #atlas) 全国与31省四维供需地图、跨区通道；"
         "2)【热点研判】(#hotspot, #hotspot/daily, #hotspot/calendar) 自动滚动演进热点专题、2026每日精选动态、35项数据发布日历；"
         "3)【数据】(#data, #econ, #demand, #world, #world/elec, #energy, #supply/weather, #load, #load/dc, #load/hvac, #data/sources-nav) "
@@ -124,7 +124,7 @@ def build_rag_corpus() -> dict[str, Any]:
         "6)【知识】(#knowledge, #knowledge/terms, #knowledge/mechanisms, #knowledge/tables, #knowledge/cases, #graph, #literature) "
         "30个核心名词口径、15张市场与电价机制卡、3张经验弹性速查总表、250篇电力市场实证案例、611节点知识图谱、58篇学术文献与10份国际报告；"
         "7)【研究】(#briefs, #short-term, #trends) 共68篇全文报告：4篇白底A4专项深度专报(全国与31省十五五能源电力规划剖析/算力/V2G/绿氢)、2篇月度电经简报、2篇参阅周报、11篇短期区域迎峰保供专报、49篇7经济体×7领域中长期趋势专论；"
-        "8)【工具】(#tools) 15个规划前端定量工作台：“电力—经济”双向耦合预测与景气反演(#tools/econ-coupling)、LEAP终端部门能源与电气化预测(#tools/leap-forecast)、多模型预测交叉对账总控台(#tools/model-ensemble)、柔性负荷与VPP削峰测算(#tools/flex-demand)、产业电碳算协同与绿电核算(#tools/green-power-carbon)、中美日欧2028-2040算力用电预测(#tools/aidc-forecast)、十五五双口径中长期负荷预测(#tools/midlong-forecast)、"
+        "8)【工具】(#tools) 19个规划前端与“电力看经济”标准定量工作台（覆盖24项标准方法）：电力经济增速差与三口径弹性(#tools/pe-gap-elasticity)、区域Shift-Share与景气扩散变点(#tools/pe-shift-index)、产业链时差DEA与冲击DID/合成控制(#tools/pe-chain-did)、MIDAS混频经济跟踪与大项目爬坡及WLS分层协调(#tools/pe-midas-reconcile)、“电力—经济”双向耦合预测与景气反演(#tools/econ-coupling)、LEAP终端部门能源与电气化预测(#tools/leap-forecast)、多模型预测交叉对账总控台(#tools/model-ensemble)、柔性负荷与VPP削峰测算(#tools/flex-demand)、产业电碳算协同与绿电核算(#tools/green-power-carbon)、中美日欧2028-2040算力用电预测(#tools/aidc-forecast)、十五五双口径中长期负荷预测(#tools/midlong-forecast)、"
         "短期12个月滚动与气象校准回测(#tools/forecast, #tools/weather-norm)、投入产出与10省LMDI分解(#tools/lmdi-econ)、源荷调节成本量级对比(#tools/load-balance)、"
         "36项核验技术经济参数库(#tools/params)、燃料替代与成本联动(#tools/fuel, #tools/econ, #tools/security)。严守规划前端供需平衡边界，不越界替代输配电网架潮流仿真。"
     )
@@ -1312,6 +1312,51 @@ def build_rag_corpus() -> dict[str, Any]:
         )
 
 
+    add(
+        "forecast:batch8:pe_24_methods_matrix",
+        "M19_forecast_workbenches",
+        "电力看经济“2+22”二十四项标准方法体系索引",
+        "“电力看经济”五类业务场景（四看、创新高、外部变化、增速差异、产业链）与24项标准量化模型全映射",
+        "#tools",
+        "电力看经济 16332 标准范式 24项模型 2+22 五类场景 电力四看 增速差异 产业链上下游 #tools",
+        "系统覆盖《“电力看经济”分析标准范式及模型研究》2项共性底座（方法1季节日历调整、方法2分层抽样与调查整理）与4类22项功能模型：监测识别（方法3增长贡献、方法4合成景气与50荣枯扩散指数、方法5负荷聚类、方法6区位商与Shift-Share偏离份额、方法7历史纪录核定）、归因解释（方法8两侧增速差拉动分解、方法9 LMDI分解、方法10气象度日校正、方法11双重差分DID与合成控制SCM、方法12投入产出传导）、关系评估（方法13三口径弹性与ARDL长期弹性、方法14时差交叉相关与ECM、方法15耦合协调度、方法16度电产出与DEA-BCC前沿效率、方法17扩展生产函数防同义反复边界、方法18 MIDAS混频经济跟踪）、预警预测（方法19稳健MAD与CUSUM变点及KLR噪信比、方法20分行业预测、方法21大项目S型爬坡与PUE门禁、方法22 WLS分层预测协调、方法23特殊事件情景修正、方法24度夏度冬阶段需求与营销调度口径转换）。",
+    )
+    add(
+        "forecast:batch8:pe_gap_elasticity",
+        "M19_forecast_workbenches",
+        "电力经济增速差分解与三口径弹性工作台",
+        "方法8两侧增长拉动差额分解、权重错位vs行业量电背离、方法13三口径弹性与方法15耦合协调度",
+        "#tools/pe-gap-elasticity",
+        "增速差异 电力消费弹性 ARDL 权重错位 量电背离 耦合协调度 广东 广西 云南 附录三 #tools/pe-gap-elasticity",
+        "按 D=100(g_E-g_Y)=Σ(p_i-q_i)+R_D 拆解10省区用电拉动与不变价GDP拉动差额，分离两侧权重结构错位与行业量电背离，内置2026Q1粤(+3.0pp/弹性1.6522)桂(+4.1pp/1.8542)滇(+4.1pp/2.3667)实证与附表3-1标准核验算例，以及低分母弹性失真自动预警门禁。",
+    )
+    add(
+        "forecast:batch8:pe_shift_index",
+        "M19_forecast_workbenches",
+        "区域Shift-Share偏离份额、景气扩散指数与稳健MAD异常变点工作台",
+        "方法6区位商与偏离—份额三分量恒等分解、方法4合成景气与扩散指数、方法7/19创新高与稳健MAD/CUSUM/KLR预警",
+        "#tools/pe-shift-index",
+        "区位商 偏离份额 Shift-Share 合成景气指数 扩散指数 荣枯线 电量创新高 MAD CUSUM 噪信比 #tools/pe-shift-index",
+        "支持以南方五省区合计或全国总计为参照零残差分解参照增长、产业结构偏离与地区同业竞争分量；计算100基准合成景气指数与等权/电量加权50荣枯扩散指数；内置2026年5月南网54.5亿kWh三连创新高核定及11省36期1.4826·MAD稳健异常变点扫描。",
+    )
+    add(
+        "forecast:batch8:pe_chain_did",
+        "M19_forecast_workbenches",
+        "产业链时差传导、度电产出DEA效率与外部冲击DID/合成控制工作台",
+        "方法14上下游时差相关与ECM修复、方法16度电产量与DEA-BCC前沿效率、方法11/2外部事件DID与合成控制SCM",
+        "#tools/pe-chain-did",
+        "时差相关 领先滞后 误差修正 ECM 度电产量 DEA 效率前沿 双重差分 DID 合成控制 算力产业链 地缘冲突 #tools/pe-chain-did",
+        "内置智能算力链中游数据中心用电领先信息服务业增加值3个季度(r=0.57 vs 同期0.30)、广东集成电路11.10块/kWh度电产量复算、10省投入导向DEA-BCC效率包络，以及最优非负权重合成控制法SCM与2026地缘油气冲击炼化低基数剥离复算。",
+    )
+    add(
+        "forecast:batch8:pe_midas_reconcile",
+        "M19_forecast_workbenches",
+        "MIDAS混频实时经济跟踪、大项目S型爬坡与WLS分层预测协调工作台",
+        "方法18指数Almon混频GDP Nowcasting、方法21/23大项目与智算S型爬坡及PUE门禁、方法22/24 WLS分层协调与跨专业口径转换",
+        "#tools/pe-midas-reconcile",
+        "MIDAS 混频回归 Nowcasting 项目爬坡 S型曲线 PUE 分层预测协调 WLS 总分打架 统调口径 跨专业口径转换 #tools/pe-midas-reconcile",
+        "支持季初/季中/季末锯齿形尾端高频电量混频预估当季GDP并比对AR(1)回测误差；测算百兆瓦大项目与智算中心接电联调S型爬坡电量（内置5,616MWh核验算例与总表容量禁重复乘PUE门禁）；通过WLS解析投影消除全网—五省—分产业三层加总打架并转换营销售电、全社会用电与调度统调发受电口径。",
+    )
     add(
         "forecast:batch7:econ_coupling",
         "M19_forecast_workbenches",

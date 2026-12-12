@@ -68,7 +68,10 @@ if (page === 'short-term') return ['batch5-short-term.js'];
 if (page === 'trends') return ['domain-trends.js'];
 if (page === 'research') return ['research.js'];
 if (page === 'tools') {
-if (!focus || focus === 'fuel') return [];
+if (focus === 'fuel') return [];
+if (!focus || ['pe-gap-elasticity', 'pe-shift-index', 'pe-chain-did', 'pe-midas-reconcile'].includes(focus)) {
+return ['batch8-power-econ-models.js'];
+}
 if (['econ-coupling', 'leap-forecast', 'flex-demand', 'green-power-carbon', 'model-ensemble'].includes(focus)) {
 return ['batch7-advanced-tools.js'];
 }
@@ -91,6 +94,30 @@ return [];
 const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
 const byId = id => allSeries().find(s => s.id === id);
 const tools = [
+{id:'pe-gap-elasticity', tier:'powerecon', tab:'电力经济增速差与三口径弹性台', type:'方法8·13·15 增速差与弹性', real:true,
+title:'用电增速为何快于 GDP？是高载能权重错位还是行业自身量电背离？',
+body:'依标准方法8、13、15拆解各部门电量拉动与不变价经济拉动百分点差额，同屏对照表观/气象还原/ARDL长期三口径弹性与10省耦合协调度。',
+action:'拆解增速差额与三口径弹性',
+lead:'面向“电力看经济”场景4（电力经济增速差异分析）：严格按标准式(5-13)~(5-14)将总体裂口 D=100(g_E−g_Y) 拆解为各生产部门拉动差 d_i=p_i−q_i 与居民最终消费余项 R_D，进一步分离“高电耗低增加值权重错位”与“行业内部量电背离”；内置分母接近零自动门禁、ARDL动态长期稳态弹性、耦合协调度 D_t，以及 2026Q1 粤桂滇实证与附录三附表3-1数学恒等核验算例。',
+data:'10省区 2020—2025 分产业不变价增加值与行业用电库，“电力看经济”2026Q1粤桂滇实证与附录三标准核验集。'},
+{id:'pe-shift-index', tier:'powerecon', tab:'区域Shift-Share与景气扩散指数台', type:'方法4·6·7·19 区域与景气预警', real:true,
+title:'省区用电增长靠产业结构红利还是同业竞争扩产？回暖面在拓宽吗？',
+body:'贯通区位商 LQ 与偏离—份额三分量零残差分解、100基准合成景气与50荣枯扩散指数，以及抗尖峰掩盖的稳健 MAD+CUSUM 异常变点识别。',
+action:'运行偏离份额与景气变点监测',
+lead:'面向场景1（电力“四看”）与场景2（电量创新高）：① 方法6支持以南方五省区总计或全国总计为参照系，将省区实际增量零残差拆解为参照增长、产业结构偏离与地区同业竞争三分量；② 方法4固定校准期参数编制100基准合成景气指数，并对照单元等权与电量规模加权50荣枯扩散指数；③ 方法7与方法19执行历史最高纪录核定（含南网54.5亿度三连创新高复算）、1.4826·MAD稳健Z分数、CUSUM变点及KLR噪信比评价。',
+data:'10省区行业电量矩阵，11区域36期月度实测与气象校准序列，国家统计局12类重点工业品月度可比增速。'},
+{id:'pe-chain-did', tier:'powerecon', tab:'产业链时差传导、DEA效率与冲击DID台', type:'方法11·14·16·2 产业链与事件净效应', real:true,
+title:'算力与新能源上游用电领先产出几期？外部关税地缘冲击净效应多大？',
+body:'集成上下游时差交叉相关与ECM误差修正、度电产出与10省DEA-BCC前沿效率包络，以及双重差分DID、合成控制法SCM与分层抽样核验。',
+action:'穿透产业链时差与事件净效应',
+lead:'面向场景3（外部变化影响）与场景5（电力看产业链上下游）：① 方法14按 ℓ>0 代表用电领先未来第 ℓ 期经济指标扫描时差谱与ECM修复速度 λ（内置算力链领先3季 r=0.57 实证及本地双序列零留存粘贴）；② 方法16复算广东集成电路 11.10 块/kWh 度电产量并求解10省投入导向 DEA-BCC 前沿效率；③ 方法11与方法2提供最优非负权重合成控制法(SCM)反事实冲击剥离、2026地缘冲突炼化低基数剥离复算及分层随机抽样逆概率加权估计器。',
+data:'智能算力与新能源汽车产业链实证序列，10省区产电基准，11区域连续24期月度面板，2026地缘冲击分组复算表。'},
+{id:'pe-midas-reconcile', tier:'powerecon', tab:'MIDAS混频跟踪、项目爬坡与分层协调台', type:'方法18·21·22·24 混频与总分协调', real:true,
+title:'季内高频电量如何预估当季GDP？大项目爬坡与总分预测打架如何协调？',
+body:'集成指数Almon混频季度GDP实时跟踪、大项目与智算中心S型爬坡（含防重复乘PUE门禁）、WLS三层预测零打架协调与营销—调度口径转换表。',
+action:'运行混频预估与WLS分层协调',
+lead:'贯通季内高频经济监测与多层级需求预测移交闭环：① 方法18以指数Almon滞后权重适配季初/季中/季末锯齿形尾端信息集，同台比对低频AR(1)回测误差；② 方法21与23刻画百兆瓦级工业与智算中心“接电—联调—S型爬坡—达产”三情景曲线（内置附录三5,616MWh算例与供电总表防重复乘PUE强制门禁）；③ 方法22与24通过WLS加权最小二乘投影彻底消除“全网—分省—分产业”加总打架，并衔接《营销售电量⇄全社会用电⇄调度统调发受电》跨专业口径转换表。',
+data:'季度GDP与月度高频工业用电混频库，附录三容量与PUE标准核验集，南方五省区分产业层级矩阵与跨专业统计口径对照表。'},
 {id:'econ-coupling', tier:'coupling', tab:'“电力—经济”双向耦合预测', type:'电经双向耦合与景气反演', real:true,
 title:'经济增长拉动多少电？保供受限反过来拖累多少 GDP？高频电量隐含多少景气度？',
 body:'贯通 10 省区不变价产电基准与 16 部门投入产出表，双向推演“经济→电力预测⇄保供反馈”及“气象还原电量→GDP/工业增加值反演”（附样本外回测）。',
@@ -227,7 +254,11 @@ study: {label:'深度研究', tabs:[
 ['research','研究方法']
 ]},
 tools: {label:'定量工具', tabs:[
-['tools','工具总览 (15套)'],
+['tools','工具总览 (19套·24方法)'],
+['tools/pe-gap-elasticity','增速差与三口径弹性'],
+['tools/pe-shift-index','偏离份额与景气变点'],
+['tools/pe-chain-did','产业链时差与冲击DID'],
+['tools/pe-midas-reconcile','MIDAS混频与分层协调'],
 ['tools/model-ensemble','多模型交叉对账'],
 ['tools/econ-coupling','“电力—经济”双向耦合'],
 ['tools/leap-forecast','LEAP能源与电气化'],
@@ -277,11 +308,12 @@ items = [
 label = '电力与经济联动层级';
 current = 'econ';
 items = [
-['econ', '全国月度固定主表 · 6类新动能频次附表 · 12类工业品对照'],
-['tools/econ', '粤琼黔分行业月度用电拉动测算'],
-['tools/econ-coupling', '“电力—经济”双向耦合预测与景气反演'],
-['tools/lmdi-econ', '10省区 LMDI 分解与 16 部门投入产出传导'],
-['briefs', '《月度电力与经济耦合简报》（白底 A4 PDF）']
+['econ', '全国月度固定主表 · 6类新动能 · 12类工业品'],
+['tools/pe-gap-elasticity', '增速差分解与三口径弹性(方法8·13)'],
+['tools/pe-shift-index', '偏离份额与景气扩散(方法4·6)'],
+['tools/pe-chain-did', '产业链时差与冲击DID(方法11·14)'],
+['tools/pe-midas-reconcile', 'MIDAS混频与WLS协调(方法18·22)'],
+['tools/econ-coupling', '双向耦合预测与反演']
 ];
 } else if (page === 'tools' && classicToolIds.includes(focus)) {
 label = '专题快捷测算器';
@@ -324,6 +356,8 @@ let lastRoute = '';
 const svg = (view,body,attributes='') => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+attributes+'>'+body+'</svg>';
 const pathFor = points => points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
 function art(id) {
+const b8Shape = window.LabBatch8PowerEcon && window.LabBatch8PowerEcon.artShape && window.LabBatch8PowerEcon.artShape(id);
+if (b8Shape) return svg('0 0 370 112', b8Shape, 'class="feature-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"');
 const schemes={
 'weather-norm':['#FAF9F5','#ECE7DC','#252320'],
 'lmdi-econ':['#FAF9F5','#ECE7DC','#252320'],
@@ -490,34 +524,7 @@ setText('[data-fact="obs"]', fmt(table.observationCount/10000, 1)+'万');
 } catch { /* Keep static rounded counts when unavailable */ }
 }
 function toolIndex(mount) {
-const coupling = tools.filter(t => t.tier === 'coupling');
-const core = tools.filter(t => t.tier === 'step2');
-const classic = tools.filter(t => t.tier === 'classic');
-const busEntries = Object.values(window.LabToolBus ? window.LabToolBus.all() : {});
-const busPills = busEntries.length
-? busEntries.map(b => '<span style="display:inline-flex;align-items:center;padding:0.2rem 0.55rem;border-radius:999px;background:#EFF7F4;border:1px solid #B9D8CE;color:#0D5C52;font-size:0.78rem;font-weight:600">已缓存：' + esc(b.label || b.toolId || '实时结果') + '</span>').join('')
-: '<span style="font-size:0.8rem;color:#6E685F">当前尚未写入跨工具自定义状态（打开任意工具调节滑块后，结果自动进入内存态总线供下游工作台一键拉取）</span>';
-mount.innerHTML =
-'<section class="s2-card" style="background:#FAF9F5;border-color:#E5DFD3;margin-bottom:1.5rem;padding:1.1rem 1.25rem">' +
-'<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem">' +
-'<h3 style="margin:0;font-size:1.02rem;color:#1F1E1B">十五套定量工作台五阶协同流水线（浏览器内存态零留存联动 · LabToolBus）</h3>' +
-'<a href="#tools/model-ensemble" style="font-size:0.84rem;font-weight:700;color:#C96442;text-decoration:none">直接进入多模型交叉对账总控台 →</a>' +
-'</div>' +
-'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.6rem;margin-bottom:0.65rem">' +
-'<a href="#tools/weather-norm" style="padding:0.55rem 0.7rem;background:#FFF;border:1px solid #E5DFD3;border-radius:7px;text-decoration:none;color:#1F1E1B"><small style="color:#C96442;font-weight:700;display:block">① 历史还原与短期极值</small><strong style="font-size:0.86rem">气象春节还原 · 12月滚动预测</strong></a>' +
-'<a href="#tools/econ-coupling" style="padding:0.55rem 0.7rem;background:#FFF;border:1px solid #E5DFD3;border-radius:7px;text-decoration:none;color:#1F1E1B"><small style="color:#0D6E5E;font-weight:700;display:block">② 宏观产电双向耦合</small><strong style="font-size:0.86rem">“电力—经济”预测与景气反演</strong></a>' +
-'<a href="#tools/leap-forecast" style="padding:0.55rem 0.7rem;background:#FFF;border:1px solid #E5DFD3;border-radius:7px;text-decoration:none;color:#1F1E1B"><small style="color:#2E5E7D;font-weight:700;display:block">③ 自下而上终端能流</small><strong style="font-size:0.86rem">LEAP部门电气化 · 四国算力</strong></a>' +
-'<a href="#tools/flex-demand" style="padding:0.55rem 0.7rem;background:#FFF;border:1px solid #E5DFD3;border-radius:7px;text-decoration:none;color:#1F1E1B"><small style="color:#8A6A3A;font-weight:700;display:block">④ 负荷特性与产业电碳</small><strong style="font-size:0.86rem">柔性VPP削峰 · 31省电碳算</strong></a>' +
-'<a href="#tools/model-ensemble" style="padding:0.55rem 0.7rem;background:#1F1E1B;border:1px solid #1F1E1B;border-radius:7px;text-decoration:none;color:#FFF"><small style="color:#E8B99B;font-weight:700;display:block">⑤ 多范式集成对账</small><strong style="font-size:0.86rem;color:#FFF">三大模型×五年规划总控对账</strong></a>' +
-'</div>' +
-'<div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">' + busPills + '</div>' +
-'</section>' +
-'<h2 class="s2-section-heading" style="margin-top:0">一、“电力—经济”双向耦合、LEAP 终端能流、柔性调峰与多模型对账套件（5 套）<small>打通自上而下宏观产电弹性、自下而上 LEAP 工建交算能流树、需求侧可靠削峰、31 省电碳算比选与跨模型总控对账</small></h2>' +
-'<div class="feature-grid feature-grid-3">'+coupling.map(toolCard).join('')+'</div>' +
-'<h2 class="s2-section-heading">二、双尺度需求预测、跨国算力推演与核心回测工作台（7 套）<small>35+年 ERA5 极值分布拟合（GEV/POT 附 95% 置信区间）、分省如实滚动回测、“十五五”至 2035 双口径负荷与新动能去重</small></h2>' +
-'<div class="feature-grid feature-grid-3">'+core.map(toolCard).join('')+'</div>' +
-'<h2 class="s2-section-heading">三、专题快捷测算器（3 套）<small>气煤边际燃料成本价差、粤琼黔分行业月度用电拉动与广东月度火电电量平衡校核</small></h2>' +
-'<div class="feature-grid feature-grid-3">'+classic.map(toolCard).join('')+'</div>';
+window.LabBatch8PowerEcon.renderToolIndex(mount, tools, toolCard);
 }
 const views = {
 data(focus) {
@@ -765,11 +772,15 @@ run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
 },
 tools(focus) {
 const t = tools.find(x => x.id === focus);
-if (!t) return {kicker:'定量工具', title:'电经耦合、LEAP能流与双尺度预测定量工作台',
-lead:'全部十五套定量工作台均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年）ERA5 度日数与极值分布（GEV/POT）、全球 35 国与中电联终端电气化平衡表、16 部门投入产出表、31 省源荷通道图谱、19 套国内五年规划台账及 40 项核验技术经济参数即时运算，并通过内存态跨工具总线（LabToolBus）实现上下游参数一键贯通与零留存保护。',
-facts:[['定量工作台总数','15','套'],['跨工具耦合与LEAP','5','套'],['气象与核验参数','36年·40项']], run:toolIndex};
+if (!t) return {kicker:'定量工具 · 贯通“电力看经济”24项标准方法库', title:'电力看经济标准范式、电经耦合、LEAP能流与双尺度预测定量工作台',
+lead:'全部十九套定量工作台系统覆盖《“电力看经济”分析标准范式及模型研究》五类核心场景与“2+22”二十四项标准方法体系（增速差拉动分解、三口径弹性、偏离—份额、合成景气扩散、稳健MAD变点、产业链时差ECM、DEA前沿包络、外部冲击DID/合成控制、MIDAS混频跟踪、大项目S型爬坡及WLS分层预测协调），直接在浏览器端调用实测序列、36年ERA5度日数、16部门投入产出表与19套五年规划台账即时精算，并通过内存态总线（LabToolBus）零留存协同。',
+facts:[['定量工作台总数','19','套'],['电力看经济标准方法','24','项'],['气象与核验参数','36年·40项']], run:toolIndex};
 return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
 run:m => {
+if (t.id === 'pe-gap-elasticity') { window.LabBatch8PowerEcon.peGapElasticity(m); return; }
+if (t.id === 'pe-shift-index') { window.LabBatch8PowerEcon.peShiftIndex(m); return; }
+if (t.id === 'pe-chain-did') { window.LabBatch8PowerEcon.peChainDid(m); return; }
+if (t.id === 'pe-midas-reconcile') { window.LabBatch8PowerEcon.peMidasReconcile(m); return; }
 if (t.id === 'econ-coupling') { window.LabBatch7Tools.econCoupling(m); return; }
 if (t.id === 'leap-forecast') { window.LabBatch7Tools.leapForecast(m); return; }
 if (t.id === 'flex-demand') { window.LabBatch7Tools.flexDemand(m); return; }
@@ -831,6 +842,7 @@ data: [
 ],
 tools: [
 ['总控', ['tools', 'tools/model-ensemble']],
+['电力看经济范式', ['tools/pe-gap-elasticity', 'tools/pe-shift-index', 'tools/pe-chain-did', 'tools/pe-midas-reconcile']],
 ['耦合与LEAP', ['tools/econ-coupling', 'tools/leap-forecast', 'tools/lmdi-econ', 'tools/green-power-carbon']],
 ['双尺度预测', ['tools/midlong-forecast', 'tools/aidc-forecast', 'tools/forecast', 'tools/weather-norm']],
 ['负荷·参数·快捷', ['tools/flex-demand', 'tools/load-balance', 'tools/params', 'tools/fuel']]
