@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DERIVATIVE_PATHS = ["data/snapshot.js", "data/chunks"]
+DERIVATIVE_PATHS = ["data/snapshot.js", "data/chunks", "assets/public-data/rag-corpus.json"]
 
 
 def run_git(args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -63,7 +63,7 @@ def main() -> int:
     source_paths: list[str] = []
     for p in args.paths:
         norm = p.rstrip("/")
-        if args.rebuild_snapshot and norm in {"data/snapshot.js", "data/chunks"}:
+        if args.rebuild_snapshot and norm in {"data/snapshot.js", "data/chunks", "assets/public-data/rag-corpus.json"}:
             continue
         if (ROOT / norm).exists():
             source_paths.append(p)

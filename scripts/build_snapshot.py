@@ -544,6 +544,8 @@ def build():
     snap_kb = path.stat().st_size / 1024
     pol_kb = (CHUNKS / "policies.json").stat().st_size / 1024
     vw_kb = (CHUNKS / "views.json").stat().st_size / 1024
+    from build_rag_corpus import build_rag_corpus
+    build_rag_corpus()
     print(
         f"snapshot.js={snap_kb:.1f} KB (chunks: policies={pol_kb:.1f} KB, views={vw_kb:.1f} KB) | "
         f"{len(raw_full['policies']['items'])} policies, "

@@ -1861,6 +1861,31 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
 
 .aig-jump-wrap {
   margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.aig-jump-wrap[hidden] {
+  display: none !important;
+}
+.aig-jump-btn.is-alt {
+  background: rgba(119, 235, 212, 0.16);
+  color: #9ef2e0;
+  border: 1px solid rgba(119, 235, 212, 0.38);
+}
+.aig-root[data-theme="claude"] .aig-jump-btn.is-alt {
+  background: #f5ecdc;
+  color: #7c491c;
+  border: 1px solid #cfa978;
+}
+.aig-inline-link {
+  color: #79f2db;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+.aig-root[data-theme="claude"] .aig-inline-link {
+  color: #9e5316;
 }
 .aig-jump-btn {
   display: inline-flex;

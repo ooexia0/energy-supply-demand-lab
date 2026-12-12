@@ -110,6 +110,7 @@ jobs:
           python3 scripts/validate_aidc_4region.py
           python3 scripts/validate_report_style.py
           python3 scripts/validate_hotspots_evolution.py
+          python3 scripts/validate_rag_corpus.py
           python3 scripts/validate_snapshot_split.py
       - name: Save refreshed observations with conflict-free rebase & snapshot rebuild
         run: |
