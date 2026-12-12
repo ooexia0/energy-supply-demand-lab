@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-12T03:00:22Z",
+  "executedAt": "2026-12-12T04:06:43Z",
   "latestDigestDate": "2026-12-11",
   "windowDays": 32,
   "totalTopics": 4,
@@ -12,24 +12,24 @@
       "title": "算力中心建设与“算电协同”对电力供需的影响",
       "updated": "2026-12-11",
       "latestLinkedDate": "2026-12-11",
-      "timelineCount": 14,
-      "sourcesCount": 20
+      "timelineCount": 18,
+      "sourcesCount": 24
     },
     {
       "id": "hormuz-2026",
       "title": "霍尔木兹海峡局势对能源电力供需的影响",
       "updated": "2026-12-11",
       "latestLinkedDate": "2026-12-11",
-      "timelineCount": 18,
-      "sourcesCount": 29
+      "timelineCount": 28,
+      "sourcesCount": 39
     },
     {
       "id": "winter-supply-2026",
       "title": "2026—2027年迎峰度冬寒潮保供与源荷储顶峰协同",
       "updated": "2026-12-11",
       "latestLinkedDate": "2026-12-11",
-      "timelineCount": 8,
-      "sourcesCount": 9
+      "timelineCount": 9,
+      "sourcesCount": 10
     },
     {
       "id": "grid-storage-15fyp-2026",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T03:00:33Z",
+  "generatedAt": "2026-12-12T04:06:56Z",
   "mode": "shadow",
   "shadowWindow": {
     "start": "2026-12-10",
@@ -22,8 +22,8 @@
   "tokenUnmatchedRatePct": 0.12,
   "matchTypeBreakdown": {
     "unit_converted_match(energy_twh)": 61,
-    "exact_or_0.5ulp_match": 539,
-    "approx_2.5pct_match": 63,
+    "exact_or_0.5ulp_match": 537,
+    "approx_2.5pct_match": 65,
     "small_structural_integer": 59,
     "unit_converted_match(power_gw)": 79,
     "approx_2.5pct_match(energy_twh)": 28,

@@ -1,32 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T11:57:15+08:00",
-  "lookbackDays": 7,
+  "updatedAt": "2026-12-12T12:06:24+08:00",
+  "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 7,
+  "matchedCount": 1,
   "items": [
-    {
-      "feedId": "oxford_energy",
-      "publisher": "Oxford Institute for Energy Studies",
-      "title": "COP31 – inevitable disappointment but possible grounds for optimism",
-      "url": "https://www.oxfordenergy.org/publications/cop31-inevitable-disappointment-but-possible-grounds-for-optimism/",
-      "date": "2026-12-10",
-      "snippet": "COP31 took place in Antalya, Turkiye between the 9th and 22nd November and was unprecedented for a number of reasons. It was the first COP run by a joint presidency, combining Turkiye and Australia as the leaders of the negotiations as neither had wanted to concede the presidency when it was discussed last year. Howeve",
-      "defaultHotspot": "",
-      "defaultTopics": [
-        "天然气",
-        "电力市场",
-        "国际"
-      ],
-      "linkedPdfs": [
-        "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/12/Comment-COP31.pdf"
-      ],
-      "metrics": {
-        "mentions": {},
-        "keySentences": []
-      },
-      "keySentences": []
-    },
     {
       "feedId": "openai_news",
       "publisher": "OpenAI",
@@ -98,137 +76,6 @@
         "They estimate onsite and power-generation water consumption at 16.9 mL per request under U.S.-average conditions and roughly 7–48 mL across modeled Microsoft locations.",
         "[2025], who use power-supply telemetry and actual Gemini traffic to estimate 0.24 Wh and 0.26 mL of onsite water for the median Gemini Apps text prompt.",
         "[2026] model an H100 deployment of Deepseek and Llama models at production scale and estimate 0.31 Wh and 0.004 mL for a standard query and 3.91 Wh for a long reasoning query."
-      ]
-    },
-    {
-      "feedId": "oxford_energy",
-      "publisher": "Oxford Institute for Energy Studies",
-      "title": "OIES Podcast – Winter gas market outlook",
-      "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/",
-      "date": "2026-12-09",
-      "snippet": "In this latest OIES podcast, from the Gas Programme, James Henderson talks to Jack Sharples, Anouk Honore and Bill Farren-Price about their latest paper which examines scenarios for the global gas market over the 2026/27 winter. After an initial review of current price trends we assess the state of the European gas mar",
-      "defaultHotspot": "",
-      "defaultTopics": [
-        "天然气",
-        "电力市场",
-        "国际"
-      ],
-      "linkedPdfs": [
-        "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/11/Insight-186-Gas-Market-Winter-Outlook-2026-27.pdf"
-      ],
-      "metrics": {
-        "mentions": {},
-        "keySentences": []
-      },
-      "keySentences": []
-    },
-    {
-      "feedId": "oxford_energy",
-      "publisher": "Oxford Institute for Energy Studies",
-      "title": "India’s Gas Ecosystem: From Supply Disruption to Market Realignment",
-      "url": "https://www.oxfordenergy.org/publications/indias-gas-ecosystem-from-supply-disruption-to-market-realignment/",
-      "date": "2026-12-08",
-      "snippet": "Nearly nine months into the Gulf crisis, India’s gas security has evolved from managing immediate supply disruptions to securing reliable and affordable supplies in an increasingly uncertain global market. While alternative sourcing has helped compensate for reduced deliveries of LPG and LNG from the Gulf, this has com",
-      "defaultHotspot": "",
-      "defaultTopics": [
-        "天然气",
-        "电力市场",
-        "国际"
-      ],
-      "linkedPdfs": [
-        "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/12/Comment-Indias-Gas-Ecosystem.pdf"
-      ],
-      "metrics": {
-        "mentions": {},
-        "keySentences": [
-          "Provisional Kpler vessel-tracking data indicate that UAE supplies averaged approximately 565,000 tonnes per month during September–October, an increase of 240 per cent over the March–August average.",
-          "In contrast, US supplies averaged around 418,000 tonnes per month, declining 36 per cent from their March–August average.",
-          "Monthly Average: Indian Rupee per 1 US Dollar Monthly average.",
-          "https://www.x-rates.com/average/?from=USD&to=INR&amount=1&year=2026 20 Ministry of Petroleum and Natural Gas, ‘Indian households continue to pay among the lowest cooking gas prices in the world,’ PIB, June 7, 2026, https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944&lang=2&reg=3&."
-        ]
-      },
-      "keySentences": [
-        "Provisional Kpler vessel-tracking data indicate that UAE supplies averaged approximately 565,000 tonnes per month during September–October, an increase of 240 per cent over the March–August average.",
-        "In contrast, US supplies averaged around 418,000 tonnes per month, declining 36 per cent from their March–August average.",
-        "Monthly Average: Indian Rupee per 1 US Dollar Monthly average.",
-        "https://www.x-rates.com/average/?from=USD&to=INR&amount=1&year=2026 20 Ministry of Petroleum and Natural Gas, ‘Indian households continue to pay among the lowest cooking gas prices in the world,’ PIB, June 7, 2026, https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269944&lang=2&reg=3&."
-      ]
-    },
-    {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Data Center Flexibility Mitigates Costs and Emissions Across Coal Policy Pathways: Evidence from the U.S. Midwest",
-      "url": "http://arxiv.org/abs/2612.12400v1",
-      "date": "2026-12-08",
-      "snippet": "Rapid data center (DC) growth strains electricity systems, but the resulting costs and emissions depend on how demand is served. Using the U.S. Midwest as a case study, a region historically reliant on coal, we investigate how intraday DC demand flexibility influences long-term generation investment, system costs, and ",
-      "defaultHotspot": "aidc-power-2026",
-      "defaultTopics": [
-        "电力供需",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {
-          "macro_power_energy": [
-            "18.7 GW",
-            "16.8 GW"
-          ]
-        },
-        "keySentences": [
-          "Under high data center growth, 50% hourly demand flexibility increases solar capacity by 18.7 GW and reduces natural gas capacity by 16.8 GW in 2046, leaving total installed capacity nearly unchanged."
-        ]
-      },
-      "keySentences": [
-        "Under high data center growth, 50% hourly demand flexibility increases solar capacity by 18.7 GW and reduces natural gas capacity by 16.8 GW in 2046, leaving total installed capacity nearly unchanged."
-      ]
-    },
-    {
-      "feedId": "oxford_energy",
-      "publisher": "Oxford Institute for Energy Studies",
-      "title": "Postponing EU Methane Requirements: What Would It Take to Make the Regulation Work?",
-      "url": "https://www.oxfordenergy.org/publications/postponing-eu-methane-requirements-what-would-it-take-to-make-the-regulation-work/",
-      "date": "2026-12-07",
-      "snippet": "Implementation of the EU Methane Emissions Regulation (MER) was due to enter a decisive phase on 1 January 2027. Under Article 28, importers of crude oil, natural gas and coal would have to demonstrate that producers supplying them under contracts covered by the Regulation applied equivalent monitoring, reporting and v",
-      "defaultHotspot": "",
-      "defaultTopics": [
-        "天然气",
-        "电力市场",
-        "国际"
-      ],
-      "linkedPdfs": [
-        "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/12/Comment-Postponing-EU-Methane-Requirements.pdf"
-      ],
-      "metrics": {
-        "mentions": {},
-        "keySentences": [
-          "8 These developments raise three main questions: What does the revised timetable mean for gas buyers and suppliers signing or renewing contracts now?"
-        ]
-      },
-      "keySentences": [
-        "8 These developments raise three main questions: What does the revised timetable mean for gas buyers and suppliers signing or renewing contracts now?"
-      ]
-    },
-    {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds",
-      "url": "http://arxiv.org/abs/2612.11647v1",
-      "date": "2026-12-07",
-      "snippet": "The rapid growth of AI has increased data center water consumption, both onsite for cooling and offsite at the power plants that generate data center electricity. Existing estimates of data center water consumption are typically national or regional annual totals, yet water is a local and seasonal resource with limited",
-      "defaultHotspot": "aidc-power-2026",
-      "defaultTopics": [
-        "电力供需",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {},
-        "keySentences": [
-          "Averaged across source subwatersheds, freshwater consumption in July and August is about 35% above the monthly average."
-        ]
-      },
-      "keySentences": [
-        "Averaged across source subwatersheds, freshwater consumption in July and August is about 35% above the monthly average."
       ]
     }
   ]
