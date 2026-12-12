@@ -121,9 +121,9 @@
       data:'18 个国际电网 2025—2026 逐时负荷，9 组算力中心实测曲线，10 组空调与热泵采暖实测曲线，站内已核验 ELCC 与造价基准。'},
     {id:'params', tier:'step2', tab:'参数对比', type:'权威基准参数检索', real:true,
       title:'源荷储造价、PUE、同时率与 ELCC 权威基准区间是多少？',
-      body:'汇集 IEA、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联与国家部委公开文件中的 36 项关键技术经济基准参数与站内分省实证分布，支持区间可视化横比与 CSV 导出。',
+      body:'汇集 IEA、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联与国家部委公开文件中的 40 项关键技术经济基准参数与站内分省实证分布，支持区间可视化横比与 CSV 导出。',
       action:'检索对比技术经济参数',
-      lead:'整合经人工核对原文出处的 6 大类 36 项国内外权威技术经济参数（新型负荷 PUE 与同时率、源荷储调节成本、风光储水电容量可信度 ELCC、主要机构中长期需求预测增速、气象水文弹性、容量与分时电价机制）及站内分省实证观测指标，提供推荐基准值与上下限区间对比图及标准 CSV 导出。',
+      lead:'整合经人工核对原文出处的 6 大类 40 项国内外权威技术经济参数（新型负荷 PUE 与同时率、源荷储调节成本、风光储水电容量可信度 ELCC、主要机构中长期需求预测增速、气象水文弹性、容量与分时电价机制）及站内分省实证观测指标，提供推荐基准值与上下限区间对比图及标准 CSV 导出。',
       data:'IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联及国家发改委/能源局公开报告与政策原文。'},
     {id:'fuel', tier:'classic', tab:'气煤燃料成本测算', type:'燃料与发电成本', real:true, title:'燃料涨价后，气电比煤电贵多少？', body:'用广州 LNG 到货价和进口动力煤到岸价，计算两类机组每千瓦时的燃料成本。', action:'测算燃料成本',
       lead:'用广州 LNG 到货价和广州港进口动力煤到岸价，计算气电和煤电每千瓦时的燃料成本，并按广东发电量估算全年燃料成本变化。价格默认取最新观测，可切换到冲突前和年内最高水平。',
@@ -146,6 +146,8 @@
       ['hotspot/daily','2026年精选动态归档'],
       ['hotspot/calendar','权威数据发布日历'],
       ['hotspot/aidc-power-2026','算力中心与用电'],
+      ['hotspot/grid-storage-15fyp-2026','“十五五”电网与储能机制'],
+      ['hotspot/winter-supply-2026','迎峰度冬寒潮保供'],
       ['hotspot/hormuz-2026','霍尔木兹海峡']
     ]},
     data: {label:'数据体系', tabs:[
@@ -559,7 +561,7 @@
       const eCnt = String(ms.kgEdges || 807);
       const pCnt = String(data().policies?.stats?.total || ms.policiesTotal || 118);
       return {kicker:'深度研究 · 领域知识图谱', title:'能源电力供需领域知识图谱与传导路径穿透', badge:'real',
-        lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、36 项权威技术经济参数、' + pCnt + ' 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 ' + nCnt + ' 个规范实体与 ' + eCnt + ' 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
+        lead:'严格遵循“一期纯规则精确映射、零自由文本猜测误差”原则，离线编译全站 242 条统计序列、40 项权威技术经济参数、' + pCnt + ' 份国家政策正文引用文号演进链与国家投入产出表 16 部门上游高耗电消耗关系，生成 ' + nCnt + ' 个规范实体与 ' + eCnt + ' 条 100% 可机械验证的有向三元组；仓库本地托管零外部 CDN 依赖的 1—2 跳局部关联子图与确定性传导路径追踪器。',
         facts:[['规范实体节点',nCnt,'个'],['确定性有向边',eCnt,'条'],['单视图渲染上限','28','节点']],
         run:m => window.LabKnowledgeGraph.renderExplorer(m, nodeId)};
     },
@@ -674,7 +676,7 @@
     tools(focus) {
       const t = tools.find(x => x.id === focus);
       if (!t) return {kicker:'定量工具', title:'双尺度预测与定量回测研究工具工作台',
-        lead:'全部十套定量工具均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年，WMO 30年常年值）ERA5 度日数与极值分布（GEV/POT）、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表、19 套国内五年规划台账及 36 项权威技术经济参数即时运算，全面执行样本外滚动回测如实披露与浏览器内存零留存保护。',
+        lead:'全部十套定量工具均在浏览器端直接调用平台实测统计序列、1991—2026 年（35+年，WMO 30年常年值）ERA5 度日数与极值分布（GEV/POT）、18 个国际电网与算力/暖通逐时负荷曲线、国家投入产出表、19 套国内五年规划台账及 40 项权威技术经济参数即时运算，全面执行样本外滚动回测如实披露与浏览器内存零留存保护。',
         facts:[['核心预测与回测台','7','套'],['专题快捷测算','3','套'],['气象基线','36年·14站']], run:toolIndex};
       return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
         run:m => {
@@ -744,7 +746,18 @@
     const g = groups[group];
     subbar.hidden = !g.tabs;
     if (!g.tabs) { subbar.replaceChildren(); return; }
-    const tabMap = new Map(g.tabs);
+    let tabs = g.tabs.slice();
+    if (group === 'hotspot') {
+      const seen = new Set(tabs.map(t => t[0]));
+      for (const tp of (data().hotspots?.topics || [])) {
+        const href = 'hotspot/' + tp.id;
+        if (tp.id && !seen.has(href)) {
+          seen.add(href);
+          tabs.push([href, (tp.shortTitle || tp.title || tp.id).slice(0, 14)]);
+        }
+      }
+    }
+    const tabMap = new Map(tabs);
     const clusters = subbarClusters[group];
     const linksHtml = clusters
       ? clusters.map(([cat, keys]) =>
@@ -753,7 +766,7 @@
             '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + tabMap.get(href) + '</a>'
           ).join('') + '</span>'
         ).join('')
-      : g.tabs.map(([href, label]) => '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
+      : tabs.map(([href, label]) => '<a href="#' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
     subbar.innerHTML = '<div class="subbar-inner"><span class="subbar-label">' + g.label + '</span>' + linksHtml + '</div>';
   }
   render._seq = 0;

@@ -256,6 +256,7 @@
               '<input type="search" id="b2-mech-q" value="' + esc(query) + '" placeholder="如：136号、2025年6月1日、1501号、165元、绿证无偿划转、省间现货、南方区域、天然气联动…">' +
             '</label>' +
           '</div>' +
+          '<div id="b2-spot-ledger-box"></div>' +
           '<div class="b1-status" id="b2-mech-status" aria-live="polite"></div>' +
           '<div class="b1-term-list" id="b2-mech-list"></div>' +
         '</div>';
@@ -263,6 +264,115 @@
       const listEl = mount.querySelector('#b2-mech-list');
       const statusEl = mount.querySelector('#b2-mech-status');
       const qInput = mount.querySelector('#b2-mech-q');
+      const spotBox = mount.querySelector('#b2-spot-ledger-box');
+      if (spotBox) {
+        fetchJson('./data/knowledge/provincial-spot-ledger.json').then(led => {
+          if (!mount.isConnected || !led || !Array.isArray(led.exchanges)) return;
+          const ns = led.nationalSummary2026Ytd10 || {};
+          const exs = led.exchanges || [];
+          const formalCnt = exs.filter(x => /正式运行/.test(x.status || '') && !/试运行|连续结算/.test(x.status || '')).length;
+          const trialCnt = exs.length - formalCnt;
+          let spotStage = '';
+          let spotQuery = '';
+
+          spotBox.innerHTML =
+            '<section class="b1-term-card" id="provincial-spot-ledger" style="margin-bottom:1.25rem">' +
+              '<header class="b1-term-head">' +
+                '<div class="b2-mech-top" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">' +
+                  '<div><span class="b1-tag">每日自动归集 · 分省现货基准总表</span><span class="b1-code">全国 + ' + exs.length + ' 大重点区域/省级交易中心</span></div>' +
+                  '<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">' +
+                    '<span class="b2-verify-stamp">更新至：' + esc(led.updatedAt || '2026-12-11') + '</span>' +
+                    '<button type="button" class="b1-csv-btn" id="b2-spot-csv">导出分省现货基准总表 CSV</button>' +
+                  '</div>' +
+                '</div>' +
+                '<h3>' + esc(led.title || '全国及重点区域/省级电力交易中心现货市场运行状态、出清规则与2026实测基准台账') + '</h3>' +
+              '</header>' +
+              '<div class="b1-formula">' +
+                '<strong>全国最新统计实绩（' + esc(ns.period || '2026年1—10月') + '）：</strong>' +
+                '全国市场交易电量 <strong>' + Number(ns.totalMarketYiKwh || 64971).toLocaleString('zh-CN') + ' 亿千瓦时</strong>（同比 +' + esc(ns.totalMarketYoYPct) + '%），' +
+                '其中电力现货市场累计交易电量 <strong>' + Number(ns.spotTotalYiKwh || 7151).toLocaleString('zh-CN') + ' 亿千瓦时</strong>' +
+                '（省内现货 ' + Number(ns.intraProvSpotYiKwh || 6501).toLocaleString('zh-CN') + ' 亿千瓦时、省间及区域现货 ' + Number(ns.interProvAndRegionalSpotYiKwh || 650).toLocaleString('zh-CN') + ' 亿千瓦时；10月单月现货 ' + esc(ns.octSingleMonthSpotYiKwh) + ' 亿千瓦时），绿电交易 ' + Number(ns.greenPowerYtdYiKwh || 2830).toLocaleString('zh-CN') + ' 亿千瓦时。' +
+                (ns.sourceUrl ? ' <a href="' + esc(ns.sourceUrl) + '" target="_blank" rel="noopener noreferrer">国家能源局统计原文 ↗</a>' : '') +
+                '<div class="b1-td-sub" style="margin-top:.35rem">' + esc(ns.byGridZone || '') + '</div>' +
+              '</div>' +
+              '<div class="b1-toolbar" style="margin:.75rem 0 .5rem">' +
+                '<div class="b1-pills" role="group" aria-label="按现货运行阶段筛选">' +
+                  '<button type="button" data-spot-stage="" aria-pressed="true">全部重点交易中心 (' + exs.length + ')</button>' +
+                  '<button type="button" data-spot-stage="formal" aria-pressed="false">正式运行标杆 (' + formalCnt + ')</button>' +
+                  '<button type="button" data-spot-stage="trial" aria-pressed="false">含连续结算/试运行协同 (' + trialCnt + ')</button>' +
+                '</div>' +
+                '<label class="b1-search"><span>按省区、出清颗粒度或机制检索</span>' +
+                  '<input type="search" id="b2-spot-q" placeholder="如：广东、山西、山东、浙江、5分钟、288、节点电价、负电价、虚拟电厂、报量报价…">' +
+                '</label>' +
+              '</div>' +
+              '<div class="b1-status" id="b2-spot-status" aria-live="polite"></div>' +
+              '<div class="b1-table-wrap"><table class="b1-table"><thead><tr>' +
+                '<th scope="col">交易中心 / 覆盖区域</th>' +
+                '<th scope="col">运行阶段与出清颗粒度</th>' +
+                '<th scope="col">用户侧入市与批零传导规则</th>' +
+                '<th scope="col">2026 年最新实测运行指标与价格信号</th>' +
+                '<th scope="col">一手简报归集渠道</th>' +
+              '</tr></thead><tbody id="b2-spot-tbody"></tbody></table></div>' +
+            '</section>';
+
+          const spotTbody = spotBox.querySelector('#b2-spot-tbody');
+          const spotStatus = spotBox.querySelector('#b2-spot-status');
+          const spotQInput = spotBox.querySelector('#b2-spot-q');
+          const spotCsvBtn = spotBox.querySelector('#b2-spot-csv');
+
+          function getFilteredSpotRows() {
+            const words = clean(spotQuery).trim().split(/\s+/).filter(Boolean);
+            return exs.filter(ex => {
+              const isPureFormal = /正式运行/.test(ex.status || '') && !/试运行|连续结算/.test(ex.status || '');
+              if (spotStage === 'formal' && !isPureFormal) return false;
+              if (spotStage === 'trial' && isPureFormal) return false;
+              if (!words.length) return true;
+              const hay = clean([ex.id, ex.region, ex.status, ex.granularity, ex.userSideMode, ex.latest2026Metrics, ex.briefChannel].join(' '));
+              return words.every(w => hay.includes(w));
+            });
+          }
+
+          function drawSpotTable() {
+            const rows = getFilteredSpotRows();
+            spotStatus.textContent = '当前显示 ' + rows.length + ' / ' + exs.length + ' 个重点区域与省级电力交易中心现货运行基准（支持一键导出 CSV）';
+            spotTbody.innerHTML = rows.length ? rows.map(ex =>
+              '<tr>' +
+                '<td><strong>' + esc(ex.region) + '</strong><div class="b1-td-sub">' + esc(ex.id) + '</div></td>' +
+                '<td><strong>' + esc(ex.status) + '</strong><div class="b1-td-sub">' + esc(ex.granularity) + '</div></td>' +
+                '<td>' + esc(ex.userSideMode) + '</td>' +
+                '<td>' + esc(ex.latest2026Metrics) + '</td>' +
+                '<td>' + esc(ex.briefChannel) + '</td>' +
+              '</tr>'
+            ).join('') : '<tr><td colspan="5" class="b1-empty">未找到匹配的交易中心，请放宽筛选或清空关键词。</td></tr>';
+          }
+
+          spotBox.addEventListener('click', e => {
+            const btn = e.target.closest('[data-spot-stage]');
+            if (btn) {
+              spotStage = btn.dataset.spotStage || '';
+              spotBox.querySelectorAll('[data-spot-stage]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+              drawSpotTable();
+            }
+          });
+          if (spotQInput) {
+            spotQInput.addEventListener('input', () => {
+              spotQuery = spotQInput.value;
+              drawSpotTable();
+            });
+          }
+          if (spotCsvBtn) {
+            spotCsvBtn.addEventListener('click', () => {
+              const rows = getFilteredSpotRows();
+              exportCsvFile(
+                '全国及10大重点省区电力交易中心现货运行基准台账-' + (led.updatedAt || '2026-12-11') + '.csv',
+                ['台账编码', '交易中心与区域', '运行阶段', '出清颗粒度', '用户侧与批零传导规则', '2026最新实测运行指标与价格信号', '一手简报归集渠道'],
+                rows.map(ex => [ex.id, ex.region, ex.status, ex.granularity, ex.userSideMode, ex.latest2026Metrics, ex.briefChannel])
+              );
+            });
+          }
+          drawSpotTable();
+        }).catch(() => {});
+      }
 
       function draw() {
         const words = clean(query).trim().split(/\s+/).filter(Boolean);
@@ -652,13 +762,13 @@
               '<button type="button" data-src-scope="international" aria-pressed="false">国际组织与各国电网 (' + (dir.stats?.internationalSites || 42) + ')</button>' +
             '</div>' +
             '<div class="b1-pills" role="group" aria-label="八大机构类别筛选">' +
-              '<button type="button" data-src-cat="" aria-pressed="true">全部 8 大类别</button>' +
+              '<button type="button" data-src-cat="" aria-pressed="true">全部 ' + cats.length + ' 大类别</button>' +
               cats.map(c =>
                 '<button type="button" data-src-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) + ' (' + (counts[c.id] || 0) + ')</button>'
               ).join('') +
             '</div>' +
             '<label class="b1-search"><span>按省区、国家、电网或指标检索官网</span>' +
-              '<input type="search" id="b1-src-q" placeholder="如：广东、云南、绿证、水雨情、CECI、PJM、ENTSO-E、日本财年、爱尔兰算力…">' +
+              '<input type="search" id="b1-src-q" placeholder="如：OpenAI、LBNL、广东现货、山西、山东、浙江交易中心、能监局、PJM、ENTSO-E…">' +
             '</label>' +
           '</div>' +
           '<div class="b1-status" id="b1-src-status" aria-live="polite"></div>' +
