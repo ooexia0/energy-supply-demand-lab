@@ -63,6 +63,7 @@
 
       mount.innerHTML =
         '<div class="b1-wrap">' +
+          '<section class="b2-gov-banner" style="background:#FAF9F5;border-color:#E5DFD3;border-left:4px solid #C96442;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem">' +'<div><strong style="color:#1F1E1B">深度剖析专题已上线：</strong><span style="color:#4A463F">如需系统查阅国家“1+6”规划体系、国网/南网“十五五”路线图横比与全国 31 省区四大功能阵营逐省矛盾及破局路径，请进入全景剖析台或阅读第 4 号白底 A4 深度专报。</span></div>' +'<div style="display:flex;gap:0.5rem;flex-wrap:wrap"><a href="#policy/15fyp" class="s2-btn" style="text-decoration:none">进入全国及31省“十五五”规划深度剖析 ↗</a><a href="#briefs/SPECIAL-15FYP-2026-2030" class="s2-btn is-ghost" style="text-decoration:none">阅读白底 A4 深度专报 ↗</a></div>' +'</section>' +
           '<section class="b2-gov-banner">' +
             '<div><strong>口径与实绩对齐准则：</strong>' + esc(dom.governanceRule || '') + '</div>' +
           '</section>' +
@@ -483,7 +484,331 @@
     });
   }
 
+
+  // 5. 【政策】→ 全国“1+6”规划体系、两网路线图与 31 省区“十五五”能源及新型电力系统规划深度剖析 (#policy/15fyp)
+  function render15FypPanorama(mount) {
+    mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在加载国家“1+6”顶层规划体系、国网/南网路线图与全国 31 省区“十五五”新型电力系统剖析库…</p></div>';
+    fetchJson('./data/planning/china-15fyp-panorama.json').then(pan => {
+      if (!mount.isConnected) return;
+      const shifts = pan.paradigmShifts || [];
+      const suite = pan.nationalSuite1Plus6 || [];
+      const metrics = pan.statutoryIndicators15 || [];
+      const grids = pan.twoGridsComparison || [];
+      const archs = pan.archetypes4 || [];
+      const provs = pan.provinces31 || [];
+
+      const state = {
+        secView: 'all', // 'all' | 'national' | 'twogrids' | 'provinces'
+        archFilter: '',
+        gridFilter: '',
+        tagFilter: '',
+        q: ''
+      };
+
+      function fmtN(n, d = 1) {
+        return Number.isFinite(Number(n)) ? Number(n).toLocaleString('zh-CN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
+      }
+
+      function buildNationalJumpSvg() {
+        const bars = [
+          {name: '电力总装机 (亿kW)', v25: 38.9, v30: 54.0, max: 60, unit: '亿kW'},
+          {name: '全社会用电 (万亿度)', v25: 10.37, v30: 13.5, max: 15, unit: '万亿度'},
+          {name: '非化石发电占比 (%)', v25: 42.3, v30: 50.0, max: 65, unit: '%'},
+          {name: '终端用能电气化率 (%)', v25: 29.5, v30: 35.0, max: 50, unit: '%'},
+          {name: '配网承载分布式 (亿kW)', v25: 3.95, v30: 9.0, max: 10, unit: '亿kW'},
+          {name: '新型储能装机 (亿kW)', v25: 1.36, v30: 3.0, max: 3.5, unit: '亿kW'},
+          {name: '抽水蓄能装机 (亿kW)', v25: 0.66, v30: 1.6, max: 2.0, unit: '亿kW'},
+          {name: '西电东送能力 (亿kW)', v25: 3.4, v30: 4.2, max: 5.0, unit: '亿kW'}
+        ];
+        const W = 560, H = 276, padL = 148, padR = 78, padT = 18, padB = 18;
+        const rowH = (H - padT - padB) / bars.length;
+        const inner = bars.map((b, i) => {
+          const cy = padT + rowH * (i + 0.5);
+          const w25 = (b.v25 / b.max) * (W - padL - padR);
+          const w30 = (b.v30 / b.max) * (W - padL - padR);
+          return '<text x="' + (padL - 10) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="11.2" font-weight="600" fill="#2A2824">' + esc(b.name) + '</text>' +
+            '<rect x="' + padL + '" y="' + (cy - 9).toFixed(1) + '" width="' + (W - padL - padR) + '" height="18" fill="#F2EFE8" rx="3"/>' +
+            '<rect x="' + padL + '" y="' + (cy - 9).toFixed(1) + '" width="' + Math.max(4, w30).toFixed(1) + '" height="18" fill="#0D6E5E" opacity="0.88" rx="3"/>' +
+            '<rect x="' + padL + '" y="' + (cy - 9).toFixed(1) + '" width="' + Math.max(3, w25).toFixed(1) + '" height="18" fill="#2A2824" opacity="0.72" rx="3"/>' +
+            '<text x="' + (padL + Math.max(w30, w25) + 6).toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" font-size="10.8" font-weight="700" fill="#1F1E1B">' + b.v25 + ' → ' + b.v30 + '</text>';
+        }).join('');
+        return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2025收官实绩至2030十五五国家核心规划指标跨越图">' + inner + '</svg>';
+      }
+
+      function buildArchetypeSvg() {
+        const W = 560, H = 276, padL = 44, padR = 20, padT = 24, padB = 46;
+        const cols = ['#2E5E7D', '#C96442', '#0D6E5E', '#8A6A3A'];
+        const labels = ['Ⅰ 东南沿海受端(10省)', 'Ⅱ 三北沙戈荒送端(7省)', 'Ⅲ 西南水风光算电(6省)', 'Ⅳ 华中枢纽与东北(8省)'];
+        const stats = archs.map((a, idx) => {
+          const ps = provs.filter(p => p.archetypeId === a.id);
+          const dem = ps.reduce((s, p) => s + p.actual2025.demandYiKwh, 0);
+          const gen = ps.reduce((s, p) => s + p.actual2025.genYiKwh, 0);
+          const cleanGen = ps.reduce((s, p) => s + p.actual2025.genYiKwh * (p.actual2025.cleanPct / 100), 0);
+          return {label: labels[idx], demWanYi: dem / 10000, genWanYi: gen / 10000, cleanShare: (cleanGen / Math.max(1, gen)) * 100, col: cols[idx]};
+        });
+        const maxV = 5.6;
+        const yAt = v => padT + (1 - v / maxV) * (H - padT - padB);
+        let grid = '';
+        for (let g = 0; g <= 4; g++) {
+          const val = maxV * (g / 4);
+          const py = yAt(val);
+          grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="#E6E1D6" stroke-dasharray="3 3"/>' +
+            '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + val.toFixed(1) + '</text>';
+        }
+        const step = (W - padL - padR) / stats.length;
+        const y0 = yAt(0);
+        const bars = stats.map((st, i) => {
+          const cx = padL + step * (i + 0.5);
+          const yd = yAt(st.demWanYi), yg = yAt(st.genWanYi);
+          return '<rect x="' + (cx - 26).toFixed(1) + '" y="' + yd.toFixed(1) + '" width="23" height="' + Math.max(2, y0 - yd).toFixed(1) + '" fill="#2A2824" rx="2"/>' +
+            '<text x="' + (cx - 14.5).toFixed(1) + '" y="' + (yd - 5).toFixed(1) + '" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2A2824">' + st.demWanYi.toFixed(2) + '</text>' +
+            '<rect x="' + (cx + 3).toFixed(1) + '" y="' + yg.toFixed(1) + '" width="23" height="' + Math.max(2, y0 - yg).toFixed(1) + '" fill="' + st.col + '" rx="2"/>' +
+            '<text x="' + (cx + 14.5).toFixed(1) + '" y="' + (yg - 5).toFixed(1) + '" text-anchor="middle" font-size="9.8" font-weight="700" fill="' + st.col + '">' + st.genWanYi.toFixed(2) + '</text>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle" font-size="10.2" font-weight="600" fill="#2A2824">' + st.label + '</text>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="9.8" fill="#0D6E5E">清洁发电占 ' + st.cleanShare.toFixed(1) + '%</text>';
+        }).join('');
+        return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="四大阵营全社会用电量与本地发电量及清洁发电比重对比">' + grid + bars + '</svg>';
+      }
+
+      function filterProvinces() {
+        const words = clean(state.q).trim().split(/\s+/).filter(Boolean);
+        return provs.filter(p => {
+          if (state.archFilter && p.archetypeId !== state.archFilter) return false;
+          if (state.gridFilter && !p.gridZone.includes(state.gridFilter)) return false;
+          if (state.tagFilter && !(p.tags2030 || []).some(t => t.includes(state.tagFilter))) return false;
+          if (!words.length) return true;
+          const hay = clean([p.name, p.archetypeName, p.gridZone, p.planDocStatus, p.targets2030, p.coreBottleneck, p.newPowerSystemPath, (p.tags2030 || []).join(' ')].join(' '));
+          return words.every(w => hay.includes(w));
+        });
+      }
+
+      function draw() {
+        const filteredProvs = filterProvinces();
+        const showNat = state.secView === 'all' || state.secView === 'national';
+        const showGrids = state.secView === 'all' || state.secView === 'twogrids';
+        const showProvs = state.secView === 'all' || state.secView === 'provinces';
+
+        const wrap = document.createElement('div');
+        wrap.className = 's2-wrap';
+        wrap.innerHTML =
+          '<div class="s2-privacy-bar" style="background:#FAF9F5;border-color:#E5DFD3;border-left:4px solid #C96442">' +
+            '<div>' +
+              '<strong style="color:#1F1E1B">口径与数据溯源准则：</strong>' +
+              '<span style="color:#4A463F">' + esc(pan.governanceNote) + '</span>' +
+            '</div>' +
+            '<div class="s2-privacy-actions">' +
+              '<a href="#briefs/SPECIAL-15FYP-2026-2030" class="s2-btn" style="text-decoration:none">审阅白底 A4 深度专报（第4号）↗</a>' +
+              '<button type="button" class="s2-btn is-ghost" id="b3-15fyp-csv">导出 31 省“十五五”规划全表 CSV</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="s2-kpis">' +
+            '<div class="s2-kpi"><span>国家顶层“十五五”规划体系</span><strong>1 + 6<small>部正式文件</small></strong><em>884号总纲 + 942号新型电力系统 + 5部专项</em></div>' +
+            '<div class="s2-kpi"><span>2030 全国总装机 / 全社会用电</span><strong>54亿kW / 13.5<small>万亿度</small></strong><em>2025基期 38.9亿kW / 10.37万亿度（年增6000亿度）</em></div>' +
+            '<div class="s2-kpi"><span>2030 非化石消费 / 发电量占比</span><strong style="color:#0D6E5E">25% / 50%</strong><em>风光装机 >50% · 新能源发电量占比达 30%</em></div>' +
+            '<div class="s2-kpi"><span>全国电网投资 / 分布式承载</span><strong>>5万亿 / 9.0<small>亿kW</small></strong><em>西电东送 >4.2亿kW · 省间互济新增 ~4000万kW</em></div>' +
+            '<div class="s2-kpi"><span>2030 新型储能 / 抽蓄 / 需求响应</span><strong>3.0 / 1.6 / >1.0<small>亿kW</small></strong><em>平均时长约 3h · 需求侧削峰超最大负荷 5%</em></div>' +
+            '<div class="s2-kpi"><span>全国 31 省区“十五五”全覆盖</span><strong>31<small>省区市</small></strong><em>30省明确新能源目标 · 22省布局绿电直连与零碳园区</em></div>' +
+          '</div>' +
+
+          '<div class="s2-subtabs" role="tablist">' +
+            '<button type="button" id="b3-v-all" aria-pressed="' + (state.secView === 'all') + '">全景贯通视图（国家顶层 × 两网 × 31省区）</button>' +
+            '<button type="button" id="b3-v-nat" aria-pressed="' + (state.secView === 'national') + '">① 五大范式跃迁与国家“1+6”规划解构</button>' +
+            '<button type="button" id="b3-v-grd" aria-pressed="' + (state.secView === 'twogrids') + '">② 国家电网 vs 南方电网路线图横比</button>' +
+            '<button type="button" id="b3-v-prv" aria-pressed="' + (state.secView === 'provinces') + '">③ 全国 31 省区四大阵营逐省深度剖析 (' + provs.length + ')</button>' +
+          '</div>' +
+
+          (showNat ? (
+            '<div class="s2-card" style="background:#FAF9F5;border-color:#E5DFD3">' +
+              '<h3 style="font-size:1.08rem;margin-bottom:0.35rem">一、从“十四五”到“十五五”：新型能源体系与新型电力系统建设的五大底层范式跃迁</h3>' +
+              '<p class="s2-sub">理解国家和各省“十五五”规划不能只看装机数字加总，核心在于把握考核标尺、保供准则、电网形态、调节资产与价格机制的五项结构性切换。</p>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0.85rem">' +
+                shifts.map(sh =>
+                  '<div style="background:#FFFFFF;border:1px solid #E5DFD3;border-radius:8px;padding:0.9rem 1rem">' +
+                    '<div style="font-weight:700;color:#1F1E1B;font-size:0.95rem;margin-bottom:0.45rem">' + esc(sh.title) + '</div>' +
+                    '<div style="font-size:0.82rem;color:#6E685F;margin-bottom:0.35rem"><strong>“十四五”旧常态：</strong>' + esc(sh.from14th) + '</div>' +
+                    '<div style="font-size:0.83rem;color:#173B34;margin-bottom:0.4rem"><strong>“十五五”新制度：</strong>' + esc(sh.to15th) + '</div>' +
+                    '<div style="font-size:0.8rem;color:#C96442;background:#FDF8F5;padding:0.38rem 0.55rem;border-radius:5px"><strong>供需规划启示：</strong>' + esc(sh.planningImplication) + '</div>' +
+                  '</div>'
+                ).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="s2-grid2">' +
+              '<div class="s2-card"><h3>2025 收官实绩 → 2030 国家“十五五”核心规划指标跨越幅度</h3>' +
+                '<div class="s2-legend">' +
+                  '<span><i style="background:#2A2824;width:10px;height:10px;display:inline-block;margin-right:4px"></i>2025 收官实绩底盘</span>' +
+                  '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>2030 国家规划目标</span>' +
+                '</div>' +
+                buildNationalJumpSvg() +
+              '</div>' +
+              '<div class="s2-card"><h3>31 省区四大功能阵营 2025 用电 vs 发电底盘与清洁发电占比（万亿度）</h3>' +
+                '<div class="s2-legend">' +
+                  '<span><i style="background:#2A2824;width:10px;height:10px;display:inline-block;margin-right:4px"></i>阵营全社会用电量合计</span>' +
+                  '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>阵营本地发电量合计（彩色柱）</span>' +
+                '</div>' +
+                buildArchetypeSvg() +
+              '</div>' +
+            '</div>' +
+
+            '<div class="s2-card"><h3>二、国家顶层“1+6”十五五能源与新型电力系统规划文件体系逐部解构</h3>' +
+              '<p class="s2-sub">2026年6月至11月国家发改委、国家能源局密集印发的7部“十五五”纲领性文件构成严密咬合的指标与政策闭环，每部均可直接跳转站内政策五维精读或部委原件。</p>' +
+              '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>层级</th><th>规划名称与发文字号</th><th>战略定位</th><th>2030 核心量化指标</th><th>系统机理与深层突破剖析</th><th>原文与精读</th></tr></thead><tbody>' +
+                suite.map(s =>
+                  '<tr>' +
+                    '<td><span class="s2-tag">' + esc(s.order) + '</span></td>' +
+                    '<td style="text-align:left;min-width:185px"><strong>' + esc(s.title) + '</strong><br><small style="color:#5C746E">' + esc(s.docNo) + ' · ' + esc(s.publishDate) + '</small></td>' +
+                    '<td style="text-align:left;max-width:180px">' + esc(s.positioning) + '</td>' +
+                    '<td style="text-align:left;max-width:290px">' + esc(s.coreTargets) + '</td>' +
+                    '<td style="text-align:left;max-width:280px;color:#173B34">' + esc(s.deepAnalysis) + '</td>' +
+                    '<td style="white-space:nowrap"><a href="#policy/' + encodeURIComponent(s.policyId) + '" style="font-weight:600;color:#0D6E5E">站内精读 →</a><br><a href="' + esc(s.url) + '" target="_blank" rel="noopener" style="font-size:0.8rem;color:#5C574F">部委原件 ↗</a></td>' +
+                  '</tr>'
+                ).join('') +
+              '</tbody></table></div>' +
+            '</div>' +
+
+            '<div class="s2-card"><h3>《新型能源体系“十五五”规划》（专栏1）与《新型电力系统“十五五”规划》15项核心指标全表</h3>' +
+              '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>序号</th><th>核心指标名称</th><th>单位</th><th>2025年基期</th><th>2030年目标</th><th>指标属性</th><th>文件依据</th><th>规划平衡含义与约束解读</th></tr></thead><tbody>' +
+                metrics.map(m =>
+                  '<tr' + (m.attr === '约束性' ? ' style="background:#FAF6F2"' : '') + '>' +
+                    '<td>' + m.no + '</td>' +
+                    '<td style="text-align:left"><strong>' + esc(m.metric) + '</strong></td>' +
+                    '<td>' + esc(m.unit) + '</td>' +
+                    '<td>' + esc(m.val2025) + '</td>' +
+                    '<td><strong style="color:#0D6E5E">' + esc(m.val2030) + '</strong></td>' +
+                    '<td><span class="s2-tag" style="' + (m.attr === '约束性' ? 'background:#F8E6DF;color:#9E3B2E' : '') + '">' + esc(m.attr) + '</span></td>' +
+                    '<td>' + esc(m.sourceDoc) + '</td>' +
+                    '<td style="text-align:left">' + esc(m.note) + '</td>' +
+                  '</tr>'
+                ).join('') +
+              '</tbody></table></div>' +
+            '</div>'
+          ) : '') +
+
+          (showGrids ? (
+            '<div class="s2-card"><h3>三、国家总体规划 vs 国家电网（26省区）vs 南方电网（五省区）“十五五”新型电力系统路线图横比</h3>' +
+              '<p class="s2-sub">两大电网集团围绕国家884号文与942号文制定的2030落地指标清晰折射南北资源禀赋差异：国网主攻三北沙戈荒外送、华东华中分布式承载与煤电35%深度调峰；南网在非化石电量占比（64%）、终端电气化率（38%）与需求响应能力（8%）上全面领跑。</p>' +
+              '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>对比维度</th><th>国家顶层规划基准（全国口径）</th><th>国家电网经营区“十五五”部署（26省区）</th><th>南方电网经营区“十五五”部署（粤桂滇黔琼）</th></tr></thead><tbody>' +
+                grids.map(g =>
+                  '<tr>' +
+                    '<td style="text-align:left;min-width:145px"><strong>' + esc(g.dim) + '</strong></td>' +
+                    '<td style="text-align:left">' + esc(g.national) + '</td>' +
+                    '<td style="text-align:left">' + esc(g.sgcc) + '</td>' +
+                    '<td style="text-align:left;background:#F6FAF8">' + esc(g.csg) + '</td>' +
+                  '</tr>'
+                ).join('') +
+              '</tbody></table></div>' +
+            '</div>'
+          ) : '') +
+
+          (showProvs ? (
+            '<div class="s2-card" style="background:#FAF9F5;border-color:#E5DFD3">' +
+              '<h3 style="margin-bottom:0.4rem">四、全国 31 省区新型电力系统四大功能阵营分工与核心矛盾总览</h3>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.8rem">' +
+                archs.map(a =>
+                  '<div style="background:#FFF;border:1px solid ' + (state.archFilter === a.id ? '#0D6E5E' : '#E5DFD3') + ';border-radius:8px;padding:0.85rem 0.95rem">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.4rem;margin-bottom:0.35rem">' +
+                      '<strong style="color:#1F1E1B;font-size:0.92rem">' + esc(a.name) + '</strong>' +
+                      '<span style="font-size:0.78rem;color:#C96442;font-weight:700">占全国用电 ' + fmtN(a.shareDemand2025Pct, 1) + '%</span>' +
+                    '</div>' +
+                    '<div style="font-size:0.8rem;color:#0D6E5E;font-weight:600;margin-bottom:0.35rem">覆盖：' + esc(a.provinces.join(' · ')) + '</div>' +
+                    '<p style="font-size:0.81rem;color:#5C574F;margin:0 0 0.35rem;line-height:1.5"><strong>共性矛盾：</strong>' + esc(a.coreContradiction) + '</p>' +
+                    '<p style="font-size:0.81rem;color:#173B34;margin:0;line-height:1.5"><strong>主攻路径：</strong>' + esc(a.strategicPath) + '</p>' +
+                  '</div>'
+                ).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="s2-toolbar">' +
+              '<label>按功能阵营筛选 <select id="b3-15-arch">' +
+                '<option value="">全部四大阵营（31 省区市）</option>' +
+                archs.map(a => '<option value="' + esc(a.id) + '"' + (state.archFilter === a.id ? ' selected' : '') + '>' + esc(a.name) + '</option>').join('') +
+              '</select></label>' +
+              '<label>电网区域 <select id="b3-15-grid">' +
+                '<option value="">全国（国网 + 南网 + 蒙西）</option>' +
+                '<option value="南网"' + (state.gridFilter === '南网' ? ' selected' : '') + '>南方电网五省区（粤桂滇黔琼）</option>' +
+                '<option value="国网"' + (state.gridFilter === '国网' ? ' selected' : '') + '>国家电网经营区（26省区）</option>' +
+              '</select></label>' +
+              '<label>高频新业态标签 <select id="b3-15-tag">' +
+                '<option value="">全部重点方向</option>' +
+                ['绿电直连', '零碳园区', '算电协同', '海风', '核电', '沙戈荒', '水风光', '互济', '抽蓄', '虚拟电厂', '氢'].map(t =>
+                  '<option value="' + t + '"' + (state.tagFilter === t ? ' selected' : '') + '>含“' + t + '”部署省区</option>'
+                ).join('') +
+              '</select></label>' +
+              '<label>检索省名或关键词 <input type="text" id="b3-15-q" value="' + esc(state.q) + '" placeholder="如：广东、内蒙古、3.65亿、负电价、枯水…" style="width:190px"></label>' +
+              '<span style="font-size:0.84rem;color:#0D6E5E;font-weight:700">当前匹配 ' + filteredProvs.length + ' / 31 省区</span>' +
+            '</div>' +
+
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0.95rem">' +
+              filteredProvs.map(p => {
+                const a = p.actual2025;
+                const impTxt = a.netImportYiKwh >= 0 ? ('净受入 +' + fmtN(a.netImportYiKwh, 1) + ' 亿度') : ('净外送 ' + fmtN(Math.abs(a.netImportYiKwh), 1) + ' 亿度');
+                return '<article class="s2-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.65rem">' +
+                  '<div>' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem">' +
+                      '<div>' +
+                        '<strong style="font-size:1.08rem;color:#1F1E1B;margin-right:0.45rem">' + esc(p.name) + '</strong>' +
+                        '<span class="s2-tag">' + esc(p.gridZone) + ' · 全国用电第 ' + p.rank2025 + ' 位</span>' +
+                      '</div>' +
+                      '<span style="font-size:0.76rem;color:#5C746E;background:#EFF7F4;padding:0.18rem 0.5rem;border-radius:999px;font-weight:600">' + esc(p.role2025) + '</span>' +
+                    '</div>' +
+                    '<div style="font-size:0.78rem;color:#8A6A3A;font-weight:600;margin-bottom:0.45rem">' + esc(p.archetypeName) + ' ｜ ' + esc(p.planDocStatus) + '</div>' +
+                    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem;background:#FAF9F5;border:1px solid #ECE7DC;border-radius:6px;padding:0.5rem 0.6rem;margin-bottom:0.55rem;font-size:0.8rem">' +
+                      '<div><span style="color:#6E685F;display:block">2025全社会用电</span><strong>' + fmtN(a.demandYiKwh, 1) + ' 亿度</strong><small style="display:block;color:#5C746E">十四五CAGR ' + fmtN(a.cagr14Pct, 2) + '%</small></div>' +
+                      '<div><span style="color:#6E685F;display:block">2025本地发电/清洁比</span><strong>' + fmtN(a.genYiKwh, 0) + ' 亿度</strong><small style="display:block;color:#0D6E5E;font-weight:600">清洁发电 ' + fmtN(a.cleanPct, 1) + '%</small></div>' +
+                      '<div><span style="color:#6E685F;display:block">跨省平衡与自给率</span><strong>' + fmtN(a.selfSuffPct, 1) + '%</strong><small style="display:block;color:' + (a.netImportYiKwh >= 0 ? '#2E5E7D' : '#C96442') + '">' + impTxt + '</small></div>' +
+                    '</div>' +
+                    '<div style="font-size:0.84rem;line-height:1.55;color:#132A25;margin-bottom:0.45rem"><strong style="color:#0D6E5E">【2030“十五五”规划目标锚点】</strong>' + esc(p.targets2030) + '</div>' +
+                    '<div style="font-size:0.83rem;line-height:1.55;color:#4A463F;margin-bottom:0.45rem"><strong style="color:#C96442">【一号供需矛盾诊断】</strong>' + esc(p.coreBottleneck) + '</div>' +
+                    '<div style="font-size:0.83rem;line-height:1.55;color:#1F1E1B"><strong style="color:#2E5E7D">【新型电力系统破局路径】</strong>' + esc(p.newPowerSystemPath) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;padding-top:0.5rem;border-top:1px solid #EFECE4">' +
+                    '<div style="display:flex;flex-wrap:wrap;gap:0.3rem">' +
+                      (p.tags2030 || []).map(t => '<span style="font-size:0.74rem;padding:0.12rem 0.45rem;border-radius:4px;background:#F2EFE8;color:#3A3630;font-weight:600">' + esc(t) + '</span>').join('') +
+                    '</div>' +
+                    '<div style="display:flex;gap:0.45rem;font-size:0.79rem;font-weight:600">' +
+                      '<a href="' + esc(p.linkedRoutes.atlas) + '" style="color:#0D6E5E;text-decoration:none">省供需地图 →</a>' +
+                      '<a href="' + esc(p.linkedRoutes.greenCarbonTool) + '" style="color:#C96442;text-decoration:none">电碳算测算 ↗</a>' +
+                    '</div>' +
+                  '</div>' +
+                '</article>';
+              }).join('') +
+            '</div>'
+          ) : '');
+
+        mount.replaceChildren(wrap);
+
+        const byId = id => wrap.querySelector('#' + id);
+        if (byId('b3-v-all')) byId('b3-v-all').addEventListener('click', () => { state.secView = 'all'; draw(); });
+        if (byId('b3-v-nat')) byId('b3-v-nat').addEventListener('click', () => { state.secView = 'national'; draw(); });
+        if (byId('b3-v-grd')) byId('b3-v-grd').addEventListener('click', () => { state.secView = 'twogrids'; draw(); });
+        if (byId('b3-v-prv')) byId('b3-v-prv').addEventListener('click', () => { state.secView = 'provinces'; draw(); });
+        if (byId('b3-15-arch')) byId('b3-15-arch').addEventListener('change', e => { state.archFilter = e.target.value; draw(); });
+        if (byId('b3-15-grid')) byId('b3-15-grid').addEventListener('change', e => { state.gridFilter = e.target.value; draw(); });
+        if (byId('b3-15-tag')) byId('b3-15-tag').addEventListener('change', e => { state.tagFilter = e.target.value; draw(); });
+        if (byId('b3-15-q')) byId('b3-15-q').addEventListener('change', e => { state.q = e.target.value; draw(); });
+        if (byId('b3-15fyp-csv')) {
+          byId('b3-15fyp-csv').addEventListener('click', () => {
+            exportCsv(
+              '全国31省区十五五能源与新型电力系统规划深度剖析总表.csv',
+              ['代码', '省区', '2025用电排名', '功能阵营', '所属电网', '2025全社会用电(亿kWh)', '2025本地发电(亿kWh)', '2025清洁发电占比(%)', '2025净受入(亿kWh)', '自给率(%)', '规划文件状态', '2030十五五核心目标锚点', '一号供需矛盾诊断', '新型电力系统破局路径'],
+              provs.map(p => [
+                p.code, p.name, p.rank2025, p.archetypeName, p.gridZone,
+                p.actual2025.demandYiKwh, p.actual2025.genYiKwh, p.actual2025.cleanPct,
+                p.actual2025.netImportYiKwh, p.actual2025.selfSuffPct,
+                p.planDocStatus, p.targets2030, p.coreBottleneck, p.newPowerSystemPath
+              ])
+            );
+          });
+        }
+      }
+
+      draw();
+    });
+  }
+
   window.LabBatch3Planning = {
+    render15FypPanorama,
     renderDomesticPlans,
     renderInternationalPlans,
     renderPlanComparisonMatrix,

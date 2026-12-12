@@ -282,7 +282,7 @@ return '<section class="lum-dir-sec" aria-label="全站四大业务域全景索�
 '<div class="paper-dir-col"><span class="paper-dir-step">03 · 旗舰专报与政策百科</span><h3>专刊 · 政策规划 · 现货台账</h3><div class="paper-dir-links">' +
 '<a href="#briefs"><span>白底 A4 专刊 · 周报 · 月报</span><small>定期出版</small></a>' +
 '<a href="#short-term"><span>短期迎峰保供与 7×7 专论</span><small>11 + 49 篇</small></a>' +
-'<a href="#policy/cn-plans"><span>国家政策与国内外五年规划</span><small>' + polTotal + ' + 61 套</small></a>' +
+'<a href="#policy/15fyp"><span>国家政策与国内外五年规划</span><small>' + polTotal + ' + 61 套</small></a>' +
 '<a href="#views"><span>机构观点与预测横比</span><small>' + vwTotal + ' 条观点</small></a>' +
 '<a href="#knowledge"><span>' + kgNodes + ' 词条图谱与现货/案例库</span><small>' + caseCnt + ' 篇案例</small></a>' +
 '</div></div>' +

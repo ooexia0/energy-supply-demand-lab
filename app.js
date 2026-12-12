@@ -50,7 +50,7 @@ return ['knowledge-graph.js', 'series-browser.js', 'resources.js', 'knowledge-fi
 if (page === 'demand') return ['electricity-demand.js'];
 if (page === 'world') return ['world-energy.js'];
 if (page === 'energy') return ['knowledge-graph.js', 'intel.js'];
-if (page === 'policy') return ['cn-plans', 'intl-plans', 'plan-compare'].includes(focus) ? ['batch3-planning.js'] : ['knowledge-graph.js', 'intel.js'];
+if (page === 'policy') return ['15fyp', 'cn-plans', 'intl-plans', 'plan-compare'].includes(focus) ? ['batch3-planning.js'] : ['knowledge-graph.js', 'intel.js'];
 if (page === 'supply') return ['supply-monitor.js'];
 if (page === 'load') return ['public-load.js'];
 if (page === 'series') return ['knowledge-graph.js', 'series-browser.js', 'resources.js'];
@@ -199,6 +199,7 @@ data: {label:'数据体系', tabs:[
 ['series','Wind历史序列']
 ]},
 policy: {label:'政策与规划', tabs:[
+['policy/15fyp','全国与31省“十五五”规划深度剖析'],
 ['policy','国家日常政策库 (2009至今)'],
 ['policy/cn-plans','国内五年规划台账 (19套)'],
 ['policy/intl-plans','国外能源电力战略规划 (42份)'],
@@ -692,6 +693,12 @@ policy(focus) {
 const ms = data().metaStats || {};
 const domCnt = String(ms.domesticPlans || 19);
 const intlCnt = String(ms.internationalPlans || 42);
+if (focus === '15fyp') {
+return {kicker:'政策与规划 · “十五五”能源与新型电力系统深度剖析', title:'国家“1+6”顶层体系、两网路线图与全国 31 省区“十五五”规划全景剖析', badge:'real',
+lead:'系统解构《新型能源体系建设“十五五”规划》（884号文）、《新型电力系统建设“十五五”规划》（942号文）及五部专项规划的五大底层范式跃迁与15项法定核心指标，横比国家电网与南方电网2030落地指标，并将全国 31 个省区市按源荷禀赋划分为四大功能阵营，逐省剖析2025实绩底盘、2030规划锚点、一号供需矛盾与源网荷储市破局路径。',
+facts:[['国家顶层规划','1+6','部'],['省级全景覆盖','31','省区'],['2030总装机/储能','54·3.0','亿kW']],
+run:m => window.LabBatch3Planning.render15FypPanorama(m)};
+}
 if (focus === 'cn-plans') {
 return {kicker:'政策与规划 · 国内五年规划结构化台账', title:'国内顶层制度、国家与 15 省区“十四五”“十五五”能源电力规划台账（'+domCnt+' 套）', badge:'real',
 lead:'弥补“有单篇政策、无结构化规划台账”的组织缺口：先行完整建档国家顶层法律与“十四五”“十五五”总体及专项规划（4套）、南方五省区（粤桂滇黔琼 5套）与国内十大代表性对标省份（苏浙鲁川鄂皖蒙晋甘新 10套），逐套打通“十四五原定目标 → 中期评估演进 → 2025收官实绩（对齐站内31省实测库）→ 十五五公开目标与方向”，并附官方目录页、直达页与 archive.org 存档备份三重链接。',
@@ -876,7 +883,7 @@ const isKnowledgeCases = page==='knowledge' && Boolean(focus) && !isKnowledgeTer
 const subCurrent = page==='tools'&&focus ? (classicToolIds.includes(focus) ? 'tools/fuel' : 'tools/'+focus)
 : page==='hotspot'&&focus ? 'hotspot/'+focus
 : page==='data'&&focus==='sources-nav' ? 'data/sources-nav'
-: page==='policy'&&['cn-plans','intl-plans','plan-compare'].includes(focus) ? 'policy/'+focus
+: page==='policy'&&['15fyp','cn-plans','intl-plans','plan-compare'].includes(focus) ? 'policy/'+focus
 : page==='views'&&(focus==='press'||focus==='cpnn'||focus==='zgnyb') ? 'views/press'
 : page==='views'&&focus==='broker' ? 'views/broker'
 : page==='views'&&(focus==='reports'||focus==='compare') ? 'views/'+focus

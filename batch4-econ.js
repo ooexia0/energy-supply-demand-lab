@@ -697,7 +697,7 @@
               '</button>' +
               '<button type="button" role="tab" aria-selected="' + isSpecial + '" class="b5-brief-tab' + (isSpecial ? ' is-active' : '') + '" data-brief-mode="special">' +
                 '<strong>《专项深度研究专报（' + spList.length + '篇）》</strong>' +
-                '<span>四大新动能跨国对标全覆盖：中美日欧算力 · 充换电与车网互动 · 绿氢与工业电能替代</span>' +
+                '<span>重大战略与新动能全覆盖：全国及31省“十五五”规划剖析 · 四国算力 · 车网互动 · 绿氢替代</span>' +
               '</button>' +
             '</div>' +
 

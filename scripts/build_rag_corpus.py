@@ -112,9 +112,9 @@ def build_rag_corpus() -> dict[str, Any]:
         "nav:architecture",
         "M00_platform_architecture",
         "平台架构总览",
-        "能源电力供需研究平台八大栏目、67篇专报、15大定量工具与全站导航索引",
+        "能源电力供需研究平台八大栏目、68篇专报、15大定量工具与全站导航索引",
         "#overview",
-        "平台架构 栏目 导航 全部内容 功能 模块 目录 67篇报告 15个工具 八大栏目",
+        "平台架构 栏目 导航 全部内容 功能 模块 目录 68篇报告 15个工具 八大栏目",
         "本平台包含八大核心栏目：1)【总览】(#overview, #atlas) 全国与31省四维供需地图、跨区通道；"
         "2)【热点研判】(#hotspot, #hotspot/daily, #hotspot/calendar) 自动滚动演进热点专题、2026每日精选动态、35项数据发布日历；"
         "3)【数据】(#data, #econ, #demand, #world, #world/elec, #energy, #supply/weather, #load, #load/dc, #load/hvac, #data/sources-nav) "
@@ -123,7 +123,7 @@ def build_rag_corpus() -> dict[str, Any]:
         "5)【观点】(#views, #views/reports, #views/compare) 501条权威机构与专家观点、18份旗舰报告导读、11项多机构短期与中长期预测对比；"
         "6)【知识】(#knowledge, #knowledge/terms, #knowledge/mechanisms, #knowledge/tables, #knowledge/cases, #graph, #literature) "
         "30个核心名词口径、15张市场与电价机制卡、3张经验弹性速查总表、250篇电力市场实证案例、611节点知识图谱、58篇学术文献与10份国际报告；"
-        "7)【研究】(#briefs, #short-term, #trends) 共67篇全文报告：3篇白底A4专项深度专报(算力/V2G/绿氢)、2篇月度电经简报、2篇参阅周报、11篇短期区域迎峰保供专报、49篇7经济体×7领域中长期趋势专论；"
+        "7)【研究】(#briefs, #short-term, #trends) 共68篇全文报告：4篇白底A4专项深度专报(全国与31省十五五能源电力规划剖析/算力/V2G/绿氢)、2篇月度电经简报、2篇参阅周报、11篇短期区域迎峰保供专报、49篇7经济体×7领域中长期趋势专论；"
         "8)【工具】(#tools) 15个规划前端定量工作台：“电力—经济”双向耦合预测与景气反演(#tools/econ-coupling)、LEAP终端部门能源与电气化预测(#tools/leap-forecast)、多模型预测交叉对账总控台(#tools/model-ensemble)、柔性负荷与VPP削峰测算(#tools/flex-demand)、产业电碳算协同与绿电核算(#tools/green-power-carbon)、中美日欧2028-2040算力用电预测(#tools/aidc-forecast)、十五五双口径中长期负荷预测(#tools/midlong-forecast)、"
         "短期12个月滚动与气象校准回测(#tools/forecast, #tools/weather-norm)、投入产出与10省LMDI分解(#tools/lmdi-econ)、源荷调节成本量级对比(#tools/load-balance)、"
         "36项核验技术经济参数库(#tools/params)、燃料替代与成本联动(#tools/fuel, #tools/econ, #tools/security)。严守规划前端供需平衡边界，不越界替代输配电网架潮流仿真。"
@@ -646,6 +646,50 @@ def build_rag_corpus() -> dict[str, Any]:
             f"机构：{pl.get('issuingBody')}，规划期：{pl.get('planningHorizon')}（日历/财年口径：{pl.get('calendarBasis')}；电力口径：{pl.get('elecMetricBasis')}）。"
             f"2030目标：{_clean(pl.get('targets2030'), 200)} 2035及远期目标：{_clean(pl.get('targets2035OrLongTerm'), 180)} "
             f"保供与电网重点：{_clean(pl.get('supplySecurityAndGridFocus'), 180)}",
+        )
+
+
+    # Index National 1+6, Two-Grid & 31-Province 15th Five-Year Planning Panorama (#policy/15fyp)
+    pan15 = _load_json("data/planning/china-15fyp-panorama.json") or {}
+    if pan15.get("nationalSuite1Plus6"):
+        s_txt = " | ".join(
+            f"{x.get('order')}《{x.get('title')}》({x.get('docNo')}): {x.get('coreTargets')} 剖析:{x.get('deepAnalysis')}"
+            for x in pan15["nationalSuite1Plus6"]
+        )
+        add(
+            "plan15fyp:national_1plus6",
+            "M11_plans_61",
+            "全国与31省十五五能源及新型电力系统规划深度剖析",
+            "国家“1+6”十五五能源与新型电力系统规划体系（884号/942号/1067号/1565号等）与五大范式跃迁全解",
+            "#policy/15fyp",
+            "十五五能源规划 新型电力系统规划 884号文 942号文 54亿千瓦 58亿吨标煤 双50% 3亿千瓦新型储能 9亿千瓦分布式 西电东送4.2亿",
+            s_txt,
+        )
+    if pan15.get("twoGridsComparison"):
+        g_txt = " | ".join(
+            f"[{g.get('dim')}] 国家:{g.get('national')}; 国网:{g.get('sgcc')}; 南网:{g.get('csg')}"
+            for g in pan15["twoGridsComparison"]
+        )
+        add(
+            "plan15fyp:two_grids_sgcc_csg",
+            "M11_plans_61",
+            "国网与南网十五五新型电力系统规划横比",
+            "国家电网（26省·4万亿投资·煤电35%最小出力）与南方电网（五省区·非化石电量64%·电气化率38%·需求响应8%）十五五路线图对比",
+            "#policy/15fyp",
+            "国家电网 南方电网 两网十五五规划 4万亿 5万亿 64% 6000万千瓦储能 煤电35% 零碳园区",
+            g_txt,
+        )
+    for pv in pan15.get("provinces31") or []:
+        a25 = pv.get("actual2025") or {}
+        add(
+            f"plan15fyp:prov:{pv.get('code')}",
+            "M11_plans_61",
+            "31省区十五五能源与新型电力系统规划剖析",
+            f"{pv.get('name')}“十五五”能源与新型电力系统规划目标、供需矛盾与破局路径（{pv.get('archetypeName','')}）",
+            "#policy/15fyp",
+            f"{pv.get('name')} 十五五规划 能源规划 电力规划 新型电力系统 {' '.join(pv.get('tags2030') or [])}",
+            f"文件状态：{pv.get('planDocStatus')}。2025实测底盘：用电{_fmt_num(a25.get('demandYiKwh'))}亿度(全国第{pv.get('rank2025')})，发电{_fmt_num(a25.get('genYiKwh'))}亿度，清洁占比{_fmt_num(a25.get('cleanPct'))}%，自给率{_fmt_num(a25.get('selfSuffPct'))}%。"
+            f"2030目标锚点：{pv.get('targets2030')} 一号矛盾：{pv.get('coreBottleneck')} 破局路径：{pv.get('newPowerSystemPath')}",
         )
 
     # ------------------------------------------------------------------

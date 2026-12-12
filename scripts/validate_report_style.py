@@ -193,7 +193,7 @@ def main() -> None:
     # 5. All 3 Special Research Monographs (#briefs/SPECIAL-*) & 1-to-1 cross-source parity
     sp_doc = json.loads(SPECIAL_PATH.read_text(encoding="utf-8"))
     sp_briefs = sp_doc.get("briefs", [])
-    expected_sp_ids = ["SPECIAL-AIDC-2028-2040", "SPECIAL-EV-V2G-2028-2040", "SPECIAL-H2-ELEC-2028-2040"]
+    expected_sp_ids = ["SPECIAL-AIDC-2028-2040", "SPECIAL-EV-V2G-2028-2040", "SPECIAL-H2-ELEC-2028-2040", "SPECIAL-15FYP-2026-2030"]
     actual_sp_ids = [x.get("briefId") for x in sp_briefs]
     if actual_sp_ids != expected_sp_ids:
         fail(f"expected special research monographs {expected_sp_ids}, got {actual_sp_ids}")
@@ -247,6 +247,11 @@ def main() -> None:
     for tok in (cec_25, f"{int(cn_ds['scenarios']['baseline']['elecSubAdd2030YiKwh']):,}", f"{int(cn_ds['scenarios']['baseline']['elecSubAdd2035YiKwh']):,}", "2,465"):
         if tok not in h2_blob:
             fail(f"SPECIAL-H2-ELEC-2028-2040 missing required electrification/H2 anchor '{tok}'")
+
+    fyp_blob = json.dumps(sp_by_id["SPECIAL-15FYP-2026-2030"], ensure_ascii=False)
+    for tok in ("58", "54", "4.2", "3.65", "64%", "3.25", "884号", "942号"):
+        if tok not in fyp_blob:
+            fail(f"SPECIAL-15FYP-2026-2030 missing required national/provincial 15th-FYP anchor '{tok}'")
 
     if len(matched_lexicon) < 40:
         fail(f"domain terminology coverage unexpectedly low ({len(matched_lexicon)} < 40)")
