@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-12T04:06:43Z",
+  "executedAt": "2026-12-12T04:52:02Z",
   "latestDigestDate": "2026-12-11",
   "windowDays": 32,
   "totalTopics": 4,
@@ -36,8 +36,8 @@
       "title": "“十五五”电力规划开局与新型储能及市场机制深化",
       "updated": "2026-12-11",
       "latestLinkedDate": "2026-12-11",
-      "timelineCount": 9,
-      "sourcesCount": 23
+      "timelineCount": 15,
+      "sourcesCount": 31
     }
   ]
 }

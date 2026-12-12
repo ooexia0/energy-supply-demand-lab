@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T12:48:09+08:00",
+  "updatedAt": "2026-12-12T12:52:02+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
