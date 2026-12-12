@@ -1013,6 +1013,7 @@ a.b1-pillar:hover { border-color: #0d5c52; box-shadow: 0 6px 18px rgba(13, 92, 8
   color: #54726a;
   padding: 0 0.22rem;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* C. Observatory First-Screen Masthead & 4-Metric National Supply-Demand Pulse */
@@ -3506,4 +3507,22 @@ a.kg-chip.is-active,
   background: #F8FAFC;
   color: #0F172A;
   font-weight: 700;
+}
+
+/* Anti-overlap guardrail for all quantitative tool form grids, inputs, selects, and sub-tab pills */
+#model-mount .s2-card select,
+#model-mount .s2-card input[type="number"],
+#model-mount .s2-card input[type="text"],
+#model-mount .s2-card input[type="range"] {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#model-mount .s2-subtabs {
+  gap: 0.5rem;
+}
+#model-mount .s2-subtabs button {
+  line-height: 1.38;
+  white-space: normal;
+  text-align: left;
 }

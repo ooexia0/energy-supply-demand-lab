@@ -94,30 +94,30 @@ return [];
 const allSeries = () => [...(data().energy?.series || []), ...(data().provinces?.series || [])];
 const byId = id => allSeries().find(s => s.id === id);
 const tools = [
-{id:'pe-gap-elasticity', tier:'powerecon', tab:'电力经济增速差与三口径弹性台', type:'方法8·13·15 增速差与弹性', real:true,
+{id:'pe-gap-elasticity', tier:'powerecon', tab:'电力—经济增速差与多口径弹性台', type:'两侧拉动差与三口径弹性', real:true,
 title:'用电增速为何快于 GDP？是高载能权重错位还是行业自身量电背离？',
-body:'依标准方法8、13、15拆解各部门电量拉动与不变价经济拉动百分点差额，同屏对照表观/气象还原/ARDL长期三口径弹性与10省耦合协调度。',
+body:'逐部门拆解电量拉动与不变价经济拉动百分点差额，分离权重错位与量电背离，同屏对照表观/气象还原/ARDL长期弹性与10省耦合协调度。',
 action:'拆解增速差额与三口径弹性',
-lead:'面向“电力看经济”场景4（电力经济增速差异分析）：严格按标准式(5-13)~(5-14)将总体裂口 D=100(g_E−g_Y) 拆解为各生产部门拉动差 d_i=p_i−q_i 与居民最终消费余项 R_D，进一步分离“高电耗低增加值权重错位”与“行业内部量电背离”；内置分母接近零自动门禁、ARDL动态长期稳态弹性、耦合协调度 D_t，以及 2026Q1 粤桂滇实证与附录三附表3-1数学恒等核验算例。',
-data:'10省区 2020—2025 分产业不变价增加值与行业用电库，“电力看经济”2026Q1粤桂滇实证与附录三标准核验集。'},
-{id:'pe-shift-index', tier:'powerecon', tab:'区域Shift-Share与景气扩散指数台', type:'方法4·6·7·19 区域与景气预警', real:true,
+lead:'针对全社会用电增速与不变价 GDP 增速偏离现象：按 D=100(g_E−g_Y)=Σ(p_i−q_i)+R_D 逐部门拆解拉动百分点差额并单列城乡居民最终消费余项，进一步从代数上分离“高电耗低增加值两侧权重错位”与“行业内部量电增速背离”；内置低分母弹性失真自动提示、ARDL动态长期稳态弹性、10省步调耦合度与综合协调度横比，以及2026Q1粤桂滇实测与两部门恒等校验集。',
+data:'10省区 2020—2025 分产业不变价增加值与行业用电库，2026Q1 粤桂滇季度实测与两部门数学恒等校验集。'},
+{id:'pe-shift-index', tier:'powerecon', tab:'区域Shift-Share与景气扩散监测台', type:'偏离份额与景气变点监测', real:true,
 title:'省区用电增长靠产业结构红利还是同业竞争扩产？回暖面在拓宽吗？',
-body:'贯通区位商 LQ 与偏离—份额三分量零残差分解、100基准合成景气与50荣枯扩散指数，以及抗尖峰掩盖的稳健 MAD+CUSUM 异常变点识别。',
+body:'贯通区位商 LQ 与偏离—份额三分量零残差分解、100基准合成景气与50%荣枯扩散指数，以及抗尖峰掩盖的稳健 MAD+CUSUM 异常变点识别。',
 action:'运行偏离份额与景气变点监测',
-lead:'面向场景1（电力“四看”）与场景2（电量创新高）：① 方法6支持以南方五省区总计或全国总计为参照系，将省区实际增量零残差拆解为参照增长、产业结构偏离与地区同业竞争三分量；② 方法4固定校准期参数编制100基准合成景气指数，并对照单元等权与电量规模加权50荣枯扩散指数；③ 方法7与方法19执行历史最高纪录核定（含南网54.5亿度三连创新高复算）、1.4826·MAD稳健Z分数、CUSUM变点及KLR噪信比评价。',
+lead:'集区域结构对标、宏观景气覆盖度与时间序列异常预警于一体：① 支持以南方五省区总计或全国总计为参照系，核算各部门区位商并将省区实际增量零残差分解为参照增长、产业结构偏离与地区同业竞争三分量；② 锁定校准期参数编制100基准合成景气指数，同步对照单元等权与电量加权50%荣枯扩散指数；③ 提供区域峰值突破核定、1.4826·MAD稳健Z分数、CUSUM变点与KLR噪信比评价。',
 data:'10省区行业电量矩阵，11区域36期月度实测与气象校准序列，国家统计局12类重点工业品月度可比增速。'},
-{id:'pe-chain-did', tier:'powerecon', tab:'产业链时差传导、DEA效率与冲击DID台', type:'方法11·14·16·2 产业链与事件净效应', real:true,
-title:'算力与新能源上游用电领先产出几期？外部关税地缘冲击净效应多大？',
-body:'集成上下游时差交叉相关与ECM误差修正、度电产出与10省DEA-BCC前沿效率包络，以及双重差分DID、合成控制法SCM与分层抽样核验。',
+{id:'pe-chain-did', tier:'powerecon', tab:'产业链时差传导、DEA效率与冲击评估台', type:'产业链时差与DID/合成控制', real:true,
+title:'算力与新能源上游用电领先产出几期？外部冲击净效应有多大？',
+body:'集成上下游时差交叉相关与ECM误差修正、度电产出与10省DEA-BCC前沿效率包络，以及双重差分DID、合成控制法SCM与分层抽样估计。',
 action:'穿透产业链时差与事件净效应',
-lead:'面向场景3（外部变化影响）与场景5（电力看产业链上下游）：① 方法14按 ℓ>0 代表用电领先未来第 ℓ 期经济指标扫描时差谱与ECM修复速度 λ（内置算力链领先3季 r=0.57 实证及本地双序列零留存粘贴）；② 方法16复算广东集成电路 11.10 块/kWh 度电产量并求解10省投入导向 DEA-BCC 前沿效率；③ 方法11与方法2提供最优非负权重合成控制法(SCM)反事实冲击剥离、2026地缘冲突炼化低基数剥离复算及分层随机抽样逆概率加权估计器。',
-data:'智能算力与新能源汽车产业链实证序列，10省区产电基准，11区域连续24期月度面板，2026地缘冲击分组复算表。'},
-{id:'pe-midas-reconcile', tier:'powerecon', tab:'MIDAS混频跟踪、项目爬坡与分层协调台', type:'方法18·21·22·24 混频与总分协调', real:true,
+lead:'面向产业链上下游传导与外生事件冲击识别：① 按 ℓ>0 代表当期用电领先未来第 ℓ 期经济指标扫描时差相关谱与ECM误差修正速度 λ（含智能算力链与新能源汽车链序列及浏览器内存零留存粘贴）；② 核算制造环节度电实物产量并求解10省投入导向 DEA-BCC 可变规模报酬前沿效率与节电空间；③ 通过单纯形最优非负权重合成控制法(SCM)反事实剥离事件净冲击，配套低基数剥离对照与 Horvitz-Thompson 分层抽样逆概率估计器。',
+data:'智能算力与新能源汽车产业链序列，10省区产电基准，11区域连续24期月度面板，华南油气敏感行业分组实测。'},
+{id:'pe-midas-reconcile', tier:'powerecon', tab:'MIDAS混频预估、项目爬坡与分层协调台', type:'MIDAS混频与WLS分层协调', real:true,
 title:'季内高频电量如何预估当季GDP？大项目爬坡与总分预测打架如何协调？',
-body:'集成指数Almon混频季度GDP实时跟踪、大项目与智算中心S型爬坡（含防重复乘PUE门禁）、WLS三层预测零打架协调与营销—调度口径转换表。',
+body:'集成指数Almon混频季度GDP实时预估、大项目与智算中心S型爬坡（含防重复乘PUE门禁）、WLS三层预测零残差协调与全社会/统调口径转换。',
 action:'运行混频预估与WLS分层协调',
-lead:'贯通季内高频经济监测与多层级需求预测移交闭环：① 方法18以指数Almon滞后权重适配季初/季中/季末锯齿形尾端信息集，同台比对低频AR(1)回测误差；② 方法21与23刻画百兆瓦级工业与智算中心“接电—联调—S型爬坡—达产”三情景曲线（内置附录三5,616MWh算例与供电总表防重复乘PUE强制门禁）；③ 方法22与24通过WLS加权最小二乘投影彻底消除“全网—分省—分产业”加总打架，并衔接《营销售电量⇄全社会用电⇄调度统调发受电》跨专业口径转换表。',
-data:'季度GDP与月度高频工业用电混频库，附录三容量与PUE标准核验集，南方五省区分产业层级矩阵与跨专业统计口径对照表。'},
+lead:'打通季内高频经济监测与多层级需求预测协同闭环：① 以指数Almon滞后权重适配季初/季中/季末锯齿形尾端信息集实时预估季度GDP，并与低频季度AR(1)基准同台比对回测RMSE；② 刻画百兆瓦级工业与智算中心“接电—联调—S型爬坡—达产”三情景月度净增电量（内置供电报装总表禁重复乘PUE防呆门禁）；③ 通过WLS加权最小二乘解析投影消除“区域总量—分省—分产业”加总打架，并衔接售电量、全社会用电量与调度统调发受电跨口径转换器。',
+data:'季度GDP与月度高频工业用电混频库，新建算力与工业大项目容量基准，南方五省区分产业层级矩阵与统计口径转换表。'},
 {id:'econ-coupling', tier:'coupling', tab:'“电力—经济”双向耦合预测', type:'电经双向耦合与景气反演', real:true,
 title:'经济增长拉动多少电？保供受限反过来拖累多少 GDP？高频电量隐含多少景气度？',
 body:'贯通 10 省区不变价产电基准与 16 部门投入产出表，双向推演“经济→电力预测⇄保供反馈”及“气象还原电量→GDP/工业增加值反演”（附样本外回测）。',
@@ -254,7 +254,7 @@ study: {label:'深度研究', tabs:[
 ['research','研究方法']
 ]},
 tools: {label:'定量工具', tabs:[
-['tools','工具总览 (19套·24方法)'],
+['tools','工具总览 (19套)'],
 ['tools/pe-gap-elasticity','增速差与三口径弹性'],
 ['tools/pe-shift-index','偏离份额与景气变点'],
 ['tools/pe-chain-did','产业链时差与冲击DID'],
@@ -309,10 +309,10 @@ label = '电力与经济联动层级';
 current = 'econ';
 items = [
 ['econ', '全国月度固定主表 · 6类新动能 · 12类工业品'],
-['tools/pe-gap-elasticity', '增速差分解与三口径弹性(方法8·13)'],
-['tools/pe-shift-index', '偏离份额与景气扩散(方法4·6)'],
-['tools/pe-chain-did', '产业链时差与冲击DID(方法11·14)'],
-['tools/pe-midas-reconcile', 'MIDAS混频与WLS协调(方法18·22)'],
+['tools/pe-gap-elasticity', '增速差分解与三口径弹性'],
+['tools/pe-shift-index', '偏离份额与景气扩散'],
+['tools/pe-chain-did', '产业链时差与冲击DID'],
+['tools/pe-midas-reconcile', 'MIDAS混频与WLS分层协调'],
 ['tools/econ-coupling', '双向耦合预测与反演']
 ];
 } else if (page === 'tools' && classicToolIds.includes(focus)) {
@@ -772,9 +772,9 @@ run:m => window.LabBatch4Econ.renderMonthlyBriefs(m, focus)};
 },
 tools(focus) {
 const t = tools.find(x => x.id === focus);
-if (!t) return {kicker:'定量工具 · 贯通“电力看经济”24项标准方法库', title:'电力看经济标准范式、电经耦合、LEAP能流与双尺度预测定量工作台',
-lead:'全部十九套定量工作台系统覆盖《“电力看经济”分析标准范式及模型研究》五类核心场景与“2+22”二十四项标准方法体系（增速差拉动分解、三口径弹性、偏离—份额、合成景气扩散、稳健MAD变点、产业链时差ECM、DEA前沿包络、外部冲击DID/合成控制、MIDAS混频跟踪、大项目S型爬坡及WLS分层预测协调），直接在浏览器端调用实测序列、36年ERA5度日数、16部门投入产出表与19套五年规划台账即时精算，并通过内存态总线（LabToolBus）零留存协同。',
-facts:[['定量工作台总数','19','套'],['电力看经济标准方法','24','项'],['气象与核验参数','36年·40项']], run:toolIndex};
+if (!t) return {kicker:'定量工具 · 电力—经济归因与多尺度供需推演', title:'电力—经济深度量化、LEAP能流与双尺度预测工作台',
+lead:'全部十九套定量工作台涵盖电力—经济增速差分解、三口径弹性、偏离—份额（Shift-Share）、合成景气扩散、稳健 MAD 变点识别、产业链时差 ECM、DEA 前沿效率、外部冲击 DID/合成控制、MIDAS 混频实时预估、大项目 S 型爬坡、WLS 多层级预测协调、LEAP 终端能流及双尺度极值保供，直接在浏览器端调用实测序列、36 年 ERA5 度日数、16 部门投入产出表与 40 项核验技术经济参数即时精算，并通过内存态总线（LabToolBus）零留存协同。',
+facts:[['定量工作台总数','19','套'],['细分计量模型','24','项'],['气象与核验参数','36年·40项']], run:toolIndex};
 return {kicker:'定量工具 · '+t.type, title:t.tab, badge:t.real?'real':'demo', lead:esc(t.lead)+(t.plan?' '+esc(t.plan):''),
 run:m => {
 if (t.id === 'pe-gap-elasticity') { window.LabBatch8PowerEcon.peGapElasticity(m); return; }
@@ -842,7 +842,7 @@ data: [
 ],
 tools: [
 ['总控', ['tools', 'tools/model-ensemble']],
-['电力看经济范式', ['tools/pe-gap-elasticity', 'tools/pe-shift-index', 'tools/pe-chain-did', 'tools/pe-midas-reconcile']],
+['电经归因与混频', ['tools/pe-gap-elasticity', 'tools/pe-shift-index', 'tools/pe-chain-did', 'tools/pe-midas-reconcile']],
 ['耦合与LEAP', ['tools/econ-coupling', 'tools/leap-forecast', 'tools/lmdi-econ', 'tools/green-power-carbon']],
 ['双尺度预测', ['tools/midlong-forecast', 'tools/aidc-forecast', 'tools/forecast', 'tools/weather-norm']],
 ['负荷·参数·快捷', ['tools/flex-demand', 'tools/load-balance', 'tools/params', 'tools/fuel']]
