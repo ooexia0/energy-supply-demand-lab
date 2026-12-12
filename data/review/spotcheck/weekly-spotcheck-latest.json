@@ -10,7 +10,7 @@
   ],
   "quarantinedSecondaryRepostsThisRun": {
     "digest": 0,
-    "views": 5
+    "views": 8
   },
   "historicalSecondaryRepostInventory": {
     "digest": 7,
@@ -18,7 +18,7 @@
   },
   "recentPublishedCounts": {
     "digest7d": 62,
-    "views7d": 56,
+    "views7d": 136,
     "policies7d": 116
   },
   "sampledDigest": [
@@ -71,6 +71,14 @@
       "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
     },
     {
+      "id": "2026-12-12-012",
+      "speaker": "广东省发展改革委、广东省能源局",
+      "judgement": "广东明确2030年非化石能源消费比重达35%左右，力争“十五五”末年度新增用电量基本由新增清洁能源电量覆盖，能源绿色低碳转型加快推进。",
+      "quote": "非化石能源消费比重达到35%左右，力争“十五五”末年度新增用电量基本由新增清洁能源电量覆盖，单位发电量碳排放下降10%以上。",
+      "publisher": "中国电力报",
+      "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261210_1932503.html"
+    },
+    {
       "id": "2026-12-09-012",
       "speaker": "中信建投",
       "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
@@ -79,20 +87,12 @@
       "url": "https://www.dahecube.com/live/906098.html"
     },
     {
-      "id": "2026-12-09-015",
-      "speaker": "IEA",
-      "judgement": "IEA预计2027年全球石油供应1.081亿桶/日、需求1.043亿桶/日，过剩约380万桶/日。",
-      "quote": "The IEA’s November report has 2027 supply at 108.1 million barrels a day against demand of 104.3 million, a surplus of about 3.8 million.",
-      "publisher": "Energy News Beat",
-      "url": "https://energynewsbeat.co/crude-oil/who-gets-paid-when-energy-rebalances-a-big-picture-look-at-oil-gas-and-lng-in-2027/"
-    },
-    {
-      "id": "view-cpnn-2026q4-001",
-      "speaker": "冯聪聪",
-      "judgement": "前7个月全国超400家售电公司退市暴露分散监管短板，新版《售电公司管理办法》确立跨部门数据互通与线索闭环的协同监管机制。",
-      "quote": "协同监管不是“多部门开会”的表层协作，而是需要在信息共享、风险研判、应急响应、规则制定等各个层面建立制度化、常态化的长效协作机制，这也正是《售电公司管理办法》试图从国家层面加以固化的方向。",
-      "publisher": "中国电力报（中国能源新闻网）",
-      "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932099.html"
+      "id": "2026-12-12-031",
+      "speaker": "《中国能源报》",
+      "judgement": "增量配电网与省级电网同等法律主体地位落实不到位，配电区域调整和资产处置机制不畅，存量试点可持续经营受到制约。",
+      "quote": "配电网被定义为与省级电网同等地位的法律主体，但是从实践来看，很多权利没有得到落实。",
+      "publisher": "中国能源报",
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/07/content_30195600.html"
     }
   ],
   "sampledPolicies": [
