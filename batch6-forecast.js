@@ -979,6 +979,9 @@
 
       const y30 = activeTraj.y30;
       const y35 = activeTraj.y35;
+      if (window.LabToolBus && y30 && y35) {
+        window.LabToolBus.publish('midlongForecast', {regionId: reg.id, regionName: reg.name, label: reg.name + '·' + scSpec.label.slice(0, 8), demand2030: y30.totalDemandYiKwh, demand2035: y35.totalDemandYiKwh, wholePeak2030: y30.wholeSocietyPeakWanKw, dispatchPeak2030: y30.dispatchPeakWanKw, wholePeak2035: y35.wholeSocietyPeakWanKw, dispatchPeak2035: y35.dispatchPeakWanKw});
+      }
       const stFit = fits[reg.stationId] || fits.guangzhou;
       const pot10 = stFit?.potSummerDailyTmean?.returnLevels?.T10yr?.potEstimate;
       const pot2 = stFit?.potSummerDailyTmean?.returnLevels?.T2yr?.potEstimate;
@@ -1010,7 +1013,7 @@
           '</select></label>' +
           '<label><input type="checkbox" data-ml-plan' + (state.showPlanOverlay ? ' checked' : '') + '> 叠加官方五年规划目标线</label>' +
           '<button type="button" class="s2-btn is-ghost" data-apply-t1 title="调用【知识】栏表1已核验的本省升温1℃负荷弹性，并置入36年POT十年一遇极端高温温差">一键套用表1本省温敏弹性 (+' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃)</button>' +
-          '<button type="button" class="s2-btn" data-export-ml>导出 2025—2035 逐年双口径 CSV</button>' +
+          '<a href="#tools/model-ensemble" class="s2-btn" style="text-decoration:none">送入多模型交叉对账 ↗</a><button type="button" class="s2-btn" data-export-ml>导出 2025—2035 逐年双口径 CSV</button>' +
         '</div>' +
         (state.table1AppliedToast ? (
           '<div class="s2-privacy-bar" style="padding:0.55rem 0.9rem">' +

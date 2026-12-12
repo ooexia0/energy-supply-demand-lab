@@ -473,9 +473,13 @@
             '<option value="eu27"' + (state.euBoundary === 'eu27' ? ' selected' : '') + '>严格欧盟 27 国口径（EU-27，对齐欧盟 JRC135926 立法口径）</option>' +
           '</select></label>' +
           '<button type="button" class="s2-btn" data-export-aidc>导出 2028/2030/2035/2040 预测与机构对标 CSV</button>' +
-          '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn" style="text-decoration:none">白底 A4 国际对标研究专报 ↗</a>' +
+          '<a href="#briefs/SPECIAL-AIDC-2028-2040" class="s2-btn is-ghost" style="text-decoration:none">白底 A4 专报 ↗</a><a href="#tools/leap-forecast" class="s2-btn" style="text-decoration:none">同步至 LEAP 终端能流台 ↗</a>' +
         '</div>';
 
+      if (window.LabToolBus && trajs.CN) {
+        const cnBy = trajs.CN.byYear;
+        window.LabToolBus.publish('aidcForecast', {scenKey: state.scenKey, cn2028Yi: cnBy[2028].totalTWh * 10, cn2030Yi: cnBy[2030].totalTWh * 10, cn2035Yi: cnBy[2035].totalTWh * 10, cn2040Yi: cnBy[2040].totalTWh * 10, cnPeak2030GW: cnBy[2030].totalPeakLoadGW});
+      }
       if (state.viewRegion === 'ALL') {
         const filteredBms = benchmarks.filter(b => state.bmFilter === 'ALL' || b.regionId === state.bmFilter);
         wrap.innerHTML =

@@ -287,7 +287,7 @@ return '<section class="lum-dir-sec" aria-label="全站四大业务域全景索�
 '<a href="#knowledge"><span>' + kgNodes + ' 词条图谱与现货/案例库</span><small>' + caseCnt + ' 篇案例</small></a>' +
 '</div></div>' +
 '<div class="paper-dir-col"><span class="paper-dir-step">04 · 定量模型与参数基准</span><h3>回测 · 极值保供 · 负荷推演</h3><div class="paper-dir-links">' +
-'<a href="#tools/weather-norm"><span>气象与春节日历还原</span><small>24 月滚动回测</small></a>' +
+'<a href="#tools/econ-coupling"><span>“电力—经济”双向耦合预测</span><small>正向预测+景气反演</small></a><a href="#tools/leap-forecast"><span>LEAP 终端能源与电气化</span><small>工建交算自下而上</small></a><a href="#tools/model-ensemble"><span>多模型预测交叉对账台</span><small>三范式总控对账</small></a><a href="#tools/weather-norm"><span>气象与春节日历还原</span><small>24 月滚动回测</small></a>' +
 '<a href="#tools/lmdi-econ"><span>10 省 LMDI 与产电传导</span><small>16 部门电耗</small></a>' +
 '<a href="#tools/forecast"><span>短期预测与 GEV 极值保供</span><small>重现期校核</small></a>' +
 '<a href="#tools/midlong-forecast"><span>“十五五”双口径负荷预测</span><small>基期显式去重</small></a>' +
@@ -310,7 +310,7 @@ const econCount = ms.worldEconomies ?? 35;
 const provCount = ms.chinaProvinces ?? 31;
 const asOfDate = (dates.at(-1) || '2026-12-11').slice(0, 10);
 
-const featuredToolIds = ['weather-norm', 'lmdi-econ', 'midlong-forecast', 'aidc-forecast'];
+const featuredToolIds = ['econ-coupling', 'leap-forecast', 'midlong-forecast', 'model-ensemble'];
 const pickedTools = featuredToolIds.map(id => tools.find(t => t.id === id)).filter(Boolean);
 const homeTools = pickedTools.length === 4 ? pickedTools : tools.slice(0, 4);
 

@@ -408,6 +408,9 @@
       const res = analyzeProvinceWeatherCalendar(activeElec || new Map(), activeDd, state);
       const last = res.rows.at(-1);
       const m = res.model;
+      if (window.LabToolBus && last) {
+        window.LabToolBus.publish('weatherNorm', {provCode: provSpec.code, provName: state.customMemory ? state.customMemory.label : provSpec.name, latestYm: last.ym, rawYoY: last.rawYoY, normalizedYoY: last.normalizedYoY, wapeFull: res.wape?.full});
+      }
 
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
@@ -422,7 +425,7 @@
             '<option value="cdd26"' + (state.cddMode === 'cdd26' ? ' selected' : '') + '>CDD26（日均温 > 26℃ 迎峰高温基准）</option>' +
           '</select></label>' +
           '<label><input type="checkbox" data-excl' + (state.excludeLockdown ? ' checked' : '') + '> 回归参数剔除 2020 初与 2022 春异常冲击月</label>' +
-          '<button type="button" class="s2-btn is-ghost" data-export-csv>导出还原序列 CSV</button>' +
+          '<button type="button" class="s2-btn is-ghost" data-export-csv>导出还原序列 CSV</button><a href="#tools/econ-coupling" class="s2-btn" style="text-decoration:none">送入电经双向耦合反演 ↗</a>' +
         '</div>' +
         (last ? (
           '<div class="s2-kpis">' +
@@ -650,6 +653,9 @@
     function redraw() {
       const reg = benchData.regions.find(r => r.regionCode === state.regionCode) || benchData.regions[0];
       const [yr0, yrT] = state.periodPair.split('-');
+      if (window.LabToolBus) {
+        window.LabToolBus.publish('lmdiEcon', {regionCode: reg.regionCode, regionName: reg.name, periodPair: state.periodPair});
+      }
 
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
