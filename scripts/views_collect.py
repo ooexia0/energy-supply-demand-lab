@@ -84,6 +84,7 @@ FEEDS = [
     ('cn-official', '国家能源局', '国家能源局 新闻发布会 OR 例行发布会 电力 OR 能源 形势 OR 装机', False),
     ('cn-official', '能源战略规划', '国家能源局 OR 国家发展改革委 "新型能源体系" OR "新型电力系统" OR "能源强国" 规划', False),
     ('cn-official', '中电联供需与装机', '中电联 全社会用电量 OR 电力供需 OR 发电装机 预测 OR 报告', False),
+    ('cn-official', '各省电力交易中心现货运行简报', '"电力交易中心" OR "能源监管" "现货市场" "出清" OR "均价" OR "运行" OR "负电价"', False),
     ('cn-official', '电网企业与南方区域', '国家电网 OR 南方电网 迎峰度冬 OR 迎峰度夏 OR 固定资产投资 OR 西电东送 OR 南方五省区', False),
     ('cn-official', '煤炭与核能协会', '中国煤炭工业协会 OR 中国核能行业协会 供需 OR 装机 OR 小型堆 OR 预测', False),
     ('cn-official', '储能光伏与氢能协会', '中关村储能产业技术联盟 OR 中国光伏行业协会 OR 中国氢能联盟 装机 OR 预测 OR 路线图', False),

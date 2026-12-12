@@ -811,6 +811,35 @@ def build_rag_corpus() -> dict[str, Any]:
                 " ".join(r_txts),
             )
 
+
+    spot_led = _load_json("data/knowledge/provincial-spot-ledger.json") or {}
+    if spot_led.get("nationalSummary2026Ytd10"):
+        ns = spot_led["nationalSummary2026Ytd10"]
+        add(
+            "spot_ledger:national_2026",
+            "M13_knowledge_terms_mechs_tables",
+            "全国及各省电力交易中心现货运行台账",
+            f"全国各电力交易中心市场化与电力现货交易简况（{ns.get('period','')}）",
+            "#knowledge/mechanisms",
+            "全国电力市场交易简况 现货交易电量 省内现货 省间现货 北京电力交易中心 广州电力交易中心 内蒙古电力交易中心 售电公司 7151亿 804亿",
+            f"2026年1—10月全国累计完成市场交易电量 {ns.get('totalMarketYiKwh')} 亿千瓦时(同比+{ns.get('totalMarketYoYPct')}%)，其中中长期 {ns.get('midLongTermYiKwh')} 亿度、"
+            f"电力现货交易累计 {ns.get('spotTotalYiKwh')} 亿度(省内现货 {ns.get('intraProvSpotYiKwh')} 亿度 + 省间及南方区域现货 {ns.get('interProvAndRegionalSpotYiKwh')} 亿度，占市场总电量11.01%)、"
+            f"绿电交易 {ns.get('greenPowerYtdYiKwh')} 亿度、电网代理购电 {ns.get('gridAgencyPurchaseYtdYiKwh')} 亿度；10月单月市场交易 {ns.get('octSingleMonthMarketYiKwh')} 亿度、现货交易 {ns.get('octSingleMonthSpotYiKwh')} 亿度。"
+            f"分经营区：{ns.get('byGridZone')}",
+        )
+    for ex in spot_led.get("exchanges") or []:
+        ex_id = ex["id"]
+        add(
+            f"spot_ledger:{ex_id}",
+            "M13_knowledge_terms_mechs_tables",
+            "各省电力交易中心现货运行简报台账",
+            f"{ex.get('region')} · 现货运行状态与2026月度/周度出清实测台账",
+            "#knowledge/cases",
+            f"{ex_id} {ex.get('region','')} 电力交易中心 现货运行简报 出清均价 5分钟出清 负电价 报量报价 批零 虚拟电厂 独立储能",
+            f"运行状态：{ex.get('status')}；出清颗粒度：{ex.get('granularity')}；用户侧与新型主体机制：{ex.get('userSideMode')}。"
+            f"2026最新运行与出清实测：{ex.get('latest2026Metrics')} 披露渠道：{ex.get('briefChannel')}",
+        )
+
     kg_data = _load_json("data/knowledge-graph.json") or {}
     if kg_data.get("stats"):
         st_kg = kg_data["stats"]
@@ -1277,7 +1306,7 @@ def build_rag_corpus() -> dict[str, Any]:
             add(
                 f"sources:{cat_id}:{s_idx//7 + 1}",
                 "M20_calendar_sources",
-                f"96个一手数据源导航·{cname}",
+                f"108个一手数据源导航·{cname}",
                 f"{cname}权威数据源名录（第{s_idx//7 + 1}组）",
                 "#data/sources-nav",
                 f"一手数据源 数据网站 官网 哪里查 {cname} {s_kws}",

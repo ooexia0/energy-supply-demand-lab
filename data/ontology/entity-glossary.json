@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T12:06:43+08:00",
+  "updatedAt": "2026-12-12T12:48:09+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -29,10 +29,10 @@
     },
     "metric_parameter": {
       "label": "统计观测序列与技术经济基准参数",
-      "count": 285
+      "count": 287
     }
   },
-  "totalEntities": 617,
+  "totalEntities": 619,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -5454,6 +5454,28 @@
         "frequency": "日/月",
         "unit": "MJ/m²",
         "subType": "weather_reanalysis_metric"
+      },
+      {
+        "id": "PARAM-SPOT-SHARE-CN2026",
+        "code": "PARAM-SPOT-SHARE-CN2026",
+        "name": "全国电力现货交易电量占市场化交易总电量比重（2026年1—10月官方实绩）",
+        "topic": "电力市场与价格机制参数",
+        "region": "中国全国（国网 / 南网 / 蒙西各电力交易中心汇总）",
+        "frequency": "基准参数",
+        "unit": "%（现货交易电量/市场化交易总电量）",
+        "boundEntityId": "POL-MECH-SPOT-MKT",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-SPOT-NEGPRICE-HOURS-NE",
+        "code": "PARAM-SPOT-NEGPRICE-HOURS-NE",
+        "name": "高比例新能源与供热约束电网冬春季实时现货触及负电价下限时长占比",
+        "topic": "电力市场与价格机制参数",
+        "region": "中国北方热电联产与高比例风光电网（辽宁2026实测对标山东/蒙西）",
+        "frequency": "基准参数",
+        "unit": "%（触及负电价地板时长/统计期总小时数）",
+        "boundEntityId": "POL-MECH-SPOT-MKT",
+        "subType": "technical_economic_parameter"
       },
       {
         "id": "PARAM-AI-INFER-WH-MEDIAN",

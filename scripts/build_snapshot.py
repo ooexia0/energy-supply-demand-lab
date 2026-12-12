@@ -418,7 +418,7 @@ def build():
             "totalItems": total_dg_items,
             "months": sorted({d["date"][:7] for d in digest_days}, reverse=True),
         },
-        "days": digest_days[:5],
+        "days": digest_days[:3],
     }
 
     kg_path = DATA / "knowledge-graph.json"

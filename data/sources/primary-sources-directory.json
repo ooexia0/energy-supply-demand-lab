@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-11",
-  "title": "国内外 96 个权威一手数据源网站分类导航",
+  "title": "国内外 108 个权威一手数据源网站分类导航",
   "governanceRule": "100% 收录政府部委、官方统计局、能源监管机构、电网/交易中心信息披露平台及国际权威能源组织官网，严禁收录二次财经门户转载站。",
   "categories": [
     {
@@ -42,13 +42,13 @@
     }
   ],
   "stats": {
-    "totalSites": 96,
-    "domesticSites": 42,
+    "totalSites": 108,
+    "domesticSites": 54,
     "internationalSites": 54,
     "byCategory": {
       "cn_ministry": 10,
       "cn_assoc_thinktank": 9,
-      "cn_exchange_gec": 11,
+      "cn_exchange_gec": 23,
       "cn_provincial": 12,
       "intl_org_global": 10,
       "na_regulator_iso": 11,
@@ -1209,6 +1209,150 @@
       "keyData": "大模型推理电耗水耗实测、数据中心逐时负荷时空迁移灵活性、流域子水系算力耗水压力及高比例新能源并网可靠性最新开放全文论文",
       "basisTip": "预印本时效极高但尚未全部完成同行评议，站内自动提取其定量数值作为候选提示，经核对一手方法边界后方可晋升为核验参数。",
       "inPlatformRoute": "#literature"
+    },
+    {
+      "id": "SRC-97",
+      "name": "山西电力交易中心 & 国家能源局山西监管办现货市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "山西",
+      "frequency": "月度简报/5分钟出清",
+      "url": "https://sxb.nea.gov.cn/",
+      "keyData": "全国首个转正式运行省级现货市场（山西）月度日前/实时出清均价、5分钟（每日288点）实时出清数据、小时级绿电交易及算力企业/绿电直连入市方案",
+      "basisTip": "山西已全面取消零售固定价格套餐并推行实时市场5分钟出清，外送大省需同步观察晋电外送联络线计划对省内实时裕度与出清价的影响。",
+      "inPlatformRoute": "#knowledge/mechanisms"
+    },
+    {
+      "id": "SRC-98",
+      "name": "甘肃电力交易中心 & 国家能源局甘肃监管办现货市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "甘肃",
+      "frequency": "月度简报/自然日开市",
+      "url": "https://gsb.nea.gov.cn/",
+      "keyData": "甘肃电力现货市场（正式运行）发电侧与用户侧双边报量报价出清均价、“年度—月度—周—自然日”全周期中长期衔接及新能源存量机制电价（0.3078元/度）差价结算月报",
+      "basisTip": "甘肃是全国首个用户侧报量报价参与现货及常态化按交易日历开市的省份，河西走廊高比例风光使午间谷段与晚峰价差极具代表性。",
+      "inPlatformRoute": "#knowledge/mechanisms"
+    },
+    {
+      "id": "SRC-99",
+      "name": "内蒙古电力交易中心（蒙西电力现货市场公开信息披露门户）",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "内蒙古（蒙西）",
+      "frequency": "月度简报/5分钟出清",
+      "url": "https://www.impex.org.cn/",
+      "keyData": "蒙西电力现货市场（正式运行）月度运行简报（1—10月市场交易电量3,174亿千瓦时）、呼包东与呼包西断面阻塞分区节点电价及高载能负荷响应实绩",
+      "basisTip": "蒙西电网独立于国网经营区，网内高载能工业基荷占比极高且实行5分钟实时出清，东西断面阻塞常导致同一时刻分区现货价差悬殊。",
+      "inPlatformRoute": "#demand/cn-15"
+    },
+    {
+      "id": "SRC-100",
+      "name": "湖北电力交易中心 & 国家能源局华中监管局（鄂赣渝藏市场专栏）",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "湖北 · 江西 · 重庆",
+      "frequency": "月度/规则通报",
+      "url": "https://hzj.nea.gov.cn/",
+      "keyData": "湖北电力现货市场（正式运行）水火互济月度出清通报、零售市场价格联动改革及《江西省电力市场规则（5.0版）》（实时5分钟出清）监管披露文件",
+      "basisTip": "华中区域受三峡及省内水电丰枯季节转换与特高压交直流受入耦合明显，迎峰度夏与枯水期现货均值斜率陡峭。",
+      "inPlatformRoute": "#short-term"
+    },
+    {
+      "id": "SRC-101",
+      "name": "浙江电力交易中心 & 国家能源局浙江监管办现货市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "浙江",
+      "frequency": "月度简报/5分钟出清",
+      "url": "https://zjb.nea.gov.cn/",
+      "keyData": "浙江电力现货市场（正式运行/5分钟实时出清）节点边际电价（LMP）月报、损益分摊清算及2027年度发售一体与同一实控人售电签约比例双20%红线监管通报",
+      "basisTip": "浙江为典型高商业负荷与高分布式光伏沿海受端电网，外来电与气电顶峰成本对晚峰实时节点电价起决定作用。",
+      "inPlatformRoute": "#demand/cn-33"
+    },
+    {
+      "id": "SRC-102",
+      "name": "安徽电力交易中心 & 国家能源局华东监管局（沪苏皖闽市场专栏）",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "安徽 · 长三角",
+      "frequency": "月度通报/跨省互济",
+      "url": "https://hdj.nea.gov.cn/",
+      "keyData": "安徽电力现货市场（2026年9月全国第9个、长三角第2个转正式运行）月度运行通报、国网区域首创独立储能报量报价现货出清及长三角跨省绿电/现货互济披露",
+      "basisTip": "安徽现货呈现典型“午间低、早晚高”与“皖北新能源富集区低、皖南负荷区高”时空分布，独立储能报量报价价差套利机制成熟。",
+      "inPlatformRoute": "#demand/cn-34"
+    },
+    {
+      "id": "SRC-103",
+      "name": "江苏电力交易中心 & 国家能源局江苏监管办市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "江苏",
+      "frequency": "月度竞价/结算试运行",
+      "url": "https://jsb.nea.gov.cn/",
+      "keyData": "江苏月度集中竞价成交电量与加权均价（全国最大省内直接交易市场风向标）、燃煤与绿电成交分项价及《电力零售市场交易工作指引》批零传导披露",
+      "basisTip": "江苏与浙江合计贡献国网经营区近一半直接交易规模，月度集中竞价量价变动是预判华东供需紧平衡与煤电成本传导的先行指标。",
+      "inPlatformRoute": "#demand/cn-32"
+    },
+    {
+      "id": "SRC-104",
+      "name": "四川电力交易中心 & 国家能源局四川监管办市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "四川",
+      "frequency": "月度/24时段曲线",
+      "url": "https://scb.nea.gov.cn/",
+      "keyData": "四川高比例水电电网现货连续结算试运行简报、全年24时段带曲线中长期签约（超2,000亿度）及枯水期410元/MWh实时价格上限触发时段统计",
+      "basisTip": "四川水电装机占比逾七成，汛期弃水低谷与枯水期硬缺口顶峰之间的现货电价季节性振幅居全国首位。",
+      "inPlatformRoute": "#demand/cn-51"
+    },
+    {
+      "id": "SRC-105",
+      "name": "福建电力交易中心 & 国家能源局福建监管办市场专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "福建",
+      "frequency": "月度通报",
+      "url": "https://fjb.nea.gov.cn/",
+      "keyData": "福建核、风、光、水、火多电源协同电力现货市场运行简报、海上风电入市消纳及发电侧可靠容量补偿机制披露",
+      "basisTip": "福建核电与海上风电比重高，冬季大风期与台风季电源出力剧烈波动对现货日内调峰定价影响突出。",
+      "inPlatformRoute": "#demand/cn-35"
+    },
+    {
+      "id": "SRC-106",
+      "name": "国家能源局南方监管局（南方区域五省区电力现货市场监管专栏）",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "广东·广西·云南·贵州·海南",
+      "frequency": "月度/周度监管通报",
+      "url": "https://nfj.nea.gov.cn/",
+      "keyData": "南方区域跨省区统一电力现货市场运行监管通报、粤桂滇黔琼五省区省内中长期与区域现货衔接评估及售电市场批零倒挂风险防控指引",
+      "basisTip": "南方区域现货实现五省区统一出清，需区分发电侧快报加权均价与计入跨省输电费、阻塞盈余分摊后的用户侧最终结算单价。",
+      "inPlatformRoute": "#overview/south"
+    },
+    {
+      "id": "SRC-107",
+      "name": "国家能源局西北监管局（陕宁青新省内现货与西北省间互济专栏）",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "陕西·宁夏·青海·新疆",
+      "frequency": "月度统计通报",
+      "url": "https://xbj.nea.gov.cn/",
+      "keyData": "西北区域省间调峰与现货余缺互济月度电量、陕西/宁夏/青海/新疆现货结算试运行简报及取消入市工商业用户政府固定分时电价执行跟踪",
+      "basisTip": "西北高比例新能源送端需重点关注午间省内现货地板价与跨省特高压外送曲线的耦合关系。",
+      "inPlatformRoute": "#short-term"
+    },
+    {
+      "id": "SRC-108",
+      "name": "中国能源新闻网（《中国电力报》）区域及各省电力现货行情首发专栏",
+      "categoryId": "cn_exchange_gec",
+      "scope": "domestic",
+      "region": "全国及31省区",
+      "frequency": "周度/月度持续更新",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/",
+      "keyData": "广州电力交易中心《南方区域电力现货市场每周行情一览》（含五省区及煤/气/水/新能源分品种日前与实时均价）、辽宁等省负电价时长实测及各省年度交易方案全文",
+      "basisTip": "部分省级交易平台内部系统需UKey数字证书登录，中能传媒电力与地方能源频道是各交易中心向社会公开发布周度/月度现货行情简报的权威首发渠道。",
+      "inPlatformRoute": "#knowledge/cases"
     }
   ]
 }

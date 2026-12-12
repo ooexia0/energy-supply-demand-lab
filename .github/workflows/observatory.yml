@@ -66,7 +66,7 @@ jobs:
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/daily_digest.py
-      - name: Harvest frontier AI & global energy primary RSS + linked-PDF quantitative metrics
+      - name: Harvest frontier AI, provincial power-exchange spot briefs & global energy primary disclosures
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -74,6 +74,7 @@ jobs:
           DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           python3 scripts/sync_frontier_ai_energy.py --days 4 --stage-digest
+          python3 scripts/sync_provincial_spot_briefs.py --days 10 --stage-digest
           python3 scripts/sync_literature.py --fast-frontier
       - name: Auto-publish deterministically verified primary-source items and prune >90d drafts
         run: |
