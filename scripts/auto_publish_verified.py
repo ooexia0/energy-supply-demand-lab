@@ -111,6 +111,22 @@ def enforce_scope_guard() -> None:
         raise RuntimeError(f"Scope redline violation in auto_publish_verified: {overlap}")
 
 
+
+def _infer_digest_project_stage(title: str, summary: str) -> str | None:
+    txt = f"{title} {summary}"
+    if not re.search(r"(特高压|输变电|换流站|变电站|柔直|跨省通道|直流工程|交流环网|送出工程|抽水蓄能|核电|水电站|水风光|光热电站|海上风电|燃机|气电|煤电项目|独立储能|储能项目|新能源基地|电网投资)", txt):
+        return None
+    if any(x in title for x in ("零售签约", "电价", "股价", "油轮", "霍尔木兹")):
+        return None
+    if re.search(r"(正式投产|全容量投产|建成投运|投入运行|首次并网|吊装并网|完成倒送电|新增并网|累计并网)", title):
+        return "并网投产"
+    if re.search(r"(开工建设|正式开工|全面开工|首基铁塔|混凝土浇筑|进入安装|加紧建设|组塔施工)", txt):
+        return "开工建设"
+    if re.search(r"(获核准|核准批复|决定核准|投资计划|规划新增投产)", txt):
+        return "规划核准"
+    return None
+
+
 def auto_publish_digests() -> tuple[int, int, int]:
     digest_path = DATA / "digest.json"
     digest = json.loads(digest_path.read_text(encoding="utf-8")) if digest_path.exists() else {"schemaVersion": 1, "days": []}
@@ -180,6 +196,11 @@ def auto_publish_digests() -> tuple[int, int, int]:
                 entry["region"] = str(raw["region"]).strip()
             if raw.get("hotspot"):
                 entry["hotspot"] = str(raw["hotspot"]).strip()
+            p_stage = raw.get("projectStage") if raw.get("projectStage") in {"规划核准", "开工建设", "并网投产"} else _infer_digest_project_stage(title, summary)
+            if p_stage:
+                entry["projectStage"] = p_stage
+                if "电力工程" not in entry["topics"]:
+                    entry["topics"] = ["电力工程"] + entry["topics"][:2]
             existing_day["items"].append(entry)
             existing_day_keys.add(tkey)
             seen_titles.add(tkey)

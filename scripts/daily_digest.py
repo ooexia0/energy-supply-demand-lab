@@ -42,7 +42,7 @@ REVIEW = DATA / "review" / "digest"
 STYLE = ROOT / "docs" / "writing-style.md"
 CHINA = timezone(timedelta(hours=8))
 AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-TOPICS = ["原油", "天然气", "煤炭", "电力供需", "电力市场", "新能源", "水电", "政策", "航运", "霍尔木兹海峡", "南方区域", "国际"]
+TOPICS = ["电力工程", "电力供需", "电力市场", "新能源", "水电", "政策", "南方区域", "煤炭", "天然气", "原油", "航运", "霍尔木兹海峡", "国际"]
 
 
 def gnews(query, english=False):
@@ -61,7 +61,10 @@ FEEDS = [
     ("International", gnews("Strait of Hormuz oil OR LNG OR tanker when:2d", english=True)),
     ("International", gnews("IEA OR EIA OR OPEC oil OR gas market when:2d", english=True)),
     ("算力与新型负荷", gnews("算力中心 OR 数据中心用电 OR 算电协同 OR 虚拟电厂 OR 绿电直连 OR 车网互动 when:3d")),
+    ("特高压与输变电工程", gnews("(特高压 OR 输变电工程 OR 换流站 OR 跨省通道 OR 柔直工程 OR 电网工程) (纳规 OR 核准 OR 开工 OR 贯通 OR 投产 OR 投运 OR 带电) when:3d")),
+    ("电源与储能工程建设投产", gnews("(核电 OR 抽水蓄能 OR 水电站 OR 水风光 OR 燃机 OR 煤电项目 OR 海上风电 OR 独立储能) (核准 OR 开工 OR 并网 OR 投产 OR 商运 OR 倒送电) when:3d")),
     ("统计与规划发布", gnews("全社会用电量 OR 中电联 OR 规上工业发电量 OR 十五五电力规划 OR 新型储能 when:3d")),
+    ("International Grid & Power Projects", gnews("(HVDC OR transmission line OR interconnector OR nuclear unit OR pumped storage OR grid-scale battery) (approved OR construction OR commissioned OR grid connection) when:4d", english=True)),
     ("International Grid & Power", gnews("electricity demand OR data center power OR NERC OR Ember OR ENTSO-E when:3d", english=True)),
     ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
     ("Frontier AI Power & Water", gnews("(OpenAI OR Google OR Microsoft OR Anthropic OR Meta OR LBNL OR EPRI) (\"electricity\" OR \"energy use\" OR \"watt-hours\" OR \"water and energy\" OR \"data center power\") when:4d", english=True)),
@@ -257,7 +260,7 @@ def hotspot_topics():
 DIGEST_SCHEMA_HINT = (
     '{"overviewBrief":"100至180字专报式当日供需热点总览导语：提炼当日国内外电力供需形势、燃料量价变化与重点政策市场动向",'
     '"items":[{"title":"不超过30字的专报判断式陈述句","summary":"140至250字行业专报摘编：先准确交代核心数据与同比变化，再说明主要结构特征或政策规则，最后平实点明对电力供需形势、保供调节或燃料成本的影响",'
-    '"topics":["从给定主题中选1至3个"],"region":"全球/全国/南方区域/具体省区","sourceIds":["c1"],'
+    '"topics":["从给定主题中选1至3个（凡涉及电源/电网/储能规划核准、开工建设、并网投产必含“电力工程”）"],"projectStage":"规划核准/开工建设/并网投产/null","region":"全球/全国/南方区域/具体省区","sourceIds":["c1"],'
     '"hotspot":"相关热点专题id或null","confidence":"high/medium/low","reviewNote":"复核提示"}],"skipped":"简述未收录的主要原因"}'
 )
 
@@ -270,7 +273,7 @@ def system_prompt():
         f"{PIPELINE_SCENARIO_FRAMEWORKS['daily_digest']}\n\n"
         "硬性事实与格式边界：\n"
         "1. 严格只采用候选材料标题、摘要与正文摘录（text）中明确记载的事实与数字，绝不补充材料以外的数字、日期、机构或推测。\n"
-        "2. 从候选材料中精选 6 至 10 条与能源电力供需平衡、负荷特性、电源投产、燃料量价、电力现货/容量市场及南方五省区关系最紧密的高价值动态；同一事件多源报道合并为一条并完整列出全部 sourceIds。\n"
+        "2. 从候选材料中精选 6 至 10 条与能源电力供需平衡、重大电力工程（特高压与输变电通道、核电、水风光、抽水蓄能、支撑煤气电、海上风电、独立储能的规划核准、开工建设与并网投产）、负荷特性、燃料量价、电力现货/容量市场及南方五省区关系最紧密的高价值动态；同一事件多源报道合并为一条并完整列出全部 sourceIds。\n"
         "3. 只输出一个合法 JSON 对象，格式严格为：\n"
         f"{DIGEST_SCHEMA_HINT}\n\n"
         f"可用主题：{'、'.join(TOPICS)}\n\n平台专报写作规范：\n{style}"
@@ -323,6 +326,7 @@ def build_items(result, candidates, hotspots):
             "title": title[:58],
             "summary": summary[:380],
             "topics": [t for t in raw.get("topics", []) if t in TOPICS][:3],
+            "projectStage": raw.get("projectStage") if raw.get("projectStage") in ("规划核准", "开工建设", "并网投产") else None,
             "region": str(raw.get("region") or ""),
             "hotspot": raw.get("hotspot") if raw.get("hotspot") in hotspot_ids else None,
             "confidence": raw.get("confidence", "medium"),
