@@ -1,9 +1,27 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-12",
   "europeGridFeedPolicy": "欧洲实时与逐时电网负荷曲线继续沿用德国 SMARD、法国 RTE、西班牙 REE、意大利 Terna、比利时 Elia 等各国公开直连源，不改接需认证且严格限速的 ENTSO-E 统一实时 API；ENTSO-E 仅归集其公开发布的 ERAA 与 TYNDP 规划报告及结构化基准指标。",
-  "reportCount": 10,
+  "reportCount": 11,
   "reports": [
+    {
+      "reportId": "REP-OPENAI-INFER-2026",
+      "entityId": "SRC-ORG-OPENAI",
+      "org": "OpenAI (Steven Chun, Robert Donnelly, Ali Mohammad, Renaud Gaubert)",
+      "orgZh": "OpenAI（前沿算力基础设施与能效实测团队）",
+      "title": "Inference Water and Energy Use (December 9, 2026 Technical Paper)",
+      "year": 2026,
+      "region": "全球及美国区域电网平衡区（Google Cloud / Azure / CoreWeave 实测）",
+      "domain": "前沿大模型推理单次提问电耗、机房直接耗水与电网发电间接耗水实测",
+      "updateCycle": "专题一手电表遥测技术论文（2026-12-09首发）",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "keyFindings": "基于2026年7月ChatGPT与Codex多模态全流量0.1%抽样及三大云商超27%推理集群月度IT电表与PUE/WUE实测：单次提问总电耗中位数0.33 Wh（IT设备0.25 Wh）、P90分位2.7 Wh、长尾均值2.9 Wh（重度Codex/推理任务拉高至中位数8.8倍）；现场直接耗水中位数0.002 mL（均值0.97 mL），美国电网发电间接耗水中位数0.91 mL、均值11 mL（为现场耗水的5—9倍以上），位置基碳排中位数0.15 g CO2e（均值1.5 g）；2026年3—7月软件优化使单次提问均耗下降27%（3.95→2.90 Wh）、现场均耗水降49%；旗舰模型预训练单独摊销约2.43 Wh/次（按月递减34%）。",
+      "tableMetrics": [
+        "单次提问电耗分布（中位数0.33 Wh / P90 2.7 Wh / 均值2.9 Wh）",
+        "机房现场直接耗水vs电网发电间接耗水（含/不含水电水库蒸发）",
+        "2026年3—7月软件能效降耗斜率（电耗-27% / 耗水-49%）"
+      ]
+    },
     {
       "reportId": "REP-IEA-ELEC-2025",
       "entityId": "SRC-ORG-IEA",

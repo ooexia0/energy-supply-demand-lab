@@ -125,6 +125,8 @@ FEEDS = [
     ('intl-media', 'Carbon Brief', 'https://www.carbonbrief.org/feed/', True),
     ('intl-media', 'Rigzone', 'https://www.rigzone.com/news/rss/rigzone_latest.aspx', True),
     ('intl-media', '牛津能源研究所', 'https://www.oxfordenergy.org/publications/feed/', True),
+    ('intl-org', '前沿AI实验室算力能耗实测', '(OpenAI OR Google OR "Microsoft Research" OR Anthropic OR Meta OR LBNL OR EPRI) ("watt-hours" OR "Inference Water and Energy" OR "data center energy" OR "electricity use")', True),
+    ('intl-org', 'Ember Electricity Insights', 'https://ember-energy.org/feed/', True),
 ]
 
 # Publisher pages without a usable feed: (category, label, list page, article link pattern, English?)

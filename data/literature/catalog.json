@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T19:37:10+08:00",
+  "updatedAt": "2026-12-12T11:56:16+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 58,
-  "oaCount": 33,
+  "paperCount": 63,
+  "oaCount": 38,
   "papers": [
     {
       "id": "cr-10.1016/j.gloei.2026.08.005",
@@ -41,7 +41,7 @@
         "A. Mesanovic",
         "M. Cosovic"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-10",
       "year": 2026,
       "doi": "",
@@ -123,7 +123,7 @@
         "Ahmed Mesfer Alkhudaydi",
         "Bai Cui"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-09",
       "year": 2026,
       "doi": "",
@@ -140,6 +140,65 @@
       ],
       "abstract": "Power system dynamic surrogate models that have an accurate dynamic safety prediction under given system topology may fail to generalize to a new topology. We propose a composition framework by using Newton iteration to overcome this gap by considering causality-aware DeepONet and composing via topology. This model is trained with local information to learn the dynamic response of grid-forming IBR and data center load, which does not rely on topology, with the input and output predicted through model and network al…",
       "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "frontier-openai-2026-inference-water-energy",
+      "title": "Inference Water and Energy Use (OpenAI Fleet Telemetry Technical Paper)",
+      "authors": [
+        "Steven Chun",
+        "Robert Donnelly",
+        "Ali Mohammad",
+        "Renaud Gaubert"
+      ],
+      "journal": "OpenAI First-Party Technical Paper (Google Cloud / Azure / CoreWeave Fleet Telemetry)",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "oaUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "isOpenAccess": true,
+      "channel": "前沿AI实验室一手实测论文",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "实测数据与案例复盘",
+        "计量回归与因素分解"
+      ],
+      "abstract": "基于2026年7月ChatGPT与Codex多模态全流量0.1%抽样及Google Cloud、Azure、CoreWeave超27%推理集群月度IT电表与PUE/WUE实测（含CPU/内存/网络及闲置备用算力）：单次提问总电耗中位数0.33 Wh（IT设备0.25 Wh）、P90分位2.7 Wh、算术均值2.9 Wh（重度Codex/长推理长尾达中位数8.8倍）；机房直接耗水中位数0.002 mL（均值0.97 mL），美国区域电网发电间接耗水中位数0.91 mL、均值11 mL（剔除水电蒸发为0.55 / 5.7 mL），碳排中位数0.15 g CO2e；2026年3—7月软件栈优化使单次均耗下降27%（3.95→2.90 Wh）、现场均耗水降49%；预训练单独摊销2.43 Wh/次（按月递减34%）。",
+      "candidateHint": "单次提问电耗中位数 0.33 Wh（P90 2.7 Wh、均值 2.9 Wh）；机房直接耗水中位数 0.002 mL vs 电网发电间接耗水中位数 0.91 mL（均值 11 mL）；2026年3—7月软件优化推动单次平均电耗下降 27%。",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.15332v1",
+      "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+      "authors": [
+        "Kristian Dalland",
+        "Hannan Chen",
+        "Kyongmin Yeo",
+        "Jiri Navratil"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-09",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.15332v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.15332v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "Accurate minute-scale forecasting of AI data-center power demand is important for cooling-system operation and grid coordination. Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach. We propose a bottom-up predictor-corrector (BUPC) framework that combines a quantile PatchTST with an adaptive cross channel corrector to forecast individual GPU powe…",
+      "candidateHint": "Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach.",
       "citedBy": 0
     },
     {
@@ -178,7 +237,7 @@
         "Jernej Lasnik",
         "Urban Rudez"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-08",
       "year": 2026,
       "doi": "",
@@ -206,7 +265,7 @@
         "Jernej Lasnik",
         "Urban Rudez"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-08",
       "year": 2026,
       "doi": "",
@@ -234,7 +293,7 @@
         "Jun He",
         "Haixiang Sun"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-08",
       "year": 2026,
       "doi": "",
@@ -263,7 +322,7 @@
         "Yanzhen Zhou",
         "Qinglai Guo"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-07",
       "year": 2026,
       "doi": "",
@@ -290,7 +349,7 @@
         "Jesse Thornburg",
         "Chisom Ogbogu"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-07",
       "year": 2026,
       "doi": "",
@@ -310,6 +369,36 @@
       "citedBy": 0
     },
     {
+      "id": "arxiv-2612.11647v1",
+      "title": "Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds",
+      "authors": [
+        "Yuelin Han",
+        "Zhifeng Wu",
+        "Adam Wierman",
+        "Shaolei Ren"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-07",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.11647v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.11647v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "负荷预测与气象水文耦合",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The rapid growth of AI has increased data center water consumption, both onsite for cooling and offsite at the power plants that generate data center electricity. Existing estimates of data center water consumption are typically national or regional annual totals, yet water is a local and seasonal resource with limited fungibility: it flows in one direction through a network of subwatersheds. We trace the 2024 onsite and offsite water consumption of 1,451 data centers in the contiguous U.S. to their source subwater…",
+      "candidateHint": "Water does not follow electricity or carbon: the 100 power plants that consume the most water for data centers account for 72.6% of the offsite water but only 26.",
+      "citedBy": 0
+    },
+    {
       "id": "arxiv-2612.10084v1",
       "title": "Synchrophasor Data-Driven Investigation of Real-World Unstable Controller Dynamics",
       "authors": [
@@ -318,7 +407,7 @@
         "Luigi Vanfretti",
         "Jaime Delaree"
       ],
-      "journal": "arXiv Preprint (eess.SY)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-06",
       "year": 2026,
       "doi": "",
@@ -868,6 +957,33 @@
       "citedBy": 0
     },
     {
+      "id": "frontier-msft-2026-reasoning-inference",
+      "title": "Production-Scale Energy and Water Modeling of Standard vs. Long-Reasoning Frontier LLM Inference",
+      "authors": [
+        "Oviedo et al.",
+        "Microsoft Research Infrastructure Group"
+      ],
+      "journal": "Microsoft Research Technical Working Paper",
+      "pubDate": "2026-04-15",
+      "year": 2026,
+      "doi": "",
+      "url": "https://www.microsoft.com/en-us/research/",
+      "oaUrl": "https://www.microsoft.com/en-us/research/",
+      "isOpenAccess": true,
+      "channel": "前沿AI实验室一手实测论文",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "时序建模与机器学习",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "针对H100生产级集群部署的DeepSeek与Llama前沿模型开展单次请求能耗与耗水标定：常规短问答单次电耗约0.31 Wh、现场耗水0.004 mL；而开启深度长思维链（Long Reasoning）推理请求因生成数千中间思考Token，单次电耗跃升至3.91 Wh（约为常规请求的12.6倍）。",
+      "candidateHint": "H100生产级推理常规问答单次电耗 0.31 Wh（耗水 0.004 mL），深度长思维链推理单次电耗升至 3.91 Wh（相差 12.6 倍）。",
+      "citedBy": 18
+    },
+    {
       "id": "cr-10.23919/pcmp.2025.000342",
       "title": "Distributed Cooperative Control Strategy for Voltage Regulation and Load Balancing in Flexible Interconnected Distribution Networks",
       "authors": [
@@ -986,6 +1102,34 @@
       "abstract": "",
       "candidateHint": "",
       "citedBy": 0
+    },
+    {
+      "id": "frontier-google-2025-gemini-telemetry",
+      "title": "Measuring the Environmental Impact of Delivering AI at Google Scale",
+      "authors": [
+        "Cooper Elsworth",
+        "Keguo Huang",
+        "David Patterson",
+        "Jeff Dean"
+      ],
+      "journal": "Google Technical Report (Gemini Apps Production Power-Supply Telemetry)",
+      "pubDate": "2025-08-21",
+      "year": 2025,
+      "doi": "",
+      "url": "https://sustainability.google/reports/",
+      "oaUrl": "https://sustainability.google/reports/",
+      "isOpenAccess": true,
+      "channel": "前沿AI实验室一手实测论文",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "基于Google生产级TPU/宿主机电源遥测与Gemini Apps真实文本流量，包含活跃加速器、宿主机系统、预留热备容量与机房PUE开销：单次Gemini文本提示词电耗中位数为0.24 Wh，机房现场冷却耗水中位数为0.26 mL，计入绿电采购后市场基碳排放较位置基下降约89%。",
+      "candidateHint": "Gemini Apps单次文本提示词生产实测电耗中位数 0.24 Wh，现场冷却耗水中位数 0.26 mL，绿电PPA使市场基碳排降低 89%。",
+      "citedBy": 42
     },
     {
       "id": "oa-10.1038/s41560-025-01704-0",

@@ -29,6 +29,20 @@ UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/craw
 
 AUTHORITATIVE_REPORTS = [
     {
+        "reportId": "REP-OPENAI-INFER-2026",
+        "entityId": "SRC-ORG-OPENAI",
+        "org": "OpenAI (Steven Chun, Robert Donnelly, Ali Mohammad, Renaud Gaubert)",
+        "orgZh": "OpenAI（前沿算力基础设施与能效实测团队）",
+        "title": "Inference Water and Energy Use (December 9, 2026 Technical Paper)",
+        "year": 2026,
+        "region": "全球及美国区域电网平衡区（Google Cloud / Azure / CoreWeave 实测）",
+        "domain": "前沿大模型推理单次提问电耗、机房直接耗水与电网发电间接耗水实测",
+        "updateCycle": "专题一手电表遥测技术论文（2026-12-09首发）",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "keyFindings": "基于2026年7月ChatGPT与Codex多模态全流量0.1%抽样及三大云商超27%推理集群月度IT电表与PUE/WUE实测：单次提问总电耗中位数0.33 Wh（IT设备0.25 Wh）、P90分位2.7 Wh、长尾均值2.9 Wh（重度Codex/推理任务拉高至中位数8.8倍）；现场直接耗水中位数0.002 mL（均值0.97 mL），美国电网发电间接耗水中位数0.91 mL、均值11 mL（为现场耗水的5—9倍以上），位置基碳排中位数0.15 g CO2e（均值1.5 g）；2026年3—7月软件优化使单次提问均耗下降27%（3.95→2.90 Wh）、现场均耗水降49%；旗舰模型预训练单独摊销约2.43 Wh/次（按月递减34%）。",
+        "tableMetrics": ["单次提问电耗分布（中位数0.33 Wh / P90 2.7 Wh / 均值2.9 Wh）", "机房现场直接耗水vs电网发电间接耗水（含/不含水电水库蒸发）", "2026年3—7月软件能效降耗斜率（电耗-27% / 耗水-49%）"],
+    },
+    {
         "reportId": "REP-IEA-ELEC-2025",
         "entityId": "SRC-ORG-IEA",
         "org": "International Energy Agency (IEA)",
@@ -171,6 +185,42 @@ AUTHORITATIVE_REPORTS = [
 ]
 
 VERIFIED_PARAMETERS = [
+    {
+        "paramId": "PARAM-AI-INFER-WH-MEDIAN",
+        "entityId": "TECH-DC-INFER",
+        "name": "前沿大模型单次日常提问全机房实测电耗（中位数，含闲置备用与PUE）",
+        "category": "新型负荷特性参数",
+        "recommendedBase": 0.33,
+        "valueRange": [0.24, 0.35],
+        "unit": "Wh/次提问（瓦时/Query）",
+        "region": "全球云数据中心（OpenAI / Google / Microsoft 生产实测对标）",
+        "scenarioCondition": "涵盖文本、图像、语音日常多模态交互，按全机房月度IT总电表（含CPU/内存/网络及闲置备用机群）乘以PUE分摊至单次提问；横向对照Google Gemini纯文本中位数0.24 Wh与Microsoft模型中位数0.31 Wh",
+        "sourceType": "一手生产集群遥测技术论文",
+        "sourceTitle": "Inference Water and Energy Use (Table 1, July 2026 Fleet Telemetry, Dec 9, 2026)",
+        "sourceOrgOrJournal": "OpenAI (Chun, Donnelly, Mohammad & Gaubert)",
+        "year": 2026,
+        "doiOrUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "evidenceQuote": "In July 2026, median total energy use was 0.33 watt-hours per query (of which 0.25 Wh is IT energy), median onsite water consumption was 0.002 mL, median U.S. indirect power-generation water was 0.91 mL (0.55 mL excluding hydropower), and median emissions were 0.15 g CO2e.",
+        "verifiedStatus": "verified",
+    },
+    {
+        "paramId": "PARAM-AI-INFER-WH-MEAN-LONGTAIL",
+        "entityId": "TECH-DC-INFER",
+        "name": "含Agent与代码长推理重度长尾的大模型单次提问平均电耗（全机房口径）",
+        "category": "新型负荷特性参数",
+        "recommendedBase": 2.9,
+        "valueRange": [2.4, 3.95],
+        "unit": "Wh/次提问（瓦时/Query）",
+        "region": "全球云数据中心（重度Agent/Codex多步推理混合流量）",
+        "scenarioCondition": "重度用户长上下文与多步Agent/Codex编程推理呈显著右偏长尾分布，拉高算术均值至中位数（0.33 Wh）的8.8倍且高于P90分位（2.7 Wh）；2026年3月至7月软件栈优化使单次均耗由3.95 Wh降至2.90 Wh（降幅27%）；预训练另计摊销约2.43 Wh/次",
+        "sourceType": "一手生产集群遥测技术论文",
+        "sourceTitle": "Inference Water and Energy Use (Section 4 & Table 1, Dec 9, 2026)",
+        "sourceOrgOrJournal": "OpenAI (Chun, Donnelly, Mohammad & Gaubert)",
+        "year": 2026,
+        "doiOrUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "evidenceQuote": "The 90th-percentile energy use for a query is 2.7 Wh (2.5 Wh IT). The mean query uses 2.9 Wh (2.5 Wh IT), heavily skewed by power users; from March to July 2026, mean per-query total energy fell 27% (from 3.95 Wh to 2.90 Wh) and onsite water fell 49%.",
+        "verifiedStatus": "verified",
+    },
     # --- 1. 新型负荷特性参数 (8 items) ---
     {
         "paramId": "PARAM-DC-PUE-LIQUID",
@@ -897,7 +947,7 @@ def main() -> int:
     params_payload = {
         "schemaVersion": 2,
         "updatedAt": today,
-        "note": "经人工核对国内外权威机构公开报告（IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联、中国信通院、电规总院/水电总院）及国家部委正式政策原文的能源电力关键技术经济参数库（共 6 大类 36 项基准参数，全部附带公开出处链接与原文依据）。",
+        "note": "经人工核对国内外权威机构公开报告（IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联、中国信通院、电规总院/水电总院）及国家部委正式政策原文的能源电力关键技术经济参数库（共 6 大类 38 项基准参数，全部附带公开出处链接与原文依据）。",
         "categoryCount": len(categories),
         "categories": categories,
         "entryCount": len(VERIFIED_PARAMETERS),

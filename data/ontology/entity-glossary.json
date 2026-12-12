@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T11:00:22+08:00",
+  "updatedAt": "2026-12-12T11:59:15+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -25,14 +25,14 @@
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
-      "count": 35
+      "count": 39
     },
     "metric_parameter": {
       "label": "统计观测序列与技术经济基准参数",
-      "count": 283
+      "count": 285
     }
   },
-  "totalEntities": 611,
+  "totalEntities": 617,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2724,6 +2724,24 @@
         "ref": "https://www.epri.com/"
       },
       {
+        "id": "DOC-SRC-OPENAI",
+        "name": "OpenAI（前沿大模型推理电耗与水耗实测）",
+        "subType": "frontier_ai_lab",
+        "ref": "https://openai.com/"
+      },
+      {
+        "id": "DOC-SRC-GOOGLE",
+        "name": "Google（Gemini与云数据中心能效遥测）",
+        "subType": "frontier_ai_lab",
+        "ref": "https://sustainability.google/"
+      },
+      {
+        "id": "DOC-SRC-MSFT",
+        "name": "Microsoft Research（前沿推理能耗与闭环冷却研究）",
+        "subType": "frontier_ai_lab",
+        "ref": "https://www.microsoft.com/en-us/research/"
+      },
+      {
         "id": "DOC-SRC-NERC",
         "name": "北美电力可靠性委员会（NERC）",
         "subType": "reliability_org",
@@ -2836,6 +2854,12 @@
         "name": "Energy Economics",
         "subType": "academic_journal",
         "ref": "0140-9883"
+      },
+      {
+        "id": "DOC-REP-REP-OPENAI-INFER-2026",
+        "name": "OpenAI（前沿算力基础设施与能效实测团队）《Inference Water and Energy Use (December 9, 2026 Technical Paper)》",
+        "subType": "flagship_report",
+        "ref": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
       },
       {
         "id": "DOC-REP-REP-IEA-ELEC-2025",
@@ -5430,6 +5454,28 @@
         "frequency": "日/月",
         "unit": "MJ/m²",
         "subType": "weather_reanalysis_metric"
+      },
+      {
+        "id": "PARAM-AI-INFER-WH-MEDIAN",
+        "code": "PARAM-AI-INFER-WH-MEDIAN",
+        "name": "前沿大模型单次日常提问全机房实测电耗（中位数，含闲置备用与PUE）",
+        "topic": "新型负荷特性参数",
+        "region": "全球云数据中心（OpenAI / Google / Microsoft 生产实测对标）",
+        "frequency": "基准参数",
+        "unit": "Wh/次提问（瓦时/Query）",
+        "boundEntityId": "TECH-DC-INFER",
+        "subType": "technical_economic_parameter"
+      },
+      {
+        "id": "PARAM-AI-INFER-WH-MEAN-LONGTAIL",
+        "code": "PARAM-AI-INFER-WH-MEAN-LONGTAIL",
+        "name": "含Agent与代码长推理重度长尾的大模型单次提问平均电耗（全机房口径）",
+        "topic": "新型负荷特性参数",
+        "region": "全球云数据中心（重度Agent/Codex多步推理混合流量）",
+        "frequency": "基准参数",
+        "unit": "Wh/次提问（瓦时/Query）",
+        "boundEntityId": "TECH-DC-INFER",
+        "subType": "technical_economic_parameter"
       },
       {
         "id": "PARAM-DC-PUE-LIQUID",

@@ -63,6 +63,9 @@ FEEDS = [
     ("统计与规划发布", gnews("全社会用电量 OR 中电联 OR 规上工业发电量 OR 十五五电力规划 OR 新型储能 when:3d")),
     ("International Grid & Power", gnews("electricity demand OR data center power OR NERC OR Ember OR ENTSO-E when:3d", english=True)),
     ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
+    ("Frontier AI Power & Water", gnews("(OpenAI OR Google OR Microsoft OR Anthropic OR Meta OR LBNL OR EPRI) (\"electricity\" OR \"energy use\" OR \"watt-hours\" OR \"water and energy\" OR \"data center power\") when:4d", english=True)),
+    ("Ember Global Electricity", "https://ember-energy.org/feed/"),
+    ("Oxford Energy Institute", "https://www.oxfordenergy.org/publications/feed/"),
 ]
 
 

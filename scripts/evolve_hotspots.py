@@ -62,7 +62,7 @@ SRC_ID_RE = re.compile(r"^[a-z0-9-]+$")
 # Keyword signatures for auto-linking daily digest items & detecting emergent clusters
 TOPIC_KEYWORDS: dict[str, tuple[str, ...]] = {
     "aidc-power-2026": (
-        "算力", "数据中心", "智算", "算电协同", "东数西算", "AIDC", "Token", "互联网数据服务", "ERCOT", "液冷",
+        "算力", "数据中心", "智算", "算电协同", "东数西算", "AIDC", "Token", "互联网数据服务", "ERCOT", "液冷", "OpenAI", "单次提问", "推理电耗", "推理的水与电耗",
     ),
     "hormuz-2026": (
         "霍尔木兹", "阿曼湾", "富查伊拉", "油轮触雷", "油轮遇袭", "伊朗", "海湾原油", "卡塔尔LNG", "海峡通行",
@@ -361,7 +361,8 @@ def evolve_existing_topics(
             # Auto-backlink unlinked digest item
             if rec["digestItemRef"] is not None and not rec["digestItemRef"].get("hotspot"):
                 rec["digestItemRef"]["hotspot"] = tid
-            if rec["date"] > cur_updated and rec["url"] not in existing_urls:
+            trailing_cut = (datetime.strptime(cur_updated[:10], "%Y-%m-%d") - timedelta(days=5)).strftime("%Y-%m-%d")
+            if rec["date"] >= trailing_cut and rec["url"] not in existing_urls:
                 candidates.append(rec)
 
         candidates.sort(key=lambda x: x["date"])  # chronological for timeline append
@@ -398,7 +399,8 @@ def evolve_existing_topics(
 
         if new_events_added:
             newest_dt = max(e["date"] for e in new_events_added)
-            topic["updated"] = newest_dt
+            topic["updated"] = max(cur_updated, newest_dt)
+            topic["timeline"].sort(key=lambda ev: str(ev.get("date") or ""))
             topic["latestLinkedDate"] = max(str(topic.get("latestLinkedDate") or ""), newest_dt)
 
             # Deterministically refresh relevant judgment & watch entry with latest primary citations

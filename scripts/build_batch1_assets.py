@@ -433,7 +433,7 @@ def build_core_terms() -> dict:
     ]
     return {
         "schemaVersion": 1,
-        "updatedAt": "2026-12-10",
+        "updatedAt": "2026-12-11",
         "batchLabel": "第 1 批先行上线（首批 30 个最高频专业名词与统计口径词条）",
         "governanceRule": "严格锚定能源电力供需分析六大主题边界与知识图谱规范实体编码，排除设备制造、继保运维等非供需领域发散词条。",
         "sixThemes": SIX_THEMES,
@@ -696,6 +696,7 @@ def build_primary_sources_directory() -> dict:
         {"id": "na_regulator_iso", "name": "北美能源统计监管机构与八大区域电网运行平台"},
         {"id": "eu_stat_tso", "name": "欧洲官方统计局与主要输电系统运营商透明平台"},
         {"id": "apac_emerging", "name": "亚太及重点新兴经济体官方能源电力机构"},
+        {"id": "ai_compute_frontier", "name": "全球前沿AI实验室、云基础设施与算力能耗一手实测源"},
     ]
 
     raw_sites = [
@@ -966,6 +967,42 @@ def build_primary_sources_directory() -> dict:
         ("SRC-84", "越南工贸部（MOIT）/ 越南电力集团（EVN）& 印尼能源矿产资源部（ESDM）规划公报", "apac_emerging", "international", "越南 · 印度尼西亚", "年度",
          "https://www.evn.com.vn/", "越南《第八个国家电力发展规划（PDP8）》与直接购电协议（DPPA）实施细则、印尼国电PLN十年电力供应业务规划《RUPTL》及镍冶炼园区自备煤电统计",
          "印尼镍铁冶炼工业园区拥有庞大离网自备燃煤电厂（Captive Coal），看印尼总发电量须确认是否已纳入工业自备电厂口径。", "#trends/ASEAN-planning"),
+        ("SRC-85", "OpenAI 官方研究与基础设施实测发布（News & Technical Papers RSS）", "ai_compute_frontier", "international", "全球 · 美国", "不定期/实时RSS",
+         "https://openai.com/news/", "《Inference Water and Energy Use》（2026-12-09）等前沿大模型生产集群单次提问电耗（中位数0.33 Wh、均值2.9 Wh）、机房现场耗水（0.002 mL）与电网发电间接耗水（0.91 mL）及预训练摊销电表实测论文",
+         "OpenAI采用租用云机房全口径月度IT电表与PUE/WUE分摊法（含CPU/网络与闲置备用算力）；重度Agent/Codex长尾使均值（2.9 Wh）达中位数（0.33 Wh）近9倍。", "#hotspot/aidc-power-2026"),
+        ("SRC-86", "Google 可持续发展年报与 AI 规模化能效遥测（Google Sustainability & AI Blog）", "ai_compute_frontier", "international", "全球", "年度/专题论文",
+         "https://sustainability.google/reports/", "全球Google数据中心总用电量（43.59 TWh）、年均PUE/WUE、24/7全天候无碳电力（CFE）匹配率及Gemini Apps单次文本提示词实测电耗（中位数0.24 Wh、现场耗水0.26 mL）",
+         "区分位置基（Location-based）与市场基（Market-based，计入绿电PPA后碳排降约89%）两套核算口径；Google单次提示词实测仅统计文本请求且不含未部署闲置机群。", "#tools/aidc-forecast"),
+        ("SRC-87", "Microsoft Research 前沿推理能耗研究与数据中心可持续台账", "ai_compute_frontier", "international", "全球 · 北美/欧洲", "年度/实时RSS",
+         "https://www.microsoft.com/en-us/research/", "生产级前沿大模型推理能耗标定（常规提问0.31 Wh vs 深度长思维链推理3.91 Wh）、Azure零蒸发闭环液冷园区架构及核电/绿电长期PPA披露",
+         "长思维链（Reasoning）生成大量中间思考Token，单次请求电耗可达常规短问答的10倍以上，规划侧须跟踪推理Token长度结构迁移。", "#tools/aidc-forecast"),
+        ("SRC-88", "美国劳伦斯伯克利国家实验室（LBNL）数据中心能源与水耗研究（ETA & Water IMPACT）", "ai_compute_frontier", "international", "美国", "专题权威报告",
+         "https://eta.lbl.gov/publications", "美国能源部法定委托《美国数据中心能源使用报告》（176 TWh基期与2028年325—580 TWh预测）、全美并网排队库《Queued Up》及平衡区逐时发电耗水因子模型（Water IMPACT）",
+         "严格区分取水量（Withdrawal）与消耗性耗水（Consumption），并拆分机房直接冷却耗水（2023年660亿升）与电厂发电间接耗水（近8,000亿升）。", "#literature"),
+        ("SRC-90", "Epoch AI 全球前沿大模型算力、集群功率与芯片能效开放数据库", "ai_compute_frontier", "international", "全球", "月度持续更新",
+         "https://epoch.ai/data", "全球前沿AI模型训练算力（FLOPs）、超大规模AI集群装机功率（MW/GW级）、AI加速器出货量与TDP热设计功耗历史序列CSV开放下载",
+         "芯片额定TDP之和不等于园区实际电网运行负荷，折算至园区并网功率须乘以集群综合利用率并计入网络存储及PUE配套。", "#tools/aidc-forecast"),
+        ("SRC-89", "美国电力科学研究院（EPRI）Powering Intelligence 与 DCFlex 算电协同试验平台", "ai_compute_frontier", "international", "北美 · 全球", "专题报告/试验公报",
+         "https://www.epri.com/powering-intelligence", "美国各州数据中心占州总用电比重预测、大型AI集群毫秒级阶跃功率冲击测试及联合云厂商与电网公司开展的数据中心灵活调节（DCFlex）实证结果",
+         "重点关注AI训练同步通信引发的短时有功剧烈波动对区域电网频率稳定和备用容量的边际要求。", "#load/dc"),
+        ("SRC-91", "Anthropic 前沿模型研究与算力基础设施报告", "ai_compute_frontier", "international", "美国 · 全球", "不定期专题",
+         "https://www.anthropic.com/research", "Claude系列模型Agent长程任务调用结构（Anthropic Economic Index）及2027—2030年吉瓦级前沿训练与推理集群电力基础设施需求白皮书",
+         "Agent自主编程与多步工具调用会显著拉长单次会话活跃Token数与机群持续高负载时长。", "#hotspot/aidc-power-2026"),
+        ("SRC-92", "Meta 可持续发展报告与超大规模 AI 园区水电环境账本", "ai_compute_frontier", "international", "全球 · 美国/欧洲", "年度",
+         "https://sustainability.atmeta.com/", "Meta自建超大规模数据中心逐站点年度用电量（MWh）、取水与耗水量、年均PUE（约1.08—1.11）与WUE实绩数据表",
+         "Meta以自建单业主超大型园区为主，其PUE/WUE代表自有定制机房前沿水平，通常低于多租户商业托管IDC均值。", "#load/dc"),
+        ("SRC-93", "NVIDIA 数据中心与加速计算能效技术博客（NVIDIA Data Center Blog）", "ai_compute_frontier", "international", "全球", "实时RSS",
+         "https://blogs.nvidia.com/", "新一代GPU/NVL72机柜单柜功率密度（120 kW+）、45℃温水直冷液冷架构、800V高压直流供电及推理单Token焦耳能耗代际演进实测",
+         "实验室满载基准（MLPerf）侧重峰值吞吐能效，折算全年电量时须结合云商真实昼夜流量波谷与冗余待机损耗。", "#tools/params"),
+        ("SRC-94", "Mistral AI 大模型全生命周期环境审计（LCA Environmental Audit）", "ai_compute_frontier", "international", "欧洲 · 法国", "专题审计报告",
+         "https://mistral.ai/news", "联合法国ADEME与Carbone 4审计的大模型预训练、服务器芯片制造隐含碳排及单次400-token推理全生命周期耗水（45 mL）与碳足迹（1.14 g CO2e）",
+         "Mistral口径包含服务器硬件制造与机房建设隐含足迹（LCA全生命周期），不可与仅统计运行期电表与冷却水的OpenAI/Google运行口径直接混比。", "#literature"),
+        ("SRC-95", "Electricity Maps 全球区域电网逐时发电结构与位置基碳强度平台", "ai_compute_frontier", "international", "全球 200+ 电网分区", "逐时实时",
+         "https://www.electricitymaps.com/", "全球主要平衡区（Balancing Authority）逐时电源出力结构、跨区交换潮流修正后的用电端位置基碳排放因子（gCO2eq/kWh）与无碳电力占比",
+         "OpenAI《推理的水与电耗》等报告即采用其平衡区逐时位置基排放因子；做算力选址电碳评估时需区分平均排放因子与边际排放因子。", "#world"),
+        ("SRC-96", "arXiv 算力基础设施与电力系统交叉开放预印本库（cs.CY / cs.DC / eess.SY）", "ai_compute_frontier", "international", "全球学术与工业界", "每日更新（Atom API）",
+         "https://arxiv.org/", "大模型推理电耗水耗实测、数据中心逐时负荷时空迁移灵活性、流域子水系算力耗水压力及高比例新能源并网可靠性最新开放全文论文",
+         "预印本时效极高但尚未全部完成同行评议，站内自动提取其定量数值作为候选提示，经核对一手方法边界后方可晋升为核验参数。", "#literature"),
     ]
 
     sites = []
@@ -985,8 +1022,8 @@ def build_primary_sources_directory() -> dict:
 
     return {
         "schemaVersion": 1,
-        "updatedAt": "2026-12-10",
-        "title": "国内外 84 个权威一手数据源网站分类导航",
+        "updatedAt": "2026-12-11",
+        "title": "国内外 96 个权威一手数据源网站分类导航",
         "governanceRule": "100% 收录政府部委、官方统计局、能源监管机构、电网/交易中心信息披露平台及国际权威能源组织官网，严禁收录二次财经门户转载站。",
         "categories": categories,
         "stats": {
@@ -1018,7 +1055,7 @@ def main() -> int:
     print(
         f"[BATCH-1-ASSETS] Built core-terms={terms_obj['stats']['totalTerms']} (6 themes) | "
         f"release-calendar={cal_obj['stats']['totalItems']} ({cal_obj['stats']['activeWindowPendingItems']} active window) | "
-        f"primary-sources={src_obj['stats']['totalSites']} (8 categories)."
+        f"primary-sources={src_obj['stats']['totalSites']} (9 categories)."
     )
     return 0
 

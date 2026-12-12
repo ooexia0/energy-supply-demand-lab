@@ -31,7 +31,7 @@
         },
         {
           "label": "2026已追踪关联一手动态",
-          "value": "29",
+          "value": "32",
           "unit": "条",
           "note": "最新同步至 2026-12-11"
         }
@@ -52,6 +52,10 @@
         {
           "head": "南方区域呈“韶关暴增、贵安集聚”双核态势，液冷改造显著压降PUE",
           "body": "2026年上半年广东309家数据中心用电59.74亿千瓦时（+21.15%），其中大湾区唯一集群韶关用电同比暴增409.10%（每扩容1万标准机架约新增2.5万千瓦负荷），区域算力用电均价同比下降32.2%[stdaily-gd]；贵州贵安集群拉动全省2025年用电增长7.72%居全国前列[cn-demand]。随着单柜功率向20—100千瓦演进，液冷技术可将PUE从风冷1.42压降至1.15—1.22，节约近两成全口径供电需求[dc-load]。"
+        },
+        {
+          "head": "微观电表账本首现“中位0.33 Wh、重度长尾均值2.9 Wh”，需兼顾软件降耗与水电权衡",
+          "body": "12月9日OpenAI首次基于三大云商超27%推理集群电表发布实测论文：ChatGPT与Codex单次提问全机房电耗中位数仅0.33 Wh（IT占0.25 Wh，对照Google文本0.24 Wh），但重度代码与长推理长尾将均值拉高至2.9 Wh（近中位数8.8倍、P90为2.7 Wh），且3—7月软件优化使单次均耗降27%[auto-1209-a4efc9]。同时电网发电间接耗水（中位数0.91 mL、均值11 mL）达机房直接耗水（中位数0.002 mL）的5—9倍以上，提示缺水区强制闭环风冷将反向抬升尖峰电耗[auto-1209-a4efc9]。"
         }
       ],
       "timeline": [
@@ -127,6 +131,34 @@
           "src": [
             "nea-oct",
             "szzg-dec"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "text": "美国子流域算力耗水时空评估：7—8月迎峰度夏期间数据中心淡水消耗较月均高35%：针对美国全境数据中心跨流域耗水的时空高分辨率评估显示，受盛夏环境湿球温度升高导致蒸发冷却水量激增及电网调峰火电耗水叠加影响，7—8月迎峰度夏高峰期数据中心水源子流域淡水消耗量较全年各月均值高出约35%，水资源紧缺流域面临夏峰保供与冷却限水的双重刚性。",
+          "src": [
+            "auto-1207-a66c9e"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "美国中西部电网实证：数据中心50%逐时负荷调节可多消纳18.7 GW光伏并减配16.8 GW气电：针对美国中西部区域电网高算力增长情景的系统规划建模表明，若新建数据中心具备50%的逐时需求侧灵活调节与批处理任务移峰能力，在不显著增加系统总装机的前提下，远期可额外吸纳18.7吉瓦光伏装机并减少16.8吉瓦天然气调峰机组新建需求。",
+          "src": [
+            "auto-1208-d31472"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "text": "EIA预计2026年美国用电量同比增2.3%，数据中心为主要推力：美国能源信息署12月8日《短期能源展望》预计，美国电力消费量由2025年的4.216万亿千瓦时增至2026年的4.311万亿千瓦时、2027年的4.368万亿千瓦时，连续两年创历史新高，主因是人工智能数据中心建设及电气化。",
+          "src": [
+            "auto-1209-89143a"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "text": "OpenAI发布《推理的水与电耗》实测论文：单次提问电耗中位数0.33 Wh、长尾均值2.9 Wh：OpenAI基于2026年7月ChatGPT与Codex多模态流量0.1%抽样及Google Cloud、Azure、CoreWeave超27%推理集群电表与PUE/WUE实测首次披露：单次提问总电耗中位数0.33 Wh（IT设。",
+          "src": [
+            "auto-1209-a4efc9"
           ]
         },
         {
@@ -477,7 +509,7 @@
         "八大枢纽新建集群绿电结算比例与到户电价：跟踪绿电直连政策（发改能源〔2026〕688号）在宁夏、内蒙、冀北、甘肃的落地规模及跨省绿电溢价[nx-oct]。",
         "粤港澳韶关与贵州贵安集群上架进度：关注韶关单月用电增幅及虚拟电厂现货响应容量对南方区域峰段平衡的贡献[stdaily-gd]。",
         "单机柜功率密度与液冷渗透率：新一代万卡集群向单柜40—100千瓦演进，跟踪实测PUE压降对总耗电弹性系数的修正[dc-load]。",
-        "国内外算力负荷申报与成本分摊机制：持续跟踪广东“十五五”装机落地及美国EIA算力用电申报、供电扩容成本分摊立法进展[auto-1211-72e8fc][auto-1211-f94edd]。"
+        "国内外算力负荷申报与成本分摊机制：持续跟踪广东“十五五”装机落地及美国EIA算力用电申报、供电扩容成本分摊立法进展[auto-1209-89143a][auto-1209-a4efc9]。"
       ],
       "sources": [
         {
@@ -621,6 +653,34 @@
           "publisher": "Reuters",
           "date": "2026-12-11",
           "url": "https://www.reuters.com/business/energy/ercot-review-texas-data-centers-disqualifies-18-projects-2026-12-11/"
+        },
+        {
+          "id": "auto-1207-a66c9e",
+          "title": "Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds",
+          "publisher": "arXiv Open Preprint",
+          "date": "2026-12-07",
+          "url": "https://arxiv.org/abs/2612.11647v1"
+        },
+        {
+          "id": "auto-1208-d31472",
+          "title": "Data Center Flexibility Mitigates Costs and Emissions Across Coal Policy Pathways: Evidence from the U.S. Midwest",
+          "publisher": "arXiv Open Preprint",
+          "date": "2026-12-08",
+          "url": "https://arxiv.org/abs/2612.12400v1"
+        },
+        {
+          "id": "auto-1209-89143a",
+          "title": "EIA：2026年美国电力消费量预计同比增2.3% 2027年再创新高",
+          "publisher": "中国煤炭资源网",
+          "date": "2026-12-09",
+          "url": "https://www.sxcoal.com/news/detail/2130466990862200833"
+        },
+        {
+          "id": "auto-1209-a4efc9",
+          "title": "How much water and electricity does AI use?",
+          "publisher": "OpenAI",
+          "date": "2026-12-09",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
         }
       ],
       "latestLinkedDate": "2026-12-11"
@@ -642,7 +702,7 @@
       "judgments": [
         {
           "head": "原油供应已大体恢复，风险溢价仍将长期存在",
-          "body": "国际能源署月报显示海湾原油出口已回升至战前约八成，但海峡仍处受控通行与局部安全袭扰并存状态[iea-omr]。12月8日至11日海峡及阿曼湾再发油轮触雷与卡塔尔方向LNG船遇袭事件，欧洲气价一度脉冲上扬5.3%，但受IEA下调2027年全球石油过剩预期至250万桶/日及需求放缓压制，国际油价单日回落逾4%[auto-1211-3054db][auto-1211-718589]。"
+          "body": "国际能源署月报显示海湾原油出口已回升至战前约八成，但海峡仍处受控通行与局部安全袭扰并存状态[iea-omr]。12月8日至11日海峡及阿曼湾再发油轮触雷与卡塔尔方向LNG船遇袭事件，欧洲气价一度脉冲上扬5.3%，但受IEA下调2027年全球石油过剩预期至250万桶/日及需求放缓压制，国际油价单日回落逾4%[auto-1208-6dfbb0][auto-1208-d5bffe]。"
         },
         {
           "head": "液化天然气受损最深，恢复周期以年计",
@@ -666,17 +726,17 @@
           ]
         },
         {
-          "date": "2026-03-04",
-          "text": "卡塔尔能源公司宣布不可抗力，依赖卡塔尔长协的亚洲买家转向现货市场。",
-          "src": [
-            "eia-lng"
-          ]
-        },
-        {
           "date": "2026-03 上旬",
           "text": "海峡船舶通行量比正常水平下降约95%，两万余名船员滞留波斯湾。",
           "src": [
             "unctad"
+          ]
+        },
+        {
+          "date": "2026-03-04",
+          "text": "卡塔尔能源公司宣布不可抗力，依赖卡塔尔长协的亚洲买家转向现货市场。",
+          "src": [
+            "eia-lng"
           ]
         },
         {
@@ -755,6 +815,62 @@
           "src": [
             "gzjk",
             "stheadline"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "text": "IEA称今年全球煤炭需求创新高，明年走势取决于LNG运输恢复：国际能源署报告预计，今年全球煤炭需求同比增长1.2%至89.4亿吨，创历史新高，主因天然气价格上涨和强厄尔尼诺推高制冷需求；2026年全球煤炭产量预计下降0.7%。",
+          "src": [
+            "auto-1207-1b1e6c"
+          ]
+        },
+        {
+          "date": "2026-12-07",
+          "text": "布伦特原油升破92美元，中东冲突溢价延续：12月7日亚洲交易时段，明年2月交割的布伦特原油升1%至每桶92.57美元，纽约原油升1%至每桶83.96美元，此前两个交易日累计上涨约4%。",
+          "src": [
+            "auto-1207-d328ec"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "欧佩克11月产量降60万桶/日，沙特减产65万桶/日：一项调查显示，11月欧佩克原油供应减少60万桶/日，降至2324万桶/日；沙特产量下降65万桶/日，平均922万桶/日，回吐上月大部分增幅，与穿越霍尔木兹海峡油轮持续遇袭有关。",
+          "src": [
+            "auto-1208-f8137c"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "富查伊拉外海接连遇袭，海湾出口恢复受阻：阿联酋富查伊拉外海连续发生油轮遇袭事件，袭击范围已从霍尔木兹海峡扩大到这一绕开海峡的关键出口枢纽，支撑中东原油出口回升的船对船转运面临中断风险。",
+          "src": [
+            "auto-1208-f9a470"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "油价结束两连跌后回落，供应过剩预期压制涨幅：12月7日国际油价一度因中东油轮遇袭上涨，布伦特2月合约报92.91美元/桶、涨1.39%，WTI报84.23美元/桶、涨1.3%；随后市场因供应过剩担忧收跌近2%，布伦特报89.89美元/桶、WTI报81.59美元/桶。",
+          "src": [
+            "auto-1208-389ed4"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "牛津能源研究所评估海湾供应扰动下印度气市重构：阿联酋对印LNG月均供应增240%：牛津能源研究所基于船期追踪数据评估中东局势对南亚燃气发电与工业供气冲击：受霍尔木兹海峡航运受限影响，印度加速重构气源，2026年9—10月阿联酋对印LNG月均供应达56.5万吨（较3—8月均值激增240%），而美国长途货源月均降至41.8万吨（下。",
+          "src": [
+            "auto-1208-2de486"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "霍尔木兹海峡再发油轮触雷起火，海峡维持关闭：12月8日，伊朗海军称一艘油轮在霍尔木兹海峡以东限制水域触雷起火，该船关闭通信和定位系统、未遵守航行规定；伊朗方面重申海峡在诉求得到满足前不会重开。",
+          "src": [
+            "auto-1208-6dfbb0"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "text": "卡塔尔LNG船在霍尔木兹海峡遇袭起火：英国海上贸易行动办公室称，一艘出港液化天然气运输船12月7日在霍尔木兹海峡被不明飞行物击中后起火，火势尚未完全控制，船员安全，暂无环境损害报告。",
+          "src": [
+            "auto-1208-d5bffe"
           ]
         },
         {
@@ -1142,6 +1258,62 @@
           "publisher": "Reuters",
           "date": "2026-12-11",
           "url": "https://www.reuters.com/business/energy/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says-2026-12-11/"
+        },
+        {
+          "id": "auto-1208-f8137c",
+          "title": "沙特减产抵消供给增量，欧佩克11月原油产量回落，油价平衡面临扰动_滚动新闻_财经",
+          "publisher": "证券之星",
+          "date": "2026-12-08",
+          "url": "https://wap.stockstar.com/detail/IG2026120800015550"
+        },
+        {
+          "id": "auto-1208-f9a470",
+          "title": "Iran steps up attacks in the Strait of Hormuz — but CIA says Trump is waiting out desperate regime",
+          "publisher": "New York Post",
+          "date": "2026-12-08",
+          "url": "https://nypost.com/2026/12/07/world-news/iran-steps-up-attacks-in-the-strait-of-hormuz-but-cia-says-trump-is-waiting-out-desperate-regime/"
+        },
+        {
+          "id": "auto-1208-389ed4",
+          "title": "Oil Market Slides 2% on Supply Surplus Concerns",
+          "publisher": "Business Post Nigeria",
+          "date": "2026-12-08",
+          "url": "https://businesspost.ng/economy/oil-market-slides-2-on-supply-surplus-concerns/"
+        },
+        {
+          "id": "auto-1208-2de486",
+          "title": "India's Gas Ecosystem: From Supply Disruption to Market Realignment",
+          "publisher": "Oxford Institute for Energy Studies",
+          "date": "2026-12-08",
+          "url": "https://www.oxfordenergy.org/publications/indias-gas-ecosystem-from-supply-disruption-to-market-realignment/"
+        },
+        {
+          "id": "auto-1207-1b1e6c",
+          "title": "全球煤炭需求或将创新高！IEA：LNG运输若难恢复，明年或再破纪录",
+          "publisher": "财联社",
+          "date": "2026-12-07",
+          "url": "https://www.cls.cn/detail/2479851"
+        },
+        {
+          "id": "auto-1207-d328ec",
+          "title": "Oil rises as tanker attacks add to supply concerns",
+          "publisher": "Reuters",
+          "date": "2026-12-07",
+          "url": "https://www.reuters.com/business/energy/oil-slips-third-session-concerns-about-rising-supplies-us-economy-2026-12-07/"
+        },
+        {
+          "id": "auto-1208-6dfbb0",
+          "title": "Iran says oil tanker caught fire after hitting mine east of Strait of Hormuz",
+          "publisher": "Anadolu Ajansı",
+          "date": "2026-12-08",
+          "url": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4151423"
+        },
+        {
+          "id": "auto-1208-d5bffe",
+          "title": "LNG tanker attacked in Hormuz as Vance says U.S. not eyeing ‘major combat operations’ against Iran",
+          "publisher": "CNBC",
+          "date": "2026-12-08",
+          "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html"
         }
       ],
       "latestLinkedDate": "2026-12-11"
@@ -1242,6 +1414,13 @@
           "text": "国家电网应对北方大范围雨雪降温，启动黄色预警保供：12月5日至8日北方多地出现大范围降雪降温，国家电网发布雨雪冰冻黄色预警，统筹所属单位滚动研判天气影响并启动应急响应。",
           "src": [
             "win-1209-dfcf84"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "text": "牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性：牛津能源研究所（OIES）在2026—2027年冬季天然气市场展望报告中指出，受入冬初期气温偏低与风电阶段性静风出力偏弱双重拉动，欧洲地下储气库抽气速率快于近三年同期均值；若后冬遭遇持续寒潮叠加海湾LNG航运波动，欧洲TTF气价与燃气调峰。",
+          "src": [
+            "auto-1209-5a9518"
           ]
         },
         {
@@ -1410,7 +1589,7 @@
         "寒潮极值负荷突破情况：密切跟踪12月下旬至1月中旬强冷空气影响下全国最高负荷向15.2亿千瓦逼近的实测幅度[win-1128-6dd862]。",
         "重点区域电厂存煤与气源调峰：跟踪北方枢纽电厂存煤可用天数（当前20天以上）及沿海LNG接收站气化外输压力[win-1208-08aa57][win-1207-9a2647]。",
         "西南四大水电流域枯水期来水与蓄能：跟踪澜沧江、金沙江梯级水库蓄能消落节奏对西电东送晚峰送电曲线的影响[lab-weather]。",
-        "虚拟电厂与独立储能实测调用率：观测迎峰度冬尖峰日2042.8万千瓦虚拟电厂的实际响应出力与偏差考核表现[win-1211-fb2429]。"
+        "最新跟踪进展（截至2026-12-09）：牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性：牛津能源研究所（OIES）在2026—2027年冬季天然气市场展望报告中指出，受入冬初期气温偏低与风电阶段性静风出力偏弱双重拉动，欧洲地下储气库抽气速率快于近三年同期均值；若后冬遭遇持续寒潮叠加海湾LNG航运波动，欧洲TTF气价与燃气调峰[auto-1209-5a9518]。"
       ],
       "sources": [
         {
@@ -1476,6 +1655,13 @@
           "publisher": "中国能源新闻网",
           "date": "2026-12-11",
           "url": "https://www.cpnn.com.cn/dianlituku/202612/t20261211_1932706.html"
+        },
+        {
+          "id": "auto-1209-5a9518",
+          "title": "Winter Gas Market Outlook 2026-27 (OIES Insight 186)",
+          "publisher": "Oxford Institute for Energy Studies",
+          "date": "2026-12-09",
+          "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/"
         }
       ]
     },

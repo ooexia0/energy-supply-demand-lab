@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "process": "全链条定向采集（宏观战略·电力需求·发电装机·电力市场·一次能源），逐条核对原文连续引语后编入",
   "themes": [
     "宏观能源电力战略",
@@ -13,6 +13,33 @@
     "一次能源与燃料市场"
   ],
   "views": [
+    {
+      "id": "view-openai-20261209-infer-power",
+      "theme": "算力电力与数字基建",
+      "speaker": "Steven Chun 等（OpenAI 基础设施团队）",
+      "speakerRole": "OpenAI《推理的水与电耗》技术论文作者",
+      "relay": "",
+      "category": "intl-org",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电",
+        "电力供需"
+      ],
+      "judgement": "单次提问实测电耗中位数0.33 Wh、重度长尾均值2.9 Wh；4个月软件降耗27%，发电间接耗水达现场耗水5—9倍。",
+      "quote": "In July 2026, median electricity use was 0.33 watt-hours per query (mean 2.9 Wh, P90 2.7 Wh, heavily skewed by power users), median onsite water was 0.002 mL, and U.S. grid indirect water was 0.91 mL median (11 mL mean); from March to July 2026, mean per-query electricity fell 27%.",
+      "metric": {
+        "name": "ChatGPT/Codex单次提问实测电耗（中位数/均值）",
+        "value": "0.33 / 2.90",
+        "unit": "Wh/次",
+        "period": "2026年7月实测"
+      },
+      "source": {
+        "title": "Inference Water and Energy Use (OpenAI Technical Paper)",
+        "publisher": "OpenAI",
+        "date": "2026-12-09",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+      }
+    },
     {
       "id": "view-cpnn-2026q4-002",
       "theme": "电力市场与电碳机制",

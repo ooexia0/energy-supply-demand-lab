@@ -158,6 +158,9 @@ INSTITUTIONS_AND_JOURNALS = [
     ("DOC-SRC-NREL", "美国国家可再生能源实验室（NREL ATB）", "national_lab", "https://atb.nrel.gov/"),
     ("DOC-SRC-LBNL", "劳伦斯伯克利国家实验室（LBNL）", "national_lab", "https://eta.lbl.gov/"),
     ("DOC-SRC-EPRI", "美国电力科学研究院（EPRI）", "research_institute", "https://www.epri.com/"),
+    ("DOC-SRC-OPENAI", "OpenAI（前沿大模型推理电耗与水耗实测）", "frontier_ai_lab", "https://openai.com/"),
+    ("DOC-SRC-GOOGLE", "Google（Gemini与云数据中心能效遥测）", "frontier_ai_lab", "https://sustainability.google/"),
+    ("DOC-SRC-MSFT", "Microsoft Research（前沿推理能耗与闭环冷却研究）", "frontier_ai_lab", "https://www.microsoft.com/en-us/research/"),
     ("DOC-SRC-NERC", "北美电力可靠性委员会（NERC）", "reliability_org", "https://www.nerc.com/"),
     ("DOC-SRC-ENTSOE", "欧洲输电系统运营商联盟（ENTSO-E）", "system_operator", "https://www.entsoe.eu/"),
     ("DOC-SRC-IRENA", "国际可再生能源署（IRENA）", "international_org", "https://www.irena.org/"),
@@ -193,6 +196,9 @@ ENTITY_ALIAS_NORMALIZATION = {
     "SRC-ORG-NERC": "DOC-SRC-NERC",
     "SRC-ORG-ENTSOE": "DOC-SRC-ENTSOE",
     "SRC-ORG-CEC": "DOC-SRC-CEC",
+    "SRC-ORG-OPENAI": "DOC-SRC-OPENAI",
+    "SRC-ORG-GOOGLE": "DOC-SRC-GOOGLE",
+    "SRC-ORG-MSFT": "DOC-SRC-MSFT",
 }
 
 DOC_NUM_RE = re.compile(

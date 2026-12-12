@@ -584,6 +584,49 @@
           ],
           "region": "全国",
           "hotspot": "grid-storage-15fyp-2026"
+        },
+        {
+          "title": "OpenAI发布《推理的水与电耗》实测论文：单次提问电耗中位数0.33 Wh、长尾均值2.9 Wh",
+          "summary": "OpenAI基于2026年7月ChatGPT与Codex多模态流量0.1%抽样及Google Cloud、Azure、CoreWeave超27%推理集群电表与PUE/WUE实测首次披露：单次提问总电耗中位数0.33 Wh（IT设备0.25 Wh），受重度代码与长推理拉动P90达2.7 Wh、均值达2.9 Wh（近中位数8.8倍）；现场直接耗水中位数0.002 mL（均值0.97 mL），但美国电网发电间接耗水中位数达0.91 mL、均值11 mL（为现场耗水5—9倍以上），碳排中位数0.15 g CO2e；2026年3—7月软件优化使单次均耗下降27%（3.95→2.90 Wh）、现场均耗水降49%，预训练另摊销约2.43 Wh/次。",
+          "topics": [
+            "电力供需",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "How much water and electricity does AI use?",
+              "publisher": "OpenAI",
+              "date": "2026-12-09",
+              "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+            },
+            {
+              "title": "Inference Water and Energy Use (Technical Paper PDF)",
+              "publisher": "OpenAI",
+              "date": "2026-12-09",
+              "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+            }
+          ],
+          "region": "国际",
+          "hotspot": "aidc-power-2026"
+        },
+        {
+          "title": "牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性",
+          "summary": "牛津能源研究所（OIES）在2026—2027年冬季天然气市场展望报告中指出，受入冬初期气温偏低与风电阶段性静风出力偏弱双重拉动，欧洲地下储气库抽气速率快于近三年同期均值；若后冬遭遇持续寒潮叠加海湾LNG航运波动，欧洲TTF气价与燃气调峰机组边际发电成本将面临显著上行弹性。",
+          "topics": [
+            "天然气",
+            "电力供需",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "Winter Gas Market Outlook 2026-27 (OIES Insight 186)",
+              "publisher": "Oxford Institute for Energy Studies",
+              "date": "2026-12-09",
+              "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/"
+            }
+          ],
+          "region": "国际",
+          "hotspot": "winter-supply-2026"
         }
       ]
     },
@@ -851,6 +894,44 @@
             }
           ],
           "region": "全国"
+        },
+        {
+          "title": "美国中西部电网实证：数据中心50%逐时负荷调节可多消纳18.7 GW光伏并减配16.8 GW气电",
+          "summary": "针对美国中西部区域电网高算力增长情景的系统规划建模表明，若新建数据中心具备50%的逐时需求侧灵活调节与批处理任务移峰能力，在不显著增加系统总装机的前提下，远期可额外吸纳18.7吉瓦光伏装机并减少16.8吉瓦天然气调峰机组新建需求，显著压降系统容量投资与度电碳强度。",
+          "topics": [
+            "电力供需",
+            "新能源",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "Data Center Flexibility Mitigates Costs and Emissions Across Coal Policy Pathways: Evidence from the U.S. Midwest",
+              "publisher": "arXiv Open Preprint",
+              "date": "2026-12-08",
+              "url": "https://arxiv.org/abs/2612.12400v1"
+            }
+          ],
+          "region": "国际",
+          "hotspot": "aidc-power-2026"
+        },
+        {
+          "title": "牛津能源研究所评估海湾供应扰动下印度气市重构：阿联酋对印LNG月均供应增240%",
+          "summary": "牛津能源研究所基于船期追踪数据评估中东局势对南亚燃气发电与工业供气冲击：受霍尔木兹海峡航运受限影响，印度加速重构气源，2026年9—10月阿联酋对印LNG月均供应达56.5万吨（较3—8月均值激增240%），而美国长途货源月均降至41.8万吨（下降36%），反映近程非海峡受限货源溢价上升。",
+          "topics": [
+            "天然气",
+            "霍尔木兹海峡",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "India's Gas Ecosystem: From Supply Disruption to Market Realignment",
+              "publisher": "Oxford Institute for Energy Studies",
+              "date": "2026-12-08",
+              "url": "https://www.oxfordenergy.org/publications/indias-gas-ecosystem-from-supply-disruption-to-market-realignment/"
+            }
+          ],
+          "region": "国际",
+          "hotspot": "hormuz-2026"
         }
       ]
     },
@@ -1132,6 +1213,24 @@
             }
           ],
           "region": "南方区域"
+        },
+        {
+          "title": "美国子流域算力耗水时空评估：7—8月迎峰度夏期间数据中心淡水消耗较月均高35%",
+          "summary": "针对美国全境数据中心跨流域耗水的时空高分辨率评估显示，受盛夏环境湿球温度升高导致蒸发冷却水量激增及电网调峰火电耗水叠加影响，7—8月迎峰度夏高峰期数据中心水源子流域淡水消耗量较全年各月均值高出约35%，水资源紧缺流域面临夏峰保供与冷却限水的双重刚性约束。",
+          "topics": [
+            "电力供需",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds",
+              "publisher": "arXiv Open Preprint",
+              "date": "2026-12-07",
+              "url": "https://arxiv.org/abs/2612.11647v1"
+            }
+          ],
+          "region": "国际",
+          "hotspot": "aidc-power-2026"
         }
       ]
     },
