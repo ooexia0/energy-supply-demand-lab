@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T19:06:14+08:00",
+  "updatedAt": "2026-12-12T19:31:01+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 168
+      "count": 169
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 619,
+  "totalEntities": 620,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2392,6 +2392,15 @@
         "docNumber": "发改能源〔2022〕210号",
         "date": "2022-03-22",
         "category": "planning",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-4a260196c1ffadda",
+        "policyId": "auto-4a260196c1ffadda",
+        "name": "关于印发《“十四五”新型储能发展实施方案》的通知(发改能源〔2022〕209号)",
+        "docNumber": "发改能源〔2022〕209号",
+        "date": "2022-03-21",
+        "category": "flex",
         "subType": "official_document"
       },
       {

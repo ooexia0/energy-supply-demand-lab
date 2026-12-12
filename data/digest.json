@@ -2,6 +2,134 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-12",
+      "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
+      "items": [
+        {
+          "title": "霍尔木兹海峡油轮连续触雷，通航安全风险处于高位",
+          "summary": "霍尔木兹海峡通航安全风险再度抬升。12月12日，伊朗伊斯兰革命卫队海军称两艘油轮在海峡触雷爆炸起火，其中一艘载油逾200万桶的超级油轮机舱严重受损后被弃船；英国海上贸易行动办公室另通报一艘油轮在阿曼哈萨卜东北约15海里处遭不明抛射物击中，全体船员安全。该海峡正常承担全球约五分之一的石油供应和约四分之一的液化天然气出口运输，袭击事件与美方海上封锁叠加，通行风险处于高位。油轮保险费率与运费面临上行压力，将抬升我国原油和液化天然气进口到岸成本，需关注对迎峰度冬能源保供的传导影响。",
+          "topics": [
+            "原油",
+            "航运",
+            "霍尔木兹海峡"
+          ],
+          "sources": [
+            {
+              "title": "IRGC Navy Reports Explosion and Fire on SuperTanker South of Strait of Hormuz",
+              "publisher": "WANA News Agency",
+              "date": "2026-12-12 19:05",
+              "url": "https://wanaen.com/irgc-navy-reports-explosion-and-fire-on-supertanker-south-of-strait-of-hormuz/"
+            },
+            {
+              "title": "Two oil tankers hit naval mines in Strait of Hormuz",
+              "publisher": "AzerNews",
+              "date": "2026-12-12 19:04",
+              "url": "https://www.azernews.az/region/269093.html"
+            },
+            {
+              "title": "Supertanker catches fire after striking naval mine in Hormuz: Iran's IRGC",
+              "publisher": "A News",
+              "date": "2026-12-12 18:57",
+              "url": "https://www.anews.com.tr/middle-east/2026/12/12/supertanker-catches-fire-after-striking-naval-mine-in-hormuz-irans-irgc"
+            },
+            {
+              "title": "Iran’s IRGC says two oil tankers hit naval mines in Strait of Hormuz",
+              "publisher": "Rudaw",
+              "date": "2026-12-12 17:16",
+              "url": "https://www.rudaw.net/english/categories/iran/1080307/iran-s-irgc-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        },
+        {
+          "title": "国际能源署下调2027年供应预测，油价回落至8月以来低位",
+          "summary": "国际原油市场对中东局势缓和预期升温，地缘风险溢价明显回落，实体供应恢复仍显滞后。布伦特原油期货跌破每桶85美元、单日跌幅5%至6%，美国西得克萨斯轻质原油期货报77.8美元/桶，均创8月以来新低。国际能源署将2027年全球石油供应预测下调130万桶/日至1.069亿桶/日；11月全球石油供应环比减少230万桶/日至1.031亿桶/日，海湾地区出口降至1780万桶/日、较冲突前低28%。霍尔木兹海峡日通行量仅900万至1300万桶，远低于战前约2000万桶。油价回落有助于阶段性缓解国内燃料成本压力，海峡通航风险尚未消除，需跟踪进口成本变化及其对气电、煤电燃料成本比价的影响。",
+          "topics": [
+            "原油",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "IEA cuts 2027 global oil supply forecast",
+              "publisher": "巴士的報",
+              "date": "2026-12-12 17:03",
+              "url": "https://www.bastillepost.com/global/article/6450533-iea-cuts-2027-global-oil-supply-forecast"
+            },
+            {
+              "title": "Oil falls below $85 for first time since August as IEA sharply downgrades 2027 supply outlook",
+              "publisher": "UkrMedia News",
+              "date": "2026-12-12 15:49",
+              "url": "https://ukrmedia.news/en/economics/oil-prices-hit-august-low-iea-cuts-2027-surplus/"
+            },
+            {
+              "title": "市场憧憬中东局势有望缓和 原油期货价格跌约6%",
+              "publisher": "TVB",
+              "date": "2026-12-12 06:43",
+              "url": "https://news.tvb.com/sc/1211409-%E5%B8%82%E5%9C%BA%E6%86%A7%E6%86%AC%E4%B8%AD%E4%B8%9C%E5%B1%80%E5%8A%BF%E6%9C%89%E6%9C%9B%E7%BC%93%E5%92%8C%E5%8E%9F%E6%B2%B9%E6%9C%9F%E8%B4%A7%E4%BB%B7%E6%A0%BC%E8%B7%8C%E7%BA%A66"
+            },
+            {
+              "title": "Oil Tumbles to Lowest Since August After IEA Cuts 2027 Supply Outlook",
+              "publisher": "Briefs Finance",
+              "date": "2026-12-12 06:06",
+              "url": "https://www.briefs.co/news/oil-tumbles-to-lowest-since-august-after-iea-cuts-2027-suppl/"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        },
+        {
+          "title": "新版《售电公司管理办法》将施行，首例电网企业退出售电业务",
+          "summary": "电力零售市场监管趋严，售电公司管理重心由规模扩张转向规范发展。12月9日，国家发展改革委、国家能源局、市场监管总局修订印发《售电公司管理办法》，自2027年1月1日起施行、有效期5年。办法提高准入门槛，由“看资产、管准入”转向“看能力、管持续经营”，要求零售合同在电力交易平台签订、关键环节线上确认，防止场外返利规避监管。贵州电力交易中心同日以不符合新规市场竞争要求为由，限制电网企业控股的贵安新区配售电有限公司2027年年度交易资格，成为首例电网企业退出售电业务。零售市场秩序趋严有利于提升零售合同签约质量、促进价格信号有效传导。",
+          "topics": [
+            "电力市场",
+            "政策"
+          ],
+          "sources": [
+            {
+              "title": "《售电公司管理办法》即将实施 首例电网企业退出售电业务落地",
+              "publisher": "财新",
+              "date": "2026-12-12 16:11",
+              "url": "https://companies.caixin.com/2026-12-12/102514803.html"
+            },
+            {
+              "title": "一周碳要闻：中央经济工作会议明确产业“追绿”新方向（碳报第224期）",
+              "publisher": "新京报",
+              "date": "2026-12-12 12:33",
+              "url": "https://www.bjnews.com.cn/detail/1796986623129988.html"
+            }
+          ],
+          "region": "全国",
+          "hotspot": "grid-storage-15fyp-2026"
+        },
+        {
+          "title": "得州数据中心接网申请规模攀升，电网扩容与用水约束并存",
+          "summary": "算力负荷正成为美国区域电网规划与可靠容量评估的重要变量。得州电力可靠性委员会12月10日发布两份数据中心专题报告，按接网申请测算，新建数据中心到2032年可能使得州电网规模扩大至当前三倍，多数项目希望2028年底前并网。报告显示，约70%的拟建项目计划采用低耗水或无水冷却技术，但此类方案耗电量更高，将推高电网负荷并在发电环节形成间接用水。算力中心布局需同步开展电力电量平衡校核与水资源约束评估，避免节水措施推高系统用电。",
+          "topics": [
+            "电力供需",
+            "国际"
+          ],
+          "sources": [
+            {
+              "title": "For Texas Data Centers, Saving Water Means Using More Power",
+              "publisher": "Energy Connects",
+              "date": "2026-12-12 19:02",
+              "url": "https://www.energyconnects.com/news/utilities/2026/december/for-texas-data-centers-saving-water-means-using-more-power/"
+            },
+            {
+              "title": "5 takeaways from ERCOT's data center audit",
+              "publisher": "Community Impact",
+              "date": "2026-12-12 13:07",
+              "url": "https://communityimpact.com/central-austin/texas-legislature/data-centers-could-triple-texas-power-demand-in-5-years-here-are-5-things-to-know-about-ercot-s-findings/"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "aidc-power-2026"
+        }
+      ],
+      "overviewBrief": "今日能源电力供需形势呈现国际燃料市场波动加剧、国内保供基础总体稳固的运行特征。霍尔木兹海峡油轮连续触雷，国际油价回落至8月以来低位，国际能源署下调2027年石油供应预测；秦皇岛港动力煤在千元关口僵持，国内液化天然气价格旺季回调。前10个月全社会用电量同比增长3.7%，广东新能源装机突破1亿千瓦；新版《售电公司管理办法》将施行，江西出台多用户绿电直连细则。"
+    },
+    {
       "date": "2026-12-11",
       "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
       "items": [

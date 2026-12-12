@@ -9,7 +9,7 @@
     "views"
   ],
   "quarantinedSecondaryRepostsThisRun": {
-    "digest": 0,
+    "digest": 5,
     "views": 8
   },
   "historicalSecondaryRepostInventory": {
@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 62,
+    "digest7d": 66,
     "views7d": 136,
     "policies7d": 124
   },

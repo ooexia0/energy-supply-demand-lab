@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "sync": {
-    "lastAttempt": "2026-12-11",
-    "lastSuccess": "2026-12-11",
+    "lastAttempt": "2026-12-12",
+    "lastSuccess": "2026-12-12",
     "status": "ok",
     "message": "已核对 7/7 个采集来源，各序列按原发布频率更新。",
     "sources": [
@@ -11,56 +11,56 @@
         "id": "owid",
         "name": "全球及主要资源国煤油气一次产量（EI/OWID 2026）",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "brent",
         "name": "布伦特原油现货价",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "henry",
         "name": "Henry Hub 气价",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "worldbank",
         "name": "国际大宗煤油气基准价（World Bank Pink Sheet）",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "cn-production",
         "name": "全国规上能源产量",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "cn-prices",
         "name": "全国流通领域价格",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       },
       {
         "id": "cn-crude-import",
         "name": "全国原油进口到岸单位价格",
         "status": "ok",
-        "lastSuccess": "2026-12-11",
-        "lastAttempt": "2026-12-11",
+        "lastSuccess": "2026-12-12",
+        "lastAttempt": "2026-12-12",
         "message": "已核对公开来源"
       }
     ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "dateBasis": "日期按官方网站公开或栏目收录日期展示，已核实的成文日期单独列示。",
   "categories": [
     {
@@ -26,20 +26,20 @@
   ],
   "sync": {
     "status": "ok",
-    "lastAttempt": "2026-12-11T19:02:52+08:00",
-    "lastSuccess": "2026-12-11T19:02:52+08:00",
-    "message": "已检查8/8个栏目，新增8份待研判政策。",
+    "lastAttempt": "2026-12-12T19:22:20+08:00",
+    "lastSuccess": "2026-12-12T19:22:20+08:00",
+    "message": "已检查8/8个栏目，新增1份待研判政策。",
     "sources": [
       {
         "id": "ndrc-notices",
         "name": "国家发展改革委 · 通知",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/index.html",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 75,
-        "added": 8,
+        "added": 1,
         "pagesChecked": 3,
-        "nextArchivePage": 13,
-        "archiveOldestDate": "2022-03-28",
+        "nextArchivePage": 15,
+        "archiveOldestDate": "2021-12-14",
         "historyStart": "2021-01-01",
         "status": "ok",
         "message": "已检查3页官方目录"
@@ -48,7 +48,7 @@
         "id": "ndrc-rules",
         "name": "国家发展改革委 · 规范性文件",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -63,7 +63,7 @@
         "id": "ndrc-orders",
         "name": "国家发展改革委 · 部门规章",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -78,7 +78,7 @@
         "id": "ndrc-plans",
         "name": "国家发展改革委 · 规划文本",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -93,12 +93,12 @@
         "id": "ndrc-bulletins",
         "name": "国家发展改革委 · 通知公告",
         "url": "https://www.ndrc.gov.cn/xwdt/tzgg/index.html",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 75,
         "added": 0,
         "pagesChecked": 3,
-        "nextArchivePage": 13,
-        "archiveOldestDate": "2023-08-16",
+        "nextArchivePage": 15,
+        "archiveOldestDate": "2023-03-22",
         "historyStart": "2021-01-01",
         "status": "ok",
         "message": "已检查3页官方目录"
@@ -107,7 +107,7 @@
         "id": "nea-home",
         "name": "国家能源局 · 本部正式文件",
         "url": "https://www.nea.gov.cn/",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 32,
         "added": 0,
         "pagesChecked": 1,
@@ -118,7 +118,7 @@
         "id": "nea-index",
         "name": "国家能源局贵州监管办 · 国家政策索引",
         "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -129,12 +129,12 @@
         "id": "gov-mirror",
         "name": "生态环境部 · 国务院有关文件",
         "url": "https://www.mee.gov.cn/zcwj/gwywj/",
-        "lastSuccess": "2026-12-11T19:02:52+08:00",
+        "lastSuccess": "2026-12-12T19:22:20+08:00",
         "checked": 45,
         "added": 0,
         "pagesChecked": 3,
-        "nextArchivePage": 13,
-        "archiveOldestDate": "2022-12-15",
+        "nextArchivePage": 15,
+        "archiveOldestDate": "2022-06-13",
         "historyStart": "2021-01-01",
         "status": "ok",
         "message": "已检查3页官方目录"
@@ -12974,6 +12974,40 @@
             "title": "构建智慧能源生态 推动新型电力系统建设（数字电网）",
             "summary": "围绕《“十四五”现代能源体系规划》明确的新型电力系统建设路径，剖析高比例新能源接入带来的源荷随机波动与有源配网双向互动调控挑战，提出以数字电网深度融合气象、网架与负荷大数据，协同打造产业、供需与数字三大智慧能源生态，实现发电侧可观可测可控与需求侧海量资源动态响应。",
             "url": "https://paper.people.com.cn/zgnyb/html/2022-08/08/content_25933646.htm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "auto-4a260196c1ffadda",
+      "title": "关于印发《“十四五”新型储能发展实施方案》的通知(发改能源〔2022〕209号)",
+      "category": "flex",
+      "issuer": "发文机关待复核",
+      "number": "发改能源〔2022〕209号",
+      "date": "2022-03-21",
+      "dateType": "公开日期",
+      "issuedDate": null,
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202203/t20220321_1319772.html",
+      "sourceName": "国家发展改革委",
+      "highlights": [],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件",
+      "interpretations": {
+        "official": [],
+        "expert": [
+          {
+            "speaker": "国家能源局特邀专家",
+            "org": "国家能源局特邀专家",
+            "author": "",
+            "role": "",
+            "orgType": "国家级规划院与智库",
+            "source": "国家能源局",
+            "date": "2022-03-21",
+            "title": "《“十四五”新型储能发展实施方案》解读",
+            "summary": "新型储能是建设新型电力系统、推动能源绿色低碳转型的重要装备基础和关键支撑技术，是实现碳达峰、碳中和目标的重要支撑，为推动“十四五”新型储能高质量规模化发展，国家发展改革委、国家能源局近日联合印发了《“十四五”新型储能发展实施方案》（以下简称《实施方案》）。 （一）“十三五”以来。",
+            "url": "https://www.nea.gov.cn/2022-03/21/c_1310523223.htm"
           }
         ]
       }
