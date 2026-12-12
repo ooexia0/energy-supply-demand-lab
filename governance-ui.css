@@ -3315,3 +3315,195 @@ body[data-group="tools"]     { --claude-mast-art: url("./assets/diorama/claude_t
     background: rgba(250, 249, 245, 0.78) !important;
   }
 }
+/* 14H. Global Interactive Button Specificity & Cross-Module Contrast Guardrails */
+/* Keep citation superscripts glued to trailing Chinese punctuation so periods never wrap onto orphan lines */
+.hs-ref-grp {
+  white-space: nowrap;
+}
+.hs-ref + .hs-ref {
+  margin-left: 2px;
+}
+
+/* Workbench callout banner in #hotspot/aidc-power-2026 */
+.hs-block.hs-workbench-banner,
+.hs-workbench-banner {
+  margin-top: 22px;
+  padding: 15px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--lum-border-strong);
+  border-left: 3.5px solid #0D9488;
+  border-radius: 14px;
+  box-shadow: var(--lum-shadow-sm);
+}
+
+/* 1. Bulletproof Primary Solid Buttons against ancestor `a { color }` / `.li-view button` overrides */
+a.s2-btn:not(.is-ghost):not(.is-danger),
+button.s2-btn:not(.is-ghost):not(.is-danger),
+.hs a.s2-btn:not(.is-ghost):not(.is-danger),
+.labk a.s2-btn:not(.is-ghost):not(.is-danger),
+.li-view a.s2-btn:not(.is-ghost):not(.is-danger),
+.li-view button.s2-btn:not(.is-ghost):not(.is-danger),
+.vw a.s2-btn:not(.is-ghost):not(.is-danger),
+.b1-csv-btn,
+.li-view .b1-csv-btn,
+a.ed-dl-btn:not(.is-ghost),
+button.ed-dl-btn:not(.is-ghost),
+.b4-print-btn,
+.pl-download button,
+.pl-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: #0F172A !important;
+  border: 1px solid #0F172A !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  padding: 0.44rem 0.92rem;
+  font-size: 0.82rem;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+a.s2-btn:not(.is-ghost):not(.is-danger):hover,
+button.s2-btn:not(.is-ghost):not(.is-danger):hover,
+.b1-csv-btn:hover,
+a.ed-dl-btn:not(.is-ghost):hover,
+button.ed-dl-btn:not(.is-ghost):hover,
+.b4-print-btn:hover {
+  background: #0D9488 !important;
+  border-color: #0D9488 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* 2. Bulletproof Secondary / Ghost Buttons against ancestor `a { color }` / `.li-view button` overrides */
+a.s2-btn.is-ghost,
+button.s2-btn.is-ghost,
+.hs a.s2-btn.is-ghost,
+.labk a.s2-btn.is-ghost,
+.li-view a.s2-btn.is-ghost,
+.li-view button.s2-btn.is-ghost,
+.vw a.s2-btn.is-ghost,
+a.ed-dl-btn.is-ghost,
+button.ed-dl-btn.is-ghost,
+a.b1-outline-btn,
+button.b1-outline-btn,
+a.s1-btn,
+button.s1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  color: #0F172A !important;
+  border-radius: 8px !important;
+  padding: 0.44rem 0.92rem;
+  font-size: 0.82rem;
+  font-weight: 650 !important;
+  line-height: 1.35;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+a.s2-btn.is-ghost:hover,
+button.s2-btn.is-ghost:hover,
+a.ed-dl-btn.is-ghost:hover,
+button.ed-dl-btn.is-ghost:hover,
+a.b1-outline-btn:hover,
+button.b1-outline-btn:hover,
+a.s1-btn:hover,
+button.s1-btn:hover {
+  background: #F0FDFA !important;
+  border-color: #0D9488 !important;
+  color: #0F766E !important;
+}
+
+/* 3. Danger Buttons & Active Mode Tabs / Chips inside ancestor `a` containers */
+a.s2-btn.is-danger,
+button.s2-btn.is-danger {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(185, 28, 28, 0.35) !important;
+  color: #B91C1C !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+}
+a.pl-mode-tab.is-active,
+a.pl-mode-tab.is-active strong,
+a.pl-mode-tab.is-active span,
+a.kg-chip:hover,
+a.kg-chip.is-active,
+.gov-subview-bar a[aria-current="page"],
+.hs-presets button[aria-pressed="true"],
+.hs-presets button[aria-pressed="true"] strong {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+.hs-presets button[aria-pressed="true"] span {
+  background: transparent !important;
+  color: #CBD5E1 !important;
+}
+
+/* 4. Fix legacy dark-background pale text classes now sitting on Luminous Ivory/White cards */
+.h-feature p,
+.h-pair span {
+  color: #5E5950 !important;
+}
+.h-pair b {
+  color: #191816 !important;
+  font-weight: 800 !important;
+}
+.pl-kicker,
+.public-shortcuts a {
+  color: #0F766E !important;
+}
+.li-view .li-interp-badge {
+  color: #FFFFFF !important;
+}
+
+/* 5. Clean Bento styling for legacy resource & scenario tables (.sx-table, .lr-card, .lr-index-table) */
+.lr-card,
+.lr-trend-card,
+.b2-mech-card,
+.b3-plan-card,
+.dt-sec-card {
+  background: #FFFFFF;
+  border: 1px solid var(--lum-border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--lum-shadow-sm);
+}
+.sx-tablewrap {
+  overflow-x: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--lum-border);
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.sx-table,
+.lr-index-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.sx-table th,
+.sx-table td,
+.lr-index-table th,
+.lr-index-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  text-align: left;
+}
+.sx-table thead th,
+.lr-index-table thead th {
+  background: #F8FAFC;
+  color: #0F172A;
+  font-weight: 700;
+}
