@@ -1,0 +1,952 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-13",
+ "status": "pending",
+ "generatedAt": "2026-12-13T17:16:37+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 36.14,
+  "finalScore45": 36.82,
+  "scoreGain45": 0.68,
+  "reasoningTokens": 42347,
+  "completionTokens": 53031,
+  "totalTokens": 87403,
+  "totalLatencySec": 195.16,
+  "pricingWindow": "off_peak",
+  "charCount": 2154,
+  "uniqueDomainTerms": 14,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 12223,
+    "completionTokens": 14024,
+    "totalTokens": 20443,
+    "latencySec": 53.73,
+    "deterministicScore45": 36.14,
+    "anchorQuoteScore15": 14.27,
+    "terminologyScore12": 9.94,
+    "disciplineScore10": 10.0,
+    "structureScore8": 1.93,
+    "uniqueDomainTerms": 11,
+    "totalChars": 1534,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 11787,
+    "completionTokens": 14851,
+    "totalTokens": 23770,
+    "latencySec": 57.81,
+    "deterministicScore45": 36.48,
+    "anchorQuoteScore15": 14.02,
+    "terminologyScore12": 10.43,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.03,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2104,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "原稿多数条目以“12月13日，某媒体报道……”起句，属新闻叙述式开篇，未先给出燃料海运通道风险、清洁电源投产、储能规则完善等总体判断，提炼层级偏低，不符合专报“总体判断先行”的行文要求。",
+      "算力相关事实分散为都柏林数据中心与OpenAI能耗两条，未形成“算力负荷集中投放对局部电网承载与调节能力提出更高要求”的整体判断；且“改变城市电网负荷曲线和电价形成机制”表述偏泛，缺少电网接纳、需求侧响应等规范落点。",
+      "煤炭条目“港口去库与价格走势出现背离”偏行情评述语态，且未纳入机构对2027年煤价高位运行的判断，燃料成本研判支撑不足。",
+      "核电与储能条目存在“缓解高峰时段保供压力”“确保在迎峰度冬和度夏高峰时段形成有效顶峰能力”等重复套话，未落到基荷清洁电量、调节资源调用机制等行业规范表述，“警示意义”等用词亦偏媒体化。"
+     ],
+     "upgradesApplied": [
+      "各条统一按“总体判断—核心数据与阶段变化—结构特征或规则内容—对供需平衡、保供调节与燃料成本的影响”四层重排，首句先立行业判断，再落数据。",
+      "合并同源事实：海峡触雷事件与油价、运量、需求及对华出口信息合并为一条燃料通道要闻；秦皇岛煤价与2027年行业策略合并；都柏林数据中心与OpenAI能耗披露合并，形成完整论证链。",
+      "统一采用中电联、国网能源院惯用表述，如基荷与清洁电量来源、顶峰与灵活调节资源、燃料成本传导、电网承载与调节能力、源荷储协同、先立后破，剔除行情化、口语化表述。",
+      "导语改为先立“国际海运通道风险犹存、国内清洁电源投产与储能规则完善并进”的当日格局，再点电煤价格与算力负荷两条主线，提升总览的专报语态与提炼层级。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 6747,
+    "completionTokens": 9439,
+    "totalTokens": 19087,
+    "latencySec": 34.74,
+    "deterministicScore45": 36.36,
+    "anchorQuoteScore15": 14.02,
+    "terminologyScore12": 10.32,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.02,
+    "uniqueDomainTerms": 13,
+    "totalChars": 2118,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮霍尔木兹海峡条目首句“海湾原油海运通道安全风险再度上升”提炼层级偏低，“风险溢价回落与运量恢复偏慢并存”偏金融行情语态，未落到电力燃料成本研判的高度上",
+      "上轮煤价条目“短期电煤价格或以震荡运行为主”带有证券行情腔，不符合中电联、国网能源院煤炭市场分析惯用的“窄幅波动”表述",
+      "上轮算力相关条目多用“算力负荷”“电网承载能力”等泛化说法，与行业惯用的“算力中心用电”“电网接纳能力”不够贴合，部分首句停留在现象描述层面",
+      "上轮江门储能条目“应急顶峰”等表述不够规范，宜统一为“顶峰保供”，储能管理条目对规则内容的表述略超出原文标题所载事实"
+     ],
+     "upgradesApplied": [
+      "按“总体判断—核心事实—结构特征—供需影响”脉络重写各条首句，将现象描述上升为行业共识判断，如“霍尔木兹海峡原油海运通道安全风险反复，油价风险溢价阶段性回落而运量恢复仍然偏慢”",
+      "清除证券行情腔与泛化表述：“震荡运行”改为“窄幅波动”，“算力负荷”统一为“算力中心用电”，“应急顶峰”改为“顶峰保供”，行文全部改用国内权威机构专报惯用语",
+      "润色总览导语，按国际通道风险、国内保供工程建设、燃料量价、新业态影响四个层次组织，句式顺畅、层次清晰",
+      "各条收尾统一落到燃料成本监测、顶峰保供能力、电力电量平衡、需求侧响应机制等规划保供着力点上；储能管理条目改为影响推断语态，严格不超出原文标题所载事实"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 11590,
+    "completionTokens": 14717,
+    "totalTokens": 24103,
+    "latencySec": 48.88,
+    "deterministicScore45": 36.82,
+    "anchorQuoteScore15": 14.02,
+    "terminologyScore12": 10.39,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.41,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2154,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "总览导语约195字，超出180字上限，且以“呈现……态势：……”冒号罗列式铺陈，缺一句统领全局的总体判断，层级不够凝练",
+      "部分条目首句仍停留于描述性表述，如“霍尔木兹海峡原油海运通道安全风险反复”“电网侧独立储能布局持续推进”，未落到“进口油气成本不确定性上升”“调峰顶峰与快速调节能力”等供需影响结论",
+      "个别提法带口语化与媒体化痕迹，如“快速调节能力”“为何带不动”式设问引语，以及“迎峰度冬保供”在煤价、核电、供暖三条中重复出现，行文不够规范",
+      "多条结尾同质化为“需跟踪……”，未按机组调试、规则反馈、并网接入、热源替代分条差异化表述，显得重复"
+     ],
+     "upgradesApplied": [
+      "导语压缩至175字，以“国际通道风险与国内保供建设并行”总判断统领，按国际燃料、国内燃料、工程与政策顺序展开，删去海外算力末句以避免与分条重复",
+      "各条首句统一改为“总体判断+供需影响落点”结构，例如“国际原油海运通道安全风险再度升温……进口油气成本不确定性上升”“电煤市场供需总体平稳，价格窄幅上行、港口库存有序去化”“跨省跨区直流输电通道关键设备自主可控水平提升，存量通道运维保障能力同步增强”",
+      "统一采用行业规范表述：以“调峰顶峰与快速调节能力”“先立后破”“北煤南运”“基荷与清洁电量来源”“到岸成本”替换口语化提法，删去设问式与评论式措辞，改用“国际能源署”等规范中文机构名",
+      "按“燃料量价—重大工程—政策机制—新业态”重排条目，结尾按调试进度、征求意见反馈、并网接入、热源替代、响应机制分条差别化收束；同时对仅见标题的条目在复核提示中明确数据缺口，保持证据边界"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "12月13日，能源电力供需呈现国际通道风险与国内保供建设并行的态势。霍尔木兹海峡油轮触雷起火，国际油价单日下跌5%，海峡运量仍不足战前一半，进口油气成本不确定性犹存；秦皇岛5500大卡动力煤价格周环比上涨2元/吨，电煤市场总体平稳。三澳核电2号机组并网发电，川内首座换流站核心系统实现国产化，江门独立储能项目开工，新型储能管理规则公开征求意见。",
+ "items": [
+  {
+   "title": "霍尔木兹海峡三艘油轮触雷起火，国际油价单日下跌5%",
+   "summary": "国际原油海运通道安全风险再度升温，海峡通航效率恢复偏慢与油价阶段性回落并存，进口油气成本不确定性上升。12月13日，多家媒体报道三艘油轮在霍尔木兹海峡触雷起火，其中一艘超大型油轮载油超过200万桶，伊朗方面称相关船只“违规”，并有袭击范围向海峡以外扩展的报道；同日国际油价单日下跌5%，海峡运量仍不足战前的一半，国际能源署判断今年全球石油需求仍明显低于2025年水平。通航效率与油价波动相互叠加，进口原油到岸成本及电力燃料成本仍存在不确定性，迎峰度冬期间需统筹电煤与油气资源保供。",
+   "topics": [
+    "原油",
+    "航运",
+    "霍尔木兹海峡"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "high",
+   "reviewNote": "多源标题相互印证但正文缺失，船名、船籍、伤亡与损失金额未载明；油价跌幅的计算方法、海峡运量统计区间与国际能源署需求判断的原文表述需复核",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "3 violating tankers burned in Hormuz after hitting naval mine",
+     "publisher": "Mehr News Agency",
+     "date": "2026-12-13 17:03",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSDRCZktaVDNCS3M0cUdSZ3htcXh1RUctdm5odlVVa254Mk1BUllEYUtLcURBYUFiMVpqb0J6WUR1dFBhOGZKV01IbEZGcFdYengtZ0VGT0xTa19KSUhmUTJIRkZzd2gxUVVsNUFvRVR6WG5mVUIwaFBHWHhuWkFqVmwwM0w5NmkzTWRFSk5QRVFHZWZIdUNIN2FZNzQ3UQ?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "IRGC: Three Oil Tankers Explode in Strait of Hormuz Despite US Escort",
+     "publisher": "WANA News Agency",
+     "date": "2026-12-13 17:02",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWWVRS3dEcEtVVml3X19vaFNvbkVUUzFmQkJSTDBNYXFmMEFQQS1hNHRsVkZ2QURZdGFJR3c4YVI0QzF6cUN2LWFPb0RmZnpuMUlnVll5bFFhbERYU1l1a214MXVFRlpGZXdQb3BGNXV2YmlLVFdtME5CNzJicUp4RzQ0UDZLcFp5ZVkxUDlMWFM3dw?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says 3 oil tankers caught fire after hitting naval mines in Strait of Hormuz",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-13 16:49",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUEgxc2ZZXzlqQ1BreHRTeC1pWmk4OGhpX2pLM1JTUVUwSFVFbUVhRE5XTzBwT2E5bE54aXgyNnk2Y1FCZjhBaF9IZWVFa0h4VXFJUFRQdWsyelZKNE9qMFVLeklfNGxnZnZxVlpLMG4zV1RTWjRMQmpNNU8wdDkxVFJsR3djb1hpWmp5RF9icnozSTNpRTVhTlFIcFYyWHRNeG1yN0FHYU5HbTdqdm8wb0ZuYV9lZmRUbkh3V2hsa0ctcHhQ?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says three tankers hit naval mines in Strait of Hormuz",
+     "publisher": "The Jerusalem Post",
+     "date": "2026-12-13 16:42",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE92dUxKc205czZhSUVaQl84blZPdVFzOV9vc1A1Z29yNVlaUWVZXzkwWE14MUQ3aTZINS0wX0czdDd6NF9SWXQycGJvNm1LOElTblNEYWltcDNCRnBF?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "Iran expands attacks beyond Hormuz; Gulf oil lifeline under threat: Report",
+     "publisher": "The Times of India",
+     "date": "2026-12-13 16:10",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQejRUcHhLUjlvQWZQM1I1eTNTeS1paXpsclZma0I1bzdTRHJ4bXRLSm1GRjdCaGoyUEw0bXdKVnpMSy11V0lDa0N2aFZlR0FMUUFzYk5uSnZzWFJmWU8xSFFRTW54aHVoWTZ3OWs3YVBhMXhHRHFoN1FoNFlIdWtDbW9hR1EtcnNyNkw5U0ZrQnM3MUVSemtzRVozVHBTZTJRemxvNVJQam05clFYT19CYm5JVkdKdlJlNjVsbFNsNXJWZm8wR0pReGhfWDRGcWtOc1BiV25PamFJLTdLbnpjREdicVhwQ3PSAewBQVVfeXFMTngxdnpEWlpBSjJxanZZMjZRR1ROVFd2bkJPanhRcW94akczaUJWRUt3eWhlZ0xHT0JVZHQ5Sk1pS3VVVzcxTVF1V1p2VllTSm9aZEREbFdsRkV5bGV5MWpfeXpzanNRaTI2SmRsQm1lc0tsVjRuN0p1eS1pVDg5WFNFN2dJVkV2YWd4U3FmQkRnNjhzRVhGX3VDV1NTbzMzNmV5YlJXR3BZdTJfUEExNVBLRTVwN0hnWFg3UTVvcHhDRGtBNnVRMkZUZl9Rck1kTHd2NlVzM3BBSHJTd0FaYVNjNFRCTFhRYVJ4elM?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "Hormuz Supertanker Explosion: Q&A on Iran’s Mine Claim – The Pakistan Daily",
+     "publisher": "Howl.Link",
+     "date": "2026-12-13 13:39",
+     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAydlZEOGRocFY0SjdiX01nWUVBYkFxa2FXOWtfSEdQSlMwcFpGRzRLd1M0SmhOSFZQR1dB?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "\"Violating\" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC",
+     "publisher": "巴士的報",
+     "date": "2026-12-13 11:14",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1dJR3FRRnZzZEJLUEZnRHFScjJJbDNvQkhjd1VsWnVVeUVFTGs4anF6Zy1XcUo5M1B2RXk5U3c1STlCTHNXaHhxN3N3azkyQnRSVl8tR1V5Y2NfTlU4T0w2bVMzTXZCU3o4SkYzUGI2RlJvRXB5UVlXODF5WEZNQ1Y3TXp4MXN5dGZkeDc0ZXVvVW9jTHRQczlxRmU0WVdpc09wZ1ZiVjh2RzdtNXZRYVBDVlJFQkJ5VjZrTV85N1dZSGlkSDMtR09n?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "Supertanker with 2m-barrel oil explodes in Hormuz",
+     "publisher": "Dawn",
+     "date": "2026-12-13 07:40",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE0taEJYQjljdXZSZ0lmLUxOZU0xSm41ZEtaQ2todFh6dnRSSkUwblR0OW5namVtdGoxTGh4Mjd5ODBRMDR2SmpITg?oc=5",
+     "feed": "International"
+    },
+    {
+     "title": "霍尔木兹海峡一艘载有超200万桶原油的“违规”超级油轮起火",
+     "publisher": "每日经济新闻",
+     "date": "2026-12-12 23:46",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LOVhma1R1elhscFRMdlpONGc3TWFqU1lvVUh0VHAxNHk0R3R3eTEteVNSTG5zTF9XMmhOYUUtVVI3blNLQ1F4Q1ptZXhybkk3TkJWUktZdDQ4WVJ1dXFoanEyMGUtdw?oc=5",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "原油跌5% 炼厂利润却要看汽油与柴油价差",
+     "publisher": "同花顺财经",
+     "date": "2026-12-13 09:24",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EcWFLTGlGU3hocWhkSmhaVEJNUWhsbDNsWkZaOWtJc2luNmhjLTFKS1l2NVVkUnR6T3BEUXlteG4zZTktcUlkV2lfT1QxWmVFcGlVWWI5RXJ0T2JPN05jbQ?oc=5",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "油价单日跌5% 霍尔木兹运量仍不足战前一半",
+     "publisher": "同花顺财经",
+     "date": "2026-12-13 07:19",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LdWJIWjM2LVI2Y0R3b2FPTHEtWE9QUkg2NWZLRmh4ZWE5MnVDRTZ1TmRKelJkMTdTMGtrNlpwTFd4UDh1VzFWZVVfUFhCd2tDRTJpVTV6XzNvLTM3bUs1Wg?oc=5",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "Global oil demand to stay ‘well below’ 2025 levels this year: IEA",
+     "publisher": "Kuwait Times",
+     "date": "2026-12-12 23:31",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUGJlcXdDTVdobVI2WWxneUtmUmgwVzNXTlVQUloxaHM3RGJyTTBlb2kwZUxaYTBCZFYteG5MWXdrdkdBLTVVaGpOYWFqa3BLMlBpOXl0TG1JOV9kX0NxNW5vanQ2MnFjSXFnUTl1cFZXTklVb0s3MzhHc01jNHhyeTJKN3h2UU84OXRPbktMcVdQYVd0NmJ3RHFOWkJDM3FrVGFVaEVVb0xfaTdvdmtZ0gGzAUFVX3lxTE56MlFIVnZ5aS1GczRsVFdsNXhyZ0o0eFZqYXFYNXVGQUlhT1o4MUlKczZWdFhQY2JrTDBMdEVqa2RpVGRoVmlEeFlid1YtRXdqdFlMZVJTV0p3dDFGUlRCNGJnRjlkSWRnZzlzd2tEeUduWm8xbjZ5aHZmc1dPYnpCeXIzNUhqYUZnaFZwREdicWZmbzRRZEo2Uk5rLTduQUUxNkk0VWZIamdoMjhxbldtRENZ?oc=5",
+     "feed": "International"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "秦皇岛5500大卡煤价周环比上涨2元，港口去库118万吨",
+   "summary": "电煤市场供需总体平稳，价格窄幅上行、港口库存有序去化，火电燃料成本保持基本稳定。12月13日，秦皇岛港5500大卡动力煤价格周环比上涨2元/吨，港口库存周内去化118万吨；价格涨幅明显小于去库幅度，反映下游补库节奏偏谨慎、采购以刚性需求为主。有机构在2027年煤炭行业策略中判断，行业底部支撑强化、煤价将高位运行。当前电煤供应总体有保障，短期价格或窄幅波动；随着寒潮降温带动电煤日耗回升，需关注库存消化节奏与北煤南运衔接，火电燃料成本总体可控，区域分化可能有所加大。",
+   "topics": [
+    "煤炭",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "winter-supply-2026",
+   "confidence": "medium",
+   "reviewNote": "煤价与港口库存数据仅见标题，统计口径、样本港口范围与库存周度对比期间未载明；2027年煤价判断引自研报标题，需核对原文观点与假设条件",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "秦皇岛5500大卡煤价周涨2元 港口去库118万吨为何带不动",
+     "publisher": "同花顺财经",
+     "date": "2026-12-13 06:19",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aOTJ0Q1M0UlF2eVgzTVdpMXA4Z3VQSm0ycVNFMXB3RDA5SG1jSHlOLWlGY1U2MUpKWVB1U3pRZmpEc0xEbTFpZmpJUThCUjhTanJkMHRuajYwOTFjdG9XXw?oc=5",
+     "feed": "燃料价格"
+    },
+    {
+     "title": "2027年煤炭行业年度策略：底部支撑强化，煤价高位运行_行业研究_研报",
+     "publisher": "证券之星",
+     "date": "2026-12-13 09:13",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBoNUVuX2ZFa1lSb3RCY2ttTm5YRTVEYkdNT0RqYVNSaHB4UWNhUXE0RGtoVXVOZFBmVlFobzNBeFAyT2hrM3F1SE1VMTlJLUZHZ1JnR2hxUU5jY1JUMHMxdG5R?oc=5",
+     "feed": "燃料价格"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "中广核浙江三澳核电2号机组首次并网发电",
+   "summary": "沿海核电基地建设稳步推进，清洁基荷电源对区域电力电量平衡的支撑作用进一步增强。12月13日，中广核浙江三澳核电项目2号机组首次并网发电，进入并网调试阶段，为后续投入商业运行奠定基础。核电出力稳定、年发电量大，是浙江电网重要的基荷与清洁电量来源；机组并网后，区域清洁电源装机与稳定出力同步增加，有利于改善迎峰度冬负荷高位时段的电力电量平衡，并为电源结构低碳转型提供支撑。后续机组调试进度、商运时点及其对浙江中长期电力平衡的贡献仍需跟踪。",
+   "topics": [
+    "电力工程",
+    "电力供需"
+   ],
+   "projectStage": "并网投产",
+   "region": "浙江",
+   "hotspot": "winter-supply-2026",
+   "confidence": "medium",
+   "reviewNote": "仅见标题，机组装机容量、设计年发电量与商运计划未载明，需以业主与项目审批部门正式发布信息核实",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "中广核浙江三澳核电项目2号机组首次并网发电",
+     "publisher": "手机新浪网",
+     "date": "2026-12-13 16:31",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XN1VWZGFvWVo0NF82aXhfcnRhMEI5cVA4REFKVklQN2pzR0VMMGhoQzB1ZEkxa0U0WDdBSS1kZXdDTmtsclVEZjAyaw?oc=5",
+     "feed": "电源与储能工程建设投产"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "川内首座换流站核心系统实现“进口换国产”替代",
+   "summary": "跨省跨区直流输电通道关键设备自主可控水平提升，存量通道运维保障能力同步增强。12月13日报道，四川首座换流站核心系统完成“进口换国产”替代，实现关键设备国产化。换流站是直流输电通道的关键节点，核心系统直接关系通道送电能力与运行可靠性；国产化替代有利于降低备件采购与运维保障难度，缩短检修周期、提高通道可用率。后续需关注国产设备挂网运行考核情况，其经验对存量换流站改造和新建通道设备选型具有参考价值。",
+   "topics": [
+    "电力工程",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "四川",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "仅见标题，换流站名称、电压等级、国产化设备范围与挂网考核安排未载明，宜作为趋势性信息采用",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "川内首座换流站核心系统实现“进口换国产”",
+     "publisher": "央广网",
+     "date": "2026-12-13 11:14",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5GaVFOWDVDWnlpMFpkd3RYazRxMUlIblA1Zk5WOThOQkZVMlk4dmZnWVpacW43U3dJYjBjZ0tlbW16RkdvM3J2bW9Ma1Z2ZkNocjVBd3ktc2JvQS01enpadGxpam82NnZWQkJpX3dPdw?oc=5",
+     "feed": "特高压与输变电工程"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "国家能源局就新型储能管理公开征求意见",
+   "summary": "新型储能管理制度体系加快完善，项目规划布局、并网接入与调度调用规则有望进一步规范。12月13日，国家能源局就新型储能管理公开征求意见；同期国轩高科子公司拟增资最高62.81亿元，锂电储能产业链投资保持活跃。管理规则完善有助于明确项目管理要求，稳定项目收益预期、提升设施利用效率，对“十五五”电力规划开局阶段增强源网荷储协同、发挥新型储能顶峰保供与灵活调节作用具有直接意义。后续需跟踪征求意见反馈情况与正式文件出台节奏。",
+   "topics": [
+    "政策",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "grid-storage-15fyp-2026",
+   "confidence": "medium",
+   "reviewNote": "仅见标题，征求意见稿具体条款、反馈截止时间与适用范围未载明；增资事项属产业链投资动态，需与储能管理规则区分表述",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "锂电产业链周记 | 国家能源局征求新型储能管理意见 国轩高科子公司拟增资最高62.81亿元",
+     "publisher": "新浪网",
+     "date": "2026-12-13 10:27",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcllNd1V6ZlFGM21EQ0dBS0NDVDVFallYbFRKLWVFa3NEQUltNFRkd1JnN0NmTlc1NUJmYk9RVG10TFVYbXRtM3B4TU1lRWJqVVJzUzNWZFA2cHNES0hNT1ZWaGFDWE5ETk1MUnVDQldYY2ZKMVZNWmtlcVVGUlkwYjZrbw?oc=5",
+     "feed": "官方发布"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "广东江门一独立储能项目开工，总投资5.8亿元",
+   "summary": "电网侧独立储能布局持续推进，广东局部电网调峰顶峰与快速调节能力有望增强。12月13日，广东江门一独立储能项目开工建设，总投资5.8亿元。独立储能是调峰、调频和顶峰保供的重要调节资源，项目投运后将补充江门及周边地区快速调节能力，改善高峰时段电力平衡条件，并为新能源消纳提供支撑。项目装机规模、技术路线与并网时点尚未披露，后续需关注建设进度、并网接入条件和调用结算机制，确保形成有效顶峰与调节能力。",
+   "topics": [
+    "电力工程",
+    "新能源",
+    "电力供需"
+   ],
+   "projectStage": "开工建设",
+   "region": "广东",
+   "hotspot": "grid-storage-15fyp-2026",
+   "confidence": "medium",
+   "reviewNote": "仅见标题，装机规模、技术路线、并网时间与投资构成未载明；作为地市单体项目，对全省供需格局影响宜作定性判断",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "总投资5.8亿元！广东江门一独立储能项目开工",
+     "publisher": "https://www.itdcw.com/",
+     "date": "2026-12-13 10:19",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yY0ZYZ010VExyY05NUDVNODBoMllONWdudHg1V1J4akQ1RHFVaFNpQ0JmUWFLRnNvUWI0ZVg3b200Ykc5dUdtd2lQN3YyRE9vMDVNVVNFTHJPTWFUYzcw?oc=5",
+     "feed": "电源与储能工程建设投产"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "阳谷供暖延迟，小煤电关停与民生保供衔接需统筹",
+   "summary": "迎峰度冬民生采暖保供与煤电关停退出的时序衔接需统筹把握，坚持先立后破。12月13日报道，山东阳谷县出现供暖延迟，报道将其与小煤电关停及民生保障的平衡问题相联系。采暖期热源保障要求地方小煤电退出与替代热源建设、供热管网改造、应急调峰能力提升有效衔接，否则易出现热源不足、局部电力热力供应偏紧。该案例提示煤电转型应稳妥把握节奏，统筹兜底保供、民生采暖与绿色转型，后续需跟踪替代热源落实进度和极端寒潮下的应急保供预案。",
+   "topics": [
+    "电力供需",
+    "煤炭",
+    "政策"
+   ],
+   "projectStage": null,
+   "region": "山东",
+   "hotspot": "winter-supply-2026",
+   "confidence": "medium",
+   "reviewNote": "仅据媒体报道，供暖延迟具体原因、涉及机组容量与替代热源方案未载明；地区按阳谷属地标注，需复核",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "阳谷供暖延迟背后：小煤电关停与民生保障如何平衡",
+     "publisher": "凤凰网",
+     "date": "2026-12-13 09:07",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nejctaEs4ZXRiTWdKWlRORWxwYTEwcUdINjJ2dV9NQkZoeW5jb1ZYYmZRRVYydzhXYnpCbVV1azYzRVhOTHZDaGN2YzM3VUVxNEE?oc=5",
+     "feed": "官方发布"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "都柏林数据中心用电占比达五成，局部电网承压引关注",
+   "summary": "算力中心集中投放对局部电网承载能力和电价水平的压力进一步显现。12月13日报道，都柏林数据中心用电量已占全市电力消费的50%，爱尔兰居民电价较欧洲中位数高28%，当地出现游行抗议，联合国有关机构将当地电网压力称为警示案例；同期OpenAI公布单次问答用电与用水数据，并称能耗随请求复杂度差异较大。算力中心用电增长快、单体规模大、负荷率高，对城市电网负荷特性、电价形成机制和电源配置提出更高要求，国内算力布局需同步评估电源保障、电网接纳与需求侧响应能力。",
+   "topics": [
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "数据中心统计口径（占城市电力消费比重）、电价对比时间与OpenAI单次能耗测算边界未载明；联合国有关表述需核对原始出处",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Data centers consume 50% of Dublin's power as Ireland hits Europe's highest household electricity rates — thousands march to protest being 'held to ransom' as rates are 28% higher than European median, UN calls grid strain 'a cautionary example'",
+     "publisher": "Tom's Hardware",
+     "date": "2026-12-12 22:35",
+     "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxNSVNVX1B0NjhTR1JMLVhVMkgydjVWcmZVMXkyZHJhUFpVNWhTRzNKVEVkMUZ4MFQ4d0pBQ213MndXZjJVTUptRjNrNkEwejBUcE9wa2pTRndKbDV5RU5hNHAteDU1cXlOV2VRSHpsVVRuRWFCZWR4ODlkUmdndU9YZWkwZkFHclFfb1d6V1pILWRtc0M5V01VTURfMFhkSDUySWNyQVBSU1RZbXF2YnM0RkhNdnQ2bVVDQXRUTzl4YW56MlNTZnpkSFJJQUdoQWxHSzNEUktqUVhXNWFMZko5UXp0MkZDMEJjaUUtVF93cUliSGFjeWhEakNjLTVLTDJFTUUtZHJzVlYtTE4xYVNkdEFCa05ZTXFidDRsV2hVUXdmcGFVVm93MVJyMEtiRGFSVHRoVUlXalZSNnBDUGxvMWtNNHQ1LWR0NEpOcVViVzVfXzM3NkNSNnRkdUpfTVlIaFZpNm1ZdDJIa2dhcmpKUkwxdi1BUDJCazM1eHN1OGhKZ3NhWl8wcG1QZE1FMU55SHc0dnhZVmg0VExHSzUzR1l0eXNEOFZ6dkhXdk5LRE5iQVVJ?oc=5",
+     "feed": "International Grid & Power"
+    },
+    {
+     "title": "How much water and electricity does ChatGPT really consume? OpenAI reveals new figures",
+     "publisher": "Gulf News",
+     "date": "2026-12-13 16:38",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU1NKVG9pQ1BpMmpidkVVZFNWVFhPRVViX0dzOE1GY1NPSC1GczdiaG5ScDYxU3V1MVJQOFFaRkJZZmttbkxQZzRDQ0tZNTVSNW5pNnNrbHdzQ2JsLVVvVzgwcnBsTW11dHRoYlptenJ4ZUNrdmxJWmVQS1hXVGs2aWN3Q3dOYzBjeGo4U2d5R2tXMzN2U1ZUVWFmSTVkOTE1SU1zZ0lic2RXQnh0NFR2WjVCUmNJUlozUy1HMXRVU0g0Z9IB0gFBVV95cUxQLXNfR3M3cWtiTFNDOUgzMXZ3bGREMG1YUy1rWlpmRUhfRDhWZVNzZ3dNMzgzV2ktYktOZzdwcFdYeTJPZC1DaGU0VFpJVVZhdVU1ZnZYenRBcERyNXM3WWFUSkttcDVYTk1xNXJqd3k4NnpOTzFEanliWklvcXExeEF4aXBLcjhnT1V4T3ZyX1JJaUxYUmNQcFVLOWoxYmdsSEZCbXJMMkxxc0tyTUNRc2dMLXBHWi15cjVjVFZQSmtZZFRFamZmc1gtS3RpUXpkdWc?oc=5",
+     "feed": "Frontier AI Power & Water"
+    },
+    {
+     "title": "How much energy and water does a ChatGPT answer use? OpenAI says it depends heavily on the request",
+     "publisher": "ABC News - Breaking News, Latest News and Videos",
+     "date": "2026-12-13 09:41",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb0d6M1gyeGFLYnB5X0hhUEduWjBOSVNlV2ozRXNUeEJTSzhCMEJqaDRDOFdfTzJXcFhPSzd5UGZEM1Q3cUVNVHY2X2tPRVZQcWhBQnRFT2w2NU5RWXVjUDNlYkZzNG9VLXhPUFY2TUI4cTFROHVFNFl3bDd5SDV4Y3JKMUNXM1pMUVJsWFpabkl3VmVnMUVDVFdLRWdQMEVqOUpNM0I3blVUNWZJ0gGyAUFVX3lxTE9mZ1pkWDBaV05MSUg0N0JqbFlrVzN2YkVNT3hZNVdLRGY2ZnNNRUpUMElwZk5vTi1BNnl5SzhsZzJNaU5QTjc4NUZPSGt5V0owTzFCaWtXdzBkNjIta2tJeGlwMWV1TWVJSmdLdFVid0VpZzhrOExTcnBmT2tRMlpOZ04zRzdvaG1WQm1kZkV4NDBZMFVmR0t3cFY0VDVQQ1ZvZ0wxLVJzZHQ4Z2lfT2JLNXc?oc=5",
+     "feed": "International Grid & Power"
+    },
+    {
+     "title": "OpenAI’s new water and power numbers are missing the big picture",
+     "publisher": "The Verge",
+     "date": "2026-12-13 01:24",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTmFGMWxtengzMUpnN1Q3Q0xMc3dOZEpPRmRudXRiSk5PblloNjFKUk03VU95RmJsazRLTkNhT2N4bEwtb0JGWktfaEd1QVdiSy1KdFdoMU1QaUtIWTlQWENMaTFDeW1Xdnk2S0Z2VU0xRXBzQVJ6NHVmMUdBTGFUUVdtSXFkTU5wNnZHdg?oc=5",
+     "feed": "International Grid & Power"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  },
+  {
+   "title": "海外数据中心主动压降算力负荷参与电网调节",
+   "summary": "算力中心参与电网灵活调节的实践探索增多，需求侧可调节资源范围进一步拓展。12月13日报道，Aurora数据中心通过主动放缓人工智能计算任务、压降用电负荷，配合电网维持稳定运行。算力负荷具备一定可中断、可调节潜力，通过需求侧响应、错峰运行和备用容量安排，可成为高比例新能源电力系统灵活调节资源的组成部分；但算力业务连续性要求较高，可调节容量与响应速度需在并网协议和市场规则中明确。该做法对国内算电协同和数据中心参与需求侧响应具有参考价值。",
+   "topics": [
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "low",
+   "reviewNote": "仅见标题，数据中心所在地、可调节容量、响应时长与补偿机制未载明，宜作趋势性参考，不作量化引用",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Aurora Data Center Slows AI to Keep the Power Grid Stable",
+     "publisher": "IEEE Spectrum",
+     "date": "2026-12-13 10:28",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Pc3VpQVB3eWREY0dyaFp0YXBQT1VzYUtOQjJLVTNsMGk1MFViZjlkMlZqVDgzYk1mTTBtYUoxYmhZM2tVT2JoTHFYczRUR3RVbXZkcGY2VXZvd241SEZSSnhfcXFLU3VPYWdVUw?oc=5",
+     "feed": "International Grid & Power"
+    }
+   ],
+   "quarantineReason": "secondary_repost_portal"
+  }
+ ],
+ "skipped": "未收录一般社会新闻、体育赛事、列车开行与股价行情类信息；韩国1.3吉瓦液化天然气热电联产项目招标、得州数据中心客户落实率偏低、算力项目环境与健康争议等条目，与国内电力供需平衡关联较弱或事实信息密度不足，暂未单列；霍尔木兹海峡通行费方案、战略耐心评论与“石油过剩”类报道观点性强于事实，未予采用。",
+ "dataNotes": [
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-04为1070元/吨，比上期（2026-11-27）上升0.5%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  }
+ ],
+ "feedWarnings": [
+  "Oxford Energy Institute: HTTP Error 403: Forbidden"
+ ],
+ "candidates": [
+  {
+   "title": "3 violating tankers burned in Hormuz after hitting naval mine",
+   "publisher": "Mehr News Agency",
+   "date": "2026-12-13 17:03",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSDRCZktaVDNCS3M0cUdSZ3htcXh1RUctdm5odlVVa254Mk1BUllEYUtLcURBYUFiMVpqb0J6WUR1dFBhOGZKV01IbEZGcFdYengtZ0VGT0xTa19KSUhmUTJIRkZzd2gxUVVsNUFvRVR6WG5mVUIwaFBHWHhuWkFqVmwwM0w5NmkzTWRFSk5QRVFHZWZIdUNIN2FZNzQ3UQ?oc=5",
+   "feed": "International",
+   "snippet": "Mehr News Agency",
+   "enrichError": "link not resolved (429)",
+   "id": "c1"
+  },
+  {
+   "title": "IRGC: Three Oil Tankers Explode in Strait of Hormuz Despite US Escort",
+   "publisher": "WANA News Agency",
+   "date": "2026-12-13 17:02",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWWVRS3dEcEtVVml3X19vaFNvbkVUUzFmQkJSTDBNYXFmMEFQQS1hNHRsVkZ2QURZdGFJR3c4YVI0QzF6cUN2LWFPb0RmZnpuMUlnVll5bFFhbERYU1l1a214MXVFRlpGZXdQb3BGNXV2YmlLVFdtME5CNzJicUp4RzQ0UDZLcFp5ZVkxUDlMWFM3dw?oc=5",
+   "feed": "International",
+   "snippet": "WANA News Agency",
+   "enrichError": "link not resolved (429)",
+   "id": "c2"
+  },
+  {
+   "title": "Iran says 3 oil tankers caught fire after hitting naval mines in Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-13 16:49",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUEgxc2ZZXzlqQ1BreHRTeC1pWmk4OGhpX2pLM1JTUVUwSFVFbUVhRE5XTzBwT2E5bE54aXgyNnk2Y1FCZjhBaF9IZWVFa0h4VXFJUFRQdWsyelZKNE9qMFVLeklfNGxnZnZxVlpLMG4zV1RTWjRMQmpNNU8wdDkxVFJsR3djb1hpWmp5RF9icnozSTNpRTVhTlFIcFYyWHRNeG1yN0FHYU5HbTdqdm8wb0ZuYV9lZmRUbkh3V2hsa0ctcHhQ?oc=5",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "enrichError": "link not resolved (429)",
+   "id": "c3"
+  },
+  {
+   "title": "Iran says three tankers hit naval mines in Strait of Hormuz",
+   "publisher": "The Jerusalem Post",
+   "date": "2026-12-13 16:42",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE92dUxKc205czZhSUVaQl84blZPdVFzOV9vc1A1Z29yNVlaUWVZXzkwWE14MUQ3aTZINS0wX0czdDd6NF9SWXQycGJvNm1LOElTblNEYWltcDNCRnBF?oc=5",
+   "feed": "International",
+   "snippet": "The Jerusalem Post",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c4"
+  },
+  {
+   "title": "How much water and electricity does ChatGPT really consume? OpenAI reveals new figures",
+   "publisher": "Gulf News",
+   "date": "2026-12-13 16:38",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU1NKVG9pQ1BpMmpidkVVZFNWVFhPRVViX0dzOE1GY1NPSC1GczdiaG5ScDYxU3V1MVJQOFFaRkJZZmttbkxQZzRDQ0tZNTVSNW5pNnNrbHdzQ2JsLVVvVzgwcnBsTW11dHRoYlptenJ4ZUNrdmxJWmVQS1hXVGs2aWN3Q3dOYzBjeGo4U2d5R2tXMzN2U1ZUVWFmSTVkOTE1SU1zZ0lic2RXQnh0NFR2WjVCUmNJUlozUy1HMXRVU0g0Z9IB0gFBVV95cUxQLXNfR3M3cWtiTFNDOUgzMXZ3bGREMG1YUy1rWlpmRUhfRDhWZVNzZ3dNMzgzV2ktYktOZzdwcFdYeTJPZC1DaGU0VFpJVVZhdVU1ZnZYenRBcERyNXM3WWFUSkttcDVYTk1xNXJqd3k4NnpOTzFEanliWklvcXExeEF4aXBLcjhnT1V4T3ZyX1JJaUxYUmNQcFVLOWoxYmdsSEZCbXJMMkxxc0tyTUNRc2dMLXBHWi15cjVjVFZQSmtZZFRFamZmc1gtS3RpUXpkdWc?oc=5",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Gulf News",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c5"
+  },
+  {
+   "title": "中广核浙江三澳核电项目2号机组首次并网发电",
+   "publisher": "手机新浪网",
+   "date": "2026-12-13 16:31",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XN1VWZGFvWVo0NF82aXhfcnRhMEI5cVA4REFKVklQN2pzR0VMMGhoQzB1ZEkxa0U0WDdBSS1kZXdDTmtsclVEZjAyaw?oc=5",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "手机新浪网",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c6"
+  },
+  {
+   "title": "Iran expands attacks beyond Hormuz; Gulf oil lifeline under threat: Report",
+   "publisher": "The Times of India",
+   "date": "2026-12-13 16:10",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQejRUcHhLUjlvQWZQM1I1eTNTeS1paXpsclZma0I1bzdTRHJ4bXRLSm1GRjdCaGoyUEw0bXdKVnpMSy11V0lDa0N2aFZlR0FMUUFzYk5uSnZzWFJmWU8xSFFRTW54aHVoWTZ3OWs3YVBhMXhHRHFoN1FoNFlIdWtDbW9hR1EtcnNyNkw5U0ZrQnM3MUVSemtzRVozVHBTZTJRemxvNVJQam05clFYT19CYm5JVkdKdlJlNjVsbFNsNXJWZm8wR0pReGhfWDRGcWtOc1BiV25PamFJLTdLbnpjREdicVhwQ3PSAewBQVVfeXFMTngxdnpEWlpBSjJxanZZMjZRR1ROVFd2bkJPanhRcW94akczaUJWRUt3eWhlZ0xHT0JVZHQ5Sk1pS3VVVzcxTVF1V1p2VllTSm9aZEREbFdsRkV5bGV5MWpfeXpzanNRaTI2SmRsQm1lc0tsVjRuN0p1eS1pVDg5WFNFN2dJVkV2YWd4U3FmQkRnNjhzRVhGX3VDV1NTbzMzNmV5YlJXR3BZdTJfUEExNVBLRTVwN0hnWFg3UTVvcHhDRGtBNnVRMkZUZl9Rck1kTHd2NlVzM3BBSHJTd0FaYVNjNFRCTFhRYVJ4elM?oc=5",
+   "feed": "International",
+   "snippet": "The Times of India",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c7"
+  },
+  {
+   "title": "政府拟针对剩余1.3GW规模LNG热电联产项目启动招标",
+   "publisher": "재경일보",
+   "date": "2026-12-13 16:05",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE92blQ0SFZock9mcUExTjVyTkxoY0ZZN3ZKc2JTVUFLLU5GVTk2b3JGc3I3RjJmOUZpeW9UXzdWeGZiSHl6dE84SnQ3YkJVcThqUVJSMFpHbVJvVGJwOThKWEhB?oc=5",
+   "feed": "电力供需",
+   "snippet": "재경일보",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c8"
+  },
+  {
+   "title": "The Oil Glut After the Strait of Hormuz Crisis",
+   "publisher": "Vocal",
+   "date": "2026-12-13 15:22",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBDcnFaaFFjT0tRem5DVnVGN2I4YnJlWFk3OTdHSnNpVVBKT2tRY0RBZ0ZWM0FaRi1IZ0Z5ZzI1U2NYVEloaDBoZWhJcU0xX09TZVNpZ0tRWFpDSVcwQUxqMllvSk9VZGJ0WnpEVXZpX1RfbEdMSloxdV9LNkZKQQ?oc=5",
+   "feed": "International",
+   "snippet": "Vocal",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c9"
+  },
+  {
+   "title": "Hormuz and the Limits of Strategic Patience",
+   "publisher": "WANA News Agency",
+   "date": "2026-12-13 15:05",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB0MlNyS1k2YUpsTkRQX1MtZWp0TG9RaTNUNzdhMFNheEpkMHVnakE3TGxsSmtPNktyUVkxbHhJUnFOLU9YTXFIXzBQcTdRWlEyU0ZUcGpVTFAwdWQ1eDN0cHNKbVVHbUx1blkyN1BmbkM?oc=5",
+   "feed": "International",
+   "snippet": "WANA News Agency",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c10"
+  },
+  {
+   "title": "如果霍尔木兹海峡收通行费，油价将暴涨…伊朗年收入可达1000亿美元",
+   "publisher": "朝鮮日報中文版",
+   "date": "2026-12-13 14:21",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZEZyaFdxSm9NZkp4XzY3YjVDUDZRcm9ydm40a042M0RUV3NZb0JyU1hzVkZSRG5FYWIzenFINlA1bFhEQTR0SEx3LVpyOURWaUxLNHBGNExnZjUzVW52T1ZRbG10eW9pNnNmdklaR0RPV3FXd0pnX29xOEV3QlBoWDctcGJfZGZVa0lGd1JzdVM?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "朝鮮日報中文版",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c11"
+  },
+  {
+   "title": "Energy News Monitor | Volume XXIII, Issue 20",
+   "publisher": "orfonline.org",
+   "date": "2026-12-13 14:16",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZHBLak9tX1FDMmRPRVc0NFNFZ1I0SDljZWZsd3ZkRTJnVmtSZkxTa19HNHczbXNjZnVvUzZIbDlhbV9BRTlMekxKNUFWS3kxU2tCcS11SXlBSzBHdmZEWjBXa3p1VGl3b1JObzJDMXIzY19kbmM3WUZLbXZXUFFwUXJR?oc=5",
+   "feed": "International Grid & Power Projects",
+   "snippet": "orfonline.org",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c12"
+  },
+  {
+   "title": "Tanker Hit in Hormuz Had 19 Indian Sailors Aboard, Ministry Says",
+   "publisher": "Bloomberg.com",
+   "date": "2026-12-13 13:46",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQVFkMVliTkZVTlN2NEsyZ213WEo3N19fMWJGWUJjNEpJcVZzZ0RNbTZXMTM5RU5Wb3hTaHd6LVVQRy1FVEtMcXFwMDFMS3JxNm1DVWFsY2hQd1V1VTU5ZVhPOTJGcktFenNqZDZ5bzRCaEJrLXZUWTBjck5kNGZpYU5GNklYLVd4cUowSWtBMHh6Rkt6cEFJX1A3eVhOUjJDVjJ6aW5sUm9MTnhMMXd4REFmNGw?oc=5",
+   "feed": "International",
+   "snippet": "Bloomberg.com",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c13"
+  },
+  {
+   "title": "Hormuz Supertanker Explosion: Q&A on Iran’s Mine Claim – The Pakistan Daily",
+   "publisher": "Howl.Link",
+   "date": "2026-12-13 13:39",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAydlZEOGRocFY0SjdiX01nWUVBYkFxa2FXOWtfSEdQSlMwcFpGRzRLd1M0SmhOSFZQR1dB?oc=5",
+   "feed": "International",
+   "snippet": "Howl.Link",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c14"
+  },
+  {
+   "title": "Texas Data Centers: 67% of Projects Have No Customers",
+   "publisher": "KarloBag.eu",
+   "date": "2026-12-13 12:11",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMmt1Si1uR25EZmZaODlLd29DVGRNdVRvYkhNemRUdW5KRTB0ZW9sNXBoN2Y0NW4wMmNvZWQ3aXY3elJqdFl3TlQyZV81U3ZpNEtVbjB2THl6U284Um5oMk0tWWc2R2M3czZsaEs1MU9GOU9aVDJ6UkJMSnpfMnhaOUdTeERRdmVZNVZKWG4tdjg2RFBTSTBIeHdpalhFUDBwQTVIQjBQUnZ0c3c1NlY2UUt5WlBrckk4VU56Sw?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "KarloBag.eu",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c15"
+  },
+  {
+   "title": "\"Violating\" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC",
+   "publisher": "巴士的報",
+   "date": "2026-12-13 11:14",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1dJR3FRRnZzZEJLUEZnRHFScjJJbDNvQkhjd1VsWnVVeUVFTGs4anF6Zy1XcUo5M1B2RXk5U3c1STlCTHNXaHhxN3N3azkyQnRSVl8tR1V5Y2NfTlU4T0w2bVMzTXZCU3o4SkYzUGI2RlJvRXB5UVlXODF5WEZNQ1Y3TXp4MXN5dGZkeDc0ZXVvVW9jTHRQczlxRmU0WVdpc09wZ1ZiVjh2RzdtNXZRYVBDVlJFQkJ5VjZrTV85N1dZSGlkSDMtR09n?oc=5",
+   "feed": "International",
+   "snippet": "巴士的報",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c16"
+  },
+  {
+   "title": "川内首座换流站核心系统实现“进口换国产”",
+   "publisher": "央广网",
+   "date": "2026-12-13 11:14",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5GaVFOWDVDWnlpMFpkd3RYazRxMUlIblA1Zk5WOThOQkZVMlk4dmZnWVpacW43U3dJYjBjZ0tlbW16RkdvM3J2bW9Ma1Z2ZkNocjVBd3ktc2JvQS01enpadGxpam82NnZWQkJpX3dPdw?oc=5",
+   "feed": "特高压与输变电工程",
+   "snippet": "央广网",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c17"
+  },
+  {
+   "title": "Johannesburg groups oppose data center they say could use as much power as 400,000 people",
+   "publisher": "The Cool Down",
+   "date": "2026-12-13 10:53",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSXdEUTdNVDZpNkdfMmJkTHlYaXREM3JsLVEyMG1ndE41ZmVTRG9TdDQtZ2E1OFVyQk1lcHRjZG1jOXg5dW1EV19PaHc4bkh1WWlsb3lveG94d0pINUYybk5SZzVBRi11QnA5QzNhSDVtclo0R1Z4b3VKYkUzanYxNURnNWhBa2U2SUNnWVdiM3Q?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "The Cool Down",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c18"
+  },
+  {
+   "title": "Aurora Data Center Slows AI to Keep the Power Grid Stable",
+   "publisher": "IEEE Spectrum",
+   "date": "2026-12-13 10:28",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Pc3VpQVB3eWREY0dyaFp0YXBQT1VzYUtOQjJLVTNsMGk1MFViZjlkMlZqVDgzYk1mTTBtYUoxYmhZM2tVT2JoTHFYczRUR3RVbXZkcGY2VXZvd241SEZSSnhfcXFLU3VPYWdVUw?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "IEEE Spectrum",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c19"
+  },
+  {
+   "title": "锂电产业链周记 | 国家能源局征求新型储能管理意见 国轩高科子公司拟增资最高62.81亿元",
+   "publisher": "新浪网",
+   "date": "2026-12-13 10:27",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcllNd1V6ZlFGM21EQ0dBS0NDVDVFallYbFRKLWVFa3NEQUltNFRkd1JnN0NmTlc1NUJmYk9RVG10TFVYbXRtM3B4TU1lRWJqVVJzUzNWZFA2cHNES0hNT1ZWaGFDWE5ETk1MUnVDQldYY2ZKMVZNWmtlcVVGUlkwYjZrbw?oc=5",
+   "feed": "官方发布",
+   "snippet": "新浪网",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c20"
+  },
+  {
+   "title": "总投资5.8亿元！广东江门一独立储能项目开工",
+   "publisher": "https://www.itdcw.com/",
+   "date": "2026-12-13 10:19",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yY0ZYZ010VExyY05NUDVNODBoMllONWdudHg1V1J4akQ1RHFVaFNpQ0JmUWFLRnNvUWI0ZVg3b200Ykc5dUdtd2lQN3YyRE9vMDVNVVNFTHJPTWFUYzcw?oc=5",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "https://www.itdcw.com/",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c21"
+  },
+  {
+   "title": "How much energy and water does a ChatGPT answer use? OpenAI says it depends heavily on the request",
+   "publisher": "ABC News - Breaking News, Latest News and Videos",
+   "date": "2026-12-13 09:41",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb0d6M1gyeGFLYnB5X0hhUEduWjBOSVNlV2ozRXNUeEJTSzhCMEJqaDRDOFdfTzJXcFhPSzd5UGZEM1Q3cUVNVHY2X2tPRVZQcWhBQnRFT2w2NU5RWXVjUDNlYkZzNG9VLXhPUFY2TUI4cTFROHVFNFl3bDd5SDV4Y3JKMUNXM1pMUVJsWFpabkl3VmVnMUVDVFdLRWdQMEVqOUpNM0I3blVUNWZJ0gGyAUFVX3lxTE9mZ1pkWDBaV05MSUg0N0JqbFlrVzN2YkVNT3hZNVdLRGY2ZnNNRUpUMElwZk5vTi1BNnl5SzhsZzJNaU5QTjc4NUZPSGt5V0owTzFCaWtXdzBkNjIta2tJeGlwMWV1TWVJSmdLdFVid0VpZzhrOExTcnBmT2tRMlpOZ04zRzdvaG1WQm1kZkV4NDBZMFVmR0t3cFY0VDVQQ1ZvZ0wxLVJzZHQ4Z2lfT2JLNXc?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "ABC News - Breaking News, Latest News and Videos",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c22"
+  },
+  {
+   "title": "原油跌5% 炼厂利润却要看汽油与柴油价差",
+   "publisher": "同花顺财经",
+   "date": "2026-12-13 09:24",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EcWFLTGlGU3hocWhkSmhaVEJNUWhsbDNsWkZaOWtJc2luNmhjLTFKS1l2NVVkUnR6T3BEUXlteG4zZTktcUlkV2lfT1QxWmVFcGlVWWI5RXJ0T2JPN05jbQ?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "同花顺财经",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c23"
+  },
+  {
+   "title": "2027年煤炭行业年度策略：底部支撑强化，煤价高位运行_行业研究_研报",
+   "publisher": "证券之星",
+   "date": "2026-12-13 09:13",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBoNUVuX2ZFa1lSb3RCY2ttTm5YRTVEYkdNT0RqYVNSaHB4UWNhUXE0RGtoVXVOZFBmVlFobzNBeFAyT2hrM3F1SE1VMTlJLUZHZ1JnR2hxUU5jY1JUMHMxdG5R?oc=5",
+   "feed": "燃料价格",
+   "snippet": "证券之星",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c24"
+  },
+  {
+   "title": "中东冲突，最新消息",
+   "publisher": "21财经",
+   "date": "2026-12-13 09:11",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPV0Nqc0ExTWw4SU0yeTAteUkwWkYxZW94NEtnbDVRSjdQellNLXZERXN2YXNGc3VhT3p5ZlRxQ1JQak84WGR1Ql9JV1VWb21IcllFRWNIQjFLM3pSUEdSX0JvZmRtYnhzQkVXSk9DTHU1TG9qT0d2NFQwYTBRR08yYWRaS1M0ZHVVanZEQg?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "21财经",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c25"
+  },
+  {
+   "title": "阳谷供暖延迟背后：小煤电关停与民生保障如何平衡",
+   "publisher": "凤凰网",
+   "date": "2026-12-13 09:07",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nejctaEs4ZXRiTWdKWlRORWxwYTEwcUdINjJ2dV9NQkZoeW5jb1ZYYmZRRVYydzhXYnpCbVV1azYzRVhOTHZDaGN2YzM3VUVxNEE?oc=5",
+   "feed": "官方发布",
+   "snippet": "凤凰网",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c26"
+  },
+  {
+   "title": "Supertanker with 2m-barrel oil explodes in Hormuz",
+   "publisher": "Dawn",
+   "date": "2026-12-13 07:40",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE0taEJYQjljdXZSZ0lmLUxOZU0xSm41ZEtaQ2todFh6dnRSSkUwblR0OW5namVtdGoxTGh4Mjd5ODBRMDR2SmpITg?oc=5",
+   "feed": "International",
+   "snippet": "Dawn",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c27"
+  },
+  {
+   "title": "油价单日跌5% 霍尔木兹运量仍不足战前一半",
+   "publisher": "同花顺财经",
+   "date": "2026-12-13 07:19",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LdWJIWjM2LVI2Y0R3b2FPTHEtWE9QUkg2NWZLRmh4ZWE5MnVDRTZ1TmRKelJkMTdTMGtrNlpwTFd4UDh1VzFWZVVfUFhCd2tDRTJpVTV6XzNvLTM3bUs1Wg?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "同花顺财经",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c28"
+  },
+  {
+   "title": "秦皇岛5500大卡煤价周涨2元 港口去库118万吨为何带不动",
+   "publisher": "同花顺财经",
+   "date": "2026-12-13 06:19",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aOTJ0Q1M0UlF2eVgzTVdpMXA4Z3VQSm0ycVNFMXB3RDA5SG1jSHlOLWlGY1U2MUpKWVB1U3pRZmpEc0xEbTFpZmpJUThCUjhTanJkMHRuajYwOTFjdG9XXw?oc=5",
+   "feed": "燃料价格",
+   "snippet": "同花顺财经",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c29"
+  },
+  {
+   "title": "良好开局看成效|“追风逐日”绘就绿色图景",
+   "publisher": "中国经济网",
+   "date": "2026-12-13 05:58",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1WGRtaWhLem4wMmN5a0s2UHpCYmhqYUFvUnA0S1Jpang5U3FURkhfdWNaa29yeDhMbk5BYi1KTW51WU1lejBDRkZ5dG1pbmVueDc2bXZSaWlwMnJNbXQtQ3p3elE5bzN6bHhVdmZIWQ?oc=5",
+   "feed": "官方发布",
+   "snippet": "中国经济网",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c30"
+  },
+  {
+   "title": "贝森特财长：美国对伊朗的封锁切断了其对最大客户中国的石油出口",
+   "publisher": "美国之音",
+   "date": "2026-12-13 05:40",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZVFfQ3BZUGhIcXZOTkFXaWZtVHczXzVYTG1TLWtHZGtud2JuRVhFWC1TRE1PVVlYLThneFEzWFF5Rm40cHVyY1hneHdJU3JkZHlUSHpjbXozU1JLdHUxbFZvckUxd0tSaVFQeEJ0TXIxUnZ3M3lPWUJZT2VjV0JaeGNTdXRrUE9QOFBFT2N1OW9zRjdMOFc0b2JhRkhqT2NQU2ZzbVhMOWxqbk9ZUEo1QUV0M3VWWnVxWElrU1dnek1wMms10gHHAUFVX3lxTE1VbWFLZ0NZbjJnZzA2TWFzNzlEcTFEXzJxQzJUR0JtV1ZBM3I5cHNZQmpfZ0luUE1TUU8tbGRCY3dOdjF0ejdWb0VBelQ4cm4xejFCVUNXczZEQ0hVSnZTNmo5dUdmM3BTWXJ1RDdjQkhZc2NaQ256RjFKU1JnSXFYbkVRUWk2dzU0MWdpVGtERzgybTRqWml5SUVER1hQa1oxYy12UUtFZGhROHROTXJPTDRXckVZSnNlck5DaXlPWkVpVFFZRmM?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "美国之音",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c31"
+  },
+  {
+   "title": "The Electrical Grid That Couldn’t Stay Current",
+   "publisher": "The New York Times",
+   "date": "2026-12-13 05:22",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdFdkR08tTG1zeWVwSk90dU1aQlduZWZaNi1mdTNUNlh2bnVUOENSekZKNHZ2ZDFqSFJCY2ViOGdlZUkxMGo0d2lwUWtjVTlVbl94WjZVaUtqSzA3cHRuQk5YWlBoNFBJeXpPNmVxbmJJQnpJNjU1bVhfSGgtQnhwQ19zN1JmVmhrcGdmS2F6WUo4eTRaT1dKZVp3?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "The New York Times",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c32"
+  },
+  {
+   "title": "OpenAI Quantifies the Impact of ChatGPT, Without Local Assessment",
+   "publisher": "Brief IA",
+   "date": "2026-12-13 04:09",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSG4xR0JpWklTU3k1bzZjSjhRX1NpQTJIWEotOHRxelg4SDRpLXJUQWNudmhsd1RQNGlabWdQc2czYllReHJhZW5TSDNMNXBLbzZ4OElxelU3djBUVlRPUHRnbzdHWnF0NG1OY2lEUXhSMHhUWFBFUjd4ektBRy03cnZPMmxxSmdZcHY2c3V3?oc=5",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Brief IA",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c33"
+  },
+  {
+   "title": "OpenAI Reports Per-Query Energy Use While Community Impacts Remain Unmeasured",
+   "publisher": "TOKENPOST",
+   "date": "2026-12-13 01:45",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tVkV4ZktpRWxSbUYtd2E2Yk9qSnJxZXRTdEZMMjN4VktSV2hWT2JRNUJiazBSSFY5M2tIUzBPQ0ttVzBlNmVncXZSYnY4T0Q4d3hZWVNJblVwOGs?oc=5",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "TOKENPOST",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c34"
+  },
+  {
+   "title": "OpenAI’s new water and power numbers are missing the big picture",
+   "publisher": "The Verge",
+   "date": "2026-12-13 01:24",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTmFGMWxtengzMUpnN1Q3Q0xMc3dOZEpPRmRudXRiSk5PblloNjFKUk03VU95RmJsazRLTkNhT2N4bEwtb0JGWktfaEd1QVdiSy1KdFdoMU1QaUtIWTlQWENMaTFDeW1Xdnk2S0Z2VU0xRXBzQVJ6NHVmMUdBTGFUUVdtSXFkTU5wNnZHdg?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "The Verge",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c35"
+  },
+  {
+   "title": "Katy-based TerraFlow Energy teams with technology giants to address AI's growing power demands",
+   "publisher": "Covering Katy News",
+   "date": "2026-12-13 01:09",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWmo2YlZhZDNSYzNKNnhFQ0dRV2ZwcXktb0ZJcVl4U3dtQkptak16QUVYNVVWVXM3MGdfTWR4ZXRlRF9BR3VkOE5pdGZ3ZHQwc2FiaXhic2hmRXpYeUdJRDBGbFVzbXlUNnRMWU5aa0dRZWFCOE5kUVZxMGlyWTVzZ01SUHk2VnIxY0NoZlJXQ0IzdGR6U1p0dGNYcw?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Covering Katy News",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c36"
+  },
+  {
+   "title": "AI data centers may be responsible for hundreds of premature deaths",
+   "publisher": "New York Post",
+   "date": "2026-12-12 23:59",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbElGWFZUZGV3OV9JN2ZuTHRJQmZmWUNhOVA0U01jbHVDNWFRTEl3UGgyZHdiWGtkUmdZemZpVnliNEFJT19MZVhTcldJaWpXcXQySVRRNE02RVZNZTNwWXNPenhtUlU5RG5sWFlSMGtNel9VSlA2Q21Mekk5Ml9EY3lZTlJrbXh3MnptbS1yeU9rRGVvTDVkQVZiNmJ4QWN5QW9aaEk0NFM?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "New York Post",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c37"
+  },
+  {
+   "title": "霍尔木兹海峡一艘载有超200万桶原油的“违规”超级油轮起火",
+   "publisher": "每日经济新闻",
+   "date": "2026-12-12 23:46",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LOVhma1R1elhscFRMdlpONGc3TWFqU1lvVUh0VHAxNHk0R3R3eTEteVNSTG5zTF9XMmhOYUUtVVI3blNLQ1F4Q1ptZXhybkk3TkJWUktZdDQ4WVJ1dXFoanEyMGUtdw?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "每日经济新闻",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c38"
+  },
+  {
+   "title": "2027《新能源决策参考》！",
+   "publisher": "Sohu",
+   "date": "2026-12-12 23:39",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5aNE5vWVgwSlNoMVFsdllCbC1tNWViV0diVEk4eVJEMGROUzJ1NUlpRkNYX0piWFRGY0hKZWFLbWVMZDZncTRsTXBzWU1ZWjZ4SkJ4N0J3?oc=5",
+   "feed": "电力市场",
+   "snippet": "Sohu",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c39"
+  },
+  {
+   "title": "Global oil demand to stay ‘well below’ 2025 levels this year: IEA",
+   "publisher": "Kuwait Times",
+   "date": "2026-12-12 23:31",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUGJlcXdDTVdobVI2WWxneUtmUmgwVzNXTlVQUloxaHM3RGJyTTBlb2kwZUxaYTBCZFYteG5MWXdrdkdBLTVVaGpOYWFqa3BLMlBpOXl0TG1JOV9kX0NxNW5vanQ2MnFjSXFnUTl1cFZXTklVb0s3MzhHc01jNHhyeTJKN3h2UU84OXRPbktMcVdQYVd0NmJ3RHFOWkJDM3FrVGFVaEVVb0xfaTdvdmtZ0gGzAUFVX3lxTE56MlFIVnZ5aS1GczRsVFdsNXhyZ0o0eFZqYXFYNXVGQUlhT1o4MUlKczZWdFhQY2JrTDBMdEVqa2RpVGRoVmlEeFlid1YtRXdqdFlMZVJTV0p3dDFGUlRCNGJnRjlkSWRnZzlzd2tEeUduWm8xbjZ5aHZmc1dPYnpCeXIzNUhqYUZnaFZwREdicWZmbzRRZEo2Uk5rLTduQUUxNkk0VWZIamdoMjhxbldtRENZ?oc=5",
+   "feed": "International",
+   "snippet": "Kuwait Times",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c40"
+  },
+  {
+   "title": "Data centers consume 50% of Dublin's power as Ireland hits Europe's highest household electricity rates — thousands march to protest being 'held to ransom' as rates are 28% higher than European median, UN calls grid strain 'a cautionary example'",
+   "publisher": "Tom's Hardware",
+   "date": "2026-12-12 22:35",
+   "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxNSVNVX1B0NjhTR1JMLVhVMkgydjVWcmZVMXkyZHJhUFpVNWhTRzNKVEVkMUZ4MFQ4d0pBQ213MndXZjJVTUptRjNrNkEwejBUcE9wa2pTRndKbDV5RU5hNHAteDU1cXlOV2VRSHpsVVRuRWFCZWR4ODlkUmdndU9YZWkwZkFHclFfb1d6V1pILWRtc0M5V01VTURfMFhkSDUySWNyQVBSU1RZbXF2YnM0RkhNdnQ2bVVDQXRUTzl4YW56MlNTZnpkSFJJQUdoQWxHSzNEUktqUVhXNWFMZko5UXp0MkZDMEJjaUUtVF93cUliSGFjeWhEakNjLTVLTDJFTUUtZHJzVlYtTE4xYVNkdEFCa05ZTXFidDRsV2hVUXdmcGFVVm93MVJyMEtiRGFSVHRoVUlXalZSNnBDUGxvMWtNNHQ1LWR0NEpOcVViVzVfXzM3NkNSNnRkdUpfTVlIaFZpNm1ZdDJIa2dhcmpKUkwxdi1BUDJCazM1eHN1OGhKZ3NhWl8wcG1QZE1FMU55SHc0dnhZVmg0VExHSzUzR1l0eXNEOFZ6dkhXdk5LRE5iQVVJ?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Tom's Hardware",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c41"
+  },
+  {
+   "title": "Air pollution from data centers can travel far from where they’re built",
+   "publisher": "Earth.com",
+   "date": "2026-12-12 22:28",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSG4xa3Vudjd1V3FFYVdLZ2tLN3BCckFOWWRsZjdlYjB5X1pheWpjWVRJSkZHUk5NMzlXYXh5clBEY0ZrenFLY0NKVi1UWmRucmlBUU0ydmxiRk15eFEyWV9RMm9BQmZjYktCNGg1TFFDUzdic3ppZTh5SmkzQmsyRHdRU1hmMmRuVXA2NUNoM18xallGNUgzYk1zdHc2TExDMFBjUVFEZFU?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Earth.com",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c42"
+  },
+  {
+   "title": "霍尔木兹“20%通行费”成真…韩国每年最高负担17万亿韩元",
+   "publisher": "朝鮮日報中文版",
+   "date": "2026-12-12 22:15",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMFFxS2dVM0Z6S044a0Jwd0NEZi1JNlE4dXJISHJ6WjlGa0tMNVRDTGlBWjRrdEdjbnFYdXhobVR4ZGRTMW5qaGRZOUdlejJFMXdlQU8tYkljUWRkLXhVa3p1a2ZYakYzX2plUGpidWZISWNLcjlkaHFic29VQ2ZNeEo3WVBvSGM3bGZIN3Y2RVZFYV9mV2NpbC10OVoxZjk3?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "朝鮮日報中文版",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c43"
+  },
+  {
+   "title": "12月28日起，南铁首开南昌东至沈阳列车",
+   "publisher": "凤凰网江西",
+   "date": "2026-12-12 21:36",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1CbjhMNTFmZjRpaDlUMElrMlphZVQ0a1d4U3dZcXk0VXFGeE9hRVpiTENPMlliZmV5dlF3Tl9vS1Q2N2pGR08zcGNR?oc=5",
+   "feed": "燃料价格",
+   "snippet": "凤凰网江西",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c44"
+  },
+  {
+   "title": "国际米兰因比塞克的兰博基尼撞车事故对其进行处罚：他没有被召入对阵都灵的比赛名单。",
+   "publisher": "L'Unione Sarda",
+   "date": "2026-12-12 21:33",
+   "url": "https://news.google.com/rss/articles/CBMioARBVV95cUxNcHFidGdLMkJJN0JBN1RlWThsUHl0YWJtNHlIWHpfRDBwNHp4bm5jOHpIT2NkYUpMSGlRZTk0ZXg4dkJ1OXFhZmtFRDhtNVJJTm0zNzM1Z2VGRWlzcG1jNm5sN2wyd2EwbUQ5SFY0UmR3RTRVUGNKSzA1YzJhZnVjblBUSllXSTJHSGZMZ2hKT0NEOExkWGVlQ215Z1I1MzlycWE0OVlUMFdDTjZDN3doSW5xa1pNTHRkMXNiX3BVcWE0QWZ4d3EyWUFZWFVmejFXaDZIMlRDNk5mWFRUZDduTklpaWJuUkFPWGtXNVM2cFUweHB6OE1KWUhpSkZZOUE1cnp1bjFMa1NqSTJZQU9nYms1MGloeVoxckkwX3ZSVS01Yy11dTJsbTAxcDFEWW5Eeko2bGRIYklUZFp4UlZmUjFjcGhMbGlJbUJGWFdHMnFrdFE4YW95VTc4R3h6UEFCeU91dTRxMFVMN3hVV1FXR3dsb2w5TmFUcVBucVh5bGE5Rko0VDBUbXNyRE5PT1JKZTJtRS15MEhoVEd2ekxNTEtIT3BYM3BEUmFfaV9yX0RsdmVuWTNUbGV2MmFLeTE3TUp0X1RKZ0pxVkFfa3NVdm9NZ2J3cU11dk03cFdRMGRkR3JCdER5UHFfSmNBc2NUNDhYRmFaakk3eFBXRVFZczlnVEdBU1VXbDVKNVkwX1RlN0FrcklRZG8xenRwTF9f0gGgBEFVX3lxTE1wcWJ0Z0syQkk3QkE3VGVZOGxQeXRhYm00eUhYel9EMHA0enhubmM4ekhPY2RhSkxIaVFlOTRleDh2QnU5cWFma0VEOG01UklObTM3MzVnZUZFaXNwbWM2bmw3bDJ3YTBtRDlIVjRSZHdFNFVQY0pLMDVjMmFmdWNuUFRKWVdJMkdIZkxnaEpPQ0Q4TGRYZWVDbXlnUjUzOXJxYTQ5WVQwV0NONkM3d2hJbnFrWk1MdGQxc2JfcFVxYTRBZnh3cTJZQVlYVWZ6MVdoNkgyVEM2TmZYVFRkN25OSWlpYm5SQU9Ya1c1UzZwVTB4cHo4TUpZSGlKRlk5QTVyenVuMUxrU2pJMllBT2diazUwaWh5WjFySTBfdlJVLTVjLXV1MmxtMDFwMURZbkR6SjZsZEhiSVRkWnhSVmZSMWNwaExsaUltQkZYV0cycWt0UThhb3lVNzhHeHpQQUJ5T3V1NHEwVUw3eFVXUVdHd2xvbDlOYVRxUG5xWHlsYTlGSjRUMFRtc3JETk9PUkplMm1FLXkwSGhUR3Z6TE1MS0hPcFgzcERSYV9pX3JfRGx2ZW5ZM1RsZXYyYUt5MTdNSnRfVEpnSnFWQV9rc1V2b01nYndxTXV2TTdwV1EwZGRHckJ0RHlQcV9KY0FzY1Q0OFhGYVpqSTd4UFdFUVlzOWdUR0FTVVdsNUo1WTBfVGU3QWtySVFkbzF6dHBMX18?oc=5",
+   "feed": "燃料价格",
+   "snippet": "L'Unione Sarda",
+   "enrichError": "link not resolved (rate limited)",
+   "id": "c45"
+  }
+ ]
+}

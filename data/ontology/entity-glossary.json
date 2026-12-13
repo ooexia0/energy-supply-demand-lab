@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T14:04:08+08:00",
+  "updatedAt": "2026-12-13T17:21:41+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 169
+      "count": 175
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 620,
+  "totalEntities": 626,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2422,12 +2422,66 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-db5dd84a08d38b6c",
+        "policyId": "auto-db5dd84a08d38b6c",
+        "name": "关于陕北～湖北、雅中～江西特高压直流工程临时输电价格的通知(发改办价格〔2021〕958号)",
+        "docNumber": "发改办价格〔2021〕958号",
+        "date": "2021-12-09",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-274cd2c11bd3f481",
+        "policyId": "auto-274cd2c11bd3f481",
+        "name": "关于国家电网有限公司省间电力现货交易规则的复函(发改办体改〔2021〕837号)",
+        "docNumber": "发改办体改〔2021〕837号",
+        "date": "2021-11-16",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-349bf0a7fc0b4ea6",
+        "policyId": "auto-349bf0a7fc0b4ea6",
+        "name": "关于开展全国煤电机组改造升级的通知(发改运行〔2021〕1519号)",
+        "docNumber": "发改运行〔2021〕1519号",
+        "date": "2021-11-03",
+        "category": "supply",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-2181143a575a665a",
+        "policyId": "auto-2181143a575a665a",
+        "name": "关于组织开展电网企业代理购电工作有关事项的通知(发改办价格〔2021〕809号)",
+        "docNumber": "发改办价格〔2021〕809号",
+        "date": "2021-10-26",
+        "category": "planning",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-auto-b054344ea4ce3156",
         "policyId": "auto-b054344ea4ce3156",
         "name": "关于印发《跨省跨区专项工程输电价格定价办法》的通知(发改价格规〔2021〕1455号)",
         "docNumber": "发改价格规〔2021〕1455号",
         "date": "2021-10-15",
         "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-bda6a89fdde0c687",
+        "policyId": "auto-bda6a89fdde0c687",
+        "name": "关于进一步深化燃煤发电上网电价市场化改革的通知(发改价格〔2021〕1439号)",
+        "docNumber": "发改价格〔2021〕1439号",
+        "date": "2021-10-12",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-7ebd5f465a4f8f57",
+        "policyId": "auto-7ebd5f465a4f8f57",
+        "name": "关于做好发电供热企业直保煤炭中长期合同全覆盖铁路运力保障有关工作的通知(发改办运行〔2021〕750号)",
+        "docNumber": "发改办运行〔2021〕750号",
+        "date": "2021-09-29",
+        "category": "supply",
         "subType": "official_document"
       },
       {
@@ -2557,12 +2611,6 @@
         "subType": "predecessor_cited_document"
       },
       {
-        "id": "POL-REF-发改办价格-2021-809号",
-        "name": "前序引用政策文件（发改办价格〔2021〕809号）",
-        "docNumber": "发改办价格〔2021〕809号",
-        "subType": "predecessor_cited_document"
-      },
-      {
         "id": "POL-REF-发改投资-2017-1897号",
         "name": "前序引用政策文件（发改投资〔2017〕1897号）",
         "docNumber": "发改投资〔2017〕1897号",
@@ -2584,6 +2632,12 @@
         "id": "POL-REF-发改能源-2017-132号",
         "name": "前序引用政策文件（发改能源〔2017〕132号）",
         "docNumber": "发改能源〔2017〕132号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改能源-2019-431号",
+        "name": "前序引用政策文件（发改能源〔2019〕431号）",
+        "docNumber": "发改能源〔2019〕431号",
         "subType": "predecessor_cited_document"
       },
       {
