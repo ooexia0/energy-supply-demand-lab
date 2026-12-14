@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T13:52:47+08:00",
+  "updatedAt": "2026-12-14T18:01:15+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 175
+      "count": 181
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 626,
+  "totalEntities": 632,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2485,6 +2485,33 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-f205280d31afc38c",
+        "policyId": "auto-f205280d31afc38c",
+        "name": "关于完善电解铝行业阶梯电价政策的通知(发改价格〔2021〕1239号)",
+        "docNumber": "发改价格〔2021〕1239号",
+        "date": "2021-08-27",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-9df1863170bae3a0",
+        "policyId": "auto-9df1863170bae3a0",
+        "name": "关于鼓励可再生能源发电企业自建或购买调峰能力增加并网规模的通知(发改运行〔2021〕1138号)",
+        "docNumber": "发改运行〔2021〕1138号",
+        "date": "2021-08-10",
+        "category": "transition",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-1a8274174c4060a1",
+        "policyId": "auto-1a8274174c4060a1",
+        "name": "关于进一步完善分时电价机制的通知(发改价格〔2021〕1093号)",
+        "docNumber": "发改价格〔2021〕1093号",
+        "date": "2021-07-29",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-auto-bd6301cde8b97aaa",
         "policyId": "auto-bd6301cde8b97aaa",
         "name": "关于加快推动新型储能发展的指导意见(发改能源规〔2021〕1051号)",
@@ -2494,12 +2521,39 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-afb9687c60767e72",
+        "policyId": "auto-afb9687c60767e72",
+        "name": "关于2021年新能源上网电价政策有关事项的通知(发改价格〔2021〕833号)",
+        "docNumber": "发改价格〔2021〕833号",
+        "date": "2021-06-11",
+        "category": "market",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-3cc855dfa37f7c37",
+        "policyId": "auto-3cc855dfa37f7c37",
+        "name": "关于印发《完善政府猪肉储备调节机制 做好猪肉市场保供稳价工作预案》的通知(发改价格〔2021〕770号)",
+        "docNumber": "发改价格〔2021〕770号",
+        "date": "2021-06-09",
+        "category": "supply",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-auto-119c7d14377f5fb5",
         "policyId": "auto-119c7d14377f5fb5",
         "name": "关于印发《天然气管道运输价格管理办法(暂行)》和《天然气管道运输定价成本监审办法(暂行)》的通知(发改价格规〔2021〕818号)",
         "docNumber": "发改价格规〔2021〕818号",
         "date": "2021-06-09",
         "category": "supply",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-d548b852dfd931b7",
+        "policyId": "auto-d548b852dfd931b7",
+        "name": "关于2021年可再生能源电力消纳责任权重及有关事项的通知(发改能源〔2021〕704号)",
+        "docNumber": "发改能源〔2021〕704号",
+        "date": "2021-05-25",
+        "category": "transition",
         "subType": "official_document"
       },
       {
