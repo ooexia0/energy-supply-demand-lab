@@ -9,7 +9,7 @@
     "views"
   ],
   "quarantinedSecondaryRepostsThisRun": {
-    "digest": 14,
+    "digest": 5,
     "views": 8
   },
   "historicalSecondaryRepostInventory": {
@@ -17,11 +17,17 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 66,
+    "digest7d": 71,
     "views7d": 129,
     "policies7d": 100
   },
   "sampledDigest": [
+    {
+      "date": "2026-12-13",
+      "title": "德阳换流站直流控保系统实现国产化替代",
+      "publisher": "央广网",
+      "url": "https://sc.cnr.cn/scpd/xwsd/20261213/t20261213_527902280.shtml"
+    },
     {
       "date": "2026-12-08",
       "title": "霍尔木兹海峡再发油轮触雷起火，海峡维持关闭",
@@ -41,16 +47,10 @@
       "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/"
     },
     {
-      "date": "2026-12-09",
-      "title": "广东电力交易中心发布2027零售签约风险提示：511家售电与11.94万用户入市严禁桌下协议",
-      "publisher": "中国能源新闻网（广东电力交易中心）",
-      "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261209_1932207.html"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "广东印发“十五五”能源规划，2030年装机达3.65亿千瓦",
-      "publisher": "中国煤炭资源网",
-      "url": "https://www.sxcoal.com/news/detail/2131293305176260609"
+      "date": "2026-12-13",
+      "title": "霍尔木兹海峡油轮触雷说法美伊对立",
+      "publisher": "Anadolu Ajansı",
+      "url": "https://f.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz/4157283"
     }
   ],
   "sampledViews": [

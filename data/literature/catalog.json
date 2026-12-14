@@ -1,10 +1,95 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T10:27:11+08:00",
+  "updatedAt": "2026-12-14T13:52:32+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 63,
-  "oaCount": 38,
+  "paperCount": 66,
+  "oaCount": 41,
   "papers": [
+    {
+      "id": "arxiv-2612.18882v1",
+      "title": "Beyond Better Algorithms: A European Perspective on AI Deployment for Distributed Energy Systems",
+      "authors": [
+        "Fabio Pavirani",
+        "Jonas Van Gompel",
+        "Gargya Gokhale",
+        "Seyed Soroush Karimi Madahi"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.18882v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.18882v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Despite extensive research and strong experimental results, AI has not reached widespread deployment in power-system operations. Its appropriate role cannot be determined uniformly across the grid: the autonomy assigned to AI should reflect the consequences of its possible failures, with stronger safeguards and human oversight in safety-critical applications. However, even where substantial autonomy could already be justified, deployment remains limited. We argue that this is no longer primarily an algorithmic prob…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.18443v1",
+      "title": "Supply-side delivery risk changes the value of electric vehicle demand flexibility and vehicle-to-grid technology in Europe",
+      "authors": [
+        "Katherine Shaw",
+        "Andy Hackett",
+        "Ian Goddard",
+        "Amber Woodward"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.18443v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.18443v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Europe's power system decarbonisation plans depend on supply-side infrastructure and technologies whose delivery may fall short. We use a sector-coupled European model to consider how this affects the role of demand flexibility, assessing smart charging of electric vehicles (EVs) and vehicle-to-grid (V2G) under a central pathway and scenarios constraining transmission expansion, hydrogen-fuelled generation and carbon removal technology. Smart charging reduces system costs by up to 3.7% by 2050 in the central pathwa…",
+      "candidateHint": "Smart charging reduces system costs by up to 3.7% by 2050 in the central pathway, with savings rising with participation and shifting from avoided gas-generation operating costs towards avoided investment in storage, network and firm capacity.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.18329v1",
+      "title": "A Hybrid Vienna Rectifier With Switched Inductor-Capacitor Voltage Balancing Circuit for More Electric Aircraft",
+      "authors": [
+        "Kranthi Panuganti",
+        "Sharvari Chanekar",
+        "Sheron Figarado"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.18329v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.18329v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "More electric aircraft electrical power systems require compact and high-power-density power converters to interface variable-frequency ac generators with regulated high-voltage dc (270 V) buses. The Vienna rectifier is an attractive candidate for this application owing to its high efficiency, low device voltage stress, and absence of shoot-through; however, maintaining the voltage balance of its split dc-link capacitors can require additional sensing, control, or passive components. This paper proposes a hybrid Vi…",
+      "candidateHint": "Furthermore, compared with the capacitor-only balancing solution, the proposed SLCC reduces the weight of the passive components by 80.3%",
+      "citedBy": 0
+    },
     {
       "id": "cr-10.1016/j.gloei.2026.08.005",
       "title": "A modified Energy Valley Optimizer: A robust metaheuristic for global and composite optimization with application to economic load dispatch",
