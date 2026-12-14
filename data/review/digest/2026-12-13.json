@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "date": "2026-12-13",
- "status": "pending",
+ "status": "published",
  "generatedAt": "2026-12-13T17:16:37+08:00",
  "model": "deepseek-flash",
  "reasoningEffort": "max",
@@ -151,116 +151,48 @@
    }
   ]
  },
- "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "process": "大模型初选起草，核对原文后发布",
  "reviewChecklist": [
   "逐条打开来源，核对数字、日期、机构名称与原文一致",
   "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
   "按 docs/writing-style.md 核对专报提炼性与术语准确性",
   "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
  ],
- "overviewBrief": "12月13日，能源电力供需呈现国际通道风险与国内保供建设并行的态势。霍尔木兹海峡油轮触雷起火，国际油价单日下跌5%，海峡运量仍不足战前一半，进口油气成本不确定性犹存；秦皇岛5500大卡动力煤价格周环比上涨2元/吨，电煤市场总体平稳。三澳核电2号机组并网发电，川内首座换流站核心系统实现国产化，江门独立储能项目开工，新型储能管理规则公开征求意见。",
+ "overviewBrief": "12月13日，霍尔木兹海峡油轮触雷说法出现美伊公开对立，伊朗革命卫队称当日有5艘油轮在“未经许可航线”触雷，美军中央司令部称国际航道从未发生触雷，航道合法性与保险成本不确定性上升。国内方面，长三角首个“华龙一号”项目三澳核电2号机组首次并网，年发电量超90亿千瓦时；±500千伏德阳换流站完成直流控保系统国产化改造，川陕跨区互济保障增强。海外算力负荷与电网关系持续受关注，爱尔兰数据中心占全国用电23%、推高居民电价，英伟达96兆瓦Aurora数据中心拟以算力降速参与调峰。",
  "items": [
   {
-   "title": "霍尔木兹海峡三艘油轮触雷起火，国际油价单日下跌5%",
-   "summary": "国际原油海运通道安全风险再度升温，海峡通航效率恢复偏慢与油价阶段性回落并存，进口油气成本不确定性上升。12月13日，多家媒体报道三艘油轮在霍尔木兹海峡触雷起火，其中一艘超大型油轮载油超过200万桶，伊朗方面称相关船只“违规”，并有袭击范围向海峡以外扩展的报道；同日国际油价单日下跌5%，海峡运量仍不足战前的一半，国际能源署判断今年全球石油需求仍明显低于2025年水平。通航效率与油价波动相互叠加，进口原油到岸成本及电力燃料成本仍存在不确定性，迎峰度冬期间需统筹电煤与油气资源保供。",
+   "title": "霍尔木兹海峡油轮触雷说法美伊对立",
+   "summary": "伊朗伊斯兰革命卫队海军称，自12日夜间起3艘油轮经海峡“未经许可航线”触雷起火，随后又称当日增至5艘，并称事发时美军战机护航；美军中央司令部13日称“5艘商船在国际航道触雷”说法不实，国际公认航道从未发生触雷。航道合法性争议公开化，通行与保险成本不确定性上升。",
    "topics": [
     "原油",
     "航运",
     "霍尔木兹海峡"
    ],
    "projectStage": null,
-   "region": "全球",
+   "region": "中东",
    "hotspot": "hormuz-2026",
-   "confidence": "high",
-   "reviewNote": "多源标题相互印证但正文缺失，船名、船籍、伤亡与损失金额未载明；油价跌幅的计算方法、海峡运量统计区间与国际能源署需求判断的原文表述需复核",
-   "lengthWarning": false,
+   "confidence": "medium",
+   "reviewNote": "两方说法均已核到原发报道（安纳多卢、塔斯、新华社）；油轮名称、船籍与人员伤亡未披露，未写入。",
    "sources": [
-    {
-     "title": "3 violating tankers burned in Hormuz after hitting naval mine",
-     "publisher": "Mehr News Agency",
-     "date": "2026-12-13 17:03",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSDRCZktaVDNCS3M0cUdSZ3htcXh1RUctdm5odlVVa254Mk1BUllEYUtLcURBYUFiMVpqb0J6WUR1dFBhOGZKV01IbEZGcFdYengtZ0VGT0xTa19KSUhmUTJIRkZzd2gxUVVsNUFvRVR6WG5mVUIwaFBHWHhuWkFqVmwwM0w5NmkzTWRFSk5QRVFHZWZIdUNIN2FZNzQ3UQ?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "IRGC: Three Oil Tankers Explode in Strait of Hormuz Despite US Escort",
-     "publisher": "WANA News Agency",
-     "date": "2026-12-13 17:02",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWWVRS3dEcEtVVml3X19vaFNvbkVUUzFmQkJSTDBNYXFmMEFQQS1hNHRsVkZ2QURZdGFJR3c4YVI0QzF6cUN2LWFPb0RmZnpuMUlnVll5bFFhbERYU1l1a214MXVFRlpGZXdQb3BGNXV2YmlLVFdtME5CNzJicUp4RzQ0UDZLcFp5ZVkxUDlMWFM3dw?oc=5",
-     "feed": "International"
-    },
     {
      "title": "Iran says 3 oil tankers caught fire after hitting naval mines in Strait of Hormuz",
      "publisher": "Anadolu Ajansı",
-     "date": "2026-12-13 16:49",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUEgxc2ZZXzlqQ1BreHRTeC1pWmk4OGhpX2pLM1JTUVUwSFVFbUVhRE5XTzBwT2E5bE54aXgyNnk2Y1FCZjhBaF9IZWVFa0h4VXFJUFRQdWsyelZKNE9qMFVLeklfNGxnZnZxVlpLMG4zV1RTWjRMQmpNNU8wdDkxVFJsR3djb1hpWmp5RF9icnozSTNpRTVhTlFIcFYyWHRNeG1yN0FHYU5HbTdqdm8wb0ZuYV9lZmRUbkh3V2hsa0ctcHhQ?oc=5",
-     "feed": "International"
+     "date": "2026-12-13",
+     "url": "https://f.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz/4157283"
     },
     {
-     "title": "Iran says three tankers hit naval mines in Strait of Hormuz",
-     "publisher": "The Jerusalem Post",
-     "date": "2026-12-13 16:42",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE92dUxKc205czZhSUVaQl84blZPdVFzOV9vc1A1Z29yNVlaUWVZXzkwWE14MUQ3aTZINS0wX0czdDd6NF9SWXQycGJvNm1LOElTblNEYWltcDNCRnBF?oc=5",
-     "feed": "International"
+     "title": "Five oil tankers strike mines in Strait of Hormuz during day — IRGC",
+     "publisher": "TASS",
+     "date": "2026-12-13",
+     "url": "https://tass.com/world/2234329"
     },
     {
-     "title": "Iran expands attacks beyond Hormuz; Gulf oil lifeline under threat: Report",
-     "publisher": "The Times of India",
-     "date": "2026-12-13 16:10",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQejRUcHhLUjlvQWZQM1I1eTNTeS1paXpsclZma0I1bzdTRHJ4bXRLSm1GRjdCaGoyUEw0bXdKVnpMSy11V0lDa0N2aFZlR0FMUUFzYk5uSnZzWFJmWU8xSFFRTW54aHVoWTZ3OWs3YVBhMXhHRHFoN1FoNFlIdWtDbW9hR1EtcnNyNkw5U0ZrQnM3MUVSemtzRVozVHBTZTJRemxvNVJQam05clFYT19CYm5JVkdKdlJlNjVsbFNsNXJWZm8wR0pReGhfWDRGcWtOc1BiV25PamFJLTdLbnpjREdicVhwQ3PSAewBQVVfeXFMTngxdnpEWlpBSjJxanZZMjZRR1ROVFd2bkJPanhRcW94akczaUJWRUt3eWhlZ0xHT0JVZHQ5Sk1pS3VVVzcxTVF1V1p2VllTSm9aZEREbFdsRkV5bGV5MWpfeXpzanNRaTI2SmRsQm1lc0tsVjRuN0p1eS1pVDg5WFNFN2dJVkV2YWd4U3FmQkRnNjhzRVhGX3VDV1NTbzMzNmV5YlJXR3BZdTJfUEExNVBLRTVwN0hnWFg3UTVvcHhDRGtBNnVRMkZUZl9Rck1kTHd2NlVzM3BBSHJTd0FaYVNjNFRCTFhRYVJ4elM?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "Hormuz Supertanker Explosion: Q&A on Iran’s Mine Claim – The Pakistan Daily",
-     "publisher": "Howl.Link",
-     "date": "2026-12-13 13:39",
-     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAydlZEOGRocFY0SjdiX01nWUVBYkFxa2FXOWtfSEdQSlMwcFpGRzRLd1M0SmhOSFZQR1dB?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "\"Violating\" supertanker explodes after hitting mines in Hormuz Strait: Iran's IRGC",
-     "publisher": "巴士的報",
-     "date": "2026-12-13 11:14",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQU1dJR3FRRnZzZEJLUEZnRHFScjJJbDNvQkhjd1VsWnVVeUVFTGs4anF6Zy1XcUo5M1B2RXk5U3c1STlCTHNXaHhxN3N3azkyQnRSVl8tR1V5Y2NfTlU4T0w2bVMzTXZCU3o4SkYzUGI2RlJvRXB5UVlXODF5WEZNQ1Y3TXp4MXN5dGZkeDc0ZXVvVW9jTHRQczlxRmU0WVdpc09wZ1ZiVjh2RzdtNXZRYVBDVlJFQkJ5VjZrTV85N1dZSGlkSDMtR09n?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "Supertanker with 2m-barrel oil explodes in Hormuz",
-     "publisher": "Dawn",
-     "date": "2026-12-13 07:40",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE0taEJYQjljdXZSZ0lmLUxOZU0xSm41ZEtaQ2todFh6dnRSSkUwblR0OW5namVtdGoxTGh4Mjd5ODBRMDR2SmpITg?oc=5",
-     "feed": "International"
-    },
-    {
-     "title": "霍尔木兹海峡一艘载有超200万桶原油的“违规”超级油轮起火",
-     "publisher": "每日经济新闻",
-     "date": "2026-12-12 23:46",
-     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LOVhma1R1elhscFRMdlpONGc3TWFqU1lvVUh0VHAxNHk0R3R3eTEteVNSTG5zTF9XMmhOYUUtVVI3blNLQ1F4Q1ptZXhybkk3TkJWUktZdDQ4WVJ1dXFoanEyMGUtdw?oc=5",
-     "feed": "中东局势与油气"
-    },
-    {
-     "title": "原油跌5% 炼厂利润却要看汽油与柴油价差",
-     "publisher": "同花顺财经",
-     "date": "2026-12-13 09:24",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EcWFLTGlGU3hocWhkSmhaVEJNUWhsbDNsWkZaOWtJc2luNmhjLTFKS1l2NVVkUnR6T3BEUXlteG4zZTktcUlkV2lfT1QxWmVFcGlVWWI5RXJ0T2JPN05jbQ?oc=5",
-     "feed": "中东局势与油气"
-    },
-    {
-     "title": "油价单日跌5% 霍尔木兹运量仍不足战前一半",
-     "publisher": "同花顺财经",
-     "date": "2026-12-13 07:19",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LdWJIWjM2LVI2Y0R3b2FPTHEtWE9QUkg2NWZLRmh4ZWE5MnVDRTZ1TmRKelJkMTdTMGtrNlpwTFd4UDh1VzFWZVVfUFhCd2tDRTJpVTV6XzNvLTM3bUs1Wg?oc=5",
-     "feed": "中东局势与油气"
-    },
-    {
-     "title": "Global oil demand to stay ‘well below’ 2025 levels this year: IEA",
-     "publisher": "Kuwait Times",
-     "date": "2026-12-12 23:31",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUGJlcXdDTVdobVI2WWxneUtmUmgwVzNXTlVQUloxaHM3RGJyTTBlb2kwZUxaYTBCZFYteG5MWXdrdkdBLTVVaGpOYWFqa3BLMlBpOXl0TG1JOV9kX0NxNW5vanQ2MnFjSXFnUTl1cFZXTklVb0s3MzhHc01jNHhyeTJKN3h2UU84OXRPbktMcVdQYVd0NmJ3RHFOWkJDM3FrVGFVaEVVb0xfaTdvdmtZ0gGzAUFVX3lxTE56MlFIVnZ5aS1GczRsVFdsNXhyZ0o0eFZqYXFYNXVGQUlhT1o4MUlKczZWdFhQY2JrTDBMdEVqa2RpVGRoVmlEeFlid1YtRXdqdFlMZVJTV0p3dDFGUlRCNGJnRjlkSWRnZzlzd2tEeUduWm8xbjZ5aHZmc1dPYnpCeXIzNUhqYUZnaFZwREdicWZmbzRRZEo2Uk5rLTduQUUxNkk0VWZIamdoMjhxbldtRENZ?oc=5",
-     "feed": "International"
+     "title": "美军称5艘商船在霍尔木兹海峡触雷的说法不实",
+     "publisher": "新华社（国际在线转载）",
+     "date": "2026-12-14",
+     "url": "https://news.cri.cn/20261214/e02b029a-1b59-459f-aaa3-0a0e0f444748.html"
     }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   ]
   },
   {
    "title": "秦皇岛5500大卡煤价周环比上涨2元，港口去库118万吨",
@@ -269,33 +201,14 @@
     "煤炭",
     "电力供需"
    ],
-   "projectStage": null,
-   "region": "全国",
    "hotspot": "winter-supply-2026",
-   "confidence": "medium",
-   "reviewNote": "煤价与港口库存数据仅见标题，统计口径、样本港口范围与库存周度对比期间未载明；2027年煤价判断引自研报标题，需核对原文观点与假设条件",
-   "lengthWarning": false,
-   "sources": [
-    {
-     "title": "秦皇岛5500大卡煤价周涨2元 港口去库118万吨为何带不动",
-     "publisher": "同花顺财经",
-     "date": "2026-12-13 06:19",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aOTJ0Q1M0UlF2eVgzTVdpMXA4Z3VQSm0ycVNFMXB3RDA5SG1jSHlOLWlGY1U2MUpKWVB1U3pRZmpEc0xEbTFpZmpJUThCUjhTanJkMHRuajYwOTFjdG9XXw?oc=5",
-     "feed": "燃料价格"
-    },
-    {
-     "title": "2027年煤炭行业年度策略：底部支撑强化，煤价高位运行_行业研究_研报",
-     "publisher": "证券之星",
-     "date": "2026-12-13 09:13",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBoNUVuX2ZFa1lSb3RCY2ttTm5YRTVEYkdNT0RqYVNSaHB4UWNhUXE0RGtoVXVOZFBmVlFobzNBeFAyT2hrM3F1SE1VMTlJLUZHZ1JnR2hxUU5jY1JUMHMxdG5R?oc=5",
-     "feed": "燃料价格"
-    }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   "drop": true,
+   "reviewNote": "草稿采用同花顺12月13日转载稿，其1014元/吨、去库118万吨实为12月4日当周数据；截至12月11日最新一周，秦皇岛5500大卡现货价已报1023—1027元/吨、周涨11—13元，北方港口库存转为增加67.4万吨（封航致装船受限的被动累库）。草稿“港口去库、下游补库谨慎”的定性方向与最新周度事实相反，且各家价格口径不一，暂不发布。",
+   "sources": []
   },
   {
-   "title": "中广核浙江三澳核电2号机组首次并网发电",
-   "summary": "沿海核电基地建设稳步推进，清洁基荷电源对区域电力电量平衡的支撑作用进一步增强。12月13日，中广核浙江三澳核电项目2号机组首次并网发电，进入并网调试阶段，为后续投入商业运行奠定基础。核电出力稳定、年发电量大，是浙江电网重要的基荷与清洁电量来源；机组并网后，区域清洁电源装机与稳定出力同步增加，有利于改善迎峰度冬负荷高位时段的电力电量平衡，并为电源结构低碳转型提供支撑。后续机组调试进度、商运时点及其对浙江中长期电力平衡的贡献仍需跟踪。",
+   "title": "三澳核电2号机组首次并网，年发电量超90亿千瓦时",
+   "summary": "12月13日12时38分，长三角首个“华龙一号”项目——中广核浙江三澳核电2号机组首次并网成功，进入带负荷试运行，预计2027年投产，年输出清洁电力超90亿千瓦时。该机组完成24项核心设备首次国产化，为中广核今年并网的第4台机组。基荷清洁电源增加，有利于长三角迎峰度冬与算力负荷增长下的电力平衡。",
    "topics": [
     "电力工程",
     "电力供需"
@@ -303,43 +216,43 @@
    "projectStage": "并网投产",
    "region": "浙江",
    "hotspot": "winter-supply-2026",
-   "confidence": "medium",
-   "reviewNote": "仅见标题，机组装机容量、设计年发电量与商运计划未载明，需以业主与项目审批部门正式发布信息核实",
-   "lengthWarning": false,
+   "confidence": "high",
+   "reviewNote": "装机容量原文未载明，未写入；90亿千瓦时、2027年投产、24项国产化均核自新华社与央视报道。",
    "sources": [
     {
      "title": "中广核浙江三澳核电项目2号机组首次并网发电",
-     "publisher": "手机新浪网",
-     "date": "2026-12-13 16:31",
-     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XN1VWZGFvWVo0NF82aXhfcnRhMEI5cVA4REFKVklQN2pzR0VMMGhoQzB1ZEkxa0U0WDdBSS1kZXdDTmtsclVEZjAyaw?oc=5",
-     "feed": "电源与储能工程建设投产"
+     "publisher": "新华网",
+     "date": "2026-12-13",
+     "url": "https://www.news.cn/fortune/20261213/1f8b68f7d4f241478088d6f4864f67f2/c.html"
     }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   ]
   },
   {
-   "title": "川内首座换流站核心系统实现“进口换国产”替代",
-   "summary": "跨省跨区直流输电通道关键设备自主可控水平提升，存量通道运维保障能力同步增强。12月13日报道，四川首座换流站核心系统完成“进口换国产”替代，实现关键设备国产化。换流站是直流输电通道的关键节点，核心系统直接关系通道送电能力与运行可靠性；国产化替代有利于降低备件采购与运维保障难度，缩短检修周期、提高通道可用率。后续需关注国产设备挂网运行考核情况，其经验对存量换流站改造和新建通道设备选型具有参考价值。",
+   "title": "德阳换流站直流控保系统实现国产化替代",
+   "summary": "12月12日8时，±500千伏德阳换流站完成直流控制保护系统“进口换国产”改造，历经60天施工、16天调试和168小时试运行，更换屏柜259面、板卡4000余块。该站为德宝直流核心节点、2009年投运，是四川电网首次实施直流控保改造。自主可控水平提升，有利于保障川陕跨区互济与迎峰度冬电力输送。",
    "topics": [
     "电力工程",
     "电力供需"
    ],
-   "projectStage": null,
+   "projectStage": "并网投产",
    "region": "四川",
-   "hotspot": null,
-   "confidence": "medium",
-   "reviewNote": "仅见标题，换流站名称、电压等级、国产化设备范围与挂网考核安排未载明，宜作为趋势性信息采用",
-   "lengthWarning": false,
+   "hotspot": "winter-supply-2026",
+   "confidence": "high",
+   "reviewNote": "改造完成时间为12月12日，草稿写作12月13日；工程量与168小时试运行核自央广网、人民网四川频道。",
    "sources": [
     {
      "title": "川内首座换流站核心系统实现“进口换国产”",
      "publisher": "央广网",
-     "date": "2026-12-13 11:14",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5GaVFOWDVDWnlpMFpkd3RYazRxMUlIblA1Zk5WOThOQkZVMlk4dmZnWVpacW43U3dJYjBjZ0tlbW16RkdvM3J2bW9Ma1Z2ZkNocjVBd3ktc2JvQS01enpadGxpam82NnZWQkJpX3dPdw?oc=5",
-     "feed": "特高压与输变电工程"
+     "date": "2026-12-13",
+     "url": "https://sc.cnr.cn/scpd/xwsd/20261213/t20261213_527902280.shtml"
+    },
+    {
+     "title": "进口换国产 川内首座换流站完成“换芯”",
+     "publisher": "人民网四川频道",
+     "date": "2026-12-12",
+     "url": "http://sc.people.com.cn/n2/2026/1212/c407319-41777379.html"
     }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   ]
   },
   {
    "title": "国家能源局就新型储能管理公开征求意见",
@@ -348,22 +261,10 @@
     "政策",
     "新能源"
    ],
-   "projectStage": null,
-   "region": "全国",
    "hotspot": "grid-storage-15fyp-2026",
-   "confidence": "medium",
-   "reviewNote": "仅见标题，征求意见稿具体条款、反馈截止时间与适用范围未载明；增资事项属产业链投资动态，需与储能管理规则区分表述",
-   "lengthWarning": false,
-   "sources": [
-    {
-     "title": "锂电产业链周记 | 国家能源局征求新型储能管理意见 国轩高科子公司拟增资最高62.81亿元",
-     "publisher": "新浪网",
-     "date": "2026-12-13 10:27",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOcllNd1V6ZlFGM21EQ0dBS0NDVDVFallYbFRKLWVFa3NEQUltNFRkd1JnN0NmTlc1NUJmYk9RVG10TFVYbXRtM3B4TU1lRWJqVVJzUzNWZFA2cHNES0hNT1ZWaGFDWE5ETk1MUnVDQldYY2ZKMVZNWmtlcVVGUlkwYjZrbw?oc=5",
-     "feed": "官方发布"
-    }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   "drop": true,
+   "reviewNote": "系12月11日已发布条目《国家能源局修订新型储能项目管理规范，突出并网调用与市场参与》的重复：草稿来源为新浪网锂电产业链周记，其“征求新型储能管理意见”即12月11日《新型储能项目管理规范（征求意见稿）》，草稿误记为12月13日新事项，并夹带国轩高科增资等产业链投资信息。",
+   "sources": []
   },
   {
    "title": "广东江门一独立储能项目开工，总投资5.8亿元",
@@ -373,22 +274,10 @@
     "新能源",
     "电力供需"
    ],
-   "projectStage": "开工建设",
-   "region": "广东",
    "hotspot": "grid-storage-15fyp-2026",
-   "confidence": "medium",
-   "reviewNote": "仅见标题，装机规模、技术路线、并网时间与投资构成未载明；作为地市单体项目，对全省供需格局影响宜作定性判断",
-   "lengthWarning": false,
-   "sources": [
-    {
-     "title": "总投资5.8亿元！广东江门一独立储能项目开工",
-     "publisher": "https://www.itdcw.com/",
-     "date": "2026-12-13 10:19",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yY0ZYZ010VExyY05NUDVNODBoMllONWdudHg1V1J4akQ1RHFVaFNpQ0JmUWFLRnNvUWI0ZVg3b200Ykc5dUdtd2lQN3YyRE9vMDVNVVNFTHJPTWFUYzcw?oc=5",
-     "feed": "电源与储能工程建设投产"
-    }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   "drop": true,
+   "reviewNote": "来源为行业网站单篇转载，publisher 为裸网址；装机规模、技术路线、并网时点均未披露，仅有5.8亿元投资额，无法支撑对区域调节能力的判断，信息密度不足。",
+   "sources": []
   },
   {
    "title": "阳谷供暖延迟，小煤电关停与民生保供衔接需统筹",
@@ -398,91 +287,58 @@
     "煤炭",
     "政策"
    ],
-   "projectStage": null,
-   "region": "山东",
    "hotspot": "winter-supply-2026",
-   "confidence": "medium",
-   "reviewNote": "仅据媒体报道，供暖延迟具体原因、涉及机组容量与替代热源方案未载明；地区按阳谷属地标注，需复核",
-   "lengthWarning": false,
-   "sources": [
-    {
-     "title": "阳谷供暖延迟背后：小煤电关停与民生保障如何平衡",
-     "publisher": "凤凰网",
-     "date": "2026-12-13 09:07",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nejctaEs4ZXRiTWdKWlRORWxwYTEwcUdINjJ2dV9NQkZoeW5jb1ZYYmZRRVYydzhXYnpCbVV1azYzRVhOTHZDaGN2YzM3VUVxNEE?oc=5",
-     "feed": "官方发布"
-    }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   "drop": true,
+   "reviewNote": "凤凰网评论稿，将供暖延迟与小煤电关停相联系属作者推断；供暖延迟的具体原因、涉及机组容量、替代热源方案均无官方通报，无法核实，不按事实类动态发布。",
+   "sources": []
   },
   {
-   "title": "都柏林数据中心用电占比达五成，局部电网承压引关注",
-   "summary": "算力中心集中投放对局部电网承载能力和电价水平的压力进一步显现。12月13日报道，都柏林数据中心用电量已占全市电力消费的50%，爱尔兰居民电价较欧洲中位数高28%，当地出现游行抗议，联合国有关机构将当地电网压力称为警示案例；同期OpenAI公布单次问答用电与用水数据，并称能耗随请求复杂度差异较大。算力中心用电增长快、单体规模大、负荷率高，对城市电网负荷特性、电价形成机制和电源配置提出更高要求，国内算力布局需同步评估电源保障、电网接纳与需求侧响应能力。",
+   "title": "爱尔兰数据中心占全国用电23%，电价居欧洲首位",
+   "summary": "爱尔兰107个在运数据中心用电约占全国23%、都柏林一半，上半年家庭电价每千瓦时0.3871欧元、高于欧洲中位数约28%，都柏林居民上街抗议。联合国报告将爱尔兰列为数据中心集中推高局部电网压力的警示案例，爱政府称能源危机外年影响不足2%。算力集中布局对电价与电网承载的传导值得国内评估。",
    "topics": [
     "电力供需",
     "国际"
    ],
    "projectStage": null,
-   "region": "全球",
+   "region": "爱尔兰",
    "hotspot": "aidc-power-2026",
    "confidence": "medium",
-   "reviewNote": "数据中心统计口径（占城市电力消费比重）、电价对比时间与OpenAI单次能耗测算边界未载明；联合国有关表述需核对原始出处",
-   "lengthWarning": false,
+   "reviewNote": "草稿把OpenAI单次问答能耗并入本条，二者无关已删除；全国占比按23%（《卫报》口径）、联合国报告21%为2023年计量数据，未混用；警示案例表述出自联合国报告，非12月新出。",
    "sources": [
     {
-     "title": "Data centers consume 50% of Dublin's power as Ireland hits Europe's highest household electricity rates — thousands march to protest being 'held to ransom' as rates are 28% higher than European median, UN calls grid strain 'a cautionary example'",
-     "publisher": "Tom's Hardware",
-     "date": "2026-12-12 22:35",
-     "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxNSVNVX1B0NjhTR1JMLVhVMkgydjVWcmZVMXkyZHJhUFpVNWhTRzNKVEVkMUZ4MFQ4d0pBQ213MndXZjJVTUptRjNrNkEwejBUcE9wa2pTRndKbDV5RU5hNHAteDU1cXlOV2VRSHpsVVRuRWFCZWR4ODlkUmdndU9YZWkwZkFHclFfb1d6V1pILWRtc0M5V01VTURfMFhkSDUySWNyQVBSU1RZbXF2YnM0RkhNdnQ2bVVDQXRUTzl4YW56MlNTZnpkSFJJQUdoQWxHSzNEUktqUVhXNWFMZko5UXp0MkZDMEJjaUUtVF93cUliSGFjeWhEakNjLTVLTDJFTUUtZHJzVlYtTE4xYVNkdEFCa05ZTXFidDRsV2hVUXdmcGFVVm93MVJyMEtiRGFSVHRoVUlXalZSNnBDUGxvMWtNNHQ1LWR0NEpOcVViVzVfXzM3NkNSNnRkdUpfTVlIaFZpNm1ZdDJIa2dhcmpKUkwxdi1BUDJCazM1eHN1OGhKZ3NhWl8wcG1QZE1FMU55SHc0dnhZVmg0VExHSzUzR1l0eXNEOFZ6dkhXdk5LRE5iQVVJ?oc=5",
-     "feed": "International Grid & Power"
+     "title": "Ireland's high household electricity prices put data center demand under scrutiny",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-11",
+     "url": "https://mobil.aa.com.tr/en/europe/irelands-high-household-electricity-prices-put-data-center-demand-under-scrutiny/4155533"
     },
     {
-     "title": "How much water and electricity does ChatGPT really consume? OpenAI reveals new figures",
-     "publisher": "Gulf News",
-     "date": "2026-12-13 16:38",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU1NKVG9pQ1BpMmpidkVVZFNWVFhPRVViX0dzOE1GY1NPSC1GczdiaG5ScDYxU3V1MVJQOFFaRkJZZmttbkxQZzRDQ0tZNTVSNW5pNnNrbHdzQ2JsLVVvVzgwcnBsTW11dHRoYlptenJ4ZUNrdmxJWmVQS1hXVGs2aWN3Q3dOYzBjeGo4U2d5R2tXMzN2U1ZUVWFmSTVkOTE1SU1zZ0lic2RXQnh0NFR2WjVCUmNJUlozUy1HMXRVU0g0Z9IB0gFBVV95cUxQLXNfR3M3cWtiTFNDOUgzMXZ3bGREMG1YUy1rWlpmRUhfRDhWZVNzZ3dNMzgzV2ktYktOZzdwcFdYeTJPZC1DaGU0VFpJVVZhdVU1ZnZYenRBcERyNXM3WWFUSkttcDVYTk1xNXJqd3k4NnpOTzFEanliWklvcXExeEF4aXBLcjhnT1V4T3ZyX1JJaUxYUmNQcFVLOWoxYmdsSEZCbXJMMkxxc0tyTUNRc2dMLXBHWi15cjVjVFZQSmtZZFRFamZmc1gtS3RpUXpkdWc?oc=5",
-     "feed": "Frontier AI Power & Water"
-    },
-    {
-     "title": "How much energy and water does a ChatGPT answer use? OpenAI says it depends heavily on the request",
-     "publisher": "ABC News - Breaking News, Latest News and Videos",
-     "date": "2026-12-13 09:41",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQb0d6M1gyeGFLYnB5X0hhUEduWjBOSVNlV2ozRXNUeEJTSzhCMEJqaDRDOFdfTzJXcFhPSzd5UGZEM1Q3cUVNVHY2X2tPRVZQcWhBQnRFT2w2NU5RWXVjUDNlYkZzNG9VLXhPUFY2TUI4cTFROHVFNFl3bDd5SDV4Y3JKMUNXM1pMUVJsWFpabkl3VmVnMUVDVFdLRWdQMEVqOUpNM0I3blVUNWZJ0gGyAUFVX3lxTE9mZ1pkWDBaV05MSUg0N0JqbFlrVzN2YkVNT3hZNVdLRGY2ZnNNRUpUMElwZk5vTi1BNnl5SzhsZzJNaU5QTjc4NUZPSGt5V0owTzFCaWtXdzBkNjIta2tJeGlwMWV1TWVJSmdLdFVid0VpZzhrOExTcnBmT2tRMlpOZ04zRzdvaG1WQm1kZkV4NDBZMFVmR0t3cFY0VDVQQ1ZvZ0wxLVJzZHQ4Z2lfT2JLNXc?oc=5",
-     "feed": "International Grid & Power"
-    },
-    {
-     "title": "OpenAI’s new water and power numbers are missing the big picture",
-     "publisher": "The Verge",
-     "date": "2026-12-13 01:24",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTmFGMWxtengzMUpnN1Q3Q0xMc3dOZEpPRmRudXRiSk5PblloNjFKUk03VU95RmJsazRLTkNhT2N4bEwtb0JGWktfaEd1QVdiSy1KdFdoMU1QaUtIWTlQWENMaTFDeW1Xdnk2S0Z2VU0xRXBzQVJ6NHVmMUdBTGFUUVdtSXFkTU5wNnZHdg?oc=5",
-     "feed": "International Grid & Power"
+     "title": "数据中心占都柏林用电一半 爱尔兰电价高出欧洲三成",
+     "publisher": "IT时代网",
+     "date": "2026-12-13",
+     "url": "https://www.itsdw.cn/news/60646.html"
     }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   ]
   },
   {
-   "title": "海外数据中心主动压降算力负荷参与电网调节",
-   "summary": "算力中心参与电网灵活调节的实践探索增多，需求侧可调节资源范围进一步拓展。12月13日报道，Aurora数据中心通过主动放缓人工智能计算任务、压降用电负荷，配合电网维持稳定运行。算力负荷具备一定可中断、可调节潜力，通过需求侧响应、错峰运行和备用容量安排，可成为高比例新能源电力系统灵活调节资源的组成部分；但算力业务连续性要求较高，可调节容量与响应速度需在并网协议和市场规则中明确。该做法对国内算电协同和数据中心参与需求侧响应具有参考价值。",
+   "title": "英伟达96兆瓦数据中心拟按电网信号削减20%用电",
+   "summary": "英伟达与Emerald AI在弗吉尼亚州建设的96兆瓦Aurora数据中心计划2027年初投运，收到电网信号时由Conductor软件暂停、放缓计算任务，设计目标削减约20%用电，早期测试拟2027年3月启动。该模式以算力负荷替代柴油备用参与调峰，20%尚为设计目标，无实测数据。",
    "topics": [
     "电力供需",
     "国际"
    ],
-   "projectStage": null,
-   "region": "全球",
+   "projectStage": "开工建设",
+   "region": "美国",
    "hotspot": "aidc-power-2026",
-   "confidence": "low",
-   "reviewNote": "仅见标题，数据中心所在地、可调节容量、响应时长与补偿机制未载明，宜作趋势性参考，不作量化引用",
-   "lengthWarning": false,
+   "confidence": "high",
+   "reviewNote": "草稿称该中心“通过主动放缓算力配合电网维持稳定运行”，与原文不符：设施在建、计划2027年初投运，20%为设计目标而非实测结果，已按IEEE Spectrum 12月9日报道及12月12日更新改写。",
    "sources": [
     {
      "title": "Aurora Data Center Slows AI to Keep the Power Grid Stable",
      "publisher": "IEEE Spectrum",
-     "date": "2026-12-13 10:28",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Pc3VpQVB3eWREY0dyaFp0YXBQT1VzYUtOQjJLVTNsMGk1MFViZjlkMlZqVDgzYk1mTTBtYUoxYmhZM2tVT2JoTHFYczRUR3RVbXZkcGY2VXZvd241SEZSSnhfcXFLU3VPYWdVUw?oc=5",
-     "feed": "International Grid & Power"
+     "date": "2026-12-09",
+     "url": "https://spectrum.ieee.org/aurora-energy-flexible-data-center"
     }
-   ],
-   "quarantineReason": "secondary_repost_portal"
+   ]
   }
  ],
  "skipped": "未收录一般社会新闻、体育赛事、列车开行与股价行情类信息；韩国1.3吉瓦液化天然气热电联产项目招标、得州数据中心客户落实率偏低、算力项目环境与健康争议等条目，与国内电力供需平衡关联较弱或事实信息密度不足，暂未单列；霍尔木兹海峡通行费方案、战略耐心评论与“石油过剩”类报道观点性强于事实，未予采用。",
@@ -948,5 +804,6 @@
    "enrichError": "link not resolved (rate limited)",
    "id": "c45"
   }
- ]
+ ],
+ "publishedAt": "2026-12-14T13:49:37+08:00"
 }
