@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "weekTag": "2026-W50",
-  "windowStart": "2026-12-06",
-  "windowEnd": "2026-12-13",
+  "weekTag": "2026-W51",
+  "windowStart": "2026-12-07",
+  "windowEnd": "2026-12-14",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,116 +17,116 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 68,
-    "views7d": 132,
+    "digest7d": 66,
+    "views7d": 129,
     "policies7d": 100
   },
   "sampledDigest": [
     {
-      "date": "2026-12-07",
-      "title": "伊朗受控通行制度下，非伊朗船舶通行继续增加",
-      "publisher": "Lloyd's List Intelligence",
-      "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
-    },
-    {
-      "date": "2026-12-07",
-      "title": "IEA称今年全球煤炭需求创新高，明年走势取决于LNG运输恢复",
-      "publisher": "财联社",
-      "url": "https://www.cls.cn/detail/2479851"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "霍尔木兹海峡油轮触雷多发，国际油价单日下跌逾4%",
+      "date": "2026-12-08",
+      "title": "霍尔木兹海峡再发油轮触雷起火，海峡维持关闭",
       "publisher": "Anadolu Ajansı",
-      "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/4155614"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "国家电网应对北方大范围雨雪降温，启动黄色预警保供",
-      "publisher": "国有资产监督管理委员会",
-      "url": "http://www.sasac.gov.cn/n2588025/n2588124/c36316396/content.html"
+      "url": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4151423"
     },
     {
       "date": "2026-12-08",
       "title": "西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时",
       "publisher": "凤凰网财经",
       "url": "https://news.ifeng.com/c/8ybC1hAzOMn"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性",
+      "publisher": "Oxford Institute for Energy Studies",
+      "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "广东电力交易中心发布2027零售签约风险提示：511家售电与11.94万用户入市严禁桌下协议",
+      "publisher": "中国能源新闻网（广东电力交易中心）",
+      "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261209_1932207.html"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "广东印发“十五五”能源规划，2030年装机达3.65亿千瓦",
+      "publisher": "中国煤炭资源网",
+      "url": "https://www.sxcoal.com/news/detail/2131293305176260609"
     }
   ],
   "sampledViews": [
     {
-      "id": "2026-12-09-018",
-      "speaker": "美国能源信息署（EIA）",
-      "judgement": "EIA预计2027年布伦特原油均价85美元/桶，全球液体燃料需求增长190万桶/日。",
-      "quote": "leading to a forecast Brent crude oil spot price average of $85 per barrel in 2027",
-      "publisher": "Oklahoma Energy Today",
-      "url": "https://okenergytoday.com/2026/12/eia-expects-global-crude-oil/"
-    },
-    {
-      "id": "2026-12-09-023",
-      "speaker": "Li Xing、Li Xuan",
-      "judgement": "《中国日报》撰稿人认为中国绿色技术产能反映的是全球需求尚未释放，而非结构性过剩。",
-      "quote": "They argue that production exceeding current demand does not necessarily indicate that manufacturing facilities will remain underused as international markets expand.",
-      "publisher": "cwibc.co.id",
-      "url": "https://cwibc.co.id/en/china-green-tech-trade-dispute"
-    },
-    {
-      "id": "2026-12-12-012",
-      "speaker": "广东省发展改革委、广东省能源局",
-      "judgement": "广东明确2030年非化石能源消费比重达35%左右，力争“十五五”末年度新增用电量基本由新增清洁能源电量覆盖，能源绿色低碳转型加快推进。",
-      "quote": "非化石能源消费比重达到35%左右，力争“十五五”末年度新增用电量基本由新增清洁能源电量覆盖，单位发电量碳排放下降10%以上。",
-      "publisher": "中国电力报",
-      "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261210_1932503.html"
-    },
-    {
-      "id": "2026-12-09-012",
-      "speaker": "中信建投",
-      "judgement": "中信建投认为长上下文与多步推理将带动国产算力需求增长，云厂商国产AI服务器采购和高速互联需求值得关注。",
-      "quote": "长上下文和多步推理有望带动国产算力需求增长，建议关注国内云厂商的国产AI服务器采购、集群部署及高速互联需求。",
-      "publisher": "大河财立方",
-      "url": "https://www.dahecube.com/live/906098.html"
-    },
-    {
-      "id": "2026-12-12-031",
-      "speaker": "《中国能源报》",
-      "judgement": "增量配电网与省级电网同等法律主体地位落实不到位，配电区域调整和资产处置机制不畅，存量试点可持续经营受到制约。",
-      "quote": "配电网被定义为与省级电网同等地位的法律主体，但是从实践来看，很多权利没有得到落实。",
+      "id": "view-zgnyb-2026q4-021",
+      "speaker": "彭苏萍",
+      "judgement": "预计2060年我国氢气年需求量将增至近1.3亿吨、占终端能源消费约20%，其中可再生能源制氢占比有望超过80%。",
+      "quote": "我国氢气年需求量将由2020年的3342万吨增至2060年的近1.3亿吨，在终端能源消费中占比约20%，其中可再生能源制氢占比有望超过80%。",
       "publisher": "中国能源报",
-      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/07/content_30195600.html"
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/07/content_30195594.html"
+    },
+    {
+      "id": "2026-12-09-022",
+      "speaker": "美国能源信息署（EIA）",
+      "judgement": "EIA预计2027年布伦特均价回落至85美元/桶，因全球库存重建且中东产量恢复。",
+      "quote": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026",
+      "publisher": "Oil & Gas Journal",
+      "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+    },
+    {
+      "id": "view-cpnn-2026-017",
+      "speaker": "郝英杰",
+      "judgement": "我国变压器产能约占全球六成，全球AI算力与电网升级驱动大容量高端及算力中心特种变压器海外订单井喷，排期已延伸至2027年以后。",
+      "quote": "尤其是面向算力中心的特种变压器订单排期紧张，不少订单已经排至2027年甚至更远，海外订单迎来井喷增长。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261207_1931465.html"
+    },
+    {
+      "id": "2026-12-12-082",
+      "speaker": "Muyu Xu（徐木雨）",
+      "judgement": "政策性补库完成后，炼厂自主采购对价格更趋敏感；若基准油价维持高位，卖方需扩大折价方能出清现货。",
+      "quote": "With discretionary buying likely to become increasingly price-sensitive, crude sellers may face mounting pressure to offer deeper discounts should benchmark prices remain elevated",
+      "publisher": "Rigzone",
+      "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true"
+    },
+    {
+      "id": "view-cpnn-2026-007",
+      "speaker": "邱燕超",
+      "judgement": "虚拟电厂聚合体量不等于有效调节能力，政策导向已从鼓励规模扩张转向分型核验能力与压实履约责任，推动行业常态化入市。",
+      "quote": "行业快速扩容之下，更要清醒认识，虚拟电厂的聚合体量不等于有效调节能力，项目数量不等于系统实际价值。《指引》将政策导向从鼓励规模扩张转向核验调节能力、压实主体责任，旨在引导虚拟电厂跳出规模竞赛，以可靠调节能力赢得市场空间。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261208_1932024.html"
     }
   ],
   "sampledPolicies": [
     {
-      "id": "auto-30f99d3608fb9c79",
-      "title": "关于第三监管周期区域电网输电价格及有关事项的通知(发改价格〔2023〕532号)",
-      "number": "发改价格〔2023〕532号",
-      "reviewedOn": "2026-12-10",
-      "impact": "测算跨区送受电成本时，将区域电网电量电价与线损、经省级输配电价传导的容量电价分开计入；对京津唐交易电量单列，不计华北电网电量电费。核对附件中送受端所在区域和省份的电价水平。",
-      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202305/t20230515_1355741.html"
+      "id": "auto-d72b77a0e796baeb",
+      "title": "关于进一步推动新型储能参与电力市场和调度运用的通知(发改办运行〔2022〕475号)",
+      "number": "发改办运行〔2022〕475号",
+      "reviewedOn": "2026-12-13",
+      "impact": "平衡测算中，独立储能充电电量计入低谷负荷、放电能力计入高峰调节；成本测算中，充电电量不计输配电价及政府性基金及附加；按峰谷价差适度拉大方向校核用户侧储能收益；跟踪电网侧容量电价机制落地对调峰成本的影响。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202206/t20220607_1326854.html"
     },
     {
-      "id": "auto-8577727f644a693c",
-      "title": "《煤炭行政处罚办法》 2023年第9号令",
-      "number": "国家发展改革委令第9号",
+      "id": "auto-c373ed2472cb7e59",
+      "title": "印发《关于加快建立统一规范的碳排放统计核算体系实施方案》的通知(发改环资〔2022〕622号)",
+      "number": "发改环资〔2022〕622号",
+      "reviewedOn": "2026-12-12",
+      "impact": "在电源碳排放测算与市场电价校核中，按国家温室气体排放因子数据库最新值更新火电碳排放因子及电网排放因子；设置“统一核算口径”情景，校核碳价对煤电变动成本、边际机组排序和现货出清电价的影响；将2023年初步建成、2025年进一步完善两个节点作为参数更新情景，跟踪重点产品碳核算标准对绿电消费环境价值认定的影响。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202208/t20220819_1333231.html"
+    },
+    {
+      "id": "auto-eda807363c272124",
+      "title": "国家能源局关于推动煤电与新能源融合发展的实施意见",
+      "number": "国能发电力〔2026〕69号",
       "reviewedOn": "2026-12-08",
-      "impact": "对供需测算的影响有限。办法只规定煤炭行政处罚的种类、管辖和程序，不涉及煤炭产能、产量或价格，现有供需测算参数无需调整。",
-      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202401/t20240116_1363292.html"
+      "impact": "测算新能源利用率时，把融合项目新能源弃电从考核口径中剔除并单列。按100公里半径核对近区新能源资源与煤电送出通道容量；融合煤电最小技术出力按深度调峰改造后取值，并校核晚峰可用出力。文件未给出融合规模目标，不宜据此设定装机参数。",
+      "url": "https://www.nea.gov.cn/20261021/fbd5cb3be4584be88f63046ffb0155fc/c.html"
     },
     {
-      "id": "auto-62c46521ab36650f",
-      "title": "关于促进退役风电、光伏设备循环利用的指导意见(发改环资〔2023〕1030号)",
-      "number": "发改环资〔2023〕1030号",
-      "reviewedOn": "2026-12-10",
-      "impact": "供需测算无需调整出力或价格参数。可在风电场改造升级情景中单列一项：改造期间机组停运时段和增容投产时间，核对改造项目清单与退役设备处置进度，评估对局部高峰出力的影响；文件未给改造规模，暂不量化。",
-      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202308/t20230817_1359879.html"
-    },
-    {
-      "id": "auto-a9d574a47a4b3c76",
-      "title": "关于建立全国统一电力市场评价制度的通知(发改办体改〔2025〕1032号)",
-      "number": "发改办体改〔2025〕1032号",
+      "id": "auto-e7b16cbd8557ac45",
+      "title": "关于跨电网经营区常态化电力交易机制方案的复函(发改体改〔2025〕915号)",
+      "number": "发改体改〔2025〕915号",
       "reviewedOn": "2026-12-08",
-      "impact": "评价指标体系尚未出台，现有测算参数暂不调整。评价报告发布后可核对两类数据：跨省跨区交易规模，用于校准省间余缺互济假设；容量电价和辅助服务对顶峰电源的激励效果，用于设定顶峰出力情景。",
-      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251217_1402475.html"
+      "impact": "跨经营区受入电力按大型直流送电、联网互济、灵活转供分别列项，并把中长期交易结果作为受端现货出清的固定边界。经闽粤联网的非闽粤交易，落地成本按输电价每小时2.56分/千瓦加上一年综合线损率折价测算。迎峰度夏可增设跨经营区互济情景。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/t20250711_1399134.html"
     }
   ]
 }

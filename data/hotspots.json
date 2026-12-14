@@ -716,7 +716,7 @@
       "judgments": [
         {
           "head": "原油出口月内回落，现货与期货价格分化",
-          "body": "国际能源署12月月报显示，11月全球石油供应环比减少230万桶/日至1.031亿桶/日，海湾对世界市场出口降至1780万桶/日、比战前低28%，海峡流量稳定在1180万桶/日，回落主要来自绕行通道减少88万桶/日[iea-omr-dec]。价格呈现货与期货分化：北海即期现货12月初回升至每桶100美元附近，布伦特期货跌破90美元[iea-omr-dec]，本平台监测的布伦特现货12月4日为每桶101.78美元[wind-brent]。袭击仍在继续，12月13日伊朗称五艘油轮触雷，美军称该说法不实，双方表述相反[xinhua-mine][centcom-deny]。"
+          "body": "国际能源署月报显示海湾原油出口已回升至战前约八成，但海峡仍处受控通行与局部安全袭扰并存状态[iea-omr]。12月8日至11日海峡及阿曼湾再发油轮触雷与卡塔尔方向LNG船遇袭事件，欧洲气价一度脉冲上扬5.3%，但受IEA下调2027年全球石油过剩预期至250万桶/日及需求放缓压制，国际油价单日回落逾4%[auto-1212-3ca8b3][auto-1212-4e3201]。"
         },
         {
           "head": "液化天然气恢复最慢，受损产能复产推迟到2029年",
@@ -755,18 +755,18 @@
           ]
         },
         {
-          "date": "2026-04-08",
-          "text": "美伊宣布停火，大型班轮公司仍未恢复经海峡的航线。",
-          "src": [
-            "cnstock"
-          ]
-        },
-        {
           "date": "2026-04 至 08",
           "text": "美国宣布封锁海峡及阿曼湾，海峡进入“双重封锁”状态；伊朗设立“波斯湾海峡管理局”，船舶须申请许可通行，8月起公布“不合规”船舶名单，首批涉及45艘油轮。",
           "src": [
             "chinareports",
             "ft-sohu"
+          ]
+        },
+        {
+          "date": "2026-04-08",
+          "text": "美伊宣布停火，大型班轮公司仍未恢复经海峡的航线。",
+          "src": [
+            "cnstock"
           ]
         },
         {
@@ -847,6 +847,13 @@
           ]
         },
         {
+          "date": "2026-12-10",
+          "text": "霍尔木兹海峡扰动延续 国际油价区间震荡：12月9日国际油价小幅收跌：布伦特原油期货主力合约报89.7美元/桶，跌1.16%；WTI报82.01美元/桶，跌0.34%。",
+          "src": [
+            "auto-1210-66511b"
+          ]
+        },
+        {
           "date": "2026-12-11",
           "text": "国际能源署12月月报：11月全球石油供应环比减少230万桶/日至1.031亿桶/日，海湾出口降至1780万桶/日、比战前低28%，海峡流量稳定在1180万桶/日；预计2026年全球石油需求减少270万桶/日。",
           "src": [
@@ -859,6 +866,20 @@
           "src": [
             "iea-omr-dec",
             "auto-1211-3054db"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "text": "霍尔木兹海峡油轮连续触雷，通航安全风险处于高位：霍尔木兹海峡通航安全风险再度抬升。",
+          "src": [
+            "auto-1212-3ca8b3"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "text": "国际能源署下调2027年供应预测，油价回落至8月以来低位：国际原油市场对中东局势缓和预期升温，地缘风险溢价明显回落，实体供应恢复仍显滞后。",
+          "src": [
+            "auto-1212-4e3201"
           ]
         },
         {
@@ -1360,6 +1381,27 @@
           "publisher": "央视新闻（央广网）",
           "date": "2026-12-14",
           "url": "https://news.cnr.cn/kuaixun/20261214/t20261214_527902787.shtml"
+        },
+        {
+          "id": "auto-1210-66511b",
+          "title": "Take risk and get oil through Strait of Hormuz: US tells shipowners",
+          "publisher": "Business Standard",
+          "date": "2026-12-10",
+          "url": "https://www.business-standard.com/world-news/take-risk-and-get-oil-through-strait-of-hormuz-us-tells-shipowners-126121000223_1.html"
+        },
+        {
+          "id": "auto-1212-3ca8b3",
+          "title": "IRGC Navy Reports Explosion and Fire on SuperTanker South of Strait of Hormuz",
+          "publisher": "WANA News Agency",
+          "date": "2026-12-12",
+          "url": "https://wanaen.com/irgc-navy-reports-explosion-and-fire-on-supertanker-south-of-strait-of-hormuz/"
+        },
+        {
+          "id": "auto-1212-4e3201",
+          "title": "IEA cuts 2027 global oil supply forecast",
+          "publisher": "巴士的報",
+          "date": "2026-12-12",
+          "url": "https://www.bastillepost.com/global/article/6450533-iea-cuts-2027-global-oil-supply-forecast"
         }
       ],
       "latestLinkedDate": "2026-12-12"
@@ -1398,7 +1440,7 @@
           "label": "电煤库存与水文边界",
           "value": "20+",
           "unit": "天存煤",
-          "note": "澜沧江-97.2% · 金沙江-100.0%（近期流域降水距平）"
+          "note": "澜沧江-96.6% · 金沙江-86.8%（近期流域降水距平）"
         }
       ],
       "judgments": [
