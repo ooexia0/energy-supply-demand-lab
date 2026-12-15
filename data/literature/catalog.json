@@ -1,10 +1,255 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T22:06:37+08:00",
+  "updatedAt": "2026-12-15T22:09:43+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 66,
-  "oaCount": 41,
+  "paperCount": 75,
+  "oaCount": 50,
   "papers": [
+    {
+      "id": "arxiv-2612.22909v1",
+      "title": "From Singularity Induced Bifurcations to Subsynchronous Oscillations in Power Systems With Large Data Center Loads",
+      "authors": [
+        "Vaithianathan \"Mani\" Venkatasubramanian"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-14",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.22909v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.22909v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Large data centers are asked to hold their power when the voltage changes. In a phasor model, such constant power loads can lead to a singularity induced bifurcation (SIB), at which an eigenvalue passes through infinity. This paper shows what such an SIB means for the electromagnetic transient (EMT) model. One equation in the admittance of the network at two mirror frequencies gives the SIB and the resonances of the network. At a load bus with capacitance, we prove analytically that the network alone, with a consta…",
+      "candidateHint": "1 to 10 Hz have errors of about 5 % or less, but the error of the critical mode near 20 Hz grows to about 70 % close to the SIB.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.22764v1",
+      "title": "Consumer Carbon Preferences in Electricity Markets: A Carbon-Cap Perspective and Its Comparison to the Carbon-Cost",
+      "authors": [
+        "Wenqian Jiang",
+        "Yuhao Chen",
+        "Line Roald"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-14",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.22764v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.22764v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "A growing number of electricity consumers are becoming carbon-sensitive. They are willing to shift loads across time or space, or pay a premium for cleaner power. However, two critical gaps prevent them from turning this sensitivity into real-world emission reduction impact: accurate carbon accounting attributed to electricity usage (also as required for Scope 2 reporting under the Greenhouse Gas Protocol) and tools to credibly signal carbon preferences in a way that influences real-time generation dispatch. To add…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.22196v1",
+      "title": "Living Beneath the Cloud: Community Accountability and Political Transitions Around a State-Owned Data Center in Bangladesh",
+      "authors": [
+        "ATM Mizanur Rahman",
+        "Syed Ishtiaque Ahmed",
+        "Sharifa Sultana"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-14",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.22196v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.22196v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Governments promote data centers as a means of national development, yet their construction and operation can reshape the livelihoods and environments of local communities. Understanding such development requires examining whether its promises translate into improvements in residents' lives and who remains accountable to these communities when governments change. To examine this, we conducted a four-month ethnographic study of the state-owned National Data Center in Kaliakoir, Bangladesh. We found that promises of …",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.20701v1",
+      "title": "Synthesizing Extreme Computing Workload Scenarios for Grid-Interactive Data Center Studies",
+      "authors": [
+        "Sen Shen",
+        "Dongkun Han",
+        "Chen Shen",
+        "Yue Chen"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-13",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.20701v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.20701v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The rapid growth of artificial intelligence is making data centers increasingly significant electricity consumers, and their impact on power grid operation has attracted growing attention. Studies of this impact rely on computing workload data, which are scarce, especially for extreme conditions such as a high task count, a high mean graphics processing unit (GPU) time per task, or both. This paper proposes a Task-aware Diffusion Model (TDM) to produce computing workload scenarios with complete task records (arriva…",
+      "candidateHint": "On AcmeTrace, TDM reduces the distributional discrepancy of ordinary 24-hour workloads by 31.3% relative to conditional statistics and covers more extreme subtypes under the same generation budget.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.20427v1",
+      "title": "Power System Education in the AI Era: An Interactive and Personalized Learning Platform",
+      "authors": [
+        "Buxin She"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-13",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.20427v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.20427v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Artificial intelligence (AI) is changing how power system engineering is taught and learned. Beyond reading static textbooks and slides, students can now absorb a concept by interacting with it and receive help as soon as a question arises. This paper presents an interactive and personalized learning platform that supports this way of learning. Each lecture leads through four stages: concept, experiment, Python, and practice. Students learn a concept, verify it in interactive visualizations that respond instantly, …",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.20168v1",
+      "title": "Cable Degradation Estimation and Remaining Useful Life Prediction for Distribution Networks with High EV Penetration",
+      "authors": [
+        "Jesus Silva-Rodriguez",
+        "Elias Raffoul",
+        "Linhan Fang",
+        "John D. Wright"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-12",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.20168v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.20168v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "There has been a drastic increase in electric vehicle (EV) adoption in recent years, a trend that is expected to continue in the future. This increase in EV adoption is expected to distort traditional load profiles, leading to higher load peaks and prolonged overload of the existing power system infrastructure, especially distribution lines, due to their limited power transfer capacity. This paper addresses the challenge of fast-growing EVs by projecting future load scenarios based on different levels of EV adoptio…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.19861v1",
+      "title": "Beyond One-Size-Fits-All: Dynamic Modeling Paradigm Switching for Power System Operations Under Uncertainty",
+      "authors": [
+        "Zhenghao Yang",
+        "Chao Shen",
+        "Mingyang Sun"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-12",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.19861v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.19861v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "Power system operations under high renewable penetration contend with growing uncertainty, compounded by pronounced temporal heterogeneity in net-load volatility, tail risk, and binding physical constraints across diurnal and seasonal regimes. Conventional short-term scheduling, however, applies a single static uncertainty formulation across all operating hours, although no individual paradigm, whether deterministic, stochastic, risk-averse, or robust, uniformly dominates across regimes. Moving beyond static modeli…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.19848v1",
+      "title": "Early Warning of Sub-Synchronous Oscillations Using Statistical Metrics of Measurement Data",
+      "authors": [
+        "Luke Ian Benedetti",
+        "Robin Preece",
+        "Panagiotis N. Papadopoulos"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-12",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.19848v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.19848v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Sub-synchronous oscillations (SSOs) are recognised as a major stability concern in converter-rich power systems. Often, such SSOs are not captured during offline simulations or connection compliance tests. Therefore, in addition to understanding conditions that incite SSOs, recognising early warning signals is increasingly necessary. This paper investigates the use of statistical metrics of stochastically-forced power system measurements as indicators of proximity to SSO-related instability. The metrics include var…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.19548v1",
+      "title": "Taming AI Data Center Power Ramps With Changepoint Detection and Energy Storage Control",
+      "authors": [
+        "Nardos Belay Abera",
+        "Petr Musilek",
+        "Yize Chen"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-12",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.19548v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.19548v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Artificial intelligence (AI) data centers exhibit rapid power fluctuations, as large numbers of processors running heterogeneous workloads cause sharp sub-second power swings, creating significant grid ramp-rate challenges. Hybrid energy storage systems (HESS) offer a promising solution to mitigate these fluctuations. However, designing computationally efficient controllers that can handle the stochastic and heterogeneous nature of these power profiles remains a challenge. This paper proposes a novel workload-aware…",
+      "candidateHint": "At the row level, the HESS reduces the mean and 95th-percentile ramp rates by 91.5% and 91.",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.18882v1",
       "title": "Beyond Better Algorithms: A European Perspective on AI Deployment for Distributed Energy Systems",
