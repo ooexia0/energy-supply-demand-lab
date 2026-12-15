@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "weekTag": "2026-W51",
-  "windowStart": "2026-12-07",
-  "windowEnd": "2026-12-14",
+  "windowStart": "2026-12-08",
+  "windowEnd": "2026-12-15",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,11 +17,23 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 71,
-    "views7d": 129,
+    "digest7d": 67,
+    "views7d": 93,
     "policies7d": 100
   },
   "sampledDigest": [
+    {
+      "date": "2026-12-14",
+      "title": "霍尔木兹海峡再发多起油轮遇袭与触雷通报，海运通道风险延续",
+      "publisher": "新华网",
+      "url": "https://www.xinhuanet.com/20261215/dee9f51d785f46e18e7a8111adeb795e/c.html"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "甘浙特高压配套芜湖500千伏GIL过江管廊穿越长江，预计明年1月贯通",
+      "publisher": "中国能源新闻网",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261215_1933346.html"
+    },
     {
       "date": "2026-12-13",
       "title": "德阳换流站直流控保系统实现国产化替代",
@@ -29,39 +41,19 @@
       "url": "https://sc.cnr.cn/scpd/xwsd/20261213/t20261213_527902280.shtml"
     },
     {
+      "date": "2026-12-15",
+      "title": "浙江舟山2×84.8万千瓦重型燃机投运，国产800兆瓦级励磁首台套落地",
+      "publisher": "中国能源新闻网",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261215_1933375.html"
+    },
+    {
       "date": "2026-12-08",
       "title": "霍尔木兹海峡再发油轮触雷起火，海峡维持关闭",
       "publisher": "Anadolu Ajansı",
       "url": "https://aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4151423"
-    },
-    {
-      "date": "2026-12-08",
-      "title": "西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时",
-      "publisher": "凤凰网财经",
-      "url": "https://news.ifeng.com/c/8ybC1hAzOMn"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性",
-      "publisher": "Oxford Institute for Energy Studies",
-      "url": "https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "霍尔木兹海峡油轮触雷说法美伊对立",
-      "publisher": "Anadolu Ajansı",
-      "url": "https://f.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz/4157283"
     }
   ],
   "sampledViews": [
-    {
-      "id": "view-zgnyb-2026q4-021",
-      "speaker": "彭苏萍",
-      "judgement": "预计2060年我国氢气年需求量将增至近1.3亿吨、占终端能源消费约20%，其中可再生能源制氢占比有望超过80%。",
-      "quote": "我国氢气年需求量将由2020年的3342万吨增至2060年的近1.3亿吨，在终端能源消费中占比约20%，其中可再生能源制氢占比有望超过80%。",
-      "publisher": "中国能源报",
-      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/07/content_30195594.html"
-    },
     {
       "id": "2026-12-09-022",
       "speaker": "美国能源信息署（EIA）",
@@ -69,14 +61,6 @@
       "quote": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026",
       "publisher": "Oil & Gas Journal",
       "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
-    },
-    {
-      "id": "view-cpnn-2026-017",
-      "speaker": "郝英杰",
-      "judgement": "我国变压器产能约占全球六成，全球AI算力与电网升级驱动大容量高端及算力中心特种变压器海外订单井喷，排期已延伸至2027年以后。",
-      "quote": "尤其是面向算力中心的特种变压器订单排期紧张，不少订单已经排至2027年甚至更远，海外订单迎来井喷增长。",
-      "publisher": "中国电力报（中国能源新闻网）",
-      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261207_1931465.html"
     },
     {
       "id": "2026-12-12-082",
@@ -93,6 +77,22 @@
       "quote": "行业快速扩容之下，更要清醒认识，虚拟电厂的聚合体量不等于有效调节能力，项目数量不等于系统实际价值。《指引》将政策导向从鼓励规模扩张转向核验调节能力、压实主体责任，旨在引导虚拟电厂跳出规模竞赛，以可靠调节能力赢得市场空间。",
       "publisher": "中国电力报（中国能源新闻网）",
       "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261208_1932024.html"
+    },
+    {
+      "id": "view-cpnn-2026q4-002",
+      "speaker": "兰国芹",
+      "judgement": "新版《售电公司管理办法》以预计售电量动态核定履约保障额度并逐日盯市，将场外违约隐患纳入事前保证金与线上合约刚性约束。",
+      "quote": "新版办法立足电力零售市场发展实际，统筹市场活力、公平竞争、风险防控和用户服务，系统完善售电公司管理制度，将原先游离于场外、事后才暴露的违约隐患，纳入事前保证金与线上合约的刚性约束。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html"
+    },
+    {
+      "id": "2026-12-12-061",
+      "speaker": "麦肯锡公司",
+      "judgement": "人工智能机架单架功率升至200—600千瓦、本十年末或达1兆瓦，传统480/415伏交流供电在载流、线缆与断路器选型及散热上已接近设备能力边界。",
+      "quote": "McKinsey estimates that today’s AI-focused racks consume roughly 200 to 600 kW , with about 1 MW per rack possible later this decade.",
+      "publisher": "Data Center Knowledge",
+      "url": "https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point"
     }
   ],
   "sampledPolicies": [

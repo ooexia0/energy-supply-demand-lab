@@ -3,9 +3,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # Daily off-peak refresh for Hotspot Overview (#hotspot), Daily Digest (#hotspot/daily), and daily deterministic public source crawlers:
-    # 21:30 UTC = 05:30 Beijing time (deep inside DeepSeek 18:00-09:00 BJT 50%-off valley window, 3.5h ahead of 09:00 BJT weekday peak).
+    # Multi-window daily off-peak triggers so GitHub Actions runner queue delays or dropped crons never starve daily updates:
+    # 1) 21:30 UTC = 05:30 BJT (morning off-peak pre-workday briefing window)
+    # 2) 04:20 UTC = 12:20 BJT (midday 12:00-14:00 BJT off-peak catch-up window, captures 10:00 BJT NBS/NEA releases)
+    # 3) 11:15 UTC = 19:15 BJT (evening 18:00-09:00 BJT off-peak catch-up window, captures daytime grid/project releases)
     - cron: '30 21 * * *'
+    - cron: '20 4 * * *'
+    - cron: '15 11 * * *'
   workflow_dispatch:
     inputs:
       refresh:
@@ -30,7 +34,7 @@ permissions: {}
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     permissions:
       contents: write
     steps:
@@ -57,21 +61,23 @@ jobs:
       - name: Discover official briefings and multi-party expert interpretations
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: python3 scripts/sync_policy_interpretations.py
-      - name: Draft daily digest and hotspot overview pulse with DeepSeek Off-Peak Thinking
+      - name: Draft daily digest and hotspot overview pulse with DeepSeek Thinking
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
+        continue-on-error: true
+        timeout-minutes: 28
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          # Crons are already placed inside off-peak windows; never sleep/abort if GitHub delays runner assignment into weekday daytime
+          DEEPSEEK_ENFORCE_OFFPEAK: '0'
+        run: python3 scripts/daily_digest.py --catchup-days 2
+      - name: Harvest frontier AI, provincial power-exchange spot briefs & global energy primary disclosures
         continue-on-error: true
         timeout-minutes: 15
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
-        run: python3 scripts/daily_digest.py
-      - name: Harvest frontier AI, provincial power-exchange spot briefs & global energy primary disclosures
-        continue-on-error: true
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          DEEPSEEK_ENFORCE_OFFPEAK: '0'
         run: |
           python3 scripts/sync_frontier_ai_energy.py --days 4 --stage-digest
           python3 scripts/sync_provincial_spot_briefs.py --days 10 --stage-digest
@@ -81,6 +87,8 @@ jobs:
           python3 scripts/auto_publish_verified.py
           python3 scripts/archive_old_drafts.py
       - name: Evolve existing hotspot topics and incubate emergent 30-day hotspot topics
+        continue-on-error: true
+        timeout-minutes: 20
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}

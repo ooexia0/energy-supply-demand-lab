@@ -1,25 +1,25 @@
 # 自动发布内容每周人工抽查台账（2026-W51）
 
-- **统计窗口**：`2026-12-07` 至 `2026-12-14`
+- **统计窗口**：`2026-12-08` 至 `2026-12-15`
 - **自动发布允许范围**：仅限 `digest`（精选动态）、`views`（原文逐字核验观点）、`policies`（单篇政策五维提要）；【知识】机制卡、速查表与五年规划台账严禁自动发布
-- **近 7 日自动入库量**：动态 `71` 条 · 观点 `129` 条 · 政策要点 `100` 份
+- **近 7 日自动入库量**：动态 `67` 条 · 观点 `93` 条 · 政策要点 `100` 份
 - **本轮拦截隔离的二次转载门户候选**：动态 `5` 条 · 观点 `8` 条（已拦截搜狐/新浪财经/东财/网易/同花顺等二次转载源直接入库）
 
 ## 一、近 7 日精选动态抽查样本
 
+- [ ] `2026-12-14` **霍尔木兹海峡再发多起油轮遇袭与触雷通报，海运通道风险延续**（来源：新华网 · [原文核对](https://www.xinhuanet.com/20261215/dee9f51d785f46e18e7a8111adeb795e/c.html)）
+- [ ] `2026-12-15` **甘浙特高压配套芜湖500千伏GIL过江管廊穿越长江，预计明年1月贯通**（来源：中国能源新闻网 · [原文核对](https://www.cpnn.com.cn/news/dianli2023/202612/t20261215_1933346.html)）
 - [ ] `2026-12-13` **德阳换流站直流控保系统实现国产化替代**（来源：央广网 · [原文核对](https://sc.cnr.cn/scpd/xwsd/20261213/t20261213_527902280.shtml)）
+- [ ] `2026-12-15` **浙江舟山2×84.8万千瓦重型燃机投运，国产800兆瓦级励磁首台套落地**（来源：中国能源新闻网 · [原文核对](https://www.cpnn.com.cn/news/hy/202612/t20261215_1933375.html)）
 - [ ] `2026-12-08` **霍尔木兹海峡再发油轮触雷起火，海峡维持关闭**（来源：Anadolu Ajansı · [原文核对](https://aa.com.tr/en/middle-east/iran-says-oil-tanker-caught-fire-after-hitting-mine-east-of-strait-of-hormuz/4151423)）
-- [ ] `2026-12-08` **西北与华东落地首笔两级绿电联合交易，成交绿电62亿千瓦时**（来源：凤凰网财经 · [原文核对](https://news.ifeng.com/c/8ybC1hAzOMn)）
-- [ ] `2026-12-09` **牛津能源研究所发布2026—2027冬季气市展望：欧洲储气消耗提速推升冬峰气电成本敏感性**（来源：Oxford Institute for Energy Studies · [原文核对](https://www.oxfordenergy.org/publications/oies-podcast-winter-gas-market-outlook/)）
-- [ ] `2026-12-13` **霍尔木兹海峡油轮触雷说法美伊对立**（来源：Anadolu Ajansı · [原文核对](https://f.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-caught-fire-after-hitting-naval-mines-in-strait-of-hormuz/4157283)）
 
 ## 二、近 7 日各方观点逐字引语抽查样本
 
-- [ ] `view-zgnyb-2026q4-021` **彭苏萍**：预计2060年我国氢气年需求量将增至近1.3亿吨、占终端能源消费约20%，其中可再生能源制氢占比有望超过80%。 （原文引语：「我国氢气年需求量将由2020年的3342万吨增至2060年的近1.3亿吨，在终端能源消费中占比约20%，其中可再生能源制氢占比有望」 · 来源：中国能源报 · [原文核对](http://paper.people.com.cn/zgnyb/pc/content/202612/07/content_30195594.html)）
 - [ ] `2026-12-09-022` **美国能源信息署（EIA）**：EIA预计2027年布伦特均价回落至85美元/桶，因全球库存重建且中东产量恢复。 （原文引语：「Global oil inventories are rebuilding despite continued productio」 · 来源：Oil & Gas Journal · [原文核对](https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build)）
-- [ ] `view-cpnn-2026-017` **郝英杰**：我国变压器产能约占全球六成，全球AI算力与电网升级驱动大容量高端及算力中心特种变压器海外订单井喷，排期已延伸至2027年以后。 （原文引语：「尤其是面向算力中心的特种变压器订单排期紧张，不少订单已经排至2027年甚至更远，海外订单迎来井喷增长。」 · 来源：中国电力报（中国能源新闻网） · [原文核对](https://www.cpnn.com.cn/news/dianli2023/202612/t20261207_1931465.html)）
 - [ ] `2026-12-12-082` **Muyu Xu（徐木雨）**：政策性补库完成后，炼厂自主采购对价格更趋敏感；若基准油价维持高位，卖方需扩大折价方能出清现货。 （原文引语：「With discretionary buying likely to become increasingly price-sen」 · 来源：Rigzone · [原文核对](https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true)）
 - [ ] `view-cpnn-2026-007` **邱燕超**：虚拟电厂聚合体量不等于有效调节能力，政策导向已从鼓励规模扩张转向分型核验能力与压实履约责任，推动行业常态化入市。 （原文引语：「行业快速扩容之下，更要清醒认识，虚拟电厂的聚合体量不等于有效调节能力，项目数量不等于系统实际价值。《指引》将政策导向从鼓励规模扩张」 · 来源：中国电力报（中国能源新闻网） · [原文核对](https://www.cpnn.com.cn/news/zngc/202612/t20261208_1932024.html)）
+- [ ] `view-cpnn-2026q4-002` **兰国芹**：新版《售电公司管理办法》以预计售电量动态核定履约保障额度并逐日盯市，将场外违约隐患纳入事前保证金与线上合约刚性约束。 （原文引语：「新版办法立足电力零售市场发展实际，统筹市场活力、公平竞争、风险防控和用户服务，系统完善售电公司管理制度，将原先游离于场外、事后才暴」 · 来源：中国电力报（中国能源新闻网） · [原文核对](https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html)）
+- [ ] `2026-12-12-061` **麦肯锡公司**：人工智能机架单架功率升至200—600千瓦、本十年末或达1兆瓦，传统480/415伏交流供电在载流、线缆与断路器选型及散热上已接近设备能力边界。 （原文引语：「McKinsey estimates that today’s AI-focused racks consume roughly 」 · 来源：Data Center Knowledge · [原文核对](https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point)）
 
 ## 三、近 7 日政策五维提要抽查样本
 

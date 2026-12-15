@@ -3,8 +3,17 @@
 Drafts are written to data/review/digest/YYYY-MM-DD.json with status "pending",
 and deterministic verification in `auto_publish_verified.py` promotes verified items.
 
+Resilience guarantees:
+1. Direct first-party authoritative portal harvesting (国家能源局、国家统计局、国家发展改革委、中国能源新闻网/中国电力报、
+   中国新闻网、U.S. EIA) runs ahead of Google News RSS so rate-limiting (HTTP 429) on `news.google.com` never
+   leaves candidates stuck with aggregator URLs that `auto_publish_verified.py` quarantines.
+2. Secondary commercial repost portals (新浪、搜狐、网易、东方财富、同花顺、今日头条、百家号、腾讯网、凤凰网、雪球等) are
+   filtered out before URL resolution and prompt construction.
+3. Supports `--catchup-days N` to automatically backfill recent missed calendar days, plus a deterministic
+   verified-article fallback draft if the LLM API encounters a transient outage.
+
 Environment:
-  DEEPSEEK_API_KEY      required; without it the script exits quietly.
+  DEEPSEEK_API_KEY      required unless --dry-run or --fallback-only; falls back deterministically on API error.
   DEEPSEEK_MODEL        optional; defaults to empirical winner in active-deepseek-config.json.
   DEEPSEEK_LOOP_ROUNDS  optional; defaults to empirical optimal round count (3–5) in active-deepseek-config.json.
   DEEPSEEK_BASE_URL     optional, defaults to https://api.deepseek.com.
@@ -12,17 +21,18 @@ Environment:
 
 import argparse
 import html
+from http.client import IncompleteRead
 import json
 import os
 import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
@@ -42,7 +52,84 @@ REVIEW = DATA / "review" / "digest"
 STYLE = ROOT / "docs" / "writing-style.md"
 CHINA = timezone(timedelta(hours=8))
 AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+BROWSER = AGENT
 TOPICS = ["电力工程", "电力供需", "电力市场", "新能源", "水电", "政策", "南方区域", "煤炭", "天然气", "原油", "航运", "霍尔木兹海峡", "国际"]
+
+AGGREGATOR_HOSTS = {"news.google.com", "news.yahoo.com", "www.msn.com", "finance.yahoo.com"}
+SECONDARY_PORTAL_HOSTS = {
+    "sohu.com", "sina.com.cn", "sina.cn", "163.com", "eastmoney.com", "10jqka.com.cn",
+    "toutiao.com", "ixigua.com", "baijiahao.baidu.com", "mbd.baidu.com", "qq.com",
+    "ifeng.com", "hexun.com", "jrj.com.cn", "cnfol.com", "xueqiu.com", "zaker.com", "36kr.com",
+}
+SECONDARY_PUBLISHER_RE = re.compile(
+    r"(?:搜狐|新浪|手机新浪|网易|东方财富|财富号|同花顺|今日头条|百家号|腾讯新闻|腾讯网|企鹅号|凤凰网|凤凰财经|和讯|金融界|中金在线|雪球|Sohu|Sina|36氪)",
+    re.I,
+)
+
+ENERGY_RELEVANCE_RE = re.compile(
+    r"(电力|电网|用电|负荷|发电|水电|水库|核电|风电|光伏|新能源|储能|抽水蓄能|特高压|换流站|输变电|变电|柔直|GIL|管廊|燃机|气电|煤电|"
+    r"能源|电煤|原煤|动力煤|煤炭|原油|石油|油轮|霍尔木兹|天然气|LNG|液化天然气|算力|数据中心|虚拟电厂|绿电|绿证|现货|电价|容量补偿|迎峰度冬|迎峰度夏|保供|供暖)"
+)
+NOISE_TITLE_RE = re.compile(r"(工资总额|薪酬|捐赠|公益|志愿|书画|摄影|竞赛|工会|团委|党风|纪检|招聘|公示|中标候选|羽毛球|演唱会|旅游|房价|住宅销售价格)")
+
+# Direct first-party authoritative HTML listing portals (zero Google News dependency)
+DIRECT_HTML_PORTALS = [
+    {
+        "feed": "中国能源新闻网·要闻",
+        "publisher": "中国能源新闻网",
+        "url": "https://www.cpnn.com.cn/news/hy/",
+        "filter_energy": True,
+    },
+    {
+        "feed": "中国能源新闻网·电力",
+        "publisher": "中国能源新闻网",
+        "url": "https://www.cpnn.com.cn/news/dianli2023/",
+        "filter_energy": False,
+    },
+    {
+        "feed": "中国能源新闻网·能源企业",
+        "publisher": "中国能源新闻网",
+        "url": "https://www.cpnn.com.cn/news/nyqy/",
+        "filter_energy": True,
+    },
+    {
+        "feed": "国家统计局·数据发布",
+        "publisher": "国家统计局",
+        "url": "https://www.stats.gov.cn/sj/zxfb/",
+        "filter_energy": True,
+    },
+    {
+        "feed": "国家能源局·官网发布",
+        "publisher": "国家能源局",
+        "url": "https://www.nea.gov.cn/",
+        "filter_energy": True,
+    },
+    {
+        "feed": "国家发展改革委·新闻发布",
+        "publisher": "国家发展改革委",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/index.html",
+        "filter_energy": True,
+    },
+    {
+        "feed": "国家发展改革委·通知政策",
+        "publisher": "国家发展改革委",
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/index.html",
+        "filter_energy": True,
+    },
+    {
+        "feed": "中国新闻网·财经能源",
+        "publisher": "中国新闻网",
+        "url": "https://www.chinanews.com.cn/scroll-news/news1.html",
+        "filter_energy": True,
+    },
+]
+
+URL_DATE_PATTERNS = [
+    re.compile(r"/t(20\d{2})(\d{2})(\d{2})_\d+\.(?:s?html?|htm)", re.I),
+    re.compile(r"/(20\d{2})(\d{2})(\d{2})/[0-9a-zA-Z_-]+(?:/c)?\.(?:s?html?|htm)", re.I),
+    re.compile(r"/(20\d{2})/(\d{2})-(\d{2})/\d+\.(?:s?html?|htm)", re.I),
+    re.compile(r"/n\d/(20\d{2})/(\d{2})(\d{2})/c\d+-\d+\.(?:s?html?|htm)", re.I),
+]
 
 
 def gnews(query, english=False):
@@ -51,13 +138,14 @@ def gnews(query, english=False):
 
 
 FEEDS = [
+    ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
     ("中东局势与油气", gnews("霍尔木兹 OR 中东 原油 OR LNG OR 天然气 when:2d")),
     ("电力供需", gnews("电力供需 OR 用电量 OR 迎峰度冬 OR 电力保供 OR 最高负荷 when:2d")),
     ("电力市场", gnews("电力现货 OR 电力交易 OR 上网电价 OR 容量电价 when:2d")),
     ("各省交易中心现货简报", gnews("(\"广东电力交易中心\" OR \"山东电力交易中心\" OR \"山西电力交易中心\" OR \"甘肃电力交易中心\" OR \"内蒙古电力交易中心\" OR \"浙江电力交易中心\" OR \"广州电力交易中心\" OR \"北京电力交易中心\" OR \"南方区域电力现货市场\") when:4d")),
     ("燃料价格", gnews("电煤 OR 动力煤 OR LNG价格 OR 天然气价格 OR 煤价 when:2d")),
     ("南方区域", gnews("南方电网 OR 广东电力 OR 云南水电 OR 广西电力 OR 贵州电力 OR 海南电力 when:2d")),
-    ("官方发布", gnews("国家能源局 OR 国家发展改革委 能源 OR 电力 when:2d")),
+    ("官方发布", gnews("国家能源局 OR 国家发展改革委 OR 国家统计局 能源 OR 电力 OR 发电量 when:2d")),
     ("International", gnews("Strait of Hormuz oil OR LNG OR tanker when:2d", english=True)),
     ("International", gnews("IEA OR EIA OR OPEC oil OR gas market when:2d", english=True)),
     ("算力与新型负荷", gnews("算力中心 OR 数据中心用电 OR 算电协同 OR 虚拟电厂 OR 绿电直连 OR 车网互动 when:3d")),
@@ -66,26 +154,124 @@ FEEDS = [
     ("统计与规划发布", gnews("全社会用电量 OR 中电联 OR 规上工业发电量 OR 十五五电力规划 OR 新型储能 when:3d")),
     ("International Grid & Power Projects", gnews("(HVDC OR transmission line OR interconnector OR nuclear unit OR pumped storage OR grid-scale battery) (approved OR construction OR commissioned OR grid connection) when:4d", english=True)),
     ("International Grid & Power", gnews("electricity demand OR data center power OR NERC OR Ember OR ENTSO-E when:3d", english=True)),
-    ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
     ("Frontier AI Power & Water", gnews("(OpenAI OR Google OR Microsoft OR Anthropic OR Meta OR LBNL OR EPRI) (\"electricity\" OR \"energy use\" OR \"watt-hours\" OR \"water and energy\" OR \"data center power\") when:4d", english=True)),
-    ("Ember Global Electricity", "https://ember-energy.org/feed/"),
-    ("Oxford Energy Institute", "https://www.oxfordenergy.org/publications/feed/"),
 ]
 
 
-def fetch(url, timeout=25):
-    request = Request(url, headers={"User-Agent": AGENT, "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+def _host_matches(host: str, domain_set: set[str]) -> bool:
+    h = (host or "").lower().strip(".")
+    if not h:
+        return False
+    return any(h == d or h.endswith("." + d) for d in domain_set)
+
+
+def is_clean_primary_source(url: str, publisher: str = "") -> bool:
+    info = urlsplit(str(url or "").strip())
+    host = (info.hostname or "").lower()
+    if info.scheme not in {"http", "https"} or not host:
+        return False
+    if host != "mp.weixin.qq.com" and (_host_matches(host, AGGREGATOR_HOSTS) or _host_matches(host, SECONDARY_PORTAL_HOSTS)):
+        return False
+    if publisher and SECONDARY_PUBLISHER_RE.search(publisher):
+        return False
+    return True
+
+
+def fetch(url, timeout=22):
+    request = Request(url, headers={
+        "User-Agent": AGENT,
+        "Accept": "text/html, application/rss+xml, application/xml, text/xml, */*",
+        "Connection": "close",
+    })
     with urlopen(request, timeout=timeout) as response:
-        return response.read()
+        cs = response.headers.get_content_charset() or ""
+        try:
+            raw = response.read()
+        except IncompleteRead as ir:
+            if len(ir.partial) >= 4096:
+                raw = ir.partial
+                if b"<rss" in raw[:400] and b"</rss>" not in raw[-64:]:
+                    end_item = raw.rfind(b"</item>")
+                    if end_item != -1:
+                        raw = raw[: end_item + 7] + b"</channel></rss>"
+            else:
+                raise
+        return raw, cs
 
 
-BROWSER = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+def decode_payload(raw: bytes, charset: str = "") -> str:
+    if not charset:
+        meta = re.search(rb'charset=["\']?([\w-]+)', raw[:4000], re.I)
+        charset = meta.group(1).decode("ascii", "ignore") if meta else "utf-8"
+    try:
+        return raw.decode("gb18030" if charset.lower() in ("gb2312", "gbk") else charset, "replace")
+    except LookupError:
+        return raw.decode("utf-8", "replace")
+
+
+def clean(text):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def infer_date_from_url(url: str) -> date | None:
+    for pat in URL_DATE_PATTERNS:
+        m = pat.search(url)
+        if m:
+            try:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                continue
+    return None
+
+
+def collect_direct_portals(now: datetime, since: datetime) -> tuple[list[dict], list[str]]:
+    """Harvest genuine first-party article links directly from official & industry portals."""
+    items: list[dict] = []
+    errors: list[str] = []
+    since_day = since.date()
+    today_day = now.date()
+
+    for portal in DIRECT_HTML_PORTALS:
+        base_url = portal["url"]
+        try:
+            raw, cs = fetch(base_url, timeout=18)
+            page = decode_payload(raw, cs)
+        except Exception as err:  # noqa: BLE001
+            errors.append(f"{portal['feed']}: {err}")
+            continue
+
+        seen_hrefs: set[str] = set()
+        for href, raw_title in re.findall(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page, re.I | re.S):
+            title = clean(raw_title)
+            if len(title) < 9 or len(title) > 95 or NOISE_TITLE_RE.search(title):
+                continue
+            if portal["filter_energy"] and not ENERGY_RELEVANCE_RE.search(title):
+                continue
+            full_url = urljoin(base_url, href.strip())
+            if full_url in seen_hrefs or not is_clean_primary_source(full_url, portal["publisher"]):
+                continue
+            pub_day = infer_date_from_url(full_url)
+            if not pub_day or pub_day < since_day or pub_day > today_day + timedelta(days=1):
+                continue
+            seen_hrefs.add(full_url)
+            hh_mm = f"{min(now.hour, 23):02d}:{now.minute:02d}" if pub_day == today_day else "18:00"
+            items.append({
+                "title": title,
+                "publisher": portal["publisher"],
+                "date": f"{pub_day.isoformat()} {hh_mm}",
+                "url": full_url,
+                "feed": portal["feed"],
+                "snippet": f"{portal['publisher']}一手直连发布：{title}",
+                "isDirect": True,
+            })
+    return items, errors
 
 
 def resolve_google(url):
     """Return the publisher URL behind a Google News RSS link, or None."""
     article = urlsplit(url).path.rstrip("/").split("/")[-1]
-    page = urlopen(Request("https://news.google.com/articles/" + article, headers={"User-Agent": BROWSER}), timeout=20)
+    page = urlopen(Request("https://news.google.com/articles/" + article, headers={"User-Agent": BROWSER}), timeout=18)
     text = page.read().decode("utf-8", "replace")
     signature = re.search(r'data-n-a-sg="([^"]+)"', text)
     stamp = re.search(r'data-n-a-ts="([^"]+)"', text)
@@ -95,66 +281,81 @@ def resolve_google(url):
                         "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], article, int(stamp.group(1)), signature.group(1)])
     form = urlencode({"f.req": json.dumps([[["Fbv4je", inner, None, "generic"]]])}).encode()
     reply = urlopen(Request("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=form, headers={
-        "User-Agent": BROWSER, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}), timeout=20)
+        "User-Agent": BROWSER, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}), timeout=18)
     body = reply.read().decode("utf-8", "replace").split("\n\n", 1)[1]
     found = json.loads(json.loads(body)[0][2])[1]
     return found if isinstance(found, str) and found.startswith("http") else None
 
 
-def article_text(url, limit=1100):
-    """Fetch the paragraphs of an article so the model can work from the text, not just the headline."""
-    response = urlopen(Request(url, headers={"User-Agent": BROWSER}), timeout=20)
-    raw = response.read(1_500_000)
-    charset = response.headers.get_content_charset() or ""
-    if not charset:
-        meta = re.search(rb'charset=["\']?([\w-]+)', raw[:3000])
-        charset = meta.group(1).decode() if meta else "utf-8"
+def article_text(url, limit=1200):
+    """Fetch the paragraphs of an article (plus exact timestamp if visible) so the model works from full text."""
+    response = urlopen(Request(url, headers={"User-Agent": BROWSER, "Connection": "close"}), timeout=18)
     try:
-        page = raw.decode("gb18030" if charset.lower() in ("gb2312", "gbk") else charset, "replace")
-    except LookupError:
-        page = raw.decode("utf-8", "replace")
-    page = re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", page)
-    paragraphs = [clean(p) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", page)]
-    paragraphs = [p for p in paragraphs if len(p) >= 18 and not re.search(r"版权|责任编辑|免责声明|Copyright|cookie", p, re.I)]
-    return " ".join(paragraphs)[:limit]
+        raw = response.read(1_500_000)
+    except IncompleteRead as ir:
+        raw = ir.partial
+    page = decode_payload(raw, response.headers.get_content_charset() or "")
+    ts_match = re.search(r"(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})[日\s]+(\d{1,2}:\d{2})", page)
+    exact_ts = None
+    if ts_match:
+        try:
+            exact_ts = f"{int(ts_match.group(1)):04d}-{int(ts_match.group(2)):02d}-{int(ts_match.group(3)):02d} {ts_match.group(4).zfill(5)}"
+        except ValueError:
+            exact_ts = None
+    page_clean = re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", page)
+    paragraphs = [clean(p) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", page_clean)]
+    paragraphs = [
+        p for p in paragraphs
+        if len(p) >= 18 and not re.search(r"版权所有|责任编辑|免责声明|京ICP备|互联网新闻信息服务许可证|Copyright|cookie", p, re.I)
+    ]
+    return " ".join(paragraphs)[:limit], exact_ts
 
 
 def enrich(candidate):
-    """Attach an article excerpt. Failures are tolerated."""
+    """Attach an article excerpt and refine publication timestamp when available."""
     try:
         if urlsplit(candidate["url"]).hostname != "news.google.com":
-            candidate["text"] = article_text(candidate["url"])
+            txt, exact_ts = article_text(candidate["url"])
+            if txt:
+                candidate["text"] = txt
+            if exact_ts and exact_ts[:10] == candidate["date"][:10]:
+                candidate["date"] = exact_ts
     except Exception as error:  # noqa: BLE001
         candidate["enrichError"] = str(error)[:120]
     return candidate
 
 
 def resolve_all(candidates):
-    """Decode Google News links one at a time; Google throttles parallel requests."""
+    """Decode Google News links sequentially with rate-limit backoff."""
+    direct_cnt = sum(1 for c in candidates if urlsplit(c["url"]).hostname != "news.google.com")
+    max_gnews_attempts = 14 if direct_cnt >= 8 else 32
+    attempted = 0
     refused = 0
     for candidate in candidates:
         if urlsplit(candidate["url"]).hostname != "news.google.com":
             continue
-        if refused >= 3:
+        if attempted >= max_gnews_attempts:
+            candidate["enrichError"] = "skipped (sufficient direct primary candidates)"
+            continue
+        attempted += 1
+        if refused >= 5:
             candidate["enrichError"] = "link not resolved (rate limited)"
             continue
         try:
             original = resolve_google(candidate["url"])
             if original:
                 candidate["aggregatorUrl"], candidate["url"] = candidate["url"], original
-            refused = 0
+                refused = 0
         except HTTPError as error:
-            refused += error.code == 429
+            if error.code == 429:
+                refused += 1
+                time.sleep(4 + refused * 2)
+            else:
+                time.sleep(0.8)
             candidate["enrichError"] = f"link not resolved ({error.code})"
-            time.sleep(6 if error.code == 429 else 1)
         except Exception as error:  # noqa: BLE001
             candidate["enrichError"] = f"link not resolved ({str(error)[:80]})"
-        time.sleep(0.8)
-
-
-def clean(text):
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
-    return re.sub(r"\s+", " ", text).strip()
+        time.sleep(0.7)
 
 
 def parse_feed(label, payload, since):
@@ -164,9 +365,12 @@ def parse_feed(label, payload, since):
         title = clean(node.findtext("title"))
         link = (node.findtext("link") or "").strip()
         source = node.find("source")
-        publisher = clean(source.text) if source is not None and source.text else label
+        default_pub = "U.S. EIA" if "eia.gov" in link else label
+        publisher = clean(source.text) if source is not None and source.text else default_pub
         if publisher and title.endswith(" - " + publisher):
             title = title[: -len(publisher) - 3].strip()
+        if SECONDARY_PUBLISHER_RE.search(publisher):
+            continue
         try:
             published = parsedate_to_datetime(node.findtext("pubDate") or "").astimezone(CHINA)
         except (TypeError, ValueError):
@@ -176,44 +380,68 @@ def parse_feed(label, payload, since):
         snippet = clean(node.findtext("description"))
         if snippet.startswith(title):
             snippet = snippet[len(title):].strip(" -")
-        items.append({"title": title, "publisher": publisher, "date": published.strftime("%Y-%m-%d %H:%M"),
-                      "url": link, "feed": label, "snippet": snippet[:280]})
+        is_direct = urlsplit(link).hostname != "news.google.com" and is_clean_primary_source(link, publisher)
+        items.append({
+            "title": title,
+            "publisher": publisher,
+            "date": published.strftime("%Y-%m-%d %H:%M"),
+            "url": link,
+            "feed": label,
+            "snippet": snippet[:280],
+            "isDirect": is_direct,
+        })
     return items
 
 
 def normal(title):
-    return re.sub(r"[\W_]+", "", title.lower())[:40]
+    return re.sub(r"[\W_]+", "", (title or "").lower())[:40]
 
 
-def seen_titles(today):
+def seen_titles(target_day: str):
     titles = set()
     digest = DATA / "digest.json"
     if digest.exists():
-        for day in json.loads(digest.read_text(encoding="utf-8"))["days"][:7]:
-            titles.update(normal(i["title"]) for i in day["items"])
-            titles.update(normal(s["title"]) for i in day["items"] for s in i["sources"])
-    for path in sorted(REVIEW.glob("*.json"))[-4:]:
-        if path.stem == today:
+        for day in json.loads(digest.read_text(encoding="utf-8"))["days"][:10]:
+            if day.get("date") == target_day:
+                continue
+            titles.update(normal(i["title"]) for i in day.get("items", []))
+            titles.update(normal(s["title"]) for i in day.get("items", []) for s in i.get("sources", []))
+    for path in sorted(REVIEW.glob("*.json"))[-5:]:
+        if path.stem == target_day:
             continue
         draft = json.loads(path.read_text(encoding="utf-8"))
-        titles.update(normal(c["title"]) for c in draft.get("candidates", []))
+        for it in draft.get("items", []):
+            if not it.get("drop"):
+                titles.update(normal(it.get("title", "")))
     return titles
 
 
 def collect(now, hours):
     since = now - timedelta(hours=hours)
-    found, errors = [], []
-    for label, url in FEEDS:
+    direct_items, errors = collect_direct_portals(now, since)
+    rss_items = []
+    def _pull_feed(entry):
+        label, url = entry
+        last_err = None
         for attempt in range(2):
             try:
-                found += parse_feed(label, fetch(url), since)[:14]
-                break
-            except (HTTPError, URLError, TimeoutError, ET.ParseError, OSError) as error:
-                if attempt:
-                    errors.append(f"{label}: {error}")
-                time.sleep(2)
+                raw, _ = fetch(url, timeout=18)
+                return parse_feed(label, raw, since)[:14], None
+            except Exception as error:  # noqa: BLE001
+                last_err = f"{label}: {error}"
+                if not attempt:
+                    time.sleep(1.0)
+        return [], last_err
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for batch_items, err in pool.map(_pull_feed, FEEDS):
+            rss_items += batch_items
+            if err:
+                errors.append(err)
+    # Deduplicate keeping direct first-party URLs ahead of Google News RSS duplicates
+    combined = sorted(direct_items, key=lambda i: i["date"], reverse=True) + sorted(rss_items, key=lambda i: i["date"], reverse=True)
     unique, keys = [], set()
-    for item in sorted(found, key=lambda i: i["date"], reverse=True):
+    for item in combined:
         key = normal(item["title"])
         if key and key not in keys:
             keys.add(key)
@@ -273,7 +501,7 @@ def system_prompt():
         f"{PIPELINE_SCENARIO_FRAMEWORKS['daily_digest']}\n\n"
         "硬性事实与格式边界：\n"
         "1. 严格只采用候选材料标题、摘要与正文摘录（text）中明确记载的事实与数字，绝不补充材料以外的数字、日期、机构或推测。\n"
-        "2. 从候选材料中精选 6 至 10 条与能源电力供需平衡、重大电力工程（特高压与输变电通道、核电、水风光、抽水蓄能、支撑煤气电、海上风电、独立储能的规划核准、开工建设与并网投产）、负荷特性、燃料量价、电力现货/容量市场及南方五省区关系最紧密的高价值动态；同一事件多源报道合并为一条并完整列出全部 sourceIds。\n"
+        "2. 从候选材料中精选 5 至 9 条与能源电力供需平衡、重大电力工程（特高压与输变电通道、核电、水风光、抽水蓄能、支撑煤气电、海上风电、独立储能的规划核准、开工建设与并网投产）、负荷特性、燃料量价、电力现货/容量市场及南方五省区关系最紧密的高价值动态；优先选用带有完整正文（text）与一手原发链接（directPrimary=true）的材料，同一事件多源报道合并为一条并完整列出全部 sourceIds。\n"
         "3. 只输出一个合法 JSON 对象，格式严格为：\n"
         f"{DIGEST_SCHEMA_HINT}\n\n"
         f"可用主题：{'、'.join(TOPICS)}\n\n平台专报写作规范：\n{style}"
@@ -293,7 +521,7 @@ def call_deepseek(key, model, base, messages):
 
 
 def draft_digest_with_loop(key, model, base, payload, rounds=3, keep_snapshots=False):
-    user_prompt = "请按专报要闻标准筛选并提炼今日能源电力供需动态：\n" + json.dumps(payload, ensure_ascii=False)
+    user_prompt = "请按专报要闻标准筛选并提炼当日能源电力供需动态：\n" + json.dumps(payload, ensure_ascii=False)
     return run_iterative_briefing_loop(
         api_key=key,
         model=model,
@@ -313,14 +541,98 @@ def draft_digest_with_loop(key, model, base, payload, rounds=3, keep_snapshots=F
     )
 
 
+def _infer_topics_and_stage(title: str, text: str) -> tuple[list[str], str | None, str | None]:
+    blob = f"{title} {text}"
+    topics: list[str] = []
+    stage = None
+    if re.search(r"(特高压|输变电|换流站|变电站|柔直|GIL|管廊|抽水蓄能|核电|水电站|燃机|气电|煤电项目|海上风电|独立储能)", blob):
+        if re.search(r"(投产|投运|并网|商运|倒送电)", title):
+            stage = "并网投产"
+            topics.append("电力工程")
+        elif re.search(r"(开工|贯通|穿越|建设|浇筑|吊装)", title):
+            stage = "开工建设"
+            topics.append("电力工程")
+        elif re.search(r"(核准|批复|纳规)", title):
+            stage = "规划核准"
+            topics.append("电力工程")
+    if re.search(r"(现货|市场化交易|电价|绿电交易|容量补偿)", blob):
+        topics.append("电力市场")
+    if re.search(r"(霍尔木兹|油轮|原油)", blob):
+        topics.extend(["原油", "霍尔木兹海峡"])
+    if re.search(r"(原煤|电煤|动力煤|煤炭)", blob):
+        topics.append("煤炭")
+    if re.search(r"(天然气|LNG)", blob):
+        topics.append("天然气")
+    if re.search(r"(水电|水库)", blob):
+        topics.append("水电")
+    if re.search(r"(风电|光伏|新能源|储能)", blob):
+        topics.append("新能源")
+    if re.search(r"(南方电网|广东|广西|云南|贵州|海南)", blob):
+        topics.append("南方区域")
+    if "电力供需" not in topics:
+        topics.append("电力供需")
+    dedup_topics = [t for i, t in enumerate(topics) if t in TOPICS and t not in topics[:i]][:3]
+    hotspot = None
+    if "霍尔木兹" in blob:
+        hotspot = "hormuz-2026"
+    elif re.search(r"(算力|数据中心|智算)", blob):
+        hotspot = "aidc-power-2026"
+    elif re.search(r"(迎峰度冬|寒潮|除冰|覆冰|供暖|度冬极值|最大电力负荷)", blob):
+        hotspot = "winter-supply-2026"
+    elif re.search(r"(十五五|现货|新型储能|市场化)", blob):
+        hotspot = "grid-storage-15fyp-2026"
+    return dedup_topics, stage, hotspot
+
+
+def build_deterministic_fallback(candidates: list[dict], hotspots: list[dict]) -> tuple[dict, dict]:
+    """Build a strictly factual, verbatim-excerpt fallback draft from verified direct-URL articles if DeepSeek fails."""
+    direct_with_text = [
+        c for c in candidates
+        if is_clean_primary_source(c.get("url", ""), c.get("publisher", "")) and len(c.get("text") or "") >= 60
+    ]
+    chosen = direct_with_text[:6]
+    items = []
+    for c in chosen:
+        sentences = [s.strip() for s in re.split(r"(?<=[。！？])", c["text"]) if len(s.strip()) >= 14]
+        summary = "".join(sentences[:3])[:320] or c["text"][:260]
+        topics, stage, hs = _infer_topics_and_stage(c["title"], summary)
+        items.append({
+            "title": c["title"][:48],
+            "summary": summary,
+            "topics": topics,
+            "projectStage": stage,
+            "region": "全国",
+            "sourceIds": [c["id"]],
+            "hotspot": hs,
+            "confidence": "high",
+            "reviewNote": "一手直连原文确定性兜底摘编（数字与表述均取自原发正文首段）。",
+        })
+    brief = "；".join(it["title"].rstrip("。；") for it in items[:4]) + "。" if items else ""
+    result = {
+        "overviewBrief": brief[:240],
+        "items": items,
+        "skipped": "DeepSeek接口不可用或超时，已自动切换为一手权威直连信源确定性摘编兜底。",
+    }
+    meta = {
+        "engine": "deterministic-direct-portal-fallback",
+        "model": "deterministic-fallback",
+        "initialScore45": 0.0,
+        "finalScore45": 0.0,
+    }
+    return result, meta
+
+
 def build_items(result, candidates, hotspots):
     by_id = {c["id"]: c for c in candidates}
     hotspot_ids = {t["id"] for t in hotspots}
     items = []
     for raw in result.get("items", [])[:10]:
         ids = [i for i in raw.get("sourceIds", []) if i in by_id]
+        # Prefer verified primary URLs; drop unresolved aggregator/repost sources when clean sources exist
+        clean_ids = [i for i in ids if is_clean_primary_source(by_id[i]["url"], by_id[i]["publisher"])]
+        use_ids = clean_ids or ids
         title, summary = str(raw.get("title", "")).strip(), str(raw.get("summary", "")).strip()
-        if not ids or not title or not summary:
+        if not use_ids or not title or not summary:
             continue
         items.append({
             "title": title[:58],
@@ -332,74 +644,153 @@ def build_items(result, candidates, hotspots):
             "confidence": raw.get("confidence", "medium"),
             "reviewNote": str(raw.get("reviewNote") or ""),
             "lengthWarning": len(title) > 58 or len(summary) > 380,
-            "sources": [{k: by_id[i][k] for k in ("title", "publisher", "date", "url", "feed")} for i in ids],
+            "sources": [{k: by_id[i][k] for k in ("title", "publisher", "date", "url", "feed")} for i in use_ids],
         })
     return items
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--hours", type=int, default=36, help="look-back window for news items")
-    parser.add_argument("--model", default="", help="override DeepSeek model name")
-    parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")
-    parser.add_argument("--dry-run", action="store_true", help="collect candidates without calling the model")
-    args = parser.parse_args()
+def _is_day_fully_drafted(target_path: Path) -> bool:
+    if not target_path.exists():
+        return False
+    try:
+        doc = json.loads(target_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return False
+    if doc.get("status") == "pending":
+        return False
+    valid_items = [it for it in doc.get("items", []) if not it.get("drop")]
+    return bool(doc.get("overviewBrief")) or len(valid_items) >= 4
 
-    now = datetime.now(CHINA)
-    today = now.strftime("%Y-%m-%d")
-    target = REVIEW / f"{today}.json"
-    if target.exists() and json.loads(target.read_text(encoding="utf-8")).get("status") != "pending":
-        print(f"{target.name} has already been reviewed; leaving it unchanged.")
-        return
-    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    if not key and not args.dry_run:
-        print("DEEPSEEK_API_KEY is not set; skipping the daily digest draft.")
-        return
 
-    collected, errors = collect(now, args.hours)
-    seen = seen_titles(today)
-    candidates = [c for c in collected if normal(c["title"]) not in seen][:45]
+def _published_digest_dates() -> set[str]:
+    digest_path = DATA / "digest.json"
+    if not digest_path.exists():
+        return set()
+    try:
+        days = json.loads(digest_path.read_text(encoding="utf-8")).get("days", [])
+        return {d["date"] for d in days if len(d.get("items", [])) >= 2}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def select_candidates_for_day(collected: list[dict], target_day: str, is_today: bool, limit: int = 45) -> list[dict]:
+    seen = seen_titles(target_day)
+    target_dt = date.fromisoformat(target_day)
+    min_day = (target_dt - timedelta(days=1)).isoformat()
+    pool = []
+    for c in collected:
+        c_day = c["date"][:10]
+        if not is_today and c_day > target_day:
+            continue
+        if c_day < min_day:
+            continue
+        if normal(c["title"]) in seen:
+            continue
+        pool.append(dict(c))
+    # Guarantee priority slots for direct first-party URLs before Google News RSS items
+    direct = [c for c in pool if c.get("isDirect")]
+    rss = [c for c in pool if not c.get("isDirect")]
+    return direct[:28] + rss[: max(0, limit - len(direct[:28]))]
+
+
+def draft_single_day(
+    target_day: str,
+    now: datetime,
+    collected: list[dict],
+    errors: list[str],
+    args,
+    key: str,
+) -> None:
+    target = REVIEW / f"{target_day}.json"
+    existing_partial_items = []
+    if target.exists():
+        existing_doc = json.loads(target.read_text(encoding="utf-8"))
+        if not args.force and _is_day_fully_drafted(target):
+            print(f"{target.name} has already been drafted & published; leaving it unchanged.")
+            return
+        existing_partial_items = existing_doc.get("items", [])
+
+    is_today = target_day == now.strftime("%Y-%m-%d")
+    candidates = select_candidates_for_day(collected, target_day, is_today=is_today, limit=45)
     resolve_all(candidates)
     with ThreadPoolExecutor(max_workers=8) as pool:
         candidates = list(pool.map(enrich, candidates))
     for n, c in enumerate(candidates, 1):
         c["id"] = f"c{n}"
-    notes = data_notes(now)
+        c["directPrimary"] = is_clean_primary_source(c.get("url", ""), c.get("publisher", ""))
+
+    notes = data_notes(now) if is_today else []
     hotspots = hotspot_topics()
-    resolved = sum(1 for c in candidates if c.get("text"))
-    print(f"{len(collected)} news items collected, {len(candidates)} new candidates "
-          f"({resolved} with article text), {len(notes)} data notes.")
+    resolved_text = sum(1 for c in candidates if c.get("text"))
+    clean_primary = [c for c in candidates if c["directPrimary"]]
+    print(
+        f"[{target_day}] {len(collected)} total collected -> {len(candidates)} day candidates "
+        f"({len(clean_primary)} verified primary URLs, {resolved_text} with article text), {len(notes)} data notes."
+    )
     for error in errors:
         print("feed warning:", error)
+
     if args.dry_run:
-        print(json.dumps([{k: c.get(k) for k in ("title", "publisher", "url", "enrichError")} | {"text": (c.get("text") or "")[:120]}
-                          for c in candidates[:6]], ensure_ascii=False, indent=1))
-        return
-    if len(candidates) < 3:
-        print("Too few new candidates; no draft written.")
+        print(json.dumps([
+            {k: c.get(k) for k in ("id", "title", "publisher", "date", "url", "directPrimary", "enrichError")}
+            | {"text": (c.get("text") or "")[:120]}
+            for c in candidates[:10]
+        ], ensure_ascii=False, indent=1))
         return
 
+    if len(candidates) < 3:
+        print(f"[{target_day}] Too few new candidates ({len(candidates)}); no draft written.")
+        return
+
+    # Feed strictly clean primary-URL candidates to DeepSeek whenever >= 6 exist so zero items get quarantined
+    prompt_cands = clean_primary if len(clean_primary) >= 6 else candidates
     model, rounds, effort = get_scenario_settings("daily_digest", args.model, args.loop_rounds)
     base = os.environ.get("DEEPSEEK_BASE_URL", "").strip() or "https://api.deepseek.com"
-    payload = {"date": today, "hotspots": hotspots,
-               "candidates": [{k: c.get(k, "") for k in ("id", "title", "publisher", "date", "snippet", "text")} for c in candidates]}
-    try:
-        result, loop_meta = draft_digest_with_loop(key, model, base, payload, rounds=rounds)
-    except (OffPeakWindowGuardError, RuntimeError) as error:
-        print(error)
-        return
+    payload = {
+        "date": target_day,
+        "hotspots": hotspots,
+        "candidates": [
+            {k: c.get(k, "") for k in ("id", "title", "publisher", "date", "directPrimary", "snippet", "text")}
+            for c in prompt_cands
+        ],
+    }
+
+    result, loop_meta = None, None
+    if key and not args.fallback_only:
+        try:
+            result, loop_meta = draft_digest_with_loop(key, model, base, payload, rounds=rounds)
+        except (OffPeakWindowGuardError, RuntimeError, Exception) as error:  # noqa: BLE001
+            print(f"[{target_day}] DeepSeek loop failed ({error}); activating deterministic primary-portal fallback.")
+    if not result:
+        result, loop_meta = build_deterministic_fallback(candidates, hotspots)
+
     items = build_items(result, candidates, hotspots)
+    if existing_partial_items:
+        new_keys = {normal(it["title"]) for it in items}
+        for prev_it in existing_partial_items:
+            if normal(prev_it.get("title", "")) not in new_keys:
+                items.append(prev_it)
+
+    if not items:
+        print(f"[{target_day}] No publishable items built; skipping write.")
+        return
+
     REVIEW.mkdir(parents=True, exist_ok=True)
+    process_desc = (
+        f"DeepSeek（{loop_meta['model']} · effort={effort} · {rounds}轮专报自审迭代）初选起草，原文核验后发布"
+        if loop_meta.get("model") != "deterministic-fallback"
+        else "权威直连一手信源确定性自动摘编（原文首段核验兜底）"
+    )
     draft = {
         "schemaVersion": 1,
-        "date": today,
+        "date": target_day,
         "status": "pending",
         "generatedAt": now.isoformat(timespec="seconds"),
         "model": loop_meta["model"],
         "reasoningEffort": effort,
         "loopRounds": rounds,
         "usage": loop_meta,
-        "process": f"DeepSeek（{loop_meta['model']} · effort=max · {rounds}轮专报自审迭代）初选起草，原文核验后发布",
+        "process": process_desc,
         "reviewChecklist": [
             "逐条打开来源，核对数字、日期、机构名称与原文一致",
             "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
@@ -414,7 +805,47 @@ def main():
         "candidates": candidates,
     }
     target.write_text(json.dumps(draft, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Draft with {len(items)} items ({loop_meta['model']}, {rounds} rounds, score {loop_meta['initialScore45']}->{loop_meta['finalScore45']}) written to {target.relative_to(ROOT)}.")
+    print(
+        f"[{target_day}] Draft with {len(items)} items ({loop_meta['model']}, "
+        f"score {loop_meta.get('initialScore45')}->{loop_meta.get('finalScore45')}) written to {target.relative_to(ROOT)}."
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--hours", type=int, default=42, help="look-back window for news items")
+    parser.add_argument("--date", default="", help="draft a specific YYYY-MM-DD date")
+    parser.add_argument("--catchup-days", type=int, default=1, help="automatically backfill up to N missed previous days")
+    parser.add_argument("--force", action="store_true", help="re-draft even if target date already exists")
+    parser.add_argument("--model", default="", help="override DeepSeek model name")
+    parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")
+    parser.add_argument("--dry-run", action="store_true", help="collect candidates without calling the model")
+    parser.add_argument("--fallback-only", action="store_true", help="use deterministic direct-portal fallback without LLM")
+    args = parser.parse_args()
+
+    now = datetime.now(CHINA)
+    today = now.strftime("%Y-%m-%d")
+    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if not key and not args.dry_run and not args.fallback_only:
+        print("DEEPSEEK_API_KEY is not set; using deterministic primary-portal fallback mode.")
+        args.fallback_only = True
+
+    if args.date:
+        target_days = [args.date]
+    else:
+        pub_dates = _published_digest_dates()
+        target_days = []
+        for offset in range(max(0, args.catchup_days), 0, -1):
+            past_day = (now - timedelta(days=offset)).strftime("%Y-%m-%d")
+            if past_day not in pub_dates and not _is_day_fully_drafted(REVIEW / f"{past_day}.json"):
+                target_days.append(past_day)
+        target_days.append(today)
+
+    lookback_hours = max(args.hours, (len(target_days) + 1) * 26)
+    collected, errors = collect(now, lookback_hours)
+
+    for d_str in target_days:
+        draft_single_day(d_str, now, collected, errors, args, key)
 
 
 if __name__ == "__main__":
@@ -422,3 +853,4 @@ if __name__ == "__main__":
         main()
     except Exception as error:
         print("Daily digest draft failed:", error, file=sys.stderr)
+        sys.exit(1)
