@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T22:09:55+08:00",
+  "updatedAt": "2026-12-15T23:38:13+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 181
+      "count": 184
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 632,
+  "totalEntities": 635,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -2566,6 +2566,24 @@
         "subType": "official_document"
       },
       {
+        "id": "POL-DOC-auto-622991cf62757492",
+        "policyId": "auto-622991cf62757492",
+        "name": "关于做好2021年煤炭中长期合同监管工作的通知(发改办运行〔2021〕338号)",
+        "docNumber": "发改办运行〔2021〕338号",
+        "date": "2021-04-29",
+        "category": "supply",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-88aee07132b73db9",
+        "policyId": "auto-88aee07132b73db9",
+        "name": "关于引导加大金融支持力度 促进风电和光伏发电等行业健康有序发展的通知(发改运行〔2021〕266号)",
+        "docNumber": "发改运行〔2021〕266号",
+        "date": "2021-03-12",
+        "category": "planning",
+        "subType": "official_document"
+      },
+      {
         "id": "POL-DOC-auto-5ad553b6b33fe02e",
         "policyId": "auto-5ad553b6b33fe02e",
         "name": "关于推进电力源网荷储一体化和多能互补发展的指导意见(发改能源规〔2021〕280号)",
@@ -2662,6 +2680,12 @@
         "id": "POL-REF-发改体改规-2021-1595号",
         "name": "前序引用政策文件（发改体改规〔2021〕1595号）",
         "docNumber": "发改体改规〔2021〕1595号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-发改办运行-2020-902号",
+        "name": "前序引用政策文件（发改办运行〔2020〕902号）",
+        "docNumber": "发改办运行〔2020〕902号",
         "subType": "predecessor_cited_document"
       },
       {
