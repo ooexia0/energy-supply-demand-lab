@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-12-16T00:04:48+08:00",
+  "candidateCount": 7,
+  "items": [
+    {
+      "id": "cr-10.1016/j.gloei.2025.11.012",
+      "title": "Cluster-BiTCN-CAM: a clustering-guided bidirectional temporal convolutional network with channel attention for accurate and robust power load forecasting",
+      "authors": [
+        "Wang Xi",
+        "Tian Miao",
+        "Huang Hai"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2025.11.012",
+      "url": "https://doi.org/10.1016/j.gloei.2025.11.012",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2025.11.012",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129506",
+      "title": "Electric e-hailing fleets for urban power shortage mitigation via edge-intelligence-enabled predictive dispatch",
+      "authors": [
+        "Zhou Jianshu",
+        "Xiang Yue",
+        "Zhang Lili",
+        "Mu Xiaopeng"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-11",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129506",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129506",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115748",
+      "title": "Including social behaviour in demand modelling changes regional electricity demand estimates: insights from an Australian case study",
+      "authors": [
+        "Hofmann Benjamin",
+        "Vidanaarachchi Rajith",
+        "Shaw Marnie"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-14",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115748",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115748",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.enpol.2026.115776",
+      "title": "Navigating aviation decarbonization under deep uncertainty: A documentary-persona scenario assessment of SAF and low-carbon hydrogen pathways to 2050",
+      "authors": [
+        "Goncalves Waldir Gomes",
+        "Ramos Dorel Soares",
+        "Rego Erik Eduardo",
+        "Alonso Rafael Herrero"
+      ],
+      "journal": "Energy Policy",
+      "pubDate": "2026-12-13",
+      "year": 2026,
+      "doi": "10.1016/j.enpol.2026.115776",
+      "url": "https://doi.org/10.1016/j.enpol.2026.115776",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oa-10.1016/j.ijhydene.2024.06.342",
+      "title": "Integration of renewable energy sources in tandem with electrolysis: A technology review for green hydrogen production",
+      "authors": [
+        "Somtochukwu Godfrey Nnabuife",
+        "Abdulhammed K. Hamzat",
+        "James Ferris Whidborne",
+        "Boyu Kuang"
+      ],
+      "journal": "International Journal of Hydrogen Energy",
+      "pubDate": "2024-07-03",
+      "year": 2024,
+      "doi": "10.1016/j.ijhydene.2024.06.342",
+      "url": "https://doi.org/10.1016/j.ijhydene.2024.06.342",
+      "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0360319924025825/pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "The global shift toward sustainable energy solutions emphasises the urgent need to harness renewable sources for green hydrogen production, presenting a critical opportunity in the transition to a low-carbon economy. Despite its potential, integrating renewable energy with electrolysis to produce green hydrogen faces significant technological and economic challenges, particularly in achieving high efficiency and cost-effectiveness at scale. This review systematically examines the latest advancements in electrolysis…",
+      "candidateHint": "",
+      "citedBy": 538
+    },
+    {
+      "id": "oa-10.1007/s11135-026-02572-w",
+      "title": "Decoupling economic growth and CO2 emissions: a geopolitical comparison of the EU and GCC energy transitions",
+      "authors": [
+        "Nurcan Kilinc‐Ata",
+        "Bibin Xavier",
+        "Mohd Abass Bhat"
+      ],
+      "journal": "Quality & Quantity",
+      "pubDate": "2026-01-22",
+      "year": 2026,
+      "doi": "10.1007/s11135-026-02572-w",
+      "url": "https://doi.org/10.1007/s11135-026-02572-w",
+      "oaUrl": "https://link.springer.com/content/pdf/10.1007/s11135-026-02572-w.pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "软科学",
+      "topics": [
+        "电力经济耦合与行业分解",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "计量回归与因素分解"
+      ],
+      "abstract": "This study investigates the differing trajectories of carbon dioxide (CO 2 ) emissions decoupling in the European Union (EU) and Gulf Cooperation Council (GCC) countries from 1990 to 2023. Using the Decoupling Consistency Index (DCI) in conjunction with the Logarithmic Mean Divisia Index (LMDI) decomposition, we analyze the contributions of CO 2 , energy intensity, economic growth, and population to emissions changes across distinct periods. The results reveal that the EU has achieved absolute decoupling, driven by…",
+      "candidateHint": "",
+      "citedBy": 61
+    },
+    {
+      "id": "oa-10.1016/j.enbuild.2024.115067",
+      "title": "Demand response optimization for smart grid integrated buildings: Review of technology enablers landscape and innovation challenges",
+      "authors": [
+        "Liana Toderean",
+        "Tudor Cioara",
+        "Ionut Manuel Anghel",
+        "Elissaios Sarmas"
+      ],
+      "journal": "Energy and Buildings",
+      "pubDate": "2024-11-17",
+      "year": 2024,
+      "doi": "10.1016/j.enbuild.2024.115067",
+      "url": "https://doi.org/10.1016/j.enbuild.2024.115067",
+      "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0378778824011836/pdf",
+      "isOpenAccess": true,
+      "channel": "OpenAlex高被引检索",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "This paper provides a comprehensive overview and analysis of state-of-the-art technological advancements in building integration in smart grids, with a focus on enabling their participation in demand response (DR). We consolidate knowledge from high-quality sources on the main research topics, helping researchers, building owners, and energy stakeholders to stay informed about the latest developments, trends, and best practices in the field. Our review covers reputable journals papers that offer technological enabl…",
+      "candidateHint": "",
+      "citedBy": 128
+    }
+  ]
+}
