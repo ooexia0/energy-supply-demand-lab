@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T23:26:54+08:00",
+  "updatedAt": "2026-12-17T04:26:34+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 3,
+  "matchedCount": 2,
   "items": [
     {
       "feedId": "arxiv_ai_power",
@@ -46,29 +46,6 @@
         "keySentences": []
       },
       "keySentences": []
-    },
-    {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Synthesizing Extreme Computing Workload Scenarios for Grid-Interactive Data Center Studies",
-      "url": "http://arxiv.org/abs/2612.20701v1",
-      "date": "2026-12-13",
-      "snippet": "The rapid growth of artificial intelligence is making data centers increasingly significant electricity consumers, and their impact on power grid operation has attracted growing attention. Studies of this impact rely on computing workload data, which are scarce, especially for extreme conditions such as a high task cou",
-      "defaultHotspot": "aidc-power-2026",
-      "defaultTopics": [
-        "电力供需",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {},
-        "keySentences": [
-          "Studies of this impact rely on computing workload data, which are scarce, especially for extreme conditions such as a high task count, a high mean graphics processing unit (GPU) time per task, or both."
-        ]
-      },
-      "keySentences": [
-        "Studies of this impact rely on computing workload data, which are scarce, especially for extreme conditions such as a high task count, a high mean graphics processing unit (GPU) time per task, or both."
-      ]
     }
   ]
 }

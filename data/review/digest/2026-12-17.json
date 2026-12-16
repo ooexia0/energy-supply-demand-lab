@@ -1,0 +1,1050 @@
+{
+ "date": "2026-12-17",
+ "status": "partial",
+ "items": [
+  {
+   "title": "11月规上工业发电量同比增长2.5%、火电由降转增",
+   "summary": "国家统计局12月15日发布11月能源生产情况：规上工业发电量8079亿千瓦时，同比增长2.5%，10月为下降2.1%；1—11月规上工业发电量91107亿千瓦时、同比增长2.0%。分品种看，火电由降转增，同比增长2.9%；水电下降11.7%，降幅收窄7.2个百分点；核电、风电、太阳能发电分别增长9.2%、6.4%、13.4%，增速均有所放缓。同期规上工业原煤产量4.0亿吨、同比下降7.7%，天然气产量224亿立方米、增长2.6%。电力生产由降转增，火电在迎峰度冬期间的兜底保供作用进一步显现；水电出力偏弱、原煤产量同比下降，对电煤稳定供应和燃料成本形成一定压力。",
+   "topics": [
+    "电力供需",
+    "煤炭",
+    "天然气"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "winter-supply-2026",
+   "confidence": "high",
+   "reviewNote": "发电量为规上工业口径，非全社会用电量；原煤、天然气为规上工业产量，分品种增速均为同比。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "国家统计局：2026年11月，规上工业风电发电量增长6.4%",
+     "publisher": "世纪新能源网",
+     "date": "2026-12-16 22:35",
+     "url": "https://www.ne21.com/news/show-236981.html",
+     "feed": "官方发布"
+    }
+   ]
+  },
+  {
+   "title": "大渡河双江口水电站200万千瓦机组全容量投产",
+   "summary": "中国电建设计承建的大渡河双江口水电站1号机组日前通过72小时试运行，至此4台50万千瓦机组全部投产发电，总装机容量200万千瓦。电站设计多年平均发电量约77亿千瓦时，总库容29亿立方米；大坝设计坝高315米，为世界第一高坝，是兼具防洪、发电、水资源调配功能的控制性龙头水库电站。全容量投产后，将补齐大渡河干流龙头电站空白，与下游20个已投产梯级水库联合调度；全流域每年增加发电量约66亿千瓦时，年输送清洁能源超1000亿千瓦时，为流域水风光一体化基地建设提供调节支撑。",
+   "topics": [
+    "电力工程",
+    "水电",
+    "新能源"
+   ],
+   "projectStage": "并网投产",
+   "region": "四川",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "原文称机组“日前”通过72小时试运行，未披露具体投产日期；年输送清洁能源超1000亿千瓦时为全流域口径。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "中国电建设计承建的大渡河双江口水电站全容量投产",
+     "publisher": "世纪新能源网",
+     "date": "2026-12-16 22:35",
+     "url": "https://www.ne21.com/news/show-236964.html",
+     "feed": "电源与储能工程建设投产"
+    }
+   ]
+  },
+  {
+   "title": "南方电网启动低温雨雪冰冻四级应急响应",
+   "summary": "受寒潮影响，截至12月16日16时，南方电网输电线路覆冰157条，主要集中在贵州、云南、广西高寒山区。南方电网已启动低温雨雪冰冻灾害四级应急响应，组织力量下沉一线加强线路特巡特维，累计开展融冰作业36次，及时消除安全隐患。当前正值迎峰度冬保供关键阶段，高寒山区线路覆冰与融冰作业对电网安全稳定运行和群众温暖过冬形成阶段性考验；需持续做好覆冰监测预警、融冰除冰和应急抢修，保障南方区域电力可靠供应。",
+   "topics": [
+    "电力供需",
+    "南方区域"
+   ],
+   "projectStage": null,
+   "region": "南方区域",
+   "hotspot": "winter-supply-2026",
+   "confidence": "high",
+   "reviewNote": "覆冰条数、融冰次数均为截至12月16日16时口径；应急响应为四级。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "寒潮致157条线路覆冰南方电网启动融冰工作-中新网视频",
+     "publisher": "中国新闻网",
+     "date": "2026-12-17 00:46",
+     "url": "https://www.chinanews.com.cn/sh/shipin/cns-d/2026/12-17/news1078145.shtml",
+     "feed": "南方区域"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "b51495522389cbb8c28f1e4228815f42ca761e7f18d18fe233a67eccb3f0f5dd"
+   }
+  },
+  {
+   "title": "晋陕蒙新五家煤炭交易机构上线跨区域交易商互认",
+   "summary": "2027年度山西煤炭交易大会期间，晋陕蒙新五家煤炭交易机构同步上线跨区域交易商互认、价格指数共享两项服务。五家机构为晋陕蒙新四地煤炭交易中心及国能互通内蒙古网络科技有限公司，辐射企业用户超5.6万户，年平台交易量合计超20亿吨。企业在任一平台完成交易商资质注册，符合其他平台交易规则即可开展交易，无需重复备案。当前晋陕蒙新煤炭产量占全国81%、外调量占全国95%，此举有利于降低交易成本、推动煤炭资源在更大范围内高效配置，对稳定电煤跨区域采购和价格预期形成支撑。",
+   "topics": [
+    "煤炭",
+    "政策"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "五家机构含国能互通内蒙古网络科技有限公司；交易量为平台合计口径，产量和外调量为晋陕蒙新合计占比。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "中国煤炭主产区五机构上线跨区域交易商互认",
+     "publisher": "中国新闻网",
+     "date": "2026-12-16 20:38",
+     "url": "https://www.chinanews.com.cn/cj/2026/12-16/10749971.shtml",
+     "feed": "中国新闻网·财经能源"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "14c2ed491a6ea943784d370a3aaaf6786a2966f2be2dcd326a3f640d876d5bcd"
+   }
+  },
+  {
+   "title": "习近平在二十国集团峰会提出全球能源富足四点主张",
+   "summary": "当地时间12月15日，习近平主席在二十国集团领导人迈阿密峰会“能源富足”议题发表重要讲话，提出四点主张。一是大力提高能源可及性，优先解决发展中国家需求；二是切实维护能源安全，保障能源通道畅通，提升能源产业链供应链韧性，加强市场监测、维护能源价格稳定；三是稳步推进能源转型，支持各国基于本国国情自主选择转型路径；四是积极开展矿产合作。讲话指出，中国已建成全球最大可再生能源体系和最完整清洁能源产业链。相关主张有利于维护全球能源市场稳定和通道安全，对我国稳定能源进口预期具有参考意义。",
+   "topics": [
+    "政策",
+    "国际",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "讲话时间为当地时间12月15日；c3为同一讲话的专家解读，未另增数据。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "习近平在二十国集团领导人迈阿密峰会第二阶段会议关于“能源富足”议题的讲话（全文）",
+     "publisher": "国家能源局",
+     "date": "2026-12-16 06:05",
+     "url": "https://www.news.cn/politics/leaders/20261216/0823d9fe48994c4fa02f1781032fcc9b/c.html",
+     "feed": "国家能源局·官网发布"
+    },
+    {
+     "title": "推动全球能源及创新合作 中国有意愿、有方案、有能力",
+     "publisher": "中国新闻网",
+     "date": "2026-12-16 21:45",
+     "url": "https://www.chinanews.com.cn/gn/2026/12-16/10750023.shtml",
+     "feed": "中国新闻网·财经能源"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "1ecc88c92acb66065cf19d43f1ded84e4e43c00db6d8d4e093d4542f243d6541"
+   }
+  },
+  {
+   "title": "霍尔木兹海峡油轮遇袭增多、中东发运暂近战前水平",
+   "summary": "伊朗伊斯兰革命卫队称，四艘油轮在霍尔木兹海峡两侧遇袭爆炸起火；其中两艘在海峡以东进行船对船原油转运时爆炸，另两艘在海峡以西触雷起火，两艘为美方军事保护下的超级油轮。本周至少四艘船只遇袭，为11月以来单日最高。据Kpler数据，截至12月7日的七日内中东原油发运量仍接近战前水平，油轮通过海峡外转运枢纽接货以规避风险；伊朗表示已下令武装力量打破美方海上封锁，当日国际油价走高。海峡通航与原油外运风险上升，将放大国际油价和海运成本波动，需关注对进口燃料成本的传导。",
+   "topics": [
+    "原油",
+    "航运",
+    "霍尔木兹海峡"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "遇袭油轮为伊朗革命卫队单方面表述，船名、国籍和人员伤亡未披露；发运数据来自Kpler，油价仅表述为走高。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Four oil tankers on fire in Strait of Hormuz, Iran’s IRGC says",
+     "publisher": "The Times of Israel",
+     "date": "2026-12-17 02:45",
+     "url": "https://www.timesofisrael.com/liveblog_entry/four-oil-tankers-on-fire-in-strait-of-hormuz-irans-irgc-says/",
+     "feed": "International"
+    },
+    {
+     "title": "Oil shipments defy Iran attacks near Strait of Hormuz",
+     "publisher": "Transport Topics",
+     "date": "2026-12-17 02:30",
+     "url": "https://www.ttnews.com/articles/oil-shipments-defy-iran-attacks",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says four oil tankers were hit by explosions and fires near the Strait of Hormuz",
+     "publisher": "Türkiye Today",
+     "date": "2026-12-17 02:22",
+     "url": "https://www.turkiyetoday.com/region/iran-says-four-oil-tankers-were-hit-by-explosions-and-fires-near-the-strait-of-hormuz-3234685",
+     "feed": "International"
+    },
+    {
+     "title": "IRGC says four oil tankers exploded near Strait of Hormuz",
+     "publisher": "Middle East Eye",
+     "date": "2026-12-17 01:45",
+     "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-oil-tankers-exploded-near-strait-hormuz",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says 4 oil tankers hit by explosions, catch fire near Strait of Hormuz",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-17 01:27",
+     "url": "https://www.aa.com.tr/en/us-israel-iran-war/iran-says-4-oil-tankers-hit-by-explosions-catch-fire-near-strait-of-hormuz/4161811",
+     "feed": "International"
+    },
+    {
+     "title": "Oil rises on Iran blockade challenge, tanker attacks off Iraq and Saudi Arabia",
+     "publisher": "Al-Monitor",
+     "date": "2026-12-16 23:54",
+     "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia",
+     "feed": "International"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "cdd2279ea9b349247b483431030e9754defe451764d67f7d131d510af2aa1a4e"
+   }
+  },
+  {
+   "title": "高盛预计霍尔木兹海峡绕行管道投资将加快",
+   "summary": "高盛12月15日研究笔记预计，到2028年底，绕过霍尔木兹海峡的管道输送能力可覆盖战前波斯湾原油出口量的80%；2027年、2028年绕行管道能力每年增加近400万桶/日，相关投资约250亿美元。供应安全关切与液化天然气价格高企正带动液化项目投资；全球炼油能力扩张相对有限，预计2027年、2028年净增仅40万桶/日和30万桶/日。中东产油国加快出口通道多元化，短期仍难完全对冲海峡通航风险，国际原油和液化天然气价格易受地缘因素扰动，需持续跟踪对进口燃料成本的传导。",
+   "topics": [
+    "原油",
+    "天然气",
+    "霍尔木兹海峡"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "为高盛研究笔记预测，非实际投资或投产数据；炼油净增为全球预测口径，液化项目投资段落原文截断。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Goldman Sachs sees accelerated energy infrastructure investment following Hormuz disruptions",
+     "publisher": "Oil & Gas Journal",
+     "date": "2026-12-17 04:02",
+     "url": "https://www.ogj.com/general-interest/economics-markets/news/55425587/goldman-sachs-sees-accelerated-energy-infrastructure-investment-following-hormuz-disruptions",
+     "feed": "International"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "f22cb975ef0aec4e8fd71e3db7382cf01ea133306e691e4dfb013b73bf160df2"
+   }
+  },
+  {
+   "title": "美国得州、路易斯安那州推进算力中心配套燃气电源审批",
+   "summary": "美国得克萨斯州监管机构12月16日核准雪佛龙与合资方Joulent建设大型燃气电厂，为微软在二叠纪盆地的大型数据中心供电。路易斯安那州公共服务委员会同日就Meta与Entergy在里奇兰堂区配套建设七座燃气电厂、电池储能及输电设施方案进行表决，据公开报道投资约150亿美元；反对意见集中于电价负担和输电线路征地。大型算力负荷正带动配套燃气电源和输变电设施建设，成本分摊、土地征用与审批周期成为算力配套电源项目落地的主要约束。",
+   "topics": [
+    "电力工程",
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": "规划核准",
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "得州为监管机构核准；路易斯安那为委员会12月16日表决、结果未披露；投资额据公开报道，装机容量与投产时间未披露。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Chevron wins approval from Texas regulator for Microsoft data center power plant (CVX:NYSE)",
+     "publisher": "Seeking Alpha",
+     "date": "2026-12-17 02:10",
+     "url": "https://seekingalpha.com/news/4683473-chevron-wins-approval-from-texas-regulator-for-microsoft-data-center-power-plant",
+     "feed": "Frontier AI Power & Water"
+    },
+    {
+     "title": "Chevron wins Texas regulator permit approval for data center power plant",
+     "publisher": "Reuters",
+     "date": "2026-12-17 01:09",
+     "url": "https://www.reuters.com/business/energy/chevron-wins-texas-regulator-permit-approval-data-center-power-plant-2026-12-16/",
+     "feed": "International Grid & Power"
+    },
+    {
+     "title": "Opponents rally against Entergy Louisiana power project for Meta data center",
+     "publisher": "KSLA",
+     "date": "2026-12-17 03:04",
+     "url": "https://www.ksla.com/2026/12/16/opponents-rally-against-entergy-louisiana-power-project-meta-data-center/",
+     "feed": "Frontier AI Power & Water"
+    },
+    {
+     "title": "Louisiana Public Service Commission to vote today on Meta data center power plant expansion",
+     "publisher": "louisianaradionetwork.com",
+     "date": "2026-12-16 23:30",
+     "url": "https://louisianaradionetwork.com/2026/12/16/49296/",
+     "feed": "Frontier AI Power & Water"
+    },
+    {
+     "title": "Meta Funds Seven Gas Plants to Power Biggest Data Center",
+     "publisher": "EnergyNow.com",
+     "date": "2026-12-16 22:24",
+     "url": "https://energynow.com/2026/03/meta-funds-seven-gas-plants-to-power-biggest-data-center/",
+     "feed": "Frontier AI Power & Water"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-17T04:27:01+08:00",
+    "sha256": "67db6f7e836384a81ac677f321eb60b53b40ad49f0e821b71fb25b9a69dd2de1"
+   }
+  }
+ ],
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-17T04:19:45+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 28.4,
+  "finalScore45": 32.31,
+  "scoreGain45": 3.91,
+  "reasoningTokens": 76853,
+  "completionTokens": 87833,
+  "totalTokens": 160359,
+  "totalLatencySec": 347.71,
+  "pricingWindow": "off_peak",
+  "charCount": 2047,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 19171,
+    "completionTokens": 21185,
+    "totalTokens": 37187,
+    "latencySec": 87.33,
+    "deterministicScore45": 28.4,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 1.53,
+    "disciplineScore10": 10.0,
+    "structureScore8": 2.69,
+    "uniqueDomainTerms": 2,
+    "totalChars": 1902,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 9913,
+    "completionTokens": 12791,
+    "totalTokens": 31497,
+    "latencySec": 84.83,
+    "deterministicScore45": 29.47,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 3.63,
+    "disciplineScore10": 9.1,
+    "structureScore8": 2.56,
+    "uniqueDomainTerms": 4,
+    "totalChars": 2064,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语首句“当日能源电力运行呈现生产回稳、工程投产、保供承压态势”属标签式罗列，站位偏低，未从供需总体格局、度冬保供与绿色转型统筹的高度给出总体判断。",
+      "第1条末句“火电兜底作用增强”表述不完整、与“原煤减产”的因果衔接略生硬，未用“兜底保供”规范表述，也未区分发电量口径与电煤供应压力两条线索。",
+      "第2条（双江口）末句“为流域水风光一体化基地提供稳定性支撑”系直接搬用原文，缺少面向西南清洁能源基地调节能力的供需定位提炼。",
+      "原第8条单列路易斯安那表决且projectStage留空，与得州核准事件割裂，标题“方案表决”判断性不足；南网条目“处于度冬保供关键期”为泛化判断，未落到覆冰监测、融冰除冰等保供着力点。"
+     ],
+     "upgradesApplied": [
+      "导语改写为“全国电力供需总体平稳—电力生产由降转增、火电度冬保供支撑增强—龙头水电投产、寒潮覆冰应对—煤炭交易互认与G20主张—霍尔木兹风险推升油价”的专报式总体判断脉络。",
+      "各条统一按“总体判断或核心数据 → 分品种、分区域或规则内容 → 保供调节与燃料成本影响”三层组织，第1条改用“兜底保供作用进一步显现”，并将水电偏弱、原煤同比下降归并为电煤稳定供应和燃料成本压力。",
+      "第2条补充“补齐大渡河干流龙头电站空白、增强四川清洁能源基地调节能力”的供需定位，第3条落到“覆冰监测预警、融冰除冰和应急抢修”的保供着力点。",
+      "将得州核准与路易斯安那表决合并为一条“算力中心配套燃气电源审批”动态，明确规划核准阶段，并提炼为“算力负荷直接牵引新增燃气电源与输配电网投资、成本分摊与审批周期为主要约束”。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 8692,
+    "completionTokens": 11473,
+    "totalTokens": 30501,
+    "latencySec": 37.06,
+    "deterministicScore45": 32.31,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 3.64,
+    "disciplineScore10": 10.0,
+    "structureScore8": 4.49,
+    "uniqueDomainTerms": 4,
+    "totalChars": 2047,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "第二轮稿件中双江口、晋陕蒙新煤炭交易、霍尔木兹海峡、算力配套、G20讲话等条目存在超过95字的并列长句，将投产概况、工程参数与流域效益叠加为一句，不符合专报“分层断句、层次清晰”的写作习惯。",
+      "“为流域水风光一体化基地建设提供稳定性支撑”“大型算力负荷正直接牵引新增燃气电源与输配电网投资”等表述略带生造和翻译腔，不够贴近国内行业通用说法。",
+      "G20讲话四点主张以冒号后长句罗列，未按权威专报“一是……二是……三是……”的脉络展开，提炼站位和层次感不足。",
+      "11月发电量条目分品种增速以顿号串联、语序偏紧，标题表述与正文断句不够顺口。"
+     ],
+     "upgradesApplied": [
+      "按“投产概况—工程参数—流域效益”层次切分双江口条目，并对煤炭交易互认、霍尔木兹海峡遇袭、算力配套审批等长句改用分号和句号断句，全部控制在95字以内。",
+      "将“提供稳定性支撑”改为“提供调节支撑”，将“牵引新增燃气电源与输配电网投资”改为“带动配套燃气电源和输变电设施建设”，统一采用行业通用、庄重平实的表述。",
+      "G20讲话四点主张改用“一是……二是……三是……四是……”的权威专报脉络展开，四点主张层次更清晰、语感更稳重。",
+      "11月分品种发电增速改用分号分项列出，标题同步改为专报判断式陈述句，导语按“国内供需保供—煤炭市场—国际能源”脉络润色。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 39077,
+    "completionTokens": 42384,
+    "totalTokens": 61174,
+    "latencySec": 138.49,
+    "deterministicScore45": 31.85,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 3.63,
+    "disciplineScore10": 9.55,
+    "structureScore8": 4.49,
+    "uniqueDomainTerms": 4,
+    "totalChars": 2081,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语为四条事实并列平铺，“度冬保供进入关键阶段”与前后句衔接松散，未形成“供需总体态势—度冬保供重点—燃料市场信号—国际地缘扰动”的递进统领，专报判断感不足。",
+      "霍尔木兹海峡与高盛两条的收尾均落在“需关注（跟踪）对进口燃料成本的传导”，句式与落脚点雷同，且未区分当期地缘扰动与中期通道替代能力，论述有重叠。",
+      "算力条目“投资约150亿美元”未点明为七座燃气电厂口径、表决结果未作交代，“反对意见集中于电价负担”与原文（成本分担、输电线路用地争议）对应不严；南方电网条目“形成阶段性考验”“需持续做好……”略带表态口吻，提炼层级不高。",
+      "G20条目转述“支持各国基于本国国情自主选择转型路径”漏“和发展阶段”，与讲话原文口径有细微偏差；结尾“具有参考意义”偏虚，未回落到维护能源市场稳定、保障通道畅通与我国进口多元化的关联。"
+     ],
+     "upgradesApplied": [
+      "导语按“总体态势—度冬保供—煤炭市场—国际扰动”四层递进重写，首句直出总体判断，全篇压缩至180字内。",
+      "各条统一按“核心数据/规则—结构特征—供需与成本影响”组织；海峡条目落脚当期通航与油价传导，高盛条目落脚中期通道替代与炼油扩能偏慢，两条收尾分别表述、不再重复。",
+      "按原文逐项校准口径：算力条目标明150亿美元系七座燃气电厂投资（当地媒体口径）、表决结果未见公开披露，反对意见归为成本分担与输电线路用地；南方电网条目改为“阶段性压力”的平实判断；煤炭条目标明五家机构构成与“任一平台注册、其他平台互认”规则。",
+      "G20条目按讲话原文补齐“基于本国国情和发展阶段”等表述；全部统计锚点复核为零误差——8079亿千瓦时/2.5%（10月-2.1%）、火电2.9%、水电-11.7%（降幅收窄7.2个百分点）、核电9.2%、风电6.4%、太阳能13.4%、原煤4.0亿吨/-7.7%、天然气224亿立方米/2.6%；双江口200万千瓦、77亿千瓦时、29亿立方米、315米、20个梯级、约66亿千瓦时、超1000亿千瓦时；覆冰157条、融冰36次、四级响应；5.6万户、20亿吨、81%、95%；80%、近400万桶/日、约250亿美元、40万桶/日与30万桶/日。"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "全国电力供需总体平稳，11月电力生产由降转增，火电对迎峰度冬的兜底保供作用增强；大渡河双江口龙头水电站全容量投产，南方电网因寒潮覆冰启动四级应急响应，度冬保供进入关键阶段。晋陕蒙新五家煤炭交易机构上线跨区域互认，有利于稳定电煤采购和价格预期；G20峰会就全球能源安全与转型提出中国主张，霍尔木兹海峡油轮遇袭增多，国际油价有所走高。",
+ "skipped": "未收录国家电网党组学习、密云水库生态保护、企业融资并购与AI单次查询能耗等与供需平衡和工程节点关联较弱的材料；部分海外稿件正文为空、以观点评论为主或缺少可核实数据，未单列。",
+ "dataNotes": [
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-12-10为1017.6元/吨，比上期（2026-11-30）上升0.8%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-12-10为6538元/吨，比上期（2026-11-30）下降4.5%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-12-10为6561.4元/吨，比上期（2026-11-30）上升6.4%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-11为1085元/吨，比上期（2026-12-04）上升1.4%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  }
+ ],
+ "feedWarnings": [],
+ "candidates": [
+  {
+   "title": "国家电网公司党组传达学习习近平总书记近期重要讲话和重要指示精神",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-16 14:07",
+   "url": "https://www.cpnn.com.cn/news/nyqy/202612/t20261216_1933432.html",
+   "feed": "中国能源新闻网·能源企业",
+   "snippet": "中国能源新闻网一手直连发布：国家电网公司党组传达学习习近平总书记近期重要讲话和重要指示精神",
+   "isDirect": true,
+   "text": "来源： 能源中国客户端 时间： 2026-12-16 14:07 12月14日，国家电网公司党组召开会议，传达学习习近平总书记近期重要讲话、重要指示、重要文章、重要贺信和重要复信精神。国家电网党组书记、董事长张智刚主持会议、领学并讲话。国家电网党组副书记、总经理张文峰，国家电网党组副书记邵国勇，国家电网党组成员出席会议。 ▲阿坝—成都东1000千伏特高压交流工程线路 张智刚表示，要深入学习贯彻习近平总书记对法治宣传教育工作作出的重要指示精神，认真落实全国法治宣传教育大会部署，加快建设世界一流法治企业，大力提升依法治企能力，以高质量法治工作护航公司高质量发展。坚持把推动习近平法治思想深入人心作为首要任务，深入实施法治宣传教育法和“九五”普法规划，引导广大干部员工尊法学法守法用法，不断提高运用法治思维和法治方式深化改革、推动发展、应对风险的能力和水平。落实穿透式监管要求，健全内部监督管理和风险控制机制，筑牢依法合规经营防线，提升涉外法治能力，推进企业治理体系和治理能力现代化。 本网站所刊登的《中国电力报》、《中国能源观察》上的新闻，版权归中国能源传媒集团有限公司所有。未经授权，禁止下载使用。 《中华人民共和国电信与信息服务业务经营许可证》 编号：京ICP证090268号 京公网安备 11010202010453号 广告直拨：赵飞 13511058150",
+   "id": "c1",
+   "directPrimary": true
+  },
+  {
+   "title": "习近平在二十国集团领导人迈阿密峰会第二阶段会议关于“能源富足”议题的讲话（全文）",
+   "publisher": "国家能源局",
+   "date": "2026-12-16 06:05",
+   "url": "https://www.news.cn/politics/leaders/20261216/0823d9fe48994c4fa02f1781032fcc9b/c.html",
+   "feed": "国家能源局·官网发布",
+   "snippet": "国家能源局一手直连发布：习近平在二十国集团领导人迈阿密峰会第二阶段会议关于“能源富足”议题的讲话（全文）",
+   "isDirect": true,
+   "text": "——在二十国集团领导人迈阿密峰会第二阶段会议关于“能源富足”议题的讲话 当地时间12月15日，国家主席习近平在迈阿密继续出席二十国集团领导人第二十一次峰会，围绕“能源富足”和“创新”议题发表重要讲话。 新华社记者 谢环驰 摄 当前，国际能源格局深度调整，机遇和挑战交织叠加。二十国集团应当坚持多措并举，合力实现全球能源共享富足的美好愿景。中方愿提出4点主张。 第一，大力提高能源可及性。优先关注解决发展中国家需求，坚持人民至上，建设高效、普惠、可负担、有韧性的国际能源供给体系，提升能源基础设施互联互通水平，推动能源来源多元化。 第二，切实维护能源安全。加强政策沟通和协调，维护全球能源市场稳定。保障能源通道畅通，提升能源产业链供应链韧性。加强能源市场监测，维护能源价格稳定。 第三，稳步推进能源转型。支持各国基于本国国情和发展阶段自主选择能源转型路径。持续推动能源技术变革，拓展“绿色能源”合作，带动产业升级和优质技术普及。发达国家应该切实履行承诺，为发展中国家提供资金、技术、能力建设支持。 第四，积极开展矿产合作。强化政策协调和产业对接，帮助发展中国家在关键矿产国际合作中公平受益，构建开放包容、互利共赢、绿色清洁的矿产国际合作体系。 中国已经建成全球最大可再生能源体系和最完整清洁能源产业链，为各国获得清洁、可靠、可负担的能源提供了有力支撑。中方愿同各方一道，持续加强全球能源合作，共创清洁美丽的世界。",
+   "id": "c2",
+   "directPrimary": true
+  },
+  {
+   "title": "推动全球能源及创新合作 中国有意愿、有方案、有能力",
+   "publisher": "中国新闻网",
+   "date": "2026-12-16 21:45",
+   "url": "https://www.chinanews.com.cn/gn/2026/12-16/10750023.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：推动全球能源及创新合作 中国有意愿、有方案、有能力",
+   "isDirect": true,
+   "text": "合作进行时｜推动全球能源及创新合作 中国有意愿、有方案、有能力 当地时间12月15日，国家主席习近平在迈阿密继续出席二十国集团领导人第二十一次峰会时，围绕“能源富足”和“创新”议题发表重要讲话。 围绕“能源富足”议题，习近平指出，二十国集团应当坚持多措并举，合力实现全球能源共享富足的美好愿景。中方提出大力提高能源可及性、切实维护能源安全、稳步推进能源转型、 积极开展矿产合作4点主张。 中国现代国际关系研究院G20研究中心主任徐飞彪在接受总台环球资讯《合作进行时》采访时表示，习近平主席提出的这四点主张契合当前时代需求，具有两个鲜明特点。 “四点主张”涵盖能源可及、能源安全、能源转型与矿产合作，涉及当前全球治理的重点领域，也是国际社会高度关注的问题。“四点主张”不仅没有回避这些问题，而是形成了一个完整的政策闭环，为全球能源合作提供了一份完整、全面的解决方案。 “四点主张”坚持人民至上，强调包容与可持续发展，呼应了广大发展中国家的诉求，也呼应了世界各国人民对包容、可持续发展的期待。这是一套高效、普惠、包容的能源治理方案。 习近平在讲话中表示，中国已经建成全球最大可再生能源体系和最完整清洁能源产业链，为各国获得清洁、可靠、可负担的能源提供了有力支撑。中方愿同各方一道，持续加强全球能源合作，共创清洁美丽的世界。 徐飞彪认为，中国在绿色能源发展的硬实力和软实力两个方面都具有优势，已经成为绿色能源发展的“优等生”，影响力也在逐步扩大： 在硬实力方面，中国在资源、技术、产业以及绿色融资方面都具有明显的优势。 中国在绿色治理、绿色发展和绿色转型等方面的理念，也越来越得到全球南方国家的认同和认可。 徐飞彪认为，在持续加强全球能源合作、共建清洁美丽世界方面，中方既有意愿，也有方案，也有能力。习近平主席讲话中提出的“四点主张”所涉及的领域，中国都能够发挥作用，作出贡献。 在能源可及方面，中国可以提供绿色、清洁、可及的能源产品。目前，中方已是相关产品的重要提供者。 在能源安全方面，中国提出的是比较均衡、共同安全的方案。 在能源转型和矿产合作方面，中国的优势则更加明显。 当前，世界百年变局加速演进，科技创新和产业创新方兴未艾，世界发展格局深刻调整。 习近平指出，中国主张人工智能应秉持以人为本、向上向善理念，确保其始终成为人类的可控可信工具，始终有利于生产力发展和社会进步，始终有利于提高人民生活水平，始终有利于世界和平稳定。 中国发起成立世界人工智能合作组织，还将建设“新兴技术治理联合研究中心”，欢迎二十国集团成员积极参与。各方要坚定合作信心，坚持互利共赢，让智能技术安全、可靠、普惠，更好造福全人类。 徐飞彪表示，这为人工智能治理和发展提出了“一个总体定位、三个有利于”的标准。这实际上将人工智能治理推到了一个新的高度。 其中，“以人为本、向上向善”是理念；确保人工智能“始终成为人类的可控",
+   "id": "c3",
+   "directPrimary": true
+  },
+  {
+   "title": "北京密云将加大密云水库保护力度 筑牢首都东北部生态屏障",
+   "publisher": "中国新闻网",
+   "date": "2026-12-16 20:54",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-16/10749975.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：北京密云将加大密云水库保护力度 筑牢首都东北部生态屏障",
+   "isDirect": true,
+   "text": "中新网 北京12月16日电 (记者 陈杭)2027年，北京市密云区将加强生态文明建设，筑牢首都东北部生态屏障。加大密云水库保护力度，严格落实《密云水库水源保护条例》，推动市区两级重点任务落地见效。大力实施水生态建设工程，扎实开展水源涵养林、库滨带、生态廊道和植草过滤带建设，推进湿地生态系统保护，深化生态清洁小流域治理，增强水土保持功能。 --> 15日，北京市密云区第四届人民代表大会第一次会议召开，密云区人民政府代区长丁章春作政府工作报告。 密云水库水质持续保持国家地表水Ⅱ类标准 五年来，北京市密云区水源保护成效稳步提升。严格落实《密云水库水源保护条例》，推进实施41项区级重点任务，密云水库水质持续保持国家地表水Ⅱ类标准，累计向下游生态补水20.3亿立方米。深化密云水库上游地区协作机制，统筹推进水环境治理和水生态修复，高标准实施水库上游清洁小流域综合治理工程。 同时，成功争取密云水库防灾减灾及蓄水能力提升项目，一级区内大沽高程160米及以下1152宗农宅全面腾退，12个防洪能力提升及生态修复类项目基本完工，密云水库防汛减灾能力进一步提升。 五年来，密云区都市型现代农业提质培优。全面推行“田长制”，守住耕地保护红线和粮食安全底线，累计建成高标准农田3.4万亩。大力发展绿色有机农业，有机认证农产品年产量达4.2万吨。持续擦亮密云水库鱼、蜂盛蜜匀、密云八珍等特色农业品牌，密云水库鱼实现全域有机认证，蜂产业规模位居全市第一，21家经营主体被认定为“北京优农”品牌。重点发展西红柿产业，种植面积4000亩，建成全市唯一的西红柿特色产业集群核心区。 2027年，密云区将加强密云水库一级保护区腾退空间生态修复和利用，推动沙河、走马庄地块安置房项目完工交付。大力实施水环境治理工程，持续开展上下游联建联防联治，积极推动密云水库流域主要污染物来源调查、溯源解析和迁移转化规律研究。严格规范旅游业态，加强农村污水、垃圾等全流程监管，协同推进总氮治理。持续开展密云水库流域绿色有机种植，减少农业面源污染。加大库区巡查管护力度，强化智慧应急管理等科技平台应用。 该区将积极创建国家水土保持示范区，全面提升水土保持和水源涵养能力。大力实施水资源利用工程，深化净水渔业发展，推进育苗本地化、放流科学化、渔业品牌化，探索水库下游特色水产养殖。加强下泄水资源利用，积极拓展亲水场景，发展水岸经济，激活滨水空间。大力实施水文化传承工程，深化水源保护相关法规宣传教育。加强密云水库保护公益基金会管理，建好“水库儿女”志愿服务队，用好密云水库展览馆，讲好新时代水源保护故事，营造“全民爱水、人人护水”的浓厚氛围。(完) 【编辑:徐世傲】 更多精彩内容请进入社会新闻 发表评论 文明上网理性发言，请遵守新闻评论服务协议 社会新闻精选： 甘肃会宁地震救治一线：风雪中的生命接力 2026年12月16日 16:11:21 ",
+   "id": "c4",
+   "directPrimary": true
+  },
+  {
+   "title": "中国煤炭主产区五机构上线跨区域交易商互认",
+   "publisher": "中国新闻网",
+   "date": "2026-12-16 20:38",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-16/10749971.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：中国煤炭主产区五机构上线跨区域交易商互认",
+   "isDirect": true,
+   "text": "中新社 太原12月16日电 (记者 杨杰英)2027年度山西煤炭交易大会15日至16日在山西太原举行。记者从会上获悉，晋陕蒙新五家煤炭交易机构于大会期间同步上线跨区域交易商互认、价格指数共享两项服务。今后，企业在任一平台完成交易商资质注册，在符合其他平台交易规则的前提下，即可在其他四家平台开展交易，无需重复备案。 --> 五家机构包括中国太原煤炭交易中心、陕西煤炭交易中心有限公司、内蒙古煤炭交易中心有限公司、新疆煤炭交易中心有限公司及国能互通内蒙古网络科技有限公司。五家机构辐射企业用户超过5.6万户，年平台交易量合计超过20亿吨。 中国太原煤炭交易中心注册交易商达33400户，遍布全国31个省区市，年平台交易量超过10.52亿吨，年现货交易量超过2亿吨，年资金结算量达2000亿元人民币。 此前，五家机构于2023年11月签署《煤炭主产区(晋陕蒙新)交易机构战略合作框架协议》；2025年8月上线煤炭主产区(晋陕蒙新)交易合作专区，实现挂牌、竞价、询价等交易预告互发共享；2025年12月，由五家机构共同参与起草的全国首部《煤炭现货交易规则》团体标准发布，填补国内煤炭现货交易规则的制度空白。 记者16日从中国太原煤炭交易中心获悉，当前，晋陕蒙新煤炭产量占全国81%、外调量占全国95%。 中国太原煤炭交易中心有限公司商品交易部副部长张丁表示，跨区域交易商互认和价格指数共享将降低交易成本、提高交易效率，推动煤炭资源在更大范围内高效配置，也为全国统一大市场建设提供大宗商品领域样本。(完) 【编辑:张子怡】 更多精彩内容请进入财经频道 发表评论 文明上网理性发言，请遵守新闻评论服务协议 经济新闻精选： 西北首条高速公路零碳运输通道投运 2026年12月16日 16:45:17 从“批发集散地”到“消费目的地”：濮院毛衫年末零售升温 2026年12月16日 15:56:28 前11个月北京服务机器人产量同比增长两倍 2026年12月16日 15:33:05 业内探讨推动消费纠纷处置从被动接诉转向前置化解 2026年12月16日 14:26:23 粤见先进制造：从“三来一补”到领航级工厂 广东家电四十年跃迁 2026年12月16日 14:01:14 华北工业重镇布局氢能新赛道 “钢城”长出“氢”链条 2026年12月16日 13:41:47 （经济观察）外国游客“深度游”中国 解锁消费新场景 2026年12月15日 11:32:23 从单兵作战到抱团共赢：浙商全球化如何跑稳下一程？ 2026年12月14日 14:41:55 冰雪热带火“冷装备” 国产滑雪手套订单已排至2027年 2026年12月14日 06:46:29 福州新增一条至新加坡往返定期直飞航线 2026年12月12日 14:09:50 --> 换一批 --> 推荐阅读 1/6 2/6 3/6 4/6 5/6 6/",
+   "id": "c5",
+   "directPrimary": true
+  },
+  {
+   "title": "Goldman Sachs sees accelerated energy infrastructure investment following Hormuz disruptions",
+   "publisher": "Oil & Gas Journal",
+   "date": "2026-12-17 04:02",
+   "url": "https://www.ogj.com/general-interest/economics-markets/news/55425587/goldman-sachs-sees-accelerated-energy-infrastructure-investment-following-hormuz-disruptions",
+   "feed": "International",
+   "snippet": "Oil & Gas Journal",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNaXVMakdtSkRxUHBYY1FiY19Na1htVFpvRHNkZVRYNmJtaHNpOWFoZ2tpcHZKa0J5ZndDSHQtMzNIbEo3bDcxSkNXMmNqaFhFb0dFUmJoTXVRbzc1SGNzTlgyLVpDU1h6MDY2Q25FMlZ1Mm5VaWRUczFnVWtMeVEtaVJ5bmd4QTVMYml0MTNQMmJvSTJMUTZybFp5d1pHQ1Z6YlkzeHFSXzFoclp2cVhNU2FaQi1QRFFJcTJDUFJsb0x4WlJidUotQVdnV2t3b1VZN0RvTXhfX0FnTURWUWt0VUZFRjV3MTZQcFRnLW9uTG15eFk?oc=5",
+   "text": "Oil pipeline capacity bypassing the Strait of Hormuz could accommodate the equivalent of 80% of prewar Persian Gulf oil exports by yearend 2028 as Middle Eastern producers expand alternative export routes, Goldman Sachs said in a Dec. 15 research note. The bank expects the disruption to energy trade through the strait to drive investment in transportation infrastructure, LNG production, and supply diversification. Investment prospects vary considerably across sectors, however, with limited expansion expected in global refining capacity despite strong margins. Goldman Sachs projects that pipeline capacity bypassing Hormuz will increase by nearly 4 million b/d in each of 2027 and 2028, with the expansion requiring an estimated $25 billion in investment. Global refining capacity, by contrast, is expected to register only modest net growth through 2028 despite record refining margins for much of 2026. In a November oil market outlook, Goldman Sachs projected net global refining capacity additions of just 400,000 b/d in 2027 and 300,000 b/d in 2028. Elevated LNG prices and concerns over supply security are also encouraging investment in liquefaction projects. Goldman Sachs projects a 60",
+   "id": "c6",
+   "directPrimary": true
+  },
+  {
+   "title": "OPEC Pushes Back Against IEA's Oil Glut Forecast for 2027",
+   "publisher": "Caspian Post",
+   "date": "2026-12-17 04:01",
+   "url": "https://caspianpost.com/energy/opec-pushes-back-against-iea-s-oil-glut-forecast-for-2027",
+   "feed": "International",
+   "snippet": "Caspian Post",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM3gxRlJIZUxDM09HWGJRRHhsQ2VxSkNxTnB3VFk0TjliZGdUa2cwN1R4cWFwZXVRNGV2N1BrYl8xZWFGTnhtdXB2V050cThITFRhQlE5bnl1Sy0xUnF0UlpQMnlfV3dTc2VkejFOc1JDLWJGS2JRVG1VZ2plZ19ZUFJqOTFNam5lcXBXdkE2c3RIUQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c7",
+   "directPrimary": true
+  },
+  {
+   "title": "Texas Approves Chevron Power Plant for Microsoft Data Center",
+   "publisher": "Bloomberg.com",
+   "date": "2026-12-17 03:33",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/texas-approves-chevron-power-plant-for-microsoft-data-center",
+   "feed": "International Grid & Power",
+   "snippet": "Bloomberg.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVTdBSjZLS3Y0c0Q2UzJYUEcyLXNwcW5Vbk96aFRGRDJPNFdLaWZBcThxY0c5UFkzcVY2S3IxZTRBN09jWW1LdkZlQXY0M0pxVU5fMGNyRVVYSGlUNnh0dWF6ZmRKY3kwY2tkTF9VUGc2MzdkT180eVlGSUZPWHpleGtGZ1hFbE0tTXNWNEtkNV91LWVTemNUUC05emwxZVhSSXpVQ2R4ZmM3V0x2Si1wQg?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c8",
+   "directPrimary": true
+  },
+  {
+   "title": "Opponents rally against Entergy Louisiana power project for Meta data center",
+   "publisher": "KSLA",
+   "date": "2026-12-17 03:04",
+   "url": "https://www.ksla.com/2026/12/16/opponents-rally-against-entergy-louisiana-power-project-meta-data-center/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "KSLA",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQ0NVYzJhWXJGMkRXdUxNUmt3NF9uX0NhWGJUQXVYeUZyck9razdQZmxMS3FYcFV0TV9xclI2LW5YQ19MNWZNbGcxcmtBbms2cVNWOGFsc01fN3RNcmhyNFByZ19wU3FVbEJEYldsZ2t3YVFaZk5PUUJmQjEyTnphVEFELVc4Wm9JRV9XX2pXX3NvVnZYZDByWDRuVHluYUVscXVNdzBjY1fSAbwBQVVfeXFMTnlWeFkxZkg0dzVHcGlTSWlVTVNaRl9fMFlsNEpHdHpHNG1kZUlFUFpZWEtkWFRKLUgwY1RQYVFrRE92dDBTU3czR0FYd0JNYmZRU1FyanNqcXFqZFNVVU9BX21LeHl3V215Q1VDaXIyaDFnOHNMNkx6UlhpanhBZHlMSjdudUJ2OHlJaXpraXpFWTgyb0dfOGtER0xkZUE0YVpjS0Rwb3pLMFJZM0txQVExdkgxZ2ZCcHpHZlU?oc=5",
+   "text": "SHREVEPORT, La. (KSLA) - Opponents of a proposed data center power project spoke against it at a rally outside the Shreveport Convention Center and during public comment at the Public Service Commission meeting. The project is Entergy Louisiana’s proposal to build new power infrastructure for Meta’s Hyperion data center in Richland Parish. The proposal would add seven natural gas power plants, battery storage and new transmission infrastructure. People who oppose the project gathered outside before the commission met. They brought signs expressing their views. Jessica Salas, a member of the Party for Socialism and Liberation, said the rally was about getting people ready for what came next. “Today the PSC is voting on whether or not to approve seven additional power plants to help power Meta’s data center in Richland Parish,” Salas said. “So we came out today to rally all of the people who are against this expansion to come out and voice the concerns that we have, and to speak out against it and to prepare everyone for going and making public comment.” Opponents, including the Alliance for Affordable Energy and the Louisiana Landowners Coalition, say their biggest concern is who pa",
+   "id": "c9",
+   "directPrimary": true
+  },
+  {
+   "title": "BREAKING NEWS: Is up to $4.8 Billion in New Federal Funding Headed to Utah for Geothermal Work Courtesy of Fervo Energy? Perhaps So.",
+   "publisher": "Utah Money Watch",
+   "date": "2026-12-17 03:03",
+   "url": "https://www.utahmoneywatch.com/breaking-news-is-up-to-4-8-billion-in-new-federal-funding-headed-to-utah-for-geothermal-work-courtesy-of-fervo-energy-perhaps-so/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Utah Money Watch",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQR01yTWprbS1Kd0JsZzdZYk9vZHNqbzlJa3NrcmFRZGVUQzRHQW9VYW1oV1JtQXFHTkxDdjdSUTBTcTFBVDVLbW9LTVB6ZXZlSVhnSnRrUFRTRTlESW1SaFJNWHhwb0xZaGQ0VDVFWGRzZzQ2eUUwQ1VDMEdjSVpfZU5IM1ZYcmFETzk3ZlFJU1lZbG5NRTZIUG4ycFIxRXRrSFFnOEtpVE1RZWltYlFxSDVwN2ZKRXNvWm1HUndWMG9aYTFhMTNxbmRZc0RZRlc0N0JKN09JRTdaemR1aEZHRi1oVUFNc2NLOW1uRktPWTl6dw?oc=5",
+   "text": "16 December 2026 — BEAVER COUNTY, Utah and HOUSTON, Texas — Houston-based Fervo Energy Company (Nasdaq: FRVO) has landed a conditional commitment for up to $4.8 billion in federal financing to significantly expand its geothermal electricity generating operations in southwestern Utah. According to Fervo , it's the largest financing commitment in the history of the geothermal power industry. And one of the keys to securing nearly $3 billion of that financing could very well be Google . Buried in a footnote in a Form 8-K filed this morning by Fervo with the Securities and Exchange Commission ( SEC ) are two requirements the company must meet to qualify for the second, and substantially larger, portion of its proposed federal loan. Among them is securing an agreement acceptable to the U.S. Department of Energy ( DOE ) to sell the electricity generated by an additional 600 megawatts (MW) of geothermal generating capacity in Beaver County. As it turns out, less than four months ago, Fervo agreed to offer Google the opportunity to purchase approximately 600MW of additional geothermal power from its Cape Station development. And there's already a proposed location in Beaver County where Go",
+   "id": "c10",
+   "directPrimary": true
+  },
+  {
+   "title": "Four oil tankers on fire in Strait of Hormuz, Iran’s IRGC says",
+   "publisher": "The Times of Israel",
+   "date": "2026-12-17 02:45",
+   "url": "https://www.timesofisrael.com/liveblog_entry/four-oil-tankers-on-fire-in-strait-of-hormuz-irans-irgc-says/",
+   "feed": "International",
+   "snippet": "The Times of Israel",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPS2l2eUh0Mkt0NFdzbHkzSElhUUJhOUhoYU9pNVJpZE4ybTdaZURtbHBDcE5LTUZFOTR0WS14QWY4SHYwNENoT2NBNmNRLXU4YTVweGFnNHA1LTVFSjVtQTYzMmk3N2VJNUJ3bW9IT2RlQkpaVFZCak1RdTdkOXJueUlTei1tRGpkWk1sbkZEWGVoMTMyU3E1RXR1T1ZfZkFySVhocU10WDdGQQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c11",
+   "directPrimary": true
+  },
+  {
+   "title": "Texas Data Centers Could Use Billions of Gallons of Water",
+   "publisher": "Newsweek",
+   "date": "2026-12-17 02:43",
+   "url": "https://www.newsweek.com/texas-data-centers-water-consumption-12830465",
+   "feed": "International Grid & Power",
+   "snippet": "Newsweek",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5rNXQyeFFMcDNqcnhuZmNlQUdueHpIV2NnU21Nc01ueEJaNFBJMkE4a2syOFg1MGFBUzRFcVQycXR6UHg4SGNrWmk2WFlBS2ZqWU8tTlZtX1FibFBSVXRlVXNma0dVY091Njl5RmtfZk5qUGdIc00wVXJB?oc=5",
+   "text": "U.S. News Politics AI Politics Tech Fact Check Sports Global Iran War Russia-Ukraine Middle East China And Asia Live Blog Better Planet All World News Lifestyle Family & Parenting Entertainment Travel Pets Automotive Relationships Science Health Personal Finance Better Workplaces Readers Choice Opinion My Turn All Opinion Rankings Health Corporate Responsibility Finance Products Education Work All Rankings Watch The 1600 The Royal Report Unconventional From The Paddock Newsmakers Social Facebook Instagram YouTube Reddit TikTok Twitter/X Extra Newsletters Dare to Dream Events Essays Podcasts Vantage Insights Magazine CEO Circle Announcements Leadership Dev Pragad Proposed data centers across Texas could use at least 4.4 billion gallons of water annually, according to a recently released report by the Electric Reliability Council of Texas (ERCOT). The ERCOT survey found that 57 percent of planned water withdrawals were concentrated around Dallas-Fort Worth. However, 104 facilities did not provide estimates, leaving the full scale of potential demand unclear. The findings come as Texas faces a surge in proposed data center developments, with electricity demand from the facilities pote",
+   "id": "c12",
+   "directPrimary": true
+  },
+  {
+   "title": "Oil shipments defy Iran attacks near Strait of Hormuz",
+   "publisher": "Transport Topics",
+   "date": "2026-12-17 02:30",
+   "url": "https://www.ttnews.com/articles/oil-shipments-defy-iran-attacks",
+   "feed": "International",
+   "snippet": "Transport Topics",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1COFdMaWVYdWFpQkk1d2lHOHI3TUNXUWVHRHY5VXp2THdyazZRWUtyY1UxYXRPdEV6QmlmN0RoZkdsOEVhZnB4NEtmdGFlOWNoUUFUdWs4QVZZNU5KVHByVTZxV2RIVDRGUVdERk1SNlY?oc=5",
+   "text": "Copied to clipboard if (window.device == 'mobile') { googletag.cmd.push(function () { googletag.defineSlot('/21737348341/ttnewscom/sticky', [[1, 2], 'fluid'], 'div-gpt-ad-22743841422-0').addService(googletag.pubads()); googletag.display('div-gpt-ad-22743841422-0'); }); } --> if (window.device !== 'mobile') { googletag.cmd.push(function () { googletag.defineSlot('/21737348341/ttnewscom/sticky', [[1, 1]], 'div-gpt-ad-22743841422-0').addService(googletag.pubads()); googletag.display('div-gpt-ad-22743841422-0'); }); } --> Government Business Safety Fuel Logistics Oil shipments defy Iran attacks near Strait of Hormuz Regional exports remain near prewar levels as tankers use cargo-transfer hubs outside the waterway Bloomberg News December 16, 2026 1:30 PM, EST A tanker and other ships in the Gulf of Oman near the approaches to the Strait of Hormuz on Dec. 3. (Associated Press) Key Takeaways: Iran intensified attacks on Middle East shipping earlier this week, with at least four vessels reporting attacks, the highest daily tally since November. Middle East oil shipments averaged nearly prewar levels in the seven days through Dec. 7, according to Kpler data. Maritime security firm Control R",
+   "id": "c13",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran says four oil tankers were hit by explosions and fires near the Strait of Hormuz",
+   "publisher": "Türkiye Today",
+   "date": "2026-12-17 02:22",
+   "url": "https://www.turkiyetoday.com/region/iran-says-four-oil-tankers-were-hit-by-explosions-and-fires-near-the-strait-of-hormuz-3234685",
+   "feed": "International",
+   "snippet": "Türkiye Today",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM1VoeTBLZzFia0lpTkZBQjJJWGpiWHpucXlQX1BBQ1lTUWZZWWJxQjZJYlk2SzdLd3pCV29MSjhBNjhCd1hia2J5MS1XR0E0UDh6aG9iUEF5ZFAtdE14ZXVSWXFwR1hDb2tDbVk3WlJVdkhFVFloT0dIOUsydVNlUnUtWHp6YWp3cndWWURVc3M2bmpPM01hMGJ4M2huaTNMTldqNHo0WGxCcXJoTU5BU1haaVNlTmhHSGZPb3lYVmVQRTF4SWtMdw?oc=5",
+   "text": "I ran's Revolutionary Guard Corps (IRGC) said Wednesday that four oil tankers were hit by explosions and caught fire in waters on both sides of the Strait of Hormuz. It is the latest in a run of incidents the force has reported in the waterway this week. In a statement, the IRGC Navy said two of the vessels were struck by explosions while transferring crude oil from ship to ship east of the strait on Wednesday afternoon. The other two hit naval mines west of the passage, setting off blasts and major fires, it said. The IRGC said two of the four ships were supertankers allegedly operating under US military protection. It did not name the vessels or give their nationalities or owners, and it gave no information on possible casualties. The two tankers hit east of the strait were engaged in ship-to-ship transfers when the explosions occurred, according to the IRGC. In such operations, crude oil is pumped between vessels that are moored alongside each other, often at sea rather than in port. The statement did not say what caused those blasts. The IRGC attributed the explosions west of the waterway to naval mines, which struck the other two tankers and ignited what it described as major ",
+   "id": "c14",
+   "directPrimary": true
+  },
+  {
+   "title": "Neuralwatt Raises $7-MM Seed Round for Data Center Power Software",
+   "publisher": "Pipeline and Gas Journal",
+   "date": "2026-12-17 02:10",
+   "url": "https://pgjonline.com/news/2026/december/7-mm-seed-round-neuralwatt-to-scale-software-that-frees-stranded-power-capacity-in-data-centers",
+   "feed": "International Grid & Power",
+   "snippet": "Pipeline and Gas Journal",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQ2EwT2ZKT2lBdlNJZDhRWkJxZ0xlakpSUnZtd0tMUXB3SS1Xd01lZGJOalF0SU1jOUVZYXJWVXExcmh0TjZ1SHdQTUtRR1Zhc1FlYmpNWnNJSU1jNnlnQXpmT3VBaS1uYWdJVWNUdVMtSGhHVUVqSzFPdFk3ald6Vkxld0stOFRZY2pIZEp0N1lGMDJqN282dHg0LVc2TWF6WmhwWHl1dHFZQ2QwcUk0NTJlUXhuVS1wYW5mQlZHS3MtaHluV2pyYjdLMjdtVG5Lc1E?oc=5",
+   "text": "Neuralwatt has raised a $7 MM seed round led by Blue Bear Capital to deploy its software that meters and optimizes the power used by AI workloads in existing data centers. (P&GJ) — Neuralwatt, a Seattle-based developer of energy-optimization software for AI compute and data center infrastructure, has raised a $7 MM seed funding round led by Blue Bear Capital, bringing its total funding to $9.25 MM, the company announced on Dec. 15. Powerhouse Ventures, Remarkable Ventures Climate (RVC), Translink Capital via the BIPROGY and Translink Sustainability & Innovation Fund, and Banyan Ventures also took part in the round. The company said the funding marks its move from pilot validation to full enterprise deployment, and it will scale its engineering and deployment teams. The U.S. Department of Energy expects U.S. data centers to consume between 6.7% and 12% of the nation's electricity by 2028, while the International Energy Agency finds data centers run at only about half of their installed power capacity. Neuralwatt's software measures and optimizes the energy behind workloads so that unused power can be put to work. \"AI has reached an inflection point, where access to power, not access",
+   "id": "c15",
+   "directPrimary": true
+  },
+  {
+   "title": "Chevron wins approval from Texas regulator for Microsoft data center power plant (CVX:NYSE)",
+   "publisher": "Seeking Alpha",
+   "date": "2026-12-17 02:10",
+   "url": "https://seekingalpha.com/news/4683473-chevron-wins-approval-from-texas-regulator-for-microsoft-data-center-power-plant",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Seeking Alpha",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPb21JOVVRSWJWWUxnYWd5T1o1T0FmS3N5TTZYZTFJcTRuMmxsQWJMSk5aZzVQbVF0dXVwaW1nZlEyTi1lbFE5VnlHSG5aZXdqZVNiM3lEdm5mX25jRG1Rc3h6Rkk4ZmhsSnJLUUdUMWtSU2JyNklRV2JWdDhYaUhqZDRrS25HNGQyZ2dJRGZULVpWQUF3N2VJU2dfYXpablNrVmlRNFdZRGpxSmN5TE5xRGlWWHNrVl9CRmc?oc=5",
+   "text": "Justin Sullivan/Getty Images News Chevron ( CVX ) and joint venture partner Joulent received approval from Texas regulators Wednesday to build a massive gas-fired power plant to support a large Microsoft ( MSFT ) data center in the Permian Basin, marking the latest step",
+   "id": "c16",
+   "directPrimary": true
+  },
+  {
+   "title": "Democrats want to tax AI data centers' power use as household utility bills rise",
+   "publisher": "CBS News",
+   "date": "2026-12-16 17:51",
+   "url": "https://www.cbsnews.com/news/democrats-ai-data-center-tax-utility-bills/",
+   "feed": "International Grid & Power",
+   "snippet": "CBS News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE00cmZSNlR5OU5xWmdTSTRobDVubVNSRERiaElDVHRrRWZmSXM4U1M3QVNjQTcwWnJVelZERkJFTFNfUW5ZVW9zMlhEYVp0UjduYXQ5ZHZCNEYtNGZqYzNDUm5CYXM2QzIwMUtfSHYzRHkxc2lsekhVTlFNRHk?oc=5",
+   "text": "Democratic lawmakers want AI data centers to carry their own financial weight and have introduced legislation that would tax their energy use, with the projected revenue going toward supporting workers and families. Under the Tax AI Data Centers Act , introduced Tuesday by Democratic Senators Elizabeth Warren of Massachusetts and Lisa Blunt Rochester of Delaware as well as Rep. Brad Schneider of Illinois, large AI data centers would face a 10-cent or 20-cent tax on each kilowatt-hour of electricity they use. The proposal would introduce a progressive tax, meaning that the larger the facility and the more energy it consumes, the more it would pay. Hyperscalers' data centers consume vast amounts of electricity, which has driven up nearby residents' utility bills. The proposed tax on data center energy use would generate hundreds of billions in new tax revenue that the lawmakers say they would invest in workers and families, and also use to offset some of the adverse effects of AI on Americans, including job losses. The Yale Budget Lab expects the bill to raise more than $440 billion over 10 years, the lawmakers said. Revenue would increase annually as planned data centers begin opera",
+   "id": "c17",
+   "directPrimary": true
+  },
+  {
+   "title": "IRGC says four oil tankers exploded near Strait of Hormuz",
+   "publisher": "Middle East Eye",
+   "date": "2026-12-17 01:45",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-four-oil-tankers-exploded-near-strait-hormuz",
+   "feed": "International",
+   "snippet": "Middle East Eye",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPay1LdnJqMU40dUQxcEVwUmxTcldOUDg1TjdUY3FJUHJzM2JacXpVVWVRbjNGbDBSeENUaTFCelh6WVAzNmZ3VXFXNmIwX1NrTzJFVVJTNEpVMmp4SkozemZlZjhzMGJFREh1UVJfYWMxLVdPRUFwYThuX1dPeTNmZlZBZVhUdWJaa3QyTDREblp2VG1PYlV5WC1Ubm9LcU5GUmhhSlB4elFMRVFRbGI3Vw?oc=5",
+   "text": "Iran's Islamic Revolutionary Guard Corps (IRGC) said on Wenesday that four “offending oil tankers” exploded and caught fire while transiting through the Strait of Hormuz. The IRGC navy said in a statement that two tankers exploded while conducting ship-to-ship crude oil transfers east of the strait, while two others caught fire after hitting sea mines in the western part of the waterway, Iran's IRIB news agency reported. The navy added that two of the vessels were supertankers operating under US military protection, accusing them of switching off their positioning systems and used “unauthorised routes” to transport oil.",
+   "id": "c18",
+   "directPrimary": true
+  },
+  {
+   "title": "Canada re-wires data center power and grid cost burden",
+   "publisher": "TechTarget",
+   "date": "2026-12-16 12:28",
+   "url": "https://www.techtarget.com/news/r-and-grid-cost-burden/886063/",
+   "feed": "International Grid & Power",
+   "snippet": "TechTarget",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84SFA3d2liWlhmSnRmdmIwS2RQNXc3OGl6WTZ4aDdRT21FeXJVZlV1WU1IdWNKVnJkU3NUdmQxb3RzOTJjZTFJQWJDMVY3VEpWLWZRaU1zRThXS1NYU2Z2T1RaRWRRVXc3Y3pDUy1SZw?oc=5",
+   "text": "Searching our publications… New provincial rules could change how data center developers secure electricity, pay for infrastructure and manage projects that fall short. Canada is moving beyond broad promises to shield electricity customers from data center expansion costs with new regulations from two of its provinces. Alberta is tying grid access more closely to power-supply commitments, while Ontario is developing a new rate intended to recover infrastructure and electricity costs from data center operators. The provinces are tackling different parts of the same problem: ensuring utilities and other electricity customers aren’t left paying for capacity built to serve data centers that fail to materialize or use less power than developers projected. “Alberta is addressing whether the electricity will be available. Ontario is addressing who will pay for the infrastructure required to supply it,” said Neil Osnato, founder of Persistence Analytics Group. “Both questions matter, but neither eliminates the need for independent verification.” For operators, the rules could mean higher upfront costs, longer paths to grid access and less flexibility when projects change. Developers will h",
+   "id": "c19",
+   "directPrimary": true
+  },
+  {
+   "title": "The Great Paper Oil Glut: Why Wall Street’s 2027 Surplus Narrative Collides with Physical Reality",
+   "publisher": "Financial Sense",
+   "date": "2026-12-17 01:31",
+   "url": "https://www.financialsense.com/blog/21899/great-paper-oil-glut-why-wall-streets-2027-surplus-narrative-collides-physical-reality",
+   "feed": "International",
+   "snippet": "Financial Sense",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZGlHYjBnYlpGMGdKYWNrNFF2VnEyZmxGNDJtYlp5MXlRZVpXUXJtWHhscUwwal9iV3lrQ1hjdGRya2xlTk9kS0N1RUp5MjlLQ0F4NTlUY2RYVTFpTjlsSjl3MFh4WlNLcTlqX0JmenpjMGN2NDR6eS04Rl9fWlVtcG1KWVozOVVTdzhxZVM3TVVCQ2tJdDAtTUt4VEVpbzdkS1A3cmxucGd5TmhicWdnZ2JVNHBjVlNYZTRRU0M0Q0RLcm44ajZR?oc=5",
+   "text": "The Great Paper Oil Glut: Why Wall Street’s 2027 Surplus Narrative Collides with Physical Reality Wed, Dec 16, 2026 - 9:31am By Jim Puplava, CFP®, CTS™, CES™ President and CEO , Financial Sense Wealth Management jim [dot] puplava [at] financialsense [dot] com ( ) If you spent any time watching financial television or reading Wall Street research notes this week, you’ve heard the consensus chorus loud and clear: a massive global oil glut is coming in 2027. Brent crude futures have slipped below $90 a barrel amid forecasts from the International Energy Agency (IEA) and the U.S. Energy Information Administration (EIA) projecting millions of barrels a day in excess supply next year. As I often remind our listeners and clients, there is a world of difference between barrels projected on a spreadsheet in Paris or Washington and physical oil loading onto supertankers in the Persian Gulf. When you look beneath the headlines at the actual physical data—from constrained refining capacity and reported attacks on Saudi energy infrastructure to a Strait of Hormuz operating at a fraction of its pre-war vessel traffic—the much-hyped 2027 oil glut looks considerably less certain than the headlines",
+   "id": "c20",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran says 4 oil tankers hit by explosions, catch fire near Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-17 01:27",
+   "url": "https://www.aa.com.tr/en/us-israel-iran-war/iran-says-4-oil-tankers-hit-by-explosions-catch-fire-near-strait-of-hormuz/4161811",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQLTU0ZEJMX0ZtVFZ2UUxGUzRRelVqVi1qR3prVVk3SktCVnYwSG5nblRzQkE4ZFV0QVRreVFwN0VuZE9HSmhPMlhIbEREWWVUVDNVU2Eyb3paWHBXNEFaZ2dJU2FybUctZkg4MDhxclNwYzR2WENSU0tldi1ScEk4Q2RqS2I4WFNHaFI3alV0czB2RzJMWEF4aHVWa1pOYk1hTEZIaGpJUzhMZlRXWU1zR2pLY2ZCNXNwWC1NZWFlaWptOU80?oc=5",
+   "enrichError": "The read operation timed out",
+   "id": "c21",
+   "directPrimary": true
+  },
+  {
+   "title": "Chevron wins Texas regulator permit approval for data center power plant",
+   "publisher": "Reuters",
+   "date": "2026-12-17 01:09",
+   "url": "https://www.reuters.com/business/energy/chevron-wins-texas-regulator-permit-approval-data-center-power-plant-2026-12-16/",
+   "feed": "International Grid & Power",
+   "snippet": "Reuters",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOempqU0VyZ2tLcXYyWEJMbUFFT3lWM0VPdEY3VV9nU3FZTXQwYnZtUE85VVpvMU10ZWpGdkFaX2g0Z21sYWlIaE02QVlpZlQzeGhidXcwS1Fyb09oeFRDWjk3LUJSelR6azh4d25VQjRMZ3JzVTJYNVBPQ2xrdHZ5NmNNSVdWZWd5bFlFT002blRSR3FEbmdjMm9ha212RFpkMm1CRE1rT3gxa0djN2lPdmlyX0ZEZ1VfVnlWcw?oc=5",
+   "enrichError": "HTTP Error 401: HTTP Forbidden",
+   "id": "c22",
+   "directPrimary": true
+  },
+  {
+   "title": "A typical AI query uses about 0.3 watt-hours, but data center growth strains power and water",
+   "publisher": "The Cool Down",
+   "date": "2026-12-17 00:57",
+   "url": "https://www.thecooldown.com/green-tech/ai-data-center-power-water-demand/",
+   "feed": "International Grid & Power",
+   "snippet": "The Cool Down",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1qSV93VjNROXQxRFgxYXFaYWkwN205NVY3c3NWZ1Q5WWxnTkZMQUZBNzhTVWgwWGlOUTZEc3JrM3M2cE5Cd0tIUWkyWWtGNW1GR3AxNzQwc2pUZWk4eE1SeGgtT2pOY0piVXZOWnhkX05RQ1RmSDZ1cnVfcW8zdw?oc=5",
+   "text": "© 2025 THE COOL DOWN COMPANY. All Rights Reserved. Do not sell or share my personal information . Reach us at hello@thecooldown.com . Photo Credit: iStock The rapid expansion of AI data centers is straining power and water supplies. A typical text question to an AI chatbot uses about 0.3 watt-hours of electricity, roughly enough to power an average household television for 11 seconds. Estimates published in 2025 put Google's Gemini at 0.24 watt-hours per median text prompt and OpenAI's ChatGPT at 0.34 watt-hours per average query, according to Engadget . Google's estimate came from a technical paper, while OpenAI CEO Sam Altman supplied the ChatGPT figure. According to Engadget, Devera's compilation of independent research put consumption for a short Anthropic Claude 3.7 Sonnet prompt at 0.95 watt-hours. At roughly 1 watt-hour, that amounts to about 36 seconds of television use. According to International Energy Agency data cited by Engadget, high-resolution image generation consumes about 10 times as much electricity as basic text queries. Video generation can demand hundreds or thousands of times more energy. Every AI response relies on computers that need electricity to process ",
+   "id": "c23",
+   "directPrimary": true
+  },
+  {
+   "title": "寒潮致157条线路覆冰南方电网启动融冰工作-中新网视频",
+   "publisher": "中国新闻网",
+   "date": "2026-12-17 00:46",
+   "url": "https://www.chinanews.com.cn/sh/shipin/cns-d/2026/12-17/news1078145.shtml",
+   "feed": "南方区域",
+   "snippet": "中国新闻网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGVG1QOURzQWRzZTlWRmZlV3dLdnp1c3MyX0M4em1mT3EyS21OaFZ4b0hkcUkya0RXMVQzT3QzUEJ4QXVzNlZ4dlJsUDUxbmVlTlJzLXFnTUkzS0w3ODl4WTA1Z2RuNjBMN2NrZGR2YlBIU1dxT0lWZ3NaeWtPZw?oc=5",
+   "text": "发布时间：2026年12月17日 00:46 来源：中国新闻网 受寒潮影响，截至12月16日16时，南方电网输电线路覆冰157条，主要集中在贵州、云南、广西高寒山区。南方电网已启动低温雨雪冰冻灾害四级应急响应，组织力量下沉一线，加强线路特巡特维，已累计开展融冰作业36次，及时消除安全隐患，守护电网安全稳定运行和民众温暖过冬。(王华 蓝旺 制作 王嘉怡)",
+   "id": "c24",
+   "directPrimary": true
+  },
+  {
+   "title": "OPEC Chief Rejects Widespread Forecasts for Global Oil Surplus",
+   "publisher": "Bloomberg.com",
+   "date": "2026-12-17 00:44",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/opec-chief-rejects-widespread-forecasts-for-global-oil-surplus",
+   "feed": "International",
+   "snippet": "Bloomberg.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3NQOENSV0NYcVo0aDJCSUFyWHgtaEl2LUw3NlFWWkdCOW9BUERpS0dPU05LbE9YNXRJa2RhV1FrOEhFOHFPd3BlZnZKUVJ6bnlER0hmYzVzTnVLM2hnbDRiY2NqTGdpOEpESEZORjhCTnRrejFtcWE2YzRKT2RzNGlHLURuQ0NjNnR4bFQtRU5HSUs0eUYxUmJlc1QxTDZNRWIteXdtSkYwbkZMckxabTY5cw?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c25",
+   "directPrimary": true
+  },
+  {
+   "title": "Enverus acquires power sector consulting firm Grid Strategies",
+   "publisher": "Renewable Energy World",
+   "date": "2026-12-17 00:44",
+   "url": "https://www.renewableenergyworld.com/energy-business/enverus-acquires-power-sector-consulting-firm-grid-strategies/",
+   "feed": "International Grid & Power Projects",
+   "snippet": "Renewable Energy World",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWWdJOGZFUjZnNEVPS0VJeTZvZFpmQmEwMWtxc0hpQThwUkFSTU5PTnl3cDVzcU1pb1RXM21YWk5sM29PTURKR0tFa25td2ZTY3kxMm0yRkZnY1o0d25xNmNfX25RZWZHQ1FadHU4OTZreWc0UXNSLUo4VnVjQjZjNDZaTmJpTmxlRlZpUmh3aGJndVNOTHV5VmFmSVpTNHhGMjVKLTByWEdvdlAtMzBmTGhwbGtWQQ?oc=5",
+   "text": "Energy data, software, and analytics company Enverus has acquired Grid Strategies , an accomplished consultancy in transmission planning, interconnection, load growth, resource adequacy, market design, and FERC and state regulatory policy. Terms of the deal were not publicly disclosed. Grid Strategies brings deep expertise and credibility to the questions shaping the power grid, enabling Enverus to continue powering the energy industry’s biggest decisions and most important work. The companies will combine Grid Strategies’ regulatory intelligence and industry-trend scope with Enverus’ proprietary power, transmission, gas, land, interconnection, and market datasets. Grid Strategies will now be part of Enverus’ Power & Renewables team. “As we celebrate the tenth anniversary of Grid Strategies, we look forward to building on our team’s power system expertise and wonderful partnerships with clients,” said Rob Gramlich, founder of Grid Strategies. “Joining Enverus gives our team, along with existing and new clients, access to richer data and broader tools than we could offer before, with new opportunities to grow.” “Grid Strategies brings unique insight which will help customers plan, c",
+   "id": "c26",
+   "directPrimary": true
+  },
+  {
+   "title": "How Thermal Energy Systems–Including CHP Microgrids–Can Benefit Data Centers and Neighboring Communities",
+   "publisher": "Microgrid Knowledge",
+   "date": "2026-12-17 00:27",
+   "url": "https://www.microgridknowledge.com/microgrids/datacenter/article/55425551/how-thermal-energy-systemsincluding-chp-microgridscan-benefit-data-centers-and-neighboring-communities",
+   "feed": "International Grid & Power",
+   "snippet": "Microgrid Knowledge",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcG4tUXgweDI1Yi1BeV9XaWNadkh5TFpUeHMzc0pYeUhNTjU3eTAyUDBUSTlvTGp4Q21qSk5oNjM5V01ORVNlS0VlQjloT1plWlZ1a1ZnU1c3bUE4Um9qMm44UGdCd3VTbDJoT183LWhPMWxJMUc0S3BZaVVURVMxUnkzeEFmZmJBbzJLQnN3MWlhUlY1Z3BPUmljUDZhQVNrVG5MYXgyWXRtdVBMMnUyLVJVYnAyM3lQME8tTWlQdzdLd2FGVmlucDRzcnZldjNybzVrZXI0UkN0S3p4R014YlM1aEFqb3JRYnpETFdfY1EybFRTR0Y3WDJXMmR2ODh4dkpvZENXRQ?oc=5",
+   "text": "Enwave’s Downtown Toronto Thermal Energy System, Credit: Enwave Energy Corporation As data center operators turn to “bring your own power” models, including microgrids, more communities concerned about the environmental and cost impacts of these facilities are signing community benefits agreements. These agreements spell out how data center operators can give back to their neighbors by investing in renewable energy or promising to pay for their own power. Thermal energy systems, often used in Europe, are a potential option for these agreements, said Rob Thornton, president and CEO of the International District Energy Association (IDEA). Generating electricity often produces waste heat. But that waste heat can cool data centers or power a nearby district energy system, which can benefit communities, he explained. “It’s no secret that data centers have run into some local opposition for any number of reasons,” he said. “Heat reuse is now emerging as a potential community benefit arrangement.” Saddleback College in Mission Viejo, California operates its own combined heat and power (CHP) plant that recaptures waste steam, a byproduct of electricity production, and uses it to supply chi",
+   "id": "c27",
+   "directPrimary": true
+  },
+  {
+   "title": "Senate Democrats unveil bill to tax AI data centers",
+   "publisher": "The Hill",
+   "date": "2026-12-16 23:55",
+   "url": "https://thehill.com/homenews/senate/6283221-democrats-unveil-ai-data-center-tax/",
+   "feed": "International Grid & Power",
+   "snippet": "The Hill",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQmZPNm5GRE9NRTlvV1Y3Nkd5RjNKT25HV2hPdDJFM19DUTAxSmlUR0NFTmpLWFZXeVFVaFNvcHhCQXR6XzdaemtRYmZyRkxBQ3lheVV0QVY4ZS1uaEpNdERSMjhHR3lNLXpvUEQ3YW1UdmdldkItRnpqSWZQc1pzdlhwLW1LMGPSAYwBQVVfeXFMUEZfaEFYZ0hRX1lJS1V0SmVKRVVmd1RwaXd3eWVWV3FJZzBuSEczUGlGQkRlYzJyY3FoTUZLTVZWcDVsZ2ZoTGQ0eWVUOXBldXRhWDdTcjc5cHRwamljV2kyVmsxZ0lYbEtZSWFFSW1CalQ3U3RBaC1IcFpWa2t3cVB0ZTBFaXM2eEYyaFM?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c28",
+   "directPrimary": true
+  },
+  {
+   "title": "Oil rises on Iran blockade challenge, tanker attacks off Iraq and Saudi Arabia",
+   "publisher": "Al-Monitor",
+   "date": "2026-12-16 23:54",
+   "url": "https://www.al-monitor.com/originals/2026/12/oil-rises-iran-blockade-challenge-tanker-attacks-iraq-and-saudi-arabia",
+   "feed": "International",
+   "snippet": "Al-Monitor",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZTBReTBTWVBYcGRlUnBVMTlMRjUtRTEtMVB3M3NuMWFxakZJZkgtZVd2M0g1emNoZHdHQThLSTRfZ2dXcGswMU1hUFQ1VVJYQU11MkZkYkpac1pEVXVKeGJ1N2RZVDBEN1VLaV9XUFY5OFNXczBJdFdaSHZHdlQ3OTE0bU94SzlJbFYyM19OLVB5QXN4TDBWTnVkZ2VUeUdEd2N2TnRmeTFkWEpGM1E4SmdpNmdwdw?oc=5",
+   "text": "This photograph obtained from Iran's ISNA shows ships in waters of the Strait of Hormuz, in Bandar Abbas, on Dec. 13, 2026. — RAZIEH POUDAT / ISNA / AFP via Getty Images عربي 简体中文 Español Oil prices rose Wednesday after Iran said its armed forces had begun operations to break a US naval blockade of its ports, as new attacks on tankers were reported in the Gulf. What happened: Iran’s Supreme National Security Council Secretary Mohsen Rezaei said Tuesday that Tehran had ordered its armed forces to break the US naval blockade of Iranian ports. Washington first imposed the blockade on April 13 and reinstated it on July 14 after a brief ceasefire broke down. \"In addition to initiatives to neutralise the blockade, operations to break the blockade have also begun, and the necessary instructions have been conveyed to the armed forces,” Rezaei wrote on X. He warned that Tehran would expand the conflict beyond the region, tying the reopening of the Strait of Hormuz to Washington’s response to seven demands. Rosaleen Carroll In Washington, DC, US , reporting on the Middle East Oil returns to surplus as Gulf exports rebound through wartime disruptions Jack Dutton In Bristol , reporting on regi",
+   "id": "c29",
+   "directPrimary": true
+  },
+  {
+   "title": "Louisiana Public Service Commission to vote today on Meta data center power plant expansion",
+   "publisher": "louisianaradionetwork.com",
+   "date": "2026-12-16 23:30",
+   "url": "https://louisianaradionetwork.com/2026/12/16/49296/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "louisianaradionetwork.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE82elNGTk1PLU9vYnVDYW4zUTZrdTB0YmxyOFk5eDNWQTA1cUc4RHRXQWdoVmRONHNpdTZ1cThsR2IwZmNwQTRULTcza2ZKMmF6NDdXbjhSRmdNTDI2MURSZw?oc=5",
+   "text": "The Public Service Commission is slated to vote today on a plan by Meta and Entergy to build $15 billion worth of gas-fired power plants to power Meta’s massive data center in Richland Parish. To say that the plan is controversial is putting it mildly, as several groups have vehemently spoken out against it. LaSalle Parish cattle rancher and schoolteacher Dustin McCann is one of many landowners who have sued in an effort to prevent Entergy from taking their land to build transmission lines. “I want to be left alone in peace to raise my cattle and live my life. This place is my legacy project for my kids and my grandkids, ” McCann said. McCann says transmission lines would ruin everyone’s properties. “We’ve got landowners who have virgin stands of timber, hardwood timber, that they’ve owned for 40 and 50 years or more in their family; and this transmission line is going to cut a 242-foot swath through the middle of their hardwoods,” McCann explained. Governor Landry, however, sees it another way. He says from what he has seen, he believes it’s a good plan that will ensure that the Meta data center will be built, which in turn will lead to continued job growth. “That plan, their vote",
+   "id": "c30",
+   "directPrimary": true
+  },
+  {
+   "title": "美国与海湾油企商讨收购受制裁油轮，拟增加霍尔木兹海峡运力-市场参考",
+   "publisher": "金十数据",
+   "date": "2021-05-12 13:36",
+   "url": "https://xnews.jin10.com/details/237782",
+   "feed": "中东局势与油气",
+   "snippet": "金十数据",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8zSjVTdEk3X08yclRMWXZyLWRmUEQxS1lXS0VQbGxtNkNpaVVfci1Ub2RiNVd4UEVDSU1rNlJoMFVNbnpPWW1uRkN5eTA4ZVE?oc=5",
+   "text": "夜间 评论 收藏 分享： 美国与海湾油企商讨收购受制裁油轮，拟增加霍尔木兹海峡运力 为压低中东油运天价成本，美国亲自下场给受制裁油轮“开绿灯”，甚至考虑允许进行非美元结算…… 美国政府正与包括伊拉克和阿联酋国有石油企业在内的潜在买家磋商，研究如何让受制裁油轮在易主、翻修后重新投入商业运营。美方希望借此让更多油轮承担穿越霍尔木兹海峡的运输任务，降低中东原油外运成本。 周三，据彭博社报道，知情人士声称， 截至11月，至少已有五家公司与美方讨论收购受制裁油轮 。伊拉克国家石油营销组织（SOMO）正在寻购这类船舶。阿布扎比国家石油公司（ADNOC）也表达了兴趣，但尚不清楚该公司是否已正式向美国申请授权。 据知情人士透露，美国财政部外国资产控制办公室（OFAC）已向业界表示，正研究如何为涉及受制裁实体的船舶交易安排付款， 非美元结算和使用第三方托管账户都在讨论之列 。上述两家石油企业和OFAC均未回应彭博社的置评请求。 伊朗近期加大对商船的袭击力度，部分船东更不愿派船进入波斯湾。 据彭博社报道，美方上周在伦敦召集石油贸易商和航运企业开会，鼓励不愿穿越霍尔木兹海峡的船东考虑将船舶出售给愿意承接这类航次的公司。 对 伊拉克而言，原油能卖多少钱，很大程度上取决于买家能否找到船。 伦敦能源咨询机构Renaissance Energy Advisors分析师艾哈迈德·迈赫迪（Ahmed Mehdi表示，伊拉克通常在巴士拉港按离岸价出售原油，由买方派船提货并承担运输风险。 伊拉克在此前的海湾战争中损失了大部分船队，缺少自有超大型油轮。 为吸引仍能派船进湾的买家，伊拉克一度大幅降价 。SOMO负责人9月在议会听证会上表示，巴士拉中质原油每桶折价最高达26.50美元，重质原油最高达28美元。 随后，伊拉克开始自行承担部分运输任务。11月，伊方租下三艘油轮，计划把原油运过霍尔木兹海峡，再在阿曼近海转装到其他油轮上。SOMO随后挂牌出售1200万桶原油，买家可于12月11日至明年1月7日在阿曼苏哈尔或阿联酋富查伊拉近海提货。 据瑞士船舶经纪公司Riverlake本周发布的报告， 阿曼近海等候装货的超大型油轮仍在增加。 波罗的海交易所数据显示，阿曼湾至中国航线的超大型油轮日均收益从10月初的高点91.3万美元降至本周一的27.4万美元，创三个月新低。在海峡外接货的油轮无须进入波斯湾，产油国仍需另外安排船只，把原油从湾内运到转运点。 美国能源部长赖特10月表示，投资者计划买下闲置的受制裁油轮，翻修后用于运输不受制裁的原油。 按OFAC的规定，在美国制裁管辖范围内，被冻结的财产未经授权不得转让。美国财政部高级官员上周在希腊与律师及保险业人士会面，讨论船舶转让面临的法律障碍。 总部位于迪拜的航运公司Lila Global创始人阿尼尔·夏尔马（Anil Sharma）表示，公司已获美方许可，可就特",
+   "id": "c31",
+   "directPrimary": true
+  },
+  {
+   "title": "OPEC Chief to QNA: Qatar Plays Pivotal Role in Boosting Global Energy Security",
+   "publisher": "Fana News -",
+   "date": "2026-12-16 23:13",
+   "url": "https://www.fananews.com/language/en/opec-chief-to-qna-qatar-plays-pivotal-role-in-boosting-global-energy-security/",
+   "feed": "International",
+   "snippet": "Fana News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdUw0RWc3WjhwYXhKLUl0ZDR1Q09RNzdqZEE0YlVUWnY0ZGx3eFh1RmpvanZFeGJQZGpQU2J1VTlfcXRrNjFnUUY3Wk4xd1hSM1dTX3NOaXlGS1J2SXNMYkRYN0VfTUt2b1F5LXVLMlBWQ3B2YnZMd2g3Y01BaVZTblNMZWg3LXBDZ2xEdlRyWlBCRzhFckNXLXdaVVVORE1LUmJZSHJjYmRoTzJVQUhuazhNQ2xTZw?oc=5",
+   "text": "Home - OPEC Chief to QNA: Qatar Plays Pivotal Role in Boosting Global Energy Security Bahrain Celebrates Its National Day Tomorrow UNICEF: Thousands of Children Displaced as Fighting Escalates in Sudan’s Blue Nile State Omani-Tajik Industrial and Investment Forum Explores New Horizons for Economic Cooperation, Partnership MoC Signed to Boost Local Content, Develop National Workforce Oman Participates in Riyadh International Book Fair Oman Takes Center Stage as Guest of Honor at 14th Oran International Arab Film Festival PSG and Mamelodi Sundowns Clash in FIFA Intercontinental Cup Final Tomorrow Upon His Majesty’s Behest, Council of Ministers’ Secretary General to Patronize His Majesty the Sultan’s Hockey Cup Final UAE Aid Agency signs $11 million agreement with OCHA as part of $62 million year-end humanitarian package UAE Aid Agency finances AED 40 million solar power project in the Comoros At 2026 UN Water Conference, UAE Aid Agency announces USD94 million for wate Jordan’s Q2 2026 GDP Expands 3.0%, Outperforming Regional Headwinds, International Forecasts Doha, December 16 (QNA) – HE Secretary-General of the Organization of the Petroleum Exporting Countries (OPEC) Haitham Al Ghai",
+   "id": "c32",
+   "directPrimary": true
+  },
+  {
+   "title": "OPEC Chief says there is absolutely not any oil surplus expected, speaking to Al Jazeera; UAE exit doesn’t make a big difference to OPEC",
+   "publisher": "Newsquawk",
+   "date": "2026-12-16 23:01",
+   "url": "https://www.newsquawk.com/headlines/opec-chief-says-there-is-absolutely-not-any-oil-suplus-expected",
+   "feed": "International",
+   "snippet": "Newsquawk",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNLXVXTjBnX0Vsd0IxbG1kdVUzcnNOU0tjOUkyNnhwc200ZFVRZkp3NndiRGd1SlpNNHlORk1PUHRKNUhOQmRYaHRvVVlvTHFlbmg0SW15SXliTFFzUUhhVGtGVmJHdERLTU1mV1A2R0ZKcWRvY3Z0TzBWZWRlajZ6MWRQUGxTUVhHdFFLc2hkejVMMnpyb0N5LXZIV0JrQUZW?oc=5",
+   "text": "OPEC Chief says there is absolutely not any oil surplus expected, speaking to Al Jazeera; UAE exit doesn’t make a big difference to OPEC. Secretary General rhetoric rejecting a surplus is a familiar feature of OPEC messaging ahead of and during ministerial meetings, and has historically functioned as an attempt to shape the balance narrative rather than as verifiable market intelligence; independent forecasters and the group's own secretariat estimates have on past occasions diverged materially, and the gap between official language and subsequent production decisions is the more informative signal. The more substantive element is the reported UAE exit, since departures from the organisation have historically mattered through their effect on the cohesion of any quota framework: a member leaving removes that producer from collective restraint, and prior episodes of withdrawal or non-compliance have tended to dilute the credibility of group cuts at the margin rather than to alter outright supply immediately. The chief's dismissal of the exit as insignificant fits the established pattern of institutional minimisation, and is best read as an effort to prevent the loss of a member from ",
+   "id": "c33",
+   "directPrimary": true
+  },
+  {
+   "title": "国家统计局：2026年11月，规上工业风电发电量增长6.4%",
+   "publisher": "世纪新能源网",
+   "date": "2026-12-16 22:35",
+   "url": "https://www.ne21.com/news/show-236981.html",
+   "feed": "官方发布",
+   "snippet": "世纪新能源网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8xalFfcjJGWlQwS3U5XzNXVXI2VmZpWE5IMEtCeTJ1RFkzSmNLeDZ1akJkbWUyV05Tc1JCMVNjYnc1ZlNfajVDM2d6blQ5TEpxaVhNMA?oc=5",
+   "text": "服务介绍 服务对比 建站服务 精美商铺 12月15日，国家统计局发布2026年11月份能源生产情况。数据显示，11月份，规上工业原煤产量4.0亿吨，同比下降7.7%；日均产量1321万吨。规上工业原油产量1789万吨，同比增长1.3%；日均产量59.6万吨。规上工业天然气产量224亿立方米，同比增长2.6%，增速比10月份加快1.8个百分点；日均产量7.5亿立方米。电力方面，11月份，规上 12月15日，国家统计局发布2026年11月份能源生产情况。 数据显示，11月份，规上工业原煤产量4.0亿吨，同比下降7.7%；日均产量1321万吨。规上工业原油产量1789万吨，同比增长1.3%；日均产量59.6万吨。规上工业天然气产量224亿立方米，同比增长2.6%，增速比10月份加快1.8个百分点；日均产量7.5亿立方米。 电力方面，11月份，规上工业发电量8079亿千瓦时，同比增长2.5%，10月份为下降2.1%；日均发电269.3亿千瓦时。1—11月份，规上工业发电量91107亿千瓦时，同比增长2.0%。 分品种看，11月份，规上工业火电由降转增，水电降幅收窄，核电、风电、 太阳能 发电增速放缓。其中，规上工业火电同比增长2.9%，10月份为下降7.3%；规上工业水电下降11.7%，降幅收窄7.2个百分点；规上工业核电增长9.2%，增速放缓8.3个百分点；规上工业风电增长6.4%，增速放缓27.3个百分点；规上工业太阳能发电增长13.4%，增速放缓17.6个百分点。 11月份，规模以上工业（以下简称规上工业）原煤生产同比下降，原油生产稳定增长，天然气生产增速加快，电力生产由降转增。 一、原煤、原油和天然气生产及相关情况 原煤生产同比下降。11月份，规上工业原煤产量4.0亿吨，同比下降7.7%；日均产量1321万吨。 1—11月份，规上工业原煤产量42.2亿吨，同比下降4.2%。 原油生产稳定增长。11月份，规上工业原油产量1789万吨，同比增长1.3%；日均产量59.6万吨。 1—11月份，规上工业原油产量20093万吨，同比增长1.2%。 原油加工降幅收窄。11月份，规上工业原油加工量5899万吨，同比下降3.1%，降幅比10月份收窄5.0个百分点；日均加工量196.6万吨。 1—11月份，规上工业原油加工量63071万吨，同比下降6.6%。 天然气生产增速加快。11月份，规上工业天然气产量224亿立方米，同比增长2.6%，增速比10月份加快1.8个百分点；日均产量7.5亿立方米。 1—11月份，规上工业天然气产量2405亿立方米，同比增长1.1%。 规上工业电力生产由降转增。11月份，规上工业发电量8079亿千瓦时，同比增长2.5%，10月份为下降2.1%；日均发电269.3亿千瓦时。1—11月份，规上工业发电量91107亿千瓦时，同比增长2.0%。 分品种",
+   "id": "c34",
+   "directPrimary": true
+  },
+  {
+   "title": "中国电建设计承建的大渡河双江口水电站全容量投产",
+   "publisher": "世纪新能源网",
+   "date": "2026-12-16 22:35",
+   "url": "https://www.ne21.com/news/show-236964.html",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "世纪新能源网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16alJ3cFU2X2RqbEZGb3BmR3VuS0xPZzJlSXJTRjE5dDRmZEVuOEp4b1h0d085d2lhWUdDd1NJZnozM29qZld0aE9rbmQtR2R3NHpzdQ?oc=5",
+   "text": "服务介绍 服务对比 建站服务 精美商铺 日前，中国电建设计承建的世界第一高坝大渡河双江口水电站1号机组顺利通过72小时试运行。至此，电站4台机组全部投产发电为西南地区新型能源体系建设。 日前，中国电建设计承建的世界第一高坝大渡河双江口水电站1号机组顺利通过72小时试运行。至此，电站4台机组全部投产发电为西南地区新型能源体系建设。 双江口水电站坐落于四川省阿坝藏族羌族自治州境内，是大渡河干流控制性龙头水库电站。中国电建所属成都院规划论证和全阶段勘测设计，水电七局承担大坝建设任务，水电五局、水电十一局、水电基础局等单位参与工程建设。 电站大坝设计坝高315米，为世界第一高坝；总装机容量200万千瓦，安装4台单机容量50万千瓦的混流式水轮发电机组，设计多年平均发电量约77亿千瓦时，总库容29亿立方米，是大渡河上游兼具防洪、发电、水资源调配功能的控制性水库和龙头电站。 电站建设面临“高海拔、高寒、高地震烈度、高坝、高地应力”等多项世界级难题。建设期间，电建项目团队坚持科技创新引领，攻克高坝填筑、高边坡稳定等一系列世界级工程难题。搭建完整智能大坝管控体系，创新运用智能摊铺、无人驾驶碾压、5G+数字化监测等技术，实现坝料填筑、碾压、质量检测全过程动态闭环管控。针对川西高寒、多雨、昼夜温差大的特殊环境，首创定日镜增温、气膜仓土料存储、“龟背式”填筑等工艺，破解心墙土料防冻、防雨、冬季连续施工瓶颈，保障高强度填筑稳步推进。还首创“防渗土料智能运输制备及精准控制”关键技术，为大坝绿色、高效、高质量建设提供支撑。 地下厂房区域最大主应力达37.82兆帕，为国内已建地下厂房最高值，岩爆风险突出，团队建立超高地应力岩爆灾害防控技术体系，将开挖全过程累计最大变形控制在30毫米以内。泄洪方面，工程采取“分散泄洪、分区消能”布局，创新研发单侧多点式分散消能工等关键技术，破解了高水头、大泄量、窄河谷条件下的泄洪消能难题。 电站建设还创造了世界最大容量液压启闭机、世界水电工程最大断面泄水隧洞等多项纪录，机组水头变幅80米、最大泄洪水头250米均处于世界领先地位。 在建设中形成的一整套适用于高海拔、深厚覆盖层条件下超300米级心墙坝的建造技术体系，相关成果已在叶巴滩、两河口等国家重大水电工程中推广应用。 目前大坝已填筑至2467米高程，填筑量超4200万立方米，已达填筑总量的92%，项目团队将继续做好大坝填筑到顶工作，持续发挥水电建设技术优势，深耕大渡河流域清洁能源开发，以重大工程建设践行绿色发展使命，为四川能源高质量发展、国家能源安全贡献电建力量。 电站全容量投产后，将补齐大渡河干流龙头电站空白，并与下游20个已投产梯级水库联合调度，全流域每年将增加约66亿千瓦时的发电量，年输送清洁能源超1000亿千瓦时，为流域水风光一体化基地建设提供稳定性支撑，还将有效提高大渡河沿岸城镇防洪标准，筑牢长江",
+   "id": "c35",
+   "directPrimary": true
+  },
+  {
+   "title": "Meta Funds Seven Gas Plants to Power Biggest Data Center",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-16 22:24",
+   "url": "https://energynow.com/2026/03/meta-funds-seven-gas-plants-to-power-biggest-data-center/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "EnergyNow.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUzcyeGI1Vjd2aExhV1VVZ01SaFl0QnpmcndvNGpZUkhkVkZVeVRHTGlvR2VEV0VLb2piemNQbHZ4c2ZDbV94Y0hoYlIyQlpUVkRHZjlHNWJ6eTY3OVQ2NUw3bFJwNzdiN3JCSU1XVU5oWG1GMnJBNGJ1NzluUFVjZ3RCTWhiTGtIS2NhZVUyc1c?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c36",
+   "directPrimary": true
+  },
+  {
+   "title": "Saudi Oil Supply Rose as OPEC and Saudi Arabia Reported Opposite Production Trends: 5 outlets compared",
+   "publisher": "NewsCord",
+   "date": "2026-12-16 22:23",
+   "url": "https://newscord.org/article/saudi-oil-supply-rose-as-opec-and-saudi-arabia-reported-opposite-production-tren--Story_20261216_IraqSaudiArabialeadObfe525ee",
+   "feed": "International",
+   "snippet": "NewsCord",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOYjZnb3NZSXQ1cmR0WG9GZTdFT2pPZVZORHFPa3BmMHptVGo0NzhMV2taVGNaYk5jR2pRZlZzaUV2TGVzakViakVSWXg1YlFaeGUxaTJGZFA5NnViOVBLTEEyaVJmSENwazdXMWJRMGd6RVVzNjZ0MC1DTm5LRVhFTXZDenh1dDYxX0h4bjk5ZjE4eThhdmN5b1YzSVRXMXJXNXB2VmxjNkVZVmktVG82Qmp6bjk2MHBGUzNTZklBR05mZFB3Vjk5Zld6dFFHb2tob3dYS3c4TU95SWFkQm1wcXlSck1PeGRYaVE?oc=5",
+   "text": "Published 16 Dec 2026, 14:23 UTC This article is an automated aggregation of coverage from news outlets. Our editorials offer in-depth analysis curated by the NewsCord team. Reports disagreed on Saudi crude production: one showed a rise, while others reported a sharp November decline. OPEC and OPEC+ output increased in November, according to their monthly production reports. Share Sources 5 outlets in this story. Read their headlines below . Outlets did split on Ramp Raises $3 Billion at $78 Billion Valuation, Projects $2.5 Billion Annualized Revenue → Saudi Arabia’s November oil figures moved in opposite directions: supply to the market rose to 9.53 million barrels per day from 9.2 million in October, while the kingdom’s directly reported crude production fell to 9.3 million bpd from 10.56 million. OPEC’s secondary-source estimate instead put Saudi crude production at 9.5 million bpd in November, up 308,000 bpd from October’s 9.19 million, a distinction also set out in the December Monthly Oil Market Report covered by Egypt Oil & Gas. The report said Saudi supply’s near-term outlook “remains supported by resilient non-oil activity and recovering oil production,” while the General ",
+   "id": "c37",
+   "directPrimary": true
+  },
+  {
+   "title": "Valparaíso data center, Barrick Lama mine grid requests submitted",
+   "publisher": "BNamericas",
+   "date": "2026-12-16 22:15",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcVctdHVYTGthR093dTNXQnBFZi1UTGloYWN4X3ljc1BOV2lodERhMVpDd2ZWTGlmMlhoYTVBVWNYYW00SVk0ckdHd3lkbUVNV0Rpa0tWeFdFaDJpWEE1Z18tbFl1RzVkZHZFT05rbm5rYVZmUld6TW9XbnlOa0h1RmdSbW53WW0yaWt1RWRhYmtScTI2b1ZIaU5qWnBsOXFf?oc=5",
+   "feed": "International Grid & Power Projects",
+   "snippet": "BNamericas",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c38",
+   "directPrimary": false
+  },
+  {
+   "title": "安徽电力交易中心关于2026年11月安徽电网“两个细则”考核和补偿信息再次公示的通知",
+   "publisher": "国际能源网",
+   "date": "2026-12-16 22:10",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9kcHRvWkV3ZFMwSjMtR2FKU3ViR2dxSTE3S29tanM5MzdKd2NlYmJpamI5ZnN5Zk5xakRkYVRVMG9TUmxrMmR5YnBFTzdZVkJONG9wLTZLSDMzWmUy?oc=5",
+   "feed": "电力市场",
+   "snippet": "国际能源网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c39",
+   "directPrimary": false
+  },
+  {
+   "title": "The AI gas buildout is very large and very speculative",
+   "publisher": "Axios",
+   "date": "2026-12-16 22:10",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1fTENhMWJvOWprZkQ4MlREeF8tcktLU2xUdnhJQ24zVTJIUGlfY19YRHp1WjA4dmhxS3JFNE9pS1NjT09XSHFKM2Y4MnhvREJFbm13cXV0SFBQdmZ1Mmh1bVlJWDgtZWI0X0cyZDNjenBQWW1w?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Axios",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c40",
+   "directPrimary": false
+  },
+  {
+   "title": "粤电力Ａ(000539):广东电力发展股份有限公司关于职工董事变更",
+   "publisher": "中财网",
+   "date": "2026-12-16 21:43",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56UmduVU5kallCcjcxX2d6T0F3RW9ZQjAySDlhSmZxYm1UZTVjMGJaa2ZtanZIM0ducUV1OXpTTURoNi1pSG9pVFUtMzJ1M09DNmFVT0FR?oc=5",
+   "feed": "南方区域",
+   "snippet": "中财网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c41",
+   "directPrimary": false
+  },
+  {
+   "title": "Diesel prices drop nationwide, but oil market uncertainty clouds 2027 outlook",
+   "publisher": "FleetOwner",
+   "date": "2026-12-16 21:40",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaXh1N0RqRENOUEotRkJVdEJrTFFhbUwwODMxTVJYbWloeHN3dHdYby1JbVNCUGt6VURpQzRrbHB6Q1A1OTFCX0Vfcm9seF9Ec2FEc05UYWstcU5hdW1pN1FjNG1ZaVZWUEFzZnR4MmgzTE1fZlBEbG15SEdOUDJObGJYUUJvd1ZKOTkzM0w3d2FzNTYwSkxGV2FXRF83RXhlTFdZV21pVG5KUWdsQXdpVlBnVzF4LVp2aGNVcDJmRWJjdWF3VGlaTEZiY0tUV0Vl?oc=5",
+   "feed": "International",
+   "snippet": "FleetOwner",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c42",
+   "directPrimary": false
+  },
+  {
+   "title": "We already live in a data center economy. Now build the power to match",
+   "publisher": "Fortune",
+   "date": "2026-12-16 21:30",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQR0c2R0Z6NWR4cGNDRHBNV0pEVzF1aTIwc0JlQ0pvNG1XaE5tSnlZZVY0TWdYZmFZUGhKZlktS1duLS1aN2ZPeHpXaWtsREJVUHFtd19Qbmp1SUphLVpVT0pmT0xkcEQ0MlhKeUd6ODFYdVozUk5mTER3NkZpY2tuLUNIV0NrYVk?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Fortune",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c43",
+   "directPrimary": false
+  },
+  {
+   "title": "OPEC expects global oil demand growth of 2.6 million bpd in 2027",
+   "publisher": "Trend News Agency",
+   "date": "2026-12-16 21:29",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iZThwZ3g4eDhqclVLT3RsSS04a1UyYmROVXBQZ1pCYjFqcFVUd1Y1cmdTeEpNN1p6Uk13WWhxN2JkYlFGQzRqeEFCREZkSGZE?oc=5",
+   "feed": "International",
+   "snippet": "Trend News Agency",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c44",
+   "directPrimary": false
+  },
+  {
+   "title": "LNG价格高企，多国转向煤炭发电_外汇动态报道",
+   "publisher": "汇通财经",
+   "date": "2026-12-16 21:24",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10aURzNkFGaEhZNFk0MllZeDNNM2t5ZmJEYTZIQkFnT3lGb1FfVEZXbXctcFZMd2hMZXZSSXFjRU1ORzM5OG8wYklRWXo0RlhTbXJuNVhLTVFZQQ?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "汇通财经",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c45",
+   "directPrimary": false
+  }
+ ]
+}
