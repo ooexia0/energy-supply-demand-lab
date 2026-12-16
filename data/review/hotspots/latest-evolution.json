@@ -1,6 +1,6 @@
 {
-  "executedAt": "2026-12-15T15:38:13Z",
-  "latestDigestDate": "2026-12-15",
+  "executedAt": "2026-12-16T09:38:27Z",
+  "latestDigestDate": "2026-12-16",
   "windowDays": 32,
   "totalTopics": 4,
   "evolvedExistingTopics": 0,
@@ -10,10 +10,10 @@
     {
       "id": "aidc-power-2026",
       "title": "算力中心建设与“算电协同”对电力供需的影响",
-      "updated": "2026-12-14",
-      "latestLinkedDate": "2026-12-14",
-      "timelineCount": 22,
-      "sourcesCount": 28
+      "updated": "2026-12-16",
+      "latestLinkedDate": "2026-12-16",
+      "timelineCount": 23,
+      "sourcesCount": 29
     },
     {
       "id": "hormuz-2026",
@@ -26,18 +26,18 @@
     {
       "id": "winter-supply-2026",
       "title": "2026—2027年迎峰度冬寒潮保供与源荷储顶峰协同",
-      "updated": "2026-12-15",
-      "latestLinkedDate": "2026-12-15",
-      "timelineCount": 16,
-      "sourcesCount": 17
+      "updated": "2026-12-16",
+      "latestLinkedDate": "2026-12-16",
+      "timelineCount": 17,
+      "sourcesCount": 18
     },
     {
       "id": "grid-storage-15fyp-2026",
       "title": "“十五五”电力规划开局与新型储能及市场机制深化",
-      "updated": "2026-12-15",
-      "latestLinkedDate": "2026-12-15",
-      "timelineCount": 24,
-      "sourcesCount": 40
+      "updated": "2026-12-16",
+      "latestLinkedDate": "2026-12-16",
+      "timelineCount": 25,
+      "sourcesCount": 41
     }
   ]
 }

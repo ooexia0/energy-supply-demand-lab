@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T00:04:48+08:00",
+  "updatedAt": "2026-12-16T17:38:27+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
   "paperCount": 82,
   "oaCount": 54,
@@ -58,7 +58,7 @@
       "citedBy": 0
     },
     {
-      "id": "arxiv-2612.22196v1",
+      "id": "arxiv-2612.22196v2",
       "title": "Living Beneath the Cloud: Community Accountability and Political Transitions Around a State-Owned Data Center in Bangladesh",
       "authors": [
         "ATM Mizanur Rahman",
@@ -69,8 +69,8 @@
       "pubDate": "2026-12-14",
       "year": 2026,
       "doi": "",
-      "url": "http://arxiv.org/abs/2612.22196v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.22196v1",
+      "url": "http://arxiv.org/abs/2612.22196v2",
+      "oaUrl": "http://arxiv.org/pdf/2612.22196v2",
       "isOpenAccess": true,
       "channel": "arXiv开放预印本",
       "domain": "硬科学",

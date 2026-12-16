@@ -1,15 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T23:37:34+08:00",
+  "updatedAt": "2026-12-16T17:37:55+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 2,
+  "matchedCount": 3,
   "items": [
     {
       "feedId": "arxiv_ai_power",
       "publisher": "arXiv (AI & Power Infrastructure)",
+      "title": "Global Electricity, Water and Carbon Footprints of Data Center Expansion: Scenario-Based Projections and Uncertainty Analysis for 2026--2035",
+      "url": "http://arxiv.org/abs/2612.24583v1",
+      "date": "2026-12-15",
+      "snippet": "We develop a global scenario model of data-center electricity use, water consumption, greenhouse-gas emissions and water-stress exposure from 2026 to 2035. The model crosses four infrastructure scenarios with three AI adoption paths, using an assumed demand elasticity to adjust reference capacity. We quantify condition",
+      "defaultHotspot": "aidc-power-2026",
+      "defaultTopics": [
+        "电力供需",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {
+          "macro_power_energy": [
+            "451 GW"
+          ]
+        },
+        "keySentences": []
+      },
+      "keySentences": []
+    },
+    {
+      "feedId": "arxiv_ai_power",
+      "publisher": "arXiv (AI & Power Infrastructure)",
       "title": "Living Beneath the Cloud: Community Accountability and Political Transitions Around a State-Owned Data Center in Bangladesh",
-      "url": "http://arxiv.org/abs/2612.22196v1",
+      "url": "http://arxiv.org/abs/2612.22196v2",
       "date": "2026-12-14",
       "snippet": "Governments promote data centers as a means of national development, yet their construction and operation can reshape the livelihoods and environments of local communities. Understanding such development requires examining whether its promises translate into improvements in residents' lives and who remains accountable ",
       "defaultHotspot": "aidc-power-2026",

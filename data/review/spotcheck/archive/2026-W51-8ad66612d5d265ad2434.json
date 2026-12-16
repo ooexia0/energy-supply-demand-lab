@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "weekTag": "2026-W51",
+  "windowStart": "2026-12-08",
+  "windowEnd": "2026-12-15",
+  "allowedAutoPublishScopes": [
+    "digest",
+    "policies",
+    "views"
+  ],
+  "quarantinedSecondaryRepostsThisRun": {
+    "digest": 5,
+    "views": 8
+  },
+  "historicalSecondaryRepostInventory": {
+    "digest": 7,
+    "views": 38
+  },
+  "recentPublishedCounts": {
+    "digest7d": 68,
+    "views7d": 93,
+    "policies7d": 100
+  },
+  "sampledDigest": [
+    {
+      "date": "2026-12-14",
+      "title": "霍尔木兹海峡再发多起油轮遇袭与触雷通报，海运通道风险延续",
+      "publisher": "新华网",
+      "url": "https://www.xinhuanet.com/20261215/dee9f51d785f46e18e7a8111adeb795e/c.html"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "甘浙特高压配套芜湖500千伏GIL过江管廊穿越长江，预计明年1月贯通",
+      "publisher": "中国能源新闻网",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261215_1933346.html"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "德阳换流站直流控保系统实现国产化替代",
+      "publisher": "央广网",
+      "url": "https://sc.cnr.cn/scpd/xwsd/20261213/t20261213_527902280.shtml"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "浙江舟山2×84.8万千瓦重型燃机投运，国产800兆瓦级励磁首台套落地",
+      "publisher": "中国能源新闻网",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261215_1933375.html"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "虚拟电厂如何参与市场交易？指引来了",
+      "publisher": "国家能源局西北监管局",
+      "url": "https://xbj.nea.gov.cn/dtyw/hyxx/202612/t20261214_314316.html"
+    }
+  ],
+  "sampledViews": [
+    {
+      "id": "2026-12-09-022",
+      "speaker": "美国能源信息署（EIA）",
+      "judgement": "EIA预计2027年布伦特均价回落至85美元/桶，因全球库存重建且中东产量恢复。",
+      "quote": "Global oil inventories are rebuilding despite continued production disruptions in the Middle East, and a recovery in regional oil production is expected to bring Brent crude oil spot prices down to an average of $85/bbl in 2027 from $96/bbl in 2026",
+      "publisher": "Oil & Gas Journal",
+      "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+    },
+    {
+      "id": "2026-12-12-082",
+      "speaker": "Muyu Xu（徐木雨）",
+      "judgement": "政策性补库完成后，炼厂自主采购对价格更趋敏感；若基准油价维持高位，卖方需扩大折价方能出清现货。",
+      "quote": "With discretionary buying likely to become increasingly price-sensitive, crude sellers may face mounting pressure to offer deeper discounts should benchmark prices remain elevated",
+      "publisher": "Rigzone",
+      "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true"
+    },
+    {
+      "id": "view-cpnn-2026-007",
+      "speaker": "邱燕超",
+      "judgement": "虚拟电厂聚合体量不等于有效调节能力，政策导向已从鼓励规模扩张转向分型核验能力与压实履约责任，推动行业常态化入市。",
+      "quote": "行业快速扩容之下，更要清醒认识，虚拟电厂的聚合体量不等于有效调节能力，项目数量不等于系统实际价值。《指引》将政策导向从鼓励规模扩张转向核验调节能力、压实主体责任，旨在引导虚拟电厂跳出规模竞赛，以可靠调节能力赢得市场空间。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261208_1932024.html"
+    },
+    {
+      "id": "view-cpnn-2026q4-002",
+      "speaker": "兰国芹",
+      "judgement": "新版《售电公司管理办法》以预计售电量动态核定履约保障额度并逐日盯市，将场外违约隐患纳入事前保证金与线上合约刚性约束。",
+      "quote": "新版办法立足电力零售市场发展实际，统筹市场活力、公平竞争、风险防控和用户服务，系统完善售电公司管理制度，将原先游离于场外、事后才暴露的违约隐患，纳入事前保证金与线上合约的刚性约束。",
+      "publisher": "中国电力报（中国能源新闻网）",
+      "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html"
+    },
+    {
+      "id": "2026-12-12-061",
+      "speaker": "麦肯锡公司",
+      "judgement": "人工智能机架单架功率升至200—600千瓦、本十年末或达1兆瓦，传统480/415伏交流供电在载流、线缆与断路器选型及散热上已接近设备能力边界。",
+      "quote": "McKinsey estimates that today’s AI-focused racks consume roughly 200 to 600 kW , with about 1 MW per rack possible later this decade.",
+      "publisher": "Data Center Knowledge",
+      "url": "https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point"
+    }
+  ],
+  "sampledPolicies": [
+    {
+      "id": "auto-d72b77a0e796baeb",
+      "title": "关于进一步推动新型储能参与电力市场和调度运用的通知(发改办运行〔2022〕475号)",
+      "number": "发改办运行〔2022〕475号",
+      "reviewedOn": "2026-12-13",
+      "impact": "平衡测算中，独立储能充电电量计入低谷负荷、放电能力计入高峰调节；成本测算中，充电电量不计输配电价及政府性基金及附加；按峰谷价差适度拉大方向校核用户侧储能收益；跟踪电网侧容量电价机制落地对调峰成本的影响。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202206/t20220607_1326854.html"
+    },
+    {
+      "id": "auto-c373ed2472cb7e59",
+      "title": "印发《关于加快建立统一规范的碳排放统计核算体系实施方案》的通知(发改环资〔2022〕622号)",
+      "number": "发改环资〔2022〕622号",
+      "reviewedOn": "2026-12-12",
+      "impact": "在电源碳排放测算与市场电价校核中，按国家温室气体排放因子数据库最新值更新火电碳排放因子及电网排放因子；设置“统一核算口径”情景，校核碳价对煤电变动成本、边际机组排序和现货出清电价的影响；将2023年初步建成、2025年进一步完善两个节点作为参数更新情景，跟踪重点产品碳核算标准对绿电消费环境价值认定的影响。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202208/t20220819_1333231.html"
+    },
+    {
+      "id": "auto-eda807363c272124",
+      "title": "国家能源局关于推动煤电与新能源融合发展的实施意见",
+      "number": "国能发电力〔2026〕69号",
+      "reviewedOn": "2026-12-08",
+      "impact": "测算新能源利用率时，把融合项目新能源弃电从考核口径中剔除并单列。按100公里半径核对近区新能源资源与煤电送出通道容量；融合煤电最小技术出力按深度调峰改造后取值，并校核晚峰可用出力。文件未给出融合规模目标，不宜据此设定装机参数。",
+      "url": "https://www.nea.gov.cn/20261021/fbd5cb3be4584be88f63046ffb0155fc/c.html"
+    },
+    {
+      "id": "auto-e7b16cbd8557ac45",
+      "title": "关于跨电网经营区常态化电力交易机制方案的复函(发改体改〔2025〕915号)",
+      "number": "发改体改〔2025〕915号",
+      "reviewedOn": "2026-12-08",
+      "impact": "跨经营区受入电力按大型直流送电、联网互济、灵活转供分别列项，并把中长期交易结果作为受端现货出清的固定边界。经闽粤联网的非闽粤交易，落地成本按输电价每小时2.56分/千瓦加上一年综合线损率折价测算。迎峰度夏可增设跨经营区互济情景。",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/t20250711_1399134.html"
+    }
+  ]
+}
