@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-16",
   "europeGridFeedPolicy": "欧洲实时与逐时电网负荷曲线继续沿用德国 SMARD、法国 RTE、西班牙 REE、意大利 Terna、比利时 Elia 等各国公开直连源，不改接需认证且严格限速的 ENTSO-E 统一实时 API；ENTSO-E 仅归集其公开发布的 ERAA 与 TYNDP 规划报告及结构化基准指标。",
   "reportCount": 11,
   "reports": [
@@ -198,68 +198,68 @@
   ],
   "openDatasetsZenodo": [
     {
-      "id": "ZENODO-25018757",
-      "title": "Replication data and R code for \"Agri-Food Export Growth in a Small Open Economy: Evidence from the Republic of Moldova, 2001–2024\"",
-      "published": "2026-12-09",
-      "creators": "Stratan, Alexandru, Lopotenco, Viorica, Mkrtchyan, Tatul",
+      "id": "ZENODO-24167167",
+      "title": "SEA044 glider data from Schmidt Ocean Institute cruise FKt260806 SPICE",
+      "published": "2026-11-12",
+      "creators": "Voice Of The Ocean Foundation, Rollo, Callum",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25018757"
+      "url": "https://doi.org/10.5281/zenodo.24167167"
     },
     {
-      "id": "ZENODO-24998854",
-      "title": "Dataset and Replication Code for: Quasi-Fiscal Gatekeeping, Cash-Flow Wedges, and Synthetic-Collateral Financialization in Digital Marketplaces",
-      "published": "2026-12-09",
-      "creators": "Author, Anonymous",
+      "id": "ZENODO-25277217",
+      "title": "Prepared inputs, model checkpoints and case-level results for cherry flowering prediction at 23 Korean stations",
+      "published": "2026-12-16",
+      "creators": "Kim, Minwoo, Oh, Yun-Ho, Jang, Jaeyoung",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.24998854"
+      "url": "https://doi.org/10.5281/zenodo.25277217"
     },
     {
-      "id": "ZENODO-25017402",
-      "title": "Pre-Hour Extreme Low-Price Warning in Day-Ahead Electricity Markets: A Price-History-Free Approach",
-      "published": "2026-12-09",
-      "creators": "Büyüklü, Yücel Yaşar",
+      "id": "ZENODO-25080751",
+      "title": "PyPSA-Zambia Power Plant Inventory",
+      "published": "2026-12-11",
+      "creators": "Chitandula, Albert",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25017402"
+      "url": "https://doi.org/10.5281/zenodo.25080751"
     },
     {
-      "id": "ZENODO-25014367",
-      "title": "Materials for the article \"AeroCrossFormer: Reconstructing hourly aerosol extinction profiles from geostationary satellite observations",
-      "published": "2026-12-09",
-      "creators": "Wei, Jing",
+      "id": "ZENODO-25080854",
+      "title": "Zambia Total Electricity Exports",
+      "published": "2026-12-11",
+      "creators": "Energy Regulation Board - Zambia",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25014367"
+      "url": "https://doi.org/10.5281/zenodo.25080854"
     },
     {
-      "id": "ZENODO-25015820",
-      "title": "VCF file containing the SNPs obtained by running freebayes jointly on the bam files for 107 Leishmania samples",
-      "published": "2026-12-09",
-      "creators": "Li, Blaise",
+      "id": "ZENODO-25277800",
+      "title": "Dataset and source‑code for Physics‑Aware Quantile TimesMamba one‑hour‑ahead precipitation forecasting",
+      "published": "2026-12-16",
+      "creators": "Dan, Wu",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25015820"
+      "url": "https://doi.org/10.5281/zenodo.25277800"
     },
     {
-      "id": "ZENODO-25016757",
-      "title": "Dataset and trained models for \"From Sparse Strain Measurements to Load and Fracture-Susceptibility Maps: A Multi-Range Deep Learning Approach\"",
-      "published": "2026-12-09",
-      "creators": "Cruz-Alonso, Ángel, Terroba, Félix, Cuesta-Infante, Alfredo",
+      "id": "ZENODO-25277763",
+      "title": "Reproduction package: Truck charging demand in Europe concentrates at predictable hotspots requiring targeted grid planning",
+      "published": "2026-12-16",
+      "creators": "Plötz, Patrick, Link, Steffen, Speth, Daniel",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25016757"
+      "url": "https://doi.org/10.5281/zenodo.25277763"
     },
     {
-      "id": "ZENODO-25015651",
-      "title": "Reproduction package for: SLA-Aware Scheduling and Demand-Charge Control in Intelligent Computing Centres: Evidence on One Parameterised Plant with CPU-Actuator",
-      "published": "2026-12-09",
-      "creators": "Wang, Xianran",
+      "id": "ZENODO-23345017",
+      "title": "Craig Bampton",
+      "published": "2026-10-13",
+      "creators": "Willberg, Christian, Hesse, Jan-Timo",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25015651"
+      "url": "https://doi.org/10.5281/zenodo.23345017"
     },
     {
-      "id": "ZENODO-25016678",
-      "title": "Data and code for: From national storage targets to network sites: soft-linking OSeMOSYS and IRENA FlexTool for isolated power systems",
-      "published": "2026-12-09",
-      "creators": "Fylaktos, Nestor, Karmellos, Marios, Taliotis, Constantinos",
+      "id": "ZENODO-25238408",
+      "title": "PyPSA-Zambia SAPP Trade Data",
+      "published": "2026-12-15",
+      "creators": "Chitandula, Albert",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25016678"
+      "url": "https://doi.org/10.5281/zenodo.25238408"
     }
   ]
 }

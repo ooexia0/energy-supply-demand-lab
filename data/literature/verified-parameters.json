@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-16",
   "note": "经人工核对国内外权威机构公开报告（IEA、EIA、Ember、NREL ATB、LBNL、NERC LTRA、ENTSO-E ERAA、中电联、中国信通院、电规总院/水电总院）及国家部委正式政策原文的能源电力关键技术经济参数库（共 6 大类 40 项基准参数，全部附带公开出处链接与原文依据）。",
   "categoryCount": 6,
   "categories": [
