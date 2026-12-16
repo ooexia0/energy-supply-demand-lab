@@ -199,6 +199,10 @@ class MiniElement {
     if (!this.listeners.has(ev)) this.listeners.set(ev, []);
     this.listeners.get(ev).push(fn);
   }
+  removeEventListener(ev, fn) {
+    const fns = this.listeners.get(ev);
+    if (fns) this.listeners.set(ev, fns.filter(listener => listener !== fn));
+  }
   dispatchEvent(ev) {
     const fns = this.listeners.get(ev?.type) || [];
     fns.forEach(fn => fn(ev));
@@ -488,11 +492,49 @@ async function flushAsync() {
   const dynamicHotspotRoutes = (sandbox.LabIntelData.hotspots?.topics || []).map(t => '#hotspot/' + t.id);
   for (const hr of dynamicHotspotRoutes) { if (!routes.includes(hr)) routes.push(hr); }
   for (const url of features.keys()) if (!routes.includes(url)) routes.push(url);
+  // The methods toolbox has its own directory. Keep its routes separate from the 91-item trial register.
+  const methods = new Map([
+    ['#methods', ['研究方法库','data-rg-grid','输入课题选方法','应用举例','国家创新系统理论']],
+    ['#methods/studio', ['rt-global','data-rtt-form','研究对象','多层次研判','#methods/design/d13']],
+    ['#methods/chat', ['研究助手','data-rc-form','data-rc-input','本地匹配','已选方法']],
+    ['#methods/cases', ['应用案例','data-rg-grid','查看研究设计','人工智能']],
+    ...['t43','f32','m04','p07','pe-gap-elasticity','d13'].map(id=>['#methods/read/'+id,['rg-detail','适用边界','需要哪些资料']]),
+    ['#methods/theory',['rt-diagram','data-rt-edge','适用边界']],
+    ['#methods/framework',['data-rt-import','data-rt-export','data-rt-dim']],
+    ['#methods/design',['data-rtd-example','data-rtd-path','data-rtd-key']],
+    ['#methods/policy',['rtp-','政策研究工具']],
+    ...['','/ai','/chain','/reform'].map(s=>['#methods/compare'+s,['多层次研判','rtc-board','传导假设']])
+  ]);
+  for (const [kind, prefix, total] of [['theory','t',52],['framework','f',36],['policy','p',10],['design','d',22]]) {
+    for (let i=1;i<=total;i++) {
+      const id=prefix+String(i).padStart(2,'0');
+      const parts=methods.get('#methods/'+kind).slice();
+      if(['t08','t11','t14','t33'].includes(id))parts.push('rtx-');
+      methods.set('#methods/'+kind+'/'+id,parts);
+    }
+  }
+  for (const id of Object.keys(require(path.join(ROOT,'rt-core.js')).bridges)) {
+    methods.set('#methods/links/'+id, ['可配合使用的方法', 'href="#tools/'+id+'"', '#methods/theory/', '#methods/framework/']);
+  }
+  routes.push(...methods.keys());
   for (const r of routes) {
     locationObj.hash = r;
     await flushAsync();
     // Inspect the body, so that a page with a correct heading and a failed render is caught.
     const mount = mainEl.children.find(child => child.id === 'model-mount');
+    if(methods.has(r)){
+      const body=mount?.innerHTML||'';
+      const missing=methods.get(r).filter(part=>!body.includes(part));
+      const id=r.split('/')[2];
+      const collection=r.startsWith('#methods/theory/')?[...sandbox.RTTheoryA,...sandbox.RTTheoryB,...sandbox.RTTheoryC]:
+        r.startsWith('#methods/framework/')?sandbox.RTFrameworks:
+        r.startsWith('#methods/design/')?sandbox.RTDesign.items:
+        r.startsWith('#methods/policy/')?sandbox.RTPolicy.itemsFor({}):null;
+      const record=collection?.find(x=>x.id===id);
+      if(collection&&(!record||!body.includes(record.name)))missing.push(id);
+      if(!subbarEl.innerHTML.includes('href="#methods"')||!subbarEl.innerHTML.includes('href="#tools"'))missing.push('tools navigation');
+      if(missing.length||body.includes('data-module-retry'))throw new Error('Missing methods content '+r+' '+missing.join(', '));
+    }
     if (r === '#directory') directory = mount?.innerHTML || '';
     if (features.has(r)) states.set(r, {
       hash: locationObj.hash,

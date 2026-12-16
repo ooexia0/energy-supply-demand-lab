@@ -108,6 +108,15 @@ def package_site(root, site, *, sequence=None):
         stage = Path(tmp) / 'site'
         stage.mkdir()
         _stage(root, stage)
+        # Build the public download from the same revision as the website.
+        # Local preview directories stay independent of this optional desktop launcher.
+        if sequence is None and root == ROOT and (root / "scripts/package_dialogue.py").is_file():
+            from package_dialogue import KIT, package
+            build_dir = Path(tmp) / 'dialogue'
+            package(build_dir)
+            downloads = stage / 'downloads'
+            downloads.mkdir(exist_ok=True)
+            (downloads / 'research-assistant.zip').write_bytes((build_dir / KIT).read_bytes())
         if sequence is not None:
             # Pages copies this CSV immediately after packaging. Seal it here for local previews.
             csv = Path('data/energy-statistics.csv')

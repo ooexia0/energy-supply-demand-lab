@@ -14,6 +14,12 @@ CHECKS=("public_research","ingest","ontology","step2","knowledge_graph","domain_
 MODULES=("indicator-register","data-quality","data-updates","study-package","study-package-ui","forecast-log","supply-review","exchange-review","hydro-forecast","forecast-log-ui","peak-calibration","peak-risk","interchange","relief","endurance","cost-study","robustness","reinforcement","solar-example","lab-records","lab-workbench","stage-supply","stage-forecast","stage-economy","stage-resources","stage-carbon","stage-governance","stage-quality","stage-outlook","stage-adequacy","stage-industry","stage-transition","stage-outcomes","site-check","views-detail","peak-risk-ui","research-scenarios","scenario-workbench","monthly-register","rolling-forecast","adaptive-forecast","forecast-review","rolling-study","fixed-origin","briefing","park-schedule","fuel-security","regional-reconciliation","ai-guide","batch4-econ","batch5-short-term","app","page-directory","dashboard","project-core","project-study","cities-core","cities-study","climate-core","climate-study","sector-core","sector-study","national-core","national-study","industry-core","industry-study","monthly-core","monthly-study","load-metrics","load-study","match-core","match-study","flex-core","flex-study","public-load","hotspot","gd-fuel","method-principles","step2-tools","annual-review","map-view","batch6-forecast","batch7-advanced-tools","batch8-power-econ-models")
 
 
+MODULES += ("rt-core", "rt-theory-a", "rt-theory-b", "rt-frameworks", "rt-policy",
+            "rt-design", "rt-experiments", "rt-library", "rt-scope", "rt-general", "rt-theory-c",
+            "rt-applications", "rt-cases", "rt-compare", "rt-topic", "rt-methods", "rt-model-notes",
+            "rt-match", "rt-gallery", "rt-dialogue")
+
+
 def main():
     # 验证过程中脚本会刷新时间戳。在一次性副本中执行，保留工作区与待复制分支原状。
     with tempfile.TemporaryDirectory(prefix="branch1-check-") as folder:

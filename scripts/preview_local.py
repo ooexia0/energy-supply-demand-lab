@@ -25,14 +25,21 @@ class PublicSite(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def log_request(self, code="-", size="-"):
+        # Keep the launcher readable during the first wave of parallel stylesheet and data requests.
+        if str(code) not in ("200", "304"):
+            super().log_request(code, size)
+
 
 def main():
+    route = "methods" if "--methods" in sys.argv else "overview"
+    print("正在打包本地网页，请保留此窗口。", flush=True)
     with tempfile.TemporaryDirectory(prefix="lab-preview-") as temp:
         site = Path(temp) / "site"
         package_site(ROOT, site, sequence=1)
         handler = partial(PublicSite, directory=str(site))
         with PreviewServer(("127.0.0.1", 0), handler) as server:
-            url = f"http://127.0.0.1:{server.server_port}/#overview"
+            url = f"http://127.0.0.1:{server.server_port}/#{route}"
             print("本地预览已就绪。按 Ctrl+C 停止。", url, flush=True)
             if "--no-browser" not in sys.argv:
                 webbrowser.open(url)

@@ -1,0 +1,113 @@
+/* 研判对照表按实际可用宽度响应。窄屏保留问题总览，选中对象后逐列编辑。 */
+.rtc-root{
+  --rtc-ink:#163549;--rtc-accent:#006e63;--rtc-sub:#526c7a;--rtc-line:#d5e3e6;--rtc-soft:#f3f8f9;
+  container-type:inline-size;max-width:100%;min-width:0;min-inline-size:0;
+  font-size:14px;line-height:1.6;background:#fff;color:var(--rtc-ink);
+  padding:clamp(12px,1.8vw,22px);border:1px solid var(--rtc-line);border-radius:10px;overflow-wrap:anywhere;
+}
+.rtc-root *{box-sizing:border-box}
+.rtc-root p{margin:0;font-size:13px;line-height:1.65}
+.rtc-root .rtc-muted{font-size:13px;color:var(--rtc-sub)}
+.rtc-root .rtc-note{padding:8px 11px;margin-block:10px 13px;border-left:3px solid #6eb5af;background:#f3f9f8;color:#285d5c}
+.rtc-line,.rtc-buttons,.rtc-levels,.rtc-pair,.rtc-toggle{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.rtc-line{justify-content:space-between;gap:12px}
+.rtc-line>strong,.rtc-levels>strong{font-size:15px}
+.rtc-levels>strong{margin-right:5px}
+.rtc-buttons>span{font-size:13px;color:var(--rtc-sub);font-weight:600;margin-right:2px}
+.rtc-root button,.rtc-toggle span{
+  font:inherit;font-size:13px;font-weight:600;line-height:1.45;
+  color:#284858;background:white;border:1px solid #bfd3d7;border-radius:5px;padding:7px 12px;min-height:34px;cursor:pointer;
+}
+.rtc-root button:hover:not(:disabled),.rtc-toggle:hover span{border-color:#378c85;color:var(--rtc-accent)}
+.rtc-root button:disabled{opacity:.62;cursor:not-allowed}
+.rtc-root button[aria-pressed=true],.rtc-toggle input:checked+span{background:#e1f4ef;color:#006056;border-color:#65b8ab}
+.rtc-root button[data-rtc-action=plan]{color:white;background:var(--rtc-accent);border-color:var(--rtc-accent)}
+.rtc-root button[data-rtc-action=plan]:hover:not(:disabled){background:#00584f;color:#fff}
+.rtc-root :is(button,input,textarea,summary,select):focus-visible,.rtc-toggle input:focus-visible+span{outline:3px solid #cf8122;outline-offset:2px}
+.rtc-brief,.rtc-extra{display:grid;gap:10px 14px;grid-template-columns:minmax(0,1fr) minmax(140px,19%);align-items:end}
+.rtc-brief label,.rtc-extra label,.rtc-link-fields label{min-width:0;color:#26485c;font-size:13px;font-weight:600}
+.rtc-root :is(input[type=text],select,textarea){
+  min-width:0;width:100%;max-width:100%;border:1px solid #bdcfd5;border-radius:5px;background:#fff;color:var(--rtc-ink);
+  font-family:inherit;font-size:14px;font-weight:400;line-height:1.55;padding:6px 9px;box-shadow:none;
+}
+.rtc-root input[type=text],.rtc-root select{height:37px}
+.rtc-root textarea{display:block;resize:vertical;min-height:34px;max-height:240px;field-sizing:content;overflow:auto;white-space:pre-wrap}
+.rtc-root :is(input,textarea)::placeholder{color:#677f8b;opacity:1}
+.rtc-root .rtc-brief input,.rtc-root .rtc-extra input[type=text],.rtc-brief select,.rtc-link-fields textarea,.rtc-link-fields select{margin-top:4px;display:block}
+.rtc-root .rtc-brief input[type=text]{font-size:16px;font-weight:600}
+.rtc-extra{grid-template-columns:1fr 1fr auto;gap:10px;margin:2px 0 12px}
+.rtc-toggle{position:relative;cursor:pointer;display:inline-flex;font-weight:500}
+.rtc-root .rtc-toggle input{position:absolute;inline-size:1px;block-size:1px;inset-inline-start:8px;opacity:0;pointer-events:none}
+.rtc-toggle span{line-height:1.4;padding-inline:11px}
+.rtc-toggle input:checked+span::before{content:"✓";margin-right:4px;font-size:12px}
+.rtc-root .rtc-details{border:0;background:transparent;padding:0;margin:0}
+.rtc-root .rtc-details summary{color:var(--rtc-accent);font-weight:600;cursor:pointer;list-style:revert;padding:9px 0;font-size:13px}
+.rtc-levels{padding:12px 0 6px;border-top:1px solid var(--rtc-line)}
+.rtc-scan{display:none;gap:6px;margin-top:10px}
+.rtc-scan[data-rtc-many=true]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(217px,100%),1fr))}
+.rtc-root .rtc-scan button{text-align:left;min-width:0;padding:8px 10px;overflow-wrap:anywhere}
+.rtc-scan b,.rtc-scan span{display:block;line-height:1.55}
+.rtc-scan span{font-weight:400;font-size:13px;margin-top:2px;color:#425d6b}
+.rtc-board-wrap{margin:12px 0 10px;overflow-x:auto;border:1px solid #c6d9de;border-radius:7px;background:white;scrollbar-color:#9db8bf #ecf3f5;scroll-padding-left:100px}
+.rtc-root .rtc-board{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;border:0;margin:0;min-width:calc(96px + var(--rtc-count) * 196px)}
+.rtc-root .rtc-board :is(th,td){padding:6px 8px;border:0;border-left:1px solid var(--rtc-line);border-bottom:1px solid var(--rtc-line);text-align:left;vertical-align:top;white-space:normal}
+.rtc-root .rtc-board th:first-child{width:96px;position:sticky;left:0;border-left:0;z-index:1}
+.rtc-root .rtc-board thead th{padding:8px 13px;background:#153e50;color:white;font-size:14px;line-height:1.4;font-weight:600}
+.rtc-root .rtc-board tbody th{background:#f2f7f8;font-weight:600;color:#254a5f;line-height:1.5;font-size:13px;padding:12px 10px}
+.rtc-root .rtc-board tbody td{background:#fff}
+.rtc-root .rtc-board tbody tr:last-child>*{border-bottom:0}
+.rtc-root .rtc-board textarea{border-color:transparent;line-height:1.6;padding:4px 6px;background:transparent;resize:vertical;font-size:14px}
+.rtc-root .rtc-board textarea[data-rtc-field=question]{color:#005f57;font-weight:600}
+.rtc-root .rtc-board textarea:is(:focus,:hover){border-color:#9ebcc3;background:#fff}
+.rtc-root .rtc-board textarea:placeholder-shown{background:#fafcfd;border-color:#e5edf0;font-weight:400}
+.rtc-root .rtc-board :is(select,textarea){scroll-margin-block:100px}
+.rtc-root .rtc-state{font-size:13px;min-height:34px;height:auto;padding:5px 7px;color:#2b505f}
+.rtc-root .rtc-state:disabled{color:#617987;background:#eff5f6;opacity:1}
+.rtc-root .rtc-review{border-block:1px solid var(--rtc-line);margin-block:14px;padding:0 12px;background:#fbfcfc}
+.rtc-root .rtc-review summary{font-size:14px}
+.rtc-review[open]{padding-bottom:10px}
+.rtc-gap{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;line-height:1.5;padding-block:6px}
+.rtc-gap+.rtc-gap{border-top:1px solid var(--rtc-line)}
+.rtc-root .rtc-gap button{font-size:12px;padding:4px 10px;min-height:30px}
+.rtc-link{border:1px solid var(--rtc-line);border-radius:6px;padding:10px 12px 12px;margin:12px 0 0;min-inline-size:0}
+.rtc-link legend{color:#46616e;font-weight:600;padding:0 5px;font-size:13px}
+.rtc-link-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 134px;gap:10px;margin-top:10px}
+.rtc-root .rtc-pair select{width:auto;min-width:86px;padding:5px 7px;height:34px}
+.rtc-root button:is([data-rtc-action=reverse],[data-rtc-action=remove]){border:0;padding-inline:5px;color:var(--rtc-accent)}
+.rtc-root button[data-rtc-action=remove]{color:#925525}
+.rtc-root .rtc-end{margin-top:15px;border-top:1px solid var(--rtc-line);padding-top:15px}
+.rtc-root .rtc-live:not(:empty){color:var(--rtc-accent);margin-top:9px}
+@container(max-width:790px){
+  .rtc-link-fields{grid-template-columns:1fr 1fr}
+  .rtc-extra{grid-template-columns:1fr 1fr}
+  .rtc-root .rtc-line{gap:6px 10px}
+}
+@container(max-width:700px){
+  .rtc-scan,.rtc-scan[data-rtc-many=true]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr))}
+  .rtc-root .rtc-board{min-width:0}
+  .rtc-root .rtc-board [data-rtc-col]:not([data-rtc-active]){display:none}
+  .rtc-root .rtc-board th:first-child{width:82px}
+  .rtc-root .rtc-board tbody th{padding-inline:7px}
+  .rtc-root .rtc-board :is(td,th){padding:5px}
+  .rtc-root .rtc-board-wrap{overflow-x:visible;scroll-padding-left:0}
+  .rtc-root .rtc-brief{grid-template-columns:minmax(0,1fr) 115px;gap:8px}
+  .rtc-root .rtc-levels strong{font-size:14px}
+  .rtc-root .rtc-levels,.rtc-root .rtc-buttons{gap:5px}
+  .rtc-root button,.rtc-toggle span{font-size:12px;padding-inline:8px}
+}
+@container(max-width:470px){
+  .rtc-root .rtc-brief,.rtc-root .rtc-extra,.rtc-root .rtc-link-fields,.rtc-root .rtc-scan{grid-template-columns:minmax(0,1fr)}
+  .rtc-gap{grid-template-columns:1fr auto;gap:6px}
+  .rtc-gap span{grid-area:2/1/3/3}
+  .rtc-root .rtc-pair select{min-width:65px}
+  .rtc-root .rtc-link{padding:6px 8px 10px}
+  .rtc-root .rtc-board textarea{padding-inline:3px}
+  .rtc-root .rtc-board th:first-child{width:64px}
+}
+@media print{
+  .rtc-root :is(.rtc-actions,.rtc-scan,.rtc-buttons,button){display:none}
+  .rtc-root .rtc-board-wrap{overflow:visible}
+  .rtc-root .rtc-board{min-width:0}
+  .rtc-root .rtc-board [data-rtc-col]:not([data-rtc-active]){display:table-cell}
+  .rtc-root .rtc-board :is(th,td){padding:3px 4px}
+}
