@@ -95,8 +95,8 @@ def _load_weather_summary() -> dict[str, dict]:
                 f"10大负荷中心均温距平 +{oct26['tAnomC']}℃，当月平均 CDD24={oct26['cdd24']}℃·日"
                 f"（较上年10月华东华中异常秋老虎期少 {abs(round(oct26['cdd24'] - oct25['cdd24'], 1))}℃·日）、"
                 f"HDD18={oct26['hdd18']}℃·日（同比少 {abs(round(oct26['hdd18'] - oct25['hdd18'], 1))}℃·日），"
-                "降温与早寒需求双双回落导致居民用电同比 -6.4%（两年复合仍达 +7.7%）；"
-                "同期澜沧江（-69.7%）、金沙江下游（-64.3%）、红水河（-53.1%）降水显著偏枯，致10月规上水电同比 -18.9%。"
+                "同期居民生活用电同比下降6.4%。"
+                "10月规上水电同比下降18.9%。控制区降水不等于入库流量，水电出力还受蓄水和运行安排影响。"
             ),
         },
         "2026-01_10": {
@@ -107,8 +107,8 @@ def _load_weather_summary() -> dict[str, dict]:
             "climateTag": (
                 f"1—10月10大负荷中心累计 CDD24={ytd26_10['cumCdd24']}℃·日（同比 "
                 f"{ytd26_10['cumCdd24'] - ytd25_10['cumCdd24']:+.1f}℃·日）、累计 HDD18={ytd26_10['cumHdd18']}℃·日"
-                f"（同比 {ytd26_10['cumHdd18'] - ytd25_10['cumHdd18']:+.1f}℃·日）；2月偏暖（+2.41℃）与9—10月秋凉"
-                "拉低居民生活用电累计增速至 -0.8%，剔除气象高基数后二、三产内生增长稳健。"
+                f"（同比 {ytd26_10['cumHdd18'] - ytd25_10['cumHdd18']:+.1f}℃·日）；同期"
+                "居民生活用电同比下降0.8%。气温的独立影响有待测算。"
             ),
         },
         "2026-09": {
@@ -118,8 +118,8 @@ def _load_weather_summary() -> dict[str, dict]:
             "deltaHdd18": round(sep26["hdd18"] - sep25["hdd18"], 1),
             "hydroBasins": hydro_month("2026-09"),
             "climateTag": (
-                f"9月10大负荷中心平均 CDD24={sep26['cdd24']}℃·日，受台风及降雨影响，华东、华中、南方高负荷区9月上中旬"
-                "降温负荷较上年回落，居民生活用电同比 -6.0%；西南四大流域9月降水距平 -52.2% 至 -80.7%，规上水电同比 -18.1%。"
+                f"9月10大负荷中心平均 CDD24={sep26['cdd24']}℃·日，同期"
+                "居民生活用电同比下降6.0%，规上水电发电量同比下降18.1%。控制区降水仅作气象参照。"
             ),
         },
         "2026-01_09": {
@@ -129,7 +129,7 @@ def _load_weather_summary() -> dict[str, dict]:
             "deltaHdd18": round(q13_26["cumHdd18"] - q13_25["cumHdd18"], 1),
             "climateTag": (
                 f"前三季度10大负荷中心累计 CDD24={q13_26['cumCdd24']}℃·日、累计 HDD18={q13_26['cumHdd18']}℃·日，"
-                "盛夏7—8月高温支撑度夏峰值，但2月暖冬与9月台风降温相抵后前三季度居民用电微降 -0.3%。"
+                "同期居民生活用电同比下降0.3%。"
             ),
         },
         "2026-01_06": {
@@ -139,7 +139,7 @@ def _load_weather_summary() -> dict[str, dict]:
             "deltaHdd18": round(h1_26["cumHdd18"] - h1_25["cumHdd18"], 1),
             "climateTag": (
                 f"上半年10大负荷中心累计 HDD18={h1_26['cumHdd18']}℃·日、CDD24={h1_26['cumCdd24']}℃·日；"
-                "一季度寒潮尾声与二季度温和气温带动上半年居民生活用电增长 +3.1%，上半年水电来水偏丰（规上水电 +9.3%）。"
+                "同期居民生活用电同比增长3.1%，规上水电发电量同比增长9.3%。"
             ),
         },
         "2026-01_02": {
@@ -148,8 +148,8 @@ def _load_weather_summary() -> dict[str, dict]:
             "deltaCdd24": round(janfeb26["cumCdd24"] - janfeb25["cumCdd24"], 1),
             "deltaHdd18": round(janfeb26["cumHdd18"] - janfeb25["cumHdd18"], 1),
             "climateTag": (
-                f"1—2月合并期10大负荷中心累计 HDD18={janfeb26['cumHdd18']}℃·日（1月寒潮 HDD18=330.8℃·日、2月回暖均温距平 +2.41℃），"
-                "叠加上年闰年基数消退与1—2月合并消除春节公历错月（2025除夕1月28日 vs 2026除夕2月16日），全社会用电同比增长 +6.1%。"
+                f"1—2月合并期10大负荷中心累计 HDD18={janfeb26['cumHdd18']}℃·日，"
+                "合并观察可减轻春节错月影响，1—2月全社会用电同比增长6.1%。"
             ),
         },
         "2025-full": {
@@ -159,7 +159,7 @@ def _load_weather_summary() -> dict[str, dict]:
             "deltaHdd18": round(full25["cumHdd18"] - full24["cumHdd18"], 1),
             "climateTag": (
                 f"2025全年10大负荷中心累计 CDD24={full25['cumCdd24']}℃·日、HDD18={full25['cumHdd18']}℃·日；"
-                "7月（10,226亿千瓦时）、8月（10,154亿千瓦时）连续两月单月破万亿度，10月华东华中罕见晚秋高温推升当月居民用电 +23.9%。"
+                "7月（10,226亿千瓦时）、8月（10,154亿千瓦时）连续两月单月破万亿度，10月居民生活用电同比增长23.9%。"
             ),
         },
         "2024-full": {
@@ -247,7 +247,7 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
                 ("sec_high_energy", "其中：四大高载能行业合计", 1, None, None, "季报/年报披露（月度快报未单列）", "国家能源局10月快报未单列；对照统计局10月黑色冶金增加值-1.7%、有色-4.4%、非金属矿物-2.3%、化工+1.3%"),
                 ("sec_high_tech_eq", "其中：高技术及装备制造业合计", 1, 1111, 6.5, "月度固定公开", "单月拉动全社会用电增长 +0.79 个百分点，贡献二产当月用电增量的 66%"),
                 ("tertiary", "第三产业合计", 0, 1714, 6.3, "月度固定公开", "充换电（186亿，+59.4%）与互联网数据服务（99亿，+34.7%）合计拉动全社会 +1.11 个百分点"),
-                ("residential", "城乡居民生活", 0, 1081, -6.4, "月度固定公开", "上年10月异常高温致基数高达+23.9%，以2024年10月为基准两年复合 +7.7%"),
+                ("residential", "城乡居民生活", 0, 1081, -6.4, "月度固定公开", "上年同期增长23.9%，以2024年10月为基准两年年均增长7.7%"),
             ],
         },
         {
@@ -262,15 +262,15 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
             "nbsGenYoYPct": 1.8,
             "totalYiKWh": 89442,
             "totalYoYPct": 3.7,
-            "twoYearCagrNote": "全社会用电累计增速（+3.7%）高于规上工业发电量累计增速（+1.8%）1.9个百分点，主因规下分布式光伏自发自用与全口径增量。",
+            "twoYearCagrNote": "全社会用电累计增速（+3.7%）高于规上工业发电量累计增速（+1.8%）1.9个百分点，两项统计范围不同，不能将差额直接归因于分布式光伏自发自用。",
             "rows": [
-                ("total", "全社会用电量合计", 0, 89442, 3.7, "月度固定公开", "二产与三产合计拉动 +3.80 个百分点，对冲秋凉与暖冬导致的居民微降"),
+                ("total", "全社会用电量合计", 0, 89442, 3.7, "月度固定公开", "二产与三产合计拉动 +3.80 个百分点，抵消了居民生活用电回落的影响"),
                 ("primary", "第一产业", 0, 1306, 3.4, "月度固定公开", "乡村产业电气化稳步增长"),
                 ("secondary", "第二产业合计", 0, 56886, 3.9, "月度固定公开", "其中工业用电量 56,372 亿千瓦时（同比 +4.1%），对应1—10月规上工业增加值 +5.3%"),
                 ("sec_high_energy", "其中：四大高载能行业合计", 1, None, None, "季报/年报披露（月度快报未单列）", "国家能源局1—10月快报未单列定量增速，严守不插值原则如实标“未发布”"),
                 ("sec_high_tech_eq", "其中：高技术及装备制造业合计", 1, 10729, 8.5, "月度固定公开", "累计突破1万亿千瓦时，高出制造业平均水平逾4个百分点，拉动全社会 +0.98 个百分点"),
                 ("tertiary", "第三产业合计", 0, 17823, 6.8, "月度固定公开", "充换电（1,500亿，+55.9%）与互联网数据服务（892亿，+40.8%）持续领跑"),
-                ("residential", "城乡居民生活", 0, 13427, -0.8, "月度固定公开", "受2月气温偏高及9—10月降温负荷同比回落影响微降"),
+                ("residential", "城乡居民生活", 0, 13427, -0.8, "月度固定公开", "与气温指标对照观察，尚未剥离天气影响"),
             ],
         },
         {
@@ -441,6 +441,11 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
             }
         )
 
+    if __package__:
+        from .south_monthly import load_inputs, validate_inputs
+    else:
+        from south_monthly import load_inputs, validate_inputs
+    gx = validate_inputs(load_inputs())['广西','2026-10']
     southern_oct_strip = [
         {
             "province": "广东",
@@ -455,9 +460,9 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
         {
             "province": "广西",
             "period": "2026-10",
-            "wholeSocietyYiKWh": "未发布",
-            "wholeSocietyYoYPct": "未发布",
-            "industrialElecNote": "10月有色金属冶炼及压延加工业当月用电 44.95 亿千瓦时（同比 +0.9%），氧化铝与电解铝负荷基本稳产",
+            "wholeSocietyYiKWh": gx['value'],
+            "wholeSocietyYoYPct": gx['yoy'],
+            "industrialElecNote": f"广西电网初步数据。工业用电{gx['industrial']}亿千瓦时，同比增长{gx['industrialYoy']}%；第三产业增长{gx['servicesYoy']}%。",
             "indVaYoYPct": -1.5,
             "seriesCode": "M6314426 / M6314439 / M0004465",
             "toolHref": "#tools/lmdi-econ",
@@ -467,7 +472,7 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
             "period": "2026-10",
             "wholeSocietyYiKWh": "未发布",
             "wholeSocietyYoYPct": "未发布",
-            "industrialElecNote": "10月转入平枯水衔接期（澜沧江降水距平 -69.7%、金沙江 -64.3%），绿色铝硅维持刚性生产，规上工业增加值 +1.9%",
+            "industrialElecNote": "10月规上工业增加值增长1.9%。累计电量差分仅作旁证，不作为单月直接发布值。",
             "indVaYoYPct": 1.9,
             "seriesCode": "M0004480 / S0029488",
             "toolHref": "#tools/lmdi-econ",
@@ -477,7 +482,7 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
             "period": "2026-10",
             "wholeSocietyYiKWh": "未发布",
             "wholeSocietyYoYPct": "未发布",
-            "industrialElecNote": "10月乌江流域降水较常年偏多 +26.5%，算力集群、磷煤化工与新能源材料拉动规上工业增加值高增 +9.5%",
+            "industrialElecNote": "规上工业增加值与全社会用电量统计范围不同，不据工业增速补推缺失电量。",
             "indVaYoYPct": 9.5,
             "seriesCode": "M0004477 / S0029481",
             "toolHref": "#tools/econ",
@@ -487,7 +492,7 @@ def build_monthly_main_table(weather: dict[str, dict]) -> dict:
             "period": "2026-10",
             "wholeSocietyYiKWh": 51.11,
             "wholeSocietyYoYPct": 11.11,
-            "industrialElecNote": "10月全社会用电 51.11 亿千瓦时（同比 +11.11%），其中工业用电 16.41 亿千瓦时（+0.67%），封关运作带动三产文旅与充换电高增",
+            "industrialElecNote": "10月全社会用电 51.11 亿千瓦时（同比 +11.11%），其中工业用电 16.41 亿千瓦时（+0.67%）。工业用电、规上工业增加值与全社会用电范围不同。",
             "indVaYoYPct": -17.6,
             "seriesCode": "M6310014 / M6407518 / M0004468",
             "toolHref": "#tools/econ",
@@ -966,8 +971,8 @@ def build_industrial_products_comparison() -> dict:
             "id": "GUARD-04",
             "title": "把关四：分布式光伏大省（鲁、苏、浙、冀、粤）与自备电厂大省（鲁、疆、蒙、桂、滇）表观售电量固定提示",
             "summary": (
-                "2026年10月国家能源局全口径全社会用电量同比 +1.6%（8,709亿度），而国家统计局规上工业发电量同比 -2.1%（7,939.7亿度），两者相差 3.7 个百分点！"
-                "核心成因在于统计局规上发电未纳入户用、商户及规下企业分布式光伏：在分布式光伏大省（山东、江苏、浙江、河北、广东），晴好午间工商业屋顶自发自用显著压低公用电网表观售电量与统调午间负荷；"
+                "2026年10月国家能源局全口径全社会用电量同比 +1.6%（8,709亿度），而国家统计局规上工业发电量同比 -2.1%（7,939.7亿度），两者相差3.7个百分点。"
+                "两者统计范围不同。分布式光伏自发自用可能减少电网售电量，但不能由增速差反推其贡献。"
                 "在自备电厂大省（山东、新疆、内蒙古、广西、云南），电解铝、铁合金、煤化工配套燃煤自备机组网外直供，研判工业景气时严禁将公用网表观售电增速直接等同于全口径工业用电增速。"
             ),
         },
@@ -1022,7 +1027,7 @@ def main() -> None:
         "schemaVersion": 1,
         "moduleId": "batch4-power-economy-monitor",
         "title": "“电力看经济”高频联动监测数据库（按真实公开频次分层建表）",
-        "updatedAt": "2026-12-10",
+        "updatedAt": "2026-12-13",
         "latestMatchedMonth": "2026-10",
         "boundaryStatement": (
             "严格遵循公开统计真实粒度：每月稳定公开的四分法与高技术装备制造列入月度固定主表；"

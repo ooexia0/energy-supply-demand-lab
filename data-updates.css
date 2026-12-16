@@ -1,0 +1,87 @@
+.du-home small{display:inline-block;color:#8b4a15;background:#fff3df;font-weight:600;border-radius:4px;padding:1px 5px}
+.du-center{--ink:#133746;--teal:#08635c;--edge:#d7e4e4;--muted:#526b73;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;font:14px/1.58 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.du-center *{box-sizing:border-box}
+.du-center :is(a,summary){color:var(--teal);cursor:pointer;font-weight:600;text-underline-offset:3px}
+.du-center :is(button,select,input,.du-file){border:1px solid #b8cdce;background:white;min-height:36px;padding:7px 11px;border-radius:7px;line-height:1.45;max-width:100%;font:inherit;color:var(--ink)}
+.du-center :is(button,.du-file){cursor:pointer;color:var(--teal);font-weight:650}
+.du-center .du-link{background:none;border:0;padding:2px 0;min-height:28px}
+.du-center :is(button,.du-file):hover{background:#edf7f4}
+.du-center .du-primary,.du-center .du-file,.du-center .du-nav [aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.du-center :is(.du-primary,.du-file):hover{background:#044f4b}
+.du-center :focus-visible,.du-file:focus-within{outline:3px solid #b8732d;outline-offset:2px}
+.du-file{position:relative;display:inline-block;overflow:hidden}
+.du-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.du-controls,.du-nav,.du-section-head{display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap;min-width:0}
+.du-controls label:not(.du-file){color:var(--muted);font-size:13px;display:inline-flex;gap:6px;align-items:center;max-width:100%;flex-wrap:wrap}
+.du-controls select,.du-controls input{font-size:14px}
+.du-center>.du-controls{padding:3px 0}
+.du-scope{margin-right:auto;color:var(--muted)}
+.du-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;overflow:hidden;box-shadow:0 2px 5px #12323c06;border:1px solid var(--edge);background:#fff}
+.du-stats>div{display:grid;gap:2px;align-content:start;padding:17px 20px;border-right:1px solid var(--edge)}
+.du-stats>div:nth-child(-n+2){background:#114552;color:#fff;border-color:#3b6971}
+.du-stats>div:nth-child(2){background:#0d5c5b}
+.du-stats b{font:700 26px/1.4 system-ui,"Microsoft YaHei",sans-serif}
+.du-stats small{font-size:12px;opacity:.88}
+.du-attn b{color:#a44d19}
+.du-nav{padding:4px;border-radius:10px;background:#e2eded;gap:3px}
+.du-nav button{flex:1;border:0;background:transparent;font-size:15px}
+.du-section-head{justify-content:space-between;margin-bottom:10px}
+.du-center h3{font-size:17px;letter-spacing:.1px;color:var(--ink);margin:0}
+.du-block{border:1px solid var(--edge);border-radius:12px;padding:18px 20px;background:#fff;min-width:0;overflow-wrap:anywhere}
+.du-block>.du-controls,.du-block>.du-note{margin:9px 0}
+.du-block>.du-controls:last-child,.du-block>.du-note:last-child{margin-bottom:0}
+.du-note{font-size:13px;color:var(--muted)}
+.du-pair{display:grid;grid-template-columns:1.28fr 1fr;gap:15px}
+.du-center ul.du-list{margin:0;padding:0;list-style:none}
+.du-list li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;align-items:center;border-bottom:1px solid var(--edge)}
+.du-list a{flex-shrink:0}
+.du-tag{border-radius:5px;display:inline-block;font-size:12px;line-height:1.7;color:#07584e;background:#e3f3ee;padding:2px 7px}
+.du-tag.du-amber{background:#fff0d7;color:#854110}
+.du-gray{background:#edf0f3;color:#455d68}
+.du-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.du-groups button{display:grid;grid-template-columns:1fr auto;text-align:left;gap:4px;padding:12px;border-color:var(--edge)}
+.du-groups small{grid-column:1/-1}
+.du-groups b{color:var(--ink)}
+.du-center :is(li,td,button) small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.du-scroll{overflow:auto;max-width:100%;min-width:0}
+.du-scroll table{width:100%;border-collapse:collapse;white-space:normal;font-size:13px;line-height:1.58}
+.du-scroll :is(th,td){text-align:left;vertical-align:middle;color:var(--ink);padding:9px 8px;border-bottom:1px solid #e0ebeb;min-width:93px;max-width:282px;overflow-wrap:anywhere}
+.du-scroll th{background:#ecf4f2;font-weight:650;color:#264f56}
+.du-scroll td:first-child{min-width:130px}
+.du-scroll tr:hover td{background:#f5faf9}
+.du-list small{margin-top:4px}
+.du-scroll details{margin:4px 0}
+.du-center [data-du-note]:empty{display:none}
+.du-center [data-du-note]:not(:empty),.du-alert{padding:10px 14px;border-radius:7px;background:#dcf3ec;color:#0d564c;margin:0}
+.du-center .du-alert,.du-center .du-alert[data-du-note]:not(:empty){background:#ffedd5;color:#733909}
+.du-center .du-search{flex:1 1 280px}
+.du-center .du-search input{flex:1 1 210px}
+.du-center [data-du-rows]>.du-controls{justify-content:flex-end;margin:12px 0}
+.du-center [data-du-rows]>.du-controls span{margin-right:auto;color:var(--muted)}
+.du-center [data-du-impact]:not(:empty){margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
+@media(max-width:960px){
+.du-pair{grid-template-columns:minmax(0,1fr)}
+.du-stats,.du-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+.du-stats>div{padding:12px 14px}
+}
+@media(max-width:640px){
+.du-center{gap:10px}.du-block{padding:12px}
+.du-center>.du-controls label:not(.du-file),.du-center .du-scope{flex-basis:100%}
+.du-stats b{font-size:21px}
+.du-nav{display:grid;grid-template-columns:1fr 1fr}
+.du-groups button{font-size:13px;padding:8px}
+.du-center :is(button,.du-file){font-size:13px;padding:6px 8px}
+.du-center :is(.du-controls,.du-section-head){gap:7px 9px}
+.du-stats>div{padding:11px}
+}
+@media print{.du-nav,.du-center .du-controls,.du-center button:not(.du-link){display:none}.du-scroll{overflow:visible}.du-scroll :is(td,th){min-width:0;font-size:10px;padding:3px}}
+
+.du-affected{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin:10px 0}
+.du-affected>div{padding:10px 12px;background:#f1f7f6;border-radius:7px}
+.du-affected small{display:block;color:#426368}
+@media(max-width:700px){
+body:has(.du-center) .subbar-inner{flex-wrap:wrap;white-space:normal;gap:3px;padding-block:8px}
+body:has(.du-center) .subbar-cluster{flex:1 0 100%;border:0;margin:0;gap:3px;padding:0}
+body:has(.du-center) .subbar-inner .subbar-label{display:none}
+body:has(.du-center) .subbar-cluster a{font-size:12px;padding:5px}
+}

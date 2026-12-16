@@ -3,9 +3,9 @@
   "updatedAt": "2026-12-10",
   "edition": "2026Q4",
   "synthesisPolicy": {
-    "batch": "完整 7×7 全矩阵六维决策专论（49 篇，篇均 2,368 字；含 49 篇 DeepSeek Max 满血思考合成 + 6 套高清白底交互图表）",
-    "refreshCadence": "底层交互图表随公开源自动同步；文字专论采取 Python 统计锚点预计算 + 分领域专报级提示词 + DeepSeek 最高思考强度（effort=max）多轮自我审校迭代 + 站内实体 ID 与数值硬性校验自动上线机制。",
-    "boundaryNotice": "本专栏每篇均为跨来源六维结构化决策专论（如实展示实际采用模型、最高思考强度 effort=max、自我审校轮数与思考 tokens）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
+    "batch": "七个研究对象、七个研究领域，共49篇趋势专报。",
+    "refreshCadence": "基础数据库与研究稿分别更新。新稿经复核后替换，模型起草和程序比对不改变原有判断的日期。",
+    "boundaryNotice": "趋势专报为辅助研究材料。不同来源的口径、预测前提和适用范围须分别核对，程序比对不代替专业审定。",
     "allowedManualTriggers": {
       "quarterly_routine": "季度/年度例行统计刷新",
       "iea_flagship_release": "IEA 年度《世界能源展望（WEO）》或《Electricity》旗舰报告发布",
@@ -1359,7 +1359,7 @@
     }
   },
   "cardCount": 49,
-  "avgCharCount": 2368,
+  "avgCharCount": 2353,
   "deepseekMaxCardCount": 49,
   "cards": [
     {
@@ -1369,7 +1369,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 30,715 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 30,715 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -1586,7 +1586,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,851 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,851 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -1798,7 +1798,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 28,513 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 28,513 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2008,7 +2008,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 38,967 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 38,967 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2211,7 +2211,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 33,844 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 33,844 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2424,7 +2424,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 26,372 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 26,372 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2635,7 +2635,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,622 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,622 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2849,7 +2849,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 14,448 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 14,448 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -2879,7 +2879,7 @@
         },
         {
           "anchorId": "WE-CHN-EV2026",
-          "label": "2026新车电动化渗透率",
+          "label": "2026年1—11月新车电动化渗透率",
           "value": 60.6,
           "unit": "%",
           "refEntityId": "TECH-LOAD-EV-FAST",
@@ -3062,7 +3062,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,183 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,183 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -3076,7 +3076,7 @@
         },
         {
           "anchorId": "ED-CHN-CAGR20_25",
-          "label": "2020—2025用电年均复合增速",
+          "label": "2020—2025用电年均复合增速（国际可比口径）",
           "value": 6.29,
           "unit": "%/年",
           "refEntityId": "REG-GLB-CHN",
@@ -3092,7 +3092,7 @@
         },
         {
           "anchorId": "ED-CHN-YTD2026",
-          "label": "2026-01 至 2026-10用电同比",
+          "label": "2026-01 至 2026-10用电同比（国际可比口径）",
           "value": 3.18,
           "unit": "%",
           "refEntityId": "REG-GLB-CHN",
@@ -3100,9 +3100,9 @@
         }
       ],
       "sections": {
-        "currentStatus": "我国电力消费已进入十万亿千瓦时新阶段，保持平稳较快增长，呈现总量稳增、结构优化、新旧动能加快转换、夏冬双峰特征趋显的运行态势，电力基础性地位进一步巩固。按国际可比口径，2025年全国用电总需求达10486.3 TWh，占全球总用电量的32.79%；人均用电量升至7460.0 kWh/人，超过欧盟平均水平。按国家能源局全社会口径，2025年用电量达103682亿千瓦时，同比增长5.0%，历史性突破10万亿千瓦时。2026年1—10月，国际可比口径用电同比增长3.18%，国家能源局口径为89442亿千瓦时、增长3.7%，在上年高基数和气温波动影响下仍保持中高速增长，剔除短期扰动后的内生增长韧性较强。从结构看，第二产业用电保持基础支撑地位，高技术及装备制造业、互联网数据服务、充换电服务业用电快于传统高载能行业，居民生活用电受气温影响波动有所加大。电价市场化改革持续深化，分时价格信号对负荷的引导作用逐步显现。两类口径统计范围不同，跨年、跨国比较应保持一致。",
-        "historicalTrend": "“十三五”以来，我国电力消费在经济增长、产业升级和电气化进程共同带动下保持较快增长，增长动力由传统高载能行业主导向高技术制造、现代服务业和居民生活多轮驱动转变，电力消费弹性系数持续大于1.0。2020—2025年全国用电年均复合增速达6.29%，南方五省区达7.31%，高于全国约1个百分点，反映产业转移和新兴制造业布局带来的用电集聚效应。分阶段看，“十三五”前期高载能行业扩张带动用电增速回升，后期受产业结构调整和疫情冲击有所回落；“十四五”期间产业升级、电能替代和新型基础设施建设共同支撑用电重拾较快增长，2021年、2023年增速相对突出，2022年、2024年受气温和基数影响有所回落。从驱动因素看，宏观经济保持韧性，提供基础性拉动；产业转型使增量向高技术制造和现代服务业集中；电能替代在交通、建筑、工业窑炉领域持续释放；气温波动主要影响年度间短期起伏，不改变中长期增长趋势。",
-        "structuralDivergence": "电力需求增长呈现东部受端稳定增长、西部送端加快释放的区域格局，受端负荷中心顶峰保供与送端新能源消纳压力并存。2025年南方五省区全社会用电合计达1839.7 TWh。广东全社会用电量率先站稳9000亿千瓦时级台阶并向万亿千瓦时迈进，电子信息制造、韶关国家算力枢纽、珠三角充换电服务网和商业及居民降温空调构成核心支柱；云南、贵州依托绿色铝硅、磷煤化工和算力集群承接高载能新增产能，工业电量与枯汛期来水丰歉联动明显；海南受自贸港封关带动，第三产业和居民生活用电占比高于全国平均水平。长三角、京津冀等受端负荷中心新动能用电活跃，本地电源支撑相对有限；三北新能源富集省份以外送和本地高载能消纳为主。部门层面，东部沿海四省贡献全国逾四成用电增量，工业用电向高技术制造和绿色原材料集中，互联网数据服务、充换电服务业用电延续快速增长；降温负荷占受端电网最高负荷比重达35%—45%，广东夏季月均温每偏高1℃拉动当月电量约3.4%，晚峰充电与在线推理算力负荷同时率较高。",
+        "currentStatus": "2025年，全国全社会用电量突破十万亿千瓦时。按国家能源局公布数据，全年用电量为103,682亿千瓦时，同比增长5.0%。2026年1—10月，全国全社会用电量为89,442亿千瓦时，同比增长3.7%。从行业看，高技术及装备制造业、互联网数据服务和充换电服务业用电增长较快。国际可比序列中，我国2025年用电量为10,486.3 TWh，人均用电量为7,460 kWh，2026年1—10月用电量同比增长3.18%。国际序列用于跨国比较，不用于计算国内区域与全国的增速差。",
+        "historicalTrend": "“十四五”期间，南方五省区全社会用电量增长与全国基本同步。2020—2025年，按南方电网公布数据，南方五省区全社会用电量由13,056亿千瓦时增至17,994亿千瓦时，年均增长6.63%；按国家能源局公布数据，全国全社会用电量由75,110亿千瓦时增至103,682亿千瓦时，年均增长6.66%。区域总量的变化不足以说明产业转移的影响，判断新增用电来自存量企业扩产还是新项目投产，还需对照各行业产量、单位产品电耗和产能投运时间。",
+        "structuralDivergence": "区域增速接近全国平均水平，各省区的用电结构和负荷特性仍有明显差异。广东制造业生产和夏季降温需求对电力负荷影响较大，电子信息制造业用电变化应与产品产量、企业开工情况相互印证。云南、贵州等地高载能行业用电相对集中，应区分项目投产带来的持续性增量与丰枯水期生产安排造成的月度波动。分析海南用电变化时，还需结合旅游旺季、节假日和气温变化，辨别服务业用电与居民生活用电的增长来源。",
         "outlookTrend": "“十五五”我国电力需求仍将保持中高速增长，增速温和回落而增量规模依然可观，2035年前后逐步向饱和增长阶段过渡，增长动力更加依赖高技术制造、现代服务业和电气化深化。综合中电联与规划智库基准研判，2026—2030年全国全社会用电量年均增长4.8%—5.5%，2030年迈上13.5万亿千瓦时台阶，人均用电量接近1万千瓦时；广东电子算力与充换电、云南绿色铝硅、广西生态铝与沿海造纸、海南自贸港封关服务业延续差异化动能，南方五省区增速继续略高于全国。走势快慢主要取决于三方面条件：一是宏观经济与产业结构升级进度，高技术制造和现代服务业能否接续形成增量支撑；二是电气化政策力度，工业窑炉、中重卡换电、建筑供暖制冷的替代空间释放节奏；三是算力与新能源汽车等新兴负荷的增长速度及其同时率特征。若人工智能算力扩张快于预期、电能替代政策加码，用电增速可能位于区间上沿；若外向型制造业承压、气温回归常态，则可能落在下沿。",
         "keyBottlenecks": "全国电力供需总体紧平衡，保供主要矛盾已从年度电量总量不足转向阶段性、区域性、时段性电力平衡偏紧，系统调节能力、跨省跨区互济和成本疏导机制仍不适应新能源大规模发展要求。一是高峰时段有效装机容量相对不足，新能源装机占比快速攀升而高峰时段可靠出力受天气制约，迎峰度夏持续高温、度冬寒潮与流域来水偏枯叠加时，受端电网顶峰保供压力突出，最大负荷增速快于用电量增速，系统峰谷差持续拉大。二是新能源消纳与系统调节矛盾并存，抽水蓄能、新型储能和灵活调节电源建设周期较长，局部地区午间消纳困难与晚峰供电紧张同时存在。三是跨省跨区通道在送受端负荷高峰重叠时段错峰互济能力有限，中长期合同压舱作用与现货市场分时价格信号衔接不够顺畅。四是燃料价格波动与电价成本疏导机制尚不完善，煤电容量电价和辅助服务补偿难以完全覆盖兜底保供、灵活调节成本，虚拟电厂与需求侧响应的规模化调节潜力尚未充分释放。",
         "planningImplications": "面向“十五五”新型电力系统建设，电力需求研判与供需规划需由侧重年度电量平衡转向电量与电力并重、常态与极端天气情景兼顾，提升规划的前瞻性、适应性和可执行性。一是完善需求研判方法，常态化开展气温与节假日因素还原，客观区分内生增长与短期扰动，密切跟踪算力中心、充换电、绿电制氢等新兴负荷的规模、布局与用电曲线特征，动态修正分行业、分区域预测参数。二是强化分时段电力电量平衡校核，以度夏度冬典型日和极端气候情景为约束，统筹开展全年8760小时与尖峰时段平衡测算，把有效装机容量和高峰时段可靠出力作为平衡的关键变量。三是统筹支撑性调节电源与跨省跨区配置，加快抽水蓄能、新型储能建设和煤电灵活性改造，发挥西电东送等通道在送受端错峰中的余缺互济作用。四是健全市场价格机制，完善容量电价、分时电价与现货市场分时价格信号，以峰谷价差引导用户削峰填谷，推动虚拟电厂与需求侧响应规模化参与电力平衡。"
@@ -3138,7 +3138,7 @@
         "completionTokens": 23778,
         "totalTokens": 48208,
         "totalLatencySec": 145.2,
-        "charCount": 2422,
+        "charCount": 1809,
         "uniqueDomainTerms": 47,
         "roundHistory": [
           {
@@ -3266,7 +3266,55 @@
             }
           }
         ]
-      }
+      },
+      "regionalComparison": {
+        "schemaType": "domestic_demand_endpoints",
+        "title": "全国与南方五省区2020年、2025年全社会用电量",
+        "sourceName": "国家能源局、南方电网（分项出处见observations）",
+        "sourceUrl": "https://www.csg.cn/xwzx/2025/2025gsyw/202601/t20260123_352747.html",
+        "publishYear": 2026,
+        "statisticalBasis": "采用两机构公布的年度全社会用电量；不以国际可比序列或省级行业加总值替换。",
+        "id": "domestic-annual-demand-2020-2025-v1",
+        "indicator": "全社会用电量",
+        "unit": "亿千瓦时",
+        "observations": [
+          {
+            "region": "CSG5",
+            "publisher": "南方电网（国资委转载）",
+            "year": 2020,
+            "yiKWh": 13056,
+            "url": "http://www.sasac.gov.cn/n2588025/n2588124/c16755814/content.html"
+          },
+          {
+            "region": "CSG5",
+            "publisher": "南方电网",
+            "year": 2025,
+            "yiKWh": 17994,
+            "url": "https://www.csg.cn/xwzx/2025/2025gsyw/202601/t20260123_352747.html"
+          },
+          {
+            "region": "CHN",
+            "publisher": "国家能源局",
+            "year": 2020,
+            "yiKWh": 75110,
+            "url": "https://www.nea.gov.cn/2021-04/16/c_139884169.htm"
+          },
+          {
+            "region": "CHN",
+            "publisher": "国家能源局",
+            "year": 2025,
+            "yiKWh": 103682,
+            "url": "https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html"
+          }
+        ],
+        "ratesPct": {
+          "CSG5": 6.63,
+          "CHN": 6.66
+        },
+        "gapPp": -0.034,
+        "statement": "“十四五”期间，南方五省区全社会用电量增长与全国基本同步。2020—2025年，按南方电网公布数据，南方五省区全社会用电量由13,056亿千瓦时增至17,994亿千瓦时，年均增长6.63%；按国家能源局公布数据，全国全社会用电量由75,110亿千瓦时增至103,682亿千瓦时，年均增长6.66%。"
+      },
+      "correctionNote": "2026年12月13日勘误：原文混用分省产业整编值和国际可比口径。现按南方电网、国家能源局公布值分别复算，不再据此推断产业转移贡献。分省加总与区域总量的差额待核。"
     },
     {
       "cardId": "TREND-CHN-GENERATION",
@@ -3275,7 +3323,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,340 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,340 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -3487,59 +3535,58 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,040 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,040 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
         {
-          "anchorId": "PLAN-CHN-CAPPRICE2026",
-          "label": "2026年起煤电容量电价固定成本回收下限",
-          "value": 165.0,
-          "unit": "元/(千瓦·年)",
-          "refEntityId": "PARAM-COAL-CAP-PRICE-2026",
-          "route": "#tools/params"
+          "anchorId": "PLAN-CHN-DIST2025",
+          "label": "2025年配电网承载分布式新能源能力",
+          "value": 5,
+          "unit": "亿千瓦",
+          "refEntityId": "POL-DOC-power-plan-942",
+          "route": "#policy/power-plan-942"
         },
         {
-          "anchorId": "PLAN-CHN-DR-TARGET",
-          "label": "新型电力系统需求响应能力国家基准目标",
-          "value": 5.0,
-          "unit": "%最大负荷",
-          "refEntityId": "POL-MECH-DR-INCENTIVE",
-          "route": "#policy"
+          "anchorId": "PLAN-CHN-DIST2030",
+          "label": "2030年配电网承载能力预期目标",
+          "value": 9,
+          "unit": "亿千瓦",
+          "refEntityId": "POL-DOC-power-plan-942",
+          "route": "#policy/power-plan-942"
         },
         {
           "anchorId": "PLAN-CHN-TFEC2030",
-          "label": "2030全国终端用能电气化率规划目标",
-          "value": 35.0,
+          "label": "2030年电能占终端能源消费比重预期目标",
+          "value": 35,
           "unit": "%",
-          "refEntityId": "PARAM-ELEC-SHARE-CN2025",
-          "route": "#world/elec"
+          "refEntityId": "POL-DOC-power-plan-942",
+          "route": "#policy/power-plan-942"
         },
         {
-          "anchorId": "PLAN-CHN-PUE-HUB",
-          "label": "国家枢纽节点新建算力中心PUE准入上限",
-          "value": 1.25,
-          "unit": "无量纲",
-          "refEntityId": "PARAM-DC-PUE-LIQUID",
-          "route": "#tools/params"
+          "anchorId": "PLAN-CHN-CAPPRICE2026",
+          "label": "煤电固定成本按回收比例下限折算",
+          "value": 165,
+          "unit": "元/(千瓦·年)",
+          "refEntityId": "POL-DOC-capacity-114",
+          "route": "#policy/capacity-114"
         }
       ],
       "sections": {
-        "currentStatus": "我国能源电力发展正处于“十四五”收官与“十五五”规划编制衔接的关键阶段，电力消费保持平稳较快增长，呈现总量稳增、结构优化、新旧动能加快转换的运行态势；规划工作已从侧重年度电量平衡，转向安全保供、绿色转型与市场机制协同发力的综合平衡。全国全社会用电量突破10万亿千瓦时后延续中速增长，新能源装机规模持续扩大，清洁能源从“补充电源”向“主力电源”加速转变，非化石能源装机占比稳步提高。治理体系以《加快构建新型电力系统行动方案（2024—2027年）》为纲领，全国统一电力市场与容量电价、分时电价机制相配套：2026年起煤电容量电价固定成本回收比例提升至不低于50%，对应165.0元/(千瓦·年)，稳定兜底保供电源投资预期；国家枢纽节点新建算力中心执行电能利用效率不高于1.25的准入标准；需求响应能力按最大负荷5.0%左右配置，2030年全国终端用能电气化率目标为35.0%。南方五省区以广东为负荷中心、云南贵州水电为支撑、西电东送通道为纽带的供需格局总体稳定，跨省区余缺互济的制度基础进一步夯实。",
-        "historicalTrend": "“十三五”以来，我国电力需求增长由高速扩张转向中速平稳，增量贡献由传统高载能行业主导向高技术制造、现代服务业与居民电气化并重转变，年度增速波动有所加大，气象与基数因素影响上升。“十三五”前期，钢铁、建材、有色、化工四大高载能行业贡献主要增量；中后期服务业与居民生活用电比重上升，电能替代在交通、采暖、工业窑炉等领域加快推开。“十四五”期间，电气化水平稳步提升，用电增速总体高于经济增速，但年度间起伏加大：能耗双控与燃料价格高位运行对高载能用电形成抑制，流域来水偏枯与极端高温寒潮交替出现，电力供需多次出现阶段性紧张。近两年，高技术及装备制造业、充换电服务业、互联网数据服务用电领跑，传统高载能行业用电增速放缓，新旧动能转换特征趋于明朗；剔除气温波动与上年基数扰动后，内生增长韧性依然较强。规划重心相应由年度电量总量平衡，转向夏冬晚峰顶峰、枯汛期电量、午间深谷消纳与碳排放双控下非化石消纳责任权重统筹把握的综合平衡。",
-        "structuralDivergence": "全国电力供需格局呈现受端负荷中心顶峰压力集中、送端新能源富集省区消纳与调节压力并存的区域差异，跨省区余缺互济由以电量输送为主转向电量与电力并重。南方五省区中，广东制造业与算力、充换电等新业态用电活跃，第三产业和居民降温负荷占比高，晚峰爬坡陡峭，统调最高负荷增速快于用电量增速，高峰时段有效装机容量相对不足；云南、贵州水电比重大，丰枯出力差异明显，枯期电力平衡偏紧、汛期消纳与调峰压力上升，依托西电东送通道和南方区域电力市场，在枯汛季节与台风寒潮期间与广东开展跨省区错峰互济，粤滇日前电价差能够灵敏反映送受端供需松紧。长三角、京津冀等负荷中心支撑性电源建设仍需加强，高峰时段较多依赖跨区来电；三北新能源富集送端省份新能源装机占比高，但高峰时段可靠出力偏低，外送通道与本地调峰能力仍是主要制约。终端部门分化明显，高技术及装备制造业、算力与充换电服务成为增量主体，居民生活用电受气温驱动波动放大，算力中心按国家枢纽节点准入标准向绿电富集、气候适宜地区布局。",
-        "outlookTrend": "“十五五”期间，我国电力需求仍将保持刚性增长，全国电力供需总体紧平衡的格局短期内难以根本改变，规划期核心任务是统筹发展和安全、统筹保供与转型。按照2030年非化石能源消费比重25%以上、终端用能电气化率35.0%的目标，电源侧需保持新能源较大规模投产节奏，电网侧需同步提升跨省区输电与配电网承载能力，负荷侧需形成最大负荷5.0%以上的需求响应能力。南方电网结合受端降温负荷占比高、晚峰爬坡陡峭的实际，将2030年市场化需求响应能力目标提升至最大负荷的8%、约3,070万千瓦，车网互动聚合规模目标1,000万千瓦，并推进虚拟电厂超过5,000万千瓦与水风光储多能互补建设。2030—2035年，用电量增速将随经济结构服务化逐步回落，第三产业与居民生活用电比重继续上升，夏冬双峰特征趋显，最大负荷增速仍将快于用电量增速。走势快慢取决于经济增长与产业升级节奏、电能替代与算力等新业态扩张速度、新能源与储能成本下降幅度、跨省区通道和配电网建设进度，以及市场价格机制的引导效果。",
-        "keyBottlenecks": "电力保供的主要矛盾已从传统的年度电量总量不足，转向阶段性、区域性、时段性电力平衡偏紧，系统调节能力与跨省区互济能力不足是规划期突出制约。一是高峰时段顶峰能力不足。迎峰度夏持续高温、迎峰度冬寒潮冰冻与主要流域来水偏枯、风光小发时段叠加，新能源高峰时段可靠出力受天气制约，最大负荷增速快于用电量增速、峰谷差持续拉大，尖峰负荷持续时间短、峰值高，有效装机容量相对不足。二是跨省区余缺互济受限。送受端负荷高峰时段重叠增多，通道输电能力与省间合同衔接尚不适应分时电力互济需要，枯汛期和极端天气下的支援能力有待增强。三是调节资源成本疏导压力上升。煤电由电量主体向兜底保供和灵活调节电源转型，利用小时下降，固定成本回收更加依赖容量电价机制，2026年起165.0元/(千瓦·年)的下限标准需与现货市场分时价格、辅助服务费用合理衔接。四是配电网承载与燃料供应存在不确定性，分布式新能源、充换电设施规模化接入对配电网提出更高要求，煤、气价格与来水波动影响发电侧出力安排。",
-        "planningImplications": "面向“十五五”新型电力系统建设，规划前端需由侧重年度电量平衡转向电量与电力并重、常态与极端天气情景兼顾，做实分时段平衡校核与机制衔接。一是完善需求研判方法，常态化开展气温与节假日因素还原，把握剔除气象扰动后的内生增长态势；跟踪算力中心、充换电服务等新兴负荷投产节奏与用电特性，防止脱离产业单耗与投入产出约束盲目线性外推。二是强化分时段电力电量平衡校核，统筹尖峰时段保供与低谷时段消纳，合理界定需求响应、独立储能与支撑性电源的功能定位，做实度夏度冬典型日与极端气候情景校核。三是统筹支撑性调节电源与跨省区互济，结合大型风光基地开发时序同步安排送受端支撑电源与输电通道，落实需求响应能力达到最大负荷5.0%左右的基准要求，支持受端电网结合本地负荷特性适度提高目标。四是健全价格与市场机制，发挥煤电容量电价165.0元/(千瓦·年)稳定预期作用，推动中长期合同压舱与现货市场分时价格信号衔接，完善峰谷价差与辅助服务费用疏导，引导算力等高耗电新业态按电能利用效率不高于1.25的准入标准向绿电富集地区布局。"
+        "currentStatus": "“十五五”规划对配电网承载能力和需求侧削峰能力分别提出了要求。发改能源〔2026〕942号附件专栏1列出全国预期性指标：配电网承载分布式新能源能力由2025年的5亿千瓦提高至2030年的9亿千瓦。到2030年，需求侧削峰能力占最大负荷比重超过5%，电能占终端能源消费比重达到35%。发改价格〔2026〕114号要求，煤电机组固定成本回收比例不低于50%，各地可结合实际进一步提高。按发改价格〔2023〕1501号规定的固定成本标准和上述比例下限折算，每千瓦每年为165元，并非各省统一结算电价。可靠容量补偿机制建立后，相关机组不再执行原有容量电价。未达到考核要求时，具体扣减办法由省级价格主管部门会同有关方面明确。",
+        "historicalTrend": "从规划基期到目标年，配电网承载分布式新能源能力预期增加4亿千瓦，较基期提高80%。这一变化反映规划对分布式新能源接入条件的要求，不能作为同期分布式新能源新增装机的预测值。研究实际进展，应把各地发布的可接入容量、项目并网规模和利用情况分别列示。接入条件改善后，项目能否按期投产，还取决于建设进度、当地用电需求及电价等因素。评价已经并网的项目，还需结合发电时段和当地负荷，判断新增电量主要由本地消纳还是向外输送。例如，同一地区接入能力提高后，若新增项目仍处于备案或施工阶段，统计期内的实际发电量就不会随规划容量同步增加。",
+        "structuralDivergence": "地区之间应按负荷与电源的时间分布比较供电条件。对于夏季降温负荷集中的受端地区，需要同时观察午后和日落后的用电变化。光伏出力较高的时段可能减轻午间供电压力；若居民降温需求持续至晚间，最高净负荷仍可能出现在光伏出力回落以后。对于水电比重较高的送端地区，应结合流域来水、可用蓄水和省内负荷，核实外送合同在枯水期的履行条件。仅按省级发用电统计差额划分送受端，既没有反映电量交换，也无法回答晚峰能否获得支援。",
+        "outlookTrend": "到规划期末，需求侧削峰能力对供电平衡的实际作用取决于资源能否在负荷高峰同时响应。若工业企业可调整生产班次、充电负荷可以转移，且这些资源在高峰前尚有调节余地，可减少短时新增供电需求。若平台签约的用户已通过分时电价调整用电，再把全部签约容量作为新增响应量，容易高估可调规模。评估时应在同一负荷基线下核对可响应功率、持续时长及恢复用电时点，区分单次响应试验与连续高负荷期间可重复调用的能力。",
+        "keyBottlenecks": "规划目标转化为实际保障能力，需要区分建设规模、可用出力和可持续供电时间。煤电容量电价反映固定成本回收安排，不能直接证明机组在指定时段具备可用出力。对执行原容量电价的机组，应核对机组适用范围、申报最大出力及当地考核规则；对已经转入可靠容量补偿机制的机组，应改按相应规则核算，不能同时计取两项收入。开展区域保供评估时，还需核实检修、燃料供应、受电合同与实际可用能力，不能把容量费用当作可靠容量的替代指标。",
+        "planningImplications": "建议将年度电量、典型高峰电力和连续紧张时段的供电能力分开核对。年度分析采用同一范围的全社会用电量及产业结构，识别需求增长来源。高峰分析按同一时刻核实常规电源可用出力、新能源出力、负荷和外来电，避免直接加总各地最高负荷。对高温、枯水或燃料受限等情景，应列明假设发生的时间、持续期及可用替代资源，并说明何种变化会改变原有判断。缺少同日资料时只给出需要满足的条件，暂不据此判断地区供电缺口。"
       },
       "boundEntityIds": [
         "REG-GLB-CHN",
         "REG-GRID-CSG5",
         "PARAM-COAL-CAP-PRICE-2026",
-        "PARAM-TOU-PEAK-VALLEY-RATIO",
-        "PARAM-DC-PUE-LIQUID",
-        "POL-DOC-vpp-814",
-        "POL-DOC-southern-market-715"
+        "POL-DOC-coal-capacity-1501",
+        "POL-DOC-capacity-114",
+        "POL-DOC-power-plan-942"
       ],
       "viewThemes": [
         "宏观能源电力战略",
@@ -3564,7 +3611,7 @@
         "completionTokens": 37423,
         "totalTokens": 62286,
         "totalLatencySec": 148.94,
-        "charCount": 2590,
+        "charCount": 1348,
         "uniqueDomainTerms": 49,
         "roundHistory": [
           {
@@ -3690,7 +3737,27 @@
             }
           }
         ]
-      }
+      },
+      "policySources": [
+        {
+          "title": "发改价格〔2023〕1501号",
+          "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202311/t20231110_1361899.html"
+        },
+        {
+          "title": "发改价格〔2026〕114号",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202601/t20260130_1403524.html"
+        },
+        {
+          "title": "发改能源〔2026〕942号",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/t20260803_1406883.html"
+        },
+        {
+          "title": "942号附件 · 专栏1",
+          "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202608/P020260803594268920789.pdf"
+        }
+      ],
+      "correctionNote": "2026年12月13日勘误：原稿版本日期为12月10日。本次依据已印发的国家规划修订六节，区分全国目标、地区实施条件和结算规则。既有模型记录对应原稿；本次仅核对所列条款及指标，全文待人工复核。",
+      "reviewStatus": "pending_manual_review"
     },
     {
       "cardId": "TREND-CHN-INDUSTRY",
@@ -3699,7 +3766,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 17,648 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 17,648 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -3913,7 +3980,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 14,511 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 14,511 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -4123,7 +4190,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 23,213 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 23,213 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "china_cec_nbs_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -4338,7 +4405,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 22,650 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 22,650 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -4548,7 +4615,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,139 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,139 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -4761,7 +4828,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,711 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,711 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -4972,7 +5039,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,247 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,247 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -5175,7 +5242,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 34,019 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 34,019 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -5389,7 +5456,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 19,407 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 19,407 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -5601,7 +5668,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,853 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,853 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -5812,7 +5879,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,671 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,671 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -6025,7 +6092,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,743 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,743 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -6235,7 +6302,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 38,945 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 38,945 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -6446,7 +6513,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,432 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,432 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -6649,7 +6716,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,386 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,386 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -6862,7 +6929,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,025 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 24,025 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -7073,7 +7140,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,238 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,238 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -7283,7 +7350,8 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 10,363 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 10,363 tokens） · 局部勘误，全文未经人工审定，引用前须复核 | 2026Q4",
+      "correctionNote": "2026年12月13日勘误：原版日期为2026年12月10日。一次能源历史序列截至2025年，日本规划资料列示的发电量和用电需求预测均不等同于一次能源消费量。未查到与原稿预测期、指标和单位一致的直接依据，撤去一次能源消费量预测点值，相关展望仅作条件分析，全文仍待人工复核。 2026年12月16日按世界能源数据表更新日本新车统计期。1—11月纯电及插混新车渗透率为4.63%，正文按一位小数列示。原稿生成记录保留，未重新调用模型。",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -7313,18 +7381,18 @@
         },
         {
           "anchorId": "WE-JPN-EV2026",
-          "label": "2026新车电动化渗透率",
-          "value": 4.5,
+          "label": "2026年1—11月新车电动化渗透率",
+          "value": 4.6,
           "unit": "%",
           "refEntityId": "TECH-LOAD-EV-FAST",
           "route": "#world/elec"
         }
       ],
       "sections": {
-        "currentStatus": "日本能源发展总体呈现一次能源消费稳中趋降、化石能源高度依赖进口、终端电气化水平居主要发达经济体前列的基本格局。2025年一次能源消费总量为4,578.5太瓦时，同比小幅下降0.75%，化石能源占一次能源比重仍达85.7%，其中石油约1,808太瓦时、煤炭约1,211太瓦时、天然气约904太瓦时，本土煤油气自给率不足1%。与上游高度依赖进口形成反差的是，按终端用能口径统计，日本电气化率达31.47%，在主要发达经济体中居前，建筑与商业部门深度电气化特征突出，石化化工原料用能等非电利用则对石油消费形成一定支撑；按交通口径观察，2026年纯电及插混新车渗透率仅4.5%，油电混动仍是主体技术路线。总体看，日本已形成一次能源进口依赖重、终端用能电气化程度高的结构性特征。",
+        "currentStatus": "日本能源发展总体呈现一次能源消费稳中趋降、化石能源高度依赖进口、终端电气化水平居主要发达经济体前列的基本格局。2025年日本一次能源消费总量为4,578.5太瓦时，同比小幅下降0.75%，化石能源占一次能源比重仍达85.7%，其中石油约1,808太瓦时、煤炭约1,211太瓦时、天然气约904太瓦时，本土煤油气自给率不足1%。与上游高度依赖进口形成反差的是，按终端用能口径统计，2025年日本电气化率达31.47%，在主要发达经济体中居前，建筑与商业部门深度电气化特征突出，石化化工原料用能等非电利用则对石油消费形成一定支撑；按交通口径观察，2026年1—11月日本纯电及插混新车渗透率仅4.6%，油电混动仍是主体技术路线。总体看，日本已形成一次能源进口依赖重、终端用能电气化程度高的结构性特征。",
         "historicalTrend": "2015年以来，日本能源消费总体进入存量调整、效率提升与电源结构再造并行的阶段，增长动力由经济扩张转向能效提升与结构优化。一次能源消费总量由2015年的5,209.7太瓦时降至2025年的4,578.5太瓦时，十年年均复合下降1.28%，人口持续减少、工业对外转移、能效提升与核电停运后的节电效应是主要下行因素。分阶段看，“十三五”期间以核电大规模停运、火电补位保供和全社会节电为主，液化天然气与煤炭进口一度抬升；“十四五”以来转向核电逐批重启、光伏推广与终端电能替代并行，化石能源进口依赖有所缓解。终端用能电气化率较2000年提升6.53个百分点至31.47%，建筑与商业部门是主要拉动力量，交通部门电动化进展偏慢。年度间气温波动与日元汇率变化，则放大了用电需求与燃料成本的短期扰动。",
         "structuralDivergence": "日本能源电力供需格局呈现明显的区域分化，核电重启进度与新增负荷布局不尽匹配，正通过区域电价与碳强度差异传导至产业布局。关西（大阪圈）与九州地区压水堆机组率先通过新规制基准批量重启，化石燃料进口替代成效显著，区域碳强度与电价压力明显低于东日本，对半导体、电子材料等制造业形成吸引力。首都圈东京电网辖区因柏崎刈羽等大型核电重启进程波折，仍高度依赖进口液化天然气气电与超超临界煤电支撑，气电顶峰调节成本较高；北海道则集中承接算力中心与工业新增负荷。东西部电网频率不同、互联换流容量有限，跨区域余缺互济难以完全抹平区域价差。部门层面，工业用电受传统高载能行业收缩与高端制造回流双向影响，算力中心与充换电服务成为新增负荷主要来源，居民与商业用电受气温、热泵普及与节电习惯共同作用，交通部门油电混动路线仍制约直接电能替代。",
-        "outlookTrend": "中长期看，日本能源转型将延续总量缓降、电气化稳步提升、化石能源占比渐进回落的主线，转型节奏主要取决于核电安全重启与可再生能源落地进度。按照《第7次能源基本计划》与绿色转型战略，2026—2030年日本以核电安全重启、海上风电开发、氢氨掺烧示范和工业商业热泵普及为主要方向，终端用能电气化率有望由31.47%向34%以上提升，一次能源消费总量在4,500太瓦时上下小幅波动，化石能源占比逐步回落但仍将高于七成。基准情景下，核电重启与光伏、风电共同替代部分液化天然气和煤炭进口；加速情景下，核电批量重启、海上风电按期并网与电网互联增强，化石能源占比下降更快；滞后情景下，核电重启延宕、可再生能源并网受阻，气电与煤电兜底需求上升。2035年前后，算力负荷、建筑热泵与交通电动化将接续成为用电增量主要来源，但4.5%的新车渗透率起点意味着交通电能替代仍需较长周期。",
+        "outlookTrend": "日本中长期用电需求的变化与一次能源消费总量的变化未必同步。2026—2030年，数据中心和半导体制造项目投产、建筑供热电气化可能推高用电需求，节能改造和人口变化则可能减缓能源消费增长。若核电机组按期重启、风电和光伏发电量增加，进口液化天然气和煤炭需求有望减少；若重启或并网进度滞后，新增用电仍可能较多依靠火电供应。判断一次能源消费总量，还需核对各部门终端用能、发电效率和能源折算口径。现有资料未提供同口径的总量预测依据，不能用发电量规划目标或用电需求预测替代。",
         "keyBottlenecks": "日本能源电力安全的主要矛盾，已从年度电量总量保障转向高峰时段电力平衡偏紧、区域互济受限与燃料成本疏导不畅并存。夏季高温与冬季寒潮叠加，尖峰负荷持续抬升，最大负荷增速快于用电量增速，而核电重启节奏与大型火电退役安排不够衔接，首都圈及北海道新增算力、工业负荷集中接入，局部电网高峰时段有效装机容量相对不足；关西、九州核电出力充裕时段则面临可再生能源消纳与机组下调压力，东西部频率差异和互联换流容量有限使跨区域错峰支援难以充分展开。燃料侧，本土煤油气自给率不足1%，进口液化天然气现货价格与日元汇率波动直接传导至发电成本，气电顶峰成本高企。机制侧，核电重启须通过安全审查与地方同意，海上风电并网、跨区域输电扩容和容量市场信号仍待完善，电价成本疏导与用户承受能力之间的平衡难度较大。",
         "planningImplications": "面向2026—2030年及2035年中长期，日本电力供需规划需由以年度电量平衡为主，转向电量与电力并重、常态与极端天气情景兼顾，并把区域分化与新型负荷纳入规划前端测算。一是完善需求研判，常态化开展气温与节假日因素还原，跟踪算力中心、充换电、热泵与半导体制造等新增负荷投产节奏，区分关西、九州、首都圈、北海道等区域负荷增长差异。二是强化分时段电力电量平衡校核，以迎峰度夏、迎峰度冬典型日和极端高温寒潮情景为重点，统筹核电安全重启、气电调峰、抽水蓄能与需求侧响应资源配置。三是统筹跨区域互济与电网互联，针对东西部频率差异与换流容量瓶颈，推进跨区域输电扩容与区域间错峰支援。四是健全容量保障、现货分时价格与成本疏导机制，引导用户在高峰时段削峰，缓解气电顶峰成本压力。"
       },
@@ -7425,7 +7493,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,200 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,200 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -7637,7 +7705,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 26,217 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 26,217 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -7675,7 +7743,7 @@
         }
       ],
       "sections": {
-        "currentStatus": "日本电源建设总体呈现核电有序重启、可再生能源加快扩张、气电与煤电支撑托底的转型格局，装机规模稳步扩大，清洁电源电量贡献持续提升，但装机规模、电量贡献与高峰时段可靠出力之间仍存在结构性差异。2025年全国发电总装机322.9 GW，其中风电与光伏合计装机98.5 GW，光伏92.2 GW、风电6.2 GW，新增清洁装机高度集中于光伏。全年清洁电源发电量占比33.0%，其中风电与光伏12.0%、核电9.2%、水电7.2%；气电32.7%与煤电31.8%合计仍逾六成，气电承担灵活调节、煤电兼顾基荷与备用的格局尚未根本改变。需说明的是，装机为全口径年末值，电量占比按财政年度（当年4月至次年3月）统计，与自然年口径存在差异；核电占比回升主要来自存量机组重启，而非新增建设。三者差异是研判日本电力供需形势的基本出发点。",
+        "currentStatus": "日本电源建设总体呈现核电有序重启、可再生能源加快扩张、气电与煤电支撑托底的转型格局，装机规模稳步扩大，清洁电源电量贡献持续提升，但装机规模、电量贡献与高峰时段可靠出力之间仍存在结构性差异。2025年日本发电总装机322.9 GW，其中风电与光伏合计装机98.5 GW，光伏92.2 GW、风电6.2 GW，新增清洁装机高度集中于光伏。全年清洁电源发电量占比33.0%，其中风电与光伏12.0%、核电9.2%、水电7.2%；气电32.7%与煤电31.8%合计仍逾六成，气电承担灵活调节、煤电兼顾基荷与备用的格局尚未根本改变。需说明的是，装机为全口径年末值，电量占比按财政年度（当年4月至次年3月）统计，与自然年口径存在差异；核电占比回升主要来自存量机组重启，而非新增建设。三者差异是研判日本电力供需形势的基本出发点。",
         "historicalTrend": "2020年以来，日本电源建设沿光伏规模化开发、高效火电置换老旧机组、核电存量重启三条主线推进，清洁转型节奏总体平稳，新增清洁装机的实际贡献仍受资源条件与并网条件制约。2020—2025年，光伏装机五年净增20.3 GW，风电仅净增2.1 GW；同期高效超超临界煤电置换老旧燃油机组，带动煤电装机微增5.8 GW、气电装机微降2.3 GW，火电内部结构优化快于总量压减。核电方面，关西、九州及东北多台压水堆通过原子能规制委员会审查后陆续重启，2026年10月单月清洁发电量占比升至40.0%，较2025年全年水平提高约7个百分点。从驱动因素看，一是固定价格收购制度下光伏形成规模化开发惯性，组件成本持续下行；二是半导体项目投产、数据中心建设与电气化水平提升，支撑用电需求温和回升；三是碳中和承诺与能源安全考量叠加，推动核电重启与海上风电招标同步推进。光伏增量集中于九州、四国等光照条件较好地区，电网接入与消纳条件已成为决定投产节奏的主要变量。",
         "structuralDivergence": "日本电源与负荷空间分布不匹配，东西部电网频率不同、互联容量有限，区域供需格局与终端用电结构差异显著，跨区通道能力已成为决定清洁电源消纳范围的关键约束。九州、四国光照资源优越且核电重启比例最高，春季周末午间光伏叠加核电基荷已多次超过本地总负荷，集中式与工商业光伏限发弃电频现；关西依托较高比例核电形成相对电价优势，吸引半导体等制造业新增布局；北海道与东北地区陆上及近海风电可开发量占全国逾六成，但本地传统负荷体量小，长期受制于北海道至本州海底联络线容量不足，并网消纳瓶颈突出；东京圈与中部圈合计负荷占全国逾三成，仍以液化天然气联合循环气电和高效煤电为主力电源。东西部50赫兹与60赫兹变频站当前容量仅2.1 GW、规划扩建至3.0 GW，与南北跨海直流通道共同制约清洁电源跨区配置能力。终端部门中，工业用电受半导体项目投产节奏影响较大，算力中心与充换电负荷向首都圈集中接入，居民生活用电对气温变化高度敏感，负荷高峰与新能源出力时段难以匹配的特征明显。",
         "outlookTrend": "面向“十五五”及2030—2035年中长期，日本电源建设将沿核电重启提速、海上风电规模化、光伏分布式化、火电低碳化改造的主线推进，清洁电源占比稳步提升，但演进节奏取决于核电机组重启进度与跨区通道扩建时序。按现行能源基本计划，2030财年核电发电量占比恢复至20%—22%，可再生能源提高至36%—38%，火电相应降至四成左右；2050年碳中和目标下，2040年前后需完成电力部门深度脱碳的主体布局。分电源看，核电取决于已通过审查机组的重启进度与替代机组审批节奏；浮式海上风电专属海域招标逐步落地，但近岸深水海况抬高固定桩造价，2030年前难以形成大规模装机；光伏增量转向钙钛矿建筑光伏与屋顶分布式；长期脱碳电源拍卖机制激励独立储能与氢氨混烧改造，气电逐步转向顶峰与调节电源。演进快慢的关键条件包括：地方自治体对核电重启的同意进度、变频站与跨区联络线扩建的投产时序、海上风电造价与产业链供给能力、市场机制对调节性资源投资的引导效果。",
@@ -7850,7 +7918,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,319 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,319 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8052,7 +8120,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 40,642 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 40,642 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8263,7 +8331,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,024 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 16,024 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8473,7 +8541,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,627 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,627 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8686,7 +8754,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,186 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,186 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8896,7 +8964,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,652 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 18,652 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -8934,7 +9002,7 @@
         }
       ],
       "sections": {
-        "currentStatus": "印度电力需求延续全球主要经济体中的最快增长态势，总量稳居全球第三，人均用电水平仍处低位，需求扩张与结构演变同步推进。按国际可比口径，2025年印度用电总需求达2094.1 TWh，占全球比重约6.55%；2020—2025年年均复合增速5.88%，在全球主要经济体中居前列。印度仍处于人均用电水平偏低、需求加快释放的成长阶段，2025年人均用电量1423.0 kWh/人，约为全球平均水平的37%、中国的19%，居民与农业用电占比偏高，工业用电随制造业扩张稳步提升。统计口径上，邦级配电公司线损和未计量用电比例偏高，售电量与发电侧需求存在差异，国际机构多采用发电侧加净进口的可比口径，本报告数据统一按此口径处理。2026年1—9月，制造业景气回升与季风前高温共同带动，累计用电同比增长8.36%，9月单月同比增长11.46%，生产性负荷与降温负荷叠加攀升。总体看，印度电力需求处于总量较快扩张、增量结构加快向居民制冷和制造业倾斜、负荷尖峰持续抬升的阶段，是全球电力需求增量的重要来源。",
+        "currentStatus": "印度电力需求延续全球主要经济体中的最快增长态势，总量稳居全球第三，人均用电水平仍处低位，需求扩张与结构演变同步推进。按国际可比口径，2025年印度用电总需求达2094.1 TWh，占全球比重约6.55%；2020—2025年年均复合增速5.88%，在全球主要经济体中居前列。印度仍处于人均用电水平偏低、需求加快释放的成长阶段，2025年人均用电量1423.0 kWh/人，约为全球平均水平的37%、中国的19%，居民与农业用电占比偏高，工业用电随制造业扩张稳步提升。统计口径上，邦级配电公司线损和未计量用电比例偏高，售电量与发电侧需求存在差异，国际机构多采用发电侧加净进口的可比口径，本报告数据统一按此口径处理。2026年1—9月，印度累计用电同比增长8.36%，9月单月同比增长11.46%。区分工业生产与高温天气对用电增长的影响，还需对照分行业用电量和气温资料。总体看，印度电力需求处于总量较快扩张、增量结构加快向居民制冷和制造业倾斜、负荷尖峰持续抬升的阶段，是全球电力需求增量的重要来源。",
         "historicalTrend": "印度用电需求保持长期较快增长，近五年增速中枢有所抬升，呈现长期高位增长、近阶段再度提速的演进特征。2000年印度用电总量为572.7 TWh，2025年增至2094.1 TWh，二十五年增长逾2.6倍，2000—2025年年均复合增速5.32%；2020—2025年年均增速较长期均值抬升约0.6个百分点，内生动能有所增强。分阶段看，“十三五”期间用电增速总体平稳，疫情后复苏、制造业扩张与高温频发叠加，推动“十四五”增速中枢上移，年新增用电量规模明显扩大。从驱动因素看，一是经济增长与人口扩张构成基础性拉动，城镇化推进和居民收入提升使制冷家电跨越购买力门槛后集中普及；二是产业转型形成新的拉动，制造业本土化布局加快，电子制造、汽车、化工等行业用电较快增长，数据中心与算力设施用电开始形成规模增量；三是电能替代持续推进，农业灌溉电动抽水、电动两轮车普及和居民炊事电气化共同拓展用电边界；四是气温影响显著，季风前高温期的长度和强度直接影响当年负荷峰值与用电增速，2020年以来多轮高温使降温负荷成为年度增量的重要来源。总体判断，印度用电较快增长的内生动能较强，短期内明显减速的可能性不大。",
         "structuralDivergence": "印度电力供需在空间布局与日内负荷特性上呈现明显的结构性差异，负荷重心与资源富集区空间错位，终端部门用电分化加快。区域上，西部与南部工业大邦是负荷重心，马哈拉施特拉、古吉拉特、泰米尔纳德集中了全国主要制造业、港口物流和孟买、海得拉巴等城市的算力与信息技术服务用电，工商业负荷占比高、日内曲线相对平稳；北部人口稠密平原邦如北方邦、德里首都圈、旁遮普、哈里亚纳，每年4—6月季风前高温期居民制冷与农业地下水抽水叠加，峰谷差大、尖峰时段集中，配网保供压力突出。西北部风光资源富集邦的清洁电力需经跨省跨区通道送往西部、南部负荷中心，通道容量与邦际调度协调直接影响清洁电力有效利用。终端部门上，钢铁、建材、化工等传统高载能行业仍是电量主体；算力中心与充换电服务用电基数较小但增长较快，增量贡献逐步上升；居民生活用电受空调普及推动，增速快于总用电增速且集中于晚间时段。各邦配电公司线损水平差异较大，农业灌溉用电补贴使部分邦电费回收困难，线损治理与补贴机制完善程度直接影响当地供电能力和用电增长质量。",
         "outlookTrend": "印度电力需求在中长期内仍将保持全球主要大国中的最快增速，是“十五五”期间全球电力需求增量的重要来源。据印度中央电力局第二十次电力调查与国际能源署研判，2026—2030年印度用电需求将保持6.0%—7.0%的年均增速，2030年用电总量有望突破2850 TWh；按6%左右的中速情景测算，2035年用电总量较2030年再增三分之一左右，人均用电量逐步向全球平均水平靠拢。从演进节奏看，走势快慢主要取决于三方面条件：一是制造业扩张与产业转移的实际落地进度，若电子制造、化工、汽车等本土化生产形成集群，工业用电将维持较快增长；二是居民制冷负荷的释放节奏，家用空调保有量预计十年内增长逾2倍，成为夏季最大增量来源；三是电网接入与供电可靠性改善程度，配网改造和线损治理到位可释放被抑制的用电需求。负荷特性上，最大负荷增速将持续快于用电量增速，日内峰谷差进一步拉大，晚间高峰保供压力更为突出。总体判断，印度仍处快速增长通道，但实现程度受电网建设进度、配电公司财务状况和燃料供应保障能力制约，宜按高、中、低三种情景分别校核。",
@@ -9107,7 +9175,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,585 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,585 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -9320,7 +9388,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,609 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 29,609 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -9524,7 +9592,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,237 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,237 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -9737,7 +9805,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,265 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,265 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -9947,7 +10015,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,712 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 20,712 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "us_eu_adequacy_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -10159,7 +10227,7 @@
       "domainId": "energy",
       "domainName": "能源发展现状与趋势",
       "chartType": "sankey_energy_flow",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,815 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,815 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -10370,7 +10438,7 @@
       "domainId": "demand",
       "domainName": "电力需求发展现状与趋势",
       "chartType": "bubble_trajectory_35",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 17,058 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 17,058 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -10581,7 +10649,7 @@
       "domainId": "generation",
       "domainName": "电源建设现状与趋势",
       "chartType": "capacity_diverging",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,239 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 21,239 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -10793,7 +10861,7 @@
       "domainId": "planning",
       "domainName": "能源电力规划现状与趋势",
       "chartType": "planning_milestone_radar",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,279 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 25,279 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -10997,7 +11065,7 @@
       "domainId": "industry",
       "domainName": "经济产业发展与电耗结构",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 27,006 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 27,006 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -11209,7 +11277,7 @@
       "domainId": "forecast",
       "domainName": "电力需求预测专题比较",
       "chartType": "forecast_fan_revision",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,358 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 15,358 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [
@@ -11420,7 +11488,7 @@
       "domainId": "business",
       "domainName": "电力新兴业态与市场机制",
       "chartType": "industry_business_heatmap",
-      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 12,030 tokens） · 统计锚点核验定稿 | 2026Q4",
+      "reviewBadge": "DeepSeek 专报级多轮思考合成（deepseek-flash · effort=max · 4轮自审迭代 · 思考 12,030 tokens） · 部分数值经程序比对，引用前须复核 | 2026Q4",
       "triggerEvent": "iea_flagship_release",
       "updatedPeriod": "2026Q4",
       "computedAnchors": [

@@ -23,6 +23,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from views_collect import CATEGORIES, KINDS, THEMES, TOPICS, infer_theme  # noqa: E402
+from editorial_gate import fingerprint  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWS = ROOT / 'data' / 'views.json'
@@ -86,17 +87,22 @@ def main(paths):
     if not paths:
         fail('give at least one draft file')
     data = load_views()
-    ids = {v['id'] for v in data['views']}
+    existing = {v['id']: fingerprint(v) for v in data['views']}
+    ids = set(existing)
     pairs = {(v['source']['url'], v['quote']) for v in data['views']}
     added = 0
     for path in paths:
         draft = json.loads(Path(path).read_text(encoding='utf-8'))
         if draft.get('status') != 'approved':
             fail(f'{path}: status must be approved')
-        pending = [v.get('id') for v in draft.get('views', []) if v.get('decision') not in ('approved', 'rejected')]
+        # An automatically published row is not a human approval. Skip it only if its
+        # exact edition still exists; every other row still needs a manual decision.
+        remaining = [v for v in draft.get('views', []) if v.get('id') not in existing or
+                     (v.get('autoPublication') or {}).get('sha256') != existing[v['id']]]
+        pending = [v.get('id') for v in remaining if v.get('decision') not in ('approved', 'rejected')]
         if pending:
             fail(f'{path}: undecided views {pending[:5]}')
-        for view in draft.get('views', []):
+        for view in remaining:
             if view.get('decision') != 'approved':
                 continue
             item = clean_view(view)

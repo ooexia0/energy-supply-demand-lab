@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
 _site/
+/backups/
 *.tmp
 data/weather/archive-cache/

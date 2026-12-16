@@ -23,14 +23,26 @@
     return 'is-balanced';
   }
 
+  function linkedRoute(reportId, href) {
+    // app.js routes by the first two segments. Keep the report's region in the third.
+    if (href !== '#tools/forecast') return href;
+    const region = /^ST-([A-Z]+)-\d+$/.exec(reportId)?.[1].toLowerCase();
+    return href + '/' + (region || 'unknown');
+  }
+
   function renderShortTermReports(mount, focusId) {
     mount.innerHTML = '<p class="b1-loading" role="status">正在按需加载 11 篇《短期电力供需形势与迎峰保供跟踪专报》…</p>';
     loadShortTermDoc().then(doc => {
       if (!mount.isConnected) return;
       const reports = doc.reports || [];
+      if (focusId && !reports.some(x=>x.id===focusId)) {
+        mount.innerHTML='<p class="li-empty">未找到这篇专报，不以其他地区替代。<a href="#short-term">返回专报目录</a></p>';return;
+      }
       let selectedId = (focusId && reports.some(r => r.id === focusId))
         ? focusId
         : (reports[0]?.id || 'ST-CN-01');
+      const readings = new Map(reports.map(r=>[r.id,window.LabBriefing?.reading?.('short',r)]));
+      let catalogOpen = !focusId || selectedId !== focusId;
       let groupFilter = 'all';
       let query = '';
 
@@ -47,7 +59,9 @@
           if (groupFilter !== 'all' && r.groupTag !== groupFilter) return false;
           if (query) {
             const hay = (r.title + ' ' + r.coreContradiction + ' ' + r.regionRole + ' ' +
-              (r.sections || []).map(s => s.body).join(' ')).toLowerCase();
+              (r.sections || []).map(s => s.body).join(' ') + ' ' +
+              [readings.get(r.id)?.title,readings.get(r.id)?.lead,readings.get(r.id)?.action,
+               ...(readings.get(r.id)?.sections||[]).flat()].join(' ')).toLowerCase();
             if (!hay.includes(query.toLowerCase())) return false;
           }
           return true;
@@ -56,10 +70,16 @@
         if (visible.length && !visible.some(r => r.id === selectedId)) {
           selectedId = visible[0].id;
         }
-        const cur = reports.find(r => r.id === selectedId) || reports[0];
+        const cur = visible.find(r => r.id === selectedId);
+        const note = readings.get(cur?.id);
+        if (typeof history !== 'undefined' && history.replaceState && (focusId || selectedId!==reports[0]?.id || location.hash.startsWith('#short-term/'))) {
+          history.replaceState(history.state,'',cur ? '#short-term/'+encodeURIComponent(cur.id) : '#short-term');
+        }
 
         mount.innerHTML =
           '<section class="b1-wrap b5-st-wrap">' +
+            (window.LabBriefing?.sheet('short',cur)||'') +
+            '<details class="report-catalog b4-no-print"' + (catalogOpen ? ' open' : '') + '><summary>选择地区与专报 · ' + reports.length + ' 篇</summary>' +
             '<div class="b4-boundary-banner b4-no-print">' +
               '<strong>短期保供与中长期规划分层说明：</strong>' + esc(doc.layeringPrinciple) +
               ' <span class="b5-scope-note">（' + esc(doc.scopeBoundary) + '）</span>' +
@@ -87,17 +107,18 @@
                     '<span class="b5-tight-pill ' + toneClass(r.tightnessTone) + '">' + esc(r.tightnessLevel) + '</span>' +
                   '</div>' +
                   '<h3>' + esc(r.title.replace(/短期电力供需形势与|跟踪专报|专报/g, '')) + '</h3>' +
-                  '<p>' + esc(r.coreContradiction) + '</p>' +
+                  '<p>' + esc(readings.get(r.id)?.title || r.coreContradiction) + '</p>' +
                 '</button>'
               ).join('') +
             '</div>' +
 
+            '</details>' +
+
             /* Active Report Toolbar & Printable White A4 Sheet */
             (cur
-              ? '<div class="b4-brief-toolbar b4-no-print" style="margin-top:1.1rem">' +
+              ? '<div class="b4-brief-toolbar b4-no-print">' +
                   '<div class="b4-trigger-badge">' +
-                    '<span class="b4-dot-ok"></span>' +
-                    '<span>当前阅读：<strong>' + esc(cur.title) + '</strong>（更新频次：' + esc(cur.updateCadence) + ' · 最近刷新：' + esc(cur.updatedDate) + '）</span>' +
+                    '<span>当前阅读：<strong>' + esc(cur.regionName) + '</strong>　' + esc(cur.correction?.status || '待人工复核') + '</span>' +
                   '</div>' +
                   '<div class="b4-brief-actions">' +
                     '<button type="button" class="b4-print-btn" id="b5-print-btn">打印 / 导出本篇白底 A4 PDF</button>' +
@@ -105,20 +126,21 @@
                   '</div>' +
                 '</div>' +
 
-                '<article class="b4-a4-sheet b5-report-sheet" aria-label="' + esc(cur.title) + '">' +
+                '<article class="b4-a4-sheet b5-report-sheet" aria-label="' + esc(note?.title || cur.title) + '">' +
                   '<header class="b4-a4-header">' +
                     '<div class="b4-a4-super">能源电力供需研究平台 · ' + esc(cur.seasonPhase) + '</div>' +
-                    '<h1>' + esc(cur.title) + '</h1>' +
+                    '<h1>' + esc(note?.title || cur.title) + '</h1>' +
                     '<div class="b4-a4-meta">' +
                       '<span>电网定位：' + esc(cur.regionRole) + '</span>' +
-                      '<span>更新节奏：' + esc(cur.updateCadence) + '</span>' +
-                      '<span>松紧度研判：<strong>' + esc(cur.tightnessLevel) + '</strong></span>' +
-                      '<span>更新日期：' + esc(cur.updatedDate) + '</span>' +
+                      '<span>' + esc(note ? note.date + ' 审校稿 · 待复核' : '资料状态：' + (cur.correction?.status || '待人工复核')) + '</span>' +
+                      '<span>重点核查：<strong>' + esc(cur.tightnessLevel) + '</strong></span>' +
+                      '<span>原编：' + esc(cur.updatedDate) + '　勘误：' + esc(cur.correction?.date || '待核') + '</span>' +
                     '</div>' +
                   '</header>' +
 
                   '<div class="b5-contradiction-box">' +
-                    '<strong>当期迎峰保供主要矛盾：</strong>' + esc(cur.coreContradiction) +
+                    '<strong>主要判断：</strong>' + esc(note?.lead || cur.headlineJudgment || cur.coreContradiction) +
+                    '<div class="bs-scope"><strong>适用范围：</strong>' + esc(note?.limit || cur.boundary) + '</div>' +
                   '</div>' +
 
                   '<div class="b4-a4-metrics b5-metrics-4">' +
@@ -131,6 +153,7 @@
                     ).join('') +
                   '</div>' +
 
+                  (note ? window.LabBriefing.analysis(note) + '<details class="dr-previous"><summary>对照上版专报 · ' + esc(cur.correction.date) + ' 勘误稿</summary><h2>' + esc(cur.title) + '</h2><p>' + esc(cur.headlineJudgment) + '</p><p>' + esc(cur.boundary) + '</p>' : '') +
                   (cur.sections || []).map(s =>
                     '<section class="b4-a4-sec">' +
                       '<h2>' + esc(s.heading) + '</h2>' +
@@ -138,18 +161,22 @@
                     '</section>'
                   ).join('') +
 
+                  (note ? '</details>' : '') +
                   '<footer class="b4-a4-footer">' +
                     '<div class="b4-no-print" style="margin-bottom:0.45rem"><strong>站内工具与经验表联动：</strong>' +
                       (cur.linkedRoutes || []).map(lk =>
-                        '<a href="' + esc(lk.href) + '">' + esc(lk.label) + ' ↗</a>'
+                        '<a href="' + esc(linkedRoute(cur.id, lk.href)) + '">' + esc(lk.label) + ' ↗</a>'
                       ).join(' · ') +
                     '</div>' +
-                    '<div><strong>权威一手出处：</strong>' +
+                    '<p><strong>' + (note ? '上版勘误说明：' : '本次勘误：') + '</strong>' + esc(cur.correction?.scope) + '</p>' +
+                    '<div class="bs-short-links"><strong>本期复核资料：</strong>' +
+                      Object.values(cur.evidenceSources || {}).map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '（' + esc(s.dateType) + '：' + esc(s.date) + '）↗</a>').join(' · ') + '</div>' +
+                    '<div><strong>原稿所列资料（保留备查）：</strong>' +
                       (cur.sources || []).map(src =>
                         '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.title) + ' ↗</a>'
                       ).join(' · ') +
                     '</div>' +
-                    '<div class="b4-a4-rule">知识图谱挂载实体：' + (cur.kgEntities || []).map(esc).join('、') + ' · ' + esc(doc.scopeBoundary) + '</div>' +
+                    '<div class="b4-a4-rule">' + esc(doc.scopeBoundary) + '</div>' +
                   '</footer>' +
                 '</article>'
               : '<div class="li-empty">未找到匹配的短期保供专报。</div>') +
@@ -168,6 +195,8 @@
             }
           });
         }
+        const catalog = mount.querySelector('.report-catalog');
+        if (catalog) catalog.addEventListener('toggle', () => { catalogOpen = catalog.open; });
         const pBtn = mount.querySelector('#b5-print-btn');
         if (pBtn) {
           pBtn.addEventListener('click', () => window.print());
@@ -183,10 +212,8 @@
         }
         const cardBtn = e.target.closest('[data-st-id]');
         if (cardBtn) {
+          catalogOpen = false;
           selectedId = cardBtn.dataset.stId;
-          if (typeof history !== 'undefined' && history.replaceState) {
-            history.replaceState(history.state, '', '#short-term/' + encodeURIComponent(selectedId));
-          }
           draw();
         }
       });

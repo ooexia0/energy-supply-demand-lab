@@ -1,4 +1,16 @@
-# 能源电力供需研究平台（Energy & Power Supply-Demand Research Lab）
+# 能源电力供需研究平台
+
+[打开公开试用版](https://ooexia0.github.io/energy-supply-demand-lab/) · [全部 91 个功能入口](docs/branch1-pages.csv) · [研究包演示样例](docs/branch1-round100-standard.json) · [样例核对表](docs/branch1-round100-checks.csv)
+
+## V1.0 公开试用版
+
+首页可对照全国和南方五省区同月用电量。通过顶部“研究”或首页研究工作台检索预测、保供、电力经济、资源、电碳与成果核对等工具。平台使用公开资料及教学情景，试算结果仅供研究。
+
+- 在[用电预测](https://ooexia0.github.io/energy-supply-demand-lab/#load/monthly)核对统计期、起报时间、分省资料和滚动回测。
+- 在[功能目录](https://ooexia0.github.io/energy-supply-demand-lab/#directory)按业务进入研究工具。导入和填写的个人研究资料在当前页面内存中处理。
+- 刷新前先应用改动、完成重算、导出明细并纳入研究包。在“研究情景管理与对比”中保存 JSON，选回文件核对后再刷新。初次体验可在独立标签页恢复上方的教学样例。
+
+本地预览可在安装 Python 和时区数据库后运行 [start-local.cmd](start-local.cmd)。公开仓库保留运行代码、教学样例、测试和功能目录。本地备份、个人研究文件和独立预览副本不随站点发布。
 
 ![能源电力供需研究平台全景总览](docs/readme-assets/01-hero-banner.png)
 

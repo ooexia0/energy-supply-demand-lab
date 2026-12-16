@@ -20,6 +20,7 @@ Implements the complete Batch-1 + Batch-2 approved architecture:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as dt
 import json
 import os
@@ -29,6 +30,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from demand_comparison import comparison
+import planning_evidence
+from trend_evidence import check_evidence, reference
 from trends_monograph_expander import enrich_card_to_monograph
 from deepseek_engine import (
     OffPeakWindowGuardError,
@@ -466,15 +470,8 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
     we_years = src["we"]["years"]
     i15, i20, i25 = we_years.index(2015), we_years.index(2020), we_years.index(2025)
 
-    # Southern 5 provinces aggregate 2020->2025 from verified provincial-sector-benchmarks.json
-    south5_codes = {"GD", "GX", "YN", "GZ", "HI"}
-    s5_e20 = s5_e25 = 0.0
-    for reg in src["bench"]["regions"]:
-        if reg["regionCode"] in south5_codes:
-            s5_e20 += sum(s["elecYiKwh"] for s in reg["years"]["2020"]["sectors"]) + reg["years"]["2020"]["residentialElecYiKwh"]
-            s5_e25 += sum(s["elecYiKwh"] for s in reg["years"]["2025"]["sectors"]) + reg["years"]["2025"]["residentialElecYiKwh"]
-    s5_twh25 = round(s5_e25 / 10.0, 1)
-    s5_cagr = round(((s5_e25 / s5_e20) ** (1 / 5) - 1) * 100, 2)
+    # Use the same domestic annual series for both sides of a regional comparison.
+    domestic = comparison()
 
     ind_row_map = {r["id"]: r for r in mtx_bench["industryMatrix"]["rows"]}
     biz_row_map = {r["id"]: r for r in mtx_bench["businessMatrix"]["rows"]}
@@ -528,6 +525,9 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             {"anchorId": f"WE-{tid}-EV2026", "label": "2026新车电动化渗透率" + ("(六国加权)" if tid == "ASEAN" else ""), "value": ev_disp, "unit": "%", "refEntityId": "TECH-LOAD-EV-FAST", "route": "#world/elec"},
         ]
 
+        if tid in ('JPN', 'CHN'):
+            e_anchors[3]['label'] = reference(tid, 'energy').anchors[f'WE-{tid}-EV2026']['label']
+
         if tid == "WRL":
             c_energy = {
                 "currentStatus": f"2025年全球一次能源消费总量达 {pe_25:,.1f} TWh（同比+{ws['totalEnergyYoYPct']:.2f}%），化石能源仍占一次能源总量的 {fossil_sh:.1f}%（石油 {ws['oilConsTWh']:.0f} TWh、煤炭 {ws['coalConsTWh']:.0f} TWh、天然气 {ws['gasConsTWh']:.0f} TWh），低碳非化石能源占 {lowc_sh:.1f}%；全球终端用能电气化率升至 {tfec_disp:.2f}%，2026年累计新车电动化率达 {ev_disp:.1f}%。",
@@ -564,7 +564,7 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             c_energy = {
                 "currentStatus": f"2025年日本一次能源消费为 {pe_25:,.1f} TWh（同比{ws['totalEnergyYoYPct']:.2f}%），一次能源高度依赖海运进口，化石能源占比仍达 {fossil_sh:.1f}%（石油 {ws['oilConsTWh']:,.0f} TWh、煤炭 {ws['coalConsTWh']:,.0f} TWh、LNG天然气 {ws['gasConsTWh']:,.0f} TWh）；但日本终端用能电气化率高达 {tfec_disp:.2f}%（居七大观察对象第一），2026年纯电插混新车渗透率仅 {ev_disp:.1f}%。",
                 "historicalTrend": f"2015—2025年日本一次能源总量年均复合下降 {pe_cagr10:.2f}%（由 {pe_15:,.1f} TWh 降至 {pe_25:,.1f} TWh），福岛核电停运后的化石能源进口依赖正随存量核电机组逐批重启与光伏推广逐步缓解，终端电气化率较2000年提升 {ws['tfecGain2000Pp']:.2f} 个百分点。",
-                "outlookTrend": "依据日本《第7次能源基本计划》与 GX（绿色转型）战略，日本正以核电安全重启、海上风电、氢氨掺烧发电及工业/商业热泵深度普及为主线，在严控 LNG 与动力煤进口敞口的同时维持超 34% 的高终端电气化率。",
+                "outlookTrend": "日本中长期一次能源消费取决于终端用能变化、发电效率和能源折算口径。现有资料未提供同口径总量预测，不能将历史实绩、发电量规划目标或用电需求展望直接作为一次能源消费预测。",
                 "keyBottlenecks": "本土煤油气自给率不足 1%，使日本电力燃料成本与贸易顺差对国际亚太 JKM 液化天然气现货价、澳煤长协价及日元汇率极端敏感；汽车产业高度锁定油电混动（HEV）路线亦制约了交通部门直接电能替代。",
                 "boundIds": ["REG-GLB-JPN", "FUEL-GAS-LNG", "FUEL-COAL-THERMAL", "TECH-GEN-NUCLEAR", "TECH-LOAD-HVAC"],
             }
@@ -628,9 +628,11 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
                 "boundIds": ["REG-GLB-WORLD", "PARAM-DEMAND-CAGR-WORLD-IEA", "DOC-REP-REP-IEA-ELEC-2025", "TECH-DC-TRAIN", "TECH-LOAD-HVAC"],
             }
         elif tid == "CHN":
+            d_anchors[1]['label'] += '（国际可比口径）'
+            d_anchors[3]['label'] += '（国际可比口径）'
             c_demand = {
-                "currentStatus": f"2025年中国全社会用电量按国家能源局官方口径达 103,682 亿千瓦时（历史性首破10万亿千瓦时大关，同比+5.0%；Ember国际可比口径为 {es['demandTWh']:,.1f} TWh，占全球总用电 {es['worldSharePct']:.2f}%），人均用电量达 {pc_val:,.0f} kWh/人（超越欧盟均值）；南方五省区全社会用电合计达 {s5_twh25:,.1f} TWh。2026年1—10月国际口径累计同比 +{es['ytd2026YoYPct']:.2f}%（国家能源局全社会口径 89,442 亿千瓦时，+3.7%）。",
-                "historicalTrend": f"“十四五”（2020—2025年）全国用电需求年均复合增速高达 {es['cagr2020_2025Pct']:.2f}%（南方五省区五年复合增速达 {s5_cagr:.2f}%），电力消费弹性系数持续大于 1.0；高技术及装备制造业、现代服务业（2025算力耗电约1,700亿千瓦时、充换电高增）与居民降温负荷成为三大增量引擎。",
+                "currentStatus": f"2025年，国家能源局公布的全国全社会用电量为103,682亿千瓦时，同比增长5.0%。国际可比口径用电量为{es['demandTWh']:,.1f} TWh，人均用电量为{pc_val:,.0f} kWh。跨国比较采用国际序列，国内区域比较采用全国与区域公布值。",
+                "historicalTrend": domestic['statement'] + '区域增速与全国相近，不能仅据此推断产业转移对用电增长的贡献。',
                 "outlookTrend": "综合中电联与规划智库基准研判，“十五五”（2026—2030年）全国全社会用电量预计保持 4.8%—5.5% 中高速增长，2030年迈上 13.5 万亿千瓦时台阶；广东电子算力与充换电、云南绿色铝硅、广西生态铝与沿海造纸、海南自贸港封关服务业延续差异化动能。",
                 "keyBottlenecks": "夏季降温负荷占华东、广东等受端电网最高负荷比重已达 35%—45%（广东夏季月均温每偏高 1℃ 拉动当月电量约 3.4%），叠加晚峰无序充电与在线推理算力高同时率，使受端电网日内峰谷差与晚峰顶峰压力持续加剧。",
                 "boundIds": ["REG-GLB-CHN", "REG-GRID-CSG5", "REG-CN-GD", "PARAM-DEMAND-CAGR-CN-15FYP", "PARAM-DC-SHARE-CN2030", "PARAM-TEMP-ELAST-GD-SUMMER"],
@@ -687,6 +689,7 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             "triggerEvent": "quarterly_routine",
             "updatedPeriod": "2026Q4",
             "computedAnchors": d_anchors,
+            **({"regionalComparison": domestic} if tid == "CHN" else {}),
             "sections": {k: c_demand[k] for k in ("currentStatus", "historicalTrend", "outlookTrend", "keyBottlenecks")},
             "boundEntityIds": c_demand["boundIds"],
             "viewThemes": DOMAINS["demand"]["viewThemes"],
@@ -802,18 +805,13 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
                 "boundIds": ["REG-GLB-WORLD", "DOC-SRC-IEA", "PARAM-DEMAND-CAGR-WORLD-IEA", "POL-MECH-CAP-PRICE"],
             }
         elif tid == "CHN":
-            p_anchors = [
-                {"anchorId": "PLAN-CHN-CAPPRICE2026", "label": "2026年起煤电容量电价固定成本回收下限", "value": 165.0, "unit": "元/(千瓦·年)", "refEntityId": "PARAM-COAL-CAP-PRICE-2026", "route": "#tools/params"},
-                {"anchorId": "PLAN-CHN-DR-TARGET", "label": "新型电力系统需求响应能力国家基准目标", "value": 5.0, "unit": "%最大负荷", "refEntityId": "POL-MECH-DR-INCENTIVE", "route": "#policy"},
-                {"anchorId": "PLAN-CHN-TFEC2030", "label": "2030全国终端用能电气化率规划目标", "value": 35.0, "unit": "%", "refEntityId": "PARAM-ELEC-SHARE-CN2025", "route": "#world/elec"},
-                {"anchorId": "PLAN-CHN-PUE-HUB", "label": "国家枢纽节点新建算力中心PUE准入上限", "value": 1.25, "unit": "无量纲", "refEntityId": "PARAM-DC-PUE-LIQUID", "route": "#tools/params"},
-            ]
+            p_anchors = planning_evidence.anchors()
             c_plan = {
-                "currentStatus": "我国正处于“十四五”收官与“十五五”能源电力规划编制定界关键期，形成以《加快构建新型电力系统行动方案（2024—2027年）》为纲领、全国统一电力市场与容量/分时电价相配套的治理体系：2026年起煤电容量电价固定成本回收比例提升至不低于50%（165.0 元/(千瓦·年)），新建国家枢纽算力中心严格执行 PUE≤1.25 准入。",
-                "historicalTrend": "国内电力规划重心已从早期“年度电量总量平衡”，演进为“夏冬晚峰电力顶峰、月度枯汛电量、午间深谷消纳与傍晚爬坡调峰、碳排放双控非化石消纳责任权重”四维协同平衡，南方区域电力现货市场率先转入正式运行。",
-                "outlookTrend": "面向2030年非化石能源消费比重25%以上与终端电气化率迈向 35.0% 的目标，“十五五”规划前端重点强化最大负荷 5.0% 以上的需求响应能力（南方电网规划2030年达8%即3,070万千瓦）、虚拟电厂超5,000万千瓦及水风光储多能互补。",
-                "keyBottlenecks": "规划前端须严守负荷与供需平衡边界，防止脱离产业单耗与投入产出约束盲目线性外推新兴负荷，并以LDC尖峰前50/300小时切片精细界定需求响应、独立储能与支撑电源的经济分工。",
-                "boundIds": ["REG-GLB-CHN", "REG-GRID-CSG5", "PARAM-COAL-CAP-PRICE-2026", "PARAM-TOU-PEAK-VALLEY-RATIO", "PARAM-DC-PUE-LIQUID", "POL-DOC-vpp-814", "POL-DOC-southern-market-715"],
+                'currentStatus': '。'.join(planning_evidence.CLAUSES) + '。',
+                'historicalTrend': '全国配电网承载分布式新能源能力按规划基期与目标年对照，不能视同新增并网装机。',
+                'outlookTrend': '需求侧削峰能力属于全国预期性指标，地区实际响应规模另行核实。',
+                'keyBottlenecks': '可靠容量补偿机制建立后，相关机组不再执行原有容量电价。具体扣减办法由省级价格主管部门会同有关方面明确。',
+                'boundIds': ['REG-GLB-CHN','REG-GRID-CSG5','PARAM-COAL-CAP-PRICE-2026'] + ['POL-DOC-'+k for k in planning_evidence.DOCS],
             }
         elif tid == "USA":
             p_anchors = [
@@ -892,6 +890,7 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             "triggerEvent": "quarterly_routine",
             "updatedPeriod": "2026Q4",
             "computedAnchors": p_anchors,
+            **({"policySources": planning_evidence.SOURCES} if tid == "CHN" else {}),
             "sections": {k: c_plan[k] for k in ("currentStatus", "historicalTrend", "outlookTrend", "keyBottlenecks")},
             "boundEntityIds": c_plan["boundIds"],
             "viewThemes": DOMAINS["planning"]["viewThemes"],
@@ -1171,6 +1170,12 @@ def build_anchors_and_baseline(src: dict, asean6: dict, fc_bench: dict, mtx_benc
             },
         })
 
+    # Only the template input is prepared here. Never splice fresh statistics
+    # into a previous edition, or repair a failed model response after the fact.
+    for c in cards:
+        ref = reference(c['targetId'], c['domainId'])
+        if ref:
+            c['sections']['currentStatus'] = '。'.join(ref.clauses) + '。'
     return [enrich_card_to_monograph(c) for c in cards]
 
 
@@ -1262,6 +1267,18 @@ def build_trend_prompts(base_card: dict) -> tuple[str, str]:
         f"允许绑定的站内图谱实体ID（boundEntityIds，保留至少3项）：{json.dumps(base_card['boundEntityIds'], ensure_ascii=False)}\n"
         f"可供引用的经核实客观数据与区域事实清单（严禁照搬句式，仅选用其中核实数据支撑你的行业专报论述）：{json.dumps(extract_pure_factual_material(base_card), ensure_ascii=False)}"
     )
+    ref = reference(tgt_id, dom_id)
+    if ref:
+        user_prompt += ('\n现状段 currentStatus 须各引用一次下列统计分句。保持地区、期间、指标、单位及增减方向，'
+                        '分句与分析之间用中文标点分隔，避免重复或改写数据：\n' + '\n'.join(ref.clauses))
+    if (tgt_id, dom_id) == ('JPN', 'energy'):
+        user_prompt += '\n日本一次能源消费展望仅作条件分析；无同口径总量预测依据，不得从历史实绩或电力规划推定点值或区间。'
+    if (tgt_id, dom_id) == ('CHN','planning'):
+        user_prompt += ('\n现状段须原样保留以下完整句子，不得将全国规划预期目标改为省级硬约束：' + '。'.join(planning_evidence.CLAUSES) +
+                        '。正文另须保留：可靠容量补偿机制建立后，相关机组不再执行原有容量电价。具体扣减办法由省级价格主管部门会同有关方面明确。')
+    if base_card.get("regionalComparison"):
+        user_prompt += ("\n特殊统计要求：historicalTrend 须原样保留下列完整比较，其他段落不得另行混用国际序列或分省整编值。"
+                        + base_card["regionalComparison"]["statement"])
     return sys_prompt, user_prompt
 
 
@@ -1303,6 +1320,14 @@ def call_deepseek_for_card(
 
 
 def validate_single_card(card: dict, valid_kg_ids: set[str]):
+    problems, _ = check_evidence(card)
+    if problems:
+        raise ValueError(f"{card.get('cardId')}: 口径核对失败：{'；'.join(problems)}")
+    validate_card_structure(card, valid_kg_ids)
+
+
+def validate_card_structure(card: dict, valid_kg_ids: set[str]):
+    """Shape and graph checks shared with historical pending drafts, not release approval."""
     if card.get("triggerEvent") not in ALLOWED_TRIGGERS:
         raise ValueError(f"{card['cardId']}: 非法触发原因 {card.get('triggerEvent')}")
     bad_ids = [eid for eid in card.get("boundEntityIds", []) if eid not in valid_kg_ids]
@@ -1340,7 +1365,7 @@ def main() -> int:
     parser.add_argument("--effort", choices=["max"], default="max")
     parser.add_argument("--loop-rounds", type=int, default=0, help="multi-round self-refinement count (3-5)")
     parser.add_argument("--workers", type=int, default=7)
-    parser.add_argument("--auto-publish", action="store_true", help="Directly merge verified DeepSeek max-thinking cards into data/trends/domain-trends.json")
+    parser.add_argument("--auto-publish", action="store_true", help="Legacy flag; cannot bypass editorial review")
     args = parser.parse_args()
 
     src = load_sources()
@@ -1372,11 +1397,13 @@ def main() -> int:
 
     today = dt.date.today().isoformat()
     if args.mode == "draft-deepseek":
+        if args.auto_publish:
+            print("Research drafts require editorial review. --auto-publish does not approve a report.")
         api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         model, rounds, effort = get_scenario_settings("trends", args.model, args.loop_rounds)
         if not api_key:
-            print("DEEPSEEK_API_KEY not set in environment; validating pre-computed 6D anchor draft without remote LLM call.")
-            drafted = selected_cards
+            print("[TRENDS-HOLD] No model configured; retain current edition and queue. Templates are not drafts.")
+            return 0
         else:
             print(f"Running {rounds}-round DeepSeek Max-Thinking executive-briefing loop using model={model} (effort=max) on {len(selected_cards)} cards...")
             drafted_map: dict[str, dict] = {}
@@ -1390,7 +1417,7 @@ def main() -> int:
                 r_tok = meta.get("reasoningTokens") or 0
                 used_m = meta.get("model") or model
                 r_exec = meta.get("roundsExecuted") or rounds
-                status_word = "统计锚点核验定稿" if args.auto_publish else "待人工复核草稿"
+                status_word = "待人工复核草稿"
                 cand["reviewBadge"] = (
                     f"DeepSeek 专报级多轮思考合成（{used_m} · effort=max · {r_exec}轮自审迭代"
                     + (f" · 思考 {r_tok:,} tokens" if r_tok else "")
@@ -1421,8 +1448,7 @@ def main() -> int:
                         fallback_c = existing_ds_by_id.get(cid)
                         if fallback_c is not None:
                             fb_copy = dict(fallback_c)
-                            fb_copy["computedAnchors"] = base_c["computedAnchors"]
-                            fb_copy["triggerEvent"] = args.trigger
+                            fb_copy["retainedPrevious"] = True
                             drafted_map[cid] = fb_copy
                             print(f"  [WARN] {cid} transient error ({exc}); retained previous verified monograph.")
                         else:
@@ -1433,27 +1459,42 @@ def main() -> int:
             drafted = [drafted_map[c["cardId"]] for c in selected_cards if c["cardId"] in drafted_map]
 
         for c in drafted:
-            c["triggerEvent"] = args.trigger
+            if not c.get("retainedPrevious"):
+                c["triggerEvent"] = args.trigger
             validate_single_card(c, valid_kg_ids)
 
         REVIEW_DIR.mkdir(parents=True, exist_ok=True)
-        out_draft = REVIEW_DIR / f"draft-{today}-{args.trigger}-{args.target}-{args.domain}.json"
-        out_draft.write_text(json.dumps({
+        if not drafted:
+            raise ValueError('No matching trend cards')
+        payload = {
             "schemaVersion": 2,
             "generatedAt": today,
-            "status": "auto_published" if (args.auto_publish and api_key) else "pending_human_review",
+            "status": "pending_human_review",
+            "trendEvidenceVersion": 1,
             "triggerEvent": args.trigger,
             "triggerLabel": ALLOWED_TRIGGERS[args.trigger],
             "scope": {"target": args.target, "domain": args.domain, "model": model, "loopRounds": rounds, "reasoningEffort": "max"},
             "cardCount": len(drafted),
             "cards": drafted,
-        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {len(drafted)} anchor-verified 6D DeepSeek briefing cards to {out_draft.relative_to(ROOT)}")
-
-        if not (args.auto_publish and api_key):
+        }
+        # A date and scope are not a version. The same candidate can be rerun after a reviewer has acted.
+        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+        digest = hashlib.sha256(raw.encode()).hexdigest()[:24]
+        out_draft = REVIEW_DIR / f"draft-{today}-{args.trigger}-{digest}.json"
+        try:
+            with out_draft.open('x',encoding='utf8') as out:
+                out.write(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+        except FileExistsError:
+            old = json.loads(out_draft.read_bytes())
+            if any(old.get(k)!=v for k,v in payload.items() if k!='status'):
+                raise ValueError('Trend review has been edited. Keep the original; review separately.')
+            print(f"Retained previous review: {out_draft.name}")
             return 0
-        for dc in drafted:
-            existing_ds_by_id[dc["cardId"]] = dc
+        print(f"Wrote {len(drafted)} pending trend drafts to {out_draft.relative_to(ROOT)}; editorial review required.")
+
+        # Model self-checks do not constitute an editorial signature.
+        # Keep the public edition (including its original reference date) intact.
+        return 0
 
     merged_cards = []
     quarantined_fallbacks = []
@@ -1461,7 +1502,7 @@ def main() -> int:
         cid = base_c["cardId"]
         if cid in existing_ds_by_id:
             ds_c = existing_ds_by_id[cid]
-            ds_c["computedAnchors"] = base_c["computedAnchors"]
+            # Never put newly computed evidence under an older research judgment.
             validate_single_card(ds_c, valid_kg_ids)
             merged_cards.append(ds_c)
         else:
@@ -1489,14 +1530,10 @@ def main() -> int:
     TRENDS_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
         "schemaVersion": 2,
-        "updatedAt": today,
-        "edition": "2026Q4",
-        "synthesisPolicy": {
-            "batch": f"完整 7×7 全矩阵六维决策专论（49 篇，篇均 {avg_chars:,} 字；含 {ds_cnt} 篇 DeepSeek Max 满血思考合成 + 6 套高清白底交互图表）",
-            "refreshCadence": "底层交互图表随公开源原频率自动抓取同步；文字专论采取每周日凌晨谷段统一刷新机制（Python 统计锚点预计算 + 分领域专报级提示词 + DeepSeek 最高思考强度 effort=max 四轮自审迭代 + 站内实体 ID 与数值硬性校验自动上线）。",
-            "boundaryNotice": "本专栏每篇均为跨来源六维结构化决策专论（如实展示实际采用模型、最高思考强度 effort=max、自我审校轮数与思考 tokens）；下方折叠区单独关联展示 #views 栏收录的 [机构/报刊原始观点引语]，二者严格区分。",
-            "allowedManualTriggers": ALLOWED_TRIGGERS,
-        },
+        # Recompiling charts is neither a new research date nor an approval.
+        "updatedAt": old_payload["updatedAt"],
+        "edition": old_payload["edition"],
+        "synthesisPolicy": old_payload["synthesisPolicy"],
         "sectionSchema": [
             {"key": "currentStatus", "title": "一、总体发展现状与结构特征"},
             {"key": "historicalTrend", "title": "二、近年演进脉络与驱动因素"},

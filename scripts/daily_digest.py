@@ -37,6 +37,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import digest_drafts as drafts
 from deepseek_engine import (  # noqa: E402
     EXECUTIVE_BRIEFING_CHARTER,
     PIPELINE_SCENARIO_FRAMEWORKS,
@@ -252,7 +253,7 @@ def collect_direct_portals(now: datetime, since: datetime) -> tuple[list[dict], 
             if full_url in seen_hrefs or not is_clean_primary_source(full_url, portal["publisher"]):
                 continue
             pub_day = infer_date_from_url(full_url)
-            if not pub_day or pub_day < since_day or pub_day > today_day + timedelta(days=1):
+            if not pub_day or pub_day < since_day or pub_day > today_day:
                 continue
             seen_hrefs.add(full_url)
             hh_mm = f"{min(now.hour, 23):02d}:{now.minute:02d}" if pub_day == today_day else "18:00"
@@ -318,7 +319,7 @@ def enrich(candidate):
             txt, exact_ts = article_text(candidate["url"])
             if txt:
                 candidate["text"] = txt
-            if exact_ts and exact_ts[:10] == candidate["date"][:10]:
+            if exact_ts:
                 candidate["date"] = exact_ts
     except Exception as error:  # noqa: BLE001
         candidate["enrichError"] = str(error)[:120]
@@ -649,30 +650,6 @@ def build_items(result, candidates, hotspots):
     return items
 
 
-def _is_day_fully_drafted(target_path: Path) -> bool:
-    if not target_path.exists():
-        return False
-    try:
-        doc = json.loads(target_path.read_text(encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        return False
-    if doc.get("status") == "pending":
-        return False
-    valid_items = [it for it in doc.get("items", []) if not it.get("drop")]
-    return bool(doc.get("overviewBrief")) or len(valid_items) >= 4
-
-
-def _published_digest_dates() -> set[str]:
-    digest_path = DATA / "digest.json"
-    if not digest_path.exists():
-        return set()
-    try:
-        days = json.loads(digest_path.read_text(encoding="utf-8")).get("days", [])
-        return {d["date"] for d in days if len(d.get("items", [])) >= 2}
-    except Exception:  # noqa: BLE001
-        return set()
-
-
 def select_candidates_for_day(collected: list[dict], target_day: str, is_today: bool, limit: int = 45) -> list[dict]:
     seen = seen_titles(target_day)
     target_dt = date.fromisoformat(target_day)
@@ -680,7 +657,7 @@ def select_candidates_for_day(collected: list[dict], target_day: str, is_today: 
     pool = []
     for c in collected:
         c_day = c["date"][:10]
-        if not is_today and c_day > target_day:
+        if c_day > target_day:
             continue
         if c_day < min_day:
             continue
@@ -690,7 +667,8 @@ def select_candidates_for_day(collected: list[dict], target_day: str, is_today: 
     # Guarantee priority slots for direct first-party URLs before Google News RSS items
     direct = [c for c in pool if c.get("isDirect")]
     rss = [c for c in pool if not c.get("isDirect")]
-    return direct[:28] + rss[: max(0, limit - len(direct[:28]))]
+    primary = direct[:min(28, limit)]
+    return primary + rss[:limit - len(primary)]
 
 
 def draft_single_day(
@@ -702,19 +680,24 @@ def draft_single_day(
     key: str,
 ) -> None:
     target = REVIEW / f"{target_day}.json"
-    existing_partial_items = []
-    if target.exists():
-        existing_doc = json.loads(target.read_text(encoding="utf-8"))
-        if not args.force and _is_day_fully_drafted(target):
-            print(f"{target.name} has already been drafted & published; leaving it unchanged.")
-            return
-        existing_partial_items = existing_doc.get("items", [])
+    previous = drafts.open_draft(REVIEW, target_day, now, drafts.published_days(DATA))
+    if previous is None:
+        print(f"{target.name}: published, held or reviewed; no changes.")
+        return
+    existing_items = previous.get("items", [])
+    if not args.force and len(existing_items) >= 4 and previous.get("overviewBrief"):
+        print(f"{target.name}: complete draft already available.")
+        return
 
     is_today = target_day == now.strftime("%Y-%m-%d")
     candidates = select_candidates_for_day(collected, target_day, is_today=is_today, limit=45)
     resolve_all(candidates)
     with ThreadPoolExecutor(max_workers=8) as pool:
         candidates = list(pool.map(enrich, candidates))
+    from editorial_gate import current
+    cutoff = date.fromisoformat(target_day)
+    # Recheck the article's own timestamp after following links, before any model call.
+    candidates = [c for c in candidates if current(c, cutoff, now)]
     for n, c in enumerate(candidates, 1):
         c["id"] = f"c{n}"
         c["directPrimary"] = is_clean_primary_source(c.get("url", ""), c.get("publisher", ""))
@@ -759,18 +742,18 @@ def draft_single_day(
     if key and not args.fallback_only:
         try:
             result, loop_meta = draft_digest_with_loop(key, model, base, payload, rounds=rounds)
-        except (OffPeakWindowGuardError, RuntimeError, Exception) as error:  # noqa: BLE001
+        except (OffPeakWindowGuardError, RuntimeError, OSError, ValueError) as error:
             print(f"[{target_day}] DeepSeek loop failed ({error}); activating deterministic primary-portal fallback.")
     if not result:
         result, loop_meta = build_deterministic_fallback(candidates, hotspots)
+        rounds, effort = 0, None
 
     items = build_items(result, candidates, hotspots)
-    if existing_partial_items:
-        new_keys = {normal(it["title"]) for it in items}
-        for prev_it in existing_partial_items:
-            if normal(prev_it.get("title", "")) not in new_keys:
-                items.append(prev_it)
-
+    # Existing material wins over repeated titles and source URLs on a retry.
+    titles = {normal(it["title"]) for it in existing_items}
+    urls = {src.get("url") for it in existing_items for src in it.get("sources", [])}
+    items = [it for it in items if normal(it["title"]) not in titles
+             and not any(src.get("url") in urls for src in it["sources"])]
     if not items:
         print(f"[{target_day}] No publishable items built; skipping write.")
         return
@@ -782,6 +765,7 @@ def draft_single_day(
         else "权威直连一手信源确定性自动摘编（原文首段核验兜底）"
     )
     draft = {
+        **previous,
         "schemaVersion": 1,
         "date": target_day,
         "status": "pending",
@@ -798,13 +782,20 @@ def draft_single_day(
             "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布",
         ],
         "overviewBrief": str(result.get("overviewBrief") or "").strip()[:260],
-        "items": items,
+        "items": existing_items + items,
         "skipped": result.get("skipped", ""),
         "dataNotes": notes,
         "feedWarnings": errors,
         "candidates": candidates,
     }
-    target.write_text(json.dumps(draft, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for key_name in ("dataNotes", "feedWarnings", "candidates"):
+        prior = previous.get(key_name, [])
+        draft[key_name] = prior + [v for v in draft[key_name] if v not in prior]
+    if previous.get("overviewBrief"):
+        draft["overviewBrief"] = previous["overviewBrief"]
+    if target_day in drafts.published_days(DATA):
+        return
+    drafts.save_draft(target, previous, draft)
     print(
         f"[{target_day}] Draft with {len(items)} items ({loop_meta['model']}, "
         f"score {loop_meta.get('initialScore45')}->{loop_meta.get('finalScore45')}) written to {target.relative_to(ROOT)}."
@@ -816,7 +807,7 @@ def main():
     parser.add_argument("--hours", type=int, default=42, help="look-back window for news items")
     parser.add_argument("--date", default="", help="draft a specific YYYY-MM-DD date")
     parser.add_argument("--catchup-days", type=int, default=1, help="automatically backfill up to N missed previous days")
-    parser.add_argument("--force", action="store_true", help="re-draft even if target date already exists")
+    parser.add_argument("--force", action="store_true", help="supplement an unreviewed pending draft only")
     parser.add_argument("--model", default="", help="override DeepSeek model name")
     parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")
     parser.add_argument("--dry-run", action="store_true", help="collect candidates without calling the model")
@@ -831,17 +822,23 @@ def main():
         args.fallback_only = True
 
     if args.date:
-        target_days = [args.date]
+        try:
+            requested = date.fromisoformat(args.date)
+        except ValueError:
+            parser.error("--date must be YYYY-MM-DD")
+        if requested.isoformat() != args.date or requested > now.date():
+            parser.error("--date must be YYYY-MM-DD and cannot be in the future")
+        days = [requested]
     else:
-        pub_dates = _published_digest_dates()
-        target_days = []
-        for offset in range(max(0, args.catchup_days), 0, -1):
-            past_day = (now - timedelta(days=offset)).strftime("%Y-%m-%d")
-            if past_day not in pub_dates and not _is_day_fully_drafted(REVIEW / f"{past_day}.json"):
-                target_days.append(past_day)
-        target_days.append(today)
-
-    lookback_hours = max(args.hours, (len(target_days) + 1) * 26)
+        days = [now.date() - timedelta(days=offset)
+                for offset in range(max(0, args.catchup_days), -1, -1)]
+    published = drafts.published_days(DATA)
+    target_days = [d.isoformat() for d in days
+                   if drafts.open_draft(REVIEW, d.isoformat(), now, published) is not None]
+    if not target_days:
+        return
+    age = (now.date() - date.fromisoformat(target_days[0])).days
+    lookback_hours = max(args.hours, (age + 2) * 24)
     collected, errors = collect(now, lookback_hours)
 
     for d_str in target_days:

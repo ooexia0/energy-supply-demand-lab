@@ -8,10 +8,9 @@
 3. `SPECIAL-H2-ELEC-2028-2040`:
    《绿氢及工业终端电能替代（2028—2040年）中长期用电研判与跨国比较研究专报》
 
-All three monographs are deterministically synchronized 1-to-1 with live repo datasets
-(`aidc-4region-2028-2040.json`, `dual-scale-forecast-benchmarks.json`, `power-economy-monitor.json`,
-and `world-energy.json`) and authored strictly under `docs/writing-style.md` &
-`scripts/deepseek_engine.py` (`EXECUTIVE_BRIEFING_CHARTER`).
+Refresh only these three IDs. Keep the separately edited planning report and any
+other reports in the archive. Source inputs and scenario assumptions are not
+independent verification of the published numbers.
 """
 from __future__ import annotations
 
@@ -19,13 +18,7 @@ import argparse
 import json
 import os
 from pathlib import Path
-
-from deepseek_engine import (
-    EXECUTIVE_BRIEFING_CHARTER,
-    get_deepseek_pricing_window,
-    get_scenario_settings,
-    run_iterative_briefing_loop,
-)
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 AIDC_JSON = ROOT / "data" / "forecast" / "aidc-4region-2028-2040.json"
@@ -34,6 +27,17 @@ ECON_JSON = ROOT / "data" / "econ" / "power-economy-monitor.json"
 WORLD_ENERGY_JSON = ROOT / "assets" / "public-data" / "world-energy.json"
 OUT_PATH = ROOT / "data" / "briefs" / "special-research-reports.json"
 MILESTONES = (2025, 2028, 2030, 2035, 2040)
+OWNED_IDS = ("SPECIAL-AIDC-2028-2040", "SPECIAL-EV-V2G-2028-2040", "SPECIAL-H2-ELEC-2028-2040")
+PLANNING_ID = "SPECIAL-15FYP-2026-2030"
+
+
+def _unverified_audit(note: str, *sources: Path) -> dict:
+    return {
+        "scope": "unverified",
+        "auditRule": "本报告数值未独立核验。" + note,
+        "checks": [],
+        "sourceFiles": [path.relative_to(ROOT).as_posix() for path in sources],
+    }
 
 
 def _interp(anchors: dict[str, float], yr: int) -> float:
@@ -123,6 +127,12 @@ def _maybe_polish_monograph(report: dict, required_anchors: list[str]) -> dict:
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key or os.environ.get("DEEPSEEK_BRIEF_POLISH", "0") != "1":
         return report
+    from deepseek_engine import (
+        EXECUTIVE_BRIEFING_CHARTER,
+        get_deepseek_pricing_window,
+        get_scenario_settings,
+        run_iterative_briefing_loop,
+    )
     win = get_deepseek_pricing_window()
     if not win["isOffPeak"] and os.environ.get("ALLOW_PEAK_DEEPSEEK", "0") != "1":
         return report
@@ -387,7 +397,7 @@ def build_aidc_monograph() -> dict:
             "paragraphs": [
                 (
                     "中美两国虽同处算力扩张第一梯队，但在电网网架支撑能力、空间布局导向与电源配套路径上呈现出鲜明的制度与资源禀赋差异。"
-                    f"我国算力用电基数由2025年的 1,700 亿千瓦时（170.0 TWh）起步，预计2028年达 3,650 亿千瓦时（365.0 TWh）、2030年达 5,100 亿千瓦时（510.0 TWh，与全站“十五五”中长期负荷预测基准完全一致）、2035年达 7,800 亿千瓦时（780.0 TWh）、2040年达 9,850 亿千瓦时（985.0 TWh），占2025—2035年全国全社会新增用电量的 {cn_m[2035]['contribToNatGrowthPct']:.1f}%。"
+                    f"我国算力用电基数由2025年的 1,700 亿千瓦时（170.0 TWh）起步，预计2028年达 3,650 亿千瓦时（365.0 TWh）、2030年达 5,100 亿千瓦时（510.0 TWh，规划基准情景）、2035年达 7,800 亿千瓦时（780.0 TWh）、2040年达 9,850 亿千瓦时（985.0 TWh），占2025—2035年全国全社会新增用电量的 {cn_m[2035]['contribToNatGrowthPct']:.1f}%。"
                     "依托全国统一规划协调优势与特高压跨区输电网络，我国大负荷并网兑现能力显著优于欧美，核心布局呈现“西部大型风光电基地承接模型训练与后台加工、东部负荷中心聚焦低时延行业推理”的协同格局，“东数西算”国家枢纽节点新建机房电能利用效率正向 1.20—1.25 以内快速收敛。"
                     f"相比之下，美国2025年算力用电已达 {us_m[2025]['totalTWh']:.1f} TWh（占全美总用电 {us_m[2025]['shareOfNatPct']:.2f}%），预计2030年升至 {us_m[2030]['totalTWh']:.1f} TWh、2040年达 {us_m[2040]['totalTWh']:.1f} TWh（占全美新增用电量的比重在2035年前后高达 {us_m[2035]['contribToNatGrowthPct']:.1f}%）。"
                     "受制于北弗吉尼亚（PJM 电网）、得克萨斯（ERCOT 电网）等热点走廊长达四至七年的高压并网排队积压与变压器供应链紧缺，北美科技企业正被迫大规模转向现场自建燃气轮机、存量核电站共址购电协议及微网自供，预计2035年美国表后自供算力负荷占比将升至三成以上。"
@@ -463,7 +473,7 @@ def build_aidc_monograph() -> dict:
         "targetHorizons": [2028, 2030, 2035, 2040],
         "linkedWorkbenchRoute": "#tools/aidc-forecast",
         "linkedWorkbenchLabel": "打开中美日欧算力预测工作台 ↗",
-        "toolbarStatusText": "跨国算力预测同源核验已通过：与【中美日欧算力用电预测工作台】2028 · 2030 · 2035 · 2040 四个水平年及 19 套权威机构预测值 100% 同源一致",
+        "toolbarStatusText": "算力用电预测和机构对照数据未独立核验。",
         "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
         "scopeBoundary": "严守规划前端宏观与区域算力电力供需研判职责边界，聚焦电量、最高负荷、能效演进与并网兑现宏观约束比对，不涉及具体变电站选址与输配电网架潮流校核。",
         "headlineMetrics": [
@@ -477,12 +487,9 @@ def build_aidc_monograph() -> dict:
         "keyTakeaways": key_takeaways,
         "sections": sections,
         "sources": primary_sources,
-        "numericAudit": {
-            "verifiedAnchors": 40,
-            "matchedAnchors": 40,
-            "matchRatePct": 100.0,
-            "auditRule": "全部四国 2025/2028/2030/2035/2040 电量、最高负荷、公网统调负荷及 19 套权威机构对标值均与 data/forecast/aidc-4region-2028-2040.json 确定性同源生成，零手写偏差。",
-        },
+        "numericAudit": _unverified_audit(
+            "算力用电情景采用四地区预测底表，机构对照数据及统计范围需回查所列原始报告。", AIDC_JSON,
+        ),
     }
     return _maybe_polish_monograph(report, ["510.0", "780.0", "985.0", "455.0", "880.0"])
 
@@ -691,7 +698,7 @@ def build_ev_v2g_monograph() -> dict:
                     "立足保有量存活曲线、乘用车与商用重卡单车年均行驶里程及百公里电耗演进模型，规划基准情景预测中、美、日、欧四方充换电总耗电量将呈现持续跃升态势。"
                     f"四方合计充换电电量预计由2025年基期的 {sum4[2025]:.1f} TWh 增长至2028年 {sum4[2028]:.1f} TWh、2030年 {sum4[2030]:.1f} TWh、2035年 {sum4[2035]:.1f} TWh 和2040年 {sum4[2040]:.1f} TWh。"
                     f"其中，我国全口径充换电耗电量（含公共快充、干线重卡换电站与居民社区私人充电桩）预计由2025年的 {int(ev_2025_yi):,} 亿千瓦时（{cn_twh[2025]:.1f} TWh）提升至2028年 3,050 亿千瓦时、"
-                    f"2030年 {int(ev_30_base):,} 亿千瓦时（{cn_twh[2030]:.1f} TWh，与全站双尺度预测工作台“十五五”官方基准完全一致）、2035年 {int(ev_35_base):,} 亿千瓦时（{cn_twh[2035]:.1f} TWh）和2040年 9,200 亿千瓦时（{cn_twh[2040]:.1f} TWh）；"
+                    f"2030年 {int(ev_30_base):,} 亿千瓦时（{cn_twh[2030]:.1f} TWh，规划基准情景）、2035年 {int(ev_35_base):,} 亿千瓦时（{cn_twh[2035]:.1f} TWh）和2040年 9,200 亿千瓦时（{cn_twh[2040]:.1f} TWh）；"
                     "欧洲充换电耗电预计在2035年达 275.0 TWh、2040年达 430.0 TWh，对欧洲总用电增长的边际拉动效应甚至超过算力中心（详见表 1）。"
                 ),
             ],
@@ -808,7 +815,7 @@ def build_ev_v2g_monograph() -> dict:
         "targetHorizons": [2028, 2030, 2035, 2040],
         "linkedWorkbenchRoute": "#tools/midlong-forecast",
         "linkedWorkbenchLabel": "打开中长期双口径负荷预测工作台 ↗",
-        "toolbarStatusText": "交通电动化同源核验已通过：与【中长期多情景需求预测工作台】2025基期（1,680亿度）及 2030/2035 充换电轨迹、能源局 2026 月报实绩 100% 同源一致",
+        "toolbarStatusText": "充换电统计数据及车网互动情景测算未独立核验。",
         "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
         "scopeBoundary": "严守规划前端全社会与统调负荷特性、双部门基期去重及需求侧车网互动移峰潜力评估边界，不涉及配电变压器台区选址与配网潮流校核。",
         "headlineMetrics": [
@@ -822,12 +829,10 @@ def build_ev_v2g_monograph() -> dict:
         "keyTakeaways": key_takeaways,
         "sections": sections,
         "sources": sources,
-        "numericAudit": {
-            "verifiedAnchors": 28,
-            "matchedAnchors": 28,
-            "matchRatePct": 100.0,
-            "auditRule": "全部国内充换电基数、2030/2035三情景预测值、2026月度实绩及中欧美日渗透率均与 dual-scale-forecast-benchmarks.json、power-economy-monitor.json 及 world-energy.json 100% 确定性同源对账。",
-        },
+        "numericAudit": _unverified_audit(
+            "国内充换电基数和情景预测采用中长期预测底表，月度用电量与各国新车电动化率需分别核对统计范围和时段。",
+            DUAL_SCALE_JSON, ECON_JSON, WORLD_ENERGY_JSON,
+        ),
     }
     return _maybe_polish_monograph(report, ["1,680", "4,100", "6,900", "5,000", "1,500"])
 
@@ -1121,7 +1126,7 @@ def build_h2_electrification_monograph() -> dict:
         "targetHorizons": [2028, 2030, 2035, 2040],
         "linkedWorkbenchRoute": "#tools/midlong-forecast",
         "linkedWorkbenchLabel": "打开中长期预测与绿氢开关工作台 ↗",
-        "toolbarStatusText": "终端电气化与绿氢同源核验已通过：与【全球35国终端电气化底表】中电联 29.5% 实绩及【中长期工作台】2030/2035 电能替代与绿氢情景参数 100% 同源一致",
+        "toolbarStatusText": "终端电气化率及电能替代、绿氢情景测算未独立核验。",
         "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
         "scopeBoundary": "严守规划前端部门终端电气化对标、专项电能替代去重核算及绿氢柔性负荷供需平衡边界，不涉及化工园区变电接入潮流与输氢管道压力设计。",
         "headlineMetrics": [
@@ -1135,14 +1140,70 @@ def build_h2_electrification_monograph() -> dict:
         "keyTakeaways": key_takeaways,
         "sections": sections,
         "sources": sources,
-        "numericAudit": {
-            "verifiedAnchors": 30,
-            "matchedAnchors": 30,
-            "matchRatePct": 100.0,
-            "auditRule": "全部中国及欧美日分部门终端电气化率、2030/2035专项电能替代纯增量与绿氢三情景参数均与 world-energy.json 及 dual-scale-forecast-benchmarks.json 100% 确定性同源对账。",
-        },
+        "numericAudit": _unverified_audit(
+            "分部门电气化率采用全球能源底表，电能替代和绿氢用电为情景测算，需分别核对基期统计与预测假设。",
+            WORLD_ENERGY_JSON, DUAL_SCALE_JSON,
+        ),
     }
     return _maybe_polish_monograph(report, ["29.5%", "35.0%", "5,550", "10,900", "2,465"])
+
+
+def _read_archive() -> tuple[bytes, dict, dict[str, dict]]:
+    # Weekly refresh is not the editor of the planning report. Do not bootstrap
+    # a three-report archive or silently discard a missing/invalid foreign entry.
+    missing = f"缺少 {PLANNING_ID}，请先恢复含第4号专报的完整归档，或由主笔核定并补入该稿。原文件未改写。"
+    if not OUT_PATH.is_file():
+        raise ValueError(missing)
+    original = OUT_PATH.read_bytes()
+    payload = json.loads(original)
+    if not isinstance(payload, dict) or not isinstance(payload.get("briefs"), list):
+        raise ValueError("专项归档缺少有效的 briefs 清单")
+    seen = set()
+    retained = {}
+    for brief in payload["briefs"]:
+        bid = brief.get("briefId") if isinstance(brief, dict) else None
+        if not isinstance(bid, str) or not bid or bid != bid.strip() or bid in seen:
+            raise ValueError(f"专项归档存在空白或重复编号：{bid!r}")
+        seen.add(bid)
+        if bid in OWNED_IDS:
+            continue
+        sections = brief.get("sections")
+        title = brief.get("periodTitle")
+        if not isinstance(title, str) or not title.strip() or not isinstance(sections, list) or not sections:
+            raise ValueError(f"{bid} 缺少标题或正文，已停止重建")
+        if bid == PLANNING_ID:
+            sources = brief.get("sources")
+            if not isinstance(sources, list) or not sources or any(not isinstance(s, dict) or not s.get("url") for s in sources):
+                raise ValueError(f"{bid} 规划专报来源不完整，已停止重建")
+            if len(sections) != 5:
+                raise ValueError(f"{bid} 规划专报章节不完整，已停止重建")
+            for i, section in enumerate(sections, 1):
+                paragraphs = section.get("paragraphs") if isinstance(section, dict) else None
+                if (not isinstance(paragraphs, list) or len(paragraphs) < 2
+                        or any(not isinstance(p, str) or not p.strip() for p in paragraphs)
+                        or section.get("sectionId") != f"SEC-15FYP-{i}"):
+                    raise ValueError(f"{bid} 第{i}节编号或正文不完整，已停止重建")
+        retained[bid] = brief
+    if PLANNING_ID not in retained:
+        raise ValueError(missing)
+    return original, payload, retained
+
+
+def _write_archive(original: bytes, payload: dict) -> None:
+    newline = "\r\n" if b"\r\n" in original else "\n"
+    text = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    encoded = text.replace("\n", newline).encode("utf-8")
+    if original == encoded:
+        return
+    with NamedTemporaryFile(dir=OUT_PATH.parent, delete=False) as tmp:
+        candidate = Path(tmp.name)
+    try:
+        candidate.write_bytes(encoded)
+        if OUT_PATH.read_bytes() != original:
+            raise ValueError("专项归档在重建期间已发生变化，未覆盖，请重新执行")
+        candidate.replace(OUT_PATH)
+    finally:
+        candidate.unlink(missing_ok=True)
 
 
 def main() -> None:
@@ -1152,28 +1213,33 @@ def main() -> None:
     if args.deepseek_polish:
         os.environ["DEEPSEEK_BRIEF_POLISH"] = "1"
 
-    briefs = [
+    original, payload, retained = _read_archive()
+    generated = [
         build_aidc_monograph(),
         build_ev_v2g_monograph(),
         build_h2_electrification_monograph(),
     ]
-    payload = {
-        "schemaVersion": 1,
-        "seriesTitle": "《专项深度研究专报》白底 A4 归档库（四大新动能跨国对标全覆盖）",
-        "updatedAt": "2026-12-10",
-        "latestBriefId": briefs[0]["briefId"],
-        "totalMonographs": len(briefs),
-        "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
-        "printExportSpec": "支持浏览器原生一键打印 / 导出白底 A4 PDF（与《中美日欧算力用电预测工作台》#tools/aidc-forecast 及《中长期双口径负荷预测工作台》#tools/midlong-forecast 实时同源联动）",
-        "briefs": briefs,
-    }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if tuple(b.get("briefId") for b in generated) != OWNED_IDS:
+        raise ValueError("专项生成结果与负责的第1—3号专报清单不符")
+    briefs = [*generated, retained.pop(PLANNING_ID), *retained.values()]
+    if payload.get("latestBriefId") not in {b["briefId"] for b in briefs}:
+        raise ValueError("latestBriefId 未指向归档中的专报，未覆盖原文件")
+    payload["briefs"] = briefs
+    payload["totalMonographs"] = len(briefs)
+    if args.deepseek_polish or os.getenv('DEEPSEEK_BRIEF_POLISH') == '1' or any('deepseekPolishMeta' in b for b in generated):
+        from brief_review import hold_candidate
+        path = hold_candidate(ROOT, 'special', generated)
+        print(f'[SPECIAL-REPORT-HOLD] {path.name}: editorial review required; public archive unchanged.')
+        return
+    _write_archive(original, payload)
     print(
-        f"[SPECIAL-REPORT-OK] wrote {OUT_PATH.relative_to(ROOT)} | "
+        f"[SPECIAL-REPORT-OK] {OUT_PATH.relative_to(ROOT)} | "
         f"monographs={len(briefs)} ({', '.join(b['briefId'] for b in briefs)})"
     )
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ValueError as exc:
+        raise SystemExit(f"[SPECIAL-REPORT-FAIL] {exc}") from exc

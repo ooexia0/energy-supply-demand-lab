@@ -6,17 +6,19 @@ Verifies:
 2. Complete on-demand chunks (`data/chunks/policies.{json,js}` and `data/chunks/views.{json,js}`)
    exist and match source JSON counts & schema 1-for-1.
 3. Exact statistical parity between lightweight首屏 stubs (`_isStub: true`) and full chunks.
-4. Real Node.js browser-VM execution across ALL 52 primary & secondary routes:
+4. Node.js VM exercising platform routes, including all entries in branch1-pages.csv:
    - `#overview` renders 100% synchronously with ZERO chunk requests on first screen.
    - `#policy`, `#views` (+ all sub-tabs), `#data`, and `#trends` dynamically hydrate full chunks
      via `window.LabEnsureChunk` with zero uncaught errors and identical masthead facts before/after hydration.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -28,7 +30,9 @@ def fail(msg: str) -> None:
     sys.exit(1)
 
 
-def main() -> None:
+def main(route_csv: Path | None = None) -> None:
+    # Read only the committed raw archives, even if an older _site is still present.
+    from package_series import package_series
     snap_path = DATA / "snapshot.js"
     if not snap_path.is_file():
         fail("data/snapshot.js does not exist")
@@ -65,6 +69,11 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = process.cwd();
+const TRIAL_SERIES = process.argv[2];
+const trial = require(path.join(ROOT, 'scripts', 'check_trial_routes.cjs'));
+const features = trial.index(fs.readFileSync(path.join(ROOT, 'docs', 'branch1-pages.csv'), 'utf8'));
+const states = new Map();
+let directory = '';
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const scriptMatches = [...html.matchAll(/<script\s+defer\s+src="\.\/([^"?]+)"/g)].map(m => m[1]);
 if (scriptMatches.length > 7 || scriptMatches.length < 5) {
@@ -210,8 +219,12 @@ class MiniElement {
       const found = findId(this);
       if (found) return found;
     }
-    // Always return a connected MiniElement proxy so downstream module renders succeed cleanly
+    // Detached/replaced panels use element identity to reject stale async completions.
+    // Reuse the same data-* target until a new innerHTML assignment clears the children.
+    const prior = this.children.find(child => child._selector === sel && child.isConnected);
+    if (prior) return prior;
     const proxy = new MiniElement('div');
+    if (sel.startsWith('[data-')) proxy._selector = sel;
     proxy.parentElement = this;
     this.children.push(proxy);
     return proxy;
@@ -260,7 +273,7 @@ headEl.appendChild = function(el) {
 const bodyEl = new MiniElement('body');
 bodyEl.append(mainEl, tourbarEl, subbarEl, tourStartEl, skipEl);
 
-const navLinks = ['overview', 'hotspot', 'data', 'policy', 'views', 'knowledge', 'study', 'tools'].map(g => {
+const navLinks = [...html.matchAll(/data-nav="([^"]+)"/g)].map(([,g]) => {
   const a = new MiniElement('a');
   a.dataset.nav = g;
   return a;
@@ -278,10 +291,9 @@ async function localFetch(rawUrl) {
       throw new Error('FORBIDDEN first-screen chunk fetch on #overview: ' + cleanUrl);
     }
   }
-  let diskPath = path.join(ROOT, cleanUrl);
-  if (!fs.existsSync(diskPath) && cleanUrl.startsWith('assets/lab-series/')) {
-    diskPath = path.join(ROOT, '_site', cleanUrl);
-  }
+  const diskPath = cleanUrl.startsWith('assets/lab-series/')
+    ? path.join(TRIAL_SERIES, cleanUrl.slice('assets/lab-series/'.length))
+    : path.join(ROOT, cleanUrl);
   if (!fs.existsSync(diskPath)) {
     return {ok: false, status: 404, text: async () => '', json: async () => ({})};
   }
@@ -384,16 +396,22 @@ sandbox.window.addEventListener = (ev, fn) => {
 
 const ctx = vm.createContext(sandbox);
 
-// Execute all 28+ scripts in exact index.html order
+// Execute first-screen scripts in index.html order.
 for (const rel of scriptMatches) {
   const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   vm.runInContext(code, ctx, {filename: rel});
 }
 
 async function flushAsync() {
-  for (let i = 0; i < 12; i++) {
+  // Each lazy script schedules its own task. Allow long dependency chains to settle.
+  let quiet = 0;
+  for (let i = 0; i < 128; i++) {
+    const before = lazyScriptsLoaded.length;
     await new Promise(r => setImmediate(r));
+    quiet = lazyScriptsLoaded.length === before ? quiet + 1 : 0;
+    if (i >= 11 && quiet >= 3) return;
   }
+  throw new Error('Route scripts did not settle: ' + locationObj.hash);
 }
 
 (async () => {
@@ -407,6 +425,24 @@ async function flushAsync() {
     throw new Error('Expected policies and views to remain lightweight stubs on #overview');
   }
   const homeHtml = mainEl.innerHTML;
+  const topics = sandbox.LabTopics;
+  const expectedBusinessRoutes = [
+    'load/scenarios','load/updates','load/tracking','load/monthly','load/national','load/sector','econ/south','tools/midlong-forecast/CSG','tools/load-balance','load/industry','load/projects','load/climate','load/cities',
+    'load/risk','load/compare','load/match','tools/flex-demand','tools/fuel','tools/security','tools/forecast',
+    'tools/model-ensemble','tools/weather-norm','econ','tools/pe-gap-elasticity','tools/econ','tools/pe-prosperity','tools/pe-did'
+  ];
+  if (new Set(topics.sections.flatMap(s => s.links.map(l => l[0]))).size !== topics.sections.flatMap(s => s.links).length) {
+    throw new Error('Duplicate homepage feature route');
+  }
+  const labRoutes=Array.from({length:41},(_,i)=>'load/lab/'+(i+30));
+  const entryRoutes=['load/lab/53','load/lab/57','load/lab/61','load/lab/67','load/lab/68','load/lab/69','load/lab/70','load/lab/30','load/lab/37','load/lab/39','load/lab/43','load/lab/44','load/lab/47','load/lab/48','load/lab/49'];
+  const riskTabs = ['load/risk/repair','load/risk/robust','load/risk/cost','load/risk/endurance','load/risk/relief','load/risk/exchange','load/risk/hydro','load/risk/calibration','load/tracking/execution'];
+  for (const key of [...expectedBusinessRoutes, ...riskTabs, ...entryRoutes, 'hotspot/hormuz-2026', 'directory', 'load/updates', 'load/scenarios', 'data/updates']) {
+    if (!homeHtml.includes('href="#' + key + '"')) throw new Error('Missing homepage feature: ' + key);
+  }
+  if (!homeHtml.includes('data-brief-print') || homeHtml.includes('branch1-offline.html')) {
+    throw new Error('Homepage must keep the briefing and use platform routes');
+  }
   const expectedPolTotal = sandbox.LabIntelData.policies.stats.total;
   const expectedVwTotal = sandbox.LabIntelData.views.stats.totalCount;
   if (!homeHtml.includes('全部 ' + expectedPolTotal + ' 份政策') || !homeHtml.includes('全部 ' + expectedVwTotal + ' 条原始观点')) {
@@ -420,36 +456,90 @@ async function flushAsync() {
     return JSON.stringify({title: p.title, lead: p.lead, facts: p.facts});
   });
 
-  // 3. Now allow on-demand chunk fetching and exercise ALL 52 primary & secondary routes!
+  // 3. Check feature routes as well as supplemental tabs and invalid-route handling.
   if (lazyScriptsLoaded.length !== 0) { throw new Error('#overview triggered lazy scripts: ' + lazyScriptsLoaded.join(',')); }
   chunkFetchAllowed = true;
   lazyLoadAllowed = true;
   const routes = [
-    '#overview', '#overview/south',
+    '#overview', '#overview/south', '#directory', '#load/updates', '#load/scenarios', '#load/tracking',
     '#hotspot', '#hotspot/aidc-power-2026', '#hotspot/hormuz-2026', '#hotspot/daily', '#hotspot/calendar',
-    '#data', '#data/sources-nav', '#data/econ-monitor', '#econ', '#data/energy-statistics',
+    '#data', '#data/updates', '#data/sources-nav', '#data/econ-monitor', '#econ', '#econ/south', '#data/energy-statistics',
     '#demand', '#demand/cn',
     '#world', '#world/elec',
     '#energy', '#energy/intl-brent',
     '#supply', '#supply/weather', '#supply/coal-lng',
     '#atlas', '#atlas/south', '#atlas/44', '#atlas/15',
-    '#load', '#load/dc', '#load/hvac',
+    '#load', '#load/projects', '#load/cities', '#load/climate', '#load/sector', '#load/national', '#load/monthly', '#load/industry', '#load/risk', '#load/compare', '#load/match', '#load/dc', '#load/hvac',
     '#series',
     '#policy', '#policy/15fyp', '#policy/vpp-357', '#policy/cn-plans', '#policy/intl-plans', '#policy/plan-compare',
     '#views', '#views/press', '#views/broker', '#views/reports', '#views/compare',
+    '#short-term/ST-CN-01', '#short-term/ST-CSG-02', '#short-term/ST-GD-03', '#briefs/WEEKLY-2026-W49', '#trends/JPN-energy',
+    '#trends/CHN-planning', '#trends/XXX-demand', '#trends/CHN-unknown', '#short-term/ST-GD-01', '#briefs/BRIEF-ECON-2001-01',
     '#short-term', '#short-term/ST-EC-08', '#short-term/ST-NW-09', '#short-term/ST-INTL-10', '#trends', '#trends/CHN-demand', '#trends/USA-planning', '#trends/JPN-forecast', '#trends/IND-industry', '#trends/ASEAN-business', '#trends/ASEAN-energy',
     '#knowledge', '#knowledge/terms', '#knowledge/terms-market_price', '#knowledge/mechanisms', '#knowledge/mechanisms-MECH-06', '#knowledge/tables', '#knowledge/tables-TABLE-02', '#knowledge/tables-TABLE-08', '#knowledge/cases', '#knowledge/case-2247497265-1', '#graph', '#literature', '#ontology', '#research', '#briefs', '#briefs/WEEKLY-2026-W50', '#briefs/BRIEF-ECON-2026-10', '#briefs/SPECIAL-AIDC-2028-2040', '#briefs/SPECIAL-EV-V2G-2028-2040', '#briefs/SPECIAL-H2-ELEC-2028-2040', '#briefs/SPECIAL-15FYP-2026-2030',
     '#tools', '#tools/pe-gap-elasticity', '#tools/pe-elasticity', '#tools/pe-shift-index', '#tools/pe-prosperity', '#tools/pe-anomaly', '#tools/pe-chain-did', '#tools/pe-dea', '#tools/pe-did', '#tools/pe-midas-reconcile', '#tools/pe-ramp', '#tools/pe-reconcile', '#tools/econ-coupling', '#tools/leap-forecast', '#tools/flex-demand', '#tools/green-power-carbon', '#tools/model-ensemble', '#tools/weather-norm', '#tools/lmdi-econ', '#tools/midlong-forecast', '#tools/aidc-forecast', '#tools/load-balance', '#tools/params',
     '#tools/fuel', '#tools/econ', '#tools/forecast', '#tools/security'
   ];
 
+  const linkedRoutes = [...labRoutes.map(k=>'#'+k), ...riskTabs.map(k=>'#'+k),'#tools/midlong-forecast/CSG','#tools/forecast/gd','#tools/fuel/peak',
+    '#tools/flex-demand/compare','#tools/green-power-carbon/compare','#tools/pe-prosperity/compare',
+    '#tools/pe-did/compare','#tools/pe-midas-reconcile/compare'];
+  for (const url of linkedRoutes) if (!routes.includes(url)) routes.push(url);
   const dynamicHotspotRoutes = (sandbox.LabIntelData.hotspots?.topics || []).map(t => '#hotspot/' + t.id);
   for (const hr of dynamicHotspotRoutes) { if (!routes.includes(hr)) routes.push(hr); }
+  for (const url of features.keys()) if (!routes.includes(url)) routes.push(url);
   for (const r of routes) {
     locationObj.hash = r;
     await flushAsync();
+    // Inspect the body, so that a page with a correct heading and a failed render is caught.
+    const mount = mainEl.children.find(child => child.id === 'model-mount');
+    if (r === '#directory') directory = mount?.innerHTML || '';
+    if (features.has(r)) states.set(r, {
+      hash: locationObj.hash,
+      title: sandbox.document.title,
+      content: r === '#overview' ? mainEl.innerHTML : (mount?.innerHTML || ''),
+    });
     if (!mainEl.innerHTML || mainEl.innerHTML.length < 40) {
       throw new Error('Route rendered empty content: ' + r);
+    }
+    const key = r.slice(1);
+    if (expectedBusinessRoutes.includes(key)) {
+      const section = topics.byRoute.get(key);
+      if (!section || !navLinks.some(a => a.dataset.nav === section.group && a.getAttribute('aria-current') === 'page')
+          || !subbarEl.innerHTML.includes('href="' + r + '" aria-current="page"')) {
+        throw new Error('Navigation does not reflect current page: ' + r);
+      }
+    }
+    if (r === '#data/updates' && (!mainEl.innerHTML.includes('统一数据更新中心') || !subbarEl.innerHTML.includes('href="#data/updates" aria-current="page"'))) {
+      throw new Error('Missing data update center or active data navigation');
+    }
+    if (r === '#directory') {
+      for (const route of [...expectedBusinessRoutes,...linkedRoutes.map(r=>r.slice(1)),'overview','data/updates','hotspot/hormuz-2026','hotspot/aidc-power-2026']) {
+        if (!mainEl.innerHTML.includes('href="#' + route + '"')) throw new Error('Missing directory entry: ' + route);
+      }
+      if (mainEl.innerHTML.includes('<td>undefined</td>')) throw new Error('Missing directory description');
+    }
+    if (r === '#tools') {
+      for (const route of routes.filter(r=>/^#tools\/[^/]+$/.test(r))) {
+        if (!subbarEl.innerHTML.includes('href="' + route + '"')) throw new Error('Model not accessible from tool menu: '+route);
+      }
+      for (const [route] of topics.studies) {
+        if (!mainEl.innerHTML.includes('href="#' + route + '"')) throw new Error('Missing tool overview entry: ' + route);
+      }
+    }
+    if (r === '#econ/south' && (!mainEl.innerHTML.includes('data-south-study') || !mainEl.innerHTML.includes('data-south-csv'))) {
+      throw new Error('Missing southern research annex or CSV export.');
+    }
+    if (['#trends/XXX-demand','#trends/CHN-unknown','#short-term/ST-GD-01','#briefs/BRIEF-ECON-2001-01'].includes(r)) {
+      if (mainEl.innerHTML.includes('data-briefing=') || !mainEl.innerHTML.includes('替代')) throw new Error('Invalid issue fell back: '+r);
+      continue;
+    }
+    if (r === '#trends/CHN-planning' && !mainEl.innerHTML.includes('配电网承载分布式新能源能力预期提高80%')) throw new Error('National planning sheet missing.');
+    if (/^#(?:short-term\/ST-|briefs\/(?:WEEKLY-|BRIEF-|SPECIAL-))/.test(r)) {
+      const id = r.split('/')[1];
+      if (!mainEl.innerHTML.includes('data-briefing="'+id+'"') || !mainEl.innerHTML.includes('data-brief-limit') || !mainEl.innerHTML.includes('data-brief-sources')) {
+        throw new Error('Missing current issue or evidence boundaries in the briefing sheet: '+r);
+      }
     }
     if (r === '#briefs/SPECIAL-AIDC-2028-2040') {
       if (!mainEl.innerHTML.includes('十九套政府、电网、国立实验室与权威机构') || !mainEl.innerHTML.includes('985.0')) {
@@ -467,6 +557,12 @@ async function flushAsync() {
       }
     }
   }
+
+  const result = trial.report(features, states, directory);
+  if (result.issues.length) {
+    throw new Error('Feature checks failed: ' + JSON.stringify(result.issues));
+  }
+  console.log('TRIAL_ROUTES ' + JSON.stringify(result.csv));
 
   // 4. Verify policies & views chunks are now hydrated and no longer stubs
   if (sandbox.LabIntelData.policies._isStub) {
@@ -507,29 +603,45 @@ async function flushAsync() {
   process.exit(1);
 });
 """
-    res = subprocess.run(
-        ["node", "-e", node_harness],
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-        timeout=45,
-    )
+    # Supply the harness over stdin to avoid the Windows command-line length limit.
+    with TemporaryDirectory(prefix="lab-route-data-") as folder:
+        series = Path(folder)
+        package_series(DATA / "lab-series", series)
+        res = subprocess.run(
+            ["node", "-", str(series)],
+            input=node_harness,
+            cwd=str(ROOT),
+            capture_output=True,
+            encoding="utf-8",
+            timeout=90,
+        )
     if res.returncode != 0:
         fail(f"Node.js full-route regression failed:\nSTDOUT: {res.stdout}\nSTDERR: {res.stderr}")
 
+    marker = "TRIAL_ROUTES "
+    reports = [line[len(marker):] for line in res.stdout.splitlines() if line.startswith(marker)]
+    if len(reports) != 1:
+        fail("Missing route audit report")
+    csv_text = json.loads(reports[0])
+    summary = "\n".join(line for line in res.stdout.splitlines() if not line.startswith(marker))
     pol_kb = (CHUNKS / "policies.json").stat().st_size / 1024.0
     vw_kb = (CHUNKS / "views.json").stat().st_size / 1024.0
     print(
         f"[SNAPSHOT-SPLIT-OK] snapshot.js={snap_kb:.1f} KB (-{(1 - snap_kb / 1682.9) * 100:.1f}% vs 1682.9 KB) | "
         f"policies.json={pol_kb:.1f} KB ({len(full_pol['items'])} policies) | "
-        f"views.json={vw_kb:.1f} KB ({len(full_vw['views'])} views) | {res.stdout.strip()}"
+        f"views.json={vw_kb:.1f} KB ({len(full_vw['views'])} views) | features=91 | {summary.strip()}"
     )
 
 
     import validate_hotspots_evolution
     validate_hotspots_evolution.main()
+    if route_csv is not None:
+        with route_csv.open("x", encoding="utf-8-sig", newline="") as stream:
+            stream.write(csv_text)
 
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--routes-csv", type=Path, help="将逐项核对明细写入一个新 CSV 文件")
+    main(parser.parse_args().routes_csv)

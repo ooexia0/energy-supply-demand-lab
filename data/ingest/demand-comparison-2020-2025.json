@@ -1,0 +1,17 @@
+{
+  "schemaType": "domestic_demand_endpoints",
+  "title": "全国与南方五省区2020年、2025年全社会用电量",
+  "sourceName": "国家能源局、南方电网（分项出处见observations）",
+  "sourceUrl": "https://www.csg.cn/xwzx/2025/2025gsyw/202601/t20260123_352747.html",
+  "publishYear": 2026,
+  "statisticalBasis": "采用两机构公布的年度全社会用电量；不以国际可比序列或省级行业加总值替换。",
+  "id": "domestic-annual-demand-2020-2025-v1",
+  "indicator": "全社会用电量",
+  "unit": "亿千瓦时",
+  "observations": [
+    {"region": "CSG5", "publisher": "南方电网（国资委转载）", "year": 2020, "yiKWh": 13056, "url": "http://www.sasac.gov.cn/n2588025/n2588124/c16755814/content.html"},
+    {"region": "CSG5", "publisher": "南方电网", "year": 2025, "yiKWh": 17994, "url": "https://www.csg.cn/xwzx/2025/2025gsyw/202601/t20260123_352747.html"},
+    {"region": "CHN", "publisher": "国家能源局", "year": 2020, "yiKWh": 75110, "url": "https://www.nea.gov.cn/2021-04/16/c_139884169.htm"},
+    {"region": "CHN", "publisher": "国家能源局", "year": 2025, "yiKWh": 103682, "url": "https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html"}
+  ]
+}

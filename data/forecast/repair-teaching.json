@@ -1,0 +1,2532 @@
+{
+  "study": {
+    "name": "分省保供缺口归因与措施补强（教学）",
+    "version": "第29轮",
+    "purpose": "核对各省区缺口、燃料收支和各小时供需变化，比较追加煤气、储能及等量移峰后满足区域目标和分省要求所需的容量与费用。",
+    "notes": "教学 13 提供窗口和初始实物条件，教学 01 为同情景对照，补强对象为教学 11 的广东。各省区峰值和缺口电量均不得增加。新增资源和价格均为教学假设，未核验现场可用性。"
+  },
+  "edition": "latest",
+  "local": [],
+  "reference": 1,
+  "book": {
+    "active": 13,
+    "items": [
+      {
+        "id": 1,
+        "title": "教学 01 维持原措施",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 2,
+        "title": "教学 02 云南减送",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 3,
+        "title": "教学 03 贵州增送",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 4,
+        "title": "教学 04 云南减送、贵州增送",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 5,
+        "title": "教学 05 广东提高煤电可用率",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 6,
+        "title": "教学 06 广东增加气源",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 7,
+        "title": "教学 07 广东储能",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 8,
+        "title": "教学 08 广东需求响应",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 9,
+        "title": "教学 09 广东煤电与气电",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 10,
+        "title": "教学 10 广东本地综合措施",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 11,
+        "title": "教学 11 跨省调整＋煤气电",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 12,
+        "title": "教学 12 跨省调整＋煤气电＋储能",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      },
+      {
+        "id": 13,
+        "title": "教学 13 跨省与本地综合措施",
+        "settings": {
+          "region": "sum",
+          "method": "normal",
+          "national": "normal",
+          "shift": 0,
+          "cnShift": 0,
+          "sector": "cn",
+          "util": 70,
+          "delay": 0,
+          "loss0": "",
+          "loss1": "",
+          "lossYear": null,
+          "city": "equal",
+          "includeProjects": false,
+          "summer": 45,
+          "winter": 0,
+          "janShare": 50,
+          "supply": "gd",
+          "hydroPreset": "T20yr",
+          "gasFuelHours": 235,
+          "coalAvailablePct": 90,
+          "coalFuelHours": null,
+          "eveningPvPct": 2,
+          "windPeakPct": 12,
+          "netImportAdjPct": 0,
+          "path": "baseline",
+          "anchor": false,
+          "regional": {}
+        }
+      }
+    ]
+  },
+  "risks": [
+    {
+      "id": 1,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 127.78913,
+            "power": 2750,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 64.95,
+            "power": 1400,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 64.95,
+            "power": 1400,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 127.78913,
+            "power": 2750,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": null,
+            "battery": false,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": null,
+            "gasHours": 285,
+            "battery": false,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": null,
+            "gasHours": null,
+            "battery": true,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": null,
+            "gasHours": null,
+            "battery": false,
+            "response": {
+              "id": "gd",
+              "from": "2027-07",
+              "to": "2027-07",
+              "power": 300,
+              "rate": 80,
+              "start": 18,
+              "duration": 4,
+              "days": 8,
+              "mode": "shift",
+              "back": 10,
+              "hours": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": 285,
+            "battery": false,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 44.95,
+            "power": 900,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 147.78913,
+            "power": 3200,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": 285,
+            "battery": true,
+            "response": {
+              "id": "gd",
+              "from": "2027-07",
+              "to": "2027-07",
+              "power": 300,
+              "rate": 80,
+              "start": 18,
+              "duration": 4,
+              "days": 8,
+              "mode": "shift",
+              "back": 10,
+              "hours": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 64.95,
+            "power": 1400,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 127.78913,
+            "power": 2750,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": 285,
+            "battery": false,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 64.95,
+            "power": 1400,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 127.78913,
+            "power": 2750,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": 285,
+            "battery": true,
+            "response": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "plan": {
+        "reserve": 5,
+        "battery": false,
+        "projects": [],
+        "responses": [],
+        "overrides": [],
+        "exchange": [
+          {
+            "from": "gz",
+            "to": "gd",
+            "mode": "full",
+            "limit": 1400,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 64.95,
+            "power": 1400,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "gd",
+            "to": "hn",
+            "mode": "full",
+            "limit": 260,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 5.096467,
+            "power": 100,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "out",
+            "to": "gd",
+            "mode": "full",
+            "limit": 560,
+            "lossE": 4,
+            "lossP": 4,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 19.459239,
+            "power": 420,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gd",
+            "mode": "full",
+            "limit": 3600,
+            "lossE": 5,
+            "lossP": 5,
+            "date": "2026-12-15",
+            "source": "教学假设 · 保供试算 · 教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 127.78913,
+            "power": 2750,
+            "checkE": null,
+            "checkP": null
+          },
+          {
+            "from": "yn",
+            "to": "gx",
+            "mode": "full",
+            "limit": 660,
+            "lossE": 3,
+            "lossP": 3,
+            "date": "2026-12-15",
+            "source": "教学假设 · 五省区丰枯季算例，非协议、实绩或可用能力",
+            "ym": "2027-07",
+            "energy": 23.721739,
+            "power": 500,
+            "checkE": null,
+            "checkP": null
+          }
+        ],
+        "relief": [
+          {
+            "ym": "2027-07",
+            "coalPct": 95,
+            "gasHours": 285,
+            "battery": true,
+            "response": {
+              "id": "gd",
+              "from": "2027-07",
+              "to": "2027-07",
+              "power": 300,
+              "rate": 80,
+              "start": 18,
+              "duration": 4,
+              "days": 8,
+              "mode": "shift",
+              "back": 10,
+              "hours": 6
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "endurance": [
+    {
+      "id": 1,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 2,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 3,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 4,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 5,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 6,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 7,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 8,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 9,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 10,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 11,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 12,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    },
+    {
+      "id": 13,
+      "params": {
+        "ym": "2027-07",
+        "days": 7,
+        "start": 24,
+        "stressFrom": 2,
+        "stressDays": 4,
+        "coalDays": 2,
+        "coalPct": 25,
+        "gasPct": 60,
+        "flowPct": 80,
+        "coalUse": 300,
+        "gasUse": 0.19,
+        "soc": 75,
+        "efficiency": 90,
+        "storage": "plan",
+        "consecutive": 2,
+        "rest": 1,
+        "retention": 90,
+        "areas": {
+          "gd": {
+            "stock": 101.916,
+            "arrival": 50.958,
+            "gas": 7895.419354838709,
+            "flow": 790.0960000000001,
+            "prior": 0
+          },
+          "gx": {
+            "stock": 33.1776,
+            "arrival": 16.5888,
+            "gas": 266.4596774193549,
+            "flow": 32.338,
+            "prior": 0
+          },
+          "yn": {
+            "stock": 20.4768,
+            "arrival": 10.2384,
+            "gas": 57.612903225806456,
+            "flow": 6.992000000000001,
+            "prior": 0
+          },
+          "gz": {
+            "stock": 50.2848,
+            "arrival": 25.1424,
+            "gas": 43.20967741935484,
+            "flow": 5.244000000000001,
+            "prior": 0
+          },
+          "hn": {
+            "stock": 4.51008,
+            "arrival": 2.25504,
+            "gas": 352.8790322580645,
+            "flow": 42.826,
+            "prior": 0
+          }
+        },
+        "source": "教学假设 · 五省区按综合措施组的装机与燃料小时上限折算，统一使用相同实物量和七天窗口。"
+      }
+    }
+  ],
+  "cost": {
+    "scope": "sum",
+    "rule": "show",
+    "energy": 4,
+    "peak": 100,
+    "hours": 155,
+    "first": 0,
+    "reserve": null,
+    "budget": null,
+    "coal": 1000,
+    "gas": 2.6,
+    "coalOM": 0,
+    "gasOM": 0,
+    "yn": 0.3,
+    "gz": 0.38,
+    "other": 0.35,
+    "outside": 0.42,
+    "sale": 0.35,
+    "wear": 0.08,
+    "stock": 0.4,
+    "shift": 1,
+    "cut": 2.8,
+    "source": "教学假设，价格和目标均待研究人员核实"
+  },
+  "robust": {
+    "coal": 20,
+    "gas": 30,
+    "buy": 25,
+    "inflow": 10,
+    "sensitivity": 0.8,
+    "line": 5,
+    "area": "west",
+    "route": "gz",
+    "purchase": "yn",
+    "criterion": "relative",
+    "source": "教学假设，按当前月度出力和通道上限试算"
+  },
+  "repair": {
+    "plan": "11",
+    "area": "gd",
+    "scope": "all",
+    "coal": 400,
+    "gas": 400,
+    "store": 400,
+    "shift": 400,
+    "fuel": 2.5,
+    "supply": 1500,
+    "duration": 4,
+    "rate": 80,
+    "start": 18,
+    "back": 1,
+    "hours": 4,
+    "days": 4,
+    "source": "教学假设，新增燃料、储能和响应均需另行核实"
+  }
+}

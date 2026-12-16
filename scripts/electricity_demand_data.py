@@ -78,20 +78,20 @@ ECONOMIES = [
 #  demand_2024, demand_2025, yoy_2025_pct, cec_export_2025, basis_2025, source_name, source_url, note)
 CHINA_PROVINCES = [
     ("44", "广东", "Guangdong", "南方五省区", True, 12780.0, 12859.0, 9121.03, 9589.70, 4.93, None,
-     "官方公报/能源局直报", "广东省统计局 / 南方电网广东电网",
-     "https://www.ne21.com/news/show-231672.html",
+     "公开资料，详见年度核对表", "南方日报引广东电网初步统计",
+     "https://www.zsnews.cn/news/index/view/cateid/37/id/767568.html",
      "连续多年稳居全国第一；2025年工业用电5441.26亿千瓦时，高技术及装备制造+6.65%，全省307家数据中心用电超109亿千瓦时（+28.58%）；2026年7、8月单月用电均破千亿千瓦时。"),
-    ("32", "江苏", "Jiangsu", "华东", False, 8526.0, 8518.0, 8487.00, 8895.40, 4.81, None,
-     "官方公报/能源局直报", "江苏省统计局 / 国网江苏电力",
-     "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
+    ("32", "江苏", "Jiangsu", "华东", False, 8526.0, 8518.0, 8486.93, 8895.40, 4.81, None,
+     "统计公报或监管数据", "国家能源局江苏监管办",
+     "https://jsb.nea.gov.cn/dtyw/jgdt/202601/t20260116_294284.html",
      "2025年计算机、通信和其他电子设备制造业用电量首次突破500亿千瓦时，超越钢铁、化工等传统高载能行业。"),
     ("37", "山东", "Shandong", "华北", False, 10080.0, 10047.0, 8319.72, 8670.70, 4.22, None,
-     "官方公报/能源局直报", "山东省能源局 / 国网山东电力",
-     "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "制造业与裕龙岛等大型炼化新材料项目支撑高基数增长，依靠银东、鲁固、陇东至山东特高压直流大额受电，并推行五段式分时电价消纳午间光伏。"),
+     "公开资料，详见年度核对表", "电力行业公开报道",
+     "https://www.ccpitep.org.cn/cnt_22596.html",
+     "同比为两年总量反算，尚待核对公布增速。制造业与裕龙岛等大型炼化新材料项目支撑高基数增长，依靠银东、鲁固、陇东至山东特高压直流大额受电，并推行五段式分时电价消纳午间光伏。"),
     ("33", "浙江", "Zhejiang", "华东", False, 6670.0, 6701.0, 6780.00, 7266.50, 7.18, None,
-     "官方公报/能源局直报", "浙江省统计局 / 国网浙江电力",
-     "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
+     "公开资料，详见年度核对表", "人民网引国网浙江电力",
+     "https://zj.people.com.cn/n2/2026/0121/c370990-41478912.html",
      "人均用电突破1.08万千瓦时；2025年最高负荷达1.3亿千瓦，杭州近百座数据中心全年用电量同比增长47.2%，灵绍直流输电占全省用电近1/10。"),
     ("15", "内蒙古", "Inner Mongolia", "华北", False, 2388.0, 2381.0, None, 5483.90, None, 3251.0,
      "官方公报/能源局直报", "中电联 / 内蒙古能源局",
@@ -109,10 +109,10 @@ CHINA_PROVINCES = [
      "官方公报/能源局直报", "中电联 / 国网新疆电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
      "硅基新材料、现代煤化工与绿电园区带动“十四五”用电年均增速达8.2%；2025年净外送电量1340亿千瓦时（居全国第四），哈密—重庆特高压投运。"),
-    ("51", "四川", "Sichuan", "西南", False, 8364.0, 8355.0, None, 4117.30, None, 1261.0,
-     "官方公报/能源局直报", "中电联 / 四川省统计局",
-     "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "晶硅光伏、锂电正负极材料与成渝电子信息集群支撑需求；2025年水电发电3830亿千瓦时，全年净外送电量1261亿千瓦时（居全国第五）。"),
+    ("51", "四川", "Sichuan", "西南", False, 8364.0, 8355.0, 3999.69, 4117.30, 2.41, 1261.0,
+     "公开资料，详见年度核对表", "川投能源年度报告摘要",
+     "https://static.cninfo.com.cn/finalpage/2026-04-18/1225117468.PDF#page=3",
+     "公布同比与两年总量反算结果存在差异，可比基数待核。晶硅光伏、锂电正负极材料与成渝电子信息集群支撑需求；2025年水电发电3830亿千瓦时，全年净外送电量1261亿千瓦时（居全国第五）。"),
     ("34", "安徽", "Anhui", "华东", False, 6123.0, 6118.0, 3596.47, 3736.30, 3.89, None,
      "官方公报/能源局直报", "安徽省统计局 / 国网安徽电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
@@ -120,7 +120,7 @@ CHINA_PROVINCES = [
     ("35", "福建", "Fujian", "华东", False, 4193.0, 4190.0, None, 3547.00, None, None,
      "官方公报/能源局直报", "福建省统计局 / 国网福建电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "核电（1005.9亿千瓦时）与海上风电协同支撑沿海石化、动力电池与纺织化纤负荷，发用电基本自给并依托闽粤联网开展余缺互济。"),
+     "核电（1005.9亿千瓦时）与海上风电协同支撑沿海石化、动力电池与纺织化纤负荷，并依托闽粤联网开展余缺互济。"),
     ("14", "山西", "Shanxi", "华北", False, 3446.0, 3424.0, 2971.70, 3213.50, 6.40, 1504.0,
      "官方公报/能源局直报", "《山西省2025年国民经济和社会发展统计公报》",
      "https://tjgb.hongheiku.com/sjtjgb/68246.html",
@@ -129,22 +129,22 @@ CHINA_PROVINCES = [
      "官方公报/能源局直报", "湖北省统计局 / 国网湖北电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
      "三峡等水电（1386.9亿千瓦时）叠加金上—湖北特高压投运，光电子信息、新能源与智能网联汽车集群驱动高技术制造业用电稳增。"),
-    ("53", "云南", "Yunnan", "南方五省区", True, 4655.0, 4642.0, 2788.73, 2925.38, 4.90, 1925.0,
-     "官方公报/能源局直报", "《云南省2025年国民经济和社会发展统计公报》",
-     "https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html?show=2025new",
-     "2025年一产39.33（+9.7%）、二产2130.57（+3.3%，绿色铝硅有色占比高）、三产424.31（+10.0%）、居民331.27亿千瓦时（+8.7%）；净外送1925亿千瓦时居全国第二。"),
+    ("53", "云南", "Yunnan", "南方五省区", True, 4655.0, 4642.0, 2788.33, 2925.38, 4.90, 1925.0,
+     "统计公报或监管数据", "云南省统计公报",
+     "https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html",
+     "2025年一产39.33（+9.7%）、二产2130.57（+3.3%，绿色铝硅有色占比高）、三产424.31（+10.0%）、居民331.27亿千瓦时（+8.7%）；四项合计比公报总量多0.10亿千瓦时，差额待核。净外送1925亿千瓦时居全国第二。"),
     ("21", "辽宁", "Liaoning", "东北", False, 4155.0, 4135.0, None, 2899.10, None, None,
      "官方公报/能源局直报", "辽宁省统计局 / 国网辽宁电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
      "东北最大负荷中心，装备制造、精细化工与红沿河核电（522.7亿千瓦时）及蒙东送辽特高压支撑供需平衡。"),
-    ("45", "广西", "Guangxi", "南方五省区", True, 5013.0, 4998.0, None, 2747.70, None, None,
-     "官方公报/能源局直报", "广西壮族自治区统计局 / 南方电网广西电网",
-     "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "防城港核电（329.6亿千瓦时）与海陆风光快速扩容；有色金属冶炼及压延加工业2025年用电约476亿千瓦时，2026年1—10月累计440.65亿千瓦时。"),
+    ("45", "广西", "Guangxi", "南方五省区", True, 5013.0, 4998.0, 2565.0, 2747.70, 5.70, None,
+     "公开资料，详见年度核对表", "广西新闻网引广西电网",
+     "https://www.gxnews.com.cn/staticpages/20260124/newgx69749545-21899878.shtml",
+     "公布同比与两年总量反算结果存在差异，可比基数待核。防城港核电（329.6亿千瓦时）与海陆风光快速扩容；有色金属冶炼及压延加工业2025年用电约476亿千瓦时，2026年1—10月累计440.65亿千瓦时。"),
     ("61", "陕西", "Shaanxi", "西北", False, 3953.0, 3948.0, None, 2692.50, None, None,
      "官方公报/能源局直报", "陕西省统计局 / 国网陕西电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "陕北能源化工基地与西安半导体、新能源汽车制造双轮驱动，2025年规上发电量3557.5亿千瓦时，净外送逾860亿千瓦时。"),
+     "陕北能源化工基地与西安半导体、新能源汽车制造双轮驱动，2025年规上发电量3557.5亿千瓦时，高于全社会用电量约865亿千瓦时。"),
     ("43", "湖南", "Hunan", "华中", False, 6539.0, 6510.0, None, 2454.90, None, None,
      "官方公报/能源局直报", "湖南省统计局 / 国网湖南电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
@@ -156,10 +156,10 @@ CHINA_PROVINCES = [
     ("31", "上海", "Shanghai", "华东", False, 2480.0, 2486.0, None, 2088.90, None, None,
      "官方公报/能源局直报", "上海市统计局 / 国网上海电力",
      "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml",
-     "本地发电自给率约50.3%（1051.3亿千瓦时），近半电量依赖向家坝—上海、葛南等跨区直流受入；三产商业楼宇、智算中心与充换电占比居全国前列。"),
-    ("52", "贵州", "Guizhou", "南方五省区", True, 3860.0, 3852.0, 1901.88, 2048.71, 7.72, None,
-     "官方公报/能源局直报", "贵州省能源局 / 南方电网贵州电网",
-     "http://gz.people.com.cn/n2/2026/0120/c372080-41477575.html",
+     "本地规上发电量1051.3亿千瓦时，与全社会用电量之比为50.3%；三产商业楼宇、智算中心与充换电占比居全国前列。"),
+    ("52", "贵州", "Guizhou", "南方五省区", True, 3860.0, 3852.0, 1901.85, 2048.71, 7.72, None,
+     "公开资料，详见年度核对表", "人民网贵州频道",
+     "https://gz.people.com.cn/n2/2026/0120/c372080-41477575.html",
      "2025年增速7.72%居全国前列；贵安新区“东数西算”大型数据中心集群与新能源电池材料成为核心增量，同时保持“西电东送”净送出。"),
     ("62", "甘肃", "Gansu", "西北", False, 2458.0, 2448.0, 1746.31, 1803.94, 3.30, None,
      "官方公报/能源局直报", "甘肃省统计局 / 国网甘肃电力",
@@ -176,7 +176,7 @@ CHINA_PROVINCES = [
     ("11", "北京", "Beijing", "华北", False, 2183.0, 2181.0, 1389.40, 1447.50, 4.20, None,
      "官方公报/能源局直报", "《北京市2025年国民经济和社会发展统计公报》",
      "https://tjgb.hongheiku.com/sjtjgb/68263.html",
-     "2025年生产用电1094.1亿千瓦时（+3.8%），城乡居民生活用电353.4亿千瓦时（+5.2%，占24.4%）；本地发电仅461.1亿千瓦时，近七成依赖外受电。"),
+     "2025年生产用电1094.1亿千瓦时（+3.8%），城乡居民生活用电353.4亿千瓦时（+5.2%，占24.4%）；本地规上发电量461.1亿千瓦时。"),
     ("23", "黑龙江", "Heilongjiang", "东北", False, 3029.0, 3001.0, None, 1259.58, None, None,
      "官方分项占比折算", "《中国能源报》/ 国网黑龙江电力",
      "http://paper.people.com.cn/zgnyb/pc/content/202603/09/content_30144792.html",
@@ -193,9 +193,9 @@ CHINA_PROVINCES = [
      "官方公报/能源局直报", "《吉林省2025年国民经济和社会发展统计公报》",
      "https://tjgb.hongheiku.com/sjtjgb/69683.html",
      "2025年全社会用电量突破千亿千瓦时（+6.5%），规上工业发电量1196.08亿千瓦时（Ember口径1139.4亿千瓦时），西部“陆上风光三峡”绿电消纳加速。"),
-    ("46", "海南", "Hainan", "南方五省区", True, 1048.0, 1055.0, 518.94, 544.73, 4.97, None,
-     "官方公报/能源局直报", "南方电网海南电网 / 海南省统计局",
-     "http://hi.people.com.cn/n2/2026/0127/c231190-41483751.html",
+    ("46", "海南", "Hainan", "南方五省区", True, 1048.0, 1055.0, 518.93, 544.73, 4.97, None,
+     "公开资料，详见年度核对表", "人民网引海南电网",
+     "https://hi.people.com.cn/n2/2026/0127/c231190-41483751.html",
      "“十四五”用电累计增长50%；2025年一产25.78（+9.16%）、二产203.80（+4.16%）、三产189.75（+3.99%）、居民125.40亿千瓦时（+7.02%），三产与居民合计占57.85%，新能源汽车充换电+32.2%。"),
     ("54", "西藏", "Tibet", "西南", False, 370.0, 373.0, 154.22, 175.92, 14.07, None,
      "官方分项占比折算", "国新办《2025年西藏自治区经济运行情况新闻发布会》",
@@ -235,6 +235,44 @@ def r2(v):
 
 def r1(v):
     return round(v, 1) if v is not None and math.isfinite(v) else None
+
+
+def provincial_comparison(demand, generation):
+    """Compare all-society use with above-scale industrial generation, not metered exchanges."""
+    if not all(type(v) in (int, float) and math.isfinite(v) for v in (demand, generation)):
+        return None, None, "统计数据不全"
+    difference = r2(demand - generation)
+    ratio = r1(generation / demand * 100) if demand > 0 else None
+    direction = "高于" if difference > 0 else "低于" if difference < 0 else "等于"
+    return difference, ratio, f"用电{direction}规上发电"
+
+
+def internet_service_observations(econ, month):
+    """Read the industry's monthly and year-to-date observations, never its annual facility total."""
+    if not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", str(month or "")):
+        return []
+    year, mm = month.split("-")
+    periods = (econ.get("monthlyMainTable") or {}).get("periods") or []
+    sectors = (econ.get("emergingSubsectorsTable") or {}).get("subsectors") or []
+    matches_by_id = [s for s in sectors if s.get("id") == "EMERG-05"]
+    sector = matches_by_id[0] if len(matches_by_id) == 1 else {}
+    observations = sector.get("observations") or {}
+    results = []
+    for period_id, kind, label in (
+        (month, "monthly", f"{year}年{int(mm)}月当月"),
+        (f"{year}-01_{mm}", "cumulative", f"{year}年1—{int(mm)}月累计"),
+    ):
+        matches = [p for p in periods if p.get("periodId") == period_id and p.get("periodType") == kind]
+        obs = observations.get(period_id) or {}
+        url = str(obs.get("sourceUrl") or "")
+        amount, yoy = obs.get("yiKWh"), obs.get("yoyPct")
+        row = {"periodId": period_id, "periodType": kind, "periodLabel": label}
+        if (len(matches) == 1 and obs.get("status") == "published"
+                and url == matches[0].get("sourceUrl") and url.startswith("https://www.nea.gov.cn/")
+                and all(type(v) in (int, float) and math.isfinite(v) for v in (amount, yoy)) and amount >= 0):
+            row.update(yiKWh=amount, yoyPct=yoy, sourceUrl=url)
+        results.append(row)
+    return results
 
 
 def cagr(v_start, v_end, years):
@@ -725,8 +763,7 @@ def build_china_demand(demand_cache_dir):
         coal25 = r2(gen_metrics["coalpower"][code][gen25_idx])
         wind_solar25 = r2((gen_metrics["wind"][code][gen25_idx] or 0.0) + (gen_metrics["solar"][code][gen25_idx] or 0.0))
 
-        net_import25 = r2(dem25 - gen25) if (dem25 is not None and gen25 is not None) else None
-        self_suff25 = r1(gen25 / dem25 * 100.0) if (gen25 is not None and dem25 and dem25 > 0) else None
+        difference25, ratio25, comparison25 = provincial_comparison(dem25, gen25)
         pop_use = pop25 or pop24
         per_cap_kwh = round((dem25 * 10000.0) / pop_use, 0) if (dem25 and pop_use and pop_use > 0) else None
 
@@ -783,16 +820,13 @@ def build_china_demand(demand_cache_dir):
                 "cleanGen2025": clean25,
                 "windSolarGen2025": wind_solar25,
                 "cleanShareGenPct": clean_share_gen,
-                "netImport2025": net_import25,
-                "selfSuffPct": self_suff25,
+                "demandMinusGen2025": difference25,
+                "genDemandRatioPct": ratio25,
+                # Legacy keys are numeric aliases, not measured exchanges or self-sufficiency.
+                "netImport2025": difference25,
+                "selfSuffPct": ratio25,
                 "cecOfficialExport2025": cec_exp25,
-                "balanceRole": (
-                    "核心送端基地" if (net_import25 is not None and net_import25 <= -500)
-                    else "净外送省区" if (net_import25 is not None and net_import25 < -80)
-                    else "发用基本平衡" if (net_import25 is not None and abs(net_import25) <= 80)
-                    else "区域受端省区" if (net_import25 is not None and net_import25 < 1000)
-                    else "核心受端负荷中心"
-                ),
+                "balanceRole": comparison25,
                 "populationWan": pop_use,
                 "perCapitaKWh": int(per_cap_kwh) if per_cap_kwh is not None else None,
                 "basis2025": basis25,
@@ -849,6 +883,13 @@ def build_china_demand(demand_cache_dir):
     nat_yoy[-2] = 6.80  # NEA official 2024 YoY
     nat_yoy[-1] = 5.00  # NEA official 2025 YoY
 
+    econ_path = ROOT / "data/econ/power-economy-monitor.json"
+    econ = json.loads(econ_path.read_text(encoding="utf-8")) if econ_path.is_file() else {}
+    service_highlights = "；".join(
+        f"{row['periodLabel']}用电{row['yiKWh']}亿千瓦时（同比{row['yoyPct']:+.1f}%）"
+        if "yiKWh" in row else f"{row['periodLabel']}数据待核"
+        for row in internet_service_observations(econ, "2026-10")
+    )
     national = {
         "years": nat_years,
         "demandYiKWh": nat_demand,
@@ -889,7 +930,7 @@ def build_china_demand(demand_cache_dir):
                 "primaryYiKWh": 711, "primaryYoYPct": 4.9,
                 "secondaryYiKWh": 33057, "secondaryYoYPct": 5.1,
                 "tertiaryYiKWh": 9916, "tertiaryYoYPct": 8.0,
-                "residentialYiKWh": 7315, "residentialYoYPct": 4.2,
+                "residentialYiKWh": 7315, "residentialYoYPct": 3.1,
                 "highlights": "工业用电32760亿千瓦时（+5.3%）；充换电服务业810亿千瓦时、互联网数据服务494亿千瓦时；风光发电量占全社会用电量比重达24.6%。",
                 "sourceUrl": "https://www.nea.gov.cn/20260730/3ce671c387574eeeb120fc3825be0399/c.html",
             },
@@ -900,7 +941,7 @@ def build_china_demand(demand_cache_dir):
                 "secondaryYiKWh": 56886, "secondaryYoYPct": 3.9,
                 "tertiaryYiKWh": 17823, "tertiaryYoYPct": 6.8,
                 "residentialYiKWh": 13427, "residentialYoYPct": -0.8,
-                "highlights": "高技术及装备制造业10729亿千瓦时（+8.5%）；充换电服务业1500亿千瓦时（+55.9%）；互联网数据服务892亿千瓦时（+40.8%）；10月当月8709亿千瓦时（+1.6%）。",
+                "highlights": f"高技术及装备制造业10729亿千瓦时（+8.5%）；充换电服务业1500亿千瓦时（+55.9%）。10月当月全社会用电量8709亿千瓦时（+1.6%）。互联网数据服务（行业统计，非全部算力用电）：{service_highlights}。",
                 "sourceUrl": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html",
             },
         ],
@@ -1036,31 +1077,36 @@ def write_csv_exports(payload):
                 s["latestMonth"], s["latestMonthDemandTWh"], s["ytd2026Period"], s["ytd2026DemandTWh"], s["ytd2026YoYPct"],
             ])
 
+    write_provincial_csv(payload)
+
+
+def write_provincial_csv(payload):
     # 2. China 31 provinces CSV
     c_csv = DEST / "china-provincial-demand.csv"
     c_years = payload["china"]["annualYears"]
     c_idx = {y: c_years.index(y) for y in (2007, 2010, 2015, 2020, 2021, 2022, 2023, 2024, 2025)}
     with c_csv.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow([
             "2025排名", "行政代码", "省区市", "区域电网分组", "南方五省区",
             "2007用电_亿kWh", "2010用电_亿kWh", "2015用电_亿kWh", "2020用电_亿kWh",
             "2021用电_亿kWh", "2022用电_亿kWh", "2023用电_亿kWh", "2024用电_亿kWh", "2025用电_亿kWh",
             "2025同比_%", "十四五年均增速_%", "占全国比重_%",
-            "2025规上发电_亿kWh", "2025清洁发电_亿kWh", "用电减发电差额_亿kWh", "本地发电自给率_%",
-            "中电联公布净外送_亿kWh", "供需角色", "常住人口_万人", "人均用电量_kWh",
+            "2025规上发电_亿kWh", "2025清洁发电_亿kWh", "全社会用电减规上发电统计差额_亿kWh", "规上发电与全社会用电之比_%",
+            "中电联公布净外送（宁夏为跨区外送下限）_亿kWh", "发用电统计比较", "常住人口_万人", "人均用电量_kWh",
             "2025统计口径", "数据出处", "出处链接",
         ])
         for p in payload["china"]["provinces"]:
             s = p["snapshot"]
             d = p["annualDemand"]
+            difference, ratio, comparison = provincial_comparison(s["demand2025"], s["gen2025"])
             w.writerow([
                 s["rank2025"], p["code"], p["name"], p["region"], "是" if p["isSouth5"] else "否",
                 d[c_idx[2007]], d[c_idx[2010]], d[c_idx[2015]], d[c_idx[2020]],
                 d[c_idx[2021]], d[c_idx[2022]], d[c_idx[2023]], d[c_idx[2024]], d[c_idx[2025]],
                 s["yoy2025Pct"], s["cagr14thFypPct"], s["nationalSharePct"],
-                s["gen2025"], s["cleanGen2025"], s["netImport2025"], s["selfSuffPct"],
-                s["cecOfficialExport2025"], s["balanceRole"], s["populationWan"], s["perCapitaKWh"],
+                s["gen2025"], s["cleanGen2025"], difference, ratio,
+                s["cecOfficialExport2025"], comparison, s["populationWan"], s["perCapitaKWh"],
                 s["basis2025"], s["sourceName"], s["sourceUrl"],
             ])
 
@@ -1106,7 +1152,7 @@ def main():
         ],
         "methodologyNotes": [
             "国际总用电需求（Ember/IEA Demand）定义为本国总发电量加上跨境净输入电量（含发电厂厂用电与输配电网线损）；国内国家能源局（NEA）“全社会用电量”涵盖一、二、三产及城乡居民全口径用电（含自备电厂自发自用电与线损）。2025年中国 NEA 全社会用电量为 103,682 亿千瓦时（10,368.2 TWh），Ember 国际统一口径为 10,486.3 TWh。",
-            "国内分省发用电平衡差额（用电量 − 规上发电量）中，分省发电量采用国家统计局/Ember“规模以上工业发电量”（2025年全国合计 97,159 亿千瓦时），不含部分规模以下分布式光伏及小水电，因此受端省实际外受电量略低于“全社会用电 − 规上发电”，送端省全口径净外送可对照表中所列中电联（CEC）官方跨省外送口径（如内蒙古 3,251、云南 1,925、山西 1,504、新疆 1,340、四川 1,261 亿千瓦时）。",
+            "国内分省发用电统计差额为全社会用电量减规模以上工业发电量。后者不含部分分布式光伏、小水电等规下发电量，差额和比值仅用于统计比较，不能据以判断跨省交换电量、供电自给程度或高峰余缺。中电联另行公布的净外送电量单列，不由差额推算。",
             "分省月度用电序列（2006-03 至 2023-12，共214期）来自清华大学/Power-Lab 开源校准库；2024—2026年10月高频月度追踪收录广东、海南、广西等地方统计局/Wind 公开序列（注：国内统计月报1—2月合并发布，不单列1月或2月当月值）。",
         ],
         "global": global_part,
@@ -1114,6 +1160,8 @@ def main():
     }
 
     out_json = DEST / "electricity-demand.json"
+    from build_monthly_study import update_demand, read_observations
+    update_demand(payload, read_observations())
     out_json.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     write_csv_exports(payload)
 

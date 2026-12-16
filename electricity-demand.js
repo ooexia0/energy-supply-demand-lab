@@ -21,11 +21,49 @@
   const fmtInt = v => Number.isFinite(v) ? Math.round(v).toLocaleString('zh-CN') : '—';
   const fmtPct = (v, sign = false, d = 1) => Number.isFinite(v) ? (sign && v > 0 ? '+' : '') + v.toFixed(d) + '%' : '—';
 
+  const CN_SCOPE = '全社会用电量减规模以上工业发电量是统计差额。规上发电不含部分分布式光伏、小水电等规下发电量，差额和比值不能据以判断跨省交换电量、供电自给程度或高峰余缺。中电联另行公布的净外送电量单列，不由差额推算。';
+  const signedGap = v => Number.isFinite(v) ? (v > 0 ? '+' : '') + fmt(v, 2) : '—';
+  const compareDesc = (a, b) => (b ?? -Infinity) - (a ?? -Infinity);
+
+  // Older public files carry exchange labels for a difference between two different statistical scopes.
+  function comparableProvince(p) {
+    const s = p.snapshot;
+    const known = Number.isFinite(s.demand2025) && Number.isFinite(s.gen2025);
+    const gap = known ? Math.round((s.demand2025 - s.gen2025) * 100) / 100 : null;
+    const ratio = known && s.demand2025 > 0 ? s.gen2025 / s.demand2025 * 100 : null;
+    const comparison = !known ? '统计数据不全' : `用电${gap > 0 ? '高于' : gap < 0 ? '低于' : '等于'}规上发电`;
+    let note = s.note || '';
+    if (!('demandMinusGen2025' in s)) {
+      if (p.code === '31') note = note.replace(/^本地发电自给率[^；]+；/, `本地规上发电量${fmt(s.gen2025)}亿千瓦时，与全社会用电量之比为${fmtPct(ratio)}；`);
+      if (p.code === '11') note = note.replace(/本地发电仅[^。]+。/, `本地规上发电量${fmt(s.gen2025)}亿千瓦时。`);
+      if (p.code === '61') note = note.replace(/，净外送逾[\d.]+亿千瓦时。/, '。');
+      if (p.code === '35') note = note.replace('发用电基本自给并', '并');
+    }
+    return {...p, snapshot: {...s, demandMinusGen2025: gap, genDemandRatioPct: ratio, comparison, note}};
+  }
+
   async function loadData() {
     if (cachedPayload) return cachedPayload;
     const resp = await fetch(DATA_URL);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    cachedPayload = await resp.json();
+    const payload = await resp.json();
+    payload.china.provinces = payload.china.provinces.map(comparableProvince);
+    payload.methodologyNotes = (payload.methodologyNotes || []).map(n => n.startsWith('国内分省发用电平衡差额') ? CN_SCOPE : n);
+    // Only legacy bulletins lack the separate monthly and year-to-date industry rows.
+    const legacy = payload.china.national.sectoralPeriods.find(s => s.period === '2026年1—10月' && /互联网数据服务\d/.test(s.highlights));
+    if (legacy) {
+      const industry = '互联网数据服务（行业统计，非全部算力用电）：';
+      legacy.highlights = legacy.highlights.replace('互联网数据服务', industry + '累计用电').replace('10月当月', '10月当月全社会用电量');
+      try {
+        const res = await fetch('./assets/public-data/provincial-supply-demand-atlas.json');
+        const p = res.ok && (await res.json()).nationalPulse;
+        if (p && p.dataServiceSourceUrl === legacy.sourceUrl && p.ytd2026Period === legacy.period && p.dataServiceMonthPeriod
+            && [p.dataServiceMonthYiKwh, p.dataServiceMonthYoYPct, p.dataServiceYtdYiKwh, p.dataServiceYtdYoYPct].every(Number.isFinite)) {
+          legacy.highlights = legacy.highlights.replace(/互联网数据服务[^；]+/, `${industry}${p.dataServiceMonthPeriod}${fmt(p.dataServiceMonthYiKwh)}亿千瓦时（同比${fmtPct(p.dataServiceMonthYoYPct, true)}），${p.ytd2026Period}累计${fmt(p.dataServiceYtdYiKwh)}亿千瓦时（同比${fmtPct(p.dataServiceYtdYoYPct, true)}）`);
+        }
+      } catch { /* Keep only the explicitly labelled cumulative observation. */ }
+    }
+    cachedPayload = payload;
     return cachedPayload;
   }
 
@@ -43,6 +81,22 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function provincialCsvRows(cn) {
+    // Preserve the original 28-column order, including the independently published CEC series.
+    const years = [2007, 2010, 2015, 2020, 2021, 2022, 2023, 2024, 2025];
+    const header = ['2025排名', '行政代码', '省区市', '区域电网分组', '南方五省区', ...years.map(y => `${y}用电_亿kWh`),
+      '2025同比_%', '十四五年均增速_%', '占全国比重_%', '2025规上发电_亿kWh', '2025清洁发电_亿kWh',
+      '全社会用电减规上发电统计差额_亿kWh', '规上发电与全社会用电之比_%', '中电联公布净外送（宁夏为跨区外送下限）_亿kWh', '发用电统计比较',
+      '常住人口_万人', '人均用电量_kWh', '2025统计口径', '数据出处', '出处链接'];
+    return [header, ...cn.provinces.map(p => {
+      const s = p.snapshot;
+      return [s.rank2025, p.code, p.name, p.region, p.isSouth5 ? '是' : '否', ...years.map(y => p.annualDemand[cn.annualYears.indexOf(y)]),
+        s.yoy2025Pct, s.cagr14thFypPct, s.nationalSharePct, s.gen2025, s.cleanGen2025, s.demandMinusGen2025,
+        s.genDemandRatioPct?.toFixed(1), s.cecOfficialExport2025, s.comparison, s.populationWan, s.perCapitaKWh,
+        s.basis2025, s.sourceName, s.sourceUrl];
+    })];
   }
 
   function parseFocus(focus) {
@@ -253,7 +307,7 @@
   function buildChinaRankSvg(provinces, metric, activeCode) {
     const sorted = [...provinces].sort((a, b) => {
       const sa = a.snapshot, sb = b.snapshot;
-      if (metric === 'balance') return (sb.netImport2025 || 0) - (sa.netImport2025 || 0);
+      if (metric === 'balance') return compareDesc(sa.demandMinusGen2025, sb.demandMinusGen2025);
       if (metric === 'perCapita') return (sb.perCapitaKWh || 0) - (sa.perCapitaKWh || 0);
       if (metric === 'cagr') return (sb.cagr14thFypPct || 0) - (sa.cagr14thFypPct || 0);
       return (sb.demand2025 || 0) - (sa.demand2025 || 0);
@@ -265,15 +319,15 @@
     const pw = W - L - R;
 
     if (metric === 'balance') {
-      const vals = sorted.map(p => p.snapshot.netImport2025 || 0);
+      const vals = sorted.map(p => p.snapshot.demandMinusGen2025).filter(Number.isFinite);
       const maxAbs = Math.max(500, ...vals.map(v => Math.abs(v))) * 1.05;
       const zeroX = L + pw / 2;
       const halfW = pw / 2;
 
       const rowsSvg = sorted.map((p, i) => {
-        const v = p.snapshot.netImport2025 || 0;
+        const v = p.snapshot.demandMinusGen2025;
         const y = T + i * rowH;
-        const w = (Math.abs(v) / maxAbs) * halfW;
+        const w = Number.isFinite(v) ? (Math.abs(v) / maxAbs) * halfW : 0;
         const x = v >= 0 ? zeroX : zeroX - w;
         const fill = v >= 0 ? '#c86428' : '#1b7a69';
         const isSel = p.code === activeCode;
@@ -282,16 +336,16 @@
         return `<g class="ed-svg-row${isSel ? ' is-picked' : ''}" data-pick-prov="${p.code}" style="cursor:pointer">
           <rect x="0" y="${y}" width="${W}" height="${rowH - 2}" fill="${isSel ? '#e6f2ec' : 'transparent'}" rx="3"/>
           <text x="${L - 8}" y="${y + 14}" text-anchor="end" font-size="12" font-weight="${isSel ? '700' : '500'}" fill="#1c3f37">${esc(p.name)}</text>
-          <rect x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(1.5, w).toFixed(1)}" height="${rowH - 8}" fill="${fill}" rx="2.5" opacity="${isSel ? 1 : 0.84}"/>
-          <text x="${labelX.toFixed(1)}" y="${y + 14}" text-anchor="${anchor}" font-size="11.5" fill="${v >= 0 ? '#9c4311' : '#145a4d'}">${v >= 0 ? '+' : ''}${fmt(v, 0)}</text>
+          <rect x="${x.toFixed(1)}" y="${y + 3}" width="${w ? Math.max(1.5, w).toFixed(1) : 0}" height="${rowH - 8}" fill="${fill}" rx="2.5" opacity="${isSel ? 1 : 0.84}"/>
+          <text x="${labelX.toFixed(1)}" y="${y + 14}" text-anchor="${anchor}" font-size="11.5" fill="${v >= 0 ? '#9c4311' : '#145a4d'}">${signedGap(v)}</text>
         </g>`;
       }).join('');
 
       return `<div class="we-swatches" style="margin:0 0 6px">
-        <span><i style="background:#c86428"></i>净受入负荷中心（全社会用电 &gt; 本地规上发电，单位：亿千瓦时）</span>
-        <span><i style="background:#1b7a69"></i>净外送能源基地（全社会用电 &lt; 本地规上发电，单位：亿千瓦时）</span>
+        <span><i style="background:#c86428"></i>正差额：全社会用电 &gt; 规上发电（亿千瓦时）</span>
+        <span><i style="background:#1b7a69"></i>负差额：全社会用电 &lt; 规上发电（亿千瓦时）</span>
       </div>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="全国分省发用电差额双向对比图">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="全国分省全社会用电减规上发电统计差额对比图">
         <line x1="${zeroX}" y1="${T - 4}" x2="${zeroX}" y2="${H - B + 4}" stroke="#7d968c" stroke-width="1.2" stroke-dasharray="3 3"/>
         ${rowsSvg}
       </svg>`;
@@ -431,13 +485,13 @@
     }
 
     // Full historical monthly series (last 120 months or full 2006-2026)
-    const pairs = periods.map((p, i) => [p, values[i]]).filter(([, v]) => Number.isFinite(v));
+    const pairs = periods.map((p, i) => [p, values[i],i]).filter(([, v]) => Number.isFinite(v));
     if (pairs.length < 4) return '<p class="pl-empty">暂无该省月度历史数据。</p>';
 
     const W = 820, H = 265, L = 58, R = 24, T = 20, B = 36;
     const pw = W - L - R, ph = H - T - B;
     const maxV = Math.max(...pairs.map(x => x[1])) * 1.06 || 1;
-    const xAt = i => L + (i / Math.max(1, pairs.length - 1)) * pw;
+    const xAt = i => L + (i / Math.max(1, periods.length - 1)) * pw;
     const yAt = v => T + ph - (v / maxV) * ph;
 
     let grid = '';
@@ -447,14 +501,20 @@
       grid += `<path d="M${L} ${y.toFixed(1)}H${W - R}"/><text x="${L - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end">${fmt(val, 0)}</text>`;
     }
     let ticks = '';
-    pairs.forEach(([ym], i) => {
-      if ((ym.endsWith('-01') && Number(ym.slice(0, 4)) % 3 === 0) || i === pairs.length - 1) {
+    periods.forEach((ym, i) => {
+      if ((ym.endsWith('-01') && Number(ym.slice(0, 4)) % 3 === 0 && i < periods.length-12) || i === periods.length - 1) {
         ticks += `<text x="${xAt(i).toFixed(1)}" y="${H - 10}" text-anchor="middle">${ym}</text>`;
       }
     });
 
-    const dPath = pairs.map(([, v], i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
-    const area = `${dPath} L${xAt(pairs.length - 1).toFixed(1)} ${(T + ph).toFixed(1)} L${xAt(0).toFixed(1)} ${(T + ph).toFixed(1)} Z`;
+    const runs = [];
+    for (const point of pairs) {
+      if (!runs.length || runs.at(-1).at(-1)[2]+1 !== point[2]) runs.push([]);
+      runs.at(-1).push(point);
+    }
+    const line = run => run.map(([,v,i],j)=>(j?'L':'M')+xAt(i).toFixed(1)+' '+yAt(v).toFixed(1)).join(' ');
+    const dPath = runs.map(line).join(' ');
+    const area = runs.map(run=>line(run)+' L'+xAt(run.at(-1)[2])+' '+(T+ph)+' L'+xAt(run[0][2])+' '+(T+ph)+' Z').join(' ');
 
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titleLabel)} 月度全社会用电量长周期序列">
       <g class="pl-grid">${grid}</g>
@@ -506,7 +566,7 @@
         </a>
         <a href="#demand/cn" data-switch-mode="cn" class="pl-mode-tab${state.mode === 'cn' ? ' is-active' : ''}">
           <strong>中国全国及 31 省区全社会用电量</strong>
-          <span>2025 破 10 万亿里程碑 · 2026 年 1—10 月分产结构 · 31 省发用平衡与 214 期月度序列</span>
+          <span>2025 破 10 万亿里程碑 · 2026 年 1—10 月分产结构 · 31 省用电与规上发电对比、214 期月度序列</span>
         </a>
       </nav>`;
 
@@ -679,7 +739,7 @@
             </dl>
             <div class="pl-download">
               <a download href="./assets/public-data/world-electricity-demand.csv">全球 35 国用电 CSV ↓</a>
-              <a download href="./assets/public-data/china-provincial-demand.csv">国内 31 省用电 CSV ↓</a>
+              <a download data-cn-dl-all href="./assets/public-data/china-provincial-demand.csv">国内 31 省用电 CSV ↓</a>
               <a href="#world/elec">对照各国终端电气化率 →</a>
             </div>
           </section>
@@ -714,16 +774,16 @@
       let provChartKey = '';
       if (state.cnProvChart === 'annual') {
         provChartHtml = buildProvAnnualSvg(prov, cn.annualYears);
-        provChartKey = '<div class="we-swatches"><span><i style="background:#116b60"></i>全社会用电量（2007—2025，亿千瓦时）</span><span><i style="background:#c86428"></i>本地规模以上工业发电量（2011—2025，亿千瓦时；差额体现跨省净受入/净外送）</span></div>';
+        provChartKey = '<div class="we-swatches"><span><i style="background:#116b60"></i>全社会用电量（2007—2025，亿千瓦时）</span><span><i style="background:#c86428"></i>规模以上工业发电量（2011—2025，亿千瓦时；统计差额不代表跨省交换电量）</span></div>';
       } else {
         provChartHtml = buildProvMonthlySvg(prov, cn, state.cnProvChart, state.cnSubgrid);
-        provChartKey = `<div class="we-swatches"><span><i style="background:#116b60"></i>${prov.monthly2024_2026 ? '月度用电序列（2006-03 至 2026-10，注：统计局 1—2 月合并发布未单列）' : '月度全社会用电量（2006-03 至 2023-12 共 214 期，Power-Lab / 统计局口径）'}</span></div>`;
+        provChartKey = `<div class="we-swatches"><span><i style="background:#116b60"></i>${prov.monthly2024_2026 ? '月度用电量（2006-03 至 2026-10，2024年起1—2月合计另列，单月留空）' : '月度全社会用电量（2006-03 至 2023-12 共 214 期，Power-Lab / 统计局口径）'}</span></div>`;
       }
 
       const sortedProvs = [...filteredProvs].sort((a, b) => {
         const sa = a.snapshot, sb = b.snapshot;
-        if (state.cnSort === 'balance') return (sb.netImport2025 || 0) - (sa.netImport2025 || 0);
-        if (state.cnSort === 'selfSuff') return (sb.selfSuffPct || 0) - (sa.selfSuffPct || 0);
+        if (state.cnSort === 'balance') return compareDesc(sa.demandMinusGen2025, sb.demandMinusGen2025);
+        if (state.cnSort === 'selfSuff') return compareDesc(sa.genDemandRatioPct, sb.genDemandRatioPct);
         if (state.cnSort === 'perCapita') return (sb.perCapitaKWh || 0) - (sa.perCapitaKWh || 0);
         if (state.cnSort === 'cagr') return (sb.cagr14thFypPct || 0) - (sa.cagr14thFypPct || 0);
         return (sb.demand2025 || 0) - (sa.demand2025 || 0);
@@ -733,6 +793,7 @@
         ${modeSwitch}
 
         <section class="pl-sheet ed-nat-banner">
+          <p><a href="#load/national" style="font-weight:700;color:#08655f">全国全社会用电量预测 →</a>　查看2026年后两个月和2027年逐月预测、分产业增量及历史回测。</p>
           <div class="pl-charthead">
             <div>
               <div class="pl-kicker">国家能源局（NEA）· 中电联（CEC）官方发布</div>
@@ -785,11 +846,12 @@
           <div class="pl-charthead">
             <div>
               <div class="pl-kicker">31 省区空间格局 · 点击任一条形联动下方单省工作台</div>
-              <h2>全国分省全社会用电量与“西电东送·北电南供”发用电平衡</h2>
+              <h2>分省全社会用电量与规模以上工业发电量对比</h2>
+              <p>统计差额＝全社会用电量−规上发电量。两项统计范围不同，差额不是跨省受送电实绩。</p>
             </div>
             <div class="pl-vtabs" role="tablist">
               <button type="button" data-cn-rank="demand" aria-pressed="${state.cnRankMetric === 'demand'}">2025 用电量排名</button>
-              <button type="button" data-cn-rank="balance" aria-pressed="${state.cnRankMetric === 'balance'}">净受入 vs 净外送差额</button>
+              <button type="button" data-cn-rank="balance" aria-pressed="${state.cnRankMetric === 'balance'}">用电减规上发电统计差额</button>
               <button type="button" data-cn-rank="perCapita" aria-pressed="${state.cnRankMetric === 'perCapita'}">人均用电量 (kWh/人)</button>
               <button type="button" data-cn-rank="cagr" aria-pressed="${state.cnRankMetric === 'cagr'}">“十四五”年均增速</button>
             </div>
@@ -810,9 +872,10 @@
                 ${cn.provinces.map(p => `<option value="${p.code}"${p.code === prov.code ? ' selected' : ''}>#${p.snapshot.rank2025} ${esc(p.name)}（${fmt(p.snapshot.demand2025, 1)} 亿）</option>`).join('')}
               </select>
               <div class="pl-vtabs" role="tablist">
-                <button type="button" data-cn-pchart="annual" aria-pressed="${state.cnProvChart === 'annual'}">年度发用电双轨</button>
+                <button type="button" data-cn-pchart="annual" aria-pressed="${state.cnProvChart === 'annual'}">年度用电与规上发电</button>
                 <button type="button" data-cn-pchart="seasonal" aria-pressed="${state.cnProvChart === 'seasonal'}">1—12月季节叠图</button>
                 <button type="button" data-cn-pchart="monthly" aria-pressed="${state.cnProvChart === 'monthly'}">2006—${prov.monthly2024_2026 ? '2026' : '2023'} 月度全序列</button>
+                ${prov.monthlySource ? '<a href="#load/monthly">核对五省区月表与预测 →</a>' : ''}
               </div>
             </div>
           </div>
@@ -830,10 +893,10 @@
           <p class="ed-prov-note"><strong>产业与保供特征：</strong>${esc(ps.note)} <a href="${esc(ps.sourceUrl)}" target="_blank" rel="noopener noreferrer">查看 ${esc(ps.sourceName)} 出处 ↗</a></p>
 
           <div class="pl-kpis we-kpis-6">
-            <div><span>2025 全社会用电量</span><strong>${fmt(ps.demand2025, 1)} <em>亿kWh</em></strong><small>全国第 ${ps.rank2025} 位 · 占全国 ${fmtPct(ps.nationalSharePct, false, 2)}</small></div>
+            <div><span>2025 全社会用电量</span><strong>${fmt(ps.demand2025, 2)} <em>亿kWh</em></strong><small>全国第 ${ps.rank2025} 位 · 占全国 ${fmtPct(ps.nationalSharePct, false, 2)}</small></div>
             <div><span>“十四五”年均增速</span><strong>${fmtPct(ps.cagr14thFypPct, true)}</strong><small>2020年 ${fmt(ps.demand2020, 0)} 亿 → 2025年 ${fmt(ps.demand2025, 0)} 亿</small></div>
-            <div><span>2025 规上总发电量</span><strong>${fmt(ps.gen2025, 1)} <em>亿kWh</em></strong><small>水核风光清洁发电占比 ${fmtPct(ps.cleanShareGenPct)}</small></div>
-            <div><span>发用电平衡角色</span><strong>${ps.netImport2025 >= 0 ? '+' : ''}${fmt(ps.netImport2025, 0)} <em>亿</em></strong><small>${esc(ps.balanceRole)} · 自给率 ${fmtPct(ps.selfSuffPct)}${ps.cecOfficialExport2025 ? '（CEC净外送 ' + fmtInt(ps.cecOfficialExport2025) + ' 亿）' : ''}</small></div>
+            <div><span>2025 规上发电量</span><strong>${fmt(ps.gen2025, 2)} <em>亿kWh</em></strong><small>水核风光清洁发电占比 ${fmtPct(ps.cleanShareGenPct)}</small></div>
+            <div><span>用电减规上发电统计差额</span><strong>${signedGap(ps.demandMinusGen2025)} <em>亿kWh</em></strong><small>规上发电与用电之比 ${fmtPct(ps.genDemandRatioPct)}${Number.isFinite(ps.cecOfficialExport2025) ? (prov.code === '64' ? '；跨区外送超过 ' : '；另据中电联，净外送 ') + fmtInt(ps.cecOfficialExport2025) + ' 亿千瓦时' : ''}</small></div>
             <div><span>人均全社会用电量</span><strong>${fmtInt(ps.perCapitaKWh)} <em>kWh/人</em></strong><small>常住人口 ${fmt(ps.populationWan, 0)} 万人</small></div>
             <div><span>${ps.ytd2026 ? esc(ps.ytd2026.period) : '2025 数据口径'}</span><strong>${ps.ytd2026 ? fmt(ps.ytd2026.demandYiKWh, 1) + ' <em>亿</em>' : esc(ps.basis2025)}</strong><small>${ps.ytd2026 ? esc(ps.ytd2026.note.slice(0, 28)) + '…' : '<a href="#atlas" class="pl-gridjump">联动查看该省分电源地图 →</a>'}</small></div>
           </div>
@@ -842,20 +905,20 @@
         <section class="pl-overview">
           <div class="we-table-head">
             <div class="pl-overview-head">
-              <h3>全国 31 省（区、市）全社会用电量与发用电平衡对账总表（2007—2025）</h3>
-              <p>单位：亿千瓦时（10 亿千瓦时 = 1 TWh）。“用电−规上发电”为正代表受端净受入电量，为负代表送端净外送电量；表中严格标注各省 2025 年统计披露口径与官方出处。</p>
+              <h3>全国 31 省（区、市）全社会用电量与规上发电量对照表（2007—2025）</h3>
+              <p>单位：亿千瓦时（10 亿千瓦时 = 1 TWh）。${esc(CN_SCOPE)}</p>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
               <label class="we-sort-label">排序
                 <select data-cn-sort>
                   <option value="demand"${state.cnSort === 'demand' ? ' selected' : ''}>2025 全社会用电量</option>
-                  <option value="balance"${state.cnSort === 'balance' ? ' selected' : ''}>净受入差额（用电−发电）</option>
-                  <option value="selfSuff"${state.cnSort === 'selfSuff' ? ' selected' : ''}>本地发电自给率（%）</option>
+                  <option value="balance"${state.cnSort === 'balance' ? ' selected' : ''}>统计差额（用电−规上发电）</option>
+                  <option value="selfSuff"${state.cnSort === 'selfSuff' ? ' selected' : ''}>规上发电与用电之比（%）</option>
                   <option value="perCapita"${state.cnSort === 'perCapita' ? ' selected' : ''}>人均用电量（kWh/人）</option>
                   <option value="cagr"${state.cnSort === 'cagr' ? ' selected' : ''}>“十四五”年均增速</option>
                 </select>
               </label>
-              <a class="ed-dl-btn" download href="./assets/public-data/china-provincial-demand.csv">下载 31 省对账总表 CSV ↓</a>
+              <a class="ed-dl-btn" download data-cn-dl-all href="./assets/public-data/china-provincial-demand.csv">下载 31 省对照表 CSV ↓</a>
               <button type="button" class="ed-dl-btn is-ghost" data-cn-dl-one>导出 ${esc(prov.name)} 月度+年度 CSV ↓</button>
             </div>
           </div>
@@ -864,8 +927,8 @@
               <thead>
                 <tr>
                   <th>排名</th><th>省区市</th><th>区域</th><th>2020 (亿)</th><th>2023 (亿)</th><th>2024 (亿)</th>
-                  <th>2025 用电量</th><th>十四五 CAGR</th><th>2025 规上发电</th><th>用电−发电</th>
-                  <th>自给率</th><th>人均 (kWh)</th><th>口径与官方出处</th>
+                  <th>2025 用电量</th><th>十四五 CAGR</th><th>2025 规上发电</th><th>用电−规上发电</th>
+                  <th>规上发电/用电</th><th>人均 (kWh)</th><th>口径与官方出处</th>
                 </tr>
               </thead>
               <tbody>
@@ -878,11 +941,11 @@
                     <td>${fmt(s.demand2020, 0)}</td>
                     <td>${fmt(s.demand2023, 0)}</td>
                     <td>${s.demand2024 ? fmt(s.demand2024, 1) : '—'}</td>
-                    <td><b>${fmt(s.demand2025, 1)}</b></td>
+                    <td><b>${fmt(s.demand2025, 2)}</b></td>
                     <td class="pl-up">${fmtPct(s.cagr14thFypPct, true)}</td>
-                    <td>${fmt(s.gen2025, 1)}</td>
-                    <td class="${(s.netImport2025 || 0) >= 0 ? 'pl-up' : 'pl-down'}">${s.netImport2025 >= 0 ? '+' : ''}${fmt(s.netImport2025, 0)}</td>
-                    <td>${fmtPct(s.selfSuffPct)}</td>
+                    <td>${fmt(s.gen2025, 2)}</td>
+                    <td class="${s.demandMinusGen2025 > 0 ? 'pl-up' : s.demandMinusGen2025 < 0 ? 'pl-down' : ''}">${signedGap(s.demandMinusGen2025)}</td>
+                    <td>${fmtPct(s.genDemandRatioPct)}</td>
                     <td>${fmtInt(s.perCapitaKWh)}</td>
                     <td><span class="ed-badge">${esc(s.basis2025)}</span> <a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">出处 ↗</a></td>
                   </tr>`;
@@ -894,7 +957,7 @@
 
         <div class="pl-bottom">
           <section>
-            <h3>国内电力需求与发用电平衡口径说明</h3>
+            <h3>国内电力需求与发用电统计口径说明</h3>
             ${(payload.methodologyNotes || []).map(n => `<p>${esc(n)}</p>`).join('')}
           </section>
           <section class="pl-origin">
@@ -903,7 +966,7 @@
               ${(payload.sources || []).slice(2).map(src => `<dt>出处</dt><dd><a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.name)} ↗</a></dd>`).join('')}
             </dl>
             <div class="pl-download">
-              <a download href="./assets/public-data/china-provincial-demand.csv">下载 31 省全社会用电 CSV ↓</a>
+              <a download data-cn-dl-all href="./assets/public-data/china-provincial-demand.csv">下载 31 省全社会用电 CSV ↓</a>
               <a href="#atlas/${esc(state.cnCode || '44')}">前往 31 省供需与电源地图 →</a>
               <a href="#load/hvac">前往各电网空调降温采暖负荷 →</a>
             </div>
@@ -982,6 +1045,12 @@
         return;
       }
 
+      if (e.target.closest('[data-cn-dl-all]')) {
+        e.preventDefault();
+        triggerCsvDownload('china-provincial-demand.csv', provincialCsvRows(payload.china));
+        return;
+      }
+
       if (e.target.closest('[data-cn-dl-one]')) {
         const prov = payload.china.provinces.find(p => p.code === state.cnCode) || payload.china.provinces[0];
         const rows = [['频率', '期间', '省区', '全社会用电量_亿千瓦时', '规上发电量_亿千瓦时']];
@@ -994,6 +1063,7 @@
         });
         if (Array.isArray(prov.monthly2024_2026)) {
           (payload.china.monthlyPeriods2024_2026 || []).forEach((ym, i) => {
+            if (ym.endsWith('-02') && prov.janFebTotals?.[ym.slice(0,4)]) rows.push(['1—2月合计', ym.slice(0,4)+'年1—2月', prov.name, prov.janFebTotals[ym.slice(0,4)], '']);
             if (prov.monthly2024_2026[i] !== null) rows.push(['月度', ym, prov.name, prov.monthly2024_2026[i], '']);
           });
         }

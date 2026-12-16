@@ -15,12 +15,16 @@ Enforces:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
 
-from synthesize_domain_trends import ALLOWED_TRIGGERS, ASEAN6_IDS, DOMAINS, TARGETS, validate_single_card
+from demand_comparison import binding_errors as domestic_errors
+from synthesize_domain_trends import (ALLOWED_TRIGGERS, ASEAN6_IDS, DOMAINS, TARGETS,
+                                      validate_card_structure, validate_single_card)
 from reconcile_prose_numbers import run_reconciliation
+from trend_evidence import check_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 TRENDS_PATH = ROOT / "data" / "trends" / "domain-trends.json"
@@ -29,7 +33,7 @@ WE_PATH = ROOT / "assets" / "public-data" / "world-energy.json"
 ED_PATH = ROOT / "assets" / "public-data" / "electricity-demand.json"
 
 
-def main() -> int:
+def main(mode="shadow", *, output_dir: Path | None = None) -> int:
     if not TRENDS_PATH.is_file():
         print("Missing data/trends/domain-trends.json", file=sys.stderr)
         return 1
@@ -46,7 +50,8 @@ def main() -> int:
     expected_pairs = {(t, d) for t in TARGETS for d in DOMAINS}
     got_pairs = {(c.get("targetId"), c.get("domainId")) for c in cards}
     assert len(expected_pairs) == 49, f"Expected 49 target×domain combinations, got {len(expected_pairs)}"
-    assert got_pairs == expected_pairs, f"7x7 matrix mismatch: missing {expected_pairs - got_pairs}"
+    assert len(cards) == len(expected_pairs) and got_pairs == expected_pairs, f"7x7 matrix mismatch: missing {expected_pairs - got_pairs} or duplicate card"
+    assert len({c['cardId'] for c in cards}) == len(cards), 'Duplicate trend card ID'
 
     for card in cards:
         meta = card.get("synthesisMeta") or {}
@@ -101,23 +106,44 @@ def main() -> int:
     # Also validate any review queue draft-*.json files if present (skip archive-manifest.json)
     rev_dir = ROOT / "data" / "review" / "trends"
     rev_checked = 0
+    pending_conflicts = 0
     if rev_dir.is_dir():
         for rf in sorted(rev_dir.glob("draft-*.json")):
             r_data = json.loads(rf.read_text("utf-8"))
             assert r_data.get("triggerEvent") in ALLOWED_TRIGGERS
             for rc in r_data.get("cards", []):
-                validate_single_card(rc, valid_kg_ids)
+                if 'trendEvidenceVersion' in r_data:
+                    validate_single_card(rc, valid_kg_ids)
+                    continue
+                # Historical drafts may predate the new clauses. Keep every
+                # pre-existing check, flag new conflicts without rewriting the
+                # queue or treating pending material as the active edition.
+                validate_card_structure(rc, valid_kg_ids)
+                errors = domestic_errors(rc)
+                if errors:
+                    raise ValueError(f"{rc['cardId']}: 口径核对失败：{'；'.join(errors)}")
+                problems, _ = check_evidence(rc)
+                if problems:
+                    pending_conflicts += 1
+                    print(f"[PENDING ONLY] {rf.name} {rc['cardId']} 定向口径待复核，不得用于发布。", file=sys.stderr)
             rev_checked += 1
 
     # Batch 0c: Execute full-text prose number reconciliation in 2-week shadow mode
-    run_reconciliation(mode="shadow", trends_path=TRENDS_PATH)
+    rc, summary = run_reconciliation(mode=mode, trends_path=TRENDS_PATH, output_dir=output_dir)
+    if rc and mode == "enforce":
+        return rc
+    if rc:
+        raise ValueError("趋势专报对象或口径不匹配，请核对原始依据")
 
     print(
         f"Domain trends verified: {len(cards)} Full-Matrix (7x7) DeepSeek iterative-loop monographs & 6 chart benchmark suites, "
-        f"100% engine assertion, KG provenance & live dataset numeric match passed (review drafts checked: {rev_checked})."
+        f"engine, graph and selected bindings ({summary['boundClaimCards']} cards, {summary['boundClaimCount']} current-status fields) checked; "
+        f"general tokens in shadow mode (draft files: {rev_checked}, pending cards with scope conflicts: {pending_conflicts})."
     )
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description='Validate the trend edition without publishing it')
+    parser.add_argument('--output-dir', type=Path, help='Custom shadow audit directory')
+    raise SystemExit(main(output_dir=parser.parse_args().output_dir))

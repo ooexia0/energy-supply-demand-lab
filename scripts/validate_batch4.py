@@ -2,11 +2,15 @@
 """Strict automated validator for Batch 4 ('Power-to-Economy' Monitor & Monthly Coupling Brief)."""
 from __future__ import annotations
 
-import csv
 import json
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
+
+if __package__:
+    from . import generate_monthly_econ_brief as monthly
+else:
+    import generate_monthly_econ_brief as monthly
 
 ROOT = Path(__file__).resolve().parents[1]
 ECON_PATH = ROOT / "data" / "econ" / "power-economy-monitor.json"
@@ -50,6 +54,44 @@ def check_url(u: str, ctx: str) -> None:
         fail(f"{ctx}: secondary repost portal prohibited: '{u}'")
 
 
+def validate_monthly_briefs(doc: dict, nbs_months: dict, econ: dict, demand: dict) -> int:
+    """Check the actual intersection, then replay each check from its labelled source field."""
+    common = monthly.matched_months(nbs_months, econ)
+    latest = common[0]
+    briefs = doc.get("briefs", [])
+    months = [b.get("targetMonth", "") for b in briefs]
+    if (doc.get("latestMatchedMonth") != latest or not months or months[0] != latest
+            or months != sorted(set(months), reverse=True) or not set(common).issubset(months)):
+        raise ValueError(f"expected unique, descending briefs covering {common}; latest common month is {latest}")
+    if doc.get("sourceFingerprint") != monthly.source_fingerprint(latest, nbs_months[latest], econ):
+        raise ValueError(f"{latest} source fingerprint out of date")
+
+    # This public series covers only some periods. A missing new YTD there is not a proxy for another month.
+    demand_periods = {s["period"]: s for s in demand["china"]["national"]["sectoralPeriods"]}
+    periods = {p["periodId"]: p for p in econ["monthlyMainTable"]["periods"]}
+    count = 0
+    for b in briefs:
+        ym = b["targetMonth"]
+        if not monthly.MONTH.fullmatch(ym) or b.get("briefId") != f"BRIEF-ECON-{ym}":
+            raise ValueError(f"invalid monthly brief ID for {ym}")
+        year, mm = ym.split("-")
+        for pid, key in ((ym, f"{year}年{int(mm)}月"), (f"{year}-01_{mm}", f"{year}年1—{int(mm)}月")):
+            if key in demand_periods and pid in periods:
+                ref = demand_periods[key]
+                p = periods[pid]
+                if (p.get("totalYiKWh"), p.get("totalYoYPct")) != (ref["totalYiKWh"], ref["yoyPct"]):
+                    raise ValueError(f"{pid} total electricity mismatch vs electricity-demand.json")
+        if ym not in common:
+            if b.get("numericAudit") != monthly.pending_audit():
+                raise ValueError(f"{ym} missing historical source; audit must be pending")
+            continue
+        replayed = monthly.audit_brief(b, nbs_months[ym], econ)
+        if b.get("numericAudit") != replayed:
+            raise ValueError(f"{ym} numericAudit does not match replayed checks")
+        count += len(replayed["checks"])
+    return count
+
+
 def main() -> None:
     if not ECON_PATH.is_file():
         fail(f"missing {ECON_PATH}")
@@ -81,6 +123,7 @@ def main() -> None:
         rids = [r["id"] for r in p["sectors"]]
         if rids != expected_row_ids:
             fail(f"monthlyMainTable[{pid}] sector row order mismatch: {rids}")
+        monthly.check_sector_pulls(p)
         by_id = {r["id"]: r for r in p["sectors"]}
         pull_sum = sum(float(by_id[k]["pullPp"]) for k in ("primary", "secondary", "tertiary", "residential"))
         if abs(pull_sum - float(p["totalYoYPct"])) > 0.16:
@@ -94,12 +137,10 @@ def main() -> None:
     if unpublished_main_cells < 5:
         fail("expected unpublished sub-period rows in monthlyMainTable to strictly show '未发布' without interpolation")
 
-    # Verify parity with electricity-demand.json
+    # Keep the original historical comparison, independently of which issue is newest.
     demand = json.loads(DEMAND_JSON.read_text(encoding="utf-8"))
-    nea_periods = {sp["period"]: sp for sp in demand["china"]["national"]["sectoralPeriods"]}
-    p_ytd10 = next(p for p in periods if p["periodId"] == "2026-01_10")
-    if p_ytd10["totalYiKWh"] != nea_periods["2026年1—10月"]["totalYiKWh"] or p_ytd10["totalYoYPct"] != nea_periods["2026年1—10月"]["yoyPct"]:
-        fail("2026-01_10 total electricity mismatch vs electricity-demand.json")
+    if not any(s["period"] == "2026年1—10月" for s in demand["china"]["national"]["sectoralPeriods"]):
+        fail("missing historical 2026年1—10月 reference in electricity-demand.json")
 
     # 2. Validate 6 Emerging Sub-Sectors Table
     emerg = econ.get("emergingSubsectorsTable", {})
@@ -192,25 +233,13 @@ def main() -> None:
         fail("macroPriceReference[2026-10] PPI/retail actuals mismatch")
 
     # 4. Validate Monthly Power-Economy Coupling Briefs
-    if brief_doc.get("latestMatchedMonth") != "2026-10":
-        fail(f"expected latestMatchedMonth='2026-10', got {brief_doc.get('latestMatchedMonth')}")
     briefs = brief_doc.get("briefs", [])
-    if len(briefs) < 2:
-        fail(f"expected >=2 compiled monthly briefs (2026-10 and 2026-09), got {len(briefs)}")
-
-    b_oct = briefs[0]
-    if b_oct.get("briefId") != "BRIEF-ECON-2026-10" or not b_oct.get("triggerStatus", {}).get("dualSourceReady"):
-        fail("first brief must be BRIEF-ECON-2026-10 with dualSourceReady=True")
-
-    with ENERGY_CSV.open(encoding="utf-8-sig") as f:
-        csv_rows = [r for r in csv.DictReader(f) if r.get("统计期") == "2026-10" and r.get("地区") == "全国"]
-    csv_gen = next(r for r in csv_rows if r.get("指标") == "规模以上工业发电量")
-    csv_hydro = next(r for r in csv_rows if r.get("指标") == "水力发电量")
-
-    oct_blob = json.dumps(b_oct, ensure_ascii=False)
-    for token in ("8,709", "89,442", "+1.6%", "+3.7%", str(csv_gen["当月值"]), f"{csv_gen['同比(%)']}%", f"{csv_hydro['同比(%)']}%", "+59.4%", "+34.7%"):
-        if token not in oct_blob:
-            fail(f"BRIEF-ECON-2026-10 missing verified numeric anchor '{token}'")
+    if not {"2026-09", "2026-10"}.issubset({b.get("targetMonth") for b in briefs}):
+        fail("missing historical monthly briefs for September or October 2026")
+    try:
+        checked = validate_monthly_briefs(brief_doc, monthly._load_nbs_months(ENERGY_CSV), econ, demand)
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        fail(str(exc))
 
     for b in briefs:
         for src in b.get("sources", []):
@@ -220,7 +249,7 @@ def main() -> None:
         f"[BATCH4-VALID-OK] periods={len(periods)} (unpubMainRows={unpublished_main_cells}) | "
         f"emerging=6 (pubCells={emerg_pub}, unpubCells={emerg_unpub}) | "
         f"products={len(prods)} | guardrails=4 | DPV=鲁苏浙冀粤 & Captive=鲁疆蒙桂滇 | "
-        f"monthlyBriefs={len(briefs)} (latest={brief_doc['latestMatchedMonth']}, 100% numeric parity)"
+        f"monthlyBriefs={len(briefs)} (latest={brief_doc['latestMatchedMonth']}, replayedLocalFields={checked}; not a full-text audit)"
     )
 
 

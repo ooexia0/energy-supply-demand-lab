@@ -104,6 +104,12 @@ def validate_json(path: Path, errors: list[str]):
         sectors = payload.get("sectors", [])
         if not isinstance(sectors, list) or len(sectors) < 10:
             errors.append(f"[结构错误] {path.name} 投入产出衔接矩阵 sectors 数量不足。")
+    elif schema_type == "domestic_demand_endpoints":
+        from demand_comparison import comparison
+        try:
+            comparison(payload)
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append(f"[口径错误] {path.name} 年度全社会用电量：{exc}")
     elif schema_type == "provincial_sector_benchmarks":
         regions = payload.get("regions", [])
         if not isinstance(regions, list) or len(regions) < 5:
@@ -134,6 +140,13 @@ def main() -> int:
             checked += 1
         else:
             errors.append(f"[不支持的文件格式] {path.name}：data/ingest/ 仅允许标准化 .csv 或 .json 文件。")
+
+    # 年度核对表为研究成果，单独校验其与准入数据、地图、预测基期的对应关系。
+    from annual_review import build as validate_annual_review
+    try:
+        validate_annual_review(check=True)
+    except (KeyError, OSError, ValueError, TypeError) as exc:
+        errors.append(f"[年度核对失败] {exc}")
 
     if errors:
         for err in errors:

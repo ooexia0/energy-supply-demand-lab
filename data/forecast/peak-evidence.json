@@ -1,0 +1,224 @@
+{
+  "asOf": "2026-12-15",
+  "sources": {
+    "gdYear": {
+      "publisher": "广州恒运 2025 年报（引广东电网）",
+      "date": "2026-04-10",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225089914.PDF#page=11"
+    },
+    "gdDay": {
+      "publisher": "中国能源报",
+      "date": "2025-07-28",
+      "url": "https://paper.people.com.cn/zgnyb/pc/content/202507/28/content_30091448.html"
+    },
+    "gd26": {
+      "publisher": "南方电网（国务院国资委）",
+      "date": "2026-08-14",
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c35772487/content.html"
+    },
+    "gx": {
+      "publisher": "南方能源监管局",
+      "date": "2026-06-09",
+      "url": "https://www.nea.gov.cn/20260609/ecbce16222504c80a0a255e603925eea/c.html"
+    },
+    "yn": {
+      "publisher": "国家能源局",
+      "date": "2026-06-02",
+      "url": "https://prpq.nea.gov.cn/jnyw/13902.html"
+    },
+    "gz": {
+      "publisher": "贵州电网（人民网贵州频道）",
+      "date": "2026-01-22",
+      "url": "https://gz.people.com.cn/n2/2026/0122/c372080-41479910.html"
+    },
+    "hn": {
+      "publisher": "海南电网（中国能源报）",
+      "date": "2026-04-13",
+      "url": "https://paper.people.com.cn/zgnyb/pad/content/202604/13/content_30151081.html"
+    },
+    "hn26": {
+      "publisher": "海南电网（三亚新闻网）",
+      "date": "2026-05-27",
+      "url": "https://www.sanyarb.com.cn/hainanxinwen/2026/05/27/detail_20260527502146.html"
+    },
+    "river": {
+      "publisher": "华能水电投资者活动记录",
+      "date": "2026-05-22",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-05-22/1225322512.PDF#page=1"
+    },
+    "exchange": {
+      "publisher": "南方电网报（中国煤炭市场网）",
+      "date": "2026-07-21",
+      "url": "https://www.cctd.com.cn/show-19-256257-1.html"
+    },
+    "inGD": {
+      "publisher": "广东电网（广州日报）",
+      "date": "2026-10-24",
+      "url": "https://huacheng.gz-cmc.com/pages/2026/10/24/71f2d35261fd41199a3dd469f76b7972.html"
+    },
+    "gdPlant": {
+      "publisher": "粤电力投资者活动记录",
+      "date": "2026-11-30",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-11-30/1225696636.PDF#page=1"
+    },
+    "baise": {
+      "publisher": "广西百色人大网",
+      "date": "2025-12-16",
+      "url": "https://www.gxbsrd.gov.cn/html/news-view-224972.html"
+    },
+    "dafang": {
+      "publisher": "贵州日报",
+      "date": "2026-08-13",
+      "url": "https://szb.eyesnews.cn/pc/cont/202608/13/content_186396.html"
+    }
+  },
+  "entries": [
+    {
+      "id": "gd",
+      "period": "2025-07",
+      "label": "系统峰值",
+      "display": "约 16,500 万千瓦",
+      "ref": "gdYear",
+      "note": "7 月 17 日记录与年度最高系统负荷的披露精度一致。仅用作 7 月统调峰值代理。",
+      "key": "proxy",
+      "value": 16500,
+      "also": "gdDay"
+    },
+    {
+      "id": "gd",
+      "period": "2026-08-11",
+      "label": "最高用电负荷",
+      "display": "1.76 亿千瓦",
+      "ref": "gd26",
+      "note": "当日高值，未确认全月统调口径。"
+    },
+    {
+      "id": "gx",
+      "period": "2026-05-27",
+      "label": "系统负荷",
+      "display": "3,967.7 万千瓦",
+      "ref": "gx",
+      "note": "截至该日的纪录，不代替月度统调峰值。"
+    },
+    {
+      "id": "yn",
+      "period": "2026 年内至 6 月初",
+      "label": "用电负荷",
+      "display": "突破 4,000 万千瓦",
+      "ref": "yn",
+      "note": "公开资料只给出突破值，未给出准确峰值和发生月份。"
+    },
+    {
+      "id": "gz",
+      "period": "2026-01-21",
+      "label": "统调负荷",
+      "display": "3,008 万千瓦",
+      "ref": "gz",
+      "note": "晚峰纪录。用电底表合并 1—2 月，不拆算 1 月电量。"
+    },
+    {
+      "id": "hn",
+      "period": "2025-08",
+      "label": "系统峰值",
+      "display": "816.9 万千瓦",
+      "ref": "hn",
+      "note": "2025 年 8 月 4 日为年内系统最高负荷。仅用作 8 月统调峰值代理。",
+      "key": "proxy",
+      "value": 816.9
+    },
+    {
+      "id": "hn",
+      "period": "2026-05-26",
+      "label": "系统负荷",
+      "display": "902.1 万千瓦",
+      "ref": "hn26",
+      "note": "22 时 19 分的纪录，不代替全月统调峰值。"
+    },
+    {
+      "id": "gx",
+      "period": "2027-03",
+      "label": "百色 1 号煤电机组",
+      "display": "计划 66 万千瓦",
+      "ref": "baise",
+      "note": "按计划月初计入。先核实进度及是否已计入基准装机。",
+      "key": "add_coal",
+      "value": 66,
+      "name": "百色超元1号机组"
+    },
+    {
+      "id": "gx",
+      "period": "2027-06",
+      "label": "百色 2 号煤电机组",
+      "display": "计划 66 万千瓦",
+      "ref": "baise",
+      "note": "按计划月初计入。先核实进度及是否已计入基准装机。",
+      "key": "add_coal",
+      "value": 66,
+      "name": "百色超元2号机组"
+    },
+    {
+      "id": "gz",
+      "period": "2027 年 12 月底",
+      "label": "大方 1 号煤电机组",
+      "display": "计划 66 万千瓦",
+      "ref": "dafang",
+      "note": "月底商运计划，不能计作当月整月可用。2 号机组计划次年 1 月投用。"
+    },
+    {
+      "id": "gd",
+      "period": "2027 年",
+      "label": "粤电力在建机组",
+      "display": "煤电 200、气电约 294.2 万千瓦",
+      "ref": "gdPlant",
+      "note": "公司披露的年度安排，缺少分月进度，不均摊至各月。"
+    },
+    {
+      "id": "gd",
+      "period": "2026 年 1—9 月",
+      "label": "受入西电",
+      "display": "1,714 亿千瓦时",
+      "ref": "inGD",
+      "note": "累计受入西电，不等于各月全口径净受入电量。"
+    },
+    {
+      "id": "all",
+      "period": "2026 年上半年",
+      "label": "南方电网西电东送",
+      "display": "1,081 亿千瓦时",
+      "ref": "exchange",
+      "note": "区域累计送电量，不能当作某一省的净受入电量或顶峰电力。"
+    },
+    {
+      "id": "yn",
+      "period": "2026 年 1—4 月",
+      "label": "澜沧江来水",
+      "display": "较多年平均偏枯约 25%",
+      "ref": "river",
+      "note": "流域时段统计。转为省级水电量需另估弹性，并考虑蓄水调节。"
+    },
+    {
+      "id": "gx",
+      "period": "2026 年 5 月高温期",
+      "label": "火电检修",
+      "display": "计划检修 196 万千瓦",
+      "ref": "gx",
+      "note": "检修时点数据，不能直接扣减未来月份全省煤电能力。"
+    },
+    {
+      "id": "gz",
+      "period": "2026 年 1 月披露",
+      "label": "煤电顶峰能力",
+      "display": "90% 以上",
+      "ref": "gz",
+      "note": "企业披露的阶段性水平，缺少各月机组明细。"
+    },
+    {
+      "id": "yn",
+      "period": "2025 年 7 月披露",
+      "label": "新型储能顶峰能力",
+      "display": "最高 474 万千瓦",
+      "ref": "gdDay",
+      "note": "不同储能时长未拆分，不能直接作为四小时储能容量。"
+    }
+  ]
+}

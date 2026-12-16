@@ -646,6 +646,9 @@ def build_provincial_sector_benchmarks() -> tuple[dict, list[dict]]:
         "regions": regions,
     }
 
+    from annual_basis import harmonize
+    harmonize(regions)
+    payload["statisticalBasis"] = "全社会用电量与分省年度表核对，分项含估算。2025年不变价增速与分地区经济运行表衔接。未取得同口径年值的样本标注为演示，详情见各年 calibration。"
     csv_rows: list[dict] = []
     for reg in regions:
         for yr, ydata in reg["years"].items():
@@ -658,11 +661,11 @@ def build_provincial_sector_benchmarks() -> tuple[dict, list[dict]]:
                 "region": reg["name"],
                 "frequency": "年",
                 "unit": "亿千瓦时",
-                "statistical_basis": "全社会用电量口径（一二三产与城乡居民合计）",
-                "source_name": "国家能源局与省级统计公报",
-                "source_url": "https://data.stats.gov.cn/",
+                "statistical_basis": ydata["calibration"]["breakdown"],
+                "source_name": "分省年度表及来源说明",
+                "source_url": ydata["calibration"]["sourceUrl"] or "https://data.stats.gov.cn/",
                 "period": yr,
-                "value": f"{tot_elec:.1f}",
+                "value": f"{tot_elec:.2f}",
             })
             csv_rows.append({
                 "series_code": f"ING-{reg['regionCode']}-GDP-REAL20",
@@ -671,9 +674,9 @@ def build_provincial_sector_benchmarks() -> tuple[dict, list[dict]]:
                 "region": reg["name"],
                 "frequency": "年",
                 "unit": "亿元",
-                "statistical_basis": "2020年不变价链式折算口径",
-                "source_name": "国家统计局与省级统计公报",
-                "source_url": "https://data.stats.gov.cn/",
+                "statistical_basis": "不变价模型基数，分项按权重估算",
+                "source_name": "模型估计，2025年增速据分地区年度表",
+                "source_url": reg["growthSource"],
                 "period": yr,
                 "value": f"{tot_gdp:.1f}",
             })
@@ -684,12 +687,12 @@ def main() -> int:
     INGEST_DIR.mkdir(parents=True, exist_ok=True)
     io_data = build_io_power_linkage()
     (INGEST_DIR / "china-io-power-linkage-2020.json").write_text(
-        json.dumps(io_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(io_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     bench_data, csv_rows = build_provincial_sector_benchmarks()
     (INGEST_DIR / "provincial-sector-benchmarks.json").write_text(
-        json.dumps(bench_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(bench_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     cols = [
@@ -697,7 +700,7 @@ def main() -> int:
         "unit", "statistical_basis", "source_name", "source_url", "period", "value",
     ]
     with (INGEST_DIR / "provincial-sector-benchmarks.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=cols)
+        writer = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
         writer.writeheader()
         writer.writerows(csv_rows)
 

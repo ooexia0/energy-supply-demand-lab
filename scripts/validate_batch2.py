@@ -77,6 +77,8 @@ def main() -> int:
     assert "2025年6月1日" in m06_txt or "2025 年 6 月 1 日" in m06_txt, "MECH-06 must state 2025-06-01 cutoff!"
     assert ("同类项目" in m06_txt or "同类风电/光伏项目" in m06_txt), "MECH-06 must state peer-project market reference price CFD!"
 
+    from planning_evidence import check_capacity_card
+    check_capacity_card(by_id["MECH-07"], json.loads((ROOT / "data/policy-text/index.json").read_bytes())["documents"])
     m07_txt = json.dumps(by_id["MECH-07"], ensure_ascii=False)
     assert "330" in m07_txt and "165" in m07_txt and "50%" in m07_txt, "MECH-07 must state 330 baseline & >=50% (165) from 2026!"
 
@@ -128,8 +130,8 @@ def main() -> int:
     assert alert_path.is_file(), "Missing data/review/knowledge/mechanism-update-alerts.json (run scan_mechanism_policy_alerts.py)"
 
     print(
-        f"[BATCH-2-VALIDATED] mechanism_cards=15 (4 institutional redlines & 3 verification elements 100% verified) | "
-        f"empirical_tables=3 (verified_cells={v_cnt}, pending_verify_cells={p_cnt}, 0 unsourced numbers)."
+        f"[BATCH-2-VALIDATED] mechanism_cards={len(cards)} (source and rule checks only; MECH-07 pending manual review) | "
+        f"empirical_tables={len(tables)} (cells_marked_verified={v_cnt}, pending_verify_cells={p_cnt}; not editorial approval)."
     )
     return 0
 

@@ -84,10 +84,11 @@
         }
         for (const p of ed.china?.provinces || []) {
           const s = p.snapshot || {};
-          const bal = (s.netImport2025 || 0) >= 0 ? '净受入 +'+Math.round(s.netImport2025)+' 亿' : '净外送 '+Math.round(Math.abs(s.netImport2025))+' 亿';
+          const gap = s.demandMinusGen2025 ?? s.netImport2025;
+          const bal = Number.isFinite(gap) ? '用电减规上发电 ' + fmt(gap) + ' 亿千瓦时' : '发用电差额待核';
           rows.push({
             kind:'国内分省用电',
-            name:p.name+'全社会用电量与发用电平衡（全国第 '+s.rank2025+' 位）',
+            name:p.name+'全社会用电量与发用电差额（全国第 '+s.rank2025+' 位）',
             region:p.region,
             freq:p.monthly2024_2026 ? '年度（2007—2025）+ 月度至 2026-10' : '年度（2007—2025）+ 214期月度',
             value:'2025 用电 '+fmt(s.demand2025)+' 亿kWh · '+bal+' · 人均 '+Math.round(s.perCapitaKWh || 0).toLocaleString('zh-CN')+' kWh',
@@ -335,7 +336,7 @@
             kind:'知识专栏·核心机制',
             name:c.title,
             region:docs || '国家制度与市场规则',
-            freq:'人工主笔核准 · '+c.lastManualVerifiedDate,
+            freq:c.reviewStatus === 'pending_manual_review' ? '本次修订待人工终审' : '人工校验 · '+c.lastManualVerifiedDate,
             value:c.id,
             period:c.effectiveAndCutoffDate.slice(0, 26)+'…',
             source:(c.basisDocuments?.[0]?.title) || '国家发改委/国家能源局',
@@ -430,7 +431,7 @@
             kind:'月度简报',
             name:b.periodTitle,
             region:'全国及重点省区',
-            freq:'双源出齐自动整编',
+            freq:'按两部门共同统计期整编 · 全文待核',
             value:b.issueCode,
             period:b.targetMonth,
             source:'国家统计局 + 国家能源局双源对账',
@@ -447,10 +448,10 @@
             kind:'短期迎峰保供专报',
             name:r.title,
             region:r.regionRole,
-            freq:r.updateCadence,
-            value:r.tightnessLevel,
-            period:r.updatedDate,
-            source:'平台实测数据库与官方公报对账',
+            freq:r.correction?.status || '待人工复核',
+            value:r.headlineJudgment || r.coreContradiction,
+            period:'原编 '+r.updatedDate+(r.correction?.date?' · 勘误 '+r.correction.date:''),
+            source:'本期原文和底表见专报末尾',
             href:'#short-term/'+encodeURIComponent(r.id),
             extra:r.coreContradiction+' '+(r.sections || []).map(s => s.body).join(' ')
           });
@@ -463,10 +464,10 @@
             kind:'每周参阅周报',
             name:b.periodTitle,
             region:'国内外综合',
-            freq:'每周日02:00自动汇总（附防漏项清单）',
-            value:'含 '+(b.calendarAntiOmissionChecklist?.pendingCount || 0)+' 项日历待确认提醒',
+            freq:b.historyStatus==='incomplete'?'历史资料不完整 · 待复核':'周度汇编 · 引用前须复核',
+            value:b.calendarAntiOmissionChecklist?.snapshotAvailable===true && Number.isInteger(b.calendarAntiOmissionChecklist.pendingCount) ? '日历待确认 '+b.calendarAntiOmissionChecklist.pendingCount+' 项':'缺少同期日历，待核',
             period:b.windowStart+' 至 '+b.windowEnd,
-            source:'平台周度多源自动整编',
+            source:'周报所列原发资料',
             href:'#briefs/'+encodeURIComponent(b.briefId),
             extra:(b.keyTakeaways || []).join(' ')
           });
@@ -481,7 +482,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/updates">统一数据更新中心</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

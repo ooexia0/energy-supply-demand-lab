@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,8 @@ REVIEW_HS = DATA / "review" / "hotspots"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auto_publish_verified as apv  # noqa: E402
+from build_provincial_atlas_summary import precipitation_label  # noqa: E402
+from electricity_demand_data import internet_service_observations  # noqa: E402
 from deepseek_engine import (  # noqa: E402
     AWKWARD_AI_COINAGES,
     BANNED_CLICHES,
@@ -140,6 +143,15 @@ def validate_single_topic(topic: dict[str, Any]) -> list[str]:
     if missing:
         errs.append(f"{tid}: unknown cited sources {missing}")
 
+    if tid == "aidc-power-2026":
+        reported = [s for s in topic.get("stats", []) if s.get("periodType") or "互联网数据服务" in s.get("label", "")]
+        if reported != internet_service_stats():
+            errs.append(f"{tid}: 互联网数据服务当月、累计用电量或同比与监测表不符")
+    if tid == "winter-supply-2026":
+        weather_text = [topic.get("dek", ""), *texts, *(s.get("note", "") for s in topic.get("stats", []))]
+        if any(re.search(r"来水距平|来水实测|汛末来水偏枯", t) for t in weather_text):
+            errs.append(f"{tid}: 代表点降水不能作为来水实绩")
+
     for ch in topic.get("charts", []):
         if ch.get("type") not in {"line", "yoy", "bar"} or not ch.get("series"):
             errs.append(f"{tid}: invalid chart {ch.get('id')}")
@@ -233,50 +245,47 @@ def collect_verified_recent_items(digest: dict[str, Any], policies: list[dict[st
     return latest_date, records
 
 
+def internet_service_stats(econ: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    if econ is None:
+        path = DATA / "econ" / "power-economy-monitor.json"
+        econ = json.loads(path.read_text("utf-8")) if path.is_file() else {}
+    rows = internet_service_observations(econ, econ.get("latestMatchedMonth"))
+    if not rows:
+        return [{"label": "互联网数据服务用电", "value": "待核", "unit": "", "note": "尚无可核对的统计期"}]
+    cards = []
+    for row in rows:
+        label = row.pop("periodLabel") + " · 互联网数据服务用电"
+        if "yiKWh" not in row:
+            cards.append({**row, "label": label, "value": "待核", "unit": "", "note": "本期电量、同比或来源不完整"})
+            continue
+        cards.append({**row, "label": label, "value": f"{row['yiKWh']:,}", "unit": "亿千瓦时",
+                      "note": f"同比 {row['yoyPct']:+.1f}% · 行业统计，非全部算力用电"})
+    return cards
+
+
 def refresh_live_topic_stats(topic: dict[str, Any], digest: dict[str, Any]) -> None:
     """Refresh topic.stats from live repository datasets so headline KPIs stay current."""
     tid = topic["id"]
-    linked_cnt = sum(
-        1 for d in (digest.get("days") or [])
-        for it in (d.get("items") or [])
-        if it.get("hotspot") == tid
-    )
-
     if tid == "aidc-power-2026":
-        econ_p = DATA / "econ" / "power-economy-monitor.json"
-        it_yoy = "+40.8%"
-        period_lbl = "2026年1—10月"
-        if econ_p.exists():
-            ec = json.loads(econ_p.read_text("utf-8"))
-            p0 = (ec.get("monthlyMainTable", {}).get("periods") or [{}])[0]
-            period_lbl = p0.get("periodLabel", period_lbl)
-            for s in p0.get("sectors", []):
-                if "数据服务" in str(s.get("label", "")):
-                    v = s.get("yoyPct")
-                    if isinstance(v, (int, float)):
-                        it_yoy = f"+{v:.1f}%"
-        topic["stats"] = [
-            {"label": "2025全国算力中心用电", "value": "1,700", "unit": "亿千瓦时", "note": "占全社会用电1.6% · 基准2030达5,100—8,000亿"},
-            {"label": "互联网数据服务用电同比", "value": it_yoy, "unit": "", "note": f"{period_lbl}官方实测 · 领跑现代服务业"},
-            {"label": "2026已追踪关联一手动态", "value": str(max(linked_cnt, 18)), "unit": "条", "note": f"最新同步至 {topic.get('updated', '2026-12-11')}"},
+        linked_dates = [
+            d.get("date") or "" for d in digest.get("days") or []
+            for it in d.get("items") or [] if it.get("hotspot") == tid
+        ]
+        latest = max(linked_dates, default="")
+        topic["stats"] = internet_service_stats() + [
+            {"label": "关联精选动态", "value": str(len(linked_dates)), "unit": "条",
+             "note": f"最近一条：{latest}" if latest else "按站内已关联条目统计"},
         ]
     elif tid == "winter-supply-2026":
         wea_p = DATA / "weather" / "latest.json"
-        hydro_note = "澜沧江-69.7% · 金沙江-64.3%（汛末来水偏枯）"
-        if wea_p.exists():
-            wea = json.loads(wea_p.read_text("utf-8"))
-            basins = [st for st in wea.get("stations", []) if st.get("group") == "hydro_basin"]
-            parts = []
-            for b in basins[:2]:
-                lm = (b.get("monthly") or [{}])[-1]
-                if isinstance(lm.get("precipAnomPct"), (int, float)):
-                    parts.append(f"{b['name'][:3]}{lm['precipAnomPct']:+.1f}%")
-            if parts:
-                hydro_note = " · ".join(parts) + "（近期流域降水距平）"
+        wea = json.loads(wea_p.read_text("utf-8")) if wea_p.is_file() else {}
+        basin_notes = [precipitation_label(st) for st in wea.get("stations", [])
+                       if st.get("group") == "hydro_basin" and st.get("id") in {"basin_lancang", "basin_jinsha"}]
+        precip_note = "；".join(basin_notes) or "控制区代表点降水数据待核"
         topic["stats"] = [
             {"label": "供暖季全国预计最高负荷", "value": "15.2", "unit": "亿千瓦", "note": "常规电源装机较上年增加约1亿千瓦"},
             {"label": "全国在运虚拟电厂调节力", "value": "2,042.8", "unit": "万千瓦", "note": "在运592个（南方区域496.4万千瓦）"},
-            {"label": "电煤库存与水文边界", "value": "20+", "unit": "天存煤", "note": hydro_note},
+            {"label": "重点电厂存煤与代表点降水", "value": "20+", "unit": "天存煤", "note": precip_note},
         ]
     elif tid == "grid-storage-15fyp-2026":
         topic["stats"] = [
@@ -403,30 +412,15 @@ def evolve_existing_topics(
             topic["timeline"].sort(key=lambda ev: str(ev.get("date") or ""))
             topic["latestLinkedDate"] = max(str(topic.get("latestLinkedDate") or ""), newest_dt)
 
-            # Deterministically refresh relevant judgment & watch entry with latest primary citations
-            latest_ev = new_events_added[-1]
-            cite_tags = "".join(f"[{e['srcId']}]" for e in new_events_added[-2:])
-            if tid == "aidc-power-2026":
-                add_clause = f"12月中旬广东印发“十五五”能源规划明确2030年总装机达3.65亿千瓦，海外美国EIA拟建立数据中心用电年度强制申报制度、得州ERCOT预警2032年用电需求或因算力扩张增至三倍{cite_tags}。"
-                base_j = topic["judgments"][-1]["body"].split("12月中旬广东印发")[0].rstrip()
-                if len(base_j) + len(add_clause) <= 325:
-                    topic["judgments"][-1]["body"] = base_j + add_clause
+            # A new source supports its own event only. Keep previously reviewed judgments intact.
+            latest_ev = max(new_events_added, key=lambda ev: ev["date"])
+            if newest_dt >= cur_updated and newest_dt == topic["timeline"][-1]["date"]:
+                watch = topic.setdefault("watch", [])
+                note = f"近期动态（{newest_dt}）{latest_ev['concise'].rstrip('。')}[{latest_ev['srcId']}]。"
+                if watch and watch[-1].startswith("近期动态（"):
+                    watch[-1] = note
                 else:
-                    topic["watch"][-1] = clean_prose_limit(
-                        f"国内外算力负荷申报与成本分摊机制：持续跟踪广东“十五五”装机落地及美国EIA算力用电申报、供电扩容成本分摊立法进展{cite_tags}。",
-                        310,
-                    )
-            elif tid == "hormuz-2026":
-                add_clause = f"12月8日至11日海峡及阿曼湾再发油轮触雷与卡塔尔方向LNG船遇袭事件，欧洲气价一度脉冲上扬5.3%，但受IEA下调2027年全球石油过剩预期至250万桶/日及需求放缓压制，国际油价单日回落逾4%{cite_tags}。"
-                topic["judgments"][0]["body"] = clean_prose_limit(
-                    "国际能源署月报显示海湾原油出口已回升至战前约八成，但海峡仍处受控通行与局部安全袭扰并存状态[iea-omr]。" + add_clause,
-                    320,
-                )
-            else:
-                topic["watch"][-1] = clean_prose_limit(
-                    f"最新跟踪进展（截至{newest_dt}）：{latest_ev['concise'].rstrip('。')}{cite_tags}。",
-                    310,
-                )
+                    watch.append(note)
 
             maybe_deepseek_refine_judgments(topic, new_events_added, use_deepseek)
             evolved_topics += 1
@@ -448,10 +442,10 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
         },
         {
             "id": "lab-weather",
-            "title": "本平台14个代表城市采暖度日（HDD）与四大水电流域降水距平实测库",
+            "title": "本平台14个代表站采暖度日与四大水电流域控制区代表点降水数据",
             "publisher": "能源电力供需研究平台",
             "date": f"截至{latest_date}",
-            "url": "#weather",
+            "url": "#supply/weather",
             "kind": "data",
         },
     ]
@@ -499,12 +493,12 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
         "title": "2026—2027年迎峰度冬寒潮保供与源荷储顶峰协同",
         "short": "迎峰度冬寒潮保供",
         "kicker": "热点研判 · 季节极值与顶峰保供",
-        "chainTitle": "寒潮降温与枯水约束如何传导至晚峰电力平衡",
+        "chainTitle": "寒潮降温和电源出力变化如何影响晚峰电力平衡",
         "status": "重点跟踪",
         "updated": max(r["date"] for r in cluster_recs),
         "latestLinkedDate": max(r["date"] for r in cluster_recs),
         "tags": ["迎峰度冬", "最高负荷", "电煤库存", "虚拟电厂", "寒潮保供"],
-        "dek": f"2026—2027年供暖季全国最高用电负荷预计达15.2亿千瓦，常规电源装机较上年增加约1亿千瓦，全国电力供需总体紧平衡。面对北方大范围雨雪降温、西南流域汛末来水偏枯与海南等南方局部负荷连创新高的分化态势，保供重心正由年度电量保障转向“高库存电煤托底、跨省错峰互济与2042.8万千瓦虚拟电厂晚峰协同”。",
+        "dek": f"2026—2027年供暖季全国最高用电负荷预计达15.2亿千瓦，常规电源装机较上年增加约1亿千瓦，全国电力供需总体紧平衡。北方大范围雨雪降温和南方部分地区负荷创新高，增加了晚高峰保供压力。需结合燃料库存、水库蓄能、跨省送受电计划以及虚拟电厂实际响应能力，分时段校核供需平衡。",
         "stats": [],
         "judgments": [
             {
@@ -516,8 +510,8 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
                 "body": f"依托能源保供中长期合同机制[ndrc-contract50]，主力电厂存煤保持历史高位，国铁北京局等北方重点辖区电厂存煤可用天数达20天以上[{s_coal}]；同时今冬全国天然气资源保障量超2000亿立方米、储气库实现应储尽储[{s_gas}]，燃料侧对煤电满发顶峰形成坚实支撑。",
             },
             {
-                "head": "西南水电汛末偏枯叠加晚峰光伏归零，时段性顶峰裕度高度依赖跨区互济与覆冰防控",
-                "body": f"站内水文监测显示，入冬前澜沧江、金沙江等流域降水距平偏枯逾六成[lab-weather]，枯水期水电电量与调峰能力受限。在大范围雨雪冰冻天气下，国家电网启动黄色预警强化跨区支援[{s_grid}]，南方高海拔输电通道同步加密覆冰监测消缺以稳住西电东送通道送电能力。",
+                "head": "西南水电顶峰能力需结合入库流量、蓄能和调度计划判断",
+                "body": f"澜沧江、金沙江等流域控制区代表点的降水量不等于入库流量，不能据此认定水电出力受限[lab-weather]。在大范围雨雪冰冻天气下，国家电网启动黄色预警强化跨区支援[{s_grid}]，南方高海拔输电通道同步加密覆冰监测消缺以稳住西电东送通道送电能力。",
             },
             {
                 "head": "全国在运虚拟电厂调节能力突破2042万千瓦，需求侧资源首次成规模参与冬季削峰",
@@ -527,7 +521,7 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
         "timeline": timeline,
         "chain": [
             {"stage": "寒潮与采暖度日跃升", "text": f"冷空气南下推高北方与华东、华中采暖负荷，1℃极端低温可拉动温敏电网峰值负荷上浮2.5%—4.2%[lab-weather][{s_grid}]。"},
-            {"stage": "晚峰无光与枯水叠加", "text": "冬季晚高峰出现在日落后，表后与集中式光伏有效出力接近0%—5%，同时西南流域枯水期水电顶峰受限[lab-weather]。"},
+            {"stage": "晚峰可用出力校核", "text": "冬季日落后光伏出力下降，水电可调出力需按梯级水库蓄能和运行约束另行核算，不能由代表点降水量折算[lab-weather]。"},
             {"stage": "煤电与气电满发托底", "text": f"20天以上高存煤与2000亿方天然气保障支撑常规火电机组稳发满发，平抑跨省电量硬缺口[{s_coal}][{s_gas}]。"},
             {"stage": "覆冰预警与跨区互济", "text": f"特高压及跨省直流利用南北温差与时差开展余缺互济，重点防范雨雪冰冻对输电断面出力的扰动[{s_grid}]。"},
             {"stage": "虚拟电厂与储能削峰", "text": f"2042.8万千瓦在运虚拟电厂与电网侧独立储能响应分时电价信号，精准削减晚峰尖峰负荷[{s_vpp}]。"},
@@ -564,8 +558,8 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
                 "unit": "指数，2021年=100",
                 "from": "2021-12",
                 "index": "2021-12",
-                "tailHref": "#weather",
-                "tailLabel": "查看14站采暖度日与流域来水实测 →",
+                "tailHref": "#supply/weather",
+                "tailLabel": "查看14站采暖度日与控制区代表点降水 →",
                 "note": "以2021年为基期（=100）观测国内原煤与天然气自主保供产量稳步扩张态势。",
                 "series": [
                     {
@@ -598,7 +592,7 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
                 "head": "保供矛盾演变：从“电煤总量保供”转向“极值寒潮短时晚峰与局部断面保供”",
                 "paras": [
                     f"与“十四五”初期相比，当前我国电煤中长期合同全覆盖与铁路直达运力已十分成熟，主力电厂存煤普遍维持在20天以上安全高位，全国层面的年度或月度电量硬缺口已基本消除[ndrc-contract50][{s_coal}]。",
-                    f"今冬真正的考验集中在寒潮极值叠加时段的电力瞬时平衡：一是北方大范围雨雪寒潮期间风电出力受冰冻影响波动、光伏晚峰归零[{s_grid}]；二是西南水电来水偏枯背景下，云贵送粤桂及华中跨省通道需在防覆冰消缺的同时维持高强度晚峰顶峰支援[lab-weather]。",
+                    f"寒潮期间，风电出力可能受冰冻影响，日落后光伏难以支撑晚高峰[{s_grid}]。云贵送粤桂及华中跨省支援能力，需按送端可用出力、通道运行条件和分时送电计划核实。仅凭局地降水不能判断晚峰可送功率[lab-weather]。",
                 ],
             },
             {
@@ -612,7 +606,7 @@ def build_winter_supply_topic(cluster_recs: list[dict[str, Any]], latest_date: s
         "watch": [
             f"寒潮极值负荷突破情况：密切跟踪12月下旬至1月中旬强冷空气影响下全国最高负荷向15.2亿千瓦逼近的实测幅度[{s_peak}]。",
             f"重点区域电厂存煤与气源调峰：跟踪北方枢纽电厂存煤可用天数（当前20天以上）及沿海LNG接收站气化外输压力[{s_coal}][{s_gas}]。",
-            "西南四大水电流域枯水期来水与蓄能：跟踪澜沧江、金沙江梯级水库蓄能消落节奏对西电东送晚峰送电曲线的影响[lab-weather]。",
+            "分列四大水电流域代表点完整月降水距平和本月已统计天数的累计降水量[lab-weather]。另行核实梯级水库入库流量、蓄能及晚峰送电安排。",
             f"虚拟电厂与独立储能实测调用率：观测迎峰度冬尖峰日2042.8万千瓦虚拟电厂的实际响应出力与偏差考核表现[{s_vpp}]。",
         ],
         "sources": sources,
@@ -813,6 +807,20 @@ def build_fyp15_storage_market_topic(cluster_recs: list[dict[str, Any]], latest_
     }
 
 
+def cluster_frequency_charts(slug: str, tag: str, cluster: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Report only the dated items in the screened window, never pad an insufficient series."""
+    counts = Counter(r["date"][:7] for r in cluster if DATE_RE.fullmatch(r.get("date") or ""))
+    if len(counts) < 2:
+        return []
+    return [{
+        "id": f"{slug}-freq", "title": f"{tag}专题关联动态按月分布", "type": "bar", "unit": "条",
+        "from": min(counts), "tailHref": "#hotspot/daily", "tailLabel": "浏览精选动态归档 →",
+        "note": "按本次筛选范围内的实际关联条目统计，首尾月份可能不是完整自然月。",
+        "series": [{"label": "关联动态收录数", "src": "inline",
+                    "points": [{"date": month, "value": counts[month]} for month in sorted(counts)]}],
+    }]
+
+
 def maybe_incubate_future_cluster_with_deepseek(
     unlinked_recs: list[dict[str, Any]],
     existing_ids: set[str],
@@ -828,7 +836,7 @@ def maybe_incubate_future_cluster_with_deepseek(
     by_tag: dict[str, list[dict[str, Any]]] = defaultdict(list)
     generic_tags = {"电力供需", "政策", "国际", "南方区域"}
     for r in unlinked_recs:
-        for tg in r.get("topics", []):
+        for tg in dict.fromkeys(r.get("topics", [])):
             if tg not in generic_tags:
                 by_tag[tg].append(r)
     qualified = [
@@ -876,7 +884,7 @@ def maybe_incubate_future_cluster_with_deepseek(
             "tags": (draft.get("tags") or [top_tag])[:5],
             "dek": clean_prose_limit(draft.get("dek", ""), 260),
             "stats": [
-                {"label": "近30天关联一手动态", "value": str(len(cluster)), "unit": "条", "note": f"覆盖{len({x['publisher'] for x in cluster})}家权威机构"},
+                {"label": "本次筛选关联动态", "value": str(len(cluster)), "unit": "条", "note": f"覆盖{len({x['publisher'] for x in cluster})}家发布机构"},
                 {"label": "最新事件观测日", "value": max(r["date"] for r in cluster)[5:], "unit": "", "note": "谷段流水线自动聚类孵化"},
                 {"label": "全国全社会用电基准", "value": "10.37", "unit": "万亿度", "note": "2025实测同比+5.0%"},
             ],
@@ -886,25 +894,13 @@ def maybe_incubate_future_cluster_with_deepseek(
             ],
             "timeline": [
                 {"date": r["date"], "text": clean_prose_limit(r["title"] + "：" + r["summary"].split("。")[0] + "。", 160), "src": [f"s{i}"]}
-                for i, r in enumerate(sorted(cluster[:6], key=lambda x: x["date"]), 1)
+                for i, r in sorted(enumerate(cluster[:6], 1), key=lambda pair: pair[1]["date"])
             ],
             "chain": [
                 {"stage": clean_prose_limit(c.get("stage", ""), 14), "text": clean_prose_limit(c.get("text", ""), 280)}
                 for c in (draft.get("chain") or [])[:4]
             ],
-            "charts": [
-                {
-                    "id": f"{slug}-freq",
-                    "title": f"{top_tag}专题关联权威动态周度热度演进",
-                    "type": "line",
-                    "unit": "条",
-                    "from": "2026-10",
-                    "tailHref": "#hotspot/daily",
-                    "tailLabel": "浏览2026精选动态归档 →",
-                    "note": "统计站内经一手源核验的该主题精选动态月度收录频次。",
-                    "series": [{"label": "一手动态收录数", "src": "inline", "points": [{"date": "2026-10", "value": 2}, {"date": "2026-11", "value": max(3, len(cluster)//2)}, {"date": "2026-12", "value": len(cluster)}]}],
-                }
-            ],
+            "charts": cluster_frequency_charts(slug, top_tag, cluster),
             "sections": [
                 {"head": clean_prose_limit(s.get("head", ""), 36), "paras": [clean_prose_limit(p, 310) for p in (s.get("paras") or [])[:2]]}
                 for s in (draft.get("sections") or [])[:2]
@@ -936,7 +932,7 @@ def incubate_emergent_topics(
     if len(existing_ids) >= MAX_ACTIVE_TOPICS:
         return incubated
 
-    unlinked = [r for r in recent_records if not r.get("hotspot")]
+    unlinked = [r for r in recent_records if not r.get("hotspot") and not (r.get("digestItemRef") or {}).get("hotspot")]
     buckets: dict[str, list[dict[str, Any]]] = {"winter-supply-2026": [], "grid-storage-15fyp-2026": []}
     remaining: list[dict[str, Any]] = []
 

@@ -1,0 +1,38 @@
+{
+  "period": "2026-10",
+  "asOf": "2026-12-13",
+  "unit": "亿千瓦时",
+  "indicator": "全社会用电量",
+  "sources": {
+    "csg": {"title":"南方电网报｜南方电网经营区前十月全社会用电量同比增长6.8%", "date":"2026-12-04", "url":"https://www.csg.cn/xwzx/2026/2026gsyw/202612/t20261204_359244.html"},
+    "nea": {"title":"国家能源局｜10月份全社会用电量", "date":"2026-11-23", "url":"https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"},
+    "gx": {"title":"广西统计局｜10月全社会用电量（广西电网初步数据）", "date":"2026-11-30", "url":"http://tjj.gxzf.gov.cn/tjsj/jdsj/qqydsj/2026_qqydjs/t28395499.shtml", "attachment":"W020261203379203531933_ORIGIN.jpg", "sha256":"794778a064eb51460d9aa37fe8796f8b6eb6fafb8c6eabcb0818e3b072aa8c32"},
+    "yn10": {"title":"云南省统计局｜1—10月全省经济运行总体平稳，第二部分", "date":"2026-11-19", "url":"https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jjyx/ynjjyx/202611/t20261120_4386058.html"},
+    "yn09": {"title":"云南省统计局｜2026年9月统计月报·能源表", "date":"2026-11-04", "url":"https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/sjjd_517/202611/P020261110521697458276.xlsx", "sha256":"d17d509e4360b824c311a17fd8c0acd7fab7af5467063a9858451a24e2a8df8b"},
+    "ynPrior10": {"title":"云南省统计局｜2025年10月统计月报·能源表", "date":"2025-12-08", "url":"https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/sjjd_517/202512/P020260622452674152443.xlsx", "sha256":"9895dacae9389a3771a7ebcfc160b182818b0eef543d052256b4c7b72ffe1d6a"},
+    "ynPrior09": {"title":"云南省统计局｜2025年9月统计月报·能源表", "date":"2025-11-10", "url":"https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/sjjd_517/202511/P020260622452673708081.xlsx", "sha256":"30b506b2481844198bdffc7ea0592cb2119273788ea12560680ba1d007e6316c"},
+    "gd": {"title":"广东用电月度序列 S5108119（万千瓦时）", "url":"./assets/lab-series/points/S5108119.csv"},
+    "hn": {"title":"海南全社会用电月度序列 M6310014（万千瓦时）", "url":"./assets/lab-series/points/M6310014.csv"},
+    "weather": {"title":"站内气象月表｜五地代表站，非全省加权", "url":"./data/weather/monthly-degree-days.csv"},
+    "monitor": {"title":"站内月度监测表｜规上工业增加值及序列代码", "url":"./data/econ/power-economy-monitor.json"}
+  },
+  "region": {
+    "scope":"南方电网经营区", "periodId":"2026-01_10", "source":"csg", "yoy":6.8,
+    "sectors":[
+      {"name":"第一产业", "share":1.8, "yoy":7.4},
+      {"name":"第二产业", "share":59.3, "yoy":6.5},
+      {"name":"第三产业", "share":21.6, "yoy":9.6, "contribution":29.5},
+      {"name":"城乡居民", "share":17.3, "yoy":4.3}
+    ]
+  },
+  "observations": [
+    {"province":"广东", "periodId":"2026-01_10", "source":"csg", "yoy":7.6, "share":54.1, "contribution":59.9},
+    {"province":"海南", "periodId":"2026-01_10", "source":"csg", "yoy":8.5},
+    {"province":"广西", "periodId":"2026-10", "source":"gx", "value":257.98, "yoy":7.0, "industrial":156.22, "industrialYoy":5.4, "services":44.80, "servicesYoy":15.6},
+    {"province":"广西", "periodId":"2026-01_10", "source":"gx", "value":2482.43, "yoy":8.2},
+    {"province":"云南", "periodId":"2026-01_10", "source":"yn10", "value":2539.64, "yoy":5.3},
+    {"province":"云南", "periodId":"2026-01_09", "source":"yn09", "value":2273.52, "yoy":5.8},
+    {"province":"云南", "periodId":"2025-01_10", "source":"ynPrior10", "value":2412.49, "yoy":4.9},
+    {"province":"云南", "periodId":"2025-01_09", "source":"ynPrior09", "value":2148.35, "yoy":4.8}
+  ]
+}

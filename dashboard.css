@@ -24,3 +24,74 @@
 @media(max-width:400px){.db-cardhead h2{font-size:18px}.db-market-filters{gap:3px}.db-market-filters button{font-size:11px;padding-inline:4px}.db-reading b{font-size:21px}.db-signals{gap:6px}}
 @media print{.db-observatory,.db-market{-webkit-print-color-adjust:exact;print-color-adjust:exact}.db-intro{padding-top:0}.db-policy,.db-market,.db-map{break-inside:avoid}}
 .db-asof a{color:#a5d1cc;font-size:11px;text-decoration:none}.db-asof a:hover{text-decoration:underline}
+/* 首页按相同统计期展示。左侧全国简报单独打印，右侧复用原研究图版的切换操作。 */
+#home-editorial-hero #home-plates{min-width:0;align-items:stretch;gap:10px}
+#home-plates .claude-plate[hidden]{display:none}
+#home-editorial-hero #home-plates .claude-plate-caption{align-self:stretch;justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;border-top:1px solid #d3e1dc;padding-top:5px;margin-top:0}
+#home-editorial-hero #home-plates .claude-plate-caption button{padding:5px 2px;color:#4b6363;min-height:30px;font-family:inherit;font-size:13px;line-height:1.45;font-weight:500;border-bottom:2px solid transparent}
+#home-editorial-hero #home-plates button[aria-pressed=true]{color:#075f56;font-weight:700;border-color:#087b6c}
+#home-editorial-hero #home-plates button:hover{color:#004e4c}
+#home-plates .month-grid{color:#18373c;min-width:0;font-size:13px;line-height:1.45}
+#home-plates .month-grid table{width:100%;margin:0;table-layout:fixed;border-collapse:collapse;font:inherit;font-variant-numeric:tabular-nums}
+#home-plates .month-grid caption{text-align:left;font-weight:650;color:#173740;font-size:16px;padding:0 0 7px}
+#home-plates .month-grid caption small{margin-inline-start:5px;font-weight:400;font-size:12px;color:#526968}
+#home-plates .month-grid :is(th,td){background:none;border:0;border-bottom:1px solid #dbe4df;color:inherit;font:inherit;white-space:normal;text-align:right;padding:4px 6px}
+#home-plates .month-grid th:first-child{text-align:left;width:21%;padding-left:4px;font-weight:600}
+#home-plates .month-grid thead th:nth-child(2){width:17%}
+#home-plates .month-grid thead th:nth-child(4){width:21%}
+#home-plates .month-grid thead th{color:#4d6265;font-size:12px}
+#home-plates .month-grid tbody tr:first-child{background:#e2efea;color:#035650;font-weight:650}
+#home-plates .month-grid tbody th small{font-size:11px;color:#8b441f;font-weight:500;margin-left:5px}
+#home-plates .month-grid td span{display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:600;white-space:nowrap}
+#home-plates .month-grid td span:not(:has(i)){justify-content:flex-end}
+#home-plates .month-grid i{display:block;position:relative;width:calc(100% - 68px);background:#dbe5df;height:5px;border-radius:2px}
+#home-plates .month-grid i::before{content:"";position:absolute;height:11px;width:1px;left:50%;top:-3px;background:#92aaa4}
+#home-plates .month-grid i b{position:absolute;top:0;bottom:0;background:#097d70;border-radius:1px}
+#home-plates .month-grid p{color:#164642;font-size:13px;font-weight:600;line-height:1.6;margin:7px 0 3px}
+#home-plates .month-grid details{font-size:12px;color:#4a6266;overflow-wrap:anywhere}
+#home-plates .month-grid summary{cursor:pointer;color:#096559;font-weight:600;padding:3px 0}
+#home-plates .month-grid summary span{font-weight:400;color:#536767}
+#home-plates .month-grid details div{padding:3px 0}
+#home-plates .month-grid details a{display:inline-block;color:#006459;text-underline-offset:3px;padding:3px 0}
+.db-observatory .db-supplement{color:#214455;border-block:1px solid #d5e0df;margin:0 0 18px}
+.db-observatory .db-supplement summary{cursor:pointer;font-size:14px;padding:12px 0;font-weight:600}
+.db-observatory .db-supplement summary:hover{color:#006558}
+.db-observatory .lr-home .lr-entrances{gap:0 12px}
+.db-observatory .lr-home .lr-entrances a{border:0;border-bottom:1px solid #d6e1e2;border-radius:0;background:transparent;padding:9px 10px;line-height:1.4}
+.db-observatory .lr-home .lr-entrances a:is(:hover,:focus-visible){background:#e8f4f1}
+.db-observatory :is(a,summary,button,input):focus-visible{outline:3px solid #138476;outline-offset:3px}
+@media screen and (min-width:761px) {
+ .db-observatory #home-editorial-hero{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);background:linear-gradient(107deg,#f9f9f5 0%,#f9f9f5 45%,#fff 68%);border:1px solid #d7e2de;box-shadow:none;border-radius:16px}
+ .db-observatory #home-editorial-hero .claude-eyebrow{color:#0a625a;font-size:12px;letter-spacing:.06em}
+ .db-observatory #home-editorial-hero .claude-eyebrow i{background:#0a8275}
+ .db-observatory #home-editorial-hero .claude-hero-copy h1{font-size:clamp(24px,2.2vw,34px);color:#15363b;line-height:1.38}
+ .db-observatory #home-editorial-hero .claude-lead{font-size:15px;color:#304d54}
+ .db-observatory #home-editorial-hero .lab-actions{gap:6px}
+ .db-observatory #home-editorial-hero .lab-actions>*{font-size:13px;padding:9px 12px}
+ #home-editorial-hero #home-plates{border-left:1px solid #d5e0dc;padding-left:clamp(12px,1.8vw,26px)}
+}
+@media screen and (min-width:761px) and (max-width:1040px) {
+ .db-observatory #home-editorial-hero .lab-actions>*{padding:7px 8px}
+ .db-observatory #home-editorial-hero{padding-inline:18px;gap:12px}
+ #home-plates .month-grid :is(th,td){padding-inline:2px}
+ #home-plates .month-grid thead th:nth-child(4){width:24%}
+}
+@media screen and (max-width:760px){
+ #home-editorial-hero #home-plates{margin-top:10px;gap:6px}
+ .db-observatory #home-editorial-hero .mobile-plate{padding:9px 0 0;color:#126850;font-weight:650;font-size:13px}
+ #home-plates .month-grid thead th:nth-child(4){width:24%}
+ .db-observatory .lr-home .lr-entrances a{font-size:14px;padding-inline:3px}
+}
+@media screen and (max-width:480px),screen and (min-width:761px) and (max-width:900px){
+ #home-plates .month-grid td span{display:inline}
+ #home-plates .month-grid td i{display:none}
+ #home-plates .month-grid :is(th,td){font-size:12px;padding:5px 1px}
+ #home-plates .month-grid th:first-child{width:23%;padding-left:1px}
+ #home-plates .month-grid thead th:nth-child(2){width:22%}
+ #home-plates .month-grid thead th:nth-child(4){width:29%}
+ #home-plates .month-grid tbody th small{font-size:10px;margin-left:2px}
+ #home-plates .month-grid caption{font-size:14px}
+ #home-plates .month-grid caption small{font-size:11px}
+ #home-editorial-hero #home-plates .claude-plate-caption{gap:4px 10px}
+}
+@media print{.db-observatory .db-supplement,.db-observatory #home-editorial-hero .mobile-plate{display:none!important}}

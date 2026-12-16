@@ -419,6 +419,8 @@
 
     function researchPanel(item) {
       const reviewed = item.reviewStatus === "reviewed";
+      const automated = reviewed && /自动发布/.test(item.noteProcess || '');
+      const reviewNote = automated ? '<p class="bs-correction">自动摘编 · 程序核对了所引原文。下列分析不属于发文机关解读，也不代表已经人工审定。</p>' : '';
       const related = reviewed && relatedResearch[item.id];
       const highlights = list(item.highlights).map(h => typeof h === "string" ? h : text(h?.text)).filter(Boolean);
       const ana = item.analysis || {};
@@ -427,7 +429,7 @@
       const customTerms = [...list(item.keyTerms), ...exprs.map(e => text(e.term)).filter(t => t.length <= 16)];
 
       if (!ana.macro && !targets.length) {
-        return '<div class="li-analysis"><h3>' + (reviewed ? '政策重点 · 要点转述' : '原文片段 · 自动摘取') + '</h3>' +
+        return '<div class="li-analysis">' + reviewNote + '<h3>' + (reviewed ? '政策重点 · 要点转述' : '原文片段 · 自动摘取') + '</h3>' +
           (highlights.length ? '<ul class="li-highlights">' + highlights.map(v => '<li>' + highlight(v, item.category, customTerms) + '</li>').join('') + '</ul>' : '<p class="li-data-source">研究要点正在整理。</p>') +
           '<section class="li-impact' + (reviewed ? '' : ' li-pending') + '"><h3>' + (reviewed ? '对供需研究的影响' : '研究要点整理中') + '</h3><p>' +
           esc(reviewed ? (item.impact || "具体影响待补充。") : "这份文件的研究要点正在整理，可先阅读全文与附件。") + '</p>' +
@@ -473,12 +475,12 @@
       const footer = (item.locator || item.reviewedOn)
         ? '<div class="li-source">' +
           (item.locator ? '<span>核心依据条文　' + esc(item.locator) + '</span>' : '') +
-          (item.reviewedOn ? '<span>研判核校日期　' + esc(item.reviewedOn) + '</span>' : '') +
+          (item.reviewedOn ? '<span>' + (automated ? '引文程序核对日期　' : '资料核对日期　') + esc(item.reviewedOn) + '</span>' : '') +
           '<button type="button" class="li-inline-jump" data-reading="document">对照阅读公文全文 ↗</button>' +
           '</div>'
         : "";
 
-      return '<div class="li-analysis">' + targetsBlock + exprBlock + macroMicroBlock + impactBlock + interpBlock + footer + '</div>';
+      return '<div class="li-analysis">' + reviewNote + targetsBlock + exprBlock + macroMicroBlock + impactBlock + interpBlock + footer + '</div>';
     }
 
     function officialPanel(item) {

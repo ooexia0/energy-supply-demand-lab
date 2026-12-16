@@ -343,7 +343,27 @@ def _build_views_stub(views_obj, chunk_hash):
     }
 
 
-CHUNK_LOADER_JS = """window.LabIntelChunks=window.LabIntelChunks||{};
+def _pack_energy(energy):
+    """Store an identical observation URL once per series, keeping source JSON intact."""
+    series = []
+    for row in energy["series"]:
+        points = row.get("points", [])
+        url = points[0].get("url") if points else None
+        if (isinstance(url, str) and url and len(points) > 1 and
+                all(point.get("url") == url for point in points)):
+            row = {**row, "_pointUrl": url, "points": [
+                {k: v for k, v in point.items() if k != "url"} for point in points
+            ]}
+        series.append(row)
+    return {**energy, "series": series}
+
+
+CHUNK_LOADER_JS = """for(const series of window.LabIntelData.energy.series){
+  if(!series._pointUrl)continue;
+  for(const point of series.points)point.url=series._pointUrl;
+  delete series._pointUrl;
+}
+window.LabIntelChunks=window.LabIntelChunks||{};
 window.LabEnsureChunk=(function(){
   const pending={};
   return function(key){
@@ -374,6 +394,29 @@ window.LabEnsureChunk=(function(){
 """
 
 
+def home_demand(monitor, period):
+    """Two published observations, never a prior month relabelled to fill a gap."""
+    if not isinstance(period, str) or not re.fullmatch(r'\d{4}-\d{2}', period):
+        return {}
+    year, month = period.split('-')
+    if not 1 <= int(month) <= 12:
+        return {}
+    rows = monitor.get('monthlyMainTable', {}).get('periods', [])
+    out = {}
+    for typ, key in [('monthly', period), ('cumulative', f'{year}-01_{month}')]:
+        matches = [r for r in rows if r.get('periodId') == key and r.get('periodType') == typ]
+        if len(matches) != 1:
+            continue
+        row = matches[0]
+        if not link(row.get('sourceUrl', '')) or not row.get('publishDate'):
+            continue
+        if any(type(row.get(k)) not in (int, float) or not math.isfinite(row[k])
+               for k in ['totalYiKWh', 'totalYoYPct']):
+            continue
+        out[typ] = {k: row[k] for k in ('periodId', 'totalYiKWh', 'totalYoYPct', 'publishDate', 'sourceUrl')}
+    return out
+
+
 def build():
     raw_full = {}
     for key in ("policies", "energy", "provinces"):
@@ -382,6 +425,26 @@ def build():
         raw_full[key] = data
     hotspots = json.loads((DATA / "hotspots.json").read_text(encoding="utf-8-sig"))
     validate_hotspots(hotspots)
+    from build_hormuz_watch import build as build_hormuz_watch
+    build_hormuz_watch()
+    from build_load_study import build as build_load_study
+    build_load_study()
+    from build_match_study import build as build_match_study
+    build_match_study()
+    from build_monthly_study import build as build_monthly
+    build_monthly()
+    from build_national_study import build as build_national
+    build_national()
+    from build_industry_study import build as build_industry
+    build_industry()
+    from build_sector_study import build as build_sector
+    build_sector()
+    from build_climate_study import build as build_climate
+    build_climate()
+    from build_cities_study import build as build_cities
+    build_cities()
+    from build_project_study import build as build_projects
+    build_projects()
     digest = json.loads((DATA / "digest.json").read_text(encoding="utf-8-sig"))
     validate_digest(digest)
     views_path = DATA / "views.json"
@@ -430,7 +493,29 @@ def build():
     kg_nodes_list = kg_obj.get("nodes", [])
     kg_connected = sum(1 for n in kg_nodes_list if int(n.get("degree") or 0) > 0)
     kg_total_nodes = len(kg_nodes_list)
+    # Use the latest published month. Missing observations are never drawn as zero.
+    monitor = json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8"))
+    periods = monitor["monthlyMainTable"]["periods"]
+    monthly = sorted((p for p in periods if p.get("periodType") == "monthly"
+                      and re.fullmatch(r"\d{4}-\d{2}", p["periodId"]) and isinstance(p.get("totalYiKWh"), (int, float))),
+                     key=lambda p: p["periodId"])
+    pulse = None
+    if monthly:
+        m = monthly[-1]
+        sectors = {s["id"]: s for s in m["sectors"]}
+        selected = [("全社会用电量", "total"), ("第二产业", "secondary"),
+                    ("第三产业", "tertiary"), ("城乡居民生活", "residential")]
+        rows = []
+        for label, key in selected:
+            r = sectors.get(key, {})
+            rows.append({"name": label, "value": r.get("yiKWh"), "rate": r.get("yoyPct"), "pull": r.get("pullPp")})
+        period = m["periodId"]
+        ytd = next((p for p in periods if p.get("periodId") == period[:4] + "-01_" + period[5:]), {})
+        pulse = {"label": m["periodLabel"].split("（")[0], "rows": rows,
+                 "primary": sectors.get("primary", {}).get("pullPp"), "sourceTitle": m["sourceName"],
+                 "source": m["sourceUrl"], "date": m["publishDate"], "ytd": ytd.get("totalYoYPct")}
     meta_stats = {
+        "economicPulse": pulse,
         "kgNodes": kg_total_nodes,
         "kgConnectedNodes": kg_connected,
         "kgIsolatedNodes": max(0, kg_total_nodes - kg_connected),
@@ -456,24 +541,33 @@ def build():
         "internationalPlans": len(json.loads((DATA / "planning" / "international-plans.json").read_text(encoding="utf-8")).get("plans", [])) if (DATA / "planning" / "international-plans.json").is_file() else 42,
         "econProducts": len(json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8")).get("industrialProductsComparison", {}).get("products", [])) if (DATA / "econ" / "power-economy-monitor.json").is_file() else 12,
         "econEmergingSubsectors": len(json.loads((DATA / "econ" / "power-economy-monitor.json").read_text(encoding="utf-8")).get("emergingSubsectorsTable", {}).get("subsectors", [])) if (DATA / "econ" / "power-economy-monitor.json").is_file() else 6,
-        "monthlyBriefsCount": len(json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else 2,
-        "monthlyBriefLatestMonth": json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("latestMatchedMonth", "2026-10") if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else "2026-10",
-        "shortTermReports": len(json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8")).get("reports", [])) if (DATA / "short-term" / "short-term-reports.json").is_file() else 11,
-        "weeklyBriefsCount": len(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 2,
-        "specialBriefsCount": len(json.loads((DATA / "briefs" / "special-research-reports.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "special-research-reports.json").is_file() else 1,
-        "weeklyAntiOmissionPending": int(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("antiOmissionPendingCount", 7)) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 7,
+        "monthlyBriefsCount": len(json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else 0,
+        "monthlyBriefLatestMonth": json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8")).get("latestMatchedMonth") if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file() else None,
+        "shortTermReports": len(json.loads((DATA / "short-term" / "short-term-reports.json").read_text(encoding="utf-8")).get("reports", [])) if (DATA / "short-term" / "short-term-reports.json").is_file() else 0,
+        "weeklyBriefsCount": len(json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else 0,
+        "specialBriefsCount": len(json.loads((DATA / "briefs" / "special-research-reports.json").read_text(encoding="utf-8")).get("briefs", [])) if (DATA / "briefs" / "special-research-reports.json").is_file() else 0,
+        "weeklyAntiOmissionPending": json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8")).get("antiOmissionPendingCount") if (DATA / "briefs" / "weekly-reference-briefs.json").is_file() else None,
         "weatherMonthlyRows": int(json.loads((DATA / "weather" / "latest.json").read_text(encoding="utf-8")).get("monthlyCsvRowCount", 6048)) if (DATA / "weather" / "latest.json").is_file() else 6048,
         "weatherHistoryStartYm": "1991-01",
-        "dualScaleForecastRegions": len(json.loads((DATA / "forecast" / "dual-scale-forecast-benchmarks.json").read_text(encoding="utf-8")).get("regionsMidLong", [])) if (DATA / "forecast" / "dual-scale-forecast-benchmarks.json").is_file() else 11,
+        "dualScaleForecastRegions": len(json.loads((DATA / "forecast" / "dual-scale-forecast-benchmarks.json").read_text(encoding="utf-8")).get("regionsMidLong", [])) if (DATA / "forecast" / "dual-scale-forecast-benchmarks.json").is_file() else 0,
     }
 
     # Keep 31-province multi-dimensional supply-demand atlas summary synced
     import build_provincial_atlas_summary
     build_provincial_atlas_summary.main()
+    from annual_review import build as build_annual_review
+    build_annual_review()
 
     def _lead_snippet(txt, lim=126):
         t = str(txt or "").strip()
         return (t[:lim] + "…") if len(t) > lim else t
+
+    from decision_readings import compose, digest as decision_digest, input_hashes
+    decision_notes = compose()
+
+    def reading_lead(uid, default):
+        note = decision_notes.get(uid)
+        return '审校稿待复核｜' + note['title'] + '。' + note['limit'] if note else default
 
     sp_list = []
     if (DATA / "briefs" / "special-research-reports.json").is_file():
@@ -492,18 +586,18 @@ def build():
     if (DATA / "briefs" / "monthly-power-econ-briefs.json").is_file():
         mo_obj = json.loads((DATA / "briefs" / "monthly-power-econ-briefs.json").read_text(encoding="utf-8"))
         for b in (mo_obj.get("briefs") or [])[:2]:
-            tk = (b.get("coreTakeaways") or b.get("highlights") or [""])[0]
+            tk = (b.get("keyTakeaways") or b.get("coreTakeaways") or b.get("highlights") or [""])[0]
             per_list.append({
                 "id": b["briefId"],
                 "tag": "月度电经耦合简报",
                 "date": b.get("compiledDate", ""),
                 "title": b.get("periodTitle", ""),
-                "lead": _lead_snippet(tk, 118),
+                "lead": _lead_snippet(reading_lead(b["briefId"], tk), 118),
             })
     if (DATA / "briefs" / "weekly-reference-briefs.json").is_file():
         wk_obj = json.loads((DATA / "briefs" / "weekly-reference-briefs.json").read_text(encoding="utf-8"))
         for b in (wk_obj.get("briefs") or [])[:2]:
-            tk = (b.get("coreTakeaways") or b.get("highlights") or ["跟踪当周部委新政、省间现货价差、流域来水与国际燃料波动。"])[0]
+            tk = (b.get("keyTakeaways") or b.get("coreTakeaways") or b.get("highlights") or ["本期详见周报及所列统计窗口。"])[0]
             per_list.append({
                 "id": b["briefId"],
                 "tag": "每周参阅周报",
@@ -520,18 +614,34 @@ def build():
                 "id": r["id"],
                 "region": r.get("regionName") or r.get("region") or "区域保供",
                 "title": r.get("title", ""),
-                "lead": _lead_snippet(r.get("headlineJudgment") or r.get("summary") or "", 115),
+                "lead": _lead_snippet(reading_lead(r["id"], r.get("headlineJudgment") or r.get("summary") or ""), 115),
             })
 
+    econ_file = DATA / 'econ' / 'power-economy-monitor.json'
+    monitor = json.loads(econ_file.read_text('utf-8')) if econ_file.is_file() else {}
+    from weekly_reading import reading_notes
+    from south_monthly import compile_study
+    from forecast_replay import build_monthly_replay
+    from crude_imports import validate_topic
+    build_monthly_replay()  # independent, lazy file; never register or overwrite a dated issue here
+    oil_topic = next((t for t in hotspots['topics'] if t['id']=='hormuz-2026'), None)
     snapshot_contents = {
+        'southMonthly': compile_study(monitor),
+        'weeklyReadingNotes': reading_notes(),
+        'decisionReadings': decision_notes,
+        'decisionDigest': decision_digest(decision_notes),
+        'decisionSources': input_hashes(),
+        'crudeImports': validate_topic(oil_topic) if oil_topic else None,
+        'homeDemand': home_demand(monitor, meta_stats['monthlyBriefLatestMonth']),
         "metaStats": meta_stats,
+        "toolUsage": json.loads((DATA / "knowledge" / "tool-usage.json").read_text(encoding="utf-8")),
         "flagshipBriefs": {
             "specials": sp_list,
             "periodic": per_list,
             "shortTerm": st_list,
         },
         "policies": _build_policies_stub(raw_full["policies"], policies_hash),
-        "energy": raw_full["energy"],
+        "energy": _pack_energy(raw_full["energy"]),
         "provinces": raw_full["provinces"],
         "hotspots": hotspots,
         "digest": digest_stub,

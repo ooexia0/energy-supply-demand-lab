@@ -1,0 +1,340 @@
+{
+  "basis": "0beaef34c865826984905a1bbd503998e17da232",
+  "periods": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "provinces": {
+    "44": {
+      "snapshot": {
+        "demand2025": 9589.7,
+        "sourceUrl": "https://www.ne21.com/news/show-231672.html"
+      },
+      "values": [
+        null,
+        null,
+        719.0,
+        732.0,
+        753.0,
+        833.0,
+        961.0,
+        935.0,
+        875.0,
+        780.0,
+        717.0,
+        719.03,
+        null,
+        null,
+        736.56,
+        737.32,
+        821.0,
+        904.23,
+        992.8,
+        956.52,
+        935.31,
+        869.5,
+        746.47,
+        766.72,
+        null,
+        null,
+        770.29,
+        825.76,
+        902.87,
+        973.99,
+        1007.98,
+        1056.08,
+        981.08,
+        928.72
+      ]
+    },
+    "32": {
+      "snapshot": {
+        "demand2025": 8895.4,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "37": {
+      "snapshot": {
+        "demand2025": 8670.7,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "33": {
+      "snapshot": {
+        "demand2025": 7266.5,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "15": {
+      "snapshot": {
+        "demand2025": 5483.9,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "13": {
+      "snapshot": {
+        "demand2025": 5341.7,
+        "sourceUrl": "http://notice.10jqka.com.cn/api/pdf/8ddc5efa68a157db.pdf"
+      },
+      "values": []
+    },
+    "41": {
+      "snapshot": {
+        "demand2025": 4524.8,
+        "sourceUrl": "http://cnnes.cc/hangye/20250115/9941.html"
+      },
+      "values": []
+    },
+    "65": {
+      "snapshot": {
+        "demand2025": 4435.6,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "51": {
+      "snapshot": {
+        "demand2025": 4117.3,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "34": {
+      "snapshot": {
+        "demand2025": 3736.3,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "35": {
+      "snapshot": {
+        "demand2025": 3547.0,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "14": {
+      "snapshot": {
+        "demand2025": 3213.5,
+        "sourceUrl": "https://tjgb.hongheiku.com/sjtjgb/68246.html"
+      },
+      "values": []
+    },
+    "42": {
+      "snapshot": {
+        "demand2025": 3112.7,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "53": {
+      "snapshot": {
+        "demand2025": 2925.38,
+        "sourceUrl": "https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html?show=2025new"
+      },
+      "values": []
+    },
+    "21": {
+      "snapshot": {
+        "demand2025": 2899.1,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "45": {
+      "snapshot": {
+        "demand2025": 2747.7,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "61": {
+      "snapshot": {
+        "demand2025": 2692.5,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "43": {
+      "snapshot": {
+        "demand2025": 2454.9,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "36": {
+      "snapshot": {
+        "demand2025": 2302.9,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "31": {
+      "snapshot": {
+        "demand2025": 2088.9,
+        "sourceUrl": "https://finance.sina.com.cn/roll/2026-10-03/doc-inityptr3686788.shtml"
+      },
+      "values": []
+    },
+    "52": {
+      "snapshot": {
+        "demand2025": 2048.71,
+        "sourceUrl": "http://gz.people.com.cn/n2/2026/0120/c372080-41477575.html"
+      },
+      "values": []
+    },
+    "62": {
+      "snapshot": {
+        "demand2025": 1803.94,
+        "sourceUrl": "https://www.gsjb.com/system/2026/01/20/031310148.shtml"
+      },
+      "values": []
+    },
+    "50": {
+      "snapshot": {
+        "demand2025": 1668.0,
+        "sourceUrl": "https://www.12371.gov.cn/h5/article/1478682327967399936/h5/content_1478682327967399936.html"
+      },
+      "values": []
+    },
+    "64": {
+      "snapshot": {
+        "demand2025": 1488.46,
+        "sourceUrl": "https://xbj.nea.gov.cn/dtyw/hyxx/202601/t20260130_295189.html"
+      },
+      "values": []
+    },
+    "11": {
+      "snapshot": {
+        "demand2025": 1447.5,
+        "sourceUrl": "https://tjgb.hongheiku.com/sjtjgb/68263.html"
+      },
+      "values": []
+    },
+    "23": {
+      "snapshot": {
+        "demand2025": 1259.58,
+        "sourceUrl": "http://paper.people.com.cn/zgnyb/pc/content/202603/09/content_30144792.html"
+      },
+      "values": []
+    },
+    "12": {
+      "snapshot": {
+        "demand2025": 1118.41,
+        "sourceUrl": "https://www.cpem.org.cn/list5/120633.html"
+      },
+      "values": []
+    },
+    "63": {
+      "snapshot": {
+        "demand2025": 1068.16,
+        "sourceUrl": "https://tjgb.hongheiku.com/sjtjgb/68037.html"
+      },
+      "values": []
+    },
+    "22": {
+      "snapshot": {
+        "demand2025": 1012.07,
+        "sourceUrl": "https://tjgb.hongheiku.com/sjtjgb/69683.html"
+      },
+      "values": []
+    },
+    "46": {
+      "snapshot": {
+        "demand2025": 544.73,
+        "sourceUrl": "http://hi.people.com.cn/n2/2026/0127/c231190-41483751.html"
+      },
+      "values": [
+        null,
+        34.18,
+        39.68,
+        46.76,
+        46.24,
+        48.26,
+        48.58,
+        51.78,
+        40.29,
+        43.49,
+        39.58,
+        40.3,
+        null,
+        35.91,
+        41.91,
+        43.31,
+        50.76,
+        50.58,
+        52.34,
+        52.33,
+        47.79,
+        46.0,
+        41.7,
+        43.75,
+        null,
+        38.2,
+        46.02,
+        50.85,
+        55.98,
+        58.71,
+        53.79,
+        52.12,
+        48.28,
+        51.11
+      ]
+    },
+    "54": {
+      "snapshot": {
+        "demand2025": 175.92,
+        "sourceUrl": "http://www.scio.gov.cn/xwfb/dfxwfb/gssfbh/xz_13851/202601/t20260127_948028.html"
+      },
+      "values": []
+    }
+  },
+  "national": {
+    "2026-10": {
+      "totalYiKWh": 8709,
+      "sourceUrl": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html",
+      "publishDate": "2026-11-23"
+    },
+    "2026-09": {
+      "totalYiKWh": 8997,
+      "sourceUrl": "https://www.nea.gov.cn/20261021/bab7b2135e424adeaacf169cb40115ae/c.html",
+      "publishDate": "2026-10-21"
+    }
+  }
+}

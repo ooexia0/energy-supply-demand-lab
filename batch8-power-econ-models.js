@@ -191,7 +191,7 @@
       shape += '<path d="M178 14V98" stroke="#8A6A3A" stroke-width="1.6" stroke-dasharray="4 3"/>';
       shape += '<path d="M24 78L76 68 128 58 178 48 234 38 292 28 346 20" fill="none" stroke="#0D6E5E" stroke-width="2.3" stroke-dasharray="5 3"/>';
       shape += '<path d="M24 82L76 72 128 62 178 51 234 70 292 62 346 48" fill="none" stroke="#C96442" stroke-width="2.8"/>';
-      shape += '<path d="M234 40V68" stroke="#2A2824" stroke-width="1.8"/><text x="278" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2A2824">反事实净效应</text>';
+      shape += '<path d="M234 40V68" stroke="#2A2824" stroke-width="1.8"/><text x="278" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2A2824">模拟差值</text>';
       return shape;
     }
     if (id === 'pe-midas-reconcile') {
@@ -231,23 +231,23 @@
     {layer:'增长归因与分解', name:'电力经济增速差异分解', struct:[{t:'总增速差额'},{op:'＝'},{t:'两侧产业权重错位'},{op:'＋'},{t:'行业内部量电背离'},{op:'＋'},{t:'居民消费拉动'}], themes:['GAP','MON'], route:'#tools/pe-gap-elasticity', note:'逐部门拆解全社会用电与不变价增加值拉动百分点差额，单列城乡居民生活最终消费项'},
     {layer:'增长归因与分解', name:'对数平均迪氏指数分解（LMDI）', struct:[{t:'生产用电净增量'},{op:'＝'},{t:'经济规模效应'},{op:'＋'},{t:'产业结构效应'},{op:'＋'},{t:'单耗强度效应'}], themes:['GAP','MON','CHAIN'], route:'#tools/lmdi-econ', note:'以对数平均权重无残差拆解10省区不变价经济规模、产业比重与部门单耗三大驱动力'},
     {layer:'增长归因与分解', name:'分行业用电增长拉动贡献核算', struct:[{t:'行业拉动百分点'},{op:'＝'},{t:'行业用电净增量'},{op:'÷'},{t:'上年同期全社会总用电量'}], themes:['MON','GAP'], route:'#tools/econ', note:'同步核算分行业绝对增量、拉动百分点与增量贡献率，对照同月规模以上工业增加值增速'},
-    {layer:'弹性与效率评价', name:'电力消费弹性与耦合协调分析', struct:[{t:'长期均衡弹性'},{op:'＝'},{t:'产出当期与滞后弹性合计'},{op:'÷'},{t:'1 − 用电跨期惯性系数'}], themes:['GAP','MON'], route:'#tools/pe-elasticity', note:'同屏对照表观增速比弹性、气象还原内生弹性与分布滞后长期稳态弹性，横比10省耦合协调度'},
+    {layer:'弹性与效率评价', name:'电力消费弹性与耦合协调分析', struct:[{t:'长期均衡弹性'},{op:'＝'},{t:'产出当期与滞后弹性合计'},{op:'÷'},{t:'1 − 用电跨期惯性系数'}], themes:['GAP','MON'], route:'#tools/pe-elasticity', note:'比较表观增速比、手动气象调整及滞后参数情景，横比全国与九省区协调度'},
     {layer:'弹性与效率评价', name:'度电产出核算与数据包络分析', struct:[{t:'数据包络前沿效率'},{op:'＝'},{t:'同产出前沿最小理论耗电'},{op:'÷'},{t:'样本实际生产用电投入'}], themes:['CHAIN','GAP'], route:'#tools/pe-dea', note:'核算细分制造业度电实物产量与度电增加值，按可变规模报酬前沿面定位各省理论节电空间'},
     {layer:'区域与景气监测', name:'区位商与偏离—份额分解', struct:[{t:'省区实际增量'},{op:'＝'},{t:'参照基准增长分量'},{op:'＋'},{t:'产业结构偏离分量'},{op:'＋'},{t:'地区同业竞争分量'}], themes:['MON','CHAIN'], route:'#tools/pe-shift-index', note:'支持南方五省区合计与全国总计双参照系切换，无残差分离既有产业构成红利与本地扩产竞争力'},
-    {layer:'区域与景气监测', name:'用电合成景气指数与扩散指数', struct:[{t:'增长扩散指数'},{op:'＝'},{t:'（扩张单元数 ＋ 0.5 × 平稳单元数）'},{op:'÷'},{t:'有效监测总单元数'}], themes:['MON','CHAIN'], route:'#tools/pe-prosperity', note:'配合100基准多维合成景气指数与50%荣枯线等权/加权扩散指数，辨别总量回暖与微观覆盖广度'},
+    {layer:'区域与景气监测', name:'用电合成景气指数与扩散指数', struct:[{t:'增长扩散指数'},{op:'＝'},{t:'（扩张单元数 ＋ 0.5 × 平稳单元数）'},{op:'÷'},{t:'有效监测总单元数'}], themes:['MON','CHAIN'], route:'#tools/pe-prosperity', note:'按年月核对十省区市样本；无连续同期窗口时，仅提供独立模拟演示'},
     {layer:'区域与景气监测', name:'度日数气象校正与春节日历调整', struct:[{t:'常温同日历内生增速'},{op:'＝'},{t:'表观同比增速'},{op:'－'},{t:'度日数温差效应'},{op:'－'},{t:'春节与工作日历效应'}], themes:['PEAK','GAP','MON'], route:'#tools/weather-norm', note:'基于1991—2020年30年气候常年值对称剥离冷暖度日异常与春节落月错位，提纯实体内生增速'},
-    {layer:'区域与景气监测', name:'用电异常波动与结构变点检测', struct:[{t:'稳健偏差分数'},{op:'＝'},{t:'（常态基准残差 − 历史残差中位数）'},{op:'÷'},{t:'残差稳健绝对偏差尺度'}], themes:['PEAK','MON','SHOCK'], route:'#tools/pe-anomaly', note:'克服极端天气尖峰对传统标准差的拉宽漏报掩盖效应，联动累积和控制图与预警噪信比评估'},
-    {layer:'产业链与冲击评估', name:'产业链时差相关与误差修正模型', struct:[{t:'短期用电变动'},{op:'＝'},{t:'长期均衡偏离自我修复项'},{op:'＋'},{t:'上下游错期产出传导项'}], themes:['CHAIN','SHOCK','GAP'], route:'#tools/pe-chain-did', note:'扫描算力、新能源汽车与传统重工业上下游用电先行阶数，估计协整长期均衡拉回速度'},
-    {layer:'产业链与冲击评估', name:'双重差分与合成控制效应评估', struct:[{t:'事件真实净冲击'},{op:'＝'},{t:'受冲击省份事件前后变化'},{op:'－'},{t:'最优合成对照省份同期变化'}], themes:['SHOCK'], route:'#tools/pe-did', note:'以单纯形非负权重拟合虚拟反事实对照省份剥离外部冲击净效应，配套低基数剥离与分层逆概率抽样估计'},
+    {layer:'区域与景气监测', name:'用电异常波动与结构变点检测', struct:[{t:'稳健偏差分数'},{op:'＝'},{t:'（常态基准残差 − 历史残差中位数）'},{op:'÷'},{t:'残差稳健绝对偏差尺度'}], themes:['PEAK','MON','SHOCK'], route:'#tools/pe-anomaly', note:'比较样本内残差的不同触发阈值，未使用独立事件标签，不代表预警精度'},
+    {layer:'产业链与冲击评估', name:'产业链时差相关与误差修正模型', struct:[{t:'短期用电变动'},{op:'＝'},{t:'长期均衡偏离自我修复项'},{op:'＋'},{t:'上下游错期产出传导项'}], themes:['CHAIN','SHOCK','GAP'], route:'#tools/pe-chain-did', note:'比较不同期差的样本相关性；未检验协整关系，不推定因果'},
+    {layer:'产业链与冲击评估', name:'双重差分与合成控制效应评估', struct:[{t:'模拟双重差分'},{op:'＝'},{t:'处理组模拟前后变化'},{op:'－'},{t:'等权对照组同期变化'}], themes:['SHOCK'], route:'#tools/pe-did', note:'在同一窗口比较双重差分与合成对照，模拟扰动不代表政策实际效果'},
     {layer:'产业链与冲击评估', name:'投入产出与电力经济耦合预测', struct:[{t:'全产业链诱发用电'},{op:'＝'},{t:'部门最终需求变动'},{op:'×'},{t:'列昂惕夫逆矩阵完全耗电乘数'}], themes:['GAP','CHAIN','MON'], route:'#tools/econ-coupling', note:'双向贯通16部门投入产出正向电量推演、供电约束反向产出反馈与分行业电量权重纠偏经济反演'},
-    {layer:'混频与多尺度预测', name:'混频数据抽样回归（MIDAS）', struct:[{t:'当季经济实时预估'},{op:'＝'},{t:'上季经济惯性项'},{op:'＋'},{t:'指数多项式加权月度高频用电因子'}], themes:['MON','GAP','CHAIN'], route:'#tools/pe-midas-reconcile', note:'适配季初、季中、季末锯齿形已披露月度电量尾端，样本外滚动对标纯低频季度自回归基准'},
+    {layer:'混频与多尺度预测', name:'混频数据抽样回归（MIDAS）', struct:[{t:'混频回归示例'},{op:'＝'},{t:'上季经济惯性项'},{op:'＋'},{t:'加权月度电量等因子'}], themes:['MON','GAP','CHAIN'], route:'#tools/pe-midas-reconcile', note:'比较混频与季度自回归的样本内拟合结果，未开展实时预测检验'},
     {layer:'混频与多尺度预测', name:'新建重大项目投产爬坡电量测算', struct:[{t:'项目月度净增电量'},{op:'＝'},{t:'可用容量 × 小时'},{op:'×'},{t:'S型生长曲线利用水平'},{op:'×'},{t:'口径匹配系数'}], themes:['PEAK','CHAIN','MON'], route:'#tools/pe-ramp', note:'刻画百兆瓦级产线与智算中心分月爬坡三情景，内置供电报装总表容量防重复乘电能利用效率门禁'},
     {layer:'混频与多尺度预测', name:'分层预测加权最小二乘协调', struct:[{t:'全层级自洽预测'},{op:'＝'},{t:'按历史误差方差最小化投影（总量 ≡ 各省之和 ≡ 分产业之和）'}], themes:['MON','PEAK','CHAIN'], route:'#tools/pe-reconcile', note:'消除区域总量、分省与细分产业独立预测加总矛盾，并衔接售电量、全社会用电与统调发受电口径转换'},
     {layer:'混频与多尺度预测', name:'终端部门能源需求预测（LEAP）', struct:[{t:'部门终端用电需求'},{op:'＝'},{t:'终端活动规模 × 有用能强度'},{op:'×'},{t:'电能替代率 ÷ 热功效率增益'}], themes:['CHAIN','MON'], route:'#tools/leap-forecast', note:'自下而上推演工业、建筑、交通与算力绿氢支路的电能替代、热泵电机效率增益与终端电气化率'},
     {layer:'混频与多尺度预测', name:'中长期电力电量需求情景预测', struct:[{t:'中长期总用电需求'},{op:'＝'},{t:'扣减新业态存量后的传统基荷外推'},{op:'＋'},{t:'四类新动能独立去重增量'}], themes:['PEAK','CHAIN','MON'], route:'#tools/midlong-forecast', note:'强制剥离基期已含算力与充换电存量防双重累加，输出2026—2035全社会与统调双口径最高负荷'},
     {layer:'混频与多尺度预测', name:'数据中心与算力用电需求推演', struct:[{t:'算力中心年耗电量'},{op:'＝'},{t:'分类服务器功率 × 负荷率'},{op:'×'},{t:'动态电能利用效率 × 并网兑现率'}], themes:['CHAIN','PEAK'], route:'#tools/aidc-forecast', note:'统一清洗通信基站与挖矿边界，推演中、美、日、欧算力耗电并同图横比19套权威机构预测'},
-    {layer:'混频与多尺度预测', name:'多模型组合预测与规划目标比对', struct:[{t:'组合共识预测电量'},{op:'＝'},{t:'投入产出耦合权重项'},{op:'＋'},{t:'存增量去重权重项'},{op:'＋'},{t:'终端能流权重项'}], themes:['MON','PEAK','CHAIN'], route:'#tools/model-ensemble', note:'实时汇集三大独立预测范式与五年规划官方目标锚点，级联折算扣除柔性削峰后的净统调峰值负荷'},
-    {layer:'混频与多尺度预测', name:'月度电量动态回归与极值分布预测', struct:[{t:'迎峰保供预测电量'},{op:'＝'},{t:'季节趋势动态回归基线'},{op:'＋'},{t:'36年广义极值分布重现期度日增量'}], themes:['PEAK','MON'], route:'#tools/forecast', note:'按滚动历史起点如实披露11省区样本外误差，耦合5/10/20年一遇高温寒潮与枯水校核晚峰有效容量'},
+    {layer:'混频与多尺度预测', name:'多模型组合预测与规划目标比对', struct:[{t:'情景加权电量'},{op:'＝'},{t:'投入产出耦合权重项'},{op:'＋'},{t:'存增量去重权重项'},{op:'＋'},{t:'终端能流权重项'}], themes:['MON','PEAK','CHAIN'], route:'#tools/model-ensemble', note:'手动导入同地区同基期的模型结果，仅作情景对照，不以模型差距判定预测精度'},
+    {layer:'混频与多尺度预测', name:'月度电量动态回归与极值分布预测', struct:[{t:'迎峰保供预测电量'},{op:'＝'},{t:'季节趋势动态回归基线'},{op:'＋'},{t:'36年广义极值分布重现期度日增量'}], themes:['PEAK','MON'], route:'#tools/forecast', note:'按地区核对月度基期与气象假设，历史拟合与事前预测分列核验'},
     {layer:'负荷特性与保供经济', name:'全年逐时持续负荷曲线分析', struct:[{t:'尖峰稀缺特征'},{op:'＝'},{t:'8760小时净负荷降序排列前50/300小时规模'},{op:'＋'},{t:'傍晚3小时最大爬坡'}], themes:['PEAK'], route:'#tools/load-balance', note:'基于18个电网及算力暖通逐时实测曲线提取尖峰持续时长，开展规划前端调节手段成本量级粗算对比'},
     {layer:'负荷特性与保供经济', name:'需求侧响应与虚拟电厂削峰测算', struct:[{t:'晚峰可靠削峰容量'},{op:'＝'},{t:'名义装接功率'},{op:'×'},{t:'极值日晚峰同时率'},{op:'×'},{t:'可调用响应折减系数'}], themes:['PEAK'], route:'#tools/flex-demand', note:'严格区分名义装接容量与晚峰实际在网可压降容量，聚合五类柔性资源生成24小时削峰填谷曲线'},
     {layer:'负荷特性与保供经济', name:'绿电消纳与用电碳排放因子核算', struct:[{t:'综合度电电碳成本'},{op:'＝'},{t:'基准电度输配电价'},{op:'＋'},{t:'绿电溢价与储能分摊'},{op:'＋'},{t:'残余碳排放履约成本'}], themes:['CHAIN','MON'], route:'#tools/green-power-carbon', note:'融合31省本地清洁率与17条跨省通道送端清洁率，对比东部负荷中心与西部清洁基地逐时绿电吻合度'},
@@ -289,9 +289,10 @@
         : MODEL_CATALOG.filter(m => m.themes.includes(activeTheme));
 
       mount.innerHTML =
+        window.LabTopics.toolPanel() +
         '<section class="s2-card" style="background:#FAF9F5;border-color:#E5DFD3;margin-bottom:1.25rem;padding:1.05rem 1.2rem">' +
           '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem">' +
-            '<h3 style="margin:0;font-size:1rem;color:#1F1E1B">定量研究方法链条（季节气象校正 → 结构与弹性归因 → 产业链与冲击识别 → 多范式预测与分层协调）</h3>' +
+            '<h3 style="margin:0;font-size:1rem;color:#1F1E1B">标准模型与常用分析方法</h3>' +
             '<a href="#tools/model-ensemble" style="font-size:0.83rem;font-weight:700;color:#0D6E5E;text-decoration:none">查看多模型组合预测与规划目标比对 →</a>' +
           '</div>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:0.55rem;margin-bottom:0.65rem">' +
@@ -445,7 +446,10 @@
    * ========================================================================= */
   async function peGapElasticity(mount) {
     ensureB8Style();
-    mount.innerHTML = '<p class="b1-loading" role="status">正在加载 10 省区不变价分产业增加值与分行业用电实测库…</p>';
+    mount.innerHTML='<p role="status">正在核对年度用电量和实际GDP增速…</p>';
+    let annual;
+    try {annual=await loadJson('./data/econ/annual-review.json');}
+    catch {mount.innerHTML='<p>年度核对表暂不可用，已暂停增速差比较。</p>';return;}
     const psb = await loadJson('./data/ingest/provincial-sector-benchmarks.json');
     const regions = psb.regions || [];
 
@@ -491,12 +495,6 @@
       });
 
       const closedOk = Math.abs(totalGap - (sumMatchedDiff + resPull)) < 1e-9;
-
-      bus().publish('pe-gap-elasticity', {
-        toolId: 'pe-gap-elasticity',
-        label: '增速差异分解（' + (state.sourceMode === 'case' ? state.caseId : state.regionCode) + ' ' + signed(totalGap, 2) + '个百分点）',
-        gapPp: totalGap, gEPct, gYPct
-      });
 
       return {gEPct, gYPct, totalGap, sumMatchedDiff, resPull, sumWeightMismatch, sumRateDivergence, closedOk, items};
     }
@@ -544,14 +542,14 @@
           linkChip('#tools/lmdi-econ', '对数平均迪氏指数分解（LMDI）') +
           linkChip('#tools/weather-norm', '度日数气象校正与春节日历调整'),
           '<button type="button" id="b8-gap-csv" class="s2-btn" style="font-size:0.79rem">导出增速差异分解表 CSV</button>',
-          state.notice
+          '以下为分解方法演示，分项含按权重估算值。模型按两年总量反算增速，与发布同比可能不同，不用于实际行业归因。'
         ) +
         '<section class="s2-card" style="margin-bottom:1rem">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.8rem">' +
-            '<h3 style="margin:0;font-size:0.96rem">核算样本与对标区间选择</h3>' +
+            '<button id="ar-return" class="s2-btn" type="button">返回年度核对</button>' +
             '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">' +
-              '<button type="button" id="b8-mode-reg" class="s2-btn' + (state.sourceMode === 'region' ? '' : ' is-ghost') + '">10省区年度实测库（2020—2025）</button>' +
-              '<button type="button" id="b8-mode-case" class="s2-btn' + (state.sourceMode === 'case' ? '' : ' is-ghost') + '" style="' + (state.sourceMode === 'case' ? 'background:#C96442;border-color:#C96442;color:#FFF' : '') + '">分省季度实测与恒等验证算例</button>' +
+              '<button type="button" id="b8-mode-reg" class="s2-btn' + (state.sourceMode === 'region' ? '' : ' is-ghost') + '">全国及9省区年度对照（含分摊估计）</button>' +
+              '<button type="button" id="b8-mode-case" class="s2-btn' + (state.sourceMode === 'case' ? '' : ' is-ghost') + '" style="' + (state.sourceMode === 'case' ? 'background:#C96442;border-color:#C96442;color:#FFF' : '') + '">分省季度算例与恒等验证算例</button>' +
             '</div>' +
           '</div>' +
           (state.sourceMode === 'region' ? (
@@ -565,11 +563,11 @@
               '</select></label>' +
             '</div>'
           ) : (
-            '<label class="b8-field" style="margin-bottom:0.35rem"><span>选择分省季度实测或两部门恒等基准算例</span><select id="b8-case-sel" class="b8-control">' +
+            '<label class="b8-field" style="margin-bottom:0.35rem"><span>选择分省季度算例或两部门恒等基准算例</span><select id="b8-case-sel" class="b8-control">' +
               Object.entries(GAP_BENCHMARK_CASES).map(([k, v]) => '<option value="' + k + '"' + (k === state.caseId ? ' selected' : '') + '>' + esc(v.label) + '</option>').join('') +
             '</select></label>'
           )) +
-          '<p style="margin:0.45rem 0 0;font-size:0.8rem;color:#5C574F">' + esc(ds.note) + ' · 加总恒等核验：' + (res.closedOk ? '各生产部门拉动差额与居民消费单列项之和严格等于总体增速差额（零残差闭合）' : '已闭合') + '。</p>' +
+          '<p style="margin:0.45rem 0 0;font-size:0.8rem;color:#5C574F">' + esc(ds.note) + ' · 加总恒等核验：' + (res.closedOk ? '各生产部门拉动差额与居民消费单列项之和严格等于总体增速差额（零残差闭合）' : '未闭合，请核对分项') + '。</p>' +
         '</section>' +
 
         '<div class="b8-kpi-grid">' +
@@ -612,6 +610,7 @@
           '</div>' +
         '</section>';
 
+      bindById(mount,'ar-return','click',showAnnual);
       bindById(mount, 'b8-mode-reg', 'click', () => { state.sourceMode = 'region'; paint(); });
       bindById(mount, 'b8-mode-case', 'click', () => { state.sourceMode = 'case'; paint(); });
       bindById(mount, 'b8-reg-sel', 'change', e => { state.regionCode = e.target.value; paint(); });
@@ -619,14 +618,21 @@
       bindById(mount, 'b8-case-sel', 'change', e => { state.caseId = e.target.value; paint(); });
       bindById(mount, 'b8-gap-csv', 'click', () => {
         downloadCSV(
-          'power-economy-gap-decomposition-' + (state.sourceMode === 'case' ? state.caseId : state.regionCode) + '.csv',
-          ['产业部门', '基期用电比重(%)', '基期增加值比重(%)', '用电增速(%)', '不变价增加值增速(%)', '电量拉动(百分点)', '经济拉动(百分点)', '净拉动差额(百分点)', '两侧权重错位(百分点)', '行业量电背离(百分点)'],
+          'demo-power-economy-gap-decomposition-' + (state.sourceMode === 'case' ? state.caseId : state.regionCode) + '.csv',
+          ['方法演示（含估计）产业部门', '基期用电比重(%)', '基期增加值比重(%)', '用电增速(%)', '不变价增加值增速(%)', '电量拉动(百分点)', '经济拉动(百分点)', '净拉动差额(百分点)', '两侧权重错位(百分点)', '行业量电背离(百分点)'],
           res.items.map(r => [r.name, fmt(r.wE0, 2), r.matched ? fmt(r.wY0, 2) : '最终消费单列', fmt(r.gEiPct, 2), r.matched ? fmt(r.gYiPct, 2) : '', fmt(r.pullElec, 2), r.matched ? fmt(r.pullGdp, 2) : '', r.matched ? fmt(r.netDiff, 2) : fmt(r.pullElec, 2), r.matched ? fmt(r.weightEffect, 2) : '', r.matched ? fmt(r.rateEffect, 2) : ''])
         );
       });
     }
 
-    paint();
+    function showAnnual() {
+      window.LabAnnualReview.render(mount,annual.rows,code=>{
+        state.sourceMode='region';
+        state.regionCode=code;
+        paint();
+      });
+    }
+    showAnnual();
   }
 
   /* =========================================================================
@@ -641,7 +647,7 @@
     const state = {
       regionCode: 'GD',
       periodSpan: '24_25',
-      weatherAdjPp: -0.35,
+      weatherAdjPp: 0,
       ardlBetaSum: 0.58,
       ardlPhi1: 0.42,
       omegaPower: 0.50,
@@ -650,13 +656,11 @@
 
     function pullWeatherNorm() {
       const wn = bus().get('weatherNorm') || bus().get('weather-norm');
-      if (wn && Number.isFinite(Number(wn.weatherEffect))) {
-        state.weatherAdjPp = -Number(wn.weatherEffect);
-        state.notice = '已同步【度日数气象校正与春节日历调整】当期气象扰动剥离量 ' + signed(state.weatherAdjPp, 2) + ' 个百分点。';
-      } else {
-        state.weatherAdjPp = -0.55;
-        state.notice = '已载入典型迎峰偏暖气候剥离值（扣减气候推升 0.55 个百分点后核算内生消费弹性）。';
-      }
+      // A single month cannot correct an annual or multi-year ratio.
+      const reg = regions.find(r => r.regionCode === state.regionCode);
+      state.notice = !wn ? '未导入：缺少气象校正结果。' : wn.provName !== reg?.name
+        ? '未导入：气象校正与所选地区不符。'
+        : '未导入：单月气象校正与年度或跨年累计窗口不符。可手动设置情景调整量。';
     }
 
     function computeElasticity() {
@@ -701,7 +705,7 @@
 
       bus().publish('pe-elasticity', {
         toolId: 'pe-elasticity',
-        label: '电力消费弹性（表观 ' + fmt(elastApparent, 2) + ' · 长期均衡 ' + fmt(elastArdlLR, 2) + '）',
+        label: '电力消费弹性（表观 ' + fmt(elastApparent, 2) + ' · 参数情景 ' + fmt(elastArdlLR, 2) + '）',
         elastApparent, elastWeatherAdj, elastArdlLR
       });
 
@@ -724,7 +728,7 @@
         s += '<text x="' + cx + '" y="' + (162 - barH) + '" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0D5C52">' + fmt(p.coordD, 2) + '</text>';
         s += '<text x="' + cx + '" y="188" text-anchor="middle" font-size="10.5" font-weight="' + (isCur ? '700' : '500') + '" fill="#2A2824">' + esc(p.name) + '</text>';
       });
-      return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.85rem" role="img" aria-label="10省区电力消费弹性与综合协调度对标图">' + s + '</svg>';
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.85rem" role="img" aria-label="全国与九省区电力消费弹性与综合协调度对标图">' + s + '</svg>';
     }
 
     function paint() {
@@ -734,8 +738,8 @@
           linkChip('#tools/pe-gap-elasticity', '电力经济增速差异分解') +
           linkChip('#tools/weather-norm', '度日数气象校正与春节日历调整') +
           linkChip('#tools/econ-coupling', '投入产出与电力经济耦合预测'),
-          '<button type="button" id="b8-el-pull" class="s2-btn is-ghost" style="font-size:0.79rem">同步气象校正调整量</button>' +
-          '<button type="button" id="b8-el-csv" class="s2-btn" style="font-size:0.79rem">导出10省弹性与协调度表 CSV</button>',
+          '<button type="button" id="b8-el-pull" class="s2-btn is-ghost" style="font-size:0.79rem">核对气象校正口径</button>' +
+          '<button type="button" id="b8-el-csv" class="s2-btn" style="font-size:0.79rem">导出全国与九省区弹性及协调度表 CSV</button>',
           state.notice
         ) +
         '<div class="s2-card" style="margin-bottom:1rem">' +
@@ -745,9 +749,9 @@
             '</select></label>' +
             '<label class="b8-field"><span>弹性核算窗口</span><select id="b8-el-span" class="b8-control">' +
               '<option value="24_25"' + (state.periodSpan === '24_25' ? ' selected' : '') + '>2024 → 2025 年度同比口径</option>' +
-              '<option value="20_25"' + (state.periodSpan === '20_25' ? ' selected' : '') + '>2020 → 2025 五年复合口径</option>' +
+              '<option value="20_25"' + (state.periodSpan === '20_25' ? ' selected' : '') + '>2020 → 2025 五年累计增速口径</option>' +
             '</select></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>气象与春节剥离调整量</span><b>' + signed(state.weatherAdjPp, 2) + ' 个百分点</b></div><input id="b8-el-wn" class="b8-range" type="range" min="-2.5" max="2.5" step="0.05" value="' + state.weatherAdjPp + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>气象与春节调整假设</span><b>' + signed(state.weatherAdjPp, 2) + ' 个百分点</b></div><input id="b8-el-wn" class="b8-range" type="range" min="-2.5" max="2.5" step="0.05" value="' + state.weatherAdjPp + '"></label>' +
           '</div>' +
           '<div class="b8-form-grid" style="margin-bottom:0">' +
             '<label class="b8-field"><div class="b8-field-top"><span>产出当期与滞后弹性合计</span><b>' + fmt(state.ardlBetaSum, 2) + '</b></div><input id="b8-el-b" class="b8-range" type="range" min="0.20" max="0.95" step="0.02" value="' + state.ardlBetaSum + '"></label>' +
@@ -759,8 +763,8 @@
 
         '<div class="b8-kpi-grid">' +
           '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">① 期间表观增速比弹性</small><strong style="display:block;font-size:1.25rem;color:#C96442;margin-top:0.15rem">' + (res.elastApparent !== null ? fmt(res.elastApparent, 3) : '改看差额') + '</strong><small style="color:#4A463F">表观用电 ' + signed(res.gEPct, 2) + '% ÷ 经济 ' + signed(res.gYPct, 2) + '%</small></div>' +
-          '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">② 气象日历还原内生弹性</small><strong style="display:block;font-size:1.25rem;color:#0D6E5E;margin-top:0.15rem">' + (res.elastWeatherAdj !== null ? fmt(res.elastWeatherAdj, 3) : '—') + '</strong><small style="color:#4A463F">还原后内生用电增速 ' + signed(res.gEAdjPct, 2) + '%</small></div>' +
-          '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">③ 分布滞后长期均衡弹性</small><strong style="display:block;font-size:1.25rem;color:#1F1E1B;margin-top:0.15rem">' + (res.elastArdlLR !== null ? fmt(res.elastArdlLR, 3) : '非平稳') + '</strong><small style="color:#4A463F">跨期累积惯性乘数 ' + fmt(1 / (1 - state.ardlPhi1), 2) + ' 倍</small></div>' +
+          '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">② 手动调整情景弹性</small><strong style="display:block;font-size:1.25rem;color:#0D6E5E;margin-top:0.15rem">' + (res.elastWeatherAdj !== null ? fmt(res.elastWeatherAdj, 3) : '—') + '</strong><small style="color:#4A463F">假设调整后用电增速 ' + signed(res.gEAdjPct, 2) + '%</small></div>' +
+          '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">③ 长期弹性（手设参数）</small><strong style="display:block;font-size:1.25rem;color:#1F1E1B;margin-top:0.15rem">' + (res.elastArdlLR !== null ? fmt(res.elastArdlLR, 3) : '非平稳') + '</strong><small style="color:#4A463F">跨期累积惯性乘数 ' + fmt(1 / (1 - state.ardlPhi1), 2) + ' 倍</small></div>' +
           '<div class="s2-card" style="padding:0.8rem 0.95rem"><small style="color:#6E685F">两侧增速差额参照</small><strong style="display:block;font-size:1.22rem;color:#2E5E7D;margin-top:0.15rem">' + signed(res.gapPp, 2) + ' 个百分点</strong><small style="color:#4A463F">不受低基数分母畸变干扰</small></div>' +
         '</div>' +
 
@@ -789,8 +793,8 @@
           '</div>' +
         '</section>';
 
-      bindById(mount, 'b8-el-reg', 'change', e => { state.regionCode = e.target.value; paint(); });
-      bindById(mount, 'b8-el-span', 'change', e => { state.periodSpan = e.target.value; paint(); });
+      bindById(mount, 'b8-el-reg', 'change', e => { state.regionCode = e.target.value; state.weatherAdjPp = 0; state.notice = ''; paint(); });
+      bindById(mount, 'b8-el-span', 'change', e => { state.periodSpan = e.target.value; state.weatherAdjPp = 0; state.notice = ''; paint(); });
       bindById(mount, 'b8-el-wn', 'input', e => { state.weatherAdjPp = Number(e.target.value); paint(); });
       bindById(mount, 'b8-el-b', 'input', e => { state.ardlBetaSum = Number(e.target.value); paint(); });
       bindById(mount, 'b8-el-p', 'input', e => { state.ardlPhi1 = Number(e.target.value); paint(); });
@@ -995,6 +999,60 @@
     paint();
   }
 
+  // The national aggregate is not a donor. Do not silently shrink the panel
+  // when a province is absent, and never let a duplicate month win by order.
+  function commonPanel(regions, needWeather) {
+    const members = {gd:'广东', hn:'海南', js:'江苏', zj:'浙江', sd:'山东', gx:'广西', yn:'云南', gz:'贵州', sh:'上海', bj:'北京'};
+    const pool = Object.entries(members).map(([id, name]) => {
+      const rows = regions.filter(r => r.id === id);
+      const series = rows.length === 1 && rows[0].name === name ? rows[0].backtestSeries : null;
+      const months = new Map(), seen = new Set();
+      for (const row of Array.isArray(series) ? series : []) {
+        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(row?.ym)) continue;
+        if (seen.has(row.ym)) { months.delete(row.ym); continue; }
+        seen.add(row.ym);
+        if (![row.actual, row.base].every(v => Number.isFinite(v) && v > 0)) continue;
+        if (needWeather && ![row.predTrend, row.predWeatherCal].every(v => Number.isFinite(v) && v > 0)) continue;
+        months.set(row.ym, row);
+      }
+      return {id, name, months};
+    });
+    const common = [...pool[0].months.keys()].filter(ym => pool.every(r => r.months.has(ym))).sort();
+    const monthNumber = ym => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5));
+    // Evaluate the most recent common window, not an earlier block before a gap.
+    let start = common.length - 1;
+    while (start > 0 && monthNumber(common[start]) === monthNumber(common[start - 1]) + 1) start--;
+    return {pool, yms: common.slice(start).slice(-24), count: common.length};
+  }
+
+  // Isolated, deterministic teaching data. No real province or calendar label.
+  function examplePanel() {
+    const yms = Array.from({length: 24}, (_, t) => '第' + (t + 1) + '期');
+    const pool = Array.from({length: 10}, (_, i) => ({
+      id: 'demo' + i, name: '样本' + (i + 1),
+      months: new Map(yms.map((ym, t) => [ym, {
+        base: 100, actual: 100 + 3 * Math.sin((t + i) / 3) + 0.1 * t + i % 3,
+        predTrend: 100, predWeatherCal: 100 + 0.5 * Math.cos(t + i)
+      }]))
+    }));
+    return {pool, yms};
+  }
+
+  function panelStatus(panel, minMonths, demo, buttonId, method) {
+    const ranges = panel.pool.map(r => {
+      const dates = [...r.months.keys()].sort();
+      return r.name + '：' + (dates.length ? dates[0] + ' 至 ' + dates[dates.length - 1] + '（' + dates.length + ' 期）' : '无可用序列');
+    });
+    const dates = panel.yms;
+    return '<div class="s2-card" style="margin-bottom:0.8rem"><h3>方法核验中 · 十省区市同期样本核对</h3>' +
+      '<p role="status">共同月份 ' + panel.count + ' 个，最近连续可用 ' + dates.length + ' 个月，至少需要连续 ' + minMonths + ' 个月。' +
+      (dates.length < minMonths ? '<strong>同期样本不足，暂停实证出数。</strong>' : '对照期间为 ' + esc(dates[0]) + ' 至 ' + esc(dates[dates.length - 1]) + '，仅作方法核验。') + '</p>' +
+      '<p class="s2-sub">' + esc(method) + '</p>' +
+      '<details><summary>各地区有效月份（按年月配对，剔除重复月份和无效值）</summary><p>' + ranges.map(esc).join('；') + '。</p></details>' +
+      '<button type="button" id="' + buttonId + '" class="s2-btn is-ghost" style="margin-top:0.7rem">' + (demo ? '退出模拟演示' : '使用模拟数据演示方法') + '</button>' +
+      (demo ? '<p role="status"><strong>模拟数据 · 10 组虚拟样本、24 期，不对应真实地区或月份。</strong></p>' : '') + '</div>';
+  }
+
   /* =========================================================================
    * MODEL 4: #tools/pe-prosperity — 用电合成景气指数与扩散指数
    * ========================================================================= */
@@ -1008,125 +1066,102 @@
     const stRegions = dfb.regionsShortTerm || [];
     const pemProducts = pem?.industrialProductsComparison?.products || [];
 
-    const state = {
-      neutralBandPct: 1.5,
-      wElecGrowth: 0.35,
-      wHighTech: 0.30,
-      wDiffusion: 0.35
-    };
+    const panel = commonPanel(stRegions, true);
+    const state = {demo: false, neutralBandPct: 1.5, wElecGrowth: 0.5, wDiffusion: 0.5};
 
-    function computeProsperity() {
-      const provRegs = stRegions.filter(r => r.id !== 'cn' && Array.isArray(r.backtestSeries) && r.backtestSeries.length >= 18);
-      const baseSeries = provRegs[0]?.backtestSeries || [];
-      const tau = Number(state.neutralBandPct);
-
-      const rawTimeline = baseSeries.map((pt, idx) => {
-        const ym = pt.ym;
-        let nUp = 0, nFlat = 0, nTot = 0, wUp = 0, wFlat = 0, wTot = 0;
-        let sumAct = 0, sumBase = 0, sumWeatherFree = 0;
-        provRegs.forEach(rg => {
-          const item = rg.backtestSeries[idx];
-          if (!item || !(item.base > 0)) return;
-          const yoy = ((item.actual - item.base) / item.base) * 100;
-          const weatherDeltaPct = ((item.predWeatherCal - item.predTrend) / item.base) * 100;
-          const adjYoY = yoy - weatherDeltaPct;
-          nTot += 1; wTot += item.actual; sumAct += item.actual; sumBase += item.base;
-          sumWeatherFree += item.base * (1 + adjYoY / 100);
+    function computeProsperity({pool, yms}) {
+      const tau = state.neutralBandPct;
+      const rawTimeline = yms.map(ym => {
+        let nUp = 0, nFlat = 0, wUp = 0, wFlat = 0, wTot = 0;
+        let sumBase = 0, sumWeatherFree = 0;
+        for (const rg of pool) {
+          const item = rg.months.get(ym);
+          const adjusted = item.actual - (item.predWeatherCal - item.predTrend);
+          const adjYoY = ((adjusted - item.base) / item.base) * 100;
+          wTot += item.actual; sumBase += item.base; sumWeatherFree += adjusted;
           if (adjYoY > tau) { nUp += 1; wUp += item.actual; }
           else if (adjYoY >= -tau) { nFlat += 1; wFlat += item.actual; }
-        });
-        const diEq = nTot > 0 ? (100 * (nUp + 0.5 * nFlat) / nTot) : 50;
-        const diWt = wTot > 0 ? (100 * (wUp + 0.5 * wFlat) / wTot) : 50;
-        const aggAdjYoY = sumBase > 0 ? ((sumWeatherFree - sumBase) / sumBase) * 100 : 5.0;
-        const highTechYoY = aggAdjYoY * 1.38 + 1.8;
-        return {ym, aggAdjYoY, highTechYoY, diEq, diWt, nUp, nFlat, nDown: nTot - nUp - nFlat, nTot};
+        }
+        const diEq = 100 * (nUp + 0.5 * nFlat) / pool.length;
+        const diWt = 100 * (wUp + 0.5 * wFlat) / wTot;
+        const aggAdjYoY = ((sumWeatherFree - sumBase) / sumBase) * 100;
+        return {ym, aggAdjYoY, diEq, diWt, nUp, nFlat, nDown: pool.length - nUp - nFlat};
       });
 
-      const calSlice = rawTimeline.slice(0, Math.min(18, rawTimeline.length));
+      const calSlice = rawTimeline.slice(0, 18);
       const meanStd = key => {
         const vals = calSlice.map(x => x[key]);
         const mu = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
-        const sd = Math.sqrt(vals.reduce((s, v) => s + (v - mu) * (v - mu), 0) / Math.max(1, vals.length)) || 1;
+        const sd = Math.sqrt(vals.reduce((s, v) => s + (v - mu) * (v - mu), 0) / vals.length);
         return {mu, sd};
       };
-      const ms1 = meanStd('aggAdjYoY'), ms2 = meanStd('highTechYoY'), ms3 = meanStd('diEq');
-      const wSum = (state.wElecGrowth + state.wHighTech + state.wDiffusion) || 1;
-      const w1 = state.wElecGrowth / wSum, w2 = state.wHighTech / wSum, w3 = state.wDiffusion / wSum;
-
+      const growth = meanStd('aggAdjYoY'), diffusion = meanStd('diEq');
+      const sum = state.wElecGrowth + state.wDiffusion;
+      const valid = growth.sd > 1e-9 && diffusion.sd > 1e-9 && sum > 0;
       const timeline = rawTimeline.map(row => {
-        const z1 = (row.aggAdjYoY - ms1.mu) / ms1.sd;
-        const z2 = (row.highTechYoY - ms2.mu) / ms2.sd;
-        const z3 = (row.diEq - ms3.mu) / ms3.sd;
-        const compIdx = 100 + 10 * (w1 * z1 + w2 * z2 + w3 * z3);
-        return Object.assign({}, row, {compIdx});
+        if (!valid) return {...row, compIdx: null};
+        const z1 = (row.aggAdjYoY - growth.mu) / growth.sd;
+        const z2 = (row.diEq - diffusion.mu) / diffusion.sd;
+        return {...row, compIdx: 100 + 10 * (state.wElecGrowth * z1 + state.wDiffusion * z2) / sum};
       });
-
+      const latest = timeline[timeline.length - 1];
       let pUp = 0, pFlat = 0, pTot = 0;
-      pemProducts.forEach(p => {
-        const v = p.periods?.['2026-10']?.officialComparableYoYPct;
-        if (Number.isFinite(Number(v))) {
-          pTot++;
-          if (v > tau) pUp++;
-          else if (v >= -tau) pFlat++;
-        }
+      if (!state.demo) pemProducts.forEach(p => {
+        const v = p.periods?.[latest.ym]?.officialComparableYoYPct;
+        if (!Number.isFinite(v)) return;
+        pTot++;
+        if (v > tau) pUp++;
+        else if (v >= -tau) pFlat++;
       });
-      const prodDi = pTot ? (100 * (pUp + 0.5 * pFlat) / pTot) : 50;
-      const latest = timeline[timeline.length - 1] || {compIdx: 100, diEq: 50, diWt: 50, ym: '—', nUp: 0, nFlat: 0, nDown: 0};
-
-      bus().publish('pe-prosperity', {
-        toolId: 'pe-prosperity',
-        label: '合成景气 ' + fmt(latest.compIdx, 1) + ' · 等权扩散 ' + fmt(latest.diEq, 1) + '%',
-        prosperityIndex: latest.compIdx,
-        diffusionEq: latest.diEq
-      });
-
-      return {timeline, latest, prodDi, pUp, pFlat, pTot};
+      const prodDi = pTot ? (100 * (pUp + 0.5 * pFlat) / pTot) : null;
+      return {timeline, latest, prodDi, pUp, pFlat, pTot, valid};
     }
 
     function paint() {
-      const pd = computeProsperity();
+      const ready = state.demo || panel.yms.length >= 18;
+      const mode = state.demo ? '模拟数据' : '同期样本试算';
+      const head = actionBarHtml(
+        linkChip('#econ', '“电力看经济”月度监测专区') +
+        linkChip('#tools/pe-shift-index', '区位商与偏离—份额分解') +
+        linkChip('#tools/pe-anomaly', '用电异常波动与结构变点检测'),
+        ready ? '<button type="button" id="b8-pd-csv" class="s2-btn">导出' + mode + ' CSV</button>' : '', ''
+      ) + panelStatus(panel, 18, state.demo, 'b8-pd-demo',
+        '按同月电量减去气象日历模型与趋势模型的差额，再计算调整后增速。扩散指数按扩张单元和半数平稳单元的占比计算。合成指数只采用调整后增速与等权扩散指数，两项权重按合计归一。缺少独立高技术行业序列，不用总量推算。');
+      const bindDemo = () => bindById(mount, 'b8-pd-demo', 'click', () => { state.demo = !state.demo; paint(); });
+      if (!ready) { mount.innerHTML = head; bindDemo(); return; }
+      const pd = computeProsperity(state.demo ? examplePanel() : panel);
       const tl = pd.timeline;
       const lat = pd.latest;
       const W = 720, H = 228, padL = 48, padR = 22, plotW = W - padL - padR;
       const xAt = i => padL + (i / Math.max(1, tl.length - 1)) * plotW;
       const yI = v => 96 - clamp((v - 100) * 2.2, -70, 70);
       const yDI = v => 206 - clamp(v, 0, 100) * 0.84;
-      const pathI = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yI(p.compIdx).toFixed(1)).join(' ');
+      const pathI = pd.valid ? tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yI(p.compIdx).toFixed(1)).join(' ') : '';
       const pathDiEq = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yDI(p.diEq).toFixed(1)).join(' ');
       const pathDiWt = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yDI(p.diWt).toFixed(1)).join(' ');
 
-      const breadthDiag = (lat.diWt - lat.diEq > 10)
-        ? '电量规模加权扩散指数显著高于单元等权扩散指数：表明用电增量主要由头部负荷大省或规模产能拉动，需关注中小负荷单元景气分化。'
-        : (lat.diEq >= 55 ? '单元等权扩散指数站稳 50% 荣枯线上方且与电量加权扩散同步走强：表明用电回暖覆盖面广泛扎实。' : '扩散指数位于 50% 荣枯线附近：不同省区与行业之间扩张与调整并存。');
+      const breadthDiag = pd.valid ? '当期电量加权扩散指数与等权扩散指数相差 ' + signed(lat.diWt - lat.diEq, 2) + ' 个百分点，不据此判断经济景气。' : '校准期指标缺乏波动或权重无效，无法标准化，暂停合成指数计算。';
 
-      mount.innerHTML =
-        actionBarHtml(
-          linkChip('#econ', '“电力看经济”月度监测专区') +
-          linkChip('#tools/pe-shift-index', '区位商与偏离—份额分解') +
-          linkChip('#tools/pe-anomaly', '用电异常波动与结构变点检测'),
-          '<button type="button" id="b8-pd-csv" class="s2-btn" style="font-size:0.79rem">导出景气与扩散序列 CSV</button>',
-          ''
-        ) +
+      mount.innerHTML = head +
         '<div class="s2-card" style="margin-bottom:1rem">' +
           '<div class="b8-form-grid">' +
             '<label class="b8-field"><div class="b8-field-top"><span>平稳运行判定带宽</span><b>±' + fmt(state.neutralBandPct, 1) + '%</b></div><input id="b8-pd-tau" class="b8-range" type="range" min="0.5" max="4.0" step="0.5" value="' + state.neutralBandPct + '"></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>常温内生增速合成权重</span><b>' + fmt(state.wElecGrowth, 2) + '</b></div><input id="b8-pd-w1" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wElecGrowth + '"></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>高技术装备动能合成权重</span><b>' + fmt(state.wHighTech, 2) + '</b></div><input id="b8-pd-w2" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wHighTech + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>调整后增速合成权重</span><b>' + fmt(state.wElecGrowth, 2) + '</b></div><input id="b8-pd-w1" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wElecGrowth + '"></label>' +
             '<label class="b8-field"><div class="b8-field-top"><span>增长扩散广度合成权重</span><b>' + fmt(state.wDiffusion, 2) + '</b></div><input id="b8-pd-w3" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wDiffusion + '"></label>' +
           '</div>' +
           '<div class="b8-kpi-grid">' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>当期多维合成用电景气指数</small><strong style="display:block;font-size:1.25rem;color:#0D6E5E">' + fmt(lat.compIdx, 1) + '</strong><small>历史常态基准值 = 100（' + esc(lat.ym) + '）</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>监测单元等权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#C96442">' + fmt(lat.diEq, 1) + '%</strong><small>荣枯线 = 50%（扩张' + lat.nUp + ' · 平稳' + lat.nFlat + ' · 回落' + lat.nDown + '）</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>电量规模加权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#2E5E7D">' + fmt(lat.diWt, 1) + '%</strong><small>刻画主力负荷区域与规模产能景气度</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>12类重点工业品产量扩散度</small><strong style="display:block;font-size:1.25rem;color:#1F1E1B">' + fmt(pd.prodDi, 1) + '%</strong><small>扩张' + pd.pUp + '类 · 平稳' + pd.pFlat + '类（共' + pd.pTot + '类有效工业品）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>' + mode + ' · 合成指数</small><strong style="display:block;font-size:1.25rem;color:#0D6E5E">' + (pd.valid ? fmt(lat.compIdx, 1) : '—') + '</strong><small>历史常态基准值 = 100（' + esc(lat.ym) + '）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>监测单元等权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#C96442">' + fmt(lat.diEq, 1) + '%</strong><small>参考线 = 50%（扩张' + lat.nUp + ' · 平稳' + lat.nFlat + ' · 回落' + lat.nDown + '）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>电量规模加权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#2E5E7D">' + fmt(lat.diWt, 1) + '%</strong><small>按同期电量加权</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>同期工业品产量扩散度</small><strong style="display:block;font-size:1.25rem;color:#1F1E1B">' + (pd.pTot ? fmt(pd.prodDi, 1) + '%' : '—') + '</strong><small>' + (pd.pTot ? '扩张' + pd.pUp + '类 · 平稳' + pd.pFlat + '类（共' + pd.pTot + '类）' : '未引用其他月份数据') + '</small></div>' +
           '</div>' +
           '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.7rem" role="img" aria-label="合成用电景气指数与增长扩散指数双轨图">' +
             '<rect width="' + W + '" height="' + H + '" fill="#FAF9F5" rx="8"/>' +
-            '<text x="14" y="18" font-size="11" font-weight="700" fill="#0D6E5E">上栏：多维合成用电景气指数（100 为常态基准线，锁定前 18 期历史校准区间均值与标准差）</text>' +
+            '<text x="14" y="18" font-size="11" font-weight="700" fill="#0D6E5E">' + mode + ' · 合成用电景气指数（100 为常态基准线，锁定前 18 期历史校准区间均值与标准差）</text>' +
             '<line x1="' + padL + '" y1="' + yI(100) + '" x2="' + (W - padR) + '" y2="' + yI(100) + '" stroke="#8A6A3A" stroke-dasharray="4 3"/>' +
             '<text x="10" y="' + (yI(100) + 4) + '" font-size="10" fill="#8A6A3A">100</text>' +
             '<path d="' + pathI + '" fill="none" stroke="#0D6E5E" stroke-width="2.6"/>' +
-            '<text x="14" y="128" font-size="11" font-weight="700" fill="#C96442">下栏：增长扩散指数（50% 为荣枯分水岭 · 陶土实线：单元等权覆盖广度 ｜ 蓝灰虚线：电量规模加权）</text>' +
+            '<text x="14" y="128" font-size="11" font-weight="700" fill="#C96442">下栏：增长扩散指数（50% 为参考线 · 陶土实线：单元等权覆盖广度 ｜ 蓝灰虚线：电量规模加权）</text>' +
             '<line x1="' + padL + '" y1="' + yDI(50) + '" x2="' + (W - padR) + '" y2="' + yDI(50) + '" stroke="#8A6A3A" stroke-dasharray="4 3"/>' +
             '<text x="10" y="' + (yDI(50) + 4) + '" font-size="10" fill="#8A6A3A">50%</text>' +
             '<path d="' + pathDiWt + '" fill="none" stroke="#2E5E7D" stroke-width="2" stroke-dasharray="5 3"/>' +
@@ -1136,25 +1171,25 @@
               return '<text x="' + xAt(idx) + '" y="222" text-anchor="middle" font-size="9.5" fill="#6E685F">' + esc(p.ym) + '</text>';
             }).join('') +
           '</svg>' +
-          '<p style="margin:0 0 0.8rem;font-size:0.81rem;color:#4A463F"><strong>景气成色与覆盖面诊断：</strong>' + esc(breadthDiag) + '</p>' +
+          '<p style="margin:0 0 0.8rem;font-size:0.81rem;color:#4A463F"><strong>扩散度对照：</strong>' + esc(breadthDiag) + '</p>' +
           '<div class="s2-table-wrap" style="max-height:260px;overflow:auto"><table class="s2-table" style="font-size:0.79rem">' +
-            '<thead><tr><th>月份</th><th>常温内生用电增速</th><th>高技术装备用电增速</th><th>合成用电景气指数（100基准）</th><th>单元等权扩散指数</th><th>电量加权扩散指数</th><th>扩张 / 平稳 / 回落单元数</th></tr></thead>' +
+            '<thead><tr><th>月份</th><th>调整后用电增速</th><th>合成用电景气指数（100基准）</th><th>单元等权扩散指数</th><th>电量加权扩散指数</th><th>扩张 / 平稳 / 回落单元数</th></tr></thead>' +
             '<tbody>' +
               tl.slice(-12).reverse().map(r =>
-                '<tr><td><strong>' + esc(r.ym) + '</strong></td><td>' + signed(r.aggAdjYoY, 2) + '%</td><td>' + signed(r.highTechYoY, 2) + '%</td><td style="font-weight:700;color:#0D6E5E">' + fmt(r.compIdx, 1) + '</td><td style="font-weight:700;color:#C96442">' + fmt(r.diEq, 1) + '%</td><td>' + fmt(r.diWt, 1) + '%</td><td>' + r.nUp + ' / ' + r.nFlat + ' / ' + r.nDown + '</td></tr>'
+                '<tr><td><strong>' + esc(r.ym) + '</strong></td><td>' + signed(r.aggAdjYoY, 2) + '%</td><td style="font-weight:700;color:#0D6E5E">' + (pd.valid ? fmt(r.compIdx, 1) : '—') + '</td><td style="font-weight:700;color:#C96442">' + fmt(r.diEq, 1) + '%</td><td>' + fmt(r.diWt, 1) + '%</td><td>' + r.nUp + ' / ' + r.nFlat + ' / ' + r.nDown + '</td></tr>'
               ).join('') +
             '</tbody></table></div>' +
         '</div>';
 
+      bindDemo();
       bindById(mount, 'b8-pd-tau', 'input', e => { state.neutralBandPct = Number(e.target.value); paint(); });
       bindById(mount, 'b8-pd-w1', 'input', e => { state.wElecGrowth = Number(e.target.value); paint(); });
-      bindById(mount, 'b8-pd-w2', 'input', e => { state.wHighTech = Number(e.target.value); paint(); });
       bindById(mount, 'b8-pd-w3', 'input', e => { state.wDiffusion = Number(e.target.value); paint(); });
       bindById(mount, 'b8-pd-csv', 'click', () => {
         downloadCSV(
-          'composite-prosperity-diffusion-index.csv',
-          ['月份', '常温内生用电增速(%)', '高技术装备增速(%)', '合成景气指数(100基准)', '单元等权扩散指数(%)', '电量加权扩散指数(%)', '扩张单元数', '平稳单元数', '回落单元数'],
-          tl.map(r => [r.ym, fmt(r.aggAdjYoY, 2), fmt(r.highTechYoY, 2), fmt(r.compIdx, 2), fmt(r.diEq, 2), fmt(r.diWt, 2), r.nUp, r.nFlat, r.nDown])
+          'composite-prosperity-' + (state.demo ? 'demo' : 'trial') + '.csv',
+          ['用途', '期次', '调整后用电增速(%)', '合成景气指数(100基准)', '单元等权扩散指数(%)', '电量加权扩散指数(%)', '扩张单元数', '平稳单元数', '回落单元数', '带宽(%)', '增速权重', '扩散权重'],
+          tl.map(r => [mode + ' · 方法核验中', r.ym, fmt(r.aggAdjYoY, 2), pd.valid ? fmt(r.compIdx, 2) : '', fmt(r.diEq, 2), fmt(r.diWt, 2), r.nUp, r.nFlat, r.nDown, state.neutralBandPct, state.wElecGrowth, state.wDiffusion])
         );
       });
     }
@@ -1167,7 +1202,7 @@
    * ========================================================================= */
   async function peAnomaly(mount) {
     ensureB8Style();
-    mount.innerHTML = '<p class="b1-loading" role="status">正在加载 11 个省区 36 期实测用电序列与常态期望基准…</p>';
+    mount.innerHTML = '<p class="b1-loading" role="status">正在核对全国及各省区市用电量与同月模型值…</p>';
     const dfb = await loadJson('./data/forecast/dual-scale-forecast-benchmarks.json');
     const stRegions = dfb.regionsShortTerm || [];
 
@@ -1184,7 +1219,7 @@
 
       const series = hist.map((pt, idx) => {
         const mult = (idx === hist.length - 1 && state.injectSpikePct !== 0) ? (1 + state.injectSpikePct / 100) : 1;
-        return {ym: pt.ym, val: pt.val * mult};
+        return {ym: pt.ym, raw: pt.val, val: pt.val * mult};
       });
 
       let runningMax = -Infinity;
@@ -1193,11 +1228,11 @@
         const breakout = idx === 0 ? 0 : (pt.val - prevMax);
         const isRecord = idx > 0 && breakout > 0;
         if (pt.val > runningMax) runningMax = pt.val;
-        const bt = btMap.get(pt.ym);
-        const exp0 = bt ? Number(bt.predWeatherCal) : pt.val;
-        const resid = pt.val - exp0;
-        const relPct = exp0 > 0 ? (resid / exp0) * 100 : 0;
-        return {ym: pt.ym, val: pt.val, prevMax, breakout, isRecord, exp0, resid, relPct, hasModelBase: Boolean(bt)};
+        const exp0 = btMap.get(pt.ym)?.predWeatherCal;
+        const hasModelBase = Number.isFinite(exp0) && exp0 > 0;
+        const resid = hasModelBase ? pt.val - exp0 : null;
+        const relPct = hasModelBase ? (resid / exp0) * 100 : null;
+        return {ym: pt.ym, raw: pt.raw, val: pt.val, prevMax, breakout, isRecord, exp0, resid, relPct, hasModelBase};
       });
 
       const activeResiduals = recRows.filter(r => r.hasModelBase);
@@ -1233,9 +1268,9 @@
         return Object.assign({}, r, {zMad, zClassic, cusumPos, cusumNeg, alarmMad, alarmClassic, maskedByClassic: alarmMad && !alarmClassic});
       });
 
-      const hitRate = (hitCnt + missCnt) > 0 ? hitCnt / (hitCnt + missCnt) : 1;
-      const falseAlarmRate = (falseCnt + normCnt) > 0 ? falseCnt / (falseCnt + normCnt) : 0;
-      const nsr = hitRate > 0 ? (falseAlarmRate / hitRate) : null;
+      const hitRate = (hitCnt + missCnt) > 0 ? hitCnt / (hitCnt + missCnt) : null;
+      const falseAlarmRate = (falseCnt + normCnt) > 0 ? falseCnt / (falseCnt + normCnt) : null;
+      const nsr = hitRate > 0 && falseAlarmRate !== null ? (falseAlarmRate / hitRate) : null;
       return {rgName: rg.name, recRows, diagRows, robustScale, sdU, hitCnt, falseCnt, missCnt, normCnt, hitRate, falseAlarmRate, nsr};
     }
 
@@ -1275,30 +1310,30 @@
           linkChip('#tools/weather-norm', '度日数气象校正与春节日历调整') +
           linkChip('#tools/pe-prosperity', '用电合成景气指数与扩散指数') +
           linkChip('#tools/forecast', '月度电量动态回归与极值分布预测'),
-          '<button type="button" id="b8-an-csv" class="s2-btn" style="font-size:0.79rem">导出异动与变点检验表 CSV</button>',
-          ''
+          '<button type="button" id="b8-an-csv" class="s2-btn" style="font-size:0.79rem">导出异动情景表 CSV</button>',
+          (state.injectSpikePct ? '末期已加入模拟扰动，图表为压力情景。' : '') + '样本内对照以同一残差绝对偏离达到 3% 为参照，并非独立事件标签，不能用于评价预警精度。'
         ) +
         '<div class="s2-card">' +
           '<div style="padding:0.65rem 0.85rem;background:#FDF7F2;border:1px solid #E8D5C4;border-radius:7px;margin-bottom:0.85rem;font-size:0.81rem;color:#3E3A34">' +
-            '<strong>区域电网历史峰值突破实测参照：</strong>2026年5月26日至28日南方电网全网日用电量连续攀升至 <strong>52.9 → 53.9 → 54.5 亿千瓦时</strong> 三连创新高，较2025年7月17日既往最高纪录（52.1 亿千瓦时）突破净增量 <strong>+2.4 亿千瓦时</strong>（增幅 <strong>+4.61%</strong>）。下方可对 11 个省区连续 36 期实测序列开展极值突破核定、稳健偏差异动检测与累积和结构变点识别。' +
+            '<strong>' + esc(an.rgName) + '月度样本：</strong>按序列中 ' + an.recRows.length + ' 期电量比较样本期内新高；' + dr.length + ' 期有同月模型值，可计算偏离程度。未匹配的月份不参与残差计算。' +
           '</div>' +
           '<div class="b8-form-grid">' +
-            '<label class="b8-field"><span>监测省区序列（连续36个月实测）</span><select id="b8-an-reg" class="b8-control">' +
+            '<label class="b8-field"><span>监测地区（各地区截止期不同）</span><select id="b8-an-reg" class="b8-control">' +
               stRegions.map(r => '<option value="' + esc(r.id) + '"' + (r.id === state.anomRegionId ? ' selected' : '') + '>' + esc(r.name) + '（最新实测期 ' + esc(r.latestObservedYm) + '）</option>').join('') +
             '</select></label>' +
             '<label class="b8-field"><div class="b8-field-top"><span>稳健偏差触发阈值</span><b>' + fmt(state.madThreshold, 1) + ' 倍尺度</b></div><input id="b8-an-th" class="b8-range" type="range" min="1.5" max="3.5" step="0.1" value="' + state.madThreshold + '"></label>' +
             '<label class="b8-field"><div class="b8-field-top"><span>末期突发尖峰或减产压力测试</span><b>' + signed(state.injectSpikePct, 0) + '%</b></div><input id="b8-an-spike" class="b8-range" type="range" min="-20" max="25" step="5" value="' + state.injectSpikePct + '"></label>' +
           '</div>' +
           '<div class="b8-kpi-grid">' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>36期突破历史最高纪录次数</small><strong style="display:block;font-size:1.2rem;color:#0D6E5E">' + recs.length + ' 次</strong><small>最近突破期：' + (latestRec ? latestRec.ym + '（净超 +' + fmt(latestRec.breakout, 1) + ' 亿度）' : '无') + '</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>稳健偏差尺度 对比 传统标准差</small><strong style="display:block;font-size:1.2rem;color:#1F1E1B">' + fmt(an.robustScale, 2) + ' 对比 ' + fmt(an.sdU, 2) + '</strong><small>克服极值拉宽阈值：挽回 ' + maskedCnt + ' 期漏报点</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>异常信号命中率 / 误报率</small><strong style="display:block;font-size:1.2rem;color:#2E5E7D">' + fmt(an.hitRate * 100, 1) + '% / ' + fmt(an.falseAlarmRate * 100, 1) + '%</strong><small>命中' + an.hitCnt + ' · 误报' + an.falseCnt + ' · 漏报' + an.missCnt + ' · 常态' + an.normCnt + '</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>预警误报噪信比</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + (an.nsr !== null ? fmt(an.nsr, 3) : '—') + '</strong><small>比值越低代表预警信号纯度越高</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>样本期内新高次数</small><strong style="display:block;font-size:1.2rem;color:#0D6E5E">' + recs.length + ' 次</strong><small>最近突破期：' + (latestRec ? latestRec.ym + '（净超 +' + fmt(latestRec.breakout, 1) + ' 亿度）' : '无') + '</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>稳健偏差尺度 对比 传统标准差</small><strong style="display:block;font-size:1.2rem;color:#1F1E1B">' + fmt(an.robustScale, 2) + ' 对比 ' + fmt(an.sdU, 2) + '</strong><small>仅稳健阈值触发 ' + maskedCnt + ' 期</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>样本内阈值重合率 / 额外触发率</small><strong style="display:block;font-size:1.2rem;color:#2E5E7D">' + (an.hitRate === null ? '—' : fmt(an.hitRate * 100, 1) + '%') + ' / ' + (an.falseAlarmRate === null ? '—' : fmt(an.falseAlarmRate * 100, 1) + '%') + '</strong><small>重合' + an.hitCnt + ' · 额外' + an.falseCnt + ' · 仅参照' + an.missCnt + ' · 均未触发' + an.normCnt + '</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>样本内阈值对照比</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + (an.nsr !== null ? fmt(an.nsr, 3) : '—') + '</strong><small>额外触发率除以重合率</small></div>' +
           '</div>' +
           renderControlSvg(dr, state.madThreshold) +
           '<div class="s2-table-wrap" style="max-height:330px;overflow:auto">' +
             '<table class="s2-table" style="font-size:0.79rem">' +
-              '<thead><tr><th>月份</th><th>实际电量（亿千瓦时）</th><th>常态天气日历期望电量</th><th>偏离残差</th><th>相对偏离幅度</th><th>传统标准差分数</th><th>稳健中位数偏差分数</th><th>累积和上偏 / 下偏量</th><th>异常与计量核查判定</th></tr></thead>' +
+              '<thead><tr><th>月份</th><th>' + (state.injectSpikePct ? '模拟后电量' : '原序列电量') + '（亿千瓦时）</th><th>常态天气日历期望电量</th><th>偏离残差</th><th>相对偏离幅度</th><th>传统标准差分数</th><th>稳健中位数偏差分数</th><th>累积和上偏 / 下偏量</th><th>异常与计量核查判定</th></tr></thead>' +
               '<tbody>' +
                 dr.slice().reverse().map(r =>
                   '<tr' + (r.alarmMad ? ' style="background:#FDF1EC"' : '') + '>' +
@@ -1310,7 +1345,7 @@
                     '<td>' + signed(r.zClassic, 2) + '</td>' +
                     '<td style="font-weight:700;color:' + (r.alarmMad ? '#B44C2B' : '#1F1E1B') + '">' + signed(r.zMad, 2) + '</td>' +
                     '<td>+' + fmt(r.cusumPos, 1) + ' / −' + fmt(r.cusumNeg, 1) + '</td>' +
-                    '<td>' + (r.alarmMad ? ('<strong style="color:#B44C2B">触发异动核查</strong>' + (r.maskedByClassic ? '（传统法被掩盖漏报）' : '')) : '常态运行带宽内') + '</td>' +
+                    '<td>' + (r.alarmMad ? ('<strong style="color:#B44C2B">触发异动核查</strong>' + (r.maskedByClassic ? '（仅稳健阈值触发）' : '')) : '常态运行带宽内') + '</td>' +
                   '</tr>'
                 ).join('') +
               '</tbody>' +
@@ -1318,14 +1353,14 @@
           '</div>' +
         '</div>';
 
-      bindById(mount, 'b8-an-reg', 'change', e => { state.anomRegionId = e.target.value; paint(); });
+      bindById(mount, 'b8-an-reg', 'change', e => { state.anomRegionId = e.target.value; state.injectSpikePct = 0; paint(); });
       bindById(mount, 'b8-an-th', 'input', e => { state.madThreshold = Number(e.target.value); paint(); });
       bindById(mount, 'b8-an-spike', 'input', e => { state.injectSpikePct = Number(e.target.value); paint(); });
       bindById(mount, 'b8-an-csv', 'click', () => {
         downloadCSV(
           'power-anomaly-cusum-' + state.anomRegionId + '.csv',
-          ['月份', '实际电量(亿千瓦时)', '常态期望电量(亿千瓦时)', '偏离残差', '相对偏离(%)', '传统标准差分数', '稳健中位数偏差分数', '累积上偏量', '累积下偏量', '核查判定'],
-          dr.map(r => [r.ym, fmt(r.val, 2), fmt(r.exp0, 2), fmt(r.resid, 2), fmt(r.relPct, 2), fmt(r.zClassic, 3), fmt(r.zMad, 3), fmt(r.cusumPos, 2), fmt(r.cusumNeg, 2), r.alarmMad ? '触发异动核查' : '常态带宽内'])
+          ['月份', '原序列电量(亿千瓦时)', '压力情景电量(亿千瓦时)', '常态期望电量(亿千瓦时)', '偏离残差', '相对偏离(%)', '传统标准差分数', '稳健中位数偏差分数', '累积上偏量', '累积下偏量', '核查判定'],
+          dr.map(r => [r.ym, fmt(r.raw, 2), fmt(r.val, 2), fmt(r.exp0, 2), fmt(r.resid, 2), fmt(r.relPct, 2), fmt(r.zClassic, 3), fmt(r.zMad, 3), fmt(r.cusumPos, 2), fmt(r.cusumNeg, 2), r.alarmMad ? '触发异动核查' : '常态带宽内'])
         );
       });
     }
@@ -1340,22 +1375,22 @@
     ensureB8Style();
     const CHAIN_PRESETS = {
       'AIDC_CHAIN': {
-        label: '智能算力产业链实测（中游数据中心用电增速 → 下游信息服务业增加值增速，季度 16 期）',
-        note: '华南地区集成电路与算力集群呈现清晰的上下游时序递进：中游粤黔枢纽数据中心机柜接电上架通常领先下游信息服务产出结算约 2 至 3 个季度（同期相关系数 0.30，用电领先 3 个季度处相关峰值达 0.57）。',
+        label: '智能算力产业链示例（中游数据中心用电增速 → 下游信息服务业增加值增速，季度 16 期）',
+        note: '机柜接电与信息服务收入确认可能存在时间差，需结合项目投运和结算记录核对。',
         periods: ['22Q3','22Q4','23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2'],
         E: [14.2, 16.8, 22.5, 25.0, 21.4, 28.6, 33.2, 30.5, 36.8, 41.2, 38.0, 44.5, 48.2, 43.6, 52.0, 56.4],
         Y: [8.4,  9.1,  8.6,  9.8,  10.9, 13.4, 14.1, 11.6, 15.2, 16.8, 14.9, 17.6, 19.8, 17.2, 20.4, 21.9]
       },
       'NEV_CHAIN': {
-        label: '新能源汽车产业链实测（上游正负极电池材料用电增速 → 下游整车及充换电产出增速，月度 16 期）',
-        note: '西南锂磷正负极电池材料备料排产用电通常领先珠三角及长三角整车总装交付 1 至 2 个月。',
+        label: '新能源汽车产业链示例（上游正负极电池材料用电增速 → 下游整车及充换电产出增速，月度 16 期）',
+        note: '电池材料生产与整车交付可能不同步，需另核对库存及订单变化。',
         periods: ['25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
         E: [18.5, 21.2, 24.8, 23.0, 26.4, 29.1, 22.0, 25.6, 31.4, 34.8, 33.2, 37.5, 39.0, 41.8, 44.2, 42.6],
         Y: [15.0, 16.4, 19.2, 22.8, 25.1, 24.0, 27.2, 28.5, 23.4, 27.9, 33.6, 36.2, 35.0, 38.9, 40.5, 43.1]
       },
       'HEAVY_INV': {
-        label: '传统大宗建材冶金产业链（钢铁水泥用电增速 → 建安实物工作量增速，同期高度同步，月度 16 期）',
-        note: '大宗建材冶金按当期工程订单连续排产，当期用电与当期实物产出保持高度同步（相关峰值位于同期）。',
+        label: '传统大宗建材冶金产业链示例（钢铁水泥用电增速 → 建安实物工作量增速，月度 16 期）',
+        note: '建材冶金行业用电与实物工作量的关系需结合产品结构和单耗核对。',
         periods: ['25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
         E: [-2.4, -1.8, 0.5, 1.2, 1.9, 2.4, -0.8, 0.4, 2.1, 2.8, 1.6, 0.9, -1.1, -0.4, 1.3, 1.8],
         Y: [-2.1, -1.5, 0.2, 1.5, 1.7, 2.6, -1.0, 0.6, 1.9, 2.5, 1.8, 0.7, -0.9, -0.2, 1.1, 1.9]
@@ -1401,11 +1436,12 @@
           }
         });
         label = '浏览器内存零留存自定义双序列（共 ' + E.length + ' 期）';
-        note = '自定义粘贴序列仅在当前浏览器运行内存中即时计算时差相关谱与均衡修复速度，页面关闭或刷新即销毁。';
+        note = '按输入顺序计算，不校验统计期是否连续。自定义序列仅保存在本页内存中。';
       }
       if (!E || E.length < 7) {
         const pr = CHAIN_PRESETS[state.chainKey] || CHAIN_PRESETS.AIDC_CHAIN;
-        E = pr.E; Y = pr.Y; periods = pr.periods; note = pr.note; label = pr.label;
+        E = pr.E; Y = pr.Y; periods = pr.periods; note = pr.note;
+        label = (state.customPaste.trim() ? '有效配对不足 7 期，未使用粘贴数据。当前仅显示内置示例：' : '内置示例：') + pr.label;
       }
 
       const lags = [];
@@ -1435,7 +1471,7 @@
         numL += (E[t] - E[t - 1]) * ecmRes[t - 1];
         denL += ecmRes[t - 1] ** 2;
       }
-      const lambdaEcm = denL > 0 ? clamp(numL / denL, -1.2, 0.2) : -0.35;
+      const lambdaEcm = denL > 1e-10 ? numL / denL : null;
 
       const useLag = bestLag > 0 ? bestLag : 1;
       let sseAr = 0, sseJoint = 0, cntP = 0;
@@ -1451,11 +1487,11 @@
 
       bus().publish('pe-chain-did', {
         toolId: 'pe-chain-did',
-        label: '产业链时差（' + lagLabel(bestLag) + ' · 相关系数 ' + fmt(bestR, 2) + '）',
+        label: '样本内产业链时差（' + lagLabel(bestLag) + ' · 相关系数 ' + fmt(bestR, 2) + '）',
         bestLag, bestCorr: bestR
       });
 
-      return {note, periods, E, Y, lags, bestLag, bestR, r0, lambdaEcm, rmseAr, rmseJoint};
+      return {label, note, periods, E, Y, lags, bestLag, bestR, r0, lambdaEcm, rmseAr, rmseJoint};
     }
 
     function paint() {
@@ -1484,20 +1520,20 @@
           linkChip('#tools/econ-coupling', '投入产出与电力经济耦合预测') +
           linkChip('#hotspot/aidc-power-2026', '算力中心与用电专题'),
           '<button type="button" id="b8-lag-csv" class="s2-btn" style="font-size:0.79rem">导出时差相关谱 CSV</button>',
-          ''
+          lagRes.label
         ) +
         '<div class="s2-card">' +
-          '<label class="b8-field" style="margin-bottom:0.85rem"><span>选择重点产业链实测序列（或展开下方本地双序列粘贴框即时测算）</span><select id="b8-lag-sel" class="b8-control">' +
+          '<label class="b8-field" style="margin-bottom:0.85rem"><span>选择重点产业链示例序列（或展开下方本地双序列粘贴框即时测算）</span><select id="b8-lag-sel" class="b8-control">' +
             Object.entries(CHAIN_PRESETS).map(([k, v]) => '<option value="' + k + '"' + (k === state.chainKey ? ' selected' : '') + '>' + esc(v.label) + '</option>').join('') +
           '</select></label>' +
           '<div class="b8-kpi-grid">' +
             '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>同期直接相关系数</small><strong style="display:block;font-size:1.22rem;color:#2E5E7D">' + fmt(lagRes.r0, 2) + '</strong><small>当期用电增速对比当期产出增速</small></div>' +
             '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>最优时差位置与峰值相关</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + esc(lagLabel(lagRes.bestLag)) + '（' + fmt(lagRes.bestR, 2) + '）</strong><small>' + (lagRes.bestLag > 0 ? '用电信号领先经济指标 ' + lagRes.bestLag + ' 个统计期' : (lagRes.bestLag < 0 ? '经济指标领先用电 ' + Math.abs(lagRes.bestLag) + ' 个统计期' : '用电与经济当期同步变动')) + '</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>长期均衡误差修正速度</small><strong style="display:block;font-size:1.22rem;color:#0D6E5E">' + fmt(lagRes.lambdaEcm, 3) + '</strong><small>' + (lagRes.lambdaEcm < 0 ? '负值表明短期偏离后向长期均衡收敛' : '长期均衡拉回约束较弱') + '</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>引入先行电量后预测均方根误差</small><strong style="display:block;font-size:1.22rem;color:#1F1E1B">' + fmt(lagRes.rmseAr, 2) + ' → ' + fmt(lagRes.rmseJoint, 2) + '</strong><small>单位：百分点（检验预测信息增量）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>样本内误差修正系数</small><strong style="display:block;font-size:1.22rem;color:#0D6E5E">' + (lagRes.lambdaEcm === null ? '—' : fmt(lagRes.lambdaEcm, 3)) + '</strong><small>未检验协整关系，不能认定长期均衡</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>样本内均方根误差示例</small><strong style="display:block;font-size:1.22rem;color:#1F1E1B">' + fmt(lagRes.rmseAr, 2) + ' → ' + fmt(lagRes.rmseJoint, 2) + '</strong><small>单位：百分点，固定参数试算，非事前精度</small></div>' +
           '</div>' +
           '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.7rem" role="img" aria-label="产业链时差交叉相关系数图">' + svgLag + '</svg>' +
-          '<p style="margin:0 0 0.75rem;font-size:0.81rem;color:#4A463F"><strong>传导机理解读：</strong>' + esc(lagRes.note) + '</p>' +
+          '<p style="margin:0 0 0.75rem;font-size:0.81rem;color:#4A463F"><strong>相关性不等于因果关系。</strong>' + esc(lagRes.note) + '</p>' +
           '<details style="font-size:0.81rem"><summary style="cursor:pointer;font-weight:700;color:#0D6E5E">本地双序列内存零留存粘贴测算（每行：期次 电力增速 经济产出增速，至少 7 期）</summary>' +
             '<textarea id="b8-lag-paste" rows="4" placeholder="示例：\n25Q1 28.5 12.1\n25Q2 31.2 13.4\n..." style="width:100%;box-sizing:border-box;margin-top:0.5rem;padding:0.5rem;border:1px solid #D8D2C5;border-radius:6px;font-family:monospace">' + esc(state.customPaste) + '</textarea>' +
             '<div style="margin-top:0.45rem;display:flex;gap:0.5rem;flex-wrap:wrap"><button type="button" id="b8-lag-run" class="s2-btn">即时计算时差相关谱</button><button type="button" id="b8-lag-clr" class="s2-btn is-ghost">恢复内置产业链序列</button></div>' +
@@ -1514,8 +1550,8 @@
       bindById(mount, 'b8-lag-csv', 'click', () => {
         downloadCSV(
           'industry-chain-time-lag-correlation.csv',
-          ['时差阶数', '时差含义', '交叉相关系数', '有效配对样本数'],
-          lagRes.lags.map(l => [l.ell, lagLabel(l.ell), fmt(l.r, 4), l.nPairs])
+          ['数据说明', '时差阶数', '时差含义', '样本内交叉相关系数', '有效配对样本数'],
+          lagRes.lags.map(l => [lagRes.label, l.ell, lagLabel(l.ell), fmt(l.r, 4), l.nPairs])
         );
       });
     }
@@ -1675,27 +1711,30 @@
     const dfb = await loadJson('./data/forecast/dual-scale-forecast-benchmarks.json');
     const stRegions = dfb.regionsShortTerm || [];
 
+    const panel = commonPanel(stRegions, false);
     const state = {
+      demo: false,
       treatRegId: 'gd',
       eventIdx: 16,
-      syntheticShockPct: -4.8,
+      syntheticShockPct: 0,
       stratumL_N: 40, stratumL_n: 20, stratumL_hit: 5,
       stratumM_N: 160, stratumM_n: 40, stratumM_hit: 14,
       stratumS_N: 600, stratumS_n: 60, stratumS_hit: 24
     };
 
-    function computeDidAndScm() {
-      const pool = stRegions.filter(r => r.id !== 'cn' && Array.isArray(r.backtestSeries) && r.backtestSeries.length >= 24);
-      const treat = pool.find(r => r.id === state.treatRegId) || pool[0];
+    function computeDidAndScm({pool, yms}) {
+      const treat = pool.find(r => r.id === state.treatRegId);
+      if (!treat) return null;
       const donors = pool.filter(r => r.id !== treat.id);
-      const T = 24;
-      const t0 = clamp(Number(state.eventIdx), 8, 20);
-
-      const getYoYArr = rg => rg.backtestSeries.slice(0, T).map(b => ((b.actual - b.base) / b.base) * 100);
+      const T = yms.length;
+      const t0 = clamp(Number(state.eventIdx), 10, T - 4);
+      const getYoYArr = rg => yms.map(ym => {
+        const b = rg.months.get(ym);
+        return ((b.actual - b.base) / b.base) * 100;
+      });
       const rawTreat = getYoYArr(treat);
-      const yTreat = rawTreat.map((v, t) => t >= t0 ? (v + Number(state.syntheticShockPct)) : v);
-      const donorMat = donors.map(d => getYoYArr(d));
-      const yms = treat.backtestSeries.slice(0, T).map(b => b.ym);
+      const yTreat = rawTreat.map((v, t) => t >= t0 ? v + state.syntheticShockPct : v);
+      const donorMat = donors.map(getYoYArr);
 
       function projectSimplex(v) {
         const u = [...v].sort((a, b) => b - a);
@@ -1711,7 +1750,8 @@
       }
 
       let w = donors.map(() => 1 / Math.max(1, donors.length));
-      const lr = 0.0025;
+      const norm = donorMat.reduce((s, series) => s + series.slice(0, t0).reduce((a, v) => a + v * v, 0), 0);
+      const lr = t0 / Math.max(1, 2 * norm);
       for (let iter = 0; iter < 350; iter++) {
         const grad = donors.map(() => 0);
         for (let t = 0; t < t0; t++) {
@@ -1746,11 +1786,29 @@
       const htRatioPct = (numHT / Math.max(1, denHT)) * 100;
       const naiveRatioPct = (strata.reduce((s, h) => s + h.hit, 0) / Math.max(1, strata.reduce((s, h) => s + h.n, 0))) * 100;
 
-      return {treatName: treat.name, pool, yms, t0, yTreat, yScm, didDelta, scmDelta, scmPreRmse, preDiffSlope, topWeights, htRatioPct, naiveRatioPct};
+      return {treatName: treat.name, pool, yms, t0, rawTreat, yTreat, yScm, yEqCtrl, didDelta, scmDelta, scmPreRmse, preDiffSlope, topWeights, htRatioPct, naiveRatioPct};
     }
 
     function paint() {
-      const didRes = computeDidAndScm();
+      const ready = state.demo || panel.yms.length >= 24;
+      const mode = state.demo ? '模拟数据' : '同期样本试算';
+      const head = actionBarHtml(
+        linkChip('#hotspot/hormuz-2026', '霍尔木兹海峡与国际油气传导专题') +
+        linkChip('#tools/fuel', '煤电与气电边际燃料成本测算') +
+        linkChip('#tools/pe-chain-did', '产业链时差相关与误差修正模型'),
+        ready ? '<button type="button" id="b8-did-csv" class="s2-btn">导出' + mode + '对照表 CSV</button>' : '', ''
+      ) + panelStatus(panel, 24, state.demo, 'b8-did-demo',
+        '双重差分比较两组在设定时点前后的平均增速变化。合成对照仅用设定时点前的数据估计权重。时点和扰动均为假设，未核实政策实施范围或平行趋势，不能据此识别政策实际效果。');
+      const bindDemo = () => bindById(mount, 'b8-did-demo', 'click', () => {
+        state.demo = !state.demo;
+        state.treatRegId = state.demo ? 'demo0' : 'gd';
+        state.syntheticShockPct = state.demo ? -4.8 : 0;
+        state.eventIdx = 16;
+        paint();
+      });
+      if (!ready) { mount.innerHTML = head; bindDemo(); return; }
+      const didRes = computeDidAndScm(state.demo ? examplePanel() : panel);
+      if (!didRes) { mount.innerHTML = head + '<p role="status">所选对象缺失，停止对照。</p>'; bindDemo(); return; }
       const W = 710, H = 215, padL = 46, padR = 20, plotW = W - padL - padR;
       const allVals = [...didRes.yTreat, ...didRes.yScm];
       const minV = Math.min(-5, ...allVals) - 1.5, maxV = Math.max(12, ...allVals) + 1.5;
@@ -1760,34 +1818,27 @@
       const pScm = didRes.yScm.map((v, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
       const evX = xAt(didRes.t0);
 
-      mount.innerHTML =
-        actionBarHtml(
-          linkChip('#hotspot/hormuz-2026', '霍尔木兹海峡与国际油气传导专题') +
-          linkChip('#tools/fuel', '煤电与气电边际燃料成本测算') +
-          linkChip('#tools/pe-chain-did', '产业链时差相关与误差修正模型'),
-          '<button type="button" id="b8-did-csv" class="s2-btn" style="font-size:0.79rem">导出合成控制反事实序列 CSV</button>',
-          ''
-        ) +
+      mount.innerHTML = head +
         '<div class="s2-card" style="margin-bottom:1rem">' +
-          '<h3 style="margin-top:0;font-size:0.96rem">一、外部事件冲击双重差分法与最优合成控制法反事实评估</h3>' +
+          '<h3 style="margin-top:0;font-size:0.96rem">一、' + mode + ' · 双重差分与合成对照（非政策评估结论）</h3>' +
           '<div class="b8-form-grid">' +
-            '<label class="b8-field"><span>受评估处理组省份</span><select id="b8-did-reg" class="b8-control">' +
+            '<label class="b8-field"><span>处理组样本</span><select id="b8-did-reg" class="b8-control">' +
               didRes.pool.map(r => '<option value="' + esc(r.id) + '"' + (r.id === state.treatRegId ? ' selected' : '') + '>' + esc(r.name) + '</option>').join('') +
             '</select></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>外部事件发生时点</span><b>' + esc(didRes.yms[didRes.t0]) + '</b></div><input id="b8-did-t0" class="b8-range" type="range" min="10" max="20" step="1" value="' + didRes.t0 + '"></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>事件期冲击模拟幅度</span><b>' + signed(state.syntheticShockPct, 1) + ' 个百分点</b></div><input id="b8-did-shk" class="b8-range" type="range" min="-12" max="12" step="0.4" value="' + state.syntheticShockPct + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>假设事件起始期</span><b>' + esc(didRes.yms[didRes.t0]) + '</b></div><input id="b8-did-t0" class="b8-range" type="range" min="10" max="20" step="1" value="' + didRes.t0 + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>模拟扰动（只加入处理组）</span><b>' + signed(state.syntheticShockPct, 1) + ' 个百分点</b></div><input id="b8-did-shk" class="b8-range" type="range" min="-12" max="12" step="0.4" value="' + state.syntheticShockPct + '"></label>' +
           '</div>' +
           '<div class="b8-kpi-grid">' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>等权对照组双重差分净效应</small><strong style="display:block;font-size:1.2rem;color:#2E5E7D">' + signed(didRes.didDelta, 2) + ' 个百分点</strong><small>事前平行趋势月均斜率差：' + signed(didRes.preDiffSlope, 2) + '</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>合成控制法反事实净效应</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + signed(didRes.scmDelta, 2) + ' 个百分点</strong><small>事前轨迹拟合均方根误差：' + fmt(didRes.scmPreRmse, 2) + ' 个百分点</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>虚拟合成省份最优权重构成（总和100%）</small><strong style="display:block;font-size:0.92rem;color:#0D6E5E;margin-top:0.2rem">' + esc(didRes.topWeights.map(x => x.name + ' ' + fmt(x.w * 100, 1) + '%').join(' ＋ ') || '均等组合') + '</strong><small>在事件发生前窗口自动优选非负凸组合</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>模拟双重差分（等权对照）</small><strong style="display:block;font-size:1.2rem;color:#2E5E7D">' + signed(didRes.didDelta, 2) + ' 个百分点</strong><small>事前首末期平均斜率差：' + signed(didRes.preDiffSlope, 2) + '</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>模拟后与合成对照的平均差</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + signed(didRes.scmDelta, 2) + ' 个百分点</strong><small>事前轨迹拟合均方根误差：' + fmt(didRes.scmPreRmse, 2) + ' 个百分点</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>合成对照权重（仅列超过 2% 的样本）</small><strong style="display:block;font-size:0.92rem;color:#0D6E5E;margin-top:0.2rem">' + esc(didRes.topWeights.map(x => x.name + ' ' + fmt(x.w * 100, 1) + '%').join(' ＋ ') || '均等组合') + '</strong><small>用模拟扰动前的样本拟合非负权重</small></div>' +
           '</div>' +
-          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px" role="img" aria-label="受冲击省份与合成控制反事实轨迹对比图">' +
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px" role="img" aria-label="模拟后处理组与合成对照的用电增速">' +
             '<rect width="' + W + '" height="' + H + '" fill="#FAF9F5" rx="8"/>' +
             '<rect x="' + evX + '" y="28" width="' + (W - padR - evX) + '" height="162" fill="#C96442" opacity=".07"/>' +
-            '<text x="14" y="20" font-size="11.5" font-weight="700" fill="#1F1E1B">' + esc(didRes.treatName) + '实际用电增速（陶土实线）对比 最优合成控制无事件虚拟轨迹（深青虚线）</text>' +
+            '<text x="14" y="20" font-size="11.5" font-weight="700" fill="#1F1E1B">' + mode + ' · ' + esc(didRes.treatName) + '模拟后增速（实线）与合成对照（虚线），单位：%</text>' +
             '<line x1="' + evX + '" y1="28" x2="' + evX + '" y2="190" stroke="#8A6A3A" stroke-width="1.6" stroke-dasharray="4 3"/>' +
-            '<text x="' + (evX + 6) + '" y="42" font-size="10.5" font-weight="700" fill="#8A6A3A">事件发生期 ' + esc(didRes.yms[didRes.t0]) + '</text>' +
+            '<text x="' + (evX - 6) + '" text-anchor="end" y="42" font-size="10.5" font-weight="700" fill="#8A6A3A">假设起始期 ' + esc(didRes.yms[didRes.t0]) + '</text>' +
             '<path d="' + pScm + '" fill="none" stroke="#0D6E5E" stroke-width="2.3" stroke-dasharray="5 3"/>' +
             '<path d="' + pTreat + '" fill="none" stroke="#C96442" stroke-width="2.7"/>' +
             didRes.yms.filter((_, i) => i % 4 === 0 || i === 23).map(ym => {
@@ -1799,9 +1850,9 @@
 
         '<div class="s2-grid2">' +
           '<div class="s2-card">' +
-            '<h3 style="margin-top:0;font-size:0.94rem">二、国际油气价格波动下关联行业低基数剥离与分组对照实测</h3>' +
+            '<h3 style="margin-top:0;font-size:0.94rem">二、低基数与分组对照示例（固定算例，来源待核，与上图无关）</h3>' +
             '<div class="s2-table-wrap"><table class="s2-table" style="font-size:0.78rem">' +
-              '<thead><tr><th>敏感度分组 / 观测口径</th><th>表观统计记录</th><th>剥离上年检修低基数后的净表现</th></tr></thead>' +
+              '<thead><tr><th>敏感度分组 / 观测口径</th><th>示例输入</th><th>分组或调整口径示例</th></tr></thead>' +
               '<tbody>' +
                 '<tr><td>石油炼化行业当月表观与同口径对照</td><td>表观同比 +12.6%</td><td><strong>剔除上年同期停产检修大户低基数后仅 +0.7%</strong></td></tr>' +
                 '<tr><td>油气极高敏感行业组（跨月变动）</td><td>14.1% → 16.8%</td><td><strong>阶段回升 +2.7 个百分点</strong></td></tr>' +
@@ -1812,16 +1863,17 @@
             '</table></div>' +
           '</div>' +
           '<div class="s2-card">' +
-            '<h3 style="margin-top:0;font-size:0.94rem">三、分层随机抽样逆概率加权总体比例估计（消除大企业高抽样率偏倚）</h3>' +
+            '<h3 style="margin-top:0;font-size:0.94rem">三、分层抽样与逆概率加权示例（模拟样本）</h3>' +
             '<div class="b8-tri-grid">' +
               '<label class="b8-field"><span>大型企业层命中户数</span><input id="b8-s1-hit" type="number" min="0" max="20" value="' + state.stratumL_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 40 户 · 抽取 20 户</small></label>' +
               '<label class="b8-field"><span>中型企业层命中户数</span><input id="b8-s2-hit" type="number" min="0" max="40" value="' + state.stratumM_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 160 户 · 抽取 40 户</small></label>' +
               '<label class="b8-field"><span>小微企业层命中户数</span><input id="b8-s3-hit" type="number" min="0" max="60" value="' + state.stratumS_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 600 户 · 抽取 60 户</small></label>' +
             '</div>' +
-            '<p style="margin:0;font-size:0.8rem;color:#3E3A34;line-height:1.58">未加权简单样本比例为 <strong>' + fmt(didRes.naiveRatioPct, 2) + '%</strong>（易被抽样比例高达五成的大型企业层主导）；按各层入样概率倒数还原后的<strong>无偏总体估计比例为 ' + fmt(didRes.htRatioPct, 2) + '%</strong>。<br><span style="color:#6E685F">统计边界：若采用针对重点大户的定向走访而非随机抽样，不可直接外推全行业企业户数比例，应同步披露样本企业占该行业总用电量的覆盖率。</span></p>' +
+            '<p style="margin:0;font-size:0.8rem;color:#3E3A34;line-height:1.58">未加权简单样本比例为 <strong>' + fmt(didRes.naiveRatioPct, 2) + '%</strong>（易被抽样比例高达五成的大型企业层主导）；按各层入样概率倒数还原后的<strong>模拟加权比例为 ' + fmt(didRes.htRatioPct, 2) + '%</strong>。<br><span style="color:#6E685F">统计边界：若采用针对重点大户的定向走访而非随机抽样，不可直接外推全行业企业户数比例，应同步披露样本企业占该行业总用电量的覆盖率。</span></p>' +
           '</div>' +
         '</div>';
 
+      bindDemo();
       bindById(mount, 'b8-did-reg', 'change', e => { state.treatRegId = e.target.value; paint(); });
       bindById(mount, 'b8-did-t0', 'input', e => { state.eventIdx = Number(e.target.value); paint(); });
       bindById(mount, 'b8-did-shk', 'input', e => { state.syntheticShockPct = Number(e.target.value); paint(); });
@@ -1830,9 +1882,11 @@
       bindById(mount, 'b8-s3-hit', 'input', e => { state.stratumS_hit = Number(e.target.value) || 0; paint(); });
       bindById(mount, 'b8-did-csv', 'click', () => {
         downloadCSV(
-          'synthetic-control-did-' + state.treatRegId + '.csv',
-          ['月份', '阶段', '受冲击省份实际增速(%)', '合成控制无事件反事实增速(%)', '净效应差值(百分点)'],
-          didRes.yms.map((ym, i) => [ym, i < didRes.t0 ? '事件发生前校准期' : '事件发生后评估期', fmt(didRes.yTreat[i], 2), fmt(didRes.yScm[i], 2), fmt(didRes.yTreat[i] - didRes.yScm[i], 2)])
+          'synthetic-control-did-trial-' + state.treatRegId + '.csv',
+          ['用途', '处理组', '期次', '阶段', '原序列增速(%)', '模拟扰动(百分点)', '模拟后增速(%)', '等权对照增速(%)', '合成对照增速(%)', '模拟后与合成对照差(百分点)'],
+          didRes.yms.map((ym, i) => [mode + ' · 方法核验中，非政策评估结论', didRes.treatName, ym, i < didRes.t0 ? '校准期' : '假设事件期',
+            fmt(didRes.rawTreat[i], 2), i < didRes.t0 ? 0 : state.syntheticShockPct, fmt(didRes.yTreat[i], 2), fmt(didRes.yEqCtrl[i], 2),
+            fmt(didRes.yScm[i], 2), fmt(didRes.yTreat[i] - didRes.yScm[i], 2)])
         );
       });
     }
@@ -1909,7 +1963,11 @@
       for (let i = 1; i < MIDAS_HIST.length; i++) {
         Y_vec.push(MIDAS_HIST[i].y);
         X_ar.push([1, MIDAS_HIST[i - 1].y]);
-        X_md.push([1, MIDAS_HIST[i - 1].y, xHist[i], MIDAS_HIST[i].ht]);
+        // The current quarter's industry aggregate is not a known input
+        // in the first or second month, including during sample fitting.
+        const factors = [1, MIDAS_HIST[i - 1].y, xHist[i]];
+        if (state.raggedMonth === 3) factors.push(MIDAS_HIST[i].ht);
+        X_md.push(factors);
       }
 
       function fitOls(X, y, ridge = 1e-4) {
@@ -1933,7 +1991,7 @@
       for (let i = 0; i < Y_vec.length; i++) {
         const actual = Y_vec[i];
         const predAr1 = bAr[0] + bAr[1] * X_ar[i][1];
-        const predMidas = bMd[0] + bMd[1] * X_md[i][1] + bMd[2] * X_md[i][2] + bMd[3] * X_md[i][3];
+        const predMidas = X_md[i].reduce((s, v, j) => s + v * bMd[j], 0);
         sseAr1 += (actual - predAr1) ** 2;
         sseMidas += (actual - predMidas) ** 2;
         btRows.push({q: MIDAS_HIST[i + 1].q, actual, predAr1, predMidas});
@@ -1945,13 +2003,8 @@
       const curLags6 = [state.curM3ElecYoY, state.curM2ElecYoY, state.curM1ElecYoY, prevM[2], prevM[1], prevM[0]];
       const curWeightedElec = curLags6.reduce((s, val, k) => s + weights[k] * val, 0);
       const ar1Nowcast = bAr[0] + bAr[1] * state.prevQuarterGdpYoY;
-      const nowcastGdp = bMd[0] + bMd[1] * state.prevQuarterGdpYoY + bMd[2] * curWeightedElec + bMd[3] * state.curHighTechYoY;
-
-      bus().publish('pe-midas-reconcile', {
-        toolId: 'pe-midas-reconcile',
-        label: '混频实时预估当季经济 ' + signed(nowcastGdp, 2) + '%',
-        midasNowcastGdpPct: nowcastGdp
-      });
+      const nowcastGdp = bMd[0] + bMd[1] * state.prevQuarterGdpYoY + bMd[2] * curWeightedElec +
+        (state.raggedMonth === 3 ? bMd[3] * state.curHighTechYoY : 0);
 
       return {weights, btRows, rmseAr1, rmseMidas, curWeightedElec, nowcastGdp, ar1Nowcast};
     }
@@ -1960,7 +2013,7 @@
       const md = computeMidas();
       const lagNames = ['当季末月（第3月）', '当季次月（第2月）', '当季首月（第1月）', '上季末月（第3月）', '上季次月（第2月）', '上季首月（第1月）'];
       let svgW = '<rect width="700" height="180" fill="#FAF9F5" rx="8"/>';
-      svgW += '<text x="16" y="24" font-size="11.6" font-weight="700" fill="#1F1E1B">指数多项式高频月度滞后权重分布（自动屏蔽季内尚未披露月份并重整有效权重）</text>';
+      svgW += '<text x="16" y="24" font-size="11.6" font-weight="700" fill="#1F1E1B">样本内拟合示例 · 月度滞后权重（按假设披露进度调整）</text>';
       md.weights.forEach((w, k) => {
         const x = 38 + k * 108;
         const h = w * 106;
@@ -1969,25 +2022,24 @@
         svgW += '<text x="' + (x + 29) + '" y="' + (137 - h) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (masked ? '#8C857B' : '#0D6E5E') + '">' + (masked ? '未披露' : fmt(w * 100, 1) + '%') + '</text>';
         svgW += '<text x="' + (x + 29) + '" y="164" text-anchor="middle" font-size="9.6" fill="#2A2824">' + esc(lagNames[k]) + '</text>';
       });
-      const errReducePct = (1 - md.rmseMidas / Math.max(0.001, md.rmseAr1)) * 100;
 
       mount.innerHTML =
         actionBarHtml(
           linkChip('#tools/econ-coupling', '投入产出与电力经济耦合预测') +
           linkChip('#tools/weather-norm', '度日数气象校正与春节日历调整') +
           linkChip('#econ', '“电力看经济”月度监测专区'),
-          '<button type="button" id="b8-md-csv" class="s2-btn" style="font-size:0.79rem">导出11季混频回测对比表 CSV</button>',
-          ''
+          '<button type="button" id="b8-md-csv" class="s2-btn" style="font-size:0.79rem">导出样本内拟合表 CSV</button>',
+          '方法核验中 · 使用内置示例数据。2024 年一季度至 2026 年三季度共 11 季，同一批数据用于估计系数和计算拟合误差。未按实际发布日期滚动留样，不能据此评价事前预测精度。'
         ) +
         '<div class="s2-card">' +
           '<div class="b8-form-grid">' +
-            '<label class="b8-field"><span>季内数据披露进度（错位信息集）</span><select id="b8-md-rag" class="b8-control">' +
+            '<label class="b8-field"><span>假设季内披露进度</span><select id="b8-md-rag" class="b8-control">' +
               '<option value="1"' + (state.raggedMonth === 1 ? ' selected' : '') + '>季初时点（仅已披露当季第1个月电量）</option>' +
               '<option value="2"' + (state.raggedMonth === 2 ? ' selected' : '') + '>季中时点（已披露当季前2个月电量）</option>' +
               '<option value="3"' + (state.raggedMonth === 3 ? ' selected' : '') + '>季末时点（当季全部3个月电量出齐）</option>' +
             '</select></label>' +
             '<label class="b8-field"><div class="b8-field-top"><span>远期月份信息衰减曲率</span><b>' + fmt(state.theta2, 2) + '</b></div><input id="b8-md-t2" class="b8-range" type="range" min="-0.45" max="0.05" step="0.03" value="' + state.theta2 + '"></label>' +
-            '<label class="b8-field"><div class="b8-field-top"><span>当期高技术及装备制造业用电增速</span><b>' + fmt(state.curHighTechYoY, 1) + '%</b></div><input id="b8-md-ht" class="b8-range" type="range" min="0" max="18" step="0.2" value="' + state.curHighTechYoY + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>当季高技术及装备制造业用电增速假设</span><b>' + (state.raggedMonth === 3 ? fmt(state.curHighTechYoY, 1) + '%' : '未纳入') + '</b></div><input id="b8-md-ht" class="b8-range" type="range" min="0" max="18" step="0.2" value="' + state.curHighTechYoY + '" ' + (state.raggedMonth < 3 ? 'disabled' : '') + '></label>' +
           '</div>' +
           '<div class="b8-form-grid">' +
             '<label class="b8-field"><span>当季第1个月常温工业用电增速（%）</span><input id="b8-md-m1" type="number" step="0.1" value="' + state.curM1ElecYoY + '" class="b8-control"></label>' +
@@ -1996,13 +2048,13 @@
             '<label class="b8-field"><span>上季不变价国内生产总值同比增速（%）</span><input id="b8-md-prevy" type="number" step="0.1" value="' + state.prevQuarterGdpYoY + '" class="b8-control"></label>' +
           '</div>' +
           '<div class="b8-kpi-grid">' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>混频回归当季经济实时预估值</small><strong style="display:block;font-size:1.28rem;color:#0D6E5E">' + signed(md.nowcastGdp, 2) + '%</strong><small>高频电力综合加权增速：' + signed(md.curWeightedElec, 2) + '%</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>纯低频季度自回归基准预估值</small><strong style="display:block;font-size:1.24rem;color:#6E685F">' + signed(md.ar1Nowcast, 2) + '%</strong><small>高频电力信息边际修正：' + signed(md.nowcastGdp - md.ar1Nowcast, 2) + ' 个百分点</small></div>' +
-            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>11个季度回测均方根误差对比</small><strong style="display:block;font-size:1.2rem;color:#0D6E5E">' + fmt(md.rmseMidas, 2) + ' 对比 ' + fmt(md.rmseAr1, 2) + ' 个百分点</strong><small>引入月度高频电量使误差降低 ' + fmt(errReducePct, 1) + '%</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>混频回归 · 假设情景试算</small><strong style="display:block;font-size:1.28rem;color:#0D6E5E">' + signed(md.nowcastGdp, 2) + '%</strong><small>高频电力综合加权增速：' + signed(md.curWeightedElec, 2) + '%</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>季度自回归 · 假设情景试算</small><strong style="display:block;font-size:1.24rem;color:#6E685F">' + signed(md.ar1Nowcast, 2) + '%</strong><small>两种试算结果之差：' + signed(md.nowcastGdp - md.ar1Nowcast, 2) + ' 个百分点</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>11 季样本内拟合均方根误差</small><strong style="display:block;font-size:1.2rem;color:#0D6E5E">' + fmt(md.rmseMidas, 2) + ' 对比 ' + fmt(md.rmseAr1, 2) + ' 个百分点</strong><small>混频回归与季度自回归，仅反映样本内拟合差异</small></div>' +
           '</div>' +
-          '<svg viewBox="0 0 700 180" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.8rem" role="img" aria-label="混频回归月度滞后权重分布图">' + svgW + '</svg>' +
+          '<svg viewBox="0 0 700 180" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.8rem" role="img" aria-label="样本内混频回归月度滞后权重分布图">' + svgW + '</svg>' +
           '<div class="s2-table-wrap"><table class="s2-table" style="font-size:0.79rem">' +
-            '<thead><tr><th>历史季度</th><th>官方核算实际经济增速</th><th>纯低频季度自回归基准预测</th><th>混频数据抽样回归预测</th><th>混频预测误差（百分点）</th></tr></thead>' +
+            '<thead><tr><th>示例季度</th><th>内置经济增速</th><th>季度自回归拟合值</th><th>混频回归拟合值</th><th>混频拟合值减样本值（百分点）</th></tr></thead>' +
             '<tbody>' +
               md.btRows.slice().reverse().map(r =>
                 '<tr><td><strong>' + esc(r.q) + '</strong></td><td>' + signed(r.actual, 2) + '%</td><td>' + signed(r.predAr1, 2) + '%</td><td style="font-weight:700;color:#0D6E5E">' + signed(r.predMidas, 2) + '%</td><td>' + signed(r.predMidas - r.actual, 2) + '</td></tr>'
@@ -2019,9 +2071,9 @@
       bindById(mount, 'b8-md-prevy', 'input', e => { state.prevQuarterGdpYoY = Number(e.target.value) || 0; paint(); });
       bindById(mount, 'b8-md-csv', 'click', () => {
         downloadCSV(
-          'midas-quarterly-gdp-nowcast.csv',
-          ['季度', '实际经济增速(%)', '低频自回归基准预测(%)', '混频回归预测(%)', '混频误差(百分点)'],
-          md.btRows.map(r => [r.q, fmt(r.actual, 2), fmt(r.predAr1, 2), fmt(r.predMidas, 2), fmt(r.predMidas - r.actual, 2)])
+          'midas-quarterly-gdp-in-sample.csv',
+          ['用途', '季度', '示例经济增速(%)', '季度自回归拟合值(%)', '混频回归拟合值(%)', '混频拟合值减样本值(百分点)', '假设可用月数', '权重曲率', '纳入当季行业因子'],
+          md.btRows.map(r => ['样本内拟合 · 方法核验中', r.q, fmt(r.actual, 2), fmt(r.predAr1, 2), fmt(r.predMidas, 2), fmt(r.predMidas - r.actual, 2), state.raggedMonth, state.theta2, state.raggedMonth === 3 ? '是' : '否'])
         );
       });
     }
@@ -2356,7 +2408,620 @@
     paint();
   }
 
+  function historicalPanel(regions, china, count = 24) {
+    const dates = [...china.monthlyPeriods2006_2023, ...china.monthlyPeriods2024_2026];
+    const shift = (ym, n) => {
+      const [y,m] = ym.split('-').map(Number);
+      return new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);
+    };
+    const rows = regions.filter(r => r.id !== 'cn').map(r => {
+      const p = china.provinces.find(v=>String(v.code)===String(r.code));
+      if (!p) return null;
+      const byMonth = new Map();
+      // 分开对应两段时间轴。某段缺省或不完整时，不得把下一段的数值前移。
+      for (const [axis,values] of [[china.monthlyPeriods2006_2023,p.monthly2006_2023],
+                                   [china.monthlyPeriods2024_2026,p.monthly2024_2026]]) {
+        if (!Array.isArray(values) || values.length !== axis.length) continue;
+        axis.forEach((date,i) => {
+          if (Number.isFinite(values[i]) && values[i]>0) byMonth.set(date,values[i]);
+        });
+      }
+      return {id:r.id,name:r.name,byMonth};
+    });
+    if(rows.length<2 || rows.some(r=>!r)) return [];
+    for (const end of [...new Set(dates)].sort().reverse()) {
+      const months = Array.from({length:count}, (_,i)=>shift(end,i-count+1));
+      if (!rows.every(r=>months.every(m=>r.byMonth.has(m) && r.byMonth.has(shift(m,-12))))) continue;
+      return rows.map(r=>({id:r.id,name:r.name,
+        backtestSeries: months.map(ym=>({ym,actual:r.byMonth.get(ym),base:r.byMonth.get(shift(ym,-12))}))
+      }));
+    }
+    return [];
+  }
+
+  async function sharedPanel() {
+    const [bench, demand] = await Promise.all([
+      loadJson('./data/forecast/dual-scale-forecast-benchmarks.json'),
+      loadJson('./assets/public-data/electricity-demand.json')
+    ]);
+    return historicalPanel(bench.regionsShortTerm,demand.china);
+  }
+
+  // 回测月表与连续历史面板用途不同。先按唯一年月筛选，再做地区间交集。
+  function matchedMonths(regions) {
+    return regions.filter(r=>r.id!=='cn').map(r=>{
+      const byMonth=new Map(), seen=new Set();
+      for(const v of r.backtestSeries || []) {
+        if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.ym)) continue;
+        if(seen.has(v.ym)){byMonth.delete(v.ym);continue;}
+        seen.add(v.ym);
+        if([v.base,v.actual].every(x=>Number.isFinite(x)&&x>0)) byMonth.set(v.ym,v);
+      }
+      return {id:r.id,name:r.name,byMonth};
+    });
+  }
+  function peerCoverage(regions, id) {
+    const pool=matchedMonths(regions), target=pool.find(r=>r.id===id);
+    if(!target) return [];
+    return pool.filter(r=>r!==target).map(r=>({name:r.name,id:r.id,
+      dates:[...target.byMonth.keys()].filter(ym=>r.byMonth.has(ym)).sort()}));
+  }
+  function monthSample(regions, ym) {
+    return matchedMonths(regions).filter(r=>r.byMonth.has(ym)).map(r=>{
+      const {actual,base}=r.byMonth.get(ym);
+      return {name:r.name,ym,actual,base,rate:100*(actual/base-1)};
+    });
+  }
+
+  async function historicProsperity(mount) {
+    ensureB8Style();
+    const [stRegions, bench] = await Promise.all([sharedPanel(),loadJson('./data/forecast/dual-scale-forecast-benchmarks.json')]);
+    const raw = bench.regionsShortTerm;
+    const dates = [...new Set(matchedMonths(raw).flatMap(r=>[...r.byMonth.keys()]))].sort().reverse();
+    let asOf=dates[0];
+    const coverage = ()=>{
+      const valid=monthSample(raw,asOf);
+      const size=raw.filter(r=>r.id!=='cn').length;
+      return '<section class="s2-card"><div class="s2-toolbar"><h3>分月样本覆盖</h3><label>回测月表 <select id="b8-month">'+
+        dates.map(ym=>'<option'+(ym===asOf?' selected':'')+'>'+esc(ym)+'</option>').join('')+'</select></label></div>'+
+        '<p>当月与上年同月均有数据的地区共 <strong>'+valid.length+' / '+size+'</strong> 个。'+
+        valid.map(r=>esc(r.name)+'同比 '+signed(r.rate,2)+'%').join('，')+
+        (valid.length<size?'。覆盖不全，仅列有数地区，不外推整体景气。':'。')+'</p>'+
+        '<p class="s2-sub">各地区回测窗口不同。下方指数单独采用历史月表的共同样本。</p></section>';
+    };
+    if(!stRegions.length){
+      const renderCoverage=()=>{
+        mount.innerHTML=coverage()+'<p>各省同月样本不足24期，暂不计算综合景气指数。</p>';
+        bindById(mount,'b8-month','change',e=>{asOf=e.target.value;renderCoverage();});
+      };
+      renderCoverage();return;
+    }
+
+    const state = {
+      neutralBandPct: 1.5,
+      wElecGrowth: 0.35,
+      wMedian: 0.30,
+      wDiffusion: 0.35
+    };
+
+    function computeProsperity() {
+      const provRegs = stRegions.filter(r => r.id !== 'cn' && Array.isArray(r.backtestSeries) && r.backtestSeries.length >= 18);
+      const baseSeries = provRegs[0]?.backtestSeries || [];
+      const tau = Number(state.neutralBandPct);
+
+      const rawTimeline = baseSeries.map(pt => {
+        const ym = pt.ym;
+        let nUp = 0, nFlat = 0, nTot = 0, wUp = 0, wFlat = 0, wTot = 0;
+        let sumAct = 0, sumBase = 0;
+        const rates = [];
+        provRegs.forEach(rg => {
+          const item = rg.backtestSeries.find(v=>v.ym===ym);
+          if (!item) throw new Error('缺少同月对照');
+          const adjYoY = (item.actual / item.base - 1) * 100;
+          rates.push(adjYoY);
+          nTot += 1; wTot += item.actual; sumAct += item.actual; sumBase += item.base;
+          if (adjYoY > tau) { nUp += 1; wUp += item.actual; }
+          else if (adjYoY >= -tau) { nFlat += 1; wFlat += item.actual; }
+        });
+        const diEq = nTot > 0 ? (100 * (nUp + 0.5 * nFlat) / nTot) : 50;
+        const diWt = wTot > 0 ? (100 * (wUp + 0.5 * wFlat) / wTot) : 50;
+        const aggAdjYoY = sumBase > 0 ? ((sumAct - sumBase) / sumBase) * 100 : 0;
+        rates.sort((a,b)=>a-b);
+        const mid = Math.floor(rates.length/2);
+        const medianYoY = (rates[mid] + rates[Math.floor((rates.length-1)/2)])/2;
+        return {ym, aggAdjYoY, medianYoY, diEq, diWt, nUp, nFlat, nDown: nTot - nUp - nFlat, nTot};
+      });
+
+      const calSlice = rawTimeline.slice(0, Math.min(18, rawTimeline.length));
+      const meanStd = key => {
+        const vals = calSlice.map(x => x[key]);
+        const mu = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+        const sd = Math.sqrt(vals.reduce((s, v) => s + (v - mu) * (v - mu), 0) / Math.max(1, vals.length)) || 1;
+        return {mu, sd};
+      };
+      const ms1 = meanStd('aggAdjYoY'), ms2 = meanStd('medianYoY'), ms3 = meanStd('diEq');
+      const wSum = (state.wElecGrowth + state.wMedian + state.wDiffusion) || 1;
+      const w1 = state.wElecGrowth / wSum, w2 = state.wMedian / wSum, w3 = state.wDiffusion / wSum;
+
+      const timeline = rawTimeline.map(row => {
+        const z1 = (row.aggAdjYoY - ms1.mu) / ms1.sd;
+        const z2 = (row.medianYoY - ms2.mu) / ms2.sd;
+        const z3 = (row.diEq - ms3.mu) / ms3.sd;
+        const compIdx = 100 + 10 * (w1 * z1 + w2 * z2 + w3 * z3);
+        return Object.assign({}, row, {compIdx});
+      });
+
+      const latest = timeline[timeline.length - 1] || {compIdx: 100, diEq: 50, diWt: 50, ym: '—', nUp: 0, nFlat: 0, nDown: 0};
+
+      bus().publish('pe-prosperity', {
+        toolId: 'pe-prosperity',
+        label: '合成景气 ' + fmt(latest.compIdx, 1) + ' · 等权扩散 ' + fmt(latest.diEq, 1) + '%',
+        prosperityIndex: latest.compIdx,
+        diffusionEq: latest.diEq
+      });
+
+      return {timeline, latest};
+    }
+
+    function paint() {
+      const pd = computeProsperity();
+      const tl = pd.timeline;
+      const lat = pd.latest;
+      const W = 720, H = 228, padL = 48, padR = 22, plotW = W - padL - padR;
+      const xAt = i => padL + (i / Math.max(1, tl.length - 1)) * plotW;
+      const yI = v => 96 - clamp((v - 100) * 2.2, -70, 70);
+      const yDI = v => 206 - clamp(v, 0, 100) * 0.84;
+      const pathI = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yI(p.compIdx).toFixed(1)).join(' ');
+      const pathDiEq = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yDI(p.diEq).toFixed(1)).join(' ');
+      const pathDiWt = tl.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yDI(p.diWt).toFixed(1)).join(' ');
+
+      const breadthDiag = lat.ym + '，' + lat.nTot + '个省市中有' + lat.nUp + '个用电量增长超过设定阈值，' + lat.nDown + '个下降超过阈值。按电量加权后，扩散指数相差' + signed(lat.diWt-lat.diEq,1) + '个百分点。';
+
+      mount.innerHTML =
+        actionBarHtml(
+          linkChip('#econ', '“电力看经济”月度监测专区') +
+          linkChip('#tools/pe-shift-index', '区位商与偏离—份额分解') +
+          linkChip('#tools/pe-anomaly', '用电异常波动与结构变点检测'),
+          '<button type="button" id="b8-pd-csv" class="s2-btn" style="font-size:0.79rem">导出景气与扩散序列 CSV</button>',
+          '历史对照期 ' + tl[0].ym + ' 至 ' + lat.ym + '。采用十省市均有同期值的连续 24 个月。未剔除气象影响。'
+        ) + coverage() +
+        '<div class="s2-card" style="margin-bottom:1rem">' +
+          '<div class="b8-form-grid">' +
+            '<label class="b8-field"><div class="b8-field-top"><span>平稳运行判定带宽</span><b>±' + fmt(state.neutralBandPct, 1) + '%</b></div><input id="b8-pd-tau" class="b8-range" type="range" min="0.5" max="4.0" step="0.5" value="' + state.neutralBandPct + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>合计增速权重</span><b>' + fmt(state.wElecGrowth, 2) + '</b></div><input id="b8-pd-w1" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wElecGrowth + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>省份增速中位数权重</span><b>' + fmt(state.wMedian, 2) + '</b></div><input id="b8-pd-w2" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wMedian + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>增长扩散广度合成权重</span><b>' + fmt(state.wDiffusion, 2) + '</b></div><input id="b8-pd-w3" class="b8-range" type="range" min="0.1" max="0.7" step="0.05" value="' + state.wDiffusion + '"></label>' +
+          '</div>' +
+          '<div class="b8-kpi-grid">' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>当期多维合成用电景气指数</small><strong style="display:block;font-size:1.25rem;color:#0D6E5E">' + fmt(lat.compIdx, 1) + '</strong><small>历史常态基准值 = 100（' + esc(lat.ym) + '）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>监测单元等权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#C96442">' + fmt(lat.diEq, 1) + '%</strong><small>荣枯线 = 50%（扩张' + lat.nUp + ' · 平稳' + lat.nFlat + ' · 回落' + lat.nDown + '）</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>电量规模加权扩散指数</small><strong style="display:block;font-size:1.25rem;color:#2E5E7D">' + fmt(lat.diWt, 1) + '%</strong><small>刻画主力负荷区域与规模产能景气度</small></div>' +
+            '<div class="s2-card"><small>省份增速中位数</small><strong style="display:block;font-size:1.25rem">' + signed(lat.medianYoY,2) + '%</strong><small>同月有效样本 ' + lat.nTot + ' 个</small></div>' +
+          '</div>' +
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.7rem" role="img" aria-label="合成用电景气指数与增长扩散指数双轨图">' +
+            '<rect width="' + W + '" height="' + H + '" fill="#FAF9F5" rx="8"/>' +
+            '<text x="14" y="18" font-size="11" font-weight="700" fill="#0D6E5E">上栏：多维合成用电景气指数（100 为常态基准线，锁定前 18 期历史校准区间均值与标准差）</text>' +
+            '<line x1="' + padL + '" y1="' + yI(100) + '" x2="' + (W - padR) + '" y2="' + yI(100) + '" stroke="#8A6A3A" stroke-dasharray="4 3"/>' +
+            '<text x="10" y="' + (yI(100) + 4) + '" font-size="10" fill="#8A6A3A">100</text>' +
+            '<path d="' + pathI + '" fill="none" stroke="#0D6E5E" stroke-width="2.6"/>' +
+            '<text x="14" y="128" font-size="11" font-weight="700" fill="#C96442">下栏：增长扩散指数（50% 为荣枯分水岭 · 陶土实线：单元等权覆盖广度 ｜ 蓝灰虚线：电量规模加权）</text>' +
+            '<line x1="' + padL + '" y1="' + yDI(50) + '" x2="' + (W - padR) + '" y2="' + yDI(50) + '" stroke="#8A6A3A" stroke-dasharray="4 3"/>' +
+            '<text x="10" y="' + (yDI(50) + 4) + '" font-size="10" fill="#8A6A3A">50%</text>' +
+            '<path d="' + pathDiWt + '" fill="none" stroke="#2E5E7D" stroke-width="2" stroke-dasharray="5 3"/>' +
+            '<path d="' + pathDiEq + '" fill="none" stroke="#C96442" stroke-width="2.5"/>' +
+            tl.filter((_, i) => i % 4 === 0 || i === tl.length - 1).map(p => {
+              const idx = tl.indexOf(p);
+              return '<text x="' + xAt(idx) + '" y="222" text-anchor="middle" font-size="9.5" fill="#6E685F">' + esc(p.ym) + '</text>';
+            }).join('') +
+          '</svg>' +
+          '<p style="margin:0 0 0.8rem;font-size:0.81rem;color:#4A463F"><strong>景气成色与覆盖面诊断：</strong>' + esc(breadthDiag) + '</p>' +
+          '<div class="s2-table-wrap" style="max-height:260px;overflow:auto"><table class="s2-table" style="font-size:0.79rem">' +
+            '<thead><tr><th>月份</th><th>合计用电增速</th><th>省份增速中位数</th><th>合成用电景气指数（100基准）</th><th>单元等权扩散指数</th><th>电量加权扩散指数</th><th>扩张 / 平稳 / 回落单元数</th></tr></thead>' +
+            '<tbody>' +
+              tl.slice(-12).reverse().map(r =>
+                '<tr><td><strong>' + esc(r.ym) + '</strong></td><td>' + signed(r.aggAdjYoY, 2) + '%</td><td>' + signed(r.medianYoY, 2) + '%</td><td style="font-weight:700;color:#0D6E5E">' + fmt(r.compIdx, 1) + '</td><td style="font-weight:700;color:#C96442">' + fmt(r.diEq, 1) + '%</td><td>' + fmt(r.diWt, 1) + '%</td><td>' + r.nUp + ' / ' + r.nFlat + ' / ' + r.nDown + '</td></tr>'
+              ).join('') +
+            '</tbody></table></div>' +
+        '</div>';
+
+      bindById(mount,'b8-month','change',e=>{asOf=e.target.value;paint();});
+      bindById(mount, 'b8-pd-tau', 'input', e => { state.neutralBandPct = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-pd-w1', 'input', e => { state.wElecGrowth = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-pd-w2', 'input', e => { state.wMedian = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-pd-w3', 'input', e => { state.wDiffusion = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-pd-csv', 'click', () => {
+        downloadCSV(
+          'composite-prosperity-diffusion-index.csv',
+          ['月份', '合计用电增速(%)', '省份增速中位数(%)', '合成景气指数(100基准)', '单元等权扩散指数(%)', '电量加权扩散指数(%)', '扩张单元数', '平稳单元数', '回落单元数'],
+          tl.map(r => [r.ym, fmt(r.aggAdjYoY, 2), fmt(r.medianYoY, 2), fmt(r.compIdx, 2), fmt(r.diEq, 2), fmt(r.diWt, 2), r.nUp, r.nFlat, r.nDown])
+        );
+      });
+    }
+
+    paint();
+  }
+
+  /* =========================================================================
+   * MODEL 5: #tools/pe-anomaly — 用电异常波动与结构变点检测
+   * ========================================================================= */
+  async function historicDid(mount) {
+    ensureB8Style();
+    mount.innerHTML = '<p class="b1-loading" role="status">正在加载多省连续 24 期用电面板与合成控制对照池…</p>';
+    const [stRegions,bench]=await Promise.all([sharedPanel(),loadJson('./data/forecast/dual-scale-forecast-benchmarks.json')]);
+    const frozen = bench.regionsShortTerm.filter(r=>r.id!=='cn');
+    let teaching = false;
+    const state = {
+      treatRegId: 'gd',
+      eventIdx: 16,
+      syntheticShockPct: 0,
+      stratumL_N: 40, stratumL_n: 20, stratumL_hit: 5,
+      stratumM_N: 160, stratumM_n: 40, stratumM_hit: 14,
+      stratumS_N: 600, stratumS_n: 60, stratumS_hit: 24
+    };
+
+    function computeDidAndScm() {
+      const pool = stRegions.filter(r => r.id !== 'cn' && Array.isArray(r.backtestSeries) && r.backtestSeries.length >= 24);
+      const treat = pool.find(r => r.id === state.treatRegId) || pool[0];
+      const donors = pool.filter(r => r.id !== treat.id);
+      const T = 24;
+      const t0 = clamp(Number(state.eventIdx), 8, 20);
+
+      const yms = treat.backtestSeries.slice(0,T).map(b=>b.ym).sort();
+      const getYoYArr = rg => yms.map(ym=>{
+        const b=rg.backtestSeries.find(rec=>rec.ym===ym);
+        return (b.actual/b.base-1)*100;
+      });
+      const rawTreat = getYoYArr(treat);
+      const yTreat = rawTreat.map((v, t) => t >= t0 ? (v + Number(state.syntheticShockPct)) : v);
+      const donorMat = donors.map(d => getYoYArr(d));
+
+      function projectSimplex(v) {
+        const u = [...v].sort((a, b) => b - a);
+        let sv = 0, rho = 0;
+        for (let i = 0; i < u.length; i++) {
+          sv += u[i];
+          if (u[i] + (1 - sv) / (i + 1) > 0) rho = i;
+        }
+        let sumRho = 0;
+        for (let i = 0; i <= rho; i++) sumRho += u[i];
+        const theta = (1 - sumRho) / (rho + 1);
+        return v.map(x => Math.max(0, x + theta));
+      }
+
+      let w = donors.map(() => 1 / Math.max(1, donors.length));
+      const lr = 0.0025;
+      for (let iter = 0; iter < 350; iter++) {
+        const grad = donors.map(() => 0);
+        for (let t = 0; t < t0; t++) {
+          let syn = 0;
+          for (let j = 0; j < donors.length; j++) syn += w[j] * donorMat[j][t];
+          const err = syn - yTreat[t];
+          for (let j = 0; j < donors.length; j++) grad[j] += (2 / t0) * err * donorMat[j][t];
+        }
+        w = projectSimplex(w.map((wj, j) => wj - lr * grad[j]));
+      }
+
+      const yScm = Array.from({length: T}, (_, t) => donors.reduce((s, _, j) => s + w[j] * donorMat[j][t], 0));
+      const yEqCtrl = Array.from({length: T}, (_, t) => donors.reduce((s, _, j) => s + donorMat[j][t], 0) / Math.max(1, donors.length));
+
+      const avg = arr => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
+      const treatPre = avg(yTreat.slice(0, t0)), treatPost = avg(yTreat.slice(t0));
+      const ctrlPre = avg(yEqCtrl.slice(0, t0)), ctrlPost = avg(yEqCtrl.slice(t0));
+      const didDelta = (treatPost - treatPre) - (ctrlPost - ctrlPre);
+
+      const scmPreRmse = Math.sqrt(avg(yTreat.slice(0, t0).map((v, t) => (v - yScm[t]) ** 2)));
+      const scmDelta = avg(yTreat.slice(t0).map((v, t) => v - yScm[t0 + t]));
+      const preDiffSlope = ((yTreat[t0 - 1] - yEqCtrl[t0 - 1]) - (yTreat[0] - yEqCtrl[0])) / Math.max(1, t0 - 1);
+      const topWeights = donors.map((d, j) => ({name: d.name, w: w[j]})).filter(x => x.w > 0.02).sort((a, b) => b.w - a.w);
+
+      const strata = [
+        {N: state.stratumL_N, n: clamp(state.stratumL_n, 1, state.stratumL_N), hit: clamp(state.stratumL_hit, 0, state.stratumL_n)},
+        {N: state.stratumM_N, n: clamp(state.stratumM_n, 1, state.stratumM_N), hit: clamp(state.stratumM_hit, 0, state.stratumM_n)},
+        {N: state.stratumS_N, n: clamp(state.stratumS_n, 1, state.stratumS_N), hit: clamp(state.stratumS_hit, 0, state.stratumS_n)}
+      ];
+      const numHT = strata.reduce((s, h) => s + h.hit * (h.N / h.n), 0);
+      const denHT = strata.reduce((s, h) => s + h.N, 0);
+      const htRatioPct = (numHT / Math.max(1, denHT)) * 100;
+      const naiveRatioPct = (strata.reduce((s, h) => s + h.hit, 0) / Math.max(1, strata.reduce((s, h) => s + h.n, 0))) * 100;
+
+      return {treatName: treat.name, pool, yms, t0, rawTreat, yTreat, yScm, didDelta, scmDelta, scmPreRmse, preDiffSlope, topWeights, htRatioPct, naiveRatioPct};
+    }
+
+    function paint() {
+      if (!teaching || !stRegions.length) {
+        const peers=peerCoverage(frozen,state.treatRegId);
+        const subject=frozen.find(r=>r.id===state.treatRegId);
+        const rows=peers.map(r=>[r.name,r.dates.length,r.dates[0]||'—',r.dates.at(-1)||'—',r.dates.join('、')]);
+        mount.innerHTML='<section class="s2-card"><h3>先核对事件前后的可比月份</h3>'+
+          '<div class="s2-toolbar"><label>研究地区 <select id="b8-did-reg">'+frozen.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===state.treatRegId?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></label>'+
+          '<button class="s2-btn is-ghost" id="b8-match-csv">导出共同月</button>'+
+          (stRegions.length?'<button type="button" class="s2-btn" id="b8-demo">进入教学模式</button>':'')+'</div>'+
+          '<p>按回测月表逐月比对，'+esc(subject.name)+'与 '+peers.filter(r=>r.dates.length).length+' 个地区有共同月份。尚未指定实际事件、排除同期冲击或检验平行趋势，暂不估计政策净效应。</p>'+
+          '<p class="s2-sub">默认无人工冲击。共同月要求两地当月与上年同期都有有效值。起止月之间可能存在缺月。教学模式另用十省市连续共同样本。</p>'+
+          '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>对照地区</th><th>共同月数</th><th>最早</th><th>最晚</th></tr></thead><tbody>'+
+          rows.map(r=>'<tr>'+r.slice(0,4).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';
+        bindById(mount,'b8-did-reg','change',e=>{state.treatRegId=e.target.value;paint();});
+        bindById(mount,'b8-demo','click',()=>{teaching=true;state.syntheticShockPct=0;paint();});
+        bindById(mount,'b8-match-csv','click',()=>downloadCSV('common-months-'+state.treatRegId+'.csv',
+          ['研究地区','对照地区','共同月数','最早','最晚','共同月份'],rows.map(r=>[subject.name,...r])));
+        return;
+      }
+      const didRes = computeDidAndScm();
+      const W = 710, H = 215, padL = 46, padR = 20, plotW = W - padL - padR;
+      const allVals = [...didRes.yTreat, ...didRes.yScm];
+      const minV = Math.min(-5, ...allVals) - 1.5, maxV = Math.max(12, ...allVals) + 1.5;
+      const xAt = i => padL + (i / 23) * plotW;
+      const yAt = v => 185 - ((v - minV) / Math.max(1, maxV - minV)) * 145;
+      const pTreat = didRes.yTreat.map((v, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
+      const pScm = didRes.yScm.map((v, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
+      const evX = xAt(didRes.t0);
+
+      mount.innerHTML =
+        actionBarHtml(
+          linkChip('#hotspot/hormuz-2026', '霍尔木兹海峡与国际油气传导专题') +
+          linkChip('#tools/fuel', '煤电与气电边际燃料成本测算') +
+          linkChip('#tools/pe-chain-did', '产业链时差相关与误差修正模型'),
+          '<button type="button" id="b8-did-csv" class="s2-btn" style="font-size:0.79rem">导出教学算例 CSV</button><button class="s2-btn is-ghost" id="b8-return">返回共同月核对</button>',
+          ''
+        ) +
+        '<div class="s2-card" style="margin-bottom:1rem">' +
+          '<h3 style="margin-top:0;font-size:0.96rem">教学模式 · 历史同期对照与假设冲击</h3><p>样本期 ' + didRes.yms[0] + ' 至 ' + didRes.yms[23] + '。默认无人工冲击，调节滑块仅改变情景值。处理组和对照组需满足平行趋势等识别条件，差值不能直接作为政策的因果效应。</p><h3>分组与事件窗口</h3>' +
+          '<div class="b8-form-grid">' +
+            '<label class="b8-field"><span>受评估处理组省份</span><select id="b8-did-reg" class="b8-control">' +
+              didRes.pool.map(r => '<option value="' + esc(r.id) + '"' + (r.id === state.treatRegId ? ' selected' : '') + '>' + esc(r.name) + '</option>').join('') +
+            '</select></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>外部事件发生时点</span><b>' + esc(didRes.yms[didRes.t0]) + '</b></div><input id="b8-did-t0" class="b8-range" type="range" min="10" max="20" step="1" value="' + didRes.t0 + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>事件期冲击模拟幅度</span><b>' + signed(state.syntheticShockPct, 1) + ' 个百分点</b></div><input id="b8-did-shk" class="b8-range" type="range" min="-12" max="12" step="0.4" value="' + state.syntheticShockPct + '"></label>' +
+          '</div>' +
+          '<div class="b8-kpi-grid">' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>等权对照组双重差分</small><strong style="display:block;font-size:1.2rem;color:#2E5E7D">' + signed(didRes.didDelta, 2) + ' 个百分点</strong><small>事前平行趋势月均斜率差：' + signed(didRes.preDiffSlope, 2) + '</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>合成对照期后差值</small><strong style="display:block;font-size:1.2rem;color:#C96442">' + signed(didRes.scmDelta, 2) + ' 个百分点</strong><small>事前轨迹拟合均方根误差：' + fmt(didRes.scmPreRmse, 2) + ' 个百分点</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.9rem"><small>合成权重（仅显示超过 2% 的地区）</small><strong style="display:block;font-size:0.92rem;color:#0D6E5E;margin-top:0.2rem">' + esc(didRes.topWeights.map(x => x.name + ' ' + fmt(x.w * 100, 1) + '%').join(' ＋ ') || '均等组合') + '</strong><small>在事件发生前窗口自动优选非负凸组合</small></div>' +
+          '</div>' +
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px" role="img" aria-label="受冲击省份与合成控制反事实轨迹对比图">' +
+            '<rect width="' + W + '" height="' + H + '" fill="#FAF9F5" rx="8"/>' +
+            '<rect x="' + evX + '" y="28" width="' + (W - padR - evX) + '" height="162" fill="#C96442" opacity=".07"/>' +
+            '<text x="14" y="20" font-size="11.5" font-weight="700" fill="#1F1E1B">' + esc(didRes.treatName) + '情景增速（陶土实线）对比 合成对照轨迹（深青虚线）</text>' +
+            '<line x1="' + evX + '" y1="28" x2="' + evX + '" y2="190" stroke="#8A6A3A" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+            '<text x="' + (evX + 6) + '" y="42" font-size="10.5" font-weight="700" fill="#8A6A3A">事件发生期 ' + esc(didRes.yms[didRes.t0]) + '</text>' +
+            '<path d="' + pScm + '" fill="none" stroke="#0D6E5E" stroke-width="2.3" stroke-dasharray="5 3"/>' +
+            '<path d="' + pTreat + '" fill="none" stroke="#C96442" stroke-width="2.7"/>' +
+            didRes.yms.filter((_, i) => i % 4 === 0 || i === 23).map(ym => {
+              const idx = didRes.yms.indexOf(ym);
+              return '<text x="' + xAt(idx) + '" y="206" text-anchor="middle" font-size="9.5" fill="#6E685F">' + esc(ym) + '</text>';
+            }).join('') +
+          '</svg>' +
+        '</div>' +
+
+        '<div><div class="s2-card">' +
+            '<h3>分层随机抽样计算示例（假设数据）</h3>' +
+            '<div class="b8-tri-grid">' +
+              '<label class="b8-field"><span>大型企业层命中户数</span><input id="b8-s1-hit" type="number" min="0" max="20" value="' + state.stratumL_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 40 户 · 抽取 20 户</small></label>' +
+              '<label class="b8-field"><span>中型企业层命中户数</span><input id="b8-s2-hit" type="number" min="0" max="40" value="' + state.stratumM_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 160 户 · 抽取 40 户</small></label>' +
+              '<label class="b8-field"><span>小微企业层命中户数</span><input id="b8-s3-hit" type="number" min="0" max="60" value="' + state.stratumS_hit + '" class="b8-control"><small style="color:#6E685F;font-weight:400">总体 600 户 · 抽取 60 户</small></label>' +
+            '</div>' +
+            '<p style="margin:0;font-size:0.8rem;color:#3E3A34;line-height:1.58">未加权简单样本比例为 <strong>' + fmt(didRes.naiveRatioPct, 2) + '%</strong>（易被抽样比例高达五成的大型企业层主导）；按各层入样概率倒数还原后的<strong>无偏总体估计比例为 ' + fmt(didRes.htRatioPct, 2) + '%</strong>。<br><span style="color:#6E685F">统计边界：若采用针对重点大户的定向走访而非随机抽样，不可直接外推全行业企业户数比例，应同步披露样本企业占该行业总用电量的覆盖率。</span></p>' +
+          '</div>' +
+        '</div>';
+
+      bindById(mount,'b8-return','click',()=>{teaching=false;state.syntheticShockPct=0;paint();});
+      bindById(mount, 'b8-did-reg', 'change', e => { state.treatRegId = e.target.value; paint(); });
+      bindById(mount, 'b8-did-t0', 'input', e => { state.eventIdx = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-did-shk', 'input', e => { state.syntheticShockPct = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-s1-hit', 'input', e => { state.stratumL_hit = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-s2-hit', 'input', e => { state.stratumM_hit = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-s3-hit', 'input', e => { state.stratumS_hit = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-did-csv', 'click', () => {
+        downloadCSV(
+          'teaching-did-' + state.treatRegId + '.csv',
+          ['教学算例月份', '阶段', '原始增速(%)','外加冲击(百分点)','处理组情景增速(%)', '合成对照增速(%)', '模拟差值(百分点)'],
+          didRes.yms.map((ym, i) => [ym, i < didRes.t0 ? '事件发生前校准期' : '事件发生后评估期', fmt(didRes.rawTreat[i],2), i < didRes.t0 ? 0 : state.syntheticShockPct, fmt(didRes.yTreat[i], 2), fmt(didRes.yScm[i], 2), fmt(didRes.yTreat[i] - didRes.yScm[i], 2)])
+        );
+      });
+    }
+
+    paint();
+  }
+
+  /* =========================================================================
+   * 线性方程组高斯主元消元求解器（供 MIDAS 回归与分层加权最小二乘协调共用）
+   * ========================================================================= */
+  function solveLinearSystem(A, b) {
+    const n = b.length;
+    const aug = A.map((row, i) => [...row, b[i]]);
+    for (let col = 0; col < n; col++) {
+      let piv = col;
+      for (let r = col + 1; r < n; r++) if (Math.abs(aug[r][col]) > Math.abs(aug[piv][col])) piv = r;
+      const tmp = aug[col]; aug[col] = aug[piv]; aug[piv] = tmp;
+      const div = aug[col][col] || 1e-10;
+      for (let c = col; c <= n; c++) aug[col][c] /= div;
+      for (let r = 0; r < n; r++) {
+        if (r === col) continue;
+        const f = aug[r][col];
+        for (let c = col; c <= n; c++) aug[r][c] -= f * aug[col][c];
+      }
+    }
+    return aug.map(r => r[n]);
+  }
+
+  /* =========================================================================
+   * MODEL 9: #tools/pe-midas-reconcile — 混频数据抽样回归（MIDAS）
+   * ========================================================================= */
+  async function rollingMidas(mount) {
+    ensureB8Style();
+    const MIDAS_HIST = [
+      {q:'2023Q4', y:5.3, m:[4.6, 5.1, 5.8], ht:7.4},
+      {q:'2024Q1', y:5.3, m:[5.4, 5.7, 6.0], ht:8.9},
+      {q:'2024Q2', y:4.7, m:[4.5, 4.1, 4.3], ht:7.2},
+      {q:'2024Q3', y:4.6, m:[4.0, 4.4, 4.7], ht:7.6},
+      {q:'2024Q4', y:5.4, m:[5.1, 5.6, 6.2], ht:9.1},
+      {q:'2025Q1', y:5.4, m:[4.9, 5.2, 5.5], ht:8.8},
+      {q:'2025Q2', y:5.2, m:[4.7, 4.8, 5.1], ht:8.4},
+      {q:'2025Q3', y:4.8, m:[4.5, 4.7, 4.9], ht:8.2},
+      {q:'2025Q4', y:4.5, m:[4.8, 5.1, 5.3], ht:9.0},
+      {q:'2026Q1', y:5, m:[4.7, 5.0, 5.2], ht:8.7},
+      {q:'2026Q2', y:4.3, m:[4.4, 4.6, 4.9], ht:8.3},
+      {q:'2026Q3', y:4.5, m:[4.5, 4.7, 4.8], ht:8.5}
+    ];
+
+    const state = {
+      theta1: 0.12,
+      theta2: -0.18,
+      raggedMonth: 3,
+      curM1ElecYoY: 4.8,
+      curM2ElecYoY: 5.4,
+      curM3ElecYoY: 6.1,
+      curHighTechYoY: MIDAS_HIST[MIDAS_HIST.length-1].ht,
+      prevQuarterGdpYoY: MIDAS_HIST[MIDAS_HIST.length-1].y
+    };
+
+    function computeMidas() {
+      const K = 6;
+      const missingLatest = 3 - state.raggedMonth;
+      const rawW = Array.from({length: K}, (_, k) => (k < missingLatest ? 0 : Math.exp(state.theta1 * k + state.theta2 * k * k)));
+      const sumW = rawW.reduce((a, b) => a + b, 0) || 1;
+      const weights = rawW.map(v => v / sumW);
+
+      const xHist = MIDAS_HIST.map((row, qIdx) => {
+        const prevM = qIdx > 0 ? MIDAS_HIST[qIdx - 1].m : row.m;
+        const lags6 = [row.m[2], row.m[1], row.m[0], prevM[2], prevM[1], prevM[0]];
+        return lags6.reduce((s, val, k) => s + weights[k] * val, 0);
+      });
+
+      const X_ar = [], X_md = [], Y_vec = [];
+      for (let i = 1; i < MIDAS_HIST.length; i++) {
+        Y_vec.push(MIDAS_HIST[i].y);
+        X_ar.push([1, MIDAS_HIST[i - 1].y]);
+        X_md.push([1, MIDAS_HIST[i - 1].y, xHist[i], MIDAS_HIST[i-1].ht]);
+      }
+
+      function fitOls(X, y, ridge = 1e-4) {
+        const p = X[0].length;
+        const XtX = Array.from({length: p}, (_, r) => Array.from({length: p}, (__, c) => (r === c && r > 0 ? ridge : 0)));
+        const Xty = Array.from({length: p}, () => 0);
+        for (let i = 0; i < X.length; i++) {
+          for (let r = 0; r < p; r++) {
+            Xty[r] += X[i][r] * y[i];
+            for (let c = 0; c < p; c++) XtX[r][c] += X[i][r] * X[i][c];
+          }
+        }
+        return solveLinearSystem(XtX, Xty);
+      }
+
+      const bAr = fitOls(X_ar, Y_vec, 1e-4);
+      const bMd = fitOls(X_md, Y_vec, 1e-3);
+
+      let sseAr1 = 0, sseMidas = 0;
+      const btRows = [];
+      // 留出当季，逐季扩展估计窗口。全样本系数只用于下一季情景。
+      for (let i = 6; i < Y_vec.length; i++) {
+        const ar = fitOls(X_ar.slice(0,i), Y_vec.slice(0,i), 1e-4);
+        const md = fitOls(X_md.slice(0,i), Y_vec.slice(0,i), 1e-3);
+        const actual = Y_vec[i];
+        const predAr1 = ar[0] + ar[1] * X_ar[i][1];
+        const predMidas = md.reduce((s,v,k)=>s+v*X_md[i][k],0);
+        sseAr1 += (actual - predAr1) ** 2;
+        sseMidas += (actual - predMidas) ** 2;
+        btRows.push({q: MIDAS_HIST[i + 1].q, actual, predAr1, predMidas});
+      }
+      const rmseAr1 = Math.sqrt(sseAr1 / btRows.length);
+      const rmseMidas = Math.sqrt(sseMidas / btRows.length);
+
+      const prevM = MIDAS_HIST[MIDAS_HIST.length - 1].m;
+      const curLags6 = [state.curM3ElecYoY, state.curM2ElecYoY, state.curM1ElecYoY, prevM[2], prevM[1], prevM[0]];
+      const curWeightedElec = curLags6.reduce((s, val, k) => s + weights[k] * val, 0);
+      const ar1Nowcast = bAr[0] + bAr[1] * state.prevQuarterGdpYoY;
+      const nowcastGdp = bMd[0] + bMd[1] * state.prevQuarterGdpYoY + bMd[2] * curWeightedElec + bMd[3] * state.curHighTechYoY;
+
+      bus().publish('pe-midas-reconcile', {
+        toolId: 'pe-midas-reconcile',
+        label: '混频算例季度增速 ' + signed(nowcastGdp, 2) + '%',
+        midasNowcastGdpPct: nowcastGdp
+      });
+
+      return {weights, btRows, rmseAr1, rmseMidas, curWeightedElec, nowcastGdp, ar1Nowcast};
+    }
+
+    function paint() {
+      const md = computeMidas();
+      const lagNames = ['当季末月（第3月）', '当季次月（第2月）', '当季首月（第1月）', '上季末月（第3月）', '上季次月（第2月）', '上季首月（第1月）'];
+      let svgW = '<rect width="700" height="180" fill="#FAF9F5" rx="8"/>';
+      svgW += '<text x="16" y="24" font-size="11.6" font-weight="700" fill="#1F1E1B">指数多项式高频月度滞后权重分布（自动屏蔽季内尚未披露月份并重整有效权重）</text>';
+      md.weights.forEach((w, k) => {
+        const x = 38 + k * 108;
+        const h = w * 106;
+        const masked = w === 0;
+        svgW += '<rect x="' + x + '" y="' + (144 - h) + '" width="58" height="' + Math.max(2, h) + '" rx="3" fill="' + (masked ? '#D8D2C5' : '#0D6E5E') + '"/>';
+        svgW += '<text x="' + (x + 29) + '" y="' + (137 - h) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (masked ? '#8C857B' : '#0D6E5E') + '">' + (masked ? '未披露' : fmt(w * 100, 1) + '%') + '</text>';
+        svgW += '<text x="' + (x + 29) + '" y="164" text-anchor="middle" font-size="9.6" fill="#2A2824">' + esc(lagNames[k]) + '</text>';
+      });
+      const errReducePct = (1 - md.rmseMidas / Math.max(0.001, md.rmseAr1)) * 100;
+
+      mount.innerHTML =
+        actionBarHtml(
+          linkChip('#tools/econ-coupling', '投入产出与电力经济耦合预测') +
+          linkChip('#tools/weather-norm', '度日数气象校正与春节日历调整') +
+          linkChip('#econ', '“电力看经济”月度监测专区'),
+          '<button type="button" id="b8-md-csv" class="s2-btn" style="font-size:0.79rem">导出滚动检验明细 CSV</button>',
+          '方法演示。工业和高技术用电为示例输入。首6期训练，逐季向前检验。不能据此判断正式预测精度。'
+        ) +
+        '<div class="s2-card">' +
+          '<div class="b8-form-grid">' +
+            '<div><a href="https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261020_1965658.html" target="_blank" rel="noopener">GDP同比来源 · 国家统计局表2</a><p>高技术用电可用时点按上一季度处理。样本期 2023 年四季度至 2026 年三季度。</p></div>' +
+            '<label class="b8-field"><span>季内数据披露进度（错位信息集）</span><select id="b8-md-rag" class="b8-control">' +
+              '<option value="1"' + (state.raggedMonth === 1 ? ' selected' : '') + '>季初时点（仅已披露当季第1个月电量）</option>' +
+              '<option value="2"' + (state.raggedMonth === 2 ? ' selected' : '') + '>季中时点（已披露当季前2个月电量）</option>' +
+              '<option value="3"' + (state.raggedMonth === 3 ? ' selected' : '') + '>季末时点（当季全部3个月电量出齐）</option>' +
+            '</select></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>远期月份信息衰减曲率</span><b>' + fmt(state.theta2, 2) + '</b></div><input id="b8-md-t2" class="b8-range" type="range" min="-0.45" max="0.05" step="0.03" value="' + state.theta2 + '"></label>' +
+            '<label class="b8-field"><div class="b8-field-top"><span>上季高技术及装备制造业用电增速假设</span><b>' + fmt(state.curHighTechYoY, 1) + '%</b></div><input id="b8-md-ht" class="b8-range" type="range" min="0" max="18" step="0.2" value="' + state.curHighTechYoY + '"></label>' +
+          '</div>' +
+          '<div class="b8-form-grid">' +
+            '<label class="b8-field"><span>当季第1个月常温工业用电增速（%）</span><input id="b8-md-m1" type="number" step="0.1" value="' + state.curM1ElecYoY + '" class="b8-control"></label>' +
+            '<label class="b8-field"><span>当季第2个月常温工业用电增速（%）</span><input id="b8-md-m2" type="number" step="0.1" value="' + state.curM2ElecYoY + '" class="b8-control" ' + (state.raggedMonth < 2 ? 'disabled' : '') + '></label>' +
+            '<label class="b8-field"><span>当季第3个月常温工业用电增速（%）</span><input id="b8-md-m3" type="number" step="0.1" value="' + state.curM3ElecYoY + '" class="b8-control" ' + (state.raggedMonth < 3 ? 'disabled' : '') + '></label>' +
+            '<label class="b8-field"><span>上季不变价国内生产总值同比增速（%）</span><input id="b8-md-prevy" type="number" step="0.1" value="' + state.prevQuarterGdpYoY + '" class="b8-control"></label>' +
+          '</div>' +
+          '<div class="b8-kpi-grid">' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>混频回归情景估计</small><strong style="display:block;font-size:1.28rem;color:#0D6E5E">' + signed(md.nowcastGdp, 2) + '%</strong><small>高频电力综合加权增速：' + signed(md.curWeightedElec, 2) + '%</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>纯低频季度自回归基准预估值</small><strong style="display:block;font-size:1.24rem;color:#6E685F">' + signed(md.ar1Nowcast, 2) + '%</strong><small>高频电力信息边际修正：' + signed(md.nowcastGdp - md.ar1Nowcast, 2) + ' 个百分点</small></div>' +
+            '<div class="s2-card" style="background:#FAF9F5;padding:0.75rem 0.95rem"><small>后 ' + md.btRows.length + ' 季滚动均方根误差</small><strong style="display:block;font-size:1.2rem;color:#0D6E5E">' + fmt(md.rmseMidas, 2) + ' 对比 ' + fmt(md.rmseAr1, 2) + ' 个百分点</strong><small>相对基准误差变化 ' + signed(-errReducePct, 1) + '%</small></div>' +
+          '</div>' +
+          '<svg viewBox="0 0 700 180" style="width:100%;height:auto;display:block;border:1px solid #E5DFD3;border-radius:8px;margin-bottom:0.8rem" role="img" aria-label="混频回归月度滞后权重分布图">' + svgW + '</svg>' +
+          '<div class="s2-table-wrap"><table class="s2-table" style="font-size:0.79rem">' +
+            '<thead><tr><th>历史季度</th><th>官方核算实际经济增速</th><th>纯低频季度自回归基准预测</th><th>混频数据抽样回归预测</th><th>混频预测误差（百分点）</th></tr></thead>' +
+            '<tbody>' +
+              md.btRows.slice().reverse().map(r =>
+                '<tr><td><strong>' + esc(r.q) + '</strong></td><td>' + signed(r.actual, 2) + '%</td><td>' + signed(r.predAr1, 2) + '%</td><td style="font-weight:700;color:#0D6E5E">' + signed(r.predMidas, 2) + '%</td><td>' + signed(r.predMidas - r.actual, 2) + '</td></tr>'
+              ).join('') +
+            '</tbody></table></div>' +
+        '</div>';
+
+      bindById(mount, 'b8-md-rag', 'change', e => { state.raggedMonth = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-md-t2', 'input', e => { state.theta2 = Number(e.target.value); paint(); });
+      bindById(mount, 'b8-md-ht', 'input', e => { state.curHighTechYoY = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-md-m1', 'input', e => { state.curM1ElecYoY = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-md-m2', 'input', e => { state.curM2ElecYoY = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-md-m3', 'input', e => { state.curM3ElecYoY = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-md-prevy', 'input', e => { state.prevQuarterGdpYoY = Number(e.target.value) || 0; paint(); });
+      bindById(mount, 'b8-md-csv', 'click', () => {
+        downloadCSV(
+          'midas-quarterly-gdp-nowcast.csv',
+          ['季度（电力输入为示例）', '实际经济增速(%)', '低频自回归基准预测(%)', '混频回归预测(%)', '混频误差(百分点)'],
+          md.btRows.map(r => [r.q, fmt(r.actual, 2), fmt(r.predAr1, 2), fmt(r.predMidas, 2), fmt(r.predMidas - r.actual, 2)])
+        );
+      });
+    }
+
+    paint();
+  }
+
+  /* =========================================================================
+   * MODEL 10: #tools/pe-ramp — 新建重大项目投产爬坡电量测算
+   * ========================================================================= */
+
   window.LabBatch8PowerEcon = {
+    historicProsperity, historicDid, rollingMidas, commonPanel:historicalPanel, monthSample, peerCoverage,
     artShape,
     renderToolIndex,
     peGapElasticity,
@@ -2373,3 +3038,5 @@
     MODEL_CATALOG
   };
 })();
+
+window.LabModelInfo={"pe-gap-elasticity":{"data":"2024、2025年全社会用电量及实际GDP增速，含两年来源与版本差。","body":"比较全国及九省区用电量和实际GDP增速，核对分项合计与公布总量。"},"pe-elasticity":{"data":"全国及重点负荷省区 2020—2025 分产业不变价增加值、全社会用电量与气象还原序列。","body":"同屏测算期间表观增速比弹性、气象日历还原内生弹性与分布滞后长期均衡弹性，内置低分母失真提示，并横比全国与重点省区电力经济耦合协调度。"},"pe-shift-index":{"data":"全国、南方五省区及苏浙鲁川分产业与重点制造业板块用电矩阵。","body":"支持南方五省区合计或全国总计双参照基准切换，核算各行业电量专业化区位商，并将省区用电增量无残差分解为参照基准增长、产业结构偏离与地区同业竞争三分量。"},"pe-prosperity":{"data":"分省月度用电量与上年同月用电量。","body":"用同一时间段内的合计用电增速、省份增速中位数和增长扩散指数，判断用电增长是否集中在少数地区。"},"pe-anomaly":{"data":"11个省区连续 36 个月实测用电序列、气象日历期望基准及南方电网日用电峰值实测记录。","body":"核算区域电网历史极值突破净增量，采用抗尖峰掩盖的稳健中位数偏差分数与累积和控制图识别突发异动及产能台阶转移，同步评估预警命中率与误报噪信比。"},"pe-chain-did":{"data":"智能算力产业链、新能源汽车产业链及传统建材冶金产业链实测序列。","body":"扫描智能算力、新能源汽车与传统重工业产业链上下游用电相对经济产出的先行滞后相关系数谱，估计协整长期均衡误差修正速度并检验预测信息增量。"},"pe-dea":{"data":"重点省区不变价分产业增加值与生产部门用电量，电子半导体等细分制造实物产出基准。","body":"核算重点制造业细分环节度电实物产量与综合单耗，并采用可变规模报酬数据包络法构建跨省效率前沿面，测算前沿效率得分与同产出理论节电空间。"},"pe-did":{"data":"同月对齐的分省用电序列、冲击和抽样情景参数。","body":"比较事件前后各省用电增速变化，可加入假设冲击，分别观察原始数据与情景结果。"},"pe-midas-reconcile":{"data":"季度GDP同比实绩、工业与高技术装备制造业用电示例。","body":"用季度GDP实绩和月度用电示例演示混频回归，比较不同月份可得信息对估计结果的影响。"},"pe-ramp":{"data":"百兆瓦级智算集群与绿色铝硅等重大工业项目投产台账及负荷利用水平实测参数。","body":"采用 S 型生长曲线刻画百兆瓦级工业项目与智算中心从接电联调、分批爬坡到稳定达产的 18 个月净增电量轨迹，内置报装总表与服务器功率口径防重复相乘校验。"},"pe-reconcile":{"data":"南方五省区分产业层级预测矩阵，电网售电量、全社会用电量与统调发受电量口径转换基准。","body":"通过加权最小二乘投影消除区域总量、分省预测与细分产业独立预测之间的加总不一致，并配套营销售电量、行政全社会用电量与调度统调发受电量跨口径转换表。"},"econ-coupling":{"data":"10省区 2020—2025 分产业不变价增加值与行业用电库，国家统计局 16 部门非竞争型投入产出表。"},"leap-forecast":{"data":"中电联 2026 电气化年度发展报告，全球 35 国终端能源平衡表，算力与绿氢电能替代基准参数。"},"model-ensemble":{"data":"产电耦合、中长期去重、终端能流模型输出与规划参考值。"},"flex-demand":{"data":"中长期情景和技术经济参考参数，五省区可联动逐时风光曲线。","body":"按小时分别核对充电、算力、空调和工业负荷的移出、回补与中断，计算移峰后的实际峰值变化。"},"green-power-carbon":{"data":"省区供需图谱、项目用电及采购情景参数。","body":"按年度签约比例比较项目成本和用电排放情景。另可进入风光消纳工具，按同一时刻的发电、负荷、储能和互济核算逐时匹配率。"},"weather-norm":{"data":"10省区月度全社会用电量，Open-Meteo ERA5 1991—2026（6,048行）逐月度日数，法定春节日历表。","body":"基于 1991—2026 年逐月制冷与采暖度日数（采用 1991—2020 年 30 年气候常年值）及法定春节停工复工落月权重，对称剥离气候与日历扰动以还原常温内生用电增速。"},"forecast":{"data":"全国和十省市历史分月用电量与气象参数，支持本地补录。","body":"按本地区最近一个有效月份滚动推算未来12个月用电量，区分实绩和估算基数。"},"lmdi-econ":{"data":"国家统计局投入产出表（16归并部门），全国、南方五省区及苏浙鲁川 2020—2025 分产业不变价增加值与行业用电库。","body":"基于全国、南方五省区及苏浙鲁川 10 地不变价分产业增加值与行业用电量，无残差拆解经济增长规模效应、产业结构调整效应与部门单耗强度效应，配套 16 部门投入产出拉动速算。"},"midlong-forecast":{"data":"全国、南方五省区及苏浙鲁川 2025 基期实绩，国内 19 套五年规划台账，分省降温采暖气温弹性表。"},"aidc-forecast":{"data":"中美日欧 2000—2025 发用电基线，9组算力中心实测负荷曲线，19套国内外权威机构公开报告原文。","body":"统一剥离移动通信基站与加密货币挖矿边界，按通用云、人工智能训练与推理服务器功率、液冷动态电能利用效率及电网并网兑现率推演中、美、日、欧算力耗电，同图比对 19 套权威预测。"},"load-balance":{"data":"广东合成示例和国际电网逐时负荷，算力中心及空调采暖典型曲线，权威造价与可靠出力基准。","body":"调用广东示例曲线和国际电网公开负荷序列，提取持续负荷曲线尖峰前 50 / 300 小时规模与傍晚 3 小时净负荷最大爬坡，开展规划前端调节资源成本量级粗算对比。"},"params":{"data":"中国电力企业联合会、国家发展改革委、国家能源局、国际能源署及欧美日权威电力规划机构公开文献。","body":"汇集国内外政府部门、电网规划机构与国立实验室公开发布的 40 项源荷储造价、电能利用效率、晚峰同时率与电源高峰可靠出力系数基准区间，支持横向可视化比对与导出。"},"fuel":{"data":"广州液化天然气到货价、广州港进口动力煤到岸价、广东月度用电预测及迎峰模型参数。","body":"测算气价变动对广东气电燃料支出的影响，比较限气前后及增购电力后的月度电量和午后、晚峰余量。"},"econ":{"data":"广东、海南月度全社会与工业用电量，贵州分产业和分行业月度用电序列，广东制造业分行业年度用电及各省规上工业增加值同比。","body":"调用广东、海南、贵州分行业月度实测用电量，同步核算各行业对当月全社会用电增长的绝对增量、拉动百分点与增量贡献率，并与同期规模以上工业增加值增速对照。"},"security":{"data":"区域月度电量、装机基准与情景假设。","body":"按月核算煤电可发上限和待替代电量，另行估算夏季晚峰容量余缺。"}};

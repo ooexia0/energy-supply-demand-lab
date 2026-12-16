@@ -266,9 +266,15 @@ def inspect_candidate(cand: dict[str, Any]) -> dict[str, Any]:
 def stage_spot_digest_items(items: list[dict[str, Any]]) -> int:
     REVIEW_DIGEST.mkdir(parents=True, exist_ok=True)
     digest_path = DATA / "digest.json"
+    from digest_drafts import open_draft, save_draft
+
+    now = datetime.now(CHINA)
+    published = set()
     existing_urls: set[str] = set()
     if digest_path.is_file():
         for d in json.loads(digest_path.read_text(encoding="utf-8")).get("days", []):
+            if d.get("items"):
+                published.add(d["date"])
             for it in d.get("items", []):
                 for s in it.get("sources", []):
                     if s.get("url"):
@@ -277,6 +283,8 @@ def stage_spot_digest_items(items: list[dict[str, Any]]) -> int:
     staged = 0
     by_day: dict[str, list[dict[str, Any]]] = {}
     for it in items:
+        if open_draft(REVIEW_DIGEST, it.get("date"), now, published) is None:
+            continue
         u_norm = it["url"].rstrip("/")
         if u_norm in existing_urls:
             continue
@@ -301,7 +309,10 @@ def stage_spot_digest_items(items: list[dict[str, Any]]) -> int:
 
     for d_str, recs in by_day.items():
         dp = REVIEW_DIGEST / f"{d_str}.json"
-        draft = json.loads(dp.read_text("utf-8")) if dp.is_file() else {"date": d_str, "status": "pending", "items": []}
+        previous = open_draft(REVIEW_DIGEST, d_str, now, published)
+        if previous is None:
+            continue
+        draft = {**previous, "items": list(previous.get("items", []))}
         cur_u = {s.get("url", "").rstrip("/") for x in draft.get("items", []) for s in x.get("sources", [])}
         added = 0
         for r in recs:
@@ -313,7 +324,7 @@ def stage_spot_digest_items(items: list[dict[str, Any]]) -> int:
                 staged += 1
         if added:
             draft["status"] = "pending"
-            dp.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            save_draft(dp, previous, draft)
     return staged
 
 

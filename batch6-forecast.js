@@ -102,16 +102,18 @@
       '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(titleLabel) + '">' + grid + shapes + '</svg>';
   }
 
-  function renderMonthlyForecastSvg(histPairs, fcRows, wapeBandFrac) {
+  function renderMonthlyForecastSvg(histPairs, fcRows) {
     const hist = histPairs.slice(-24);
-    const allPts = [...hist.map(p => ({ym: p[0], val: p[1], kind: 'hist'})), ...fcRows.map(r => ({ym: r.ym, val: r.forecastYiKwh, lo: r.bandLow, hi: r.bandHigh, kind: 'fc'}))];
+    const allPts = [...hist.map(p => ({ym: p[0], val: p[1], kind: 'hist'})), ...fcRows.map(r => ({ym: r.ym, val: r.forecastYiKwh, kind: 'fc'}))];
     if (allPts.length < 4) return '<p class="rt-empty">序列点数不足。</p>';
 
     const W = 640, H = 235, L = 54, R = 16, T = 16, B = 32;
-    const vals = allPts.flatMap(p => p.kind === 'fc' ? [p.val, p.lo, p.hi] : [p.val]);
+    const vals = allPts.map(p => p.val);
     const lo = Math.max(0, Math.floor(Math.min(...vals) * 0.90));
     const hi = Math.ceil(Math.max(...vals) * 1.08 + 1);
-    const X = idx => L + (W - L - R) * idx / Math.max(1, allPts.length - 1);
+    const startMonth = ordYM(allPts[0].ym);
+    const span = ordYM(allPts[allPts.length - 1].ym) - startMonth;
+    const X = idx => L + (W - L - R) * (ordYM(allPts[idx].ym) - startMonth) / Math.max(1, span);
     const Y = v => T + (H - T - B) * (hi - v) / Math.max(1, hi - lo);
 
     let svg = '';
@@ -121,10 +123,12 @@
         '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#526b65">' + fmt(v, 0) + '</text>';
     }
 
-    const step = Math.max(1, Math.floor(allPts.length / 6));
+    let lastLabelX = -Infinity;
     allPts.forEach((p, idx) => {
-      if (idx % step === 0 || idx === allPts.length - 1) {
-        svg += '<text x="' + X(idx).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="10" fill="#526b65">' + p.ym + '</text>';
+      const x = X(idx);
+      if ((x - lastLabelX >= 75 && W - R - x >= 65) || idx === allPts.length - 1) {
+        svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="' + (idx === allPts.length - 1 ? 'end' : 'middle') + '" font-size="10" fill="#526b65">' + esc(p.ym) + '</text>';
+        lastLabelX = x;
       }
     });
 
@@ -134,27 +138,22 @@
     }
 
     const fcIndices = allPts.map((p, i) => ({p, i})).filter(x => x.p.kind === 'fc');
-    if (fcIndices.length > 1) {
-      const top = fcIndices.map(x => X(x.i).toFixed(1) + ',' + Y(x.p.hi).toFixed(1));
-      const bot = [...fcIndices].reverse().map(x => X(x.i).toFixed(1) + ',' + Y(x.p.lo).toFixed(1));
-      svg += '<polygon points="' + [...top, ...bot].join(' ') + '" fill="#d97724" fill-opacity="0.16"/>';
-    }
-
     if (hist.length > 1) {
-      const hPath = hist.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+      const hPath = hist.map((p, i) => (i && shiftYM(hist[i - 1][0], 1) === p[0] ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
       svg += '<path d="' + hPath + '" fill="none" stroke="#0b7d70" stroke-width="2.4"/>';
     }
     if (fcIndices.length > 0) {
-      const bridgeStart = splitIdx >= 0 ? 'M' + X(splitIdx).toFixed(1) + ' ' + Y(hist[splitIdx][1]).toFixed(1) + 'L' : 'M';
+      const adjacent = splitIdx >= 0 && shiftYM(hist[splitIdx][0], 1) === fcRows[0].ym;
+      const bridgeStart = adjacent ? 'M' + X(splitIdx).toFixed(1) + ' ' + Y(hist[splitIdx][1]).toFixed(1) + 'L' : 'M';
       const fPath = bridgeStart + fcIndices.map((x, k) => (k ? 'L' : '') + X(x.i).toFixed(1) + ' ' + Y(x.p.val).toFixed(1)).join(' ');
       svg += '<path d="' + fPath + '" fill="none" stroke="#d97724" stroke-width="2.4" stroke-dasharray="5 3"/>';
       fcIndices.forEach(x => {
-        svg += '<circle cx="' + X(x.i).toFixed(1) + '" cy="' + Y(x.p.val).toFixed(1) + '" r="3.2" fill="#d97724"><title>' + esc(x.p.ym + ' 滚动预测：' + fmt(x.p.val, 1) + ' 亿kWh（回测WAPE经验区间 ' + fmt(x.p.lo, 1) + '—' + fmt(x.p.hi, 1) + '）') + '</title></circle>';
+        svg += '<circle cx="' + X(x.i).toFixed(1) + '" cy="' + Y(x.p.val).toFixed(1) + '" r="3.2" fill="#d97724"><title>' + esc(x.p.ym + ' 情景试算：' + fmt(x.p.val, 2) + ' 亿千瓦时') + '</title></circle>';
       });
     }
 
-    return '<div class="s2-legend"><span><i style="background:#0b7d70"></i>历史已公布月度电量（亿kWh）</span><span><i style="background:#d97724"></i>未来12个月滚动推算及本省历史回测 WAPE（±' + fmt(wapeBandFrac * 100, 2) + '%）误差带</span></div>' +
-      '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="短期12个月滚动预测与历史回测误差带">' + svg + '</svg>';
+    return '<div class="s2-legend"><span><i style="background:#0b7d70"></i>历史月度序列（缺月断线）</span><span><i style="background:#d97724"></i>12 个月情景试算（亿千瓦时）</span></div>' +
+      '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="月度用电历史序列与情景试算">' + svg + '</svg>';
   }
 
   function renderCrossProvinceWapeBars(regions, currentId) {
@@ -173,6 +172,22 @@
         '<span style="text-align:right;font-size:0.82rem;color:#27443d"><strong>' + fmt(bt.wapeWeatherCalPct, 2) + '%</strong> <small style="color:#617a73">(未修正 ' + fmt(bt.wapeNaiveSameMonthPct, 2) + '%)</small></span>' +
       '</div>';
     }).join('') + '</div>';
+  }
+
+  // 万千瓦 × 小时 ÷ 10000 = 亿千瓦时。燃料上限为当月可供燃料折算的满负荷小时。
+  function capMonthlyEnergy(ym, capacity, need, availablePct=100, fuelHours=null) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(ym) ||
+        ![capacity,need,availablePct].every(x=>Number.isFinite(x) && x>=0) ||
+        availablePct>100 || (fuelHours!==null && !(Number.isFinite(fuelHours) && fuelHours>=0))) {
+      throw new RangeError('请检查年月、装机、所需电量、可用率和燃料上限');
+    }
+    const [y,m] = ym.split('-').map(Number);
+    const hours = new Date(Date.UTC(y,m,0)).getUTCDate()*24;
+    const full = capacity*hours/10000;
+    const limit = capacity*Math.min(hours*availablePct/100, fuelHours ?? hours)/10000;
+    const supplied = Math.min(limit,need);
+    return {hours, full, limit, supplied, pending:Math.max(0,need-supplied),
+      usedHours:capacity>0 ? supplied*10000/capacity : null};
   }
 
   function computeShortTerm12mAndPeakBalance(reg, stFit, priBasinFit, state) {
@@ -199,19 +214,23 @@
         targetPeakHdd = state.useCiUpper ? rlH.ci95High : rlH.gevEstimate;
       }
     }
-    const extraPeakCdd = Math.max(0, targetPeakCdd - normPeakCdd) + state.manualDeltaT * 28.0;
-    const extraPeakCddHi = Math.max(0, targetPeakCddHi - normPeakCdd) + state.manualDeltaT * 28.0;
+    const extraPeakCdd = state.linked?.summer ?? (Math.max(0, targetPeakCdd - normPeakCdd) + state.manualDeltaT * 28.0);
+    const extraPeakCddHi = state.linked?.summer ?? (Math.max(0, targetPeakCddHi - normPeakCdd) + state.manualDeltaT * 28.0);
     const extraPeakHdd = Math.max(0, targetPeakHdd - normPeakHdd);
 
-    // Build 12-month rolling forecast starting from 2026-11 .. 2027-10 (consistent across all 11 regions, anchored to 2026 actual/seasonal baseline)
-    const startHorizonYm = '2026-11';
-    const bCdd = (reg.fittedParams.betaCdd24PctPerDegDay || 0.12) / 100.0;
-    const bHdd = (reg.fittedParams.betaHdd18PctPerDegDay || 0.05) / 100.0;
-    const wapeBand = Math.max(0.02, (reg.backtestSummary.wapeWeatherCalPct || 3.5) / 100.0);
+    // 同期实绩优先；缺测保留估计标注，避免把已经外推的本年值当作上年实绩。
+    const valid = ([ym,v])=>/^\d{4}-(0[1-9]|1[0-2])$/.test(ym) && Number.isFinite(v) && v>0;
+    const actual = new Map((reg.recentHistory36m || []).filter(valid));
+    const customMap = new Map([...(state.customMemory?.elecMap || [])].filter(valid));
+    const history = state.linked?.history ?? [...new Map([...actual,...customMap])].sort(([a],[b])=>a.localeCompare(b));
+    const cutoff = state.linked?.asOf ?? history.at(-1)?.[0];
+    const blocked = reason=>({blocked:true,reason,cutoff,history,fcRows:[]});
+    if (!cutoff) return blocked('缺少本地区有效分月用电量。');
+    const startHorizonYm = shiftYM(cutoff,1);
+    const historical = cutoff < '2025-12';
+    const bCdd = (reg.fittedParams.betaCdd24PctPerDegDay ?? 0.12) / 100.0;
+    const bHdd = (reg.fittedParams.betaHdd18PctPerDegDay ?? 0.05) / 100.0;
     const gFrac = state.growthPct / 100.0;
-
-    // If user uploaded local CSV into in-memory closure, use it as base!
-    const customMap = state.customMemory?.elecMap || null;
 
     const fcRows = [];
     for (let i = 0; i < 12; i++) {
@@ -219,14 +238,35 @@
       const mm = ym.slice(5, 7);
       const mNum = Number(mm);
       const prevYm = shiftYM(ym, -12);
+      if(state.linked){
+        const point=state.linked.months[i];
+        if(reg.id!==state.linked.id||point?.ym!==ym||!(point.forecastYiKwh>0))return blocked('研究情景的地区或月份与迎峰校核不一致');
+        fcRows.push({...point});
+        continue;
+      }
       let baseVal, baseTag;
-      if (customMap && customMap.has(prevYm)) {
+      if (customMap.has(prevYm)) {
         baseVal = customMap.get(prevYm);
-        baseTag = '本地内存导入';
+        baseTag = prevYm + ' 本地导入';
+      } else if (actual.has(prevYm)) {
+        baseVal = actual.get(prevYm);
+        baseTag = prevYm + (reg.id==='cn'&&mNum===12?' 全年减前11个月':prevYm<'2024' ? ' 历史月表' : ' 当月值');
+      } else if(mNum<=2 && reg.janFebTotals?.[prevYm.slice(0,4)]>0) {
+        const yr=prevYm.slice(0,4), total=reg.janFebTotals[yr];
+        const other=yr+(mNum===1?'-02':'-01');
+        const known=customMap.get(other) ?? actual.get(other);
+        baseVal=known==null ? total/2 : total-known;
+        if(!(baseVal>0))return blocked(yr+' 年已导入的单月值不小于前两月累计，请同时补入1月和2月用电量。');
+        baseTag=prevYm+(known==null?' 估算（1—2月合计各半）':' 估算（1—2月合计扣除已知月份）');
       } else {
-        const anchor = reg.seasonalAnchor2026[mm];
-        baseVal = anchor ? anchor.valueYiKwh : (reg.annual2025YiKwh / 12.0);
-        baseTag = anchor?.isActual2026 ? (prevYm + '公开实绩') : '2025年实绩季节分解锚定';
+        // 只准使用标明年份的春节缺月估值，不以其他年度分摊数填补普通缺月。
+        const anchor = reg.seasonalAnchor2026?.[mm];
+        const janFeb = mNum<=2 && !anchor?.isActual2026 && anchor?.est2025BaseYiKwh>0 &&
+          actual.has(prevYm.slice(0,4)+'-03');
+        baseVal = janFeb && prevYm.startsWith('2026-') ? anchor.valueYiKwh :
+                  janFeb && prevYm.startsWith('2025-') ? anchor.est2025BaseYiKwh : null;
+        if (!(Number.isFinite(baseVal) && baseVal>0)) return blocked('缺少 ' + prevYm + ' 同期基数，请补齐截至 ' + cutoff + ' 的连续 12 个月用电量。');
+        baseTag = prevYm + ' 基期估算（春节缺月，宜合并分析）';
       }
       const isSummerPeak = mNum >= 6 && mNum <= 9;
       const isWinterPeak = mNum === 12 || mNum === 1 || mNum === 2;
@@ -248,19 +288,19 @@
         baseTag,
         trendYiKwh: trendYi,
         weatherDeltaYiKwh: fcYi - trendYi,
-        forecastYiKwh: fcYi,
-        bandLow: fcYi * (1.0 - wapeBand),
-        bandHigh: fcYi * (1.0 + wapeBand)
+        forecastYiKwh: fcYi
       });
     }
 
     // Peak-month (July/August summer peak or January winter peak) effective capacity & coal/gas hours check
     const pb = reg.peakBalance;
     const peakFcRow = fcRows.reduce((best, r) => (r.forecastYiKwh > best.forecastYiKwh ? r : best), fcRows[0]);
-    const baseSummerLoad = pb.summerPeakLoad2025WanKw * (1.0 + gFrac);
+    if (historical) return {historical,cutoff,history,fcRows,peakFcRow};
+    const summerYear = Number(fcRows.find(r=>r.mm==='07').ym.slice(0,4));
+    const baseSummerLoad = pb.summerPeakLoad2025WanKw * Math.pow(1.0 + gFrac,summerYear-2025);
     // Peak load temperature elasticity is sharper than monthly energy (~1.65x monthly sensitivity, capped reasonably)
-    const peakLoadElasticityFrac = Math.min(0.24, Math.max(0.0, (bCdd * extraPeakCdd * 1.65) || (extraPeakCdd * 0.0022)));
-    const peakLoadElasticityHiFrac = Math.min(0.30, Math.max(0.0, (bCdd * extraPeakCddHi * 1.65) || (extraPeakCddHi * 0.0022)));
+    const peakLoadElasticityFrac = Math.min(0.24, Math.max(state.linked?-.24:0, bCdd * extraPeakCdd * 1.65));
+    const peakLoadElasticityHiFrac = Math.min(0.30, Math.max(state.linked?-.24:0, bCdd * extraPeakCddHi * 1.65));
     const projPeakLoadWanKw = baseSummerLoad * (1.0 + peakLoadElasticityFrac);
     const projPeakLoadCiHiWanKw = baseSummerLoad * (1.0 + peakLoadElasticityHiFrac);
 
@@ -275,14 +315,15 @@
     // Evening-peak effective capacity (严格控制晚高峰光伏置信出力系数在 0%—5%!)
     const pvEveningCoef = Math.max(0.0, Math.min(5.0, state.eveningPvPct)) / 100.0;
     const windPeakCoef = Math.max(3.0, Math.min(30.0, state.windPeakPct)) / 100.0;
-    const coalAvailCoef = 0.90; // 扣除迎峰受阻与非停折减
+    const coalAvailCoef = (state.coalAvailablePct ?? 90) / 100;
     const gasAvailCoef = 0.92;
     const nucAvailCoef = 0.94;
     const hydroBaseFirmCoef = 0.66 * (1.0 - hydroDropFrac);
     const bessAvailCoef = 0.80;
 
-    const firmCoal = pb.coalCapWanKw * coalAvailCoef;
-    const firmGas = pb.gasCapWanKw * gasAvailCoef;
+    // 月度燃料折算小时约束不推定晚峰供气能力。若整月燃料连一个四小时窗口也不足，则相应收紧上限。
+    const firmCoal = pb.coalCapWanKw * Math.min(coalAvailCoef,(state.coalFuelHours ?? 744)/4);
+    const firmGas = pb.gasCapWanKw * Math.min(gasAvailCoef,(state.gasFuelHours ?? 235)/4);
     const firmHydro = pb.hydroCapWanKw * hydroBaseFirmCoef;
     const firmNuclear = pb.nuclearCapWanKw * nucAvailCoef;
     const firmWind = pb.windCapWanKw * windPeakCoef;
@@ -296,26 +337,27 @@
     const effectiveBalanceGapWanKw = totalEffectiveSupplyWanKw - projPeakLoadWanKw - reserveReqWanKw;
     const effectiveBalanceGapCiHiWanKw = totalEffectiveSupplyWanKw - projPeakLoadCiHiWanKw - (projPeakLoadCiHiWanKw * 0.05);
 
-    // Peak-month energy balance -> required coal utilization hours & gas peaking energy demand
+    // 电量用月度假设，晚峰备用或光伏系数不触发气电增发。
+    const fuelHours = state.coalFuelHours ?? null;
+    const gasHours = state.gasFuelHours ?? 235;
+    const crossPower = firmCrossProv;
+    for (const row of fcRows) {
+      const hours = capMonthlyEnergy(row.ym,0,0).hours;
+      const other = (pb.hydroCapWanKw * Math.min(hours,390) * (1-hydroDropFrac) +
+        pb.nuclearCapWanKw * Math.min(690,hours*nucAvailCoef) +
+        pb.windCapWanKw * 165 + pb.solarCapWanKw * 118 + crossPower*520) / 1e4;
+      const thermal = Math.max(0,row.forecastYiKwh - other);
+      const gas = capMonthlyEnergy(row.ym,pb.gasCapWanKw,thermal*0.35,gasAvailCoef*100,gasHours);
+      const coalNeed = thermal - gas.supplied;
+      const coal = capMonthlyEnergy(row.ym,pb.coalCapWanKw,coalNeed,coalAvailCoef*100,fuelHours);
+      row.energy = {other,gas,coalNeed,coal,excess:Math.max(0,other-row.forecastYiKwh)};
+    }
+    const {coal,gas,coalNeed} = peakFcRow.energy;
+    const coalEnergyNeedYi = coalNeed, coalUtilHours = coal.usedHours ?? 0;
+    const gasPeakingEnergyYi = gas.supplied, gasUtilHours = gas.usedHours ?? 0;
     const peakMonthDemandYi = peakFcRow.forecastYiKwh;
-    const estNonThermalEnergyYi = (
-      (pb.hydroCapWanKw * 390 * (1.0 - hydroDropFrac)) +
-      (pb.nuclearCapWanKw * 690) +
-      (pb.windCapWanKw * 165) +
-      (pb.solarCapWanKw * 118) +
-      (firmCrossProv * 520)
-    ) / 1e4;
-    const residualThermalNeedYi = Math.max(0, peakMonthDemandYi - estNonThermalEnergyYi);
-    // Split thermal energy between base/mid-merit coal and peaking gas
-    const baseGasHours = pb.gasCapWanKw > 0 ? (effectiveBalanceGapWanKw < 0 ? 310 : 235) : 0;
-    const gasPeakingEnergyYi = Math.min(residualThermalNeedYi * 0.35, (pb.gasCapWanKw * baseGasHours) / 1e4);
-    const coalEnergyNeedYi = Math.max(0, residualThermalNeedYi - gasPeakingEnergyYi);
-    const coalUtilHours = pb.coalCapWanKw > 0 ? (coalEnergyNeedYi * 1e4 / pb.coalCapWanKw) : 0;
-    const gasUtilHours = pb.gasCapWanKw > 0 ? (gasPeakingEnergyYi * 1e4 / pb.gasCapWanKw) : 0;
-
     return {
-      fcRows,
-      wapeBand,
+      fcRows, cutoff, history, historical, summerYear,
       peakFcRow,
       normPeakCdd,
       targetPeakCdd,
@@ -338,7 +380,7 @@
   }
 
   async function renderShortTermWorkbenchInternal(mount, defaultFocusTab) {
-    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载 1991—2026 年（36个完整年度）ERA5 GEV/POT 极值拟合库与 11 省区滚动回测基准…</p></div>';
+    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载气象参数和各地区的月度用电基数…</p></div>';
     let bench;
     try {
       bench = await loadBenchmarks();
@@ -347,6 +389,8 @@
       return;
     }
 
+    const ui=window.LabScenarioUI;
+    if(ui)await ui.ready();
     const regions = bench.regionsShortTerm || [];
     const fits = bench.extremeFits14Stations || {};
     const hkBridge = bench.haikouTemperatureBridge || {};
@@ -362,10 +406,27 @@
       eveningPvPct: regions[0]?.peakBalance?.defaultEveningPvFactorPct ?? 2.0,
       windPeakPct: regions[0]?.peakBalance?.defaultSummerWindFactorPct ?? 12.0,
       gevMetric: 'gevPeakMonthCdd24',
+      coalAvailablePct:90, coalFuelHours:null, gasFuelHours:235,
       customMemory: null
     };
 
+    let showNationalStress=false;
+    if(ui?.isLinked()){
+      state.regionId=ui.settings().supply;
+      syncRegionDefaults(regions.find(r=>r.id===state.regionId));
+    }
+    function rerenderScenario(){
+      if(ui?.isLinked()){
+        state.regionId=ui.settings().supply;
+        syncRegionDefaults(regions.find(r=>r.id===state.regionId));
+        redraw();
+      }else renderShortTermWorkbenchInternal(mount,defaultFocusTab);
+    }
+
     function syncRegionDefaults(reg) {
+      showNationalStress=false;
+      state.customMemory = null;
+      state.coalFuelHours=null; state.coalAvailablePct=90; state.gasFuelHours=235;
       state.growthPct = reg.defaultTrailingGrowthPct;
       state.eveningPvPct = reg.peakBalance.defaultEveningPvFactorPct;
       state.windPeakPct = reg.peakBalance.defaultSummerWindFactorPct;
@@ -376,32 +437,73 @@
 
     function redraw() {
       const reg = regions.find(r => r.id === state.regionId) || regions[0];
-      const stFit = fits[reg.station] || fits.guangzhou;
-      const priBasinFit = fits[reg.peakBalance.primaryBasin] || fits.basin_lancang;
+      const stFit = fits[reg.station] || {};
+      const priBasinFit = fits[reg.peakBalance.primaryBasin] || {};
+      ui?.setPower(state);
       const calc = computeShortTerm12mAndPeakBalance(reg, stFit, priBasinFit, state);
+      const picker = '<div class="s2-subtabs" role="group" aria-label="选择预测与迎峰校核省区">' +
+          regions.map(r => '<button type="button" data-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + (r.latestObservedYm ? ' · 至' + esc(r.latestObservedYm) : '') + '</button>').join('') + '</div>';
+      if(reg.id==='cn' && defaultFocusTab==='forecast' && !showNationalStress && !state.linked && window.NationalStudy){
+        const wrap=document.createElement('div');
+        wrap.innerHTML=picker+'<div data-nation></div><button type="button" class="s2-btn is-ghost" data-cn-stress>切换至12个月迎峰情景与本地月表导入</button>';
+        mount.replaceChildren(wrap);
+        wrap.querySelectorAll('[data-reg]').forEach(b=>b.addEventListener('click',()=>{
+          state.regionId=b.dataset.reg;
+          syncRegionDefaults(regions.find(q=>q.id===state.regionId));redraw();
+        }));
+        wrap.querySelector('[data-cn-stress]').onclick=()=>{showNationalStress=true;redraw()};
+        window.NationalStudy.render(wrap.querySelector('[data-nation]'));
+        return;
+      }
+      const link='<div class="s2-card" style="padding:13px 18px"><a style="color:#07675f;font-weight:700" href="#load/national">全国用电量预测 →</a>　<a style="color:#07675f;font-weight:700" href="#load/monthly">五省区月度用电与预测 →</a>　按同一批月份检验误差，核对累计与单月差异，推算今明两年用电量。</div>'+
+        (reg.id==='cn'?'<p class="s2-sub">此处为迎峰情景。默认采用近六期增速，极端气温参数仅以广州站为例，春节两月基数按合计各半估算。全国年度预测采用十城气温修正，请查看上方全国页。再次选择全国总体可返回年度预测。</p>':'');
+      const archive = link+'<details class="s2-local-drawer"><summary>'+esc(reg.name)+'历史回放 · '+reg.backtestSummary.windowStart+' 至 '+reg.backtestSummary.windowEnd+'（'+reg.backtestFullSeries.length+' 期）</summary>' +
+        '<p>按当月实际天气和已知日历修正，历史回放 WAPE 为 '+fmt(reg.backtestSummary.wapeWeatherCalPct,2)+'%，仅用此前趋势为 '+fmt(reg.backtestSummary.wapeTrendOnlyPct,2)+'%，沿用上年同月为 '+fmt(reg.backtestSummary.wapeNaiveSameMonthPct,2)+'%。</p>'+
+        '<p>WAPE 为各月绝对误差之和除以实绩总和。天气修正使用事后取得的当月气象数据，未检验未来天气预报误差。导入本地数据不会重算历史误差。</p>'+
+        '<button type="button" class="s2-btn is-ghost" data-bt-export>下载全部 '+reg.backtestFullSeries.length+' 期回放明细</button></details>';
+      const uploader = '<details class="s2-local-drawer"' + (calc.blocked || calc.historical?' open':'') + '><summary>补充本地区月度用电量</summary>' +
+        '<p>导入 CSV，每行填写 YYYY-MM,电量（亿千瓦时）。同月优先采用导入值，可单独补入最新一个月。切换地区会清空导入数据。</p>' +
+        '<input type="file" accept=".csv,.txt,.tsv" data-b6-file></details>';
+      if (!stFit.gevPeakMonthCdd24 || !priBasinFit.gevDrySeasonDeficitPct) {
+        calc.blocked=true; calc.reason='本站气温或对应流域的参数缺失，请核对气象资料。';
+      }
+      if (calc.blocked || calc.historical) {
+        const wrap = document.createElement('div');
+        wrap.className='s2-wrap';
+        wrap.innerHTML=(ui?ui.powerPanel(state):'')+privacyNoticeHtml(state.customMemory?.label || '', 'data-b6-clear') + picker + archive +
+          '<section class="s2-card"><h3>'+esc(reg.name)+' · 暂停当前滚动预测与迎峰校核</h3>' +
+          (calc.blocked ? '<p>'+esc(calc.reason)+'</p>' :
+            '<p>本地区月表截至 '+calc.cutoff+'，只能回放 '+calc.fcRows[0].ym+' 至 '+calc.fcRows.at(-1).ym+' 的历史情景。年度总量不能代替分月实绩。补齐近期基数后可继续测算。</p>' +
+            '<details><summary>查看历史情景（使用当前模型参数，不计入回测）</summary>' +
+            renderMonthlyForecastSvg(calc.history,calc.fcRows)+'</details>') + '</section>' + uploader;
+        mount.replaceChildren(wrap);
+        bindInputs(wrap);
+        return;
+      }
       const bt = reg.backtestSummary;
       const pb = reg.peakBalance;
 
+      const peakEnergy = calc.peakFcRow.energy;
+      const pendingMonths = calc.fcRows.filter(r=>r.energy.coal.pending>1e-8);
+      const worst = calc.fcRows.reduce((a,b)=>a.energy.coal.pending>=b.energy.coal.pending?a:b);
       const sum12Fc = calc.fcRows.reduce((s, r) => s + r.forecastYiKwh, 0);
       const sum12Base = calc.fcRows.reduce((s, r) => s + r.baseYiKwh, 0);
       const yoy12Pct = sum12Base > 0 ? ((sum12Fc / sum12Base) - 1.0) * 100.0 : 0.0;
 
-      const activeGev = stFit[state.gevMetric] || stFit.gevPeakMonthCdd24;
+      const activeGev = stFit[state.gevMetric] || {};
       const gevUnit = state.gevMetric === 'gevDrySeasonDeficitPct' ? '%' : '℃·日';
       const potSummer = stFit.potSummerDailyTmean || {};
 
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
-        privacyNoticeHtml(state.customMemory ? state.customMemory.label : '', 'data-b6-clear') +
+        (ui?ui.powerPanel(state):'')+
+        (state.linked?'':privacyNoticeHtml(state.customMemory ? state.customMemory.label : '', 'data-b6-clear')) +
         '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【35+ 年 ERA5 气象基线与 GEV/POT 极值拟合口径说明】</strong>（点击展开方法细节）</summary><div>' +
-          '① 已通过独立十年分块脚本回补 14 站 <strong>1991-01 至 2026-12（36 个年度块、183,778 条站点日度实测、6,048 行月度序列）</strong>，采用 WMO <code>1991—2020</code> 标准 30 年常年值，不挤占每日 15 分钟轻量同步；' +
-          '② 已利用 ERA5 海口站 29 年（1996—2025）逐月配对偏差校准<strong>无缝补齐 <code>M5452145</code> 缺失的 2024 年全部 12 个月及 2026 年 1—11 月均温（共补齐 ' + (hkBridge.patchedMonthsCount || 23) + ' 个月）</strong>；' +
-          '③ 鉴于 36 年样本对 20 年一遇（p=0.05）期望超越仅 <code>1.80 次</code>，重现期统一采用 <strong>GEV（L-矩/PWM）与 POT-GPD（5日去聚簇）极值分布拟合附 600 次 Bootstrap 95% 置信区间</strong>，迎峰晚高峰光伏置信出力系数严格锁定在 <strong><code>0%—5%</code></strong>。' +
+          '气象参数来自站内 1991—2026 年 ERA5 再分析资料，常年值取 1991—2020 年。2026 年为在更新年度。海口站缺测月份采用 ERA5 与历史观测配对订正。' +
+          '重现期和区间来自历史拟合。月度电量按上年同月基数、设定增速及度日数修正推算。下方历史误差对应原回测模型，不能据此认定本次情景的预测精度。' +
         '</div></details>' +
-        '<div class="s2-subtabs" role="group" aria-label="选择预测与迎峰校核省区">' +
-          regions.map(r => '<button type="button" data-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + (r.id === 'gd' || r.id === 'hn' ? ' · 月度至26-10' : '') + '</button>').join('') +
-        '</div>' +
+        picker + archive +
         '<div class="s2-toolbar">' +
           '<label>迎峰极端气温重现期（GEV拟合） <select data-rp>' +
             '<option value="normal"' + (state.returnPreset === 'normal' ? ' selected' : '') + '>1991—2020 常年值基准（平温年）</option>' +
@@ -416,12 +518,12 @@
             '<option value="T10yr"' + (state.hydroPreset === 'T10yr' ? ' selected' : '') + '>十年一遇枯水（枯水期降水亏缺 ' + fmt(priBasinFit.gevDrySeasonDeficitPct?.returnLevels?.T10yr?.gevEstimate, 1) + '%）</option>' +
             '<option value="T20yr"' + (state.hydroPreset === 'T20yr' ? ' selected' : '') + '>二十年一遇特枯（枯水期降水亏缺 ' + fmt(priBasinFit.gevDrySeasonDeficitPct?.returnLevels?.T20yr?.gevEstimate, 1) + '%）</option>' +
           '</select></label>' +
-          '<button type="button" class="s2-btn is-ghost" data-export-st>导出未来12月预测与回测 CSV</button>' +
+          '<button type="button" class="s2-btn is-ghost" data-export-st>导出逐月预测及电量平衡 CSV</button>' +
         '</div>' +
         '<div class="s2-sliders">' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>内生基础用电增速</span><output data-o="growthPct">' + signed(state.growthPct, 1) + '%</output></div>' +
             '<input type="range" data-sl="growthPct" min="-3" max="14" step="0.1" value="' + state.growthPct + '">' +
-            '<small>默认取近期已公布滚动同比（' + signed(reg.defaultTrailingGrowthPct, 2) + '%）</small></div>' +
+            '<small>情景默认增速，参考该地区历史趋势（' + signed(reg.defaultTrailingGrowthPct, 2) + '%）</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>额外手动气温微调</span><output data-o="manualDeltaT">' + signed(state.manualDeltaT, 1) + ' ℃</output></div>' +
             '<input type="range" data-sl="manualDeltaT" min="-2.0" max="2.5" step="0.1" value="' + state.manualDeltaT + '">' +
             '<small>叠加在所选 GEV 重现期情景之上的盛夏均温偏移</small></div>' +
@@ -435,17 +537,34 @@
             '<input type="range" data-sl="netImportAdjPct" min="-25" max="25" step="1" value="' + state.netImportAdjPct + '">' +
             '<small>基准跨省净受入 ' + signed(pb.westToEastSummerFirmWanKw, 0) + ' 万kW（负值为净外送省）</small></div>' +
         '</div>' +
+        '<section class="s2-card balance-cap"><h3>月度电量能否安排</h3>' +
+          '<p>基数截至 ' + calc.cutoff + '。' + (pendingMonths.length ?
+            '按当前假设，未来 12 个月中有 <strong>' + pendingMonths.length + ' 个月</strong>需另行安排电量，其中 ' + worst.ym +
+            ' 最高，为 <strong>' + fmt(worst.energy.coal.pending,2) + ' 亿千瓦时</strong>。应进一步核实外购电和其他电源增发条件。' :
+            '按当前假设，各月煤电需求均在可发范围内。') + '待替代电量与夏季晚峰容量余缺分别测算，不能直接认定为实际缺电。</p>' +
+          '<div class="s2-toolbar"><label>煤电可用率（%） <input type="number" min="0" max="100" step="any" data-limit="coalAvailablePct" value="'+state.coalAvailablePct+'"></label>' +
+          '<label>月供煤折合小时 <input type="number" min="0" max="744" step="any" placeholder="未设上限" data-limit="coalFuelHours" value="'+(state.coalFuelHours??'')+'"></label>' +
+          '<label>月供气折合小时 <input type="number" min="0" max="744" step="any" data-limit="gasFuelHours" value="'+state.gasFuelHours+'"></label>' +
+          '<button type="button" class="s2-btn is-ghost" data-limit-reset>恢复默认假设</button></div>' +
+          '<p class="s2-sub">按未来各月统一设置。煤电可发上限取装机按当月日历小时及可用率折算的电量与供煤可发电量两者中的较小值。供煤留空时仅校核容量。气电按剩余火电需求的 35%、可用容量及供气上限三者取小。</p>' +
+          '<div class="s2-table-wrap"><table class="s2-table"><caption>逐月电量平衡（亿千瓦时）</caption><thead><tr><th>月份</th><th>日历小时</th><th>用电需求</th><th>非火电及净受入</th><th>气电安排</th><th>所需煤电</th><th>煤电可发上限</th><th>煤电安排</th><th>待替代</th><th>待消纳</th></tr></thead><tbody>' +
+          calc.fcRows.map(r=>{
+            const e=r.energy,c=e.coal;
+            return '<tr'+(c.pending>1e-8?' class="is-total"':'')+'><th scope="row">'+r.ym+'</th><td>'+c.hours+'</td>'+
+              [r.forecastYiKwh,e.other,e.gas.supplied,e.coalNeed,c.limit,c.supplied,c.pending,e.excess].map(v=>'<td>'+fmt(v,2)+'</td>').join('')+'</tr>';
+          }).join('')+'</tbody></table></div>' +
+          '<p class="s2-sub">水电按 390 小时并计入偏枯折减，核电按 690 小时且不超过日历小时的 94%，风电按 165 小时，光伏按 118 小时。跨省净受入按调整后功率乘 520 小时折算。以上均为情景参数。储能仅计顶峰能力。</p></section>' +
         '<div class="s2-kpis">' +
-          '<div class="s2-kpi"><span>未来 12 个月滚动预测总电量</span><strong>' + fmt(sum12Fc, 1) + '<small>亿kWh</small></strong><em>较基准期 ' + signed(yoy12Pct, 2) + '%（回测WAPE ±' + fmt(bt.wapeWeatherCalPct, 2) + '%）</em></div>' +
-          '<div class="s2-kpi"><span>本省历史样本外滚动回测 WAPE</span><strong style="color:' + (bt.wapeWeatherCalPct > 6.0 ? '#b45309' : '#0b7d70') + '">' + fmt(bt.wapeWeatherCalPct, 2) + '%<small>MAPE ' + fmt(bt.mapeWeatherCalPct, 2) + '%</small></strong><em>未修正上年同月 ' + fmt(bt.wapeNaiveSameMonthPct, 2) + '%（' + bt.monthsEvaluated + ' 个月检验）</em></div>' +
-          '<div class="s2-kpi"><span>迎峰最高月统调煤电需发利用小时</span><strong style="color:' + (calc.coalUtilHours > calc.histMaxCoalHours ? '#a13528' : '#0f2d27') + '">' + fmt(calc.coalUtilHours, 0) + '<small>小时/月</small></strong><em>2019年以来同月最高极值 ' + fmt(calc.histMaxCoalHours, 0) + ' 小时（需煤电 ' + fmt(calc.coalEnergyNeedYi, 1) + ' 亿kWh）</em></div>' +
-          '<div class="s2-kpi"><span>迎峰月气电顶峰电量需求</span><strong>' + fmt(calc.gasPeakingEnergyYi, 1) + '<small>亿kWh</small></strong><em>气电装机 ' + fmt(pb.gasCapWanKw, 0) + ' 万kW · 折合顶峰 ' + fmt(calc.gasUtilHours, 0) + ' 小时</em></div>' +
-          '<div class="s2-kpi"><span>晚高峰电源理论有效容量平衡差额</span><strong style="color:' + (calc.effectiveBalanceGapWanKw >= 0 ? '#0b7d70' : '#a13528') + '">' + signed(calc.effectiveBalanceGapWanKw, 0) + '<small>万kW</small></strong><em>扣5%备用后裕度；95%置信上界下为 ' + signed(calc.effectiveBalanceGapCiHiWanKw, 0) + ' 万kW</em></div>' +
+          '<div class="s2-kpi"><span>未来 12 个月情景电量</span><strong>' + fmt(sum12Fc, 1) + '<small>亿kWh</small></strong><em>较基准期 ' + signed(yoy12Pct, 2) + '%（含估算基数 ' + calc.fcRows.filter(r=>r.baseTag.includes('估算')).length + ' 个月）</em></div>' +
+          '<div class="s2-kpi"><span>原回测模型的历史 WAPE</span><strong style="color:' + (bt.wapeWeatherCalPct > 6.0 ? '#b45309' : '#0b7d70') + '">' + fmt(bt.wapeWeatherCalPct, 2) + '%<small>MAPE ' + fmt(bt.mapeWeatherCalPct, 2) + '%</small></strong><em>未修正上年同月 ' + fmt(bt.wapeNaiveSameMonthPct, 2) + '%（' + bt.monthsEvaluated + ' 个月检验）</em></div>' +
+          '<div class="s2-kpi"><span>' + calc.peakFcRow.ym + ' 煤电安排利用小时</span><strong>' + fmt(calc.coalUtilHours,1) + '<small>小时</small></strong><em>日历上限 ' + peakEnergy.coal.hours + ' 小时，安排 ' + fmt(peakEnergy.coal.supplied,2) + ' 亿千瓦时</em></div>' +
+          '<div class="s2-kpi"><span>' + calc.peakFcRow.ym + ' 气电安排电量</span><strong>' + fmt(calc.gasPeakingEnergyYi, 1) + '<small>亿kWh</small></strong><em>气电装机 ' + fmt(pb.gasCapWanKw, 0) + ' 万kW · 折合顶峰 ' + fmt(calc.gasUtilHours, 0) + ' 小时</em></div>' +
+          '<div class="s2-kpi"><span>' + calc.summerYear + ' 年夏季晚峰容量余缺</span><strong style="color:' + (calc.effectiveBalanceGapWanKw >= 0 ? '#0b7d70' : '#a13528') + '">' + signed(calc.effectiveBalanceGapWanKw, 0) + '<small>万kW</small></strong><em>扣5%备用后裕度；95%置信上界下为 ' + signed(calc.effectiveBalanceGapCiHiWanKw, 0) + ' 万kW</em></div>' +
         '</div>' +
         '<div class="s2-grid2">' +
-          '<div class="s2-card"><h3>' + esc(reg.name) + '月度全社会用电滚动预测轨迹（2026-11 至 2027-10）与本省回测误差带</h3>' +
-            '<p class="s2-sub">序列新鲜度口径：' + esc(reg.dataFreshnessTier) + '。夏季度日弹性约 +' + fmt(reg.fittedParams.equivSummerPctPer1C, 2) + '%/℃。</p>' +
-            renderMonthlyForecastSvg(reg.recentHistory36m, calc.fcRows, calc.wapeBand) +
+          '<div class="s2-card"><h3>' + esc(reg.name) + '月度全社会用电情景预测轨迹（' + calc.fcRows[0].ym + ' 至 ' + calc.fcRows.at(-1).ym + '）</h3>' +
+            '<p class="s2-sub">实绩范围　' + esc(state.linked?'滚动台账至 '+calc.cutoff:reg.dataFreshnessTier) + '。夏季度日弹性约 +' + fmt(reg.fittedParams.equivSummerPctPer1C, 2) + '%/℃。</p>' +
+            renderMonthlyForecastSvg(calc.history, calc.fcRows) +
           '</div>' +
           '<div class="s2-card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem">' +
@@ -462,11 +581,11 @@
           '</div>' +
         '</div>' +
         '<div class="s2-card" style="border-left:4px solid ' + (bt.wapeWeatherCalPct > 6.0 ? '#c27716' : '#0b7d70') + '">' +
-          '<h3>分省历史样本外滚动回测误差如实披露与可用精度分级（绝不粉饰小基数或水电调节省份误差）</h3>' +
+          '<h3>历史预测误差与适用范围 · ' + esc(bt.windowStart) + ' 至 ' + esc(bt.windowEnd) + '</h3>' +
           '<p class="s2-sub"><strong>当前省区（' + esc(reg.name) + '）精度评定：' + esc(reg.accuracyGrade) + '</strong> —— ' + esc(reg.legacyWapeRangeNote) + '。</p>' +
           '<p class="s2-sub" style="margin-top:0.35rem;color:#27443d"><strong>统计成因说明：</strong>' + esc(reg.structuralErrorNote) + '</p>' +
           '<div class="s2-grid2" style="margin-top:0.75rem">' +
-            '<div><h4 style="margin:0 0 0.45rem;font-size:0.9rem;color:#173b34">11 区域样本外滚动回测 WAPE 横向对比（深色为度日日历修正后，浅灰底为未修正沿用上年同月）</h4>' + renderCrossProvinceWapeBars(regions, reg.id) + '</div>' +
+            '<div><h4 style="margin:0 0 0.45rem;font-size:0.9rem;color:#173b34">11 区域历史回测 WAPE（检验期间各异）（深色为度日日历修正后，浅灰底为未修正沿用上年同月）</h4>' + renderCrossProvinceWapeBars(regions, reg.id) + '</div>' +
             '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>重现期水平</th><th>GEV 点估计 (' + gevUnit + ')</th><th>Bootstrap 95% 置信区间</th><th>原始 Weibull 经验分位</th><th>POT-GPD 日均温峰值 (℃)</th></tr></thead><tbody>' +
               ['T2yr', 'T5yr', 'T10yr', 'T20yr'].map(tk => {
                 const gr = activeGev.returnLevels?.[tk] || {};
@@ -483,24 +602,25 @@
           '</div>' +
         '</div>' +
         '<div class="s2-grid2">' +
-          '<div class="s2-card"><h3>未来 12 个月滚动预测逐月明细表（单位：亿千瓦时）</h3>' +
-            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>预测月份</th><th>基准期电量与来源</th><th>内生趋势推算</th><th>极值气候度日修正</th><th>预测值（回测WAPE区间）</th></tr></thead><tbody>' +
+          '<div class="s2-card"><h3>未来 12 个月滚动预测逐月明细表（单位：亿千瓦时）</h3><p class="s2-sub">基数中有 ' + calc.fcRows.filter(r=>r.baseTag.includes('估算')).length + ' 个月为估算。' + (state.linked?'按当前研究情景分配 1—2 月电量，项目按投产月份单列。':'五省区 1—2 月缺单月基数时按合计各半估算。') + '</p>' +
+            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>预测月份</th><th>基准期电量与来源</th><th>内生趋势推算</th><th>气象与日历修正</th>'+(state.linked?'<th>项目净修正</th>':'')+'<th>情景预测值</th></tr></thead><tbody>' +
               calc.fcRows.map(r =>
                 '<tr' + (r.ym === calc.peakFcRow.ym ? ' class="is-total"' : '') + '>' +
                   '<td><strong>' + r.ym + '</strong>' + (r.isSummerPeak ? ' <span class="s2-tag">迎峰度夏</span>' : (r.isWinterPeak ? ' <span class="s2-tag">迎峰度冬</span>' : '')) + '</td>' +
                   '<td>' + fmt(r.baseYiKwh, 1) + ' <small style="color:#5c746e">(' + esc(r.baseTag) + ')</small></td>' +
                   '<td>' + fmt(r.trendYiKwh, 1) + '</td>' +
                   '<td>' + signed(r.weatherDeltaYiKwh, 1) + '</td>' +
-                  '<td><strong>' + fmt(r.forecastYiKwh, 1) + '</strong> <small>[' + fmt(r.bandLow, 1) + ', ' + fmt(r.bandHigh, 1) + ']</small></td>' +
+                  (state.linked?'<td>'+signed(r.projectDelta,4)+'</td>':'')+
+                  '<td><strong>' + fmt(r.forecastYiKwh, 1) + '</strong></td>' +
                 '</tr>'
               ).join('') +
             '</tbody></table></div>' +
           '</div>' +
-          '<div class="s2-card"><h3>迎峰高峰月（' + calc.peakFcRow.ym + '）晚高峰有效容量与煤气保供平衡校核表</h3>' +
-            '<p class="s2-sub">严格区分装机容量与晚高峰有效支撑容量（晚峰日落时段光伏按 ' + fmt(state.eveningPvPct, 1) + '% 计入，送端流域枯水亏缺率 ' + fmt(calc.inflowDeficitPct, 1) + '%）。</p>' +
+          '<div class="s2-card"><h3>' + calc.summerYear + ' 年夏季晚峰容量校核</h3>' +
+            '<p class="s2-sub">以 2025 年夏峰负荷为基准，逐年按设定增速外推，叠加高温修正。气电可用率按 92%，备用按负荷的 5% 计。假设燃料可优先保障连续 4 小时晚峰，实际检修和分时供气尚需核实。（晚峰日落时段光伏按 ' + fmt(state.eveningPvPct, 1) + '% 计入，送端流域枯水亏缺率 ' + fmt(calc.inflowDeficitPct, 1) + '%）。</p>' +
             '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>供需平衡分项</th><th>装机/基准规模 (万kW)</th><th>晚峰有效系数</th><th>晚峰有效容量 (万kW)</th></tr></thead><tbody>' +
-              '<tr><td>统调煤电（扣受阻非停）</td><td>' + fmt(pb.coalCapWanKw, 0) + '</td><td>90.0%</td><td>' + fmt(calc.supplyBreakdown.firmCoal, 0) + '</td></tr>' +
-              '<tr><td>燃气调峰机组</td><td>' + fmt(pb.gasCapWanKw, 0) + '</td><td>92.0%</td><td>' + fmt(calc.supplyBreakdown.firmGas, 0) + '</td></tr>' +
+              '<tr><td>统调煤电（扣受阻非停）</td><td>' + fmt(pb.coalCapWanKw, 0) + '</td><td>' + fmt(100*calc.supplyBreakdown.firmCoal/(pb.coalCapWanKw||1),1) + '%</td><td>' + fmt(calc.supplyBreakdown.firmCoal, 0) + '</td></tr>' +
+              '<tr><td>燃气调峰机组</td><td>' + fmt(pb.gasCapWanKw, 0) + '</td><td>' + fmt(100*calc.supplyBreakdown.firmGas/(pb.gasCapWanKw||1),1) + '%</td><td>' + fmt(calc.supplyBreakdown.firmGas, 0) + '</td></tr>' +
               '<tr><td>省内水电（联动流域丰枯）</td><td>' + fmt(pb.hydroCapWanKw, 0) + '</td><td>' + fmt(pb.hydroCapWanKw > 0 ? calc.supplyBreakdown.firmHydro / pb.hydroCapWanKw * 100 : 0, 1) + '%</td><td>' + fmt(calc.supplyBreakdown.firmHydro, 0) + '</td></tr>' +
               '<tr><td>核电基荷</td><td>' + fmt(pb.nuclearCapWanKw, 0) + '</td><td>94.0%</td><td>' + fmt(calc.supplyBreakdown.firmNuclear, 0) + '</td></tr>' +
               '<tr><td>风电（高温静稳/覆冰折减）</td><td>' + fmt(pb.windCapWanKw, 0) + '</td><td>' + fmt(state.windPeakPct, 1) + '%</td><td>' + fmt(calc.supplyBreakdown.firmWind, 0) + '</td></tr>' +
@@ -520,31 +640,19 @@
             '</tbody></table></div>' +
           '</details>'
         ) : '') +
-        '<details class="s2-local-drawer"><summary>导入本地非公开省区月度电量序列（<code>YYYY-MM,电量亿kWh</code> CSV）在浏览器运行内存即时滚动推算</summary>' +
-          '<p class="s2-sub" style="margin-top:0.45rem">仅在当前页面内存闭包中替换基准期月度电量，自动套用当前锚定气象站 36 年 GEV 度日参数与回测带宽，离开页面即彻底销毁。</p>' +
-          '<input type="file" accept=".csv,.txt,.tsv" data-b6-file>' +
-        '</details>';
+        uploader;
 
       mount.replaceChildren(wrap);
 
-      wrap.querySelectorAll('[data-reg]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.regionId = btn.dataset.reg;
-          const nextReg = regions.find(r => r.id === state.regionId) || regions[0];
-          syncRegionDefaults(nextReg);
-          redraw();
-        });
-      });
+      bindInputs(wrap);
       wrap.querySelector('[data-rp]').addEventListener('change', e => { state.returnPreset = e.target.value; redraw(); });
       wrap.querySelector('[data-cihi]').addEventListener('change', e => { state.useCiUpper = e.target.checked; redraw(); });
-      wrap.querySelector('[data-hydro]').addEventListener('change', e => { state.hydroPreset = e.target.value; redraw(); });
+      wrap.querySelector('[data-hydro]').addEventListener('change', e => { state.hydroPreset = e.target.value; ui?.keepPower(state); redraw(); });
       wrap.querySelector('[data-gev-metric]').addEventListener('change', e => { state.gevMetric = e.target.value; redraw(); });
-      const clrBtn = wrap.querySelector('[data-b6-clear]');
-      if (clrBtn) clrBtn.addEventListener('click', () => { state.customMemory = null; redraw(); });
-
       wrap.querySelectorAll('[data-sl]').forEach(inp => {
         inp.addEventListener('change', e => {
           state[e.target.dataset.sl] = Number(e.target.value);
+          ui?.keepPower(state);
           redraw();
         });
         inp.addEventListener('input', e => {
@@ -559,32 +667,77 @@
         });
       });
 
+      wrap.querySelectorAll('[data-limit]').forEach(el=>el.addEventListener('change',()=>{
+        const k=el.dataset.limit;
+        if (el.value==='' && k==='coalFuelHours') state[k]=null;
+        else if (!el.validity.valid || !Number.isFinite(el.valueAsNumber)) {
+          el.value=state[k]??''; return;
+        } else state[k]=el.valueAsNumber;
+        ui?.keepPower(state);
+        redraw();
+      }));
+      wrap.querySelector('[data-limit-reset]').addEventListener('click',()=>{
+        Object.assign(state,{coalAvailablePct:90,coalFuelHours:null,gasFuelHours:235});ui?.keepPower(state);redraw();
+      });
       wrap.querySelector('[data-export-st]').addEventListener('click', () => {
-        const headers = ['region', 'forecast_month', 'base_yi_kwh', 'base_source', 'trend_yi_kwh', 'weather_extreme_adj_yi_kwh', 'forecast_yi_kwh', 'wape_low_yi_kwh', 'wape_high_yi_kwh', 'historical_wape_pct'];
+        const headers = ['region', 'forecast_month', 'base_yi_kwh', 'base_source', 'trend_yi_kwh', 'weather_extreme_adj_yi_kwh', 'forecast_yi_kwh', 'historical_wape_pct', 'evaluation_basis','日历小时','煤电装机(万千瓦)','煤电可用率(%)','月供煤折合小时(空为未设限)','月供气折合小时','非火电及净受入(亿千瓦时)','气电安排(亿千瓦时)','煤电需求(亿千瓦时)','煤电可发上限(亿千瓦时)','煤电安排(亿千瓦时)','待替代电量(亿千瓦时)','待消纳电量(亿千瓦时)','夏季晚峰年份','夏季晚峰容量余缺(万千瓦，同年勿累加)','增速(%)','气温情景','气温微调(℃)','来水情景','净受入调整(%)','晚峰光伏(%)','晚峰风电(%)','用途'];
         const rows = calc.fcRows.map(r => [
           reg.name, r.ym, r.baseYiKwh.toFixed(2), r.baseTag, r.trendYiKwh.toFixed(2),
-          r.weatherDeltaYiKwh.toFixed(2), r.forecastYiKwh.toFixed(2), r.bandLow.toFixed(2), r.bandHigh.toFixed(2), bt.wapeWeatherCalPct
+          r.weatherDeltaYiKwh.toFixed(2), r.forecastYiKwh.toFixed(2), bt.wapeWeatherCalPct, '实际天气回代，不代表事前预测精度',
+          r.energy.coal.hours,pb.coalCapWanKw,state.coalAvailablePct,state.coalFuelHours,state.gasFuelHours,
+          ...[r.energy.other,r.energy.gas.supplied,r.energy.coalNeed,r.energy.coal.limit,r.energy.coal.supplied,r.energy.coal.pending,r.energy.excess].map(v=>v.toFixed(2)),
+          calc.summerYear,calc.effectiveBalanceGapWanKw.toFixed(2),state.growthPct,state.linked?'采用滚动电量，气温假设见调整假设列':state.returnPreset+(state.useCiUpper?'（上界）':''),state.linked?'':state.manualDeltaT,state.hydroPreset,state.netImportAdjPct,state.eveningPvPct,state.windPeakPct,'情景估算，待替代电量不能直接认定为缺电'
         ]);
+        if(ui){
+          headers.push('研究方案','资料版本','调整假设','1 月占比（%）','项目净修正（亿千瓦时）');
+          rows.forEach((row,i)=>row.push(...ui.exportMeta(state.linked,reg.id),calc.fcRows[i].projectDelta??0));
+        }
         downloadCSV('short-term-12m-forecast-' + reg.id + '.csv', headers, rows);
       });
 
+    }
+
+    function bindInputs(wrap) {
+      ui?.afterPower(wrap,state,rerenderScenario);
+      wrap.querySelectorAll('[data-reg]').forEach(btn=>btn.addEventListener('click',()=>{
+        if(state.regionId===btn.dataset.reg) {
+          if(showNationalStress&&state.regionId==='cn'){showNationalStress=false;redraw()}
+          return;
+        }
+        state.regionId = btn.dataset.reg;
+        syncRegionDefaults(regions.find(r=>r.id===state.regionId));
+        redraw();
+      }));
+      wrap.querySelector('[data-bt-export]').addEventListener('click',()=>{
+        const reg=regions.find(r=>r.id===state.regionId);
+        downloadCSV('monthly-replay-'+reg.id+'.csv',
+          ['地区','月份','用电实绩(亿千瓦时)','上年同月(亿千瓦时)','趋势推算(亿千瓦时)','实际天气及日历修正(亿千瓦时)','修正绝对误差(亿千瓦时)','绝对百分比误差(%)','制冷度日差','采暖度日差','春节权重差','说明'],
+          reg.backtestFullSeries.map(x=>[reg.name,x.ym,x.actual,x.base,x.predTrend,x.predWeatherCal,
+            Math.abs(x.actual-x.predWeatherCal).toFixed(6),x.apePct,x.dCdd24,x.dHdd18,x.dCny,'历史回放，使用当月实际天气']));
+      });
+      wrap.querySelector('[data-b6-clear]')?.addEventListener('click',()=>{state.customMemory=null;redraw();});
       wrap.querySelector('[data-b6-file]').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const reader = new FileReader();
         reader.onload = () => {
+          if(!wrap.isConnected) return;
           const m = new Map();
           for (const line of String(reader.result || '').replace(/^\ufeff/, '').split(/\r?\n/)) {
-            const parts = line.trim().split(/[,\t;]+/);
-            if (parts.length >= 2 && /^\d{4}-\d{2}/.test(parts[0])) {
+            if(!line.trim())continue;
+            const parts = line.trim().split(/[,\t;]/).map(v=>v.trim());
+            if(!m.size && /^(月份|年月|month|ym|YYYY-MM)$/i.test(parts[0]))continue;
+            if(parts.length!==2 || !/^\d{4}-(0[1-9]|1[0-2])$/.test(parts[0])){
+              alert('请核对月份格式，每行应为 YYYY-MM,电量。');return;
+            }
+            if (parts.length >= 2 && /^\d{4}-(0[1-9]|1[0-2])$/.test(parts[0])) {
               const v = Number(parts[1]);
-              if (Number.isFinite(v) && v > 0) m.set(parts[0].slice(0, 7), v);
+              if (m.has(parts[0])) { alert('月份重复，请核对 ' + parts[0]); return; }
+              if (!(Number.isFinite(v) && v>0)) { alert('电量应为正数，请核对 '+parts[0]);return; }
+              m.set(parts[0],v);
             }
           }
-          if (m.size < 6) {
-            alert('未识别到至少 6 行有效的 YYYY-MM,电量(亿kWh) 记录。');
-            return;
-          }
+          if (!m.size) {alert('请提供 YYYY-MM,电量 格式的有效记录。');return;}
           state.customMemory = {label: f.name + '（' + m.size + ' 个月，仅内存驻留）', elecMap: m};
           redraw();
         };
@@ -598,7 +751,7 @@
   function renderShortTermForecast(mount) {
     mount.innerHTML =
       '<div id="b6-st-upgraded"></div>' +
-      '<details class="s2-local-drawer" style="margin-top:1.1rem"><summary>展开现网原版《广东 / 海南 Wind 单序列快捷滚动预测与合成算例演示》（100% 保留原有交互功能）</summary>' +
+      '<details class="s2-local-drawer" style="margin-top:1.1rem"><summary>查看广东、海南单序列预测与合成算例</summary>' +
         '<div id="b6-legacy-forecast" style="margin-top:0.8rem"></div>' +
       '</details>';
     renderShortTermWorkbenchInternal(mount.querySelector('#b6-st-upgraded'), 'forecast');
@@ -615,14 +768,13 @@
 
   function renderPeakSecurityCheck(mount) {
     mount.innerHTML =
-      '<div id="b6-sec-classic"></div>' +
-      '<div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(18,52,45,0.14)">' +
-        '<h2 class="s2-section-heading" style="margin-top:0">升级扩展：11 省区 35+ 年极值重现期（GEV/POT）与晚峰有效容量（光伏 0%—5%）联动保供校核台</h2>' +
-        '<div id="b6-sec-upgraded"></div>' +
-      '</div>';
-    if (window.LabRealTools) {
-      window.LabRealTools.balance(mount.querySelector('#b6-sec-classic'));
-    }
+      '<div id="b6-sec-upgraded"></div>' +
+      '<details class="s2-local-drawer"><summary>补充查看广东单月发用电平衡</summary><div id="b6-sec-classic"></div></details>';
+    const details=mount.querySelector('details');
+    details.addEventListener('toggle',()=>{
+      const box=mount.querySelector('#b6-sec-classic');
+      if(details.open && !box.childElementCount && window.LabRealTools)window.LabRealTools.balance(box);
+    });
     renderShortTermWorkbenchInternal(mount.querySelector('#b6-sec-upgraded'), 'security');
   }
 
@@ -685,6 +837,17 @@
         }
       }
 
+      // 衔接年度先拆出模型中已计入的四类用电。之后只让传统用电按分段增速延伸。
+      if(state.bridge && yr>=state.bridge.year){
+        const anchor=state.bridge;
+        if(yr<=anchor.year+1){
+          const total=yr===anchor.year?anchor.current:anchor.future;
+          tradYi=total-aidcYi-evYi-elecSubYi-greenH2Yi;
+          if(!(tradYi>0))throw Error(reg.name+' '+yr+' 年新增负荷已超过衔接总量，请检查中长期参数');
+        }else{
+          tradYi=years.at(-1).tradStrippedYiKwh*(1+(yr<=2030?g1:g2));
+        }
+      }
       const totalDemandYi = tradYi + aidcYi + evYi + elecSubYi + greenH2Yi;
 
       // Peak-load conversion (unit: 万千瓦):
@@ -754,7 +917,8 @@
     const y35 = years.find(x => x.year === 2035);
     const cagr25_30 = (Math.pow(y30.totalDemandYiKwh / y25.totalDemandYiKwh, 1 / 5) - 1) * 100;
     const cagr30_35 = (Math.pow(y35.totalDemandYiKwh / y30.totalDemandYiKwh, 1 / 5) - 1) * 100;
-    const doubleCountError2030 = unstrippedCounterfactual2030 - y30.totalDemandYiKwh;
+    const doubleCountError2030 = unstrippedCounterfactual2030 -
+      (state.bridge ? strippedTraditional2025 * (1+g1)**5 + y30.emergingTotalYiKwh : y30.totalDemandYiKwh);
 
     return {
       strippedTraditional2025,
@@ -889,13 +1053,94 @@
       });
     }
 
-    return '<div class="s2-legend"><span><i style="background:#1b4d70"></i>全社会最大负荷（万kW，全口径还原）</span><span><i style="background:#0b7d70"></i>统调最高用电负荷（万kW，扣自备与峰值时刻分布式）</span>' +
+    return '<div class="s2-legend"><span><i style="background:#1b4d70"></i>全社会最大负荷（万kW，全口径还原）</span><span><i style="background:#0b7d70"></i>统调最高用电负荷（万kW，扣除自备、峰时分布式出力与基期校准差，模型下限为全社会负荷的55%）</span>' +
       (showPlanOverlay ? '<span><i style="background:#c27716"></i>官方规划/权威对标负荷锚点</span>' : '') + '</div>' +
       '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2025至2035年全社会最大负荷与统调最高用电负荷双口径对比">' + svg + '</svg>';
   }
 
+  // 保证手动调整、切换地区、导入方案使用同一组分区上下限和远期比例。
+  function mediumLimits(reg, scSpec) {
+    const b = reg.base2025;
+    const maxScale = Math.max(100, b.totalDemandYiKwh * 0.25);
+    return {
+      aidc2030: [Math.round(b.stock2025AidcYiKwh), Math.round(Math.max(maxScale * 0.45, scSpec.aidc2035YiKwh * 1.35))],
+      ev2030: [Math.round(b.stock2025EvTotalYiKwh), Math.round(Math.max(maxScale * 0.42, scSpec.ev2035YiKwh * 1.35))],
+      elecSub2030: [0, Math.round(Math.max(maxScale * 0.48, scSpec.elecSubAdd2035YiKwh * 1.25))],
+      greenH2_2035: [0, Math.round(Math.max(40, reg.scenarios.high_elec_ai.greenH2Add2035YiKwh * 1.4))],
+    };
+  }
+  function changeMediumInput(state, spec, key, value) {
+    const paired = {aidc2030:'aidc2035', ev2030:'ev2035', elecSub2030:'elecSub2035', greenH2_2035:'greenH2_2030'}[key];
+    state[key] = value;
+    if (!paired) return;
+    const base = presetInputs(spec);
+    const ratio = base[paired] / Math.max(1, base[key]);
+    state[paired] = value === base[key] ? base[paired] :
+      Math.round(value * (key === 'greenH2_2035' ? Math.max(0.12, ratio) : ratio));
+  }
+  function presetInputs(sp) {
+    return {
+      tradCagr26_30: sp.tradEndogenousCagr26_30Pct,
+      tradCagr31_35: sp.tradEndogenousCagr31_35Pct,
+      aidc2030: sp.aidc2030YiKwh, aidc2035: sp.aidc2035YiKwh,
+      ev2030: sp.ev2030YiKwh, ev2035: sp.ev2035YiKwh,
+      elecSub2030: sp.elecSubAdd2030YiKwh, elecSub2035: sp.elecSubAdd2035YiKwh,
+      greenH2Enabled: Boolean(sp.greenH2OnDefault),
+      greenH2_2030: sp.greenH2Add2030YiKwh, greenH2_2035: sp.greenH2Add2035YiKwh
+    };
+  }
+
+  // Compare the six independent published presets; never allocate the difference back to provinces.
+  // Peak loads are intentionally not added: the five grids need not peak simultaneously.
+  function southernReconciliation(regions) {
+    const ids = ['CSG','GD','GX','YN','GZ','HI'];
+    const rows = ids.map(id => regions.filter(r => r.id === id));
+    if (rows.some(list => list.length !== 1 || !list[0].base2025)) return null;
+    const regs = rows.map(list => list[0]);
+    const gap = values => values[0] - values.slice(1).reduce((sum, v) => sum + v, 0);
+    const base = {};
+    for (const field of ['totalDemandYiKwh','primaryYiKwh','secondaryTotalYiKwh','tertiaryTotalYiKwh',
+                         'residentialTotalYiKwh','stock2025AidcYiKwh','stock2025EvTotalYiKwh','stock2025GreenH2YiKwh']) {
+      const values = regs.map(r => r.base2025[field]);
+      if (!values.every(Number.isFinite)) return null;
+      base[field] = gap(values);
+    }
+    const cases = [];
+    for (const key of ['conservative','baseline','high_elec_ai']) {
+      const models = [];
+      for (const r of regs) {
+        const sp = r.scenarios?.[key];
+        if (!sp || typeof sp.greenH2OnDefault !== 'boolean') return null;
+        const inputs = presetInputs(sp);
+        if (Object.entries(inputs).some(([k,v]) => k !== 'greenH2Enabled' && !Number.isFinite(v))) return null;
+        models.push(computeMidLongTrajectory(r, sp, {...inputs, evManaged:true, dpvAtPeakPct:2,
+          extremeTempDeltaC:0, summerElastPctPerC:r.table1SummerElastPctPerC}));
+      }
+      for (const year of [2030,2035]) {
+        const values = models.map(m => m[year === 2030 ? 'y30' : 'y35'].totalDemandYiKwh);
+        if (!values.every(Number.isFinite)) return null;
+        cases.push({year, key, regional:values[0], provinces:values.slice(1).reduce((sum,v)=>sum+v,0), gap:gap(values)});
+      }
+    }
+    return {base, cases};
+  }
+
+  function southernNote(check) {
+    if (!check) return '<p class="south-scope-note">区域或分省基准不完整，暂停对账，不能视为已平衡。</p>';
+    const labels = {conservative:'保守',baseline:'基准',high_elec_ai:'高电气化与算力增长'};
+    const b = check.base;
+    const mismatch = check.cases.filter(c=>Math.abs(c.gap)>=0.005).length;
+    return '<details class="south-scope-note" data-csg-check><summary>南方区域独立测算与五省区加总：6 组预设中有 ' + mismatch + ' 组存在电量差额，查看逐项对账</summary>' +
+      '<p>单位：亿千瓦时。差额为区域值减广东、广西、云南、贵州、海南五省区之和。2025 年全社会用电量差额 ' + signed(b.totalDemandYiKwh,2) +
+      '，一、二、三产业和居民用电差额依次为 ' + [b.primaryYiKwh,b.secondaryTotalYiKwh,b.tertiaryTotalYiKwh,b.residentialTotalYiKwh].map(x=>signed(x,2)).join('、') +
+      '。算力存量差额 ' + signed(b.stock2025AidcYiKwh,2) + '，已计入行业用电，不再加总。</p>' +
+      '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>预设情景</th><th>年份</th><th>区域</th><th>五省区加总</th><th>差额</th></tr></thead><tbody>' +
+      check.cases.map(c=>'<tr><td>'+labels[c.key]+'</td><td>'+c.year+'</td><td>'+fmt(c.regional,2)+'</td><td>'+fmt(c.provinces,2)+'</td><td>'+signed(c.gap,2)+'</td></tr>').join('') +
+      '</tbody></table></div><p>以未取整电量相减，仅对照原始预设，不随本页参数调整。基期结构和分项假设尚待复核，不分摊差额，不把区域独立情景作为分省汇总结果。各地高峰时刻不同，最高负荷不得直接相加。</p></details>';
+  }
+
   async function renderMidLongForecast(mount) {
-    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载“十五五”至 2035 年 11 省区多情景预测底表、经验弹性基准与官方五年规划目标线…</p></div>';
+    mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在加载全国、南方区域和分省多情景底表…</p></div>';
     let bench;
     try {
       bench = await loadBenchmarks();
@@ -904,12 +1149,15 @@
       return;
     }
 
+    const ui=window.LabScenarioUI;
+    if(ui)await ui.ready();
     const regions = bench.regionsMidLong || [];
+    const regionCheck = southernReconciliation(regions);
     const dedupMatrix = bench.emergingLoadDedupMatrix || [];
     const fits = bench.extremeFits14Stations || {};
 
     let state = {
-      regionId: 'CN',
+      regionId: window.location?.hash?.endsWith('/CSG') ? 'CSG' : 'CN',
       scenarioKey: 'baseline', // 'conservative' | 'baseline' | 'high_elec_ai'
       caliberMode: 'both', // 'both' | 'whole' | 'dispatch'
       showPlanOverlay: true,
@@ -934,53 +1182,39 @@
     function applyScenarioPreset(reg, scKey) {
       const sc = reg.scenarios[scKey] || reg.scenarios.baseline;
       state.scenarioKey = scKey;
-      state.tradCagr26_30 = sc.tradEndogenousCagr26_30Pct;
-      state.tradCagr31_35 = sc.tradEndogenousCagr31_35Pct;
-      state.aidc2030 = sc.aidc2030YiKwh;
-      state.aidc2035 = sc.aidc2035YiKwh;
-      state.ev2030 = sc.ev2030YiKwh;
-      state.ev2035 = sc.ev2035YiKwh;
-      state.elecSub2030 = sc.elecSubAdd2030YiKwh;
-      state.elecSub2035 = sc.elecSubAdd2035YiKwh;
-      state.greenH2Enabled = Boolean(sc.greenH2OnDefault);
-      state.greenH2_2030 = sc.greenH2Add2030YiKwh;
-      state.greenH2_2035 = sc.greenH2Add2035YiKwh;
+      Object.assign(state, presetInputs(sc));
       state.summerElastPctPerC = reg.table1SummerElastPctPerC;
     }
 
-    applyScenarioPreset(regions[0], 'baseline');
+    const firstReg=regions.find(r=>r.id===state.regionId)||regions[0];
+    applyScenarioPreset(firstReg, 'baseline');
+    ui?.prepareLong(state,firstReg);
+    function rerenderScenario(){
+      const reg=regions.find(r=>r.id===state.regionId)||regions[0];
+      state.table1AppliedToast=false;
+      ui?.prepareLong(state,reg);
+      redraw();
+    }
 
     function redraw() {
       const reg = regions.find(r => r.id === state.regionId) || regions[0];
       const b = reg.base2025;
       const scSpec = reg.scenarios[state.scenarioKey] || reg.scenarios.baseline;
+      const managed=!!ui?.longChange(state,reg);
       const activeTraj = computeMidLongTrajectory(reg, scSpec, state);
 
       // Compute preset trajectories for fan band reference
       const allScenTraj = {};
       for (const sk of ['conservative', 'baseline', 'high_elec_ai']) {
         const sp = reg.scenarios[sk];
-        const tmpState = {
-          ...state,
-          tradCagr26_30: sp.tradEndogenousCagr26_30Pct,
-          tradCagr31_35: sp.tradEndogenousCagr31_35Pct,
-          aidc2030: sp.aidc2030YiKwh,
-          aidc2035: sp.aidc2035YiKwh,
-          ev2030: sp.ev2030YiKwh,
-          ev2035: sp.ev2035YiKwh,
-          elecSub2030: sp.elecSubAdd2030YiKwh,
-          elecSub2035: sp.elecSubAdd2035YiKwh,
-          greenH2Enabled: Boolean(sp.greenH2OnDefault),
-          greenH2_2030: sp.greenH2Add2030YiKwh,
-          greenH2_2035: sp.greenH2Add2035YiKwh
-        };
+        const tmpState = {...state, ...presetInputs(sp)};
         allScenTraj[sk] = computeMidLongTrajectory(reg, sp, tmpState);
       }
 
       const y30 = activeTraj.y30;
       const y35 = activeTraj.y35;
       if (window.LabToolBus && y30 && y35) {
-        window.LabToolBus.publish('midlongForecast', {regionId: reg.id, regionName: reg.name, label: reg.name + '·' + scSpec.label.slice(0, 8), demand2030: y30.totalDemandYiKwh, demand2035: y35.totalDemandYiKwh, wholePeak2030: y30.wholeSocietyPeakWanKw, dispatchPeak2030: y30.dispatchPeakWanKw, wholePeak2035: y35.wholeSocietyPeakWanKw, dispatchPeak2035: y35.dispatchPeakWanKw});
+        window.LabToolBus.publish('midlongForecast', {managed, regionId: reg.id, regionName: reg.name, label: reg.name + '·' + scSpec.label.slice(0, 8), demand2030: y30.totalDemandYiKwh, demand2035: y35.totalDemandYiKwh, wholePeak2030: y30.wholeSocietyPeakWanKw, dispatchPeak2030: y30.dispatchPeakWanKw, wholePeak2035: y35.wholeSocietyPeakWanKw, dispatchPeak2035: y35.dispatchPeakWanKw});
       }
       const stFit = fits[reg.stationId] || fits.guangzhou;
       const pot10 = stFit?.potSummerDailyTmean?.returnLevels?.T10yr?.potEstimate;
@@ -991,16 +1225,16 @@
       const primaryPeak35 = state.caliberMode === 'dispatch' ? y35.dispatchPeakWanKw : y35.wholeSocietyPeakWanKw;
       const peakCaliberLabel = state.caliberMode === 'dispatch' ? '统调最高用电负荷' : (state.caliberMode === 'whole' ? '全社会最大负荷' : '全社会 / 统调双口径');
 
-      const maxScale = Math.max(100, b.totalDemandYiKwh * 0.25);
+      const limits = mediumLimits(reg, scSpec);
 
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
-        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【中长期（2026—2035）预测方法边界与基期新动能去重铁律】</strong>（点击展开详情）</summary><div>' +
-          '本模型用于规划前端宏观电力电量与最高负荷多情景推演（非逐时机组组合模拟、不含输配电网架断面潮流校核）。算法底层<strong>强制先行剥离 2025 年基期行业中已包含的存量算力中心（' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh）与存量充换电（' + fmt(b.stock2025EvTotalYiKwh, 1) + ' 亿kWh）</strong>后再独立叠加新动能轨迹——若不剥离直接重算，仅 2030 年即会虚增电量约 <strong>+' + fmt(activeTraj.doubleCountError2030, 1) + ' 亿kWh</strong>。' +
+        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>中长期情景测算的基期与适用范围</strong>（点击展开详情）</summary><div>' +
+          '本模型用于规划前端宏观电力电量与最高负荷多情景推演（非逐时机组组合模拟、不含输配电网架断面潮流校核）。计算时<strong>先扣除 2025 年基期行业中已包含的存量算力中心（' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh）与存量充换电（' + fmt(b.stock2025EvTotalYiKwh, 1) + ' 亿kWh）</strong>后再独立叠加新动能轨迹——若不剥离直接重算，仅 2030 年即会虚增电量约 <strong>+' + fmt(activeTraj.doubleCountError2030, 1) + ' 亿kWh</strong>。' +
         '</div></details>' +
         '<div class="s2-subtabs" role="group" aria-label="选择中长期预测区域或省区">' +
-          regions.map(r => '<button type="button" data-ml-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.name) + '</button>').join('') +
+          regions.map(r => '<button type="button" data-ml-reg="' + r.id + '" aria-pressed="' + (r.id === state.regionId) + '">' + esc(r.id === 'CSG' ? '南方五省区（独立测算）' : r.name) + '</button>').join('') +
         '</div>' +
         '<div class="s2-toolbar">' +
           '<label>预设情景 <select data-ml-scen>' +
@@ -1012,12 +1246,16 @@
             '<option value="dispatch"' + (state.caliberMode === 'dispatch' ? ' selected' : '') + '>统调最高用电负荷口径（电网直调保供平衡口径）</option>' +
           '</select></label>' +
           '<label><input type="checkbox" data-ml-plan' + (state.showPlanOverlay ? ' checked' : '') + '> 叠加官方五年规划目标线</label>' +
-          '<button type="button" class="s2-btn is-ghost" data-apply-t1 title="调用【知识】栏表1已核验的本省升温1℃负荷弹性，并置入36年POT十年一遇极端高温温差">一键套用表1本省温敏弹性 (+' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃)</button>' +
-          '<a href="#tools/model-ensemble" class="s2-btn" style="text-decoration:none">送入多模型交叉对账 ↗</a><button type="button" class="s2-btn" data-export-ml>导出 2025—2035 逐年双口径 CSV</button>' +
+          '<button type="button" class="s2-btn is-ghost" data-apply-t1 title="按基准表中的温敏参数试算高温情景；资料来源及适用范围须复核">按基准温敏参数试算 (+' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃)</button>' +
+          '<a href="#tools/model-ensemble" class="s2-btn" style="text-decoration:none">前往组合台核对可用地区 ↗</a><button type="button" class="s2-btn" data-export-ml>导出 2025—2035 逐年双口径 CSV</button>' +
         '</div>' +
+        (ui?ui.longPanel(bench,reg,state):'')+
+        (reg.id === 'CSG' ? (window.LabRegionalReconciliation
+          ? window.LabRegionalReconciliation.render(regions, {computeMidLongTrajectory, presetInputs})
+          : southernNote(regionCheck)) : '') +
         (state.table1AppliedToast ? (
           '<div class="s2-privacy-bar" style="padding:0.55rem 0.9rem">' +
-            '<div>已联动套用【知识】栏《表 1》<strong>' + esc(reg.name) + '</strong>夏季升温 1℃ 最高负荷弹性 <strong>' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃</strong>（' + esc(reg.table1Provenance?.summerCoolingShare || '') + '）及 36 年极值拟合十年一遇盛夏温差 <strong>+' + fmt(state.extremeTempDeltaC, 2) + '℃</strong>。 <a href="#knowledge/tables">查看表 1 逐格出处 ↗</a></div>' +
+            '<div>本次试算采用<strong>' + esc(reg.name) + '</strong>夏季升温 1℃ 最高负荷弹性 <strong>' + fmt(reg.table1SummerElastPctPerC, 1) + '%/℃</strong>（' + esc(reg.table1Provenance?.summerCoolingShare || '') + '）及 36 年极值拟合十年一遇盛夏温差 <strong>+' + fmt(state.extremeTempDeltaC, 2) + '℃</strong>。 <a href="#knowledge/tables">查看表 1 逐格出处 ↗</a></div>' +
             '<button type="button" class="s2-btn is-ghost" data-reset-temp>恢复常温基准（0℃）</button>' +
           '</div>'
         ) : '') +
@@ -1029,16 +1267,16 @@
             '<input type="range" data-msl="tradCagr31_35" min="0.2" max="6.0" step="0.05" value="' + state.tradCagr31_35 + '">' +
             '<small>远期结构成熟与节能降耗自然收敛增速</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>① 2030 全口径智算与数据中心用电</span><output data-mo="aidc2030">' + fmt(state.aidc2030, 0) + ' 亿kWh</output></div>' +
-            '<input type="range" data-msl="aidc2030" min="' + Math.round(b.stock2025AidcYiKwh) + '" max="' + Math.round(Math.max(maxScale * 0.45, scSpec.aidc2035YiKwh * 1.35)) + '" step="' + Math.max(1, Math.round(b.stock2025AidcYiKwh * 0.05)) + '" value="' + state.aidc2030 + '">' +
+            '<input type="range" data-msl="aidc2030" min="' + limits.aidc2030[0] + '" max="' + limits.aidc2030[1] + '" step="' + Math.max(1, Math.round(b.stock2025AidcYiKwh * 0.05)) + '" value="' + state.aidc2030 + '">' +
             '<small>2025已剥离存量 ' + fmt(b.stock2025AidcYiKwh, 1) + ' 亿kWh；2035 联动达 ' + fmt(state.aidc2035, 0) + ' 亿kWh</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>② 2030 全口径电动汽车充换电</span><output data-mo="ev2030">' + fmt(state.ev2030, 0) + ' 亿kWh</output></div>' +
-            '<input type="range" data-msl="ev2030" min="' + Math.round(b.stock2025EvTotalYiKwh) + '" max="' + Math.round(Math.max(maxScale * 0.42, scSpec.ev2035YiKwh * 1.35)) + '" step="' + Math.max(1, Math.round(b.stock2025EvTotalYiKwh * 0.05)) + '" value="' + state.ev2030 + '">' +
+            '<input type="range" data-msl="ev2030" min="' + limits.ev2030[0] + '" max="' + limits.ev2030[1] + '" step="' + Math.max(1, Math.round(b.stock2025EvTotalYiKwh * 0.05)) + '" value="' + state.ev2030 + '">' +
             '<small><label style="display:inline;font-size:0.76rem"><input type="checkbox" data-ev-tou' + (state.evManaged ? ' checked' : '') + '> 分时电价引导有序充电（削减晚峰同时率）</label></small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>③ 2030 新增工业热泵/电锅炉专项替代</span><output data-mo="elecSub2030">' + fmt(state.elecSub2030, 0) + ' 亿kWh</output></div>' +
-            '<input type="range" data-msl="elecSub2030" min="0" max="' + Math.round(Math.max(maxScale * 0.48, scSpec.elecSubAdd2035YiKwh * 1.25)) + '" step="' + Math.max(2, Math.round(b.totalDemandYiKwh * 0.002)) + '" value="' + state.elecSub2030 + '">' +
+            '<input type="range" data-msl="elecSub2030" min="' + limits.elecSub2030[0] + '" max="' + limits.elecSub2030[1] + '" step="' + Math.max(2, Math.round(b.totalDemandYiKwh * 0.002)) + '" value="' + state.elecSub2030 + '">' +
             '<small>与传统部门自然单耗严格互斥的纯增量（2035达 ' + fmt(state.elecSub2035, 0) + ' 亿kWh）</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>④ 2030—2035 绿氢制取远期开关</span><output data-mo="greenH2_2035">' + (state.greenH2Enabled ? ('开启 · 35年+' + fmt(state.greenH2_2035, 0) + '亿kWh') : '默认关闭（仅保留存量示范）') + '</output></div>' +
-            '<input type="range" data-msl="greenH2_2035" min="0" max="' + Math.round(Math.max(40, reg.scenarios.high_elec_ai.greenH2Add2035YiKwh * 1.4)) + '" step="' + Math.max(1, Math.round(reg.scenarios.high_elec_ai.greenH2Add2035YiKwh * 0.05)) + '" value="' + state.greenH2_2035 + '"' + (state.greenH2Enabled ? '' : ' disabled') + '>' +
+            '<input type="range" data-msl="greenH2_2035" min="' + limits.greenH2_2035[0] + '" max="' + limits.greenH2_2035[1] + '" step="' + Math.max(1, Math.round(reg.scenarios.high_elec_ai.greenH2Add2035YiKwh * 0.05)) + '" value="' + state.greenH2_2035 + '"' + (state.greenH2Enabled ? '' : ' disabled') + '>' +
             '<small><label style="display:inline;font-size:0.76rem"><input type="checkbox" data-h2-on' + (state.greenH2Enabled ? ' checked' : '') + '> 启用 2030—2035 远期电解水制绿氢情景开关</label></small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>最高负荷时刻表后分布式光伏出力系数</span><output data-mo="dpvAtPeakPct">' + fmt(state.dpvAtPeakPct, 1) + '%</output></div>' +
             '<input type="range" data-msl="dpvAtPeakPct" min="0" max="35" step="0.5" value="' + state.dpvAtPeakPct + '">' +
@@ -1048,11 +1286,11 @@
             '<small>按表1弹性 ' + fmt(state.summerElastPctPerC, 1) + '%/℃ 修正最高负荷</small></div>' +
         '</div>' +
         '<div class="s2-kpis">' +
-          '<div class="s2-kpi"><span>2025 官方基期实绩 → 2030 预测电量</span><strong>' + fmt(y30.totalDemandYiKwh, 0) + '<small>亿kWh</small></strong><em>2025基期 ' + fmt(b.totalDemandYiKwh, 1) + ' · “十五五”年均 ' + signed(activeTraj.cagr25_30, 2) + '%</em></div>' +
-          '<div class="s2-kpi"><span>2035 远景全社会用电量预测</span><strong>' + fmt(y35.totalDemandYiKwh, 0) + '<small>亿kWh</small></strong><em>“十六五”年均 ' + signed(activeTraj.cagr30_35, 2) + '%（四类新动能占 ' + fmt(y35.emergingTotalYiKwh / y35.totalDemandYiKwh * 100, 1) + '%）</em></div>' +
+          '<div class="s2-kpi"><span>2025 年基准 → 2030 年情景电量</span><strong>' + fmt(y30.totalDemandYiKwh, 0) + '<small>亿kWh</small></strong><em>2025基期 ' + fmt(b.totalDemandYiKwh, 1) + ' · “十五五”年均 ' + signed(activeTraj.cagr25_30, 2) + '%</em></div>' +
+          '<div class="s2-kpi"><span>2035 年全社会用电量情景值</span><strong>' + fmt(y35.totalDemandYiKwh, 0) + '<small>亿kWh</small></strong><em>“十六五”年均 ' + signed(activeTraj.cagr30_35, 2) + '%（四类新动能占 ' + fmt(y35.emergingTotalYiKwh / y35.totalDemandYiKwh * 100, 1) + '%）</em></div>' +
           '<div class="s2-kpi"><span>2030 最高负荷（' + peakCaliberLabel + '）</span><strong>' + (state.caliberMode === 'both' ? (fmt(y30.wholeSocietyPeakWanKw, 0) + ' / ' + fmt(y30.dispatchPeakWanKw, 0)) : fmt(primaryPeak30, 0)) + '<small>万kW</small></strong><em>全社会与统调双口径差 ' + fmt(y30.caliberDiffWanKw, 0) + ' 万kW</em></div>' +
           '<div class="s2-kpi"><span>2035 最高负荷（' + peakCaliberLabel + '）</span><strong>' + (state.caliberMode === 'both' ? (fmt(y35.wholeSocietyPeakWanKw, 0) + ' / ' + fmt(y35.dispatchPeakWanKw, 0)) : fmt(primaryPeak35, 0)) + '<small>万kW</small></strong><em>全社会与统调双口径差 ' + fmt(y35.caliberDiffWanKw, 0) + ' 万kW</em></div>' +
-          '<div class="s2-kpi"><span>基期去重避免 2030 虚增重算量</span><strong style="color:#0b7d70">−' + fmt(activeTraj.doubleCountError2030, 1) + '<small>亿kWh</small></strong><em>已从基期三产/二产/居民剥离存量 ' + fmt(b.stock2025AidcYiKwh + b.stock2025EvTotalYiKwh + b.stock2025GreenH2YiKwh, 1) + ' 亿kWh</em></div>' +
+          '<div class="s2-kpi"><span>独立模型基期去重避免 2030 虚增重算量</span><strong style="color:#0b7d70">−' + fmt(activeTraj.doubleCountError2030, 1) + '<small>亿kWh</small></strong><em>已从基期三产/二产/居民剥离存量 ' + fmt(b.stock2025AidcYiKwh + b.stock2025EvTotalYiKwh + b.stock2025GreenH2YiKwh, 1) + ' 亿kWh</em></div>' +
         '</div>' +
         '<div class="s2-grid2">' +
           '<div class="s2-card"><h3>' + esc(reg.name) + ' 2025—2035 年全社会用电量多情景轨迹与官方规划目标线对比（亿千瓦时）</h3>' +
@@ -1114,6 +1352,8 @@
 
       mount.replaceChildren(wrap);
 
+      const livePanel=wrap.querySelector('[data-sc-long]');
+      if(livePanel)ui.bind(livePanel,rerenderScenario,bench);
       wrap.querySelectorAll('[data-ml-reg]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.regionId = btn.dataset.mlReg;
@@ -1121,12 +1361,17 @@
           state.extremeTempDeltaC = 0.0;
           const nextReg = regions.find(r => r.id === state.regionId) || regions[0];
           applyScenarioPreset(nextReg, state.scenarioKey);
+          ui?.prepareLong(state,nextReg);
           redraw();
         });
       });
 
       wrap.querySelector('[data-ml-scen]').addEventListener('change', e => {
+        if(ui&&['CN','CSG','GD','GX','YN','GZ','HI'].includes(reg.id)&&!ui.setPath(e.target.value)){
+          e.target.value=state.scenarioKey;return;
+        }
         applyScenarioPreset(reg, e.target.value);
+        ui?.prepareLong(state,reg);
         redraw();
       });
       wrap.querySelector('[data-ml-caliber]').addEventListener('change', e => {
@@ -1165,26 +1410,7 @@
         inp.addEventListener('change', e => {
           const k = e.target.dataset.msl;
           const val = Number(e.target.value);
-          // Scale 2035 proportionally when 2030 slider moves so trajectory stays monotonic
-          if (k === 'aidc2030') {
-            const ratio = scSpec.aidc2035YiKwh / Math.max(1, scSpec.aidc2030YiKwh);
-            state.aidc2030 = val;
-            state.aidc2035 = Math.round(val * ratio);
-          } else if (k === 'ev2030') {
-            const ratio = scSpec.ev2035YiKwh / Math.max(1, scSpec.ev2030YiKwh);
-            state.ev2030 = val;
-            state.ev2035 = Math.round(val * ratio);
-          } else if (k === 'elecSub2030') {
-            const ratio = scSpec.elecSubAdd2035YiKwh / Math.max(1, scSpec.elecSubAdd2030YiKwh);
-            state.elecSub2030 = val;
-            state.elecSub2035 = Math.round(val * ratio);
-          } else if (k === 'greenH2_2035') {
-            const ratio30 = Math.max(0.12, scSpec.greenH2Add2030YiKwh / Math.max(1, scSpec.greenH2Add2035YiKwh));
-            state.greenH2_2035 = val;
-            state.greenH2_2030 = Math.round(val * ratio30);
-          } else {
-            state[k] = val;
-          }
+          changeMediumInput(state, scSpec, k, val);
           redraw();
         });
         inp.addEventListener('input', e => {
@@ -1207,11 +1433,16 @@
           'whole_society_peak_wan_kw', 'dispatch_peak_wan_kw', 'caliber_gap_wan_kw'
         ];
         const rows = activeTraj.years.map(x => [
-          reg.name, scSpec.label, x.year,
+          reg.id === 'CSG' ? '南方五省区区域独立情景（非分省汇总）' : reg.name, scSpec.label, x.year,
           x.tradStrippedYiKwh.toFixed(2), x.aidcYiKwh.toFixed(2), x.evYiKwh.toFixed(2),
           x.elecSubAddYiKwh.toFixed(2), x.greenH2YiKwh.toFixed(2), x.totalDemandYiKwh.toFixed(2),
           Math.round(x.wholeSocietyPeakWanKw), Math.round(x.dispatchPeakWanKw), Math.round(x.caliberDiffWanKw)
         ]);
+        if(ui){
+          headers.push('研究方案','资料版本','调整假设','年度基数');
+          const inScope=['CN','CSG','GD','GX','YN','GZ','HI'].includes(reg.id);
+          rows.forEach(row=>row.push(...ui.exportMeta(inScope,reg.id).slice(0,3),state.bridge?state.bridge.asOf+' 滚动衔接':'独立外推'));
+        }
         downloadCSV('midlong-forecast-2025-2035-' + reg.id + '.csv', headers, rows);
       });
     }
@@ -1220,6 +1451,10 @@
   }
 
   window.LabBatch6Forecast = {
+    loadBenchmarks, computeMidLongTrajectory, presetInputs, mediumLimits, changeMediumInput,
+    capMonthlyEnergy,
+    computeShortTerm12mAndPeakBalance,
+    renderMonthlyStudy:renderShortTermWorkbenchInternal,
     renderShortTermForecast,
     renderPeakSecurityCheck,
     renderMidLongForecast

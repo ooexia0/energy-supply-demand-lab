@@ -110,6 +110,10 @@ def check_institutional_opening(ctx: str, first_para: str) -> None:
 
 
 def main() -> None:
+    if __package__:
+        from .research_review import reject_self_approval
+    else:
+        from research_review import reject_self_approval
     for p in (TRENDS_PATH, SHORT_TERM_PATH, MONTHLY_PATH, WEEKLY_PATH, SPECIAL_PATH, AIDC_PATH, DUAL_SCALE_PATH, WORLD_ENERGY_PATH):
         if not p.is_file():
             fail(f"missing required dataset {p.relative_to(ROOT)}")
@@ -123,6 +127,7 @@ def main() -> None:
     if len(tr_cards) != 49:
         fail(f"expected 49 trend monographs in domain-trends.json, got {len(tr_cards)}")
     for card in tr_cards:
+        reject_self_approval(card)
         cid = card.get("cardId", "?")
         secs = card.get("sections") or {}
         if len(secs) != 6:
@@ -137,6 +142,7 @@ def main() -> None:
     if len(st_reports) != 11:
         fail(f"expected 11 short-term reports, got {len(st_reports)}")
     for r in st_reports:
+        reject_self_approval(r)
         rid = r.get("id", "?")
         secs = r.get("sections", [])
         if len(secs) != 4:
@@ -155,6 +161,7 @@ def main() -> None:
     if len(mo_briefs) < 2:
         fail(f"expected >=2 monthly briefs, got {len(mo_briefs)}")
     for b in mo_briefs:
+        reject_self_approval(b)
         bid = b.get("briefId", "?")
         for i, kt in enumerate(b.get("keyTakeaways", [])):
             matched_lexicon |= audit_prose_block(f"monthly.{bid}.takeaway[{i}]", kt, check_circled_nums=True)
@@ -200,6 +207,7 @@ def main() -> None:
 
     sp_by_id = {x["briefId"]: x for x in sp_briefs}
     for bid, sp in sp_by_id.items():
+        reject_self_approval(sp)
         if sp.get("targetHorizons") != [2028, 2030, 2035, 2040]:
             fail(f"{bid} targetHorizons mismatch: {sp.get('targetHorizons')}")
         for i, kt in enumerate(sp.get("keyTakeaways", [])):
@@ -252,6 +260,30 @@ def main() -> None:
     for tok in ("58", "54", "4.2", "3.65", "64%", "3.25", "884号", "942号"):
         if tok not in fyp_blob:
             fail(f"SPECIAL-15FYP-2026-2030 missing required national/provincial 15th-FYP anchor '{tok}'")
+
+    # Supplemental research editions are bound to existing IDs and never add to the report count.
+    import decision_readings as readings
+    editions = readings.compose()
+    snapshot = json.JSONDecoder().raw_decode((ROOT/'data/snapshot.js').read_text('utf8').removeprefix('window.LabIntelData='))[0]
+    if snapshot.get('decisionReadings') != editions or snapshot.get('decisionDigest') != readings.digest(editions):
+        fail('重点稿与审校底稿不一致，请重编快照并复核')
+    readings.verify_files(snapshot.get('decisionSources'), readings.input_hashes().__getitem__)
+    extra = 0
+    for uid,note in editions.items():
+        reject_self_approval(note)
+        blocks = [note[k] for k in ('title','lead','limit','method','action','caption','takeaway')]
+        for heading, para in note['sections']:
+            check_institutional_opening(uid,para)
+            blocks.extend((heading,para))
+        for text in blocks:
+            if len(text) > 330:
+                fail(uid+'：审校段落超过330字')
+            matched_lexicon |= audit_prose_block(uid,text)
+            extra += 1
+        for _,url in note['sources']:
+            if not url.startswith(('./data/', './assets/')):
+                check_clean_url(url,uid)
+    print(f'[READINGS] pending={len(editions)} supplementalBlocks={extra} originalIssuesUnchanged=true')
 
     if len(matched_lexicon) < 40:
         fail(f"domain terminology coverage unexpectedly low ({len(matched_lexicon)} < 40)")

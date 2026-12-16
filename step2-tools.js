@@ -534,6 +534,13 @@
 
   function computeAdditiveLMDI(baseYearObj, targetYearObj) {
     const s0 = baseYearObj.sectors, sT = targetYearObj.sectors;
+    const lookup = new Map(sT.map(r=>[r.id,r]));
+    const valid = r=>r.id && [r.gdpYi,r.elecYiKwh].every(v=>Number.isFinite(v) && v>0);
+    if (!s0.length || !s0.every(valid) || !sT.every(valid) || s0.length!==sT.length ||
+        new Set(s0.map(r=>r.id)).size!==s0.length || lookup.size!==sT.length ||
+        s0.some(r=>!lookup.has(r.id)) || ![baseYearObj,targetYearObj].every(x=>Number.isFinite(x.residentialElecYiKwh) && x.residentialElecYiKwh>=0)) {
+      throw new RangeError('两期须有相同且不重复的行业，生产部门增加值与用电量均须大于零，居民电量须为非负数。');
+    }
     const G0 = s0.reduce((a, x) => a + x.gdpYi, 0);
     const GT = sT.reduce((a, x) => a + x.gdpYi, 0);
     const Eprod0 = s0.reduce((a, x) => a + x.elecYiKwh, 0);
@@ -543,8 +550,8 @@
     const Etot0 = Eprod0 + Eres0, EtotT = EprodT + EresT;
 
     let sumAct = 0, sumStr = 0, sumInt = 0;
-    const sectorDetails = s0.map((bSec, idx) => {
-      const tSec = sT[idx];
+    const sectorDetails = s0.map(bSec => {
+      const tSec = lookup.get(bSec.id);
       const w = logMean(tSec.elecYiKwh, bSec.elecYiKwh);
       const share0 = bSec.gdpYi / G0, shareT = tSec.gdpYi / GT;
       const int0 = bSec.elecYiKwh / bSec.gdpYi, intT = tSec.elecYiKwh / tSec.gdpYi; // 亿kWh/亿元 = kWh/元 -> *10000 = kWh/万元
@@ -665,11 +672,15 @@
         const activeBase = state.customLmdi ? state.customLmdi.base : reg.years[yr0];
         const activeTarget = state.customLmdi ? state.customLmdi.target : reg.years[yrT];
         const labelName = state.customLmdi ? state.customLmdi.label : (reg.name + '（' + yr0 + '→' + yrT + '）');
-        const lmdi = computeAdditiveLMDI(activeBase, activeTarget);
+        let lmdi;
+        try {lmdi=computeAdditiveLMDI(activeBase, activeTarget);}
+        catch(e){mount.innerHTML='<p class="lab-audit" role="alert">'+esc(e.message)+'</p>';return;}
 
         // Cross-province comparison of structure vs intensity effect across all 10 regions for selected year pair
         const crossRows = benchData.regions.map(r => {
-          const c = computeAdditiveLMDI(r.years[yr0], r.years[yrT]);
+          let c;
+          try {c = computeAdditiveLMDI(r.years[yr0], r.years[yrT]);}
+          catch {return null;}
           return {
             name: r.name,
             group: r.group,
@@ -681,7 +692,7 @@
             totPct: c.elecGrowthPct,
             elast: c.elasticity
           };
-        });
+        }).filter(Boolean);
 
         contentHtml =
           '<div class="s2-toolbar">' +
@@ -695,6 +706,8 @@
             '</select></label>' +
             '<span class="s2-tag">恒等无残差检验：残差 = ' + fmt(Math.abs(lmdi.residual), 6) + ' 亿kWh</span>' +
           '</div>' +
+          (state.customLmdi ? '<p class="lab-audit">以上地区与时期仅用于下方横向对照。分解结果采用本地导入的两期数据。</p>' :
+            '<p class="lab-audit">以下为方法演示。增加值与行业用电含权重估算，增速取两期总量反算。分解加总一致只说明算式闭合，不据此认定实际行业贡献。<a href="#tools/pe-gap-elasticity/'+esc(reg.regionCode)+'/2025">核对公布增速与分项原值 ↗</a></p>') +
           '<div class="s2-kpis">' +
             '<div class="s2-kpi"><span>全社会用电总增量（' + esc(labelName) + '）</span><strong>' + signed(lmdi.dTotal, 1) + '<small>亿kWh</small></strong><em>增速 ' + signed(lmdi.elecGrowthPct, 1) + '%，电力弹性系数 ' + fmt(lmdi.elasticity, 2) + '</em></div>' +
             '<div class="s2-kpi"><span>① 经济增长规模效应</span><strong>' + signed(lmdi.sumAct, 1) + '<small>亿kWh</small></strong><em>不变价GDP增长 ' + signed(lmdi.gdpGrowthPct, 1) + '%</em></div>' +
@@ -713,7 +726,7 @@
               '</tbody></table></div>' +
             '</div>' +
           '</div>' +
-          '<div class="s2-card"><h3>全国、南方五省区与苏浙鲁川十地横向对标（' + yr0 + '→' + yrT + ' 各效应拉动全社会用电增长百分点）</h3>' +
+          '<div class="s2-card"><h3>分项估算对照（有效地区 ' + crossRows.length + ' / 10，' + yr0 + '→' + yrT + ' 各效应拉动全社会用电增长百分点）</h3>' +
             '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>地区</th><th>分组</th><th>全社会用电增速</th><th>电力消费弹性</th><th>规模效应拉动（百分点）</th><th>结构效应拉动（百分点）</th><th>单耗效应拉动（百分点）</th><th>居民拉动（百分点）</th></tr></thead><tbody>' +
               crossRows.map(c =>
                 '<tr' + (c.name === reg.name ? ' style="background:#eef7f4;font-weight:600"' : '') + '><td>' + esc(c.name) + '</td><td>' + esc(c.group) + '</td><td>' + signed(c.totPct, 1) + '%</td><td>' + fmt(c.elast, 2) + '</td><td>' + signed(c.actShare, 2) + '</td><td>' + signed(c.strShare, 2) + '</td><td>' + signed(c.intShare, 2) + '</td><td>' + signed(c.resShare, 2) + '</td></tr>'
@@ -827,15 +840,22 @@
       const parseCustomLmdi = (txt, src) => {
         const bSectors = [], tSectors = [];
         let res0 = 0, resT = 0;
+        const seen=new Set();
         for (const line of txt.replace(/^\ufeff/, '').split(/\r?\n/)) {
-          const p = line.trim().split(/[,\t;]+/);
-          if (p.length < 5) continue;
-          const name = p[0].trim();
-          const g0 = Number(p[1]), gT = Number(p[2]), e0 = Number(p[3]), eT = Number(p[4]);
-          if (![g0, gT, e0, eT].every(Number.isFinite)) continue;
-          if (/居民/.test(name) && (g0 === 0 || gT === 0)) {
+          if(!line.trim())continue;
+          const p = line.trim().split(/[,\t;]/).map(x=>x.trim());
+          const name = p[0];
+          if(!seen.size && /部门|行业/.test(name) && /GDP|增加值|基期/.test(p[1]))continue;
+          if(!name || seen.has(name) || p.length<5 || p.slice(1,5).some(x=>!x || !Number.isFinite(Number(x)))) {
+            alert('请检查部门名、重复行及缺失值。每行需提供两期增加值和两期电量。');return;
+          }
+          seen.add(name);
+          const [g0,gT,e0,eT]=p.slice(1,5).map(Number);
+          if (/居民/.test(name)) {
+            if(g0!==0 || gT!==0 || e0<0 || eT<0){alert('居民增加值请填 0，居民电量不能为负。');return;}
             res0 += e0; resT += eT;
-          } else if (g0 > 0 && gT > 0 && e0 > 0 && eT > 0) {
+          } else {
+            if(Math.min(g0,gT,e0,eT)<=0){alert(name+' 存在非正数，无法取对数。请核对两期数据。');return;}
             bSectors.push({id: 's' + bSectors.length, name, gdpYi: g0, elecYiKwh: e0});
             tSectors.push({id: 's' + tSectors.length, name, gdpYi: gT, elecYiKwh: eT});
           }
@@ -876,8 +896,7 @@
 
   const gridYearCache = new Map();
 
-  // Build realistic 8760h Guangdong / Southern China receiver-grid benchmark curve (peak ~156,000 MW)
-  // anchored on Guangdong actual monthly electricity seasonal weights & cn_guangdong_grid_hvac empirical diurnal shape
+  // 仅用于条件试算。月系数和日内因子不代表广东电网实际观测。
   function buildSouthChinaBenchmark8760() {
     const monthWeights = [0.71, 0.65, 0.78, 0.83, 0.92, 0.98, 1.05, 1.06, 0.99, 0.89, 0.79, 0.76];
     const daysPerMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -897,7 +916,8 @@
           : 1.0 + 0.05 * Math.cos(dayOfYear / 5.5);
         for (let h = 0; h < 24; h++) {
           const mw = 132500 * monthWeights[m] * wkndFactor * weatherWave * shape[h];
-          out.push({month: m + 1, hour: h, mw: Math.round(mw)});
+          const ts=Date.UTC(2025,m,d+1,h)/1000;
+          out.push({day:new Date(ts*1000).toISOString().slice(0,10),ts,month:m+1,hour:h,mw:Math.round(mw)});
         }
         dayOfYear++;
       }
@@ -916,38 +936,10 @@
     const spec = manifest.series.find(s => s.id === gridId);
     if (!spec) throw new Error('未知电网 ID: ' + gridId);
     const months = spec.months.filter(m => m.id.startsWith(yearStr + '-'));
-    const perHour = Math.max(1, Math.round(3600 / spec.step));
-    const monthPayloads = await Promise.all(months.map(m => getJSON('./assets/public-data/curves/' + gridId + '/' + m.id + '.json')));
-
-    const out = [];
-    months.forEach((mMeta, idx) => {
-      const moNum = Number(mMeta.id.slice(5, 7));
-      const vals = monthPayloads[idx].values || [];
-      for (let i = 0; i < vals.length; i += perHour) {
-        let sum = 0, cnt = 0;
-        for (let j = 0; j < perHour && (i + j) < vals.length; j++) {
-          const v = vals[i + j];
-          if (v !== null && Number.isFinite(v) && v > 0) { sum += v; cnt++; }
-        }
-        const hrIndex = Math.floor(i / perHour);
-        const localHour = hrIndex % 24;
-        if (cnt > 0) out.push({month: moNum, hour: localHour, mw: sum / cnt});
-      }
-    });
+    const payloads=await Promise.all(months.map(m=>getJSON('./assets/public-data/curves/'+gridId+'/'+m.id+'.json')));
+    const out=window.LoadMetrics.hourly(spec,months,payloads);
     gridYearCache.set(key, out);
     return out;
-  }
-
-  function extractNormalizedDiurnal24(points, field) {
-    const sums = Array(24).fill(0), cnts = Array(24).fill(0);
-    points.forEach((pt, idx) => {
-      const h = idx % 24;
-      const v = Number(pt[field]);
-      if (Number.isFinite(v)) { sums[h] += v; cnts[h]++; }
-    });
-    const avgs = sums.map((s, h) => (cnts[h] ? s / cnts[h] : 0));
-    const pk = Math.max(...avgs, 1e-6);
-    return avgs.map(v => v / pk);
   }
 
   const EV_UNMANAGED_24 = [0.22, 0.14, 0.10, 0.08, 0.08, 0.11, 0.18, 0.32, 0.45, 0.48, 0.46, 0.52, 0.58, 0.54, 0.50, 0.53, 0.64, 0.82, 0.96, 1.00, 0.94, 0.78, 0.54, 0.35];
@@ -958,7 +950,7 @@
   function renderPeakDaySvg(day24) {
     const W = 640, H = 245, L = 54, R = 16, T = 18, B = 32;
     const vals = day24.flatMap(d => [d.base, d.gross, d.net]);
-    const lo = Math.max(0, Math.min(...vals) * 0.88), hi = Math.max(...vals) * 1.06;
+    const lo = Math.min(0,...vals), hi = Math.max(...vals) * 1.06;
     const X = h => L + (W - L - R) * h / 23;
     const Y = v => T + (H - T - B) * (hi - v) / Math.max(1, hi - lo);
 
@@ -972,8 +964,8 @@
       svg += '<text x="' + X(h).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="10.5" fill="#526b65">' + String(h).padStart(2, '0') + ':00</text>';
     });
     // Highlight evening 3h ramp window 16:00-19:00
-    svg += '<rect x="' + X(16).toFixed(1) + '" y="' + T + '" width="' + (X(19) - X(16)).toFixed(1) + '" height="' + (H - T - B) + '" fill="#fde8d7" opacity="0.45"/>';
-    svg += '<text x="' + ((X(16) + X(19)) / 2).toFixed(1) + '" y="' + (T + 13) + '" text-anchor="middle" font-size="10" fill="#9c4a10">晚峰3h爬坡窗</text>';
+    svg += '<rect x="' + X(18).toFixed(1) + '" y="' + T + '" width="' + (X(21) - X(18)).toFixed(1) + '" height="' + (H - T - B) + '" fill="#fde8d7" opacity="0.45"/>';
+    svg += '<text x="' + ((X(18) + X(21)) / 2).toFixed(1) + '" y="' + (T + 13) + '" text-anchor="middle" font-size="10" fill="#9c4a10">晚峰窗口</text>';
 
     const mk = fn => day24.map((d, h) => (h ? 'L' : 'M') + X(h).toFixed(1) + ' ' + Y(fn(d)).toFixed(1)).join(' ');
     svg += '<path d="' + mk(d => d.base) + '" fill="none" stroke="#8aa39b" stroke-width="1.8" stroke-dasharray="4 3"/>';
@@ -1021,6 +1013,15 @@
       '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="全年负荷持续曲线LDC尖峰前1500小时放大图">' + svg + '</svg>';
   }
 
+  function estimateFirmSupply(basePts, state) {
+    const basePeak = basePts.reduce((peak, pt) => Math.max(peak, pt.mw), 0);
+    const baseFirmCap = basePeak * 1.08;
+    const hydroLossMW = state.extremeMode === 'dry_heat_compound' ? basePeak * 0.095 : 0;
+    const solarMW = state.addSolarMW * 0.025;
+    const windMW = state.addWindMW * (state.extremeMode === 'normal' ? 0.16 : 0.08);
+    return {basePeak, baseFirmCap, totalFirmCap: baseFirmCap - hydroLossMW + solarMW + windMW};
+  }
+
   async function renderLoadBalance(mount) {
     mount.innerHTML = '<div class="s2-wrap"><p class="rt-empty">正在读取 18 个国际电网全年逐时曲线索引与算力、空调采暖实测分项库…</p></div>';
     let manifest, dcData, hvacData;
@@ -1035,11 +1036,18 @@
       return;
     }
 
-    const dcTrain24 = extractNormalizedDiurnal24(dcData.profiles.find(p => p.id === 'cn_sensetime_helios_north')?.seasons.summer.points || dcData.profiles[0].seasons.summer.points, 'totalMW');
-    const dcInfer24 = extractNormalizedDiurnal24(dcData.profiles.find(p => p.id === 'cn_alibaba_genai')?.seasons.summer.points || dcData.profiles[0].seasons.summer.points, 'totalMW');
-    const hvacCool24 = extractNormalizedDiurnal24(hvacData.profiles.find(p => p.id === 'cn_guangdong_grid_hvac')?.seasons.summer.points || hvacData.profiles[0].seasons.summer.points, 'hvacVal');
-    const hvacHeat24 = extractNormalizedDiurnal24(hvacData.profiles.find(p => p.id === 'eu_de_when2heat_ashp')?.seasons.winter.points || hvacData.profiles.at(-1).seasons.winter.points, 'hvacVal');
-
+    const M=window.LoadMetrics;
+    let dcTrain24,dcInfer24,hvacCool24,hvacHeat24;
+    try {
+      dcTrain24=M.profile(dcData,'cn_sensetime_helios_north','summer','totalMW');
+      dcInfer24=M.profile(dcData,'cn_alibaba_genai','summer','totalMW');
+      hvacCool24=M.profile(hvacData,'cn_guangdong_grid_hvac','summer','hvacVal');
+      hvacHeat24=M.profile(hvacData,'eu_germany_when2heat','winter','hvacVal');
+    } catch(err) {
+      mount.innerHTML='<p class="rt-empty" role="alert">'+esc(err.message)+'</p>';
+      return;
+    }
+    let run=0;
     let state = {
       gridId: 'csg_gd_bench',
       yearStr: '2025',
@@ -1055,28 +1063,33 @@
     };
 
     async function redraw() {
+      const serial=++run;
       let basePts;
       try {
         basePts = state.customCurve ? state.customCurve.hourlyPts : await loadGridHourly8760(manifest, state.gridId, state.yearStr);
       } catch (err) {
+        if(serial!==run)return;
         mount.innerHTML = '<p class="rt-empty">加载所选电网逐时数据失败：' + esc(err.message) + '</p>';
         return;
       }
 
+      if(serial!==run)return;
       const dcShape = state.dcMode === 'train' ? dcTrain24 : dcInfer24;
-      const evShape = state.evMode === 'managed' ? EV_MANAGED_TOU_24 : EV_UNMANAGED_24;
+      const evShape = state.evMode === 'managed' ? EV_MANAGED_TOU_24.map(v=>v*M.mean(EV_UNMANAGED_24)/M.mean(EV_MANAGED_TOU_24)) : EV_UNMANAGED_24;
+      const south=!state.customCurve&&['aemo','aemo_vic'].includes(state.gridId);
       const hvacMult = state.extremeMode === 'heat_calm' ? 1.18 : (state.extremeMode === 'dry_heat_compound' ? 1.15 : 1.0);
       const windStressMult = (state.extremeMode === 'heat_calm' || state.extremeMode === 'dry_heat_compound') ? 0.22 : 1.0;
 
       const nHours = basePts.length;
       const sim = new Array(nHours);
-      let basePeak = 0, grossPeak = 0, netPeak = 0, netPeakIdx = 0;
+      let basePeak = 0, grossPeak = 0, netPeak = -Infinity;
 
       for (let i = 0; i < nHours; i++) {
         const pt = basePts[i];
         const h = pt.hour;
-        const isSummer = pt.month >= 5 && pt.month <= 10;
-        const isWinter = pt.month === 1 || pt.month === 2 || pt.month === 12;
+        const climateMonth=south?(pt.month+5)%12+1:pt.month;
+        const isSummer = climateMonth>=5 && climateMonth<=10;
+        const isWinter = [1,2,12].includes(climateMonth);
         const seasonHvacFactor = isSummer ? (0.75 * hvacMult) : (isWinter ? 0.55 : 0.20);
         const hvacShape = isWinter ? hvacHeat24 : hvacCool24;
 
@@ -1089,31 +1102,21 @@
         const solarSeason = isSummer ? 0.86 : (isWinter ? 0.62 : 0.78);
         const solarMW = state.addSolarMW * solarSeason * SOLAR_UNIT_24[h];
         const windMW = state.addWindMW * WIND_NORMAL_24[h] * (isSummer ? windStressMult : 1.0);
-        const netMW = Math.max(0, grossMW - solarMW - windMW);
+        const netMW = grossMW - solarMW - windMW;
 
         if (baseMW > basePeak) basePeak = baseMW;
         if (grossMW > grossPeak) grossPeak = grossMW;
-        if (netMW > netPeak) { netPeak = netMW; netPeakIdx = i; }
-        sim[i] = {month: pt.month, hour: h, base: baseMW, gross: grossMW, net: netMW, solar: solarMW, wind: windMW};
+        netPeak = Math.max(netPeak,netMW);
+        sim[i] = {day:pt.day, ts:pt.ts, month: pt.month, hour: h, base: baseMW, gross: grossMW, net: netMW, solar: solarMW, wind: windMW};
       }
 
-      // Compute maximum 3-hour evening net-load ramp (h -> h+3 where end hour in 16..22)
-      let maxRamp3h = 0, maxRampEndHour = 19;
-      for (let i = 0; i + 3 < nHours; i++) {
-        const endHr = sim[i + 3].hour;
-        if (endHr >= 16 && endHr <= 22) {
-          const ramp = sim[i + 3].net - sim[i].net;
-          if (ramp > maxRamp3h) { maxRamp3h = ramp; maxRampEndHour = endHr; }
-        }
-      }
-
-      // Extract the 24-hour day containing netPeakIdx
-      const dayStart = Math.max(0, netPeakIdx - sim[netPeakIdx].hour);
-      const peakDay24 = [];
-      for (let h = 0; h < 24; h++) {
-        peakDay24.push(sim[Math.min(nHours - 1, dayStart + h)]);
-      }
-
+      // 仅对同一自然日、真实相隔三小时且中间无缺测的四个点计算爬坡。
+      const firm=estimateFirmSupply(basePts,{...state,addSolarMW:0,addWindMW:0}).totalFirmCap;
+      const {all,night,net,day24,ramp}=M.diagnostics(sim,firm);
+      const label=p=>(p.day+' '+M.pad(p.hour)+':00');
+      const peakLine=(name,p)=>p?'<tr><th>'+name+'</th><td>'+label(p)+'</td><td>'+fmt(p.gross,0)+'</td><td>'+fmt(firm,0)+'</td><td>'+fmt(p.solar,0)+'</td><td>'+fmt(p.wind,0)+'</td><td>'+fmt(p.available,0)+'</td><td>'+signed(p.margin,0)+'</td></tr>':'<tr><th>'+name+'</th><td colspan="7">没有对应时段记录</td></tr>';
+      const validAnnual=nHours===8760&&basePts[0].day.endsWith('-01-01')&&basePts.at(-1).day.endsWith('-12-31')&&basePts.at(-1).ts-basePts[0].ts===8759*3600;
+      const basis=state.customCurve?(state.customCurve.stamped?'本地时标':'按 2025 年日历排列，仅作试算'):state.gridId==='csg_gd_bench'?'广东合成示例，采用 2025 年日历':manifest.series.find(x=>x.id===state.gridId).zone;
       const grossSorted = sim.map(x => x.gross).sort((a, b) => b - a);
       const netSorted = sim.map(x => x.net).sort((a, b) => b - a);
 
@@ -1129,20 +1132,7 @@
       const tip100 = calcTip(netSorted, 100);
       const tip300 = calcTip(netSorted, 300);
 
-      // Firm supply adequacy margin stress check: assume baseline system has 108% firm reserve over basePeak;
-      // dry-hydro compound shock deducts 9.5% of total system firm capacity (representing -35% SW hydro transfer),
-      // while added renewables/storage contribute ELCC (Solar 6.5%, Wind 16% or 8% under heat-calm).
-      const baseFirmCap = basePeak * 1.08;
-      const hydroLossMW = state.extremeMode === 'dry_heat_compound' ? basePeak * 0.095 : 0;
-      const solarElccMW = state.addSolarMW * 0.025;
-      const windElccMW = state.addWindMW * (state.extremeMode === 'normal' ? 0.16 : 0.08);
-      const totalFirmCap = baseFirmCap - hydroLossMW + solarElccMW + windElccMW;
-      const eveningMarginMW = totalFirmCap - grossPeak;
-
-      // Annualized cost comparison for shaving tip50.shaveMW (RMB 亿元/年, grounded in verified-parameters.json)
-      // VPP/DR: ~220 RMB/kW/yr capex-amortized + 2.8 RMB/kWh * tip50.mwh
-      // 4h BESS: 3040 RMB/kW * 0.11 CRF = 334 RMB/kW/yr (net of energy arbitrage ~210 RMB/kW/yr)
-      // Gas Peaker: 3100 RMB/kW * 0.095 CRF + 90 FOM = 385 RMB/kW/yr + 0.72 RMB/kWh
+      // 单位费用为比较假设。仅在全年小时齐备时展示估算。
       const costDr50Yi = (tip50.shaveMW * 1000 * 65 + tip50.mwh * 1000 * 2.8) / 1e8;
       const costBess50Yi = (tip50.shaveMW * 1000 * 245) / 1e8;
       const costGas50Yi = (tip50.shaveMW * 1000 * 385 + tip50.mwh * 1000 * 0.75) / 1e8;
@@ -1150,18 +1140,21 @@
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
-        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【方法与专业边界声明】</strong>（规划前端调节资源量级对比边界，点击展开）</summary><div>本工具基于实测负荷曲线聚合分析与公开典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。' +
+        '<div class="lc-link"><a href="#load/compare">日内峰谷与充电移峰 →</a>　<a href="#load/match">核对风光出力、储能和两地互济 →</a></div>'+
+        '<details class="gov-guardrail-box" style="margin:0"><summary><strong>【方法与专业边界声明】</strong>（规划前端调节资源量级对比边界，点击展开）</summary><div>广东示例曲线由季节系数、典型日和模拟天气波动合成，不能代表当地实测8760小时负荷。使用运营商数据时，本工具基于所选合成曲线、公开负荷样本或本地输入与典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。' +
         '</div></details>' +
         privacyBannerHtml(state.customCurve ? state.customCurve.label : '', 'data-clear-curve') +
         '<div class="s2-toolbar">' +
           '<label>基准电网逐时序列（' + fmt(nHours, 0) + ' 小时） <select data-grid>' +
-            '<option value="csg_gd_bench"' + (state.gridId === 'csg_gd_bench' ? ' selected' : '') + '>中国南方受端典型省级电网（广东月度实绩+大湾区实测日曲线锚定）</option>' +
-            manifest.series.map(s => '<option value="' + s.id + '"' + (s.id === state.gridId ? ' selected' : '') + '>' + esc(s.name) + '（峰值 ' + fmt(s.peakMW, 0) + ' MW）</option>').join('') +
+            (state.customCurve?'<option value="local" selected disabled>本地导入曲线</option>':'')+
+            '<option value="csg_gd_bench"' + (!state.customCurve && state.gridId === 'csg_gd_bench' ? ' selected' : '') + '>广东典型受端电网（合成示例 · 非逐时实绩）</option>' +
+            manifest.series.map(s => '<option value="' + s.id + '"' + (!state.customCurve && s.id === state.gridId ? ' selected' : '') + '>' + esc(s.name) + '（峰值 ' + fmt(s.peakMW, 0) + ' MW）</option>').join('') +
           '</select></label>' +
-          '<label>年份 <select data-yr><option value="2025"' + (state.yearStr === '2025' ? ' selected' : '') + '>2025 全年（完整8760h）</option><option value="2026"' + (state.yearStr === '2026' ? ' selected' : '') + '>2026 已公布月份</option></select></label>' +
+          '<label>年份 <select data-yr' + (state.customCurve||state.gridId==='csg_gd_bench'?' disabled':'') + '>' +
+          (state.customCurve?'<option>本地样本</option>':state.gridId==='csg_gd_bench'?'<option>2025 年日历（合成）</option>':'<option value="2025"' + (state.yearStr === '2025' ? ' selected' : '') + '>2025 年（按有效小时）</option><option value="2026"' + (state.yearStr === '2026' ? ' selected' : '') + '>2026 已公布月份</option>')+'</select></label>' +
           '<label>历史极端复合保供场景 <select data-ext>' +
             '<option value="normal"' + (state.extremeMode === 'normal' ? ' selected' : '') + '>常态基准气象来水年</option>' +
-            '<option value="heat_calm"' + (state.extremeMode === 'heat_calm' ? ' selected' : '') + '>极端副高高温少风周（降温+18%，夏峰风电ELCC压至8%）</option>' +
+            '<option value="heat_calm"' + (state.extremeMode === 'heat_calm' ? ' selected' : '') + '>高温少风（降温负荷增加 18%，风电出力按常态的 22%）</option>' +
             '<option value="dry_heat_compound"' + (state.extremeMode === 'dry_heat_compound' ? ' selected' : '') + '>典型枯水+持续高温复合场景（外送水电折减+高温少风）</option>' +
           '</select></label>' +
         '</div>' +
@@ -1171,37 +1164,43 @@
             '<small><select data-dcmode style="font-size:0.76rem"><option value="infer"' + (state.dcMode === 'infer' ? ' selected' : '') + '>在线推理集群（阿里云实测曲线，晚峰重叠高）</option><option value="train"' + (state.dcMode === 'train' ? ' selected' : '') + '>大模型预训练集群（商汤Helios实测近矩形基荷）</option></select></small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>新增空调降温/电采暖峰值</span><output>' + fmt(state.addHvacMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addHvacMW" min="0" max="20000" step="500" value="' + state.addHvacMW + '">' +
-            '<small>调用站内广东电网夏季空调与德国热泵冬季采暖实测分项曲线</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>新增电动汽车充电峰值</span><output>' + fmt(state.addEvMW, 0) + ' MW</output></div>' +
+            '<small>采用广东夏季降温和德国冬季热泵典型形状，不代表所选地区分项实测</small></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>无序充电时的新增峰值</span><output>' + fmt(state.addEvMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addEvMW" min="0" max="15000" step="250" value="' + state.addEvMW + '">' +
-            '<small><select data-evmode style="font-size:0.76rem"><option value="unmanaged"' + (state.evMode === 'unmanaged' ? ' selected' : '') + '>无序自然充电（19—21时晚峰高度叠加）</option><option value="managed"' + (state.evMode === 'managed' ? ' selected' : '') + '>分时电价引导有序充电（70%转移至零点后深谷）</option></select></small></div>' +
+            '<small><select data-evmode style="font-size:0.76rem"><option value="unmanaged"' + (state.evMode === 'unmanaged' ? ' selected' : '') + '>无序自然充电（19—21时晚峰高度叠加）</option><option value="managed"' + (state.evMode === 'managed' ? ' selected' : '') + '>有序充电示例（向零点后转移，保持典型日总电量）</option></select></small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>新增光伏并网装机</span><output>' + fmt(state.addSolarMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addSolarMW" min="0" max="40000" step="1000" value="' + state.addSolarMW + '">' +
-            '<small>压低午间净负荷，迎峰晚高峰光伏出力系数按 2.5%（0%—5% 经验控制区间）计有效容量</small></div>' +
+            '<small>按各自峰值所在小时的光伏出力计算</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>新增风电并网装机</span><output>' + fmt(state.addWindMW, 0) + ' MW</output></div>' +
             '<input type="range" data-sl="addWindMW" min="0" max="25000" step="500" value="' + state.addWindMW + '">' +
-            '<small>常态按 ELCC=16% 计，高温静稳场景自动折减至 8%</small></div>' +
+            '<small>按同期曲线计算，夏季高温少风场景另作折减</small></div>' +
         '</div>' +
         '<div class="s2-kpis">' +
           '<div class="s2-kpi"><span>叠加后最高总负荷 / 净负荷</span><strong>' + fmt(grossPeak, 0) + ' / ' + fmt(netPeak, 0) + '<small>MW</small></strong><em>较原基准峰值（' + fmt(basePeak, 0) + ' MW）净增 ' + signed(netPeak - basePeak, 0) + ' MW</em></div>' +
-          '<div class="s2-kpi"><span>傍晚 3 小时最大净负荷爬坡</span><strong>+' + fmt(maxRamp3h, 0) + '<small>MW / 3h</small></strong><em>峰值出现在 ' + (maxRampEndHour - 3) + ':00→' + maxRampEndHour + ':00（占净峰值 ' + fmt(maxRamp3h / Math.max(1, netPeak) * 100, 1) + '%）</em></div>' +
+          '<div class="s2-kpi"><span>傍晚三小时净负荷最大变化</span><strong>'+(ramp?signed(ramp.diff,0):'—')+'<small>MW / 3h</small></strong><em>'+(ramp?ramp.day+' '+ramp.from+' 时至 '+ramp.to+' 时':'无连续时段')+'</em></div>' +
+          (nHours>=300?
           '<div class="s2-kpi"><span>LDC 尖峰前 50 小时规模与电量</span><strong>' + fmt(tip50.shaveMW, 0) + '<small>MW</small></strong><em>尖峰累计电量仅 ' + fmt(tip50.yiKwh, 3) + ' 亿kWh（' + fmt(tip50.mwh, 0) + ' MWh）</em></div>' +
           '<div class="s2-kpi"><span>LDC 尖峰前 300 小时规模与电量</span><strong>' + fmt(tip300.shaveMW, 0) + '<small>MW</small></strong><em>尖峰累计电量 ' + fmt(tip300.yiKwh, 2) + ' 亿kWh（前100h为 ' + fmt(tip100.shaveMW, 0) + ' MW）</em></div>' +
-          '<div class="s2-kpi"><span>极端晚峰可靠容量裕度校核</span><strong style="color:' + (eveningMarginMW >= 0 ? '#0b7d70' : '#a13528') + '">' + signed(eveningMarginMW, 0) + '<small>MW</small></strong><em>' + (eveningMarginMW >= 0 ? '可靠支撑容量满足晚峰平衡' : '存在晚峰顶峰缺口，需调用需求响应/储能顶峰') + '</em></div>' +
+          '':'<p class="s2-sub">不足 300 小时，不比较 50、100、300 小时的尖峰切片。</p>')+
+          '<div class="s2-kpi"><span>晚峰总负荷时刻的模拟余量</span><strong>'+(night?signed(night.margin,0):'—')+'<small>MW</small></strong><em>'+(night?label(night):'晚峰时段缺测')+'</em></div>' +
         '</div>' +
         '<div class="s2-grid2">' +
-          '<div class="s2-card"><h3>全年最高净负荷日 24 小时叠加曲线与晚峰爬坡诊断</h3><p class="s2-sub">对比原基准负荷、叠加算力/冷暖/充电后的总负荷及扣除新增风光后的净负荷；橙色阴影区标示光伏退坡与晚峰重叠导致的 3 小时陡坡。</p>' + renderPeakDaySvg(peakDay24) + '</div>' +
-          '<div class="s2-card"><h3>全年负荷持续曲线（LDC）尖峰前 1500 小时切片放大</h3><p class="s2-sub">直观识别系统“尖峰有多尖”：前 50 小时往往占据数千兆瓦装机需求但电量极小，是区分需求响应与重资产电源配置的核心规划判据。</p>' + renderLdcSvg(grossSorted, netSorted) + '</div>' +
-        '</div>' +
+          '<div class="s2-card"><h3>样本期最高净负荷日 · '+net.day+'</h3><p class="s2-sub">净负荷仅扣除新增风光出力。橙色标示晚峰窗口。负值表示新增风光出力超过该时刻的模拟总负荷。</p>'+(day24?renderPeakDaySvg(day24):'该日缺测或有夏令时跳变，不拼接相邻日。')+'</div>'+
+          '<div class="s2-card"><h3>负荷持续曲线 · 前 '+Math.min(1500,nHours)+' 小时</h3><p class="s2-sub">仅统计有效样本。部分年份或短样本不能推算全年费用。</p>'+renderLdcSvg(grossSorted,netSorted)+'</div>'+
+        '</div>'+
+        '<div class="s2-card"><h3>全天峰与晚峰的同期出力对照（MW）</h3><p class="s2-sub">'+esc(basis)+' · '+basePts[0].day+' 至 '+basePts.at(-1).day+'，共 '+nHours+' 个有效小时。晚峰取 18 至 21 时起始的四个小时，按同小时总负荷与出力相减，正数为余量。</p>'+
+        '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>时间窗</th><th>所选峰时</th><th>总负荷</th><th>基础可用出力</th><th>新增光伏</th><th>新增风电</th><th>出力合计</th><th>模拟余量</th></tr></thead><tbody>'+peakLine('全天',all)+peakLine('晚峰',night)+'</tbody></table></div>'+
+        '<p class="s2-sub">基础出力按基准峰值的 108% 假设，偏枯复合情景另扣基准峰值的 9.5%。新增风光按各峰时的假定出力计算。未核实实际可用容量，余量仅作情景比较。'+(south?'澳大利亚按南半球季节平移半年，沿用相同负荷形状假设。':'')+'</p></div>'+
+        (validAnnual ?
         '<div class="s2-card"><h3>基于 LDC 尖峰切片的源荷储顶峰资源经济性比选（针对前 50 小时 ' + fmt(tip50.shaveMW, 0) + ' MW 尖峰削峰需求）</h3>' +
           '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>调节资源方案</th><th>参数依据（站内已核验基准库）</th><th>单次持续能力</th><th>满足前50h尖峰年化综合成本</th><th>规划适用区间判断</th></tr></thead><tbody>' +
             '<tr class="is-total"><td>① 邀约型需求响应 / 虚拟电厂（VPP）</td><td>轻资产聚合年固费 ~65元/kW + 响应补偿 2.8元/kWh</td><td>2—4 小时/次</td><td>约 ' + fmt(costDr50Yi, 2) + ' 亿元/年</td><td><span class="s2-tag">前 50 小时极端尖峰首选</span> 年调用 <50h 时成本仅为重资产电源的 1/4—1/3</td></tr>' +
             '<tr><td>② 4小时磷酸铁锂独立新型储能</td><td>EPC 760元/kWh（3040元/kW），扣除日常峰谷套利后净容量成本</td><td>4 小时满功率</td><td>约 ' + fmt(costBess50Yi, 2) + ' 亿元/年</td><td>适用于 50—300 小时尖峰削峰 + 日常午间光伏消纳与晚峰3h爬坡支撑</td></tr>' +
             '<tr><td>③ 新建9F级燃气调峰机组（仅作尖峰备用）</td><td>单位投资 3100元/kW，折合年固定成本 ~385元/kW + 气电燃料费</td><td>不受日内小时限制</td><td>约 ' + fmt(costGas50Yi, 2) + ' 亿元/年</td><td>仅在连续多日枯水少风寒潮/热浪（持续 >6h、年调用 >400h）时具不可替代保底价值</td></tr>' +
           '</tbody></table></div>' +
-        '</div>' +
+        '</div>' : '<p class="s2-sub">未覆盖完整自然年 8760 小时，隐藏年化费用对比。</p>')+
         '<details class="s2-local-drawer"><summary>本地非公开逐时负荷曲线（24点典型日或 8760点全年 CSV）浏览器内存叠加校核</summary>' +
-          '<p class="s2-sub" style="margin-top:0.45rem">支持单列数值或 <code>时间,负荷MW</code> 两列 CSV（若导入 24 行典型日序列将自动延展进行日内叠加与爬坡诊断；若导入 ≥720 行序列则完整生成 LDC 持续曲线）。</p>' +
+          '<p class="s2-sub" style="margin-top:0.45rem">支持 24 或 8760 个单列 MW 值，或连续整日两列 CSV，如 <code>2025-07-01 00:00,32100</code>。单列按 2025 年 1 月 1 日零点起算，24 点只作当日试算，不扩展为全年。</p>' +
           '<input type="file" accept=".csv,.txt,.tsv" data-curve-file>' +
         '</details>';
 
@@ -1231,31 +1230,11 @@
         if (!f) return;
         const reader = new FileReader();
         reader.onload = () => {
-          const nums = [];
-          for (const line of String(reader.result || '').replace(/^\ufeff/, '').split(/\r?\n/)) {
-            const parts = line.trim().split(/[,\t;]+/);
-            const cand = Number(parts.at(-1));
-            if (Number.isFinite(cand) && cand > 0) nums.push(cand);
-          }
-          if (nums.length < 24) {
-            alert('至少需要 24 个有效小时负荷数值（单位：MW）。');
-            return;
-          }
-          const pts = [];
-          if (nums.length === 24) {
-            for (let d = 0; d < 365; d++) {
-              const mo = Math.min(12, Math.floor(d / 30.4) + 1);
-              for (let h = 0; h < 24; h++) pts.push({month: mo, hour: h, mw: nums[h]});
-            }
-          } else {
-            nums.forEach((v, idx) => {
-              const day = Math.floor(idx / 24);
-              const mo = Math.min(12, Math.floor((day % 365) / 30.4) + 1);
-              pts.push({month: mo, hour: idx % 24, mw: v});
-            });
-          }
-          state.customCurve = {label: f.name + '（' + nums.length + ' 点，仅内存驻留）', hourlyPts: pts};
-          redraw();
+          try {
+            const parsed=M.parseLocal(String(reader.result||''));
+            state.customCurve={label:f.name+'（'+parsed.values.length+' 点，本地试算）',hourlyPts:parsed.values,stamped:parsed.stamped};
+            redraw();
+          } catch(err) {e.target.value='';alert(err.message);}
         };
         reader.readAsText(f, 'utf-8');
       });
@@ -1450,6 +1429,7 @@
 
   window.LabStep2Tools = {
     weatherNorm: renderWeatherNorm,
+    computeAdditiveLMDI,
     lmdiEcon: renderLmdiEcon,
     loadBalance: renderLoadBalance,
     params: renderParamsTool

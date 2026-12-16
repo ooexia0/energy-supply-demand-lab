@@ -22,14 +22,17 @@ Implements Section 4.2 of `docs/phase2-blueprint.md`:
 
 Shadow Mode Rollout & Circuit Breaker:
 - Default `--mode shadow` (2-week observation window: 2026-12-10 to 2026-12-24):
-  Never blocks live updates; writes detailed audit report to:
-  `data/review/reconciliation/prose-number-audit-latest.{json,md}`.
-- `--mode enforce` (activated once shadow false-positive rate < 5.0%):
-  Quarantines cards with unverified numbers to `data/review/trends/`, with a 50% batch-rejection
-  circuit breaker (`CIRCUIT_BREAKER_BATCH_REJECT_PCT = 50.0`) that emits a high-priority warning
-  instead of halting publication if >50% of a batch is flagged due to upstream schema changes.
+  General pool misses are advisory; configured claim mismatches fail in both modes.
+  Writes `prose-number-audit-latest.{json,md}` to `--output-dir` or data/review/reconciliation.
+- `--mode enforce` also returns failure for general misses. A batch flag rate above 50%
+  triggers a warning; this script never moves cards or changes approval state.
+- Pool hit rates do not measure semantic accuracy or authorize a change of mode.
 """
 from __future__ import annotations
+
+from demand_comparison import comparison
+from annual_claims import check_annual_claims
+from trend_evidence import check_evidence
 
 import argparse
 import datetime as dt
@@ -642,6 +645,7 @@ def reconcile_card(
     canonical_pools: dict[str, set[float]],
     valid_intervals: list[tuple[float, float]],
     global_raw: set[float],
+    *, use_context: bool = True,
 ) -> dict[str, Any]:
     sections = card.get("sections") or {}
     card_exempt: list[dict[str, str]] = []
@@ -650,6 +654,11 @@ def reconcile_card(
 
     # Also add card-local computedAnchors & their complements
     local_raw = set(global_raw)
+    problems, claims = check_evidence(card)
+    if not problems and card.get('regionalComparison'):
+        ref = comparison()
+        local_raw.update(ref['ratesPct'].values())
+        local_raw.update(row['yiKWh'] for row in ref['observations'])
     for anc in card.get("computedAnchors", []):
         if isinstance(anc.get("value"), (int, float)):
             fv = float(anc["value"])
@@ -660,6 +669,7 @@ def reconcile_card(
     for sec_key, sec_text in sections.items():
         if not isinstance(sec_text, str) or not sec_text.strip():
             continue
+        decisions = check_annual_claims(sec_text) if use_context else {}
         masked, ex = mask_exempt_tokens(sec_text)
         card_exempt.extend(ex)
 
@@ -677,7 +687,7 @@ def reconcile_card(
             if is_range:
                 endpoints.append((m.group("n2"), m.group("d2"), m.group("u2") or unit_str))
 
-            for n_int, n_dec, u_tok in endpoints:
+            for idx, (n_int, n_dec, u_tok) in enumerate(endpoints):
                 raw_str = (n_int + (n_dec or "")).replace(",", "")
                 val = float(raw_str)
                 # Secondary year check if bare 4-digit year slipped past without suffix
@@ -699,6 +709,7 @@ def reconcile_card(
                     global_raw=local_raw,
                     in_approx_context=approx_flag or is_range,
                 )
+                ok, reason = decisions.get(m.start("n1" if idx==0 else "n2"), (ok,reason))
                 snippet = sec_text[max(0, m.start() - 14): min(len(sec_text), m.end() + 16)].strip()
                 rec = {
                     "section": sec_key,
@@ -714,6 +725,10 @@ def reconcile_card(
                 if not ok:
                     unmatched_tokens.append(rec)
 
+    by_type: dict[str, int] = {}
+    for rec in checked_tokens:
+        reason = rec['matchType']
+        by_type[reason] = by_type.get(reason, 0) + 1
     return {
         "cardId": card.get("cardId"),
         "targetId": card.get("targetId"),
@@ -722,38 +737,47 @@ def reconcile_card(
         "checkedCount": len(checked_tokens),
         "matchedCount": len(checked_tokens) - len(unmatched_tokens),
         "unmatchedCount": len(unmatched_tokens),
-        "pass": len(unmatched_tokens) == 0,
+        "pass": not unmatched_tokens and not problems,
+        "bindingErrors": problems,
+        "boundClaims": claims,
+        "matchTypes": [r["matchType"] for r in checked_tokens],
+        "matchTypeBreakdown": by_type,
         "unmatchedSamples": unmatched_tokens[:10],
     }
 
 
-def write_audit_artifacts(summary: dict[str, Any]) -> tuple[Path, Path]:
-    AUDIT_DIR.mkdir(parents=True, exist_ok=True)
-    json_path = AUDIT_DIR / "prose-number-audit-latest.json"
-    md_path = AUDIT_DIR / "prose-number-audit-latest.md"
+def write_audit_artifacts(summary: dict[str, Any], output_dir: Path | None = None) -> tuple[Path, Path]:
+    destination = output_dir or AUDIT_DIR
+    destination.mkdir(parents=True, exist_ok=True)
+    json_path = destination / "prose-number-audit-latest.json"
+    md_path = destination / "prose-number-audit-latest.md"
     json_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
         "# 报告正文全量数字对账审计台账（第 0c 子批 · 影子观察期）",
         "",
         f"- **审计时间**：`{summary['generatedAt']}`",
-        f"- **当前运行模式**：`{summary['mode']}`（影子观察期：`{summary['shadowWindow']['start']}` 至 `{summary['shadowWindow']['end']}`，切换正式拦截阈值：误报/未命中率 `< {summary['hardGateThresholdPct']}%`，单批次熔断保护阈值：`> {summary['circuitBreakerBatchRejectPct']}%`）",
-        f"- **核查报告范围**：`{summary['totalCards']}` 篇 `7×7` 分领域现状与趋势深度专报",
+        f"- **当前运行模式**：`{summary['mode']}`（影子观察期：`{summary['shadowWindow']['start']}` 至 `{summary['shadowWindow']['end']}`，误报率须另行抽样评估，不根据数值命中率切换模式，单批次熔断保护阈值：`> {summary['circuitBreakerBatchRejectPct']}%`）",
+        f"- **核查报告范围**：`{summary['totalCards']}` 篇分领域现状与趋势专报",
         f"- **白名单免检词元数（年份/文号/序号/标准常数）**：`{summary['totalExemptTokens']}` 处",
         f"- **纳入实质数字对账词元数（含区间端点拆分）**：`{summary['totalCheckedTokens']}` 处",
-        f"- **命中权威底表/单位换算/0.5末位容差数**：`{summary['totalMatchedTokens']}` 处（对账命中率 **`{summary['tokenMatchRatePct']}%`**，未命中率 **`{summary['tokenUnmatchedRatePct']}%`**）",
-        f"- **零疑问完全通过篇数**：`{summary['cleanCards']}/{summary['totalCards']}` 篇（待复核篇数：`{summary['flaggedCards']}` 篇）",
+        f"- **普通数值池命中（含近似值及结构计数，不代表事实核实）**：`{summary['totalMatchedTokens']}` 处（命中率 **`{summary['tokenMatchRatePct']}%`**，未命中率 **`{summary['tokenUnmatchedRatePct']}%`**）",
+        f"- **现状段定向核对**：`{summary['boundClaimCards']}` 篇、`{summary['boundClaimCount']}` 个统计字段；另保留中国用电历史段国内区域比较。底表、对象、统计期和单位见 JSON 的 `boundEvidence`。程序核对不代替人工审定。",
+        f"- **定向核对冲突**：`{summary['bindingFailures']}` 篇；即使普通数值池全部命中，口径冲突仍须退回复核。",
+        f"- **未发现数值池遗漏或已配置口径冲突的篇数（非内容审核）**：`{summary['cleanCards']}/{summary['totalCards']}` 篇（待复核篇数：`{summary['flaggedCards']}` 篇）",
         "",
-        "## 四条边界规则执行统计",
+        "## 普通数值池匹配方式（按词元统计，与定向核对分开）",
         "",
     ]
     for mtype, cnt in sorted(summary["matchTypeBreakdown"].items(), key=lambda x: -x[1]):
         lines.append(f"- `{mtype}`：`{cnt}` 处")
 
     if summary["flaggedCardDetails"]:
-        lines.extend(["", "## 影子模式待人工复核/规则调优明细（仅记录不拦截）", ""])
+        lines.extend(["", "## 待复核明细（口径冲突拦截，普通数字未命中在观察模式下记录）", ""])
         for item in summary["flaggedCardDetails"]:
             lines.append(f"### `{item['cardId']}`（核对 {item['checkedCount']} 处，待复核 {item['unmatchedCount']} 处）")
+            for reason in item.get('bindingErrors', []):
+                lines.append(f"- 对象或口径核对失败：{reason}")
             for u in item["unmatchedSamples"]:
                 lines.append(f"- [{u['section']}] `{u['display']}` — 上下文：{u['context']}")
             lines.append("")
@@ -762,7 +786,8 @@ def write_audit_artifacts(summary: dict[str, Any]) -> tuple[Path, Path]:
     return json_path, md_path
 
 
-def run_reconciliation(mode: str = "shadow", trends_path: Path | None = None) -> tuple[int, dict[str, Any]]:
+def run_reconciliation(mode: str = "shadow", trends_path: Path | None = None, *,
+                       output_dir: Path | None = None) -> tuple[int, dict[str, Any]]:
     tpath = trends_path or (ROOT / "data" / "trends" / "domain-trends.json")
     payload = json.loads(tpath.read_text("utf-8"))
     cards = payload.get("cards", [])
@@ -783,44 +808,9 @@ def run_reconciliation(mode: str = "shadow", trends_path: Path | None = None) ->
         total_matched += res["matchedCount"]
         total_unmatched += res["unmatchedCount"]
 
-    # Re-tally matchType breakdown cleanly
-    for c in cards:
-        sections = c.get("sections") or {}
-        cp, vi, gr = scoped_pools.get(c.get('targetId'), fallback_pool)
-        local_raw = set(gr)
-        for anc in c.get("computedAnchors", []):
-            if isinstance(anc.get("value"), (int, float)):
-                fv = float(anc["value"])
-                local_raw.add(fv)
-                if anc.get("unit") == "%" and 0 <= fv <= 100:
-                    local_raw.add(round(100.0 - fv, 2))
-        for sec_text in sections.values():
-            if not isinstance(sec_text, str):
-                continue
-            masked, _ = mask_exempt_tokens(sec_text)
-            for m in RANGE_OR_NUM_RE.finditer(masked):
-                after = masked[m.end(): m.end() + 16]
-                before_ctx = sec_text[max(0, m.start() - 8): m.start() + 1]
-                approx_flag = bool(m.group("prefix") in {"约", "超", "逾", "近"}) or any(
-                    w in before_ctx for w in ("约", "超", "逾", "近", "左右", "以上", "以内", "迈向", "剑指", "接近", "突破", "站稳", "上下")
-                )
-                unit_dim, unit_factor, unit_str = detect_unit(after)
-                endpoints = [(m.group("n1"), m.group("d1"), m.group("u1") or m.group("u2") or unit_str)]
-                is_range = m.group("n2") is not None
-                if is_range:
-                    endpoints.append((m.group("n2"), m.group("d2"), m.group("u2") or unit_str))
-                for n_int, n_dec, u_tok in endpoints:
-                    raw_str = (n_int + (n_dec or "")).replace(",", "")
-                    val = float(raw_str)
-                    if not n_dec and 1990 <= val <= 2060 and not unit_dim and u_tok not in {"%", "个百分点"}:
-                        continue
-                    tol = rounding_tolerance(n_int, n_dec, "约" if approx_flag else "")
-                    eff_dim = None if u_tok in {"%", "个百分点"} else unit_dim
-                    eff_factor = 1.0 if eff_dim is None else unit_factor
-                    _, reason = verify_single_value(
-                        val, tol, eff_dim, eff_factor, cp, vi, local_raw, approx_flag or is_range
-                    )
-                    match_breakdown[reason] = match_breakdown.get(reason, 0) + 1
+        res.pop("matchTypes", None)
+        for reason, count in res["matchTypeBreakdown"].items():
+            match_breakdown[reason] = match_breakdown.get(reason, 0) + count
 
     flagged_cards = [r for r in card_results if not r["pass"]]
     clean_count = len(card_results) - len(flagged_cards)
@@ -837,7 +827,13 @@ def run_reconciliation(mode: str = "shadow", trends_path: Path | None = None) ->
         "hardGateThresholdPct": HARD_GATE_FP_THRESHOLD_PCT,
         "circuitBreakerBatchRejectPct": CIRCUIT_BREAKER_BATCH_REJECT_PCT,
         "circuitBreakerTripped": circuit_breaker_tripped,
-        "readyForHardGate": unmatched_rate < HARD_GATE_FP_THRESHOLD_PCT,
+        # An unmatched-token rate does not measure false positives or semantic accuracy.
+        "readyForHardGate": False,
+        "bindingFailures": sum(bool(r['bindingErrors']) for r in card_results),
+        "boundClaimCards": sum(bool(r['boundClaims']) for r in card_results),
+        "boundClaimCount": sum(len(r['boundClaims']) for r in card_results),
+        "boundEvidence": [{"cardId": r['cardId'], "section": "currentStatus", "claims": r['boundClaims'],
+                           "bindingErrors": r['bindingErrors']} for r in card_results if r['boundClaims']],
         "totalCards": len(card_results),
         "cleanCards": clean_count,
         "flaggedCards": len(flagged_cards),
@@ -852,21 +848,25 @@ def run_reconciliation(mode: str = "shadow", trends_path: Path | None = None) ->
         "flaggedCardDetails": flagged_cards,
     }
 
-    json_path, md_path = write_audit_artifacts(summary)
+    _, md_path = write_audit_artifacts(summary, output_dir)
+    report = md_path.relative_to(ROOT) if md_path.is_relative_to(ROOT) else md_path
     print(
         f"[PROSE-RECONCILE:{mode.upper()}] cards={clean_count}/{len(card_results)} clean | "
         f"tokens={total_matched}/{total_checked} matched ({match_rate}%, unmatched={unmatched_rate}%) | "
-        f"exempt={total_exempt} | report={md_path.relative_to(ROOT)}"
+        f"exempt={total_exempt} | scoped={summary['boundClaimCards']} cards/{summary['boundClaimCount']} fields | "
+        f"binding failures={summary['bindingFailures']} | report={report}"
     )
 
+    if summary['bindingFailures']:
+        return 1, summary
     if mode == "enforce" and flagged_cards:
         if circuit_breaker_tripped:
             print(
                 f"[PROSE-RECONCILE:CIRCUIT-BREAKER] {batch_reject_pct}% of batch flagged (> {CIRCUIT_BREAKER_BATCH_REJECT_PCT}% threshold); "
-                f"emitting high-priority alert and allowing pass-through to prevent publication outage!",
+                f"hold this batch for review; retain the previous edition.",
                 file=sys.stderr,
             )
-            return 0, summary
+            return 2, summary
         return 1, summary
 
     return 0, summary
@@ -876,9 +876,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Full-text prose numeric reconciliation engine (Batch 0c)")
     ap.add_argument("--mode", choices=("shadow", "enforce"), default="shadow")
     ap.add_argument("--trends-file", default="")
+    ap.add_argument("--output-dir", type=Path, help="Write audit files here instead of data/review/reconciliation")
     args = ap.parse_args()
     tfile = Path(args.trends_file) if args.trends_file else None
-    rc, _ = run_reconciliation(mode=args.mode, trends_path=tfile)
+    rc, _ = run_reconciliation(mode=args.mode, trends_path=tfile, output_dir=args.output_dir)
     return rc
 
 

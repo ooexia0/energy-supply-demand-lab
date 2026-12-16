@@ -5,15 +5,36 @@ summary (`assets/public-data/provincial-supply-demand-atlas.json`) for
 """
 from __future__ import annotations
 
+import calendar
 import json
+import math
 import re
 from pathlib import Path
+
+if __package__:
+    from .electricity_demand_data import internet_service_observations, provincial_comparison
+else:
+    from electricity_demand_data import internet_service_observations, provincial_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def short_prov(s: str) -> str:
     return re.sub(r"维吾尔自治区|壮族自治区|回族自治区|特别行政区|自治区|省|市", "", str(s or "")).strip()
+
+
+def precipitation_label(st: dict) -> str:
+    """Report accumulated point precipitation; never turn a partial month into an anomaly."""
+    month = (st.get("monthly") or [{}])[-1]
+    name = st.get("name") or "流域代表点"
+    ym, days, mm = month.get("ym"), month.get("days"), month.get("precipMm")
+    if (not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", str(ym or ""))
+            or not isinstance(days, int) or days <= 0 or not isinstance(mm, (int, float))
+            or not math.isfinite(mm) or mm < 0):
+        return f"{name}降水数据待核"
+    full = not month.get("partial") and days == calendar.monthrange(int(ym[:4]), int(ym[5:]))[1]
+    period = "整月" if full else f"已统计{days}天，非整月"
+    return f"{name} {ym}降水{mm:.1f}毫米（{period}）"
 
 
 def main() -> None:
@@ -66,21 +87,16 @@ def main() -> None:
             else:
                 st_by_prov[ps] = {"id": "ST-CN-01", "title": "全国短期电力供需与迎峰保供专报"}
 
-    weather_by_prov: dict[str, dict] = {}
+    weather_by_prov: dict[str, list[str]] = {}
     for st in wea.get("stations", []):
-        ps = short_prov((st.get("province") or "").split("/")[0].strip())
-        last_m = (st.get("monthly") or [{}])[-1]
         if st.get("group") == "hydro_basin":
-            anom = float(last_m.get("precipAnomPct") or 0.0)
-            weather_by_prov[ps] = {
-                "hydroAnomPct": round(anom, 1),
-                "label": f"{st['name'][:3]}来水距平 {anom:+.1f}%",
-            }
+            label = precipitation_label(st)
+        elif st.get("latestObsTemp") is not None:
+            label = f"{st['name']}实测 {st['latestObsTemp']}℃"
         else:
-            weather_by_prov[ps] = {
-                "tempObsC": st.get("latestObsTemp"),
-                "label": f"{st['name']}实测 {st.get('latestObsTemp')}℃",
-            }
+            continue
+        for province in (st.get("province") or "").split("/"):
+            weather_by_prov.setdefault(short_prov(province), []).append(label)
 
     y_periods = [str(y) for y in ed["china"]["annualYears"][-6:]]
     centers = {f["code"]: f.get("center") for f in geo["features"] if f.get("center")}
@@ -91,7 +107,8 @@ def main() -> None:
         sn = p["snapshot"]
         ps = short_prov(p["name"])
         t_info = temp_by_prov.get(ps, {"val": 2.9, "elasticity": "纳入27省温敏基准", "peakShare": ""})
-        w_info = weather_by_prov.get(ps, {})
+        weather = "；".join(weather_by_prov.get(ps, []))
+        difference, ratio, comparison = provincial_comparison(sn["demand2025"], sn["gen2025"])
 
         provinces[code] = {
             "code": code,
@@ -102,13 +119,15 @@ def main() -> None:
             "yoy2025": round(float(sn["yoy2025Pct"]), 2) if sn.get("yoy2025Pct") is not None else None,
             "cagr14": round(float(sn.get("cagr14thFypPct") or 0), 2),
             "perCapita": int(sn.get("perCapitaKWh") or 0),
-            "gen2025": round(float(sn["gen2025"]), 2),
-            "cleanPct": round(float(sn.get("cleanShareGenPct") or 0), 1),
-            "netImport": round(float(sn["netImport2025"]), 2),
-            "selfSuff": round(float(sn["selfSuffPct"]), 1),
-            "role": sn.get("balanceRole") or "省级电网",
+            "gen2025": round(float(sn["gen2025"]), 2) if sn.get("gen2025") is not None else None,
+            "cleanPct": round(float(sn["cleanShareGenPct"]), 1) if sn.get("cleanShareGenPct") is not None else None,
+            "demandMinusGen": difference,
+            "genDemandRatioPct": ratio,
+            "netImport": difference,  # Legacy numeric alias; see scopeNotes.
+            "selfSuff": ratio,
+            "role": comparison,
             "tempVal": t_info["val"],
-            "weatherText": w_info.get("label") or (str(t_info["peakShare"])[:18] or "季节温敏跟踪省区"),
+            "weatherText": weather or (str(t_info["peakShare"])[:18] or "季节温敏跟踪省区"),
             "planId": (plan_by_prov.get(ps) or {}).get("id"),
             "stId": st_by_prov[ps]["id"],
             "demHist": [round(float(x), 1) if x is not None else None for x in (p.get("annualDemand") or [])[-6:]],
@@ -141,14 +160,26 @@ def main() -> None:
             "p1": [round(centers[s_c][0], 1), round(centers[s_c][1], 1)],
             "p2": [round(centers[d_c][0], 1), round(centers[d_c][1], 1)],
             "label": lbl,
+            "kind": "configuration",
             "vol": vol,
         }
         for s_c, d_c, lbl, vol in corridor_defs
         if s_c in centers and d_c in centers
     ]
 
+    # This historical pulse is scoped to October 2026, independent of the rolling topic.
+    econ_path = ROOT / "data/econ/power-economy-monitor.json"
+    econ = json.loads(econ_path.read_text(encoding="utf-8")) if econ_path.is_file() else {}
+    month, ytd = internet_service_observations(econ, "2026-10")
     out = {
         "schemaVersion": 1,
+        "scopeNotes": {
+            "demandMinusGen": "全社会用电量减规模以上工业发电量的统计差额（亿千瓦时），非跨省交换电量。netImport 仅为兼容旧版的同值字段。",
+            "genDemandRatioPct": "规上发电量与全社会用电量之比（%），不代表供电自给程度。selfSuff 仅为兼容旧版的同值字段。",
+            "weatherText": "代表点降水并非流域来水。非整月仅列已统计天数及累计降水量，不作整月比较。",
+            "corridors": "通道方向为示意，vol 为配置值（亿千瓦时），非实绩，不代表高峰可用功率。",
+            "dataService": "互联网数据服务行业用电，非全部算力用电。",
+        },
         "years": y_periods,
         "nationalPulse": {
             "demand2025YiKwh": 103682,
@@ -157,7 +188,12 @@ def main() -> None:
             "ytd2026DemandYiKwh": 89442,
             "ytd2026YoYPct": 3.7,
             "evChargingYtdYoYPct": 55.9,
-            "dataServiceYtdYoYPct": 40.8,
+            "dataServiceMonthPeriod": month["periodLabel"],
+            "dataServiceMonthYiKwh": month.get("yiKWh"),
+            "dataServiceMonthYoYPct": month.get("yoyPct"),
+            "dataServiceYtdYiKwh": ytd.get("yiKWh"),
+            "dataServiceYtdYoYPct": ytd.get("yoyPct"),
+            "dataServiceSourceUrl": month.get("sourceUrl") or ytd.get("sourceUrl"),
             "interProvDeliveryYiKwh": 21237,
             "interProvYoYPct": 6.3,
             "marketSharePct": 64.0,

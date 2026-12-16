@@ -492,7 +492,7 @@
           '</div>' +
           '<div class="s2-grid2">' +
             '<div class="s2-card"><h3>中、美、日、欧算力用电需求连续轨迹对比（2020—2040 年，单位：' + unitName + '）</h3>' +
-              '<p class="s2-sub">实线为 2025—2040 年预测轨迹（点击上方单个国家页签可调节机架规模、液冷 PUE 与电网并网兑现率并查看机构散点同图叠加）。</p>' +
+              '<p class="s2-sub">中国2030年平台基准情景为5100亿千瓦时，高情景为6800亿千瓦时。<a href="https://www.nea.gov.cn/20261030/417c3369620343cc9584ce66621619ed/c.html" target="_blank" rel="noopener">国家能源局公开预期为8000亿千瓦时</a>。三者统计范围与建设进度假设需分别核实。实线为 2025—2040 年情景轨迹（点击上方单个国家页签可调节机架规模、液冷 PUE 与电网并网兑现率并查看机构散点同图叠加）。</p>' +
               renderAllRegionsLinesSvg(trajs, economies, unitMult, unitName) +
             '</div>' +
             '<div class="s2-card"><h3>关键水平年（2025基期 · 2028 · 2030 · 2035 · 2040）四国算力规模横比（' + unitName + '）</h3>' +
@@ -581,7 +581,7 @@
               renderSingleCountryOverlaySvg(ec, activeTraj, presetTrajs, benchmarks.filter(b => b.regionId === ec.id), unitMult, unitName, state.euBoundary) +
             '</div>' +
             '<div class="s2-card"><h3>' + esc(ec.name) + ' 四个水平年（2028 · 2030 · 2035 · 2040）物理负载构成与制冷 PUE 损耗拆解（' + unitName + '）</h3>' +
-              '<p class="s2-sub">自下而上拆分传统通用云、AI大模型训练、AI在线推理三类 IT 负载净耗电与机房冷却供配电（PUE−1）非 IT 损耗。</p>' +
+              '<p class="s2-sub">先给定情景总电量，按能效与利用小时反推机架容量和分项电量。调节参数用于检验假设，不构成独立的自下而上预测。</p>' +
               renderSingleCountryWorkloadStackSvg(activeTraj, unitMult, unitName) +
             '</div>' +
           '</div>' +

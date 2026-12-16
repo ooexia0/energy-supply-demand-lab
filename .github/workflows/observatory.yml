@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -48,8 +48,10 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         run: python3 scripts/refresh_data.py
       - name: Reconcile duplicate releases and policy scope
+        if: github.event_name != 'push'
         run: python3 scripts/sync_policy.py --tidy-only
       - name: Prepare official document readers
+        if: github.event_name != 'push'
         run: |
           python3 -m pip install --disable-pip-version-check beautifulsoup4==4.13.5
           if ! command -v pdftotext >/dev/null || ! command -v antiword >/dev/null || ! command -v libreoffice >/dev/null; then
@@ -57,6 +59,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils antiword libreoffice-writer libreoffice-calc fonts-noto-cjk
           fi
       - name: Retrieve official policy texts and attachments
+        if: github.event_name != 'push'
         run: python3 scripts/sync_policy_text.py
       - name: Discover official briefings and multi-party expert interpretations
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
@@ -68,25 +71,28 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          # Crons are already placed inside off-peak windows; never sleep/abort if GitHub delays runner assignment into weekday daytime
-          DEEPSEEK_ENFORCE_OFFPEAK: '0'
+          # Keep the scheduled off-peak guard active if a runner starts late.
+          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/daily_digest.py --catchup-days 2
       - name: Harvest frontier AI, provincial power-exchange spot briefs & global energy primary disclosures
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
         continue-on-error: true
         timeout-minutes: 15
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
-          DEEPSEEK_ENFORCE_OFFPEAK: '0'
+          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           python3 scripts/sync_frontier_ai_energy.py --days 4 --stage-digest
           python3 scripts/sync_provincial_spot_briefs.py --days 10 --stage-digest
           python3 scripts/sync_literature.py --fast-frontier
       - name: Auto-publish deterministically verified primary-source items and prune >90d drafts
+        if: github.event_name != 'push'
         run: |
           python3 scripts/auto_publish_verified.py
           python3 scripts/archive_old_drafts.py
       - name: Evolve existing hotspot topics and incubate emergent 30-day hotspot topics
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
         continue-on-error: true
         timeout-minutes: 20
         env:
@@ -94,9 +100,11 @@ jobs:
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/evolve_hotspots.py --deepseek
+      - name: Refresh the monthly brief only on data updates
+        if: github.event_name != 'push'
+        run: python3 scripts/generate_monthly_econ_brief.py
       - name: Validate and assemble browser data
         run: |
-          python3 scripts/generate_monthly_econ_brief.py
           python3 scripts/build_ontology_glossary.py
           python3 scripts/build_knowledge_graph.py
           python3 scripts/build_snapshot.py
@@ -131,6 +139,7 @@ jobs:
           python3 scripts/validate_rag_corpus.py
           python3 scripts/validate_snapshot_split.py
       - name: Save refreshed observations with conflict-free rebase & snapshot rebuild
+        if: github.event_name != 'push'
         run: |
           python3 scripts/git_safe_commit_push.py \
             --rebuild-snapshot \

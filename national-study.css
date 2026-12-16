@@ -1,0 +1,83 @@
+.nc{scroll-margin-top:130px}
+.nc .mo-head{background:linear-gradient(108deg,#103b47,#145654 73%,#14635a)}
+.nc .mo-head a{color:#e3f6f0;font-weight:600;font-size:14px}
+.nc .mo-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nc .mo-cards strong{font-variant-numeric:tabular-nums;line-height:1.4}
+.nc .mo-nav{gap:6px}
+.nc .mo-nav button{padding:9px 16px;font-size:14px;font-weight:600}
+.nc .mo-box{margin-top:14px}
+.nc .nc-key{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;margin:12px 0 3px;font-size:13px}
+.nc-key small{margin-left:auto;font-size:12px;color:var(--muted)}
+.nc-key span:before{content:"";display:inline-block;border-top:3px solid #577898;width:21px;margin-right:6px;vertical-align:middle}
+.nc-key span+span:before{border-top:3px dashed #b76a28}
+.nc-key span+span+span:before{border-top:3px solid #08796a}
+.nc .nc-plot svg{max-height:295px;min-width:0}
+.nc .nc-plot svg+svg{display:none}
+.nc .nc-plot text{font:13px 'Microsoft YaHei',sans-serif}
+.nc .nc-note,.nc .nc-selected{background:#eaf4f1;color:#18514c;font-size:14px;padding:11px 15px;border-radius:7px;margin:12px 0}
+.nc .nc-note b{color:#0b645c}.nc .nc-warm,.nc .nc-selected{background:#fff4e7;color:#73411f}
+.nc .nc-warm b{color:#7a4013}
+.nc .nc-selected{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;align-items:center}
+.nc .nc-error:not(:empty){padding:10px 4px 0;font-weight:600;color:#ad4818}
+.nc .nc-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.nc-split>div{background:#eff6f5;color:#476461;padding:11px 15px;border-radius:8px;font-size:13px}
+.nc .nc-split b{display:block;color:var(--ink);font-size:22px;font-weight:650}
+.nc .nc-inputs,.nc .nc-goal{padding:9px 0 4px;gap:12px 18px}
+.nc .nc-inputs input,.nc .nc-goal input{width:89px}
+.nc .nc-download{margin-top:11px}
+.nc form{margin:0}
+.nc .mo-note{margin:11px 0 2px}
+.nc .mo-scroll+.mo-scroll,.nc .mo-note+.mo-scroll,.nc details{margin-top:14px}
+.nc .nc-annual tbody tr:nth-child(n+10) td:nth-child(3){color:#98521f}
+.nc .nc-annual tbody tr:last-child td:nth-child(3){color:var(--ink)}
+.nc .mo-scores button{padding:4px 9px;text-align:left}
+.nc .mo-box .mo-scores tr:has(button[aria-pressed="true"])>*{background:#f0f7f5}
+.nc .mo-scores button[aria-pressed="true"]{background:#0b6a60;color:white;border-color:#0b6a60}
+.nc .mo-scroll{max-height:540px}
+@media(max-width:760px){
+.nc .mo-upper{font-size:11px;letter-spacing:0}
+.nc .mo-head .mo-cards{grid-template-columns:1fr 1fr;gap:0}
+.nc .mo-cards>div:first-child{grid-column:span 2;display:flex;flex-direction:row;flex-wrap:wrap;gap:0 9px;align-items:center;padding:0 0 10px}
+.nc .mo-cards>div:first-child strong{font-size:17px}
+.nc .mo-cards>div+div{border-top:1px solid #ffffff35;grid-column:span 1;border-left:none;padding:11px 0 0}
+.nc .mo-cards>div:last-child{border-left:1px solid #ffffff35;padding-left:11px}
+.nc .mo-head select{max-width:175px}
+.nc .mo-cards small{font-size:11px}.nc .mo-actions{gap:10px}
+.nc .mo-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.nc .mo-nav button{font-size:12px;padding:8px 1px;line-height:1.2}
+.nc .mo-nav button:last-child{grid-column:span 2}
+.nc .nc-key{gap:4px 10px;font-size:11px}.nc .nc-key span:before{width:12px;margin-right:3px}
+.nc .nc-key small{font-size:11px}
+.nc .nc-split,.nc .nc-inputs{display:grid;grid-template-columns:1fr;gap:6px}
+.nc .nc-split>div,.nc .nc-inputs label{display:flex;justify-content:space-between;align-items:center}
+.nc .nc-split b{font-size:16px}.nc .nc-note,.nc .nc-selected{font-size:13px}
+.nc .mo-scroll{max-height:420px}.nc .mo-scores button{white-space:normal;max-width:99px;line-height:1.3}
+.nc .mo-plot text{font-size:14px}
+}
+@media screen and (max-width:645px){
+.nc .nc-plot svg:first-child{display:none}
+.nc .nc-plot svg+svg{display:block;width:100%;max-height:300px}
+.nc .nc-plot svg+svg text{font-size:13px}
+}
+@media print{
+.nc .mo-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nc .mo-box{margin-top:7px;padding:9px 12px}
+.nc .mo-box header{margin-bottom:4px}
+.nc .mo-head header{margin-bottom:4px}
+.nc .mo-note{margin:4px 0}
+.nc .nc-plot svg:first-child{max-height:141px}
+.nc .nc-annual :is(td,th){line-height:1.34}
+.nc .mo-scroll .nc-annual :is(td,th){padding:3px 4px}
+.nc .mo-actions a,.nc button[data-ncsv],.nc [data-nreset],.nc .nc-error{display:none!important}
+.nc .mo-box header .mo-group{display:flex!important}
+.nc .mo-box header select,.nc .mo-box header label,.nc .nc-inputs :is(input,label),.nc .nc-goal :is(input,label){font-size:10px;appearance:none;min-height:0;border:0;padding:0}
+.nc .nc-inputs input,.nc .nc-goal input{width:40px}
+.nc .nc-note,.nc .nc-key,.nc .nc-selected{font-size:11px;margin:5px 0;padding:5px 8px}
+.nc .nc-plot svg{min-width:0;max-height:160px}
+.nc .nc-split,.nc .nc-download{margin:5px 0}
+.nc .nc-split>div{padding:6px;font-size:11px}.nc .nc-split b{font-size:14px}
+.nc .mo-scroll{max-height:none;overflow:visible}.nc .mo-box{break-inside:avoid}
+.nc .mo-box:has(details[open]){break-inside:auto}.nc .mo-scroll table :is(th,td){padding:4px;font-size:10px}
+.nc .mo-scores button{min-height:0;padding:0 3px;font-size:10px;line-height:1.6}
+.nc .mo-method{padding:6px 0}.nc .mo-method h4{font-size:12px}
+}

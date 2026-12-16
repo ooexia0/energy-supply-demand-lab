@@ -648,23 +648,52 @@
     {key: 'planningImplications', title: '六、对需求研判与供需规划的启示'}
   ];
 
+  // 保留原稿，用编校说明区分存档观点与重新核对的预测基期。
+  function auditNote(card,key) {
+    const value=String(card.sections?.[key]||'');
+    let note='';
+    if(card.cardId==='TREND-CHN-DEMAND' && ((key==='historicalTrend'&&value.includes('7.31%')) ||
+      (key==='structuralDivergence'&&value.includes('1839.7')))) {
+      note='本段南方五省区用电数据待复核。按站内分省底表加总，2025年为17,856.22亿千瓦时，未另计西电东送线损。原稿与分省口径存在差异，暂不采用原稿合计值及相关增速。';
+    }
+    if(card.cardId==='TREND-JPN-ENERGY'&&key==='outlookTrend'&&value.includes('4,500')){
+      note='本段一次能源消费预测值尚未与来源底表核对一致，暂不作为测算依据。';
+    }
+    return note?'<aside class="lab-audit" role="note"><b>数据核对提示</b> '+esc(note)+'</aside>':'';
+  }
+
   function countCardChars(sections) {
     return Object.values(sections || {}).reduce((acc, s) => acc + String(s || '').length, 0);
   }
 
   function renderTelemetryMeta(card) {
-    const meta = card.synthesisMeta || {};
-    const chars = meta.charCount || countCardChars(card.sections);
-    const isDeepSeek = String(meta.engine || '').includes('deepseek') || String(card.reviewBadge || '').includes('DeepSeek');
-    const pills = [
-      '<span class="dt-meta-pill">全文 <strong>' + chars.toLocaleString('zh-CN') + '</strong> 字 · 六维专论</span>'
-    ];
-    if (isDeepSeek) {
-      pills.push('<span class="dt-meta-pill is-ds">模型 <strong>' + esc(meta.model || 'deepseek') + '</strong> · 思考强度 <strong>' + esc(meta.reasoningEffort || 'max') + '</strong>' + (meta.roundsExecuted ? ' · <strong>' + Number(meta.roundsExecuted) + '轮</strong>专报自审' : '') + (meta.reasoningTokens ? ' · 深度推理 <strong>' + Number(meta.reasoningTokens).toLocaleString('zh-CN') + '</strong> tokens' : '') + '</span>');
-    } else {
-      pills.push('<span class="dt-meta-pill">统计锚点驱动 + 权威报告六维精编底稿（每周日凌晨 DeepSeek 谷段 <code>deepseek-flash · effort=max</code> 四轮自审统一刷新）</span>');
+    const model = card.synthesisMeta?.model;
+    const chars = countCardChars(card.sections).toLocaleString('zh-CN');
+    return '<span class="dt-meta-pill">全文 ' + chars + ' 字' +
+      (model ? ' · ' + esc(model) + ' 辅助起草' : '') + '</span>';
+  }
+
+  function comparisonNote(card) {
+    const ref = card.regionalComparison;
+    if (!ref) {
+      const docs=(card.policySources||[]).filter(x=>/^https:\/\/www\.ndrc\.gov\.cn\//.test(x.url)).map(x=>
+        '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+' ↗</a>').join('　');
+      return card.correctionNote ? '<aside class="bs-correction">' + esc(card.correctionNote) + (docs?'<div>'+docs+'</div>':'') + '</aside>' : '';
     }
-    return pills.join('');
+    const sources = ref.observations.map(row =>
+      '<a href="' + esc(row.url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(row.publisher) + ' · ' + row.year + '年 ' + row.yiKWh.toLocaleString('zh-CN') + '亿千瓦时 ↗</a>'
+    ).join('');
+    const rates = [['南方五省区',ref.ratesPct.CSG5],['全国',ref.ratesPct.CHN]];
+    const axisMax = Math.max(1,Math.ceil(Math.max(...rates.map(row => row[1]))));
+    const bars = rates.map(([place,rate]) => '<div class="comparison-row"><span>'+place+'</span>'+
+      '<span class="comparison-track"><i style="width:'+(100 * rate/axisMax)+'%"></i></span><b>'+rate.toFixed(2)+'%</b></div>').join('');
+    return '<aside class="demand-comparison" aria-label="南方五省区与全国用电增速比较">' +
+      '<h3>“十四五”全社会用电量年均增速</h3>' +
+      '<p>南方五省区与全国基本同步，年均增速相差 ' + Math.abs(ref.gapPp).toFixed(3) + ' 个百分点。</p>' + bars +
+      (card.correctionNote ? '<p>' + esc(card.correctionNote) + '</p>' : '') +
+      '<details><summary>复算依据与四份原文</summary><p>年均增速＝（2025年用电量 ÷ 2020年用电量）¹⁄⁵ − 1。增速差按未取整结果计算。</p>' +
+      '<div class="dt-chain-bar">' + sources + '</div></details></aside>';
   }
 
   /* =========================================================================
@@ -701,13 +730,15 @@
       playingTimer: null
     };
 
-    if (typeof focus === 'string' && focus.includes('-')) {
-      const [fTgt, fDom] = focus.split('-');
-      if (trendsData.targets.some(t => t.id === fTgt.toUpperCase())) state.targetId = fTgt.toUpperCase();
-      if (trendsData.domains.some(d => d.id === fDom.toLowerCase())) state.domainId = fDom.toLowerCase();
-    } else if (typeof focus === 'string') {
-      if (trendsData.domains.some(d => d.id === focus.toLowerCase())) state.domainId = focus.toLowerCase();
+    const missing = () => { mount.innerHTML='<p class="li-empty">未收录所选研究对象或领域，不以其他专报替代。<a href="#trends">返回趋势研究</a></p>'; };
+    if (typeof focus === 'string' && focus) {
+      const keys=focus.split('-');
+      if (keys.length===2) {
+        state.targetId=keys[0].toUpperCase();
+        state.domainId=keys[1].toLowerCase();
+      } else if (trendsData.domains.some(d => d.id === focus.toLowerCase())) state.domainId = focus.toLowerCase();
       else if (trendsData.targets.some(t => t.id === focus.toUpperCase())) state.targetId = focus.toUpperCase();
+      else return missing();
     }
 
     function stopTimer() {
@@ -720,8 +751,14 @@
     const CIRCLED_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
 
     function redraw() {
-      const card = trendsData.cards.find(c => c.targetId === state.targetId && c.domainId === state.domainId) || trendsData.cards[0];
-      const weEcon = weData.economies.find(x => x.id === state.targetId) || weData.economies[0];
+      if (mount.isConnected===false) return;
+      const card = trendsData.cards.find(c => c.targetId === state.targetId && c.domainId === state.domainId);
+      if (!card) return missing();
+      if (!state.compareAll && typeof history!=='undefined' && history.replaceState && (focus || state.targetId!=='CHN' || state.domainId!=='demand' || location.hash.startsWith('#trends/'))) {
+        history.replaceState(history.state,'','#trends/'+state.targetId+'-'+state.domainId);
+      }
+      const weEcon = weData.economies.find(x => x.id === state.targetId);
+      if (!weEcon && ['energy','generation'].includes(state.domainId)) return missing();
       const rawQuotes = matchRawViews(state.targetId, state.domainId);
       const totalViewsCount = window.LabIntelData?.views?.stats?.totalCount || window.LabIntelData?.views?.views?.length || 501;
 
@@ -779,9 +816,10 @@
       const wrap = document.createElement('div');
       wrap.className = 'dt-wrap';
       wrap.innerHTML =
+        (!state.compareAll && window.LabBriefing ? window.LabBriefing.sheet('trend', card) : '') +
         '<div class="dt-boundary-banner">' +
-          '<strong>【来源溯源、模型思考机制与界面边界说明】</strong> ' + esc(trendsData.synthesisPolicy.boundaryNotice) +
-          ' 当前全景矩阵：<strong>' + esc(trendsData.synthesisPolicy.batch || '7 大代表性对象 × 7 大核心领域 · 49 篇六维深度专论') + '</strong>。' +
+          '<strong>资料说明：</strong> ' + esc(trendsData.synthesisPolicy.boundaryNotice) +
+          ' <strong>' + esc(trendsData.synthesisPolicy.batch || '七个研究对象、七个领域') + '</strong>' +
         '</div>' +
         '<div class="dt-matrix-nav">' +
           '<div class="dt-nav-row"><span class="dt-nav-label">观察对象</span>' +
@@ -805,9 +843,10 @@
                 ? sectionSchema
                 : sectionSchema.filter(s => s.key === state.compareSecKey);
               return '<article class="dt-card">' +
-                '<div class="dt-badge-row"><span class="dt-ai-badge">[' + esc(c.reviewBadge) + ']</span>' +
+                '<div class="dt-badge-row"><span class="dt-ai-badge">[' + '辅助研究 · 引用前须复核' + ']</span>' +
                 '<span class="dt-meta-pill">' + (c.synthesisMeta?.charCount || countCardChars(c.sections)).toLocaleString('zh-CN') + ' 字</span></div>' +
                 '<h3 class="dt-card-title">' + esc(c.targetName) + ' · ' + esc(c.domainName) + '</h3>' +
+                comparisonNote(c) +
                 '<div class="dt-anchors" aria-label="核心统计锚点">' +
                   c.computedAnchors.slice(0, 2).map(a =>
                     '<a class="dt-anchor" href="' + esc(a.route) + '"><span>' + esc(a.label) + '</span><strong>' + (typeof a.value === 'number' ? a.value.toLocaleString('zh-CN') : esc(a.value)) + '<small>' + esc(a.unit) + '</small></strong></a>'
@@ -815,7 +854,7 @@
                 '</div>' +
                 '<div class="dt-sections">' +
                   filteredSchema.map(sc =>
-                    c.sections[sc.key] ? '<div class="dt-sec' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4><p>' + esc(c.sections[sc.key]) + '</p></div>' : ''
+                    c.sections[sc.key] ? '<div class="dt-sec' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4>' + auditNote(c,sc.key) + '<p>' + esc(c.sections[sc.key]) + '</p></div>' : ''
                   ).join('') +
                 '</div>' +
               '</article>';
@@ -826,11 +865,12 @@
             '<div class="dt-top-deck">' +
               '<article class="dt-card dt-exec-card">' +
                 '<div class="dt-badge-row">' +
-                  '<span class="dt-ai-badge">[' + esc(card.reviewBadge) + ']</span>' +
+                  '<span class="dt-ai-badge">[' + '辅助研究 · 引用前须复核' + ']</span>' +
                   renderTelemetryMeta(card) +
                 '</div>' +
                 '<h2 class="dt-card-title">' + esc(card.targetName) + ' · ' + esc(card.domainName) + '</h2>' +
-                '<p class="dt-exec-note">以下 4 项统计锚点均由 Python 脚本从站内实测数据库预先算定并硬性锁定，点击任意指标可直接跳转底层数据表交叉核验：</p>' +
+                comparisonNote(card) +
+                '<p class="dt-exec-note">下列指标供对照。国际可比数据、国内统计与情景假设请分别使用，点击指标可查相关资料。</p>' +
                 '<div class="dt-anchors dt-anchors-2x2" aria-label="预计算统计锚点核验底表">' +
                   card.computedAnchors.map(a =>
                     '<a class="dt-anchor" href="' + esc(a.route) + '" title="点击核查站内原始序列（绑定实体 ' + esc(a.refEntityId) + '）">' +
@@ -869,7 +909,7 @@
               '<div class="dt-monograph-grid">' +
                 sectionSchema.map(sc =>
                   card.sections[sc.key]
-                    ? '<article class="dt-sec dt-sec-card' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4><p>' + esc(card.sections[sc.key]) + '</p></article>'
+                    ? '<article class="dt-sec dt-sec-card' + secClass(sc.key) + '"><h4>' + esc(sc.title) + '</h4>' + auditNote(card,sc.key) + '<p>' + esc(card.sections[sc.key]) + '</p></article>'
                     : ''
                 ).join('') +
               '</div>' +

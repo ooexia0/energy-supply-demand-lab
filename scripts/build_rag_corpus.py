@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Compile 100% of the Energy & Power Supply-Demand Research Platform datasets and
-empirical JS modules into a unified, route-anchored RAG index (`assets/public-data/rag-corpus.json`).
+"""Build a route-linked search index from selected platform sources and research tools.
 
-Invoked automatically by `scripts/build_snapshot.py` during every daily/weekly CI run so
-the AI Research Guide (`ai-guide.js`) stays 100% synchronized with every corner of the platform.
+The index provides excerpts, not complete original documents or evidence of review.
 """
 from __future__ import annotations
 
@@ -14,6 +12,15 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+if __package__:
+    from .south_monthly import compile_study, excerpts
+    from .crude_imports import validate_topic, explanation
+    from .electricity_demand_data import internet_service_observations
+else:
+    from south_monthly import compile_study, excerpts
+    from crude_imports import validate_topic, explanation
+    from electricity_demand_data import internet_service_observations
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -29,7 +36,10 @@ def _load_json(rel: str) -> Any:
 
 
 def _clean(text: Any, max_len: int = 0) -> str:
-    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    # Source payloads include both JSON null and Python None. A missing value
+    # is not a zero (or an observation of the string "None").
+    s = re.sub(r"\s+", " ", str(text if text is not None else "")).strip()
+    s = re.sub(r"(?<![A-Za-z0-9_])(?:None|null)(?![A-Za-z0-9_])", "未提供", s)
     if max_len and len(s) > max_len:
         return s[: max_len - 1].rstrip() + "…"
     return s
@@ -87,6 +97,7 @@ process.stdout.write(JSON.stringify({
 def build_rag_corpus() -> dict[str, Any]:
     chunks: list[dict[str, str]] = []
     seen_ids: set[str] = set()
+    usage = _load_json('data/knowledge/tool-usage.json') or {}
 
     def add(cid: str, mod: str, cat: str, title: str, route: str, kw: str, body: str) -> None:
         uid = cid
@@ -95,6 +106,10 @@ def build_rag_corpus() -> dict[str, Any]:
             uid = f"{cid}_{n}"
             n += 1
         seen_ids.add(uid)
+        if route.startswith('#tools/') and route[7:] in usage:
+            rule = usage[route[7:]]
+            label = '暂缓正式引用' if rule['level'] == '暂缓' else rule['level']
+            body = f"【{label}】{rule['note']} {body}"
         chunks.append({
             "i": uid,
             "m": mod,
@@ -112,21 +127,15 @@ def build_rag_corpus() -> dict[str, Any]:
         "nav:architecture",
         "M00_platform_architecture",
         "平台架构总览",
-        "能源电力供需研究平台八大栏目、68篇专报、26项定量模型与全站导航索引",
+        "能源电力供需研究平台栏目与工具索引",
         "#overview",
-        "平台架构 栏目 导航 全部内容 功能 模块 目录 68篇报告 26项模型 八大栏目",
-        "本平台包含八大核心栏目：1)【总览】(#overview, #atlas) 全国与31省四维供需地图、跨区通道；"
-        "2)【热点研判】(#hotspot, #hotspot/daily, #hotspot/calendar) 自动滚动演进热点专题、2026每日精选动态、35项数据发布日历；"
-        "3)【数据】(#data, #econ, #demand, #world, #world/elec, #energy, #supply/weather, #load, #load/dc, #load/hvac, #data/sources-nav) "
-        "电力看经济高频监测、35国能源与电气化及用电、31省发用电与燃料、14站35年气象水文、18个国际电网及算力/空调8760h负荷曲线、84个一手数据源；"
-        "4)【政策】(#policy, #policy/cn-plans, #policy/intl-plans) 126份国家能源电力政策五维精读、19份国内十四五/十五五规划、42份国外战略规划；"
-        "5)【观点】(#views, #views/reports, #views/compare) 501条权威机构与专家观点、18份旗舰报告导读、11项多机构短期与中长期预测对比；"
-        "6)【知识】(#knowledge, #knowledge/terms, #knowledge/mechanisms, #knowledge/tables, #knowledge/cases, #graph, #literature) "
-        "30个核心名词口径、15张市场与电价机制卡、3张经验弹性速查总表、250篇电力市场实证案例、611节点知识图谱、58篇学术文献与10份国际报告；"
-        "7)【研究】(#briefs, #short-term, #trends) 共68篇全文报告：4篇白底A4专项深度专报(全国与31省十五五能源电力规划剖析/算力/V2G/绿氢)、2篇月度电经简报、2篇参阅周报、11篇短期区域迎峰保供专报、49篇7经济体×7领域中长期趋势专论；"
-        "8)【工具】(#tools) 26项标准定量分析与预测模型：电力经济增速差异分解(#tools/pe-gap-elasticity)、电力消费弹性与耦合协调分析(#tools/pe-elasticity)、区位商与偏离—份额分解(#tools/pe-shift-index)、用电合成景气指数与扩散指数(#tools/pe-prosperity)、用电异常波动与结构变点检测(#tools/pe-anomaly)、产业链时差相关与误差修正模型(#tools/pe-chain-did)、度电产出核算与数据包络分析(#tools/pe-dea)、双重差分与合成控制效应评估(#tools/pe-did)、混频数据抽样回归MIDAS(#tools/pe-midas-reconcile)、新建重大项目投产爬坡电量测算(#tools/pe-ramp)、分层预测加权最小二乘协调(#tools/pe-reconcile)、投入产出与电力经济耦合预测(#tools/econ-coupling)、终端部门能源需求预测LEAP(#tools/leap-forecast)、多模型组合预测与规划目标比对(#tools/model-ensemble)、需求侧响应与虚拟电厂削峰测算(#tools/flex-demand)、绿电消纳与用电碳排放因子核算(#tools/green-power-carbon)、数据中心与算力用电需求推演(#tools/aidc-forecast)、中长期电力电量需求情景预测(#tools/midlong-forecast)、"
-        "短期12个月滚动与气象校准回测(#tools/forecast, #tools/weather-norm)、投入产出与10省LMDI分解(#tools/lmdi-econ)、源荷调节成本量级对比(#tools/load-balance)、"
-        "36项核验技术经济参数库(#tools/params)、燃料替代与成本联动(#tools/fuel, #tools/econ, #tools/security)。严守规划前端供需平衡边界，不越界替代输配电网架潮流仿真。"
+        "平台架构 栏目 导航 全部内容 功能 模块 目录 研究栏目",
+        "总览（#overview）可直达常用分析，功能与页面索引见 #directory。用电预测包括五省区（#load/monthly）、全国（#load/national）和起报日检验（#tools/forecast/gd）。负荷与保供可查逐时匹配（#load/match）、广东晚峰供气（#tools/fuel/peak）。电力看经济包括区域对比（#econ/south）。热点研判（#hotspot）收录专题、动态和发布日历。"
+        "数据（#data）：电力看经济、国际比较、分省发用电、气象与逐时负荷；政策（#policy）：原文与规划；"
+        "观点（#views）：机构观点和预测对照；知识（#knowledge）：制度、参数、案例及图谱；"
+        "研究（#briefs、#short-term、#trends）：周报、月报、专项及区域专报；"
+        "工具（#tools）：按核算、情景、方法示范和暂缓正式引用区分用途。"
+        + "；".join(f"{row['name']}（#tools/{code}）" for code, row in usage.items()),
     )
 
     # ------------------------------------------------------------------
@@ -146,11 +155,14 @@ def build_rag_corpus() -> dict[str, Any]:
         )
     for tp in hs.get("topics", []):
         tid = tp["id"]
-        stats_txt = "；".join(f"{s.get('label')}: {s.get('value')}({s.get('sub','')})" for s in tp.get("stats", []))
+        stats_txt = "；".join(
+            f"{s['label']}：{s['value']}{s.get('unit', '')} {s.get('note') or s.get('sub') or ''}"
+            for s in tp.get('stats', []) if s.get('label') and s.get('value') is not None
+        )
         judg_txt = " ".join(f"[{j.get('head')}] {j.get('body')}" for j in tp.get("judgments", []))
-        tl_txt = "；".join(f"{e.get('date')} {e.get('title')}: {_clean(e.get('detail'), 95)}" for e in (tp.get("timeline") or [])[-6:])
+        tl_txt = "；".join(f"{e.get('date','')} {_clean(e.get('text') or e.get('detail') or e.get('title'), 95)}" for e in (tp.get("timeline") or [])[-6:])
         sec_txt = " ".join(
-            f"【{s.get('heading')}】" + " ".join(_clean(p, 140) for p in (s.get("paras") or [])[:2])
+            f"【{s.get('head') or s.get('heading') or '分析'}】" + " ".join(_clean(p, 140) for p in (s.get("paras") or [])[:2])
             for s in (tp.get("sections") or [])
         )
         add(
@@ -160,8 +172,16 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{tp.get('title')}（更新至 {tp.get('updated')}）",
             f"#hotspot/{tid}",
             f"{tp.get('short','')} {' '.join(tp.get('tags', []))} 热点专题 追踪 {tid}",
-            f"导语：{tp.get('dek','')} 关键指标：{stats_txt}。核心判断：{judg_txt} 最新时间线：{tl_txt}",
+            (f"关键指标：{stats_txt}。" if stats_txt else "") + f"导语：{tp.get('dek','')} 核心判断：{judg_txt} 最新时间线：{tl_txt}",
         )
+        if tid == 'hormuz-2026':
+            check = validate_topic(tp)
+            add('hotspot:oil:2026-10','M01_hotspots','原油进口量核对','2026年1—10月中国原油进口量及累计同比',
+                '#hotspot/hormuz-2026','进口原油 海关总署 原油进口 54.5万吨 版本差异',
+                re.sub(r'\[[a-z0-9-]+\]', '', explanation(check))+' 原表：'+check['url'])
+            add('hotspot:gas:peak','M01_hotspots','广东晚峰条件试算','广东晚高峰增发气电需要多少气？',
+                '#tools/fuel','天然气 LNG 发电 顶峰 气量 受电 燃料供给 广东 保供',
+                '情景算例，不是广东实际缺口。'+next(para for sec in tp['sections'] for para in sec['paras'] if '连续3小时增发100万千瓦' in para))
         if sec_txt:
             add(
                 f"hotspot:{tid}:deep",
@@ -174,6 +194,24 @@ def build_rag_corpus() -> dict[str, Any]:
             )
 
     # ------------------------------------------------------------------
+    watch = _load_json("data/forecast/guangdong-fuel-watch.json")
+    if watch:
+        series = watch["series"]
+        gas = series["gas"]
+        quarter, oil, lng = watch["transit"][-1]
+        add("hotspot:hormuz-gas-evidence", "M01_hotspots", "热点研判专题",
+            "从霍尔木兹海峡油气通行到广东气电供气", "#hotspot/hormuz-2026",
+            "霍尔木兹 海峡 LNG 原油 气态天然气 进口量 交付 广州 到货价 广东气电",
+            f"美国能源信息署短期能源展望表4显示，{quarter}海峡石油及石油产品日均运输量为{oil}万桶，"
+            f"液化天然气为{lng}亿立方英尺。{gas['date']}广州液化天然气到货价为{gas['latest']:g}元/吨"
+            f"（{gas['source']}）。广东电厂实际可用气量还需核实合同交付、库存、海上气及管道气补充情况。")
+        add("forecast:gd-gas-balance", "M19_forecast_workbenches", "供需情景测算",
+            "广东气电燃料成本、限气与增购电力测算", "#tools/security/gd-gas",
+            "现货比例 气耗 气源受限 月待替代电量 跨省增购 午后 晚峰 顶峰能力",
+            "按参考发电量和随现货变价的气量占比测算全年燃料支出变化。供气约束另外输入，"
+            "晚峰少供量包含在月少供量内。高温偏枯情景下依次比较气电减发、煤电增发和外购补充。"
+            "外购取计划、送端余力、通道余量三者的最小值。储能仅用于分时平衡。")
+
     # M02. Curated 2026 Primary-Source News Digest (data/digest.json)
     # ------------------------------------------------------------------
     dg = _load_json("data/digest.json") or {}
@@ -232,7 +270,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{title}（核心指标与总体结论）",
             f"#briefs/{bid}",
             f"{bid} {br.get('shortTabTitle','')} 白底专刊 深度专报 2028 2030 2035 2040",
-            f"边界声明：{_clean(br.get('scopeBoundary'), 120)} 核心指标：{hm}。核心结论：{kt}",
+            f"研究稿，情景数值待核。边界声明：{_clean(br.get('scopeBoundary'), 120)} 核心指标：{hm}。核心结论：{kt}",
         )
         for sec in br.get("sections") or []:
             sid = sec.get("sectionId", "sec")
@@ -252,7 +290,7 @@ def build_rag_corpus() -> dict[str, Any]:
                 f"{br.get('shortTabTitle', title)} · {sec.get('heading','')}",
                 f"#briefs/{bid}",
                 f"{bid} {br.get('shortTabTitle','')} {sec.get('heading','')}",
-                f"{paras}{tbl_txt}",
+                f"研究稿，情景数值待核。{paras}{tbl_txt}",
             )
 
     mo_data = _load_json("data/briefs/monthly-power-econ-briefs.json") or {}
@@ -268,7 +306,7 @@ def build_rag_corpus() -> dict[str, Any]:
             br.get("periodTitle", bid),
             f"#briefs/{bid}",
             f"{bid} {br.get('targetMonth','')} 月度简报 电力看经济 月报",
-            f"核心指标：{hm}。核心要点：{kt} 章节摘要：{secs}",
+            f"仅比对部分底表字段，全文待核。核心指标：{hm}。核心要点：{kt} 章节摘要：{secs}",
         )
 
     wk_data = _load_json("data/briefs/weekly-reference-briefs.json") or {}
@@ -277,7 +315,7 @@ def build_rag_corpus() -> dict[str, Any]:
         hm = "；".join(f"{m.get('label')}: {m.get('value')}{m.get('unit','')}({m.get('sub','')})" for m in (br.get("headlineMetrics") or []))
         kt = " ".join(_clean(x, 180) for x in (br.get("keyTakeaways") or []))
         fh = "；".join(
-            f"{r.get('indicator') or r.get('name','')}:{r.get('latest') or r.get('value','')}({r.get('change') or r.get('note','')})"
+            f"{r.get('indicator') or r.get('name','')}:{r.get('latestPeriod','')} {r.get('latestValue') or r.get('latest') or r.get('value','')}({r.get('changeNote') or r.get('change') or r.get('note','')})"
             for r in (br.get("fuelAndHydroTable") or [])[:8]
             if isinstance(r, dict)
         )
@@ -288,6 +326,7 @@ def build_rag_corpus() -> dict[str, Any]:
             br.get("periodTitle", bid),
             f"#briefs/{bid}",
             f"{bid} {br.get('issueCode','')} 周报 参阅周报 {br.get('windowStart','')} {br.get('windowEnd','')}",
+            ("历史快照不完整，未收录项待核。" if br.get("historyStatus") == "incomplete" else "周度汇编，引用前须复核。") +
             f"窗口：{br.get('windowStart')}至{br.get('windowEnd')}。指标：{hm}。要闻与研判：{kt} 燃料与水情：{fh}",
         )
 
@@ -306,7 +345,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{rp.get('title')}（{rp.get('tightnessLevel','')} · {rp.get('updatedDate','')}）",
             f"#short-term/{rid}",
             f"{rid} {rp.get('groupTag','')} {rp.get('regionRole','')} {rp.get('seasonPhase','')} 迎峰保供 短期专报 {rp.get('tightnessLevel','')}",
-            f"供需紧平衡等级：{rp.get('tightnessLevel')}。核心矛盾：{rp.get('coreContradiction','')} 关键指标：{km}。详细研判：{secs}",
+            f"研究稿，待人工复核。{rp.get('headlineJudgment','')} 适用范围：{rp.get('boundary','')} 关键指标：{km}。详细研判：{secs}",
         )
 
     # ------------------------------------------------------------------
@@ -318,6 +357,12 @@ def build_rag_corpus() -> dict[str, Any]:
         tgt = card["targetId"]
         dom = card["domainId"]
         route = f"#trends/{tgt}-{dom}"
+        ref = card.get('regionalComparison')
+        if ref:
+            add(f'comparison:{cid}', 'M05_domain_trends_49', '国内全社会用电量比较',
+                '“十四五”南方五省区与全国用电增速比较', route,
+                '南方五省区 全国 用电 增速 年均 十四五 电量 对比 比较 南方电网',
+                ref['statement'] + ' 原文见报告复算依据。不能由此推断产业转移贡献。')
         anchors = card.get("computedAnchors") or []
         if isinstance(anchors, list):
             anc_txt = "，".join(f"{a.get('label')}:{_fmt_num(a.get('value'))}{a.get('unit','')}" for a in anchors[:10] if isinstance(a, dict))
@@ -334,7 +379,13 @@ def build_rag_corpus() -> dict[str, Any]:
             ("keyBottlenecks", "关键瓶颈"),
             ("planningImplications", "规划启示"),
         ]
-        sec_summary = " ".join(f"【{lbl}】{_clean(secs.get(k, ''), 135)}" for k, lbl in sec_labels if secs.get(k))
+        # Never serve a disputed edition as current evidence. The signed text remains unchanged.
+        disputed = {"TREND-CHN-DEMAND": {"historicalTrend": "7.31%", "structuralDivergence": "1839.7"},
+                    "TREND-JPN-ENERGY": {"outlookTrend": "4,500"}}
+        skip = {k for k, token in disputed.get(cid, {}).items() if token in str(secs.get(k, ""))}
+        sec_summary = " ".join(f"【{lbl}】{_clean(secs.get(k, ''), 135)}" for k, lbl in sec_labels if secs.get(k) and k not in skip)
+        if skip:
+            sec_summary += " 部分段落的数字与底表尚未核对一致，暂不引用。"
         add(
             f"trend:{tgt}-{dom}",
             "M05_domain_trends_49",
@@ -342,7 +393,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{card.get('targetName')} · {card.get('domainName')}（{dt_data.get('edition','2026Q4')}）",
             route,
             f"{cid} {tgt} {dom} {card.get('targetName','')} {card.get('domainName','')} {' '.join(card.get('viewThemes') or [])} 趋势专报 49篇",
-            f"定量锚点：{anc_txt}。{sec_summary}",
+            (ref['statement'] if ref else card.get('correctionNote','')) + f"研究稿，引用前须复核。指标：{anc_txt}。{sec_summary}",
         )
 
     # ------------------------------------------------------------------
@@ -367,17 +418,26 @@ def build_rag_corpus() -> dict[str, Any]:
             f"规上工业发电量 {_fmt_num(per.get('nbsGenYiKWh'))} 亿千瓦时（同比 {_fmt_num(per.get('nbsGenYoYPct'))}%），"
             f"规上工业增加值同比 {_fmt_num(per.get('nbsIndVaYoYPct'))}%。{per.get('twoYearCagrNote','')} 气温耦合：{per.get('climateCoupling','')} 分部门：{secs}",
         )
-    if mm.get("southernProvincesLatest"):
-        sp_txt = json.dumps(mm["southernProvincesLatest"], ensure_ascii=False)[:750]
-        add(
-            "econ:south5",
-            "M06_econ_monitor",
-            "电力看经济·南方五省区联动",
-            "南方五省区（粤桂滇黔琼）最新电力与经济高频联动指标",
-            "#econ",
-            "南方五省区 南网 广东 广西 云南 贵州 海南 电力看经济",
-            sp_txt,
-        )
+    # Separate period-bound observations from mixed-period report excerpts. Do not
+    # use the facility total or an industry-wide proxy when a month is missing.
+    endpoints = set()
+    for entry in mm.get('periods') or []:
+        match = re.fullmatch(r'(\d{4})-(?:01_)?(0[1-9]|1[0-2])', str(entry.get('periodId') or ''))
+        if match:
+            endpoints.add('-'.join(match.groups()))
+    for endpoint in sorted(endpoints):
+        for row in internet_service_observations(ec_data, endpoint):
+            if 'yiKWh' not in row:
+                continue
+            add('econ:internet:' + row['periodId'], 'M06_econ_monitor', '分行业用电统计',
+                row['periodLabel'] + '全国互联网数据服务用电', '#econ',
+                row['periodId'] + ' 互联网数据服务 当期电量 同比 行业用电',
+                f"{row['periodLabel']}，全国互联网数据服务用电{row['yiKWh']:g}亿千瓦时，同比{row['yoyPct']:+g}%。"
+                f"行业统计不等于全部算力用电。国家能源局原文：{row['sourceUrl']}")
+    study = compile_study(ec_data)
+    for rid, label, text in zip(('econ:south5','econ:south5:ytd'), ('10月当月','1—10月累计'), excerpts(study)):
+        add(rid, 'M06_econ_monitor', '电力看经济·南方五省区', '2026年'+label+'南方五省区与全国用电对比',
+            '#econ/south', '南方五省区 南方电网经营区 广东 广西 云南 贵州 海南 全社会用电 '+label, text)
     em_subs = (ec_data.get("emergingSubsectorsTable") or {}).get("subsectors") or []
     if em_subs:
         lines = []
@@ -462,13 +522,13 @@ def build_rag_corpus() -> dict[str, Any]:
             if (pshort and pshort in rk) or (pname and pname[:2] in rk):
                 f_notes.extend(rlist)
 
-        gap = pm.get("netImport", 0)
-        gap_lbl = f"净受入+{_fmt_num(gap)}亿度(受端)" if gap >= 0 else f"净外送{_fmt_num(abs(gap))}亿度(送端)"
+        gap = pm.get('demandGenerationGap', pm.get('netImport'))
+        gap_lbl = f"发用电统计差额（全社会用电减规上发电）{_fmt_num(gap)}亿千瓦时，非跨省净受入实绩" if gap is not None else "缺少可对照的发用电差额"
         hist_d = ",".join(_fmt_num(x) for x in (pm.get("demHist") or []))
         hist_g = ",".join(_fmt_num(x) for x in (pm.get("genHist") or []))
         snap_txt = ""
         if snap:
-            snap_txt = f" 最新月度/累计快照：{_clean(json.dumps(snap, ensure_ascii=False), 200)}。"
+            snap_txt = ' 工业与居民等分项请在分省页核对具体统计期。'
 
         add(
             f"prov:{code}",
@@ -476,9 +536,9 @@ def build_rag_corpus() -> dict[str, Any]:
             "31省区源荷平衡与能源档案",
             f"{pname}（{pshort} · 行政码{code}）2020—2026发用电平衡、电源结构与一次能源台账",
             f"#demand/cn-{code}",
-            f"{pname} {pshort} {ed_p.get('nameEn','')} {ed_p.get('region','')} 分省用电 发电 自给率 净受入 外送 电源结构 #atlas/{code}",
+            f"{pname} {pshort} {ed_p.get('nameEn','')} {ed_p.get('region','')} 分省用电 规上发电 统计差额 电源结构 #atlas/{code}",
             f"2025年全社会用电量 {_fmt_num(pm.get('demand2025'))} 亿千瓦时（全国第{pm.get('rank2025')}位，十四五CAGR {_fmt_num(pm.get('cagr14'))}%，人均 {_fmt_num(pm.get('perCapita'))} 千瓦时），"
-            f"发电量 {_fmt_num(pm.get('gen2025'))} 亿千瓦时，{gap_lbl}，电力自给率 {_fmt_num(pm.get('selfSuff'))}%，清洁发电占比 {_fmt_num(pm.get('cleanPct'))}%。"
+            f"规上发电量 {_fmt_num(pm.get('gen2025'))} 亿千瓦时，{gap_lbl}，发用电量比值 {_fmt_num(pm.get('selfSuff'))}%，清洁发电占比 {_fmt_num(pm.get('cleanPct'))}%。"
             f"2025分品种发电：{', '.join(mix_parts) or '见分省序列'}。2020—2025用电序列[{hist_d}]亿度，发电序列[{hist_g}]亿度。"
             f"保供与气象水文特征：{pm.get('weatherText','')}。{snap_txt}"
             + (f" 省内一次能源/燃料监测：{'；'.join(f_notes)}。" if f_notes else ""),
@@ -496,7 +556,7 @@ def build_rag_corpus() -> dict[str, Any]:
             "全国17条重点跨省跨区特高压与西电东送/北电南送通道台账",
             "#atlas",
             "西电东送 北电南送 特高压 跨省跨区 送电通道 外送通道 联络线 21237亿千瓦时",
-            f"2025年全国跨省跨区输送电量 21,237 亿千瓦时（同比+6.3%，占全社会用电 20.5%）。17条重点通道：{cor_txt}",
+            f"2025年全国跨省跨区输送电量 21,237 亿千瓦时（同比+6.3%，占全社会用电 20.5%）。通道配置示意，所列规模不是实际输电量：{cor_txt}",
         )
 
     # ------------------------------------------------------------------
@@ -586,6 +646,13 @@ def build_rag_corpus() -> dict[str, Any]:
     # M10. 126 National Energy & Power Policies (5D Analysis + Interpretations)
     # ------------------------------------------------------------------
     pol_data = _load_json("data/policies.json") or {}
+    if __package__:
+        from .planning_evidence import capacity_excerpts
+    else:
+        from planning_evidence import capacity_excerpts
+    mc_data = _load_json("data/knowledge/mechanism-cards.json") or {}
+    cap_card, = [c for c in mc_data['cards'] if c['id']=='MECH-07']
+    coal_terms,storage_terms = capacity_excerpts(cap_card,_load_json('data/policy-text/index.json')['documents'])
     for p in pol_data.get("items") or []:
         pid = p["id"]
         ana = p.get("analysis") or {}
@@ -607,8 +674,11 @@ def build_rag_corpus() -> dict[str, Any]:
             f"《{p.get('title')}》（{p.get('number') or p.get('issuer','')} · {p.get('date','')}）",
             f"#policy/{pid}",
             f"{pid} {p.get('number','')} {p.get('issuer','')} {p.get('category','')} {p.get('title','')} 国家政策 法规",
+            ("政策分析待核。" if p.get('reviewStatus') != 'reviewed' else
+             "自动摘编，仅核对引文，分析不代表人工审定。" if '自动发布' in (p.get('noteProcess') or '') else "") +
+            ((storage_terms + ' ') if pid=='capacity-114' else '') +
             f"发文机关：{p.get('issuer','')}，文号：{p.get('number','无')}，日期：{p.get('date')}。要点：{'；'.join((p.get('highlights') or [])[:3])} "
-            f"定量目标：{targets}。新提法：{new_exp}。供需影响：{_clean(ana.get('supplyDemandImpact') or p.get('impact',''), 220)} "
+            f"适用对象及目标：{targets}。新提法：{new_exp}。供需影响：{_clean(ana.get('supplyDemandImpact') or p.get('impact',''), 220)} "
             + (f"{off_i} {exp_i}" if (off_i or exp_i) else ""),
         )
 
@@ -688,7 +758,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{pv.get('name')}“十五五”能源与新型电力系统规划目标、供需矛盾与破局路径（{pv.get('archetypeName','')}）",
             "#policy/15fyp",
             f"{pv.get('name')} 十五五规划 能源规划 电力规划 新型电力系统 {' '.join(pv.get('tags2030') or [])}",
-            f"文件状态：{pv.get('planDocStatus')}。2025实测底盘：用电{_fmt_num(a25.get('demandYiKwh'))}亿度(全国第{pv.get('rank2025')})，发电{_fmt_num(a25.get('genYiKwh'))}亿度，清洁占比{_fmt_num(a25.get('cleanPct'))}%，自给率{_fmt_num(a25.get('selfSuffPct'))}%。"
+            f"文件状态：{pv.get('planDocStatus')}。2025年全社会用电{_fmt_num(a25.get('demandYiKwh'))}亿度(全国第{pv.get('rank2025')})，发电{_fmt_num(a25.get('genYiKwh'))}亿度，清洁占比{_fmt_num(a25.get('cleanPct'))}%，规上发电与用电比值{_fmt_num(a25.get('selfSuffPct'))}%。"
             f"2030目标锚点：{pv.get('targets2030')} 一号矛盾：{pv.get('coreBottleneck')} 破局路径：{pv.get('newPowerSystemPath')}",
         )
 
@@ -805,9 +875,12 @@ def build_rag_corpus() -> dict[str, Any]:
             f"常见误区：{_clean(tm.get('typicalPitfall'), 180)} 使用规范：{_clean(tm.get('usageGuide'), 160)} 权威依据：{tm.get('authoritySource','')}",
         )
 
-    mc_data = _load_json("data/knowledge/mechanism-cards.json") or {}
     for cd in mc_data.get("cards") or []:
         cid = cd["id"]
+        bounds = _clean(cd.get('keyParametersAndBoundaries'), 400)
+        if cid == 'MECH-07':
+            # Keep the assessment clause and the subsequent provincial boundary together, before truncation.
+            bounds = bounds.replace('① ', '').replace('② ', '').replace('③ ', '') + coal_terms
         docs = "、".join(str(x.get("title") if isinstance(x, dict) else x) for x in (cd.get("basisDocuments") or [])[:4])
         add(
             f"mech:{cid}",
@@ -815,10 +888,11 @@ def build_rag_corpus() -> dict[str, Any]:
             "核心市场与价格机制详解卡",
             f"机制卡 {cid}：{cd.get('title')}",
             f"#knowledge/mechanisms-{cid}",
-            f"{cid} {cd.get('title','')} {' '.join(cd.get('watchKeywords') or [])} 市场机制 价格机制 绿证 容量电价 现货",
+            f"{cid} {cd.get('title','')} {' '.join(str(x.get('docCode','')) for x in cd.get('basisDocuments',[]) if isinstance(x,dict))} {' '.join(cd.get('watchKeywords') or [])} 市场机制 价格机制 绿证 容量电价 现货",
+            ("本次修订待人工终审。" if cd.get('reviewStatus') == 'pending_manual_review' else "") +
+            f"{bounds} "
             f"依据文件：{docs}（生效/划断：{cd.get('effectiveAndCutoffDate','')}）。"
             f"核心机制：{_clean(cd.get('coreMechanism'), 240)} "
-            f"关键参数与边界：{_clean(cd.get('keyParametersAndBoundaries'), 240)} "
             f"供需影响：{_clean(cd.get('supplyDemandImpact'), 200)}",
         )
 
@@ -1140,6 +1214,63 @@ def build_rag_corpus() -> dict[str, Any]:
     # ------------------------------------------------------------------
     # M18. 18 Grid 8760h Load Curves, 9 AIDC Load Curves & 10 HVAC Load Curves
     # ------------------------------------------------------------------
+    add("load_projects:increment","M18_load_curves","产业项目与用电增量核算",
+        "五省区新增项目的达产进度、退出与重复计入检查","#load/projects",
+        "产业项目 电解铝 工业硅 算力中心 数据中心 新能源汽车 充换电 投产 基数 趋势 增量 置换",
+        "投产月、达产月数与稳定利用水平决定各期电量。已投项目同时从上年同月与近期趋势的两组电量中剔除，"
+        "再加入当期项目预测。公开项目与教学算例分别计算。")
+    add("load_cities:forecast","M18_load_curves","多城市气温加权与用电预测择优",
+        "南方五省区多城市气温指标及逐月选择模型","#load/cities",
+        "南方五省区 城市 省会 人口加权 制冷 采暖 用电预测 误差 影响 择优",
+        "按人口和等权两种方法汇总城市度日数，逐省核对用电量预测误差。"
+        "检验择优规则及省际误差抵消，可调整城市权重。")
+    add("load_climate:effect","M18_load_curves","气温敏感性与用电增量分解",
+        "气象电量、工业变化、春节分月与不同气温情景","#load/climate",
+        "全国 南方五省区 用电增量 气象电量 制冷 采暖 春节错期 工业增加值 厄尔尼诺 预测 回测",
+        "逐月核对气温同比变化、基础趋势、工业增速偏离和累计口径差额。"
+        "对照十年均值、历史年份和高温寒冷情景。按月检验区分事前预测与当月资料回放。")
+    add("load_sector:error","M18_load_curves","分行业用电预测与偏差分解",
+        "分项独立预测、按总量校准与五省区经济变量检验","#load/sector",
+        "广西 造纸 化工 有色 黑色 冶炼 海南 工业 全国 用电 偏差 充换电 互联网数据服务 数据中心",
+        "以同一批月份比较直接预测总量和分项预测加总，逐项核对抵消的偏差。"
+        "广西第二产业含七个单列行业与其余项，海南分工业和工业以外用电。互联网数据服务与算力中心分开列示。")
+    add("load_national:cn","M18_load_curves","全国全社会用电量预测",
+        "全国年度及月度用电预测、用电结构和跨年检验","#load/national",
+        "全国 中国 国家能源局 全社会用电量 春节 预测 居民 三次产业 2026 2027 年末 目标增速",
+        "截至2026年10月的全国月表。国家能源局公布1—10月累计89442亿千瓦时，同比增长3.7%。"
+        "取近期用电走势，按前期天气差异和十城常年气温修正，比较各年10月以后用电及次年预测。1—2月合并，12月以全年减前11个月复算。")
+    add("load_industry:south","M18_load_curves","五省区产业用电与预测检验",
+        "规上工业增加值、重点产品产量及分产业用电贡献","#load/industry",
+        "广东 集成电路 广西 云南 十种有色金属 贵州 磷矿石 海南 原油加工量 工业增加值 居民 分产业 分项 增量贡献 预测检验",
+        "用此前已观测的六个可比月份构造经济变量，逐月拟合趋势及常年气温预测的误差，比较五省区28个共同月份。"
+        "分省产量代表特定产品，不能按产量直接推算全省用电。广西分项采用自治区统计局月表，累计、占比及增速单独展示。")
+    add("load_monthly:south", "M18_load_curves", "南方五省区月度用电与预测",
+        "同月回测、1—2月合计和累计差异", "#load/monthly",
+        "广东 广西 云南 贵州 海南 用电量 累计 春节错期 预测 回测 WAPE 线损",
+        "五省区单月用电量更新至2026年10月，2024年以来有28个可比单月。1—2月只计合计。"
+        "按上年同月、近六期趋势和历年同期气温分别试算，实况天气仅作事后回放。"
+        "单月取直接发布值，年内进度取累计。五省区加总未另计西电东送线损。")
+    add("load_match:balance", "M18_load_curves", "新能源消纳与源荷时序匹配",
+        "风光余电、需求响应、储能连续多日晚峰支撑与回充", "#load/match",
+        "源荷时序匹配 互济 输送损耗 同时 错时 直接匹配率 风光消纳 储能时长 荷电状态 连续晚峰 回充",
+        "省区样本采用 CEpower 模型曲线。先核对本地直供，再比较先储后送与先送后储。互济受送端剩余风光、增量输送上限和受端空间限制。"
+        "储能按功率乘时长确定容量。期末电量向下一小时结转。没有回充时不能把一个晚峰的能力重复用于次日。"
+        "一单位光伏与一单位用电同时出现、没有其他刚性供电时，逐时直接匹配率为100%。完全错开且无储能时为0%。年度凭证不能证明逐时匹配。")
+    study = _load_json("data/forecast/load-study.json") or {}
+    if study:
+        trial=study["test"]
+        n=len(trial["dates"])
+        add("load_study:compare", "M18_load_curves", "国内外典型日负荷对比",
+            "南方五省区模型与境外运营商负荷对比", "#load/compare",
+            "日内峰谷 午间低谷 晚峰 时区 夏令时 三小时爬坡 车网互动 充电移峰",
+            "按本地钟点、月份和日型汇总完整日，比较全天峰值、午间最低点及晚峰。"
+            "南方五省区为 CEpower 情景曲线。境外运营商数据与国内模型仅比较形状。"
+            "试算固定充电电量，比较午间均摊、零点集中与凌晨分散三种安排。")
+        add("load_study:holdout", "M18_load_curves", "逐时负荷预测检验",
+            "加州与德国逐时负荷的样本外检验", "#load/compare",
+            "逐时回测 上周同小时 近四周 同类日 中位数 WAPE 峰时误差 预测基准",
+            f"从 {trial['start']} 至 {trial['end']} 选取两地共同有效的 {n} 天，分别比较上周同小时和前四周同一星期几的中位数。"
+            "剔除目标日及历史窗口不满足完整 24 小时的样本。检验结果不代表广东实测精度。")
     man_data = _load_json("assets/public-data/manifest.json") or {}
     for sr in man_data.get("series") or []:
         sid = sr["id"]
@@ -1266,12 +1397,13 @@ def build_rag_corpus() -> dict[str, Any]:
             "M19_forecast_workbenches",
             "短期12个月滚动与气象校准预测工作台",
             f"{rs.get('name')}短期月度滚动用电预测、度日/春节剥离参数与迎峰顶峰裕度台账",
-            "#tools/forecast",
+            "#load/national" if rid=="cn" else "#tools/forecast",
             f"{rid} {rs.get('name','')} {rs.get('stationName','')} 短期预测 气象还原 春节效应 WAPE 回测 顶峰平衡 #tools/weather-norm",
-            f"2025年电量 {_fmt_num(rs.get('annual2025YiKwh'))} 亿度，近期趋势增速 {_fmt_num(rs.get('defaultTrailingGrowthPct'))}%。"
+            f"2025年电量 {_fmt_num(rs.get('annual2025YiKwh'))} 亿度。分月序列截至 {rs['latestObservedYm']}，截止当期的历史趋势增速 {_fmt_num(rs.get('defaultTrailingGrowthPct'))}%。"
             f"回归参数：夏季1℃弹性 {_fmt_num(fp.get('equivSummerPctPer1C'))}%/℃(CDD24系数{_fmt_num(fp.get('betaCdd24PctPerDegDay'))})，"
             f"冬季1℃弹性 {_fmt_num(fp.get('equivWinterPctPer1C'))}%/℃(HDD18系数{_fmt_num(fp.get('betaHdd18PctPerDegDay'))})，春节权重系数 {_fmt_num(fp.get('betaCnyPctPerWeight'))}。"
-            f"40个月滚动回测({bt.get('windowStart')}~{bt.get('windowEnd')})：气象春节校准后 WAPE={_fmt_num(bt.get('wapeWeatherCalPct'))}%(对比朴素同月 {_fmt_num(bt.get('wapeNaiveSameMonthPct'))}%)。"
+            f"{bt['monthsEvaluated']}个月历史回放（{bt.get('windowStart')}至{bt.get('windowEnd')}），按当月实际天气与春节校正的 WAPE={_fmt_num(bt.get('wapeWeatherCalPct'))}%(对比朴素同月 {_fmt_num(bt.get('wapeNaiveSameMonthPct'))}%)。"
+            + ("分月资料滞后，补齐近期分月基数后才可开展当期预测。" if rs["latestObservedYm"]<"2025-12" else "历史回放未检验天气预报误差。")
             + (f" 迎峰顶峰参数：2025夏峰{_fmt_num(pb.get('summerPeakLoad2025WanKw'))}万千瓦，煤电{_fmt_num(pb.get('coalCapWanKw'))}/气电{_fmt_num(pb.get('gasCapWanKw'))}/水电{_fmt_num(pb.get('hydroCapWanKw'))}/核电{_fmt_num(pb.get('nuclearCapWanKw'))}/风光{_fmt_num((pb.get('windCapWanKw') or 0)+(pb.get('solarCapWanKw') or 0))}万千瓦，外来可靠支撑{_fmt_num(pb.get('westToEastSummerFirmWanKw'))}万千瓦。" if pb else ""),
         )
 
@@ -1288,7 +1420,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"{rm.get('name')}“十五五”至2035年全社会vs统调双口径负荷预测与新动能去重基期台账",
             "#tools/midlong-forecast",
             f"{rid} {rm.get('name','')} 十五五预测 2030预测 2035预测 全社会最大负荷 公网统调最高负荷 表后光伏 自备电厂 去重",
-            f"2025基期：全社会用电 {_fmt_num(b25.get('totalDemandYiKwh'))} 亿度，全社会最大负荷 {_fmt_num(b25.get('wholeSocietyPeakLoad2025WanKw'))} 万千瓦，"
+            f"{b25.get('sectorBasis','')}。2025基期：全社会用电 {_fmt_num(b25.get('totalDemandYiKwh'))} 亿度，全社会最大负荷 {_fmt_num(b25.get('wholeSocietyPeakLoad2025WanKw'))} 万千瓦，"
             f"公网统调最高负荷 {_fmt_num(b25.get('dispatchPeakLoad2025WanKw'))} 万千瓦，表后分布式光伏装机 {_fmt_num(b25.get('btmDpvCap2025WanKw'))} 万千瓦，"
             f"自备电厂装机 {_fmt_num(b25.get('captivePowerCap2025WanKw'))} 万千瓦；已内嵌需剥离基期存量：算力 {_fmt_num(b25.get('stock2025AidcYiKwh'))} 亿度、充换电 {_fmt_num(b25.get('stock2025EvTotalYiKwh'))} 亿度、绿氢 {_fmt_num(b25.get('stock2025GreenH2YiKwh'))} 亿度。"
             f"基准情景({base_sc.get('label','')})：传统内生CAGR 26-30年{_fmt_num(base_sc.get('tradEndogenousCagr26_30Pct'))}%/31-35年{_fmt_num(base_sc.get('tradEndogenousCagr31_35Pct'))}%，"
@@ -1328,7 +1460,7 @@ def build_rag_corpus() -> dict[str, Any]:
         "两侧拉动差额分解法：拆解全社会用电增速与不变价经济增速差额、权重错位效应与行业量电背离",
         "#tools/pe-gap-elasticity",
         "电力经济增速差异分解 两侧拉动差额 权重错位 量电背离 居民消费拉动 #tools/pe-gap-elasticity",
-        "将全社会用电同比增速与不变价国内生产总值增速之差逐部门拆解为拉动百分点差额，精确分离高耗能行业两侧权重错位效应与同行业内部量电增速背离，并单列城乡居民生活最终消费拉动。",
+        "年度核对采用全社会用电量公布同比减去实际GDP增速。两年总量反算值不替代公布同比。分项分摊估算不用于实际行业归因。",
     )
     add(
         "forecast:batch8:pe_elasticity",
@@ -1354,8 +1486,8 @@ def build_rag_corpus() -> dict[str, Any]:
         "用电合成景气指数与扩散指数",
         "100基准多维合成用电景气指数与50%荣枯分水岭等权/电量加权增长扩散指数",
         "#tools/pe-prosperity",
-        "用电合成景气指数 增长扩散指数 荣枯线 等权扩散 加权扩散 工业品扩散度 #tools/pe-prosperity",
-        "锁定历史校准期均值与标准差编制100基准合成用电景气指数，并同屏对照50%荣枯线下的监测单元等权扩散指数、电量规模加权扩散指数及12类重点工业品扩散度，兼顾增长强度与回暖覆盖面。",
+        "用电合成景气指数 增长扩散指数 荣枯线 等权扩散 加权扩散 增速中位数 #tools/pe-prosperity",
+        "取各省共同的24个月和上年同月实绩，用前18个月校准合计用电增速、增速中位数与等权扩散指数。另列电量加权扩散指数。",
     )
     add(
         "forecast:batch8:pe_anomaly",
@@ -1391,16 +1523,16 @@ def build_rag_corpus() -> dict[str, Any]:
         "外部冲击双重差分法、最优非负权重合成控制反事实评估与分层随机抽样逆概率估计",
         "#tools/pe-did",
         "双重差分 合成控制法 反事实净效应 外部冲击 低基数剥离 分层抽样逆概率加权 #tools/pe-did",
-        "通过平行趋势对照组与单纯形最优权重合成控制法构建无事件虚拟省份轨迹，剥离国际油气价格或政策冲击的真实净效应，配套低基数剥离对照与分层抽样逆概率加权总体比例估计。",
+        "先核对回测月表的共同月份。仅在教学模式下加入假设冲击。未明确事件和检验平行趋势时不解释政策净效应。",
     )
     add(
         "forecast:batch8:pe_midas_reconcile",
         "M19_forecast_workbenches",
         "混频数据抽样回归（MIDAS）",
-        "基于季内逐月高频工业与高技术装备用电增速实时预估季度国内生产总值增速",
+        "以季度GDP实绩和月度用电示例演示混频估计",
         "#tools/pe-midas-reconcile",
         "混频数据抽样回归 MIDAS 季度GDP实时预估 指数滞后权重 错位信息集 #tools/pe-midas-reconcile",
-        "采用紧致的指数多项式平滑滞后权重衔接月度高频电量与季度宏观经济核算，自动适配季初、季中、季末已披露月份尾端，并与纯低频季度自回归基准同台比对11季样本外误差。",
+        "工业和高技术装备用电为示例输入。前6个有效季度训练，后5个季度逐季留出，比较混频模型与季度自回归。误差不代表实际预测能力。",
     )
     add(
         "forecast:batch8:pe_ramp",
@@ -1442,28 +1574,28 @@ def build_rag_corpus() -> dict[str, Any]:
         "forecast:batch7:flex_demand",
         "M19_forecast_workbenches",
         "新型柔性负荷聚合与需求侧削峰填谷测算台",
-        "私家慢充、公用快充V2G、智算非实时训练、商业空调与工业槽控五类柔性资源可靠削峰与尖峰50h经济性测算",
+        "充电、算力、商业空调与工业负荷的移峰、回补和风光消纳",
         "#tools/flex-demand",
-        "柔性负荷 需求响应 虚拟电厂 VPP 削峰填谷 有序充电 V2G 算电错峰 同时率 #tools/flex-demand",
-        "调用40项核验参数库（慢充22%/快充36%同时率、度夏空调40%占峰比、电解铝12%安全压降、VPP响应补贴2.8元/度）与11省区统调峰值负荷，输出典型迎峰日24h削峰填谷净负荷曲线、傍晚3h爬坡压降与尖峰50小时成本对比。",
+        "柔性负荷 需求响应 虚拟电厂 移峰回补 有序充电 工业中断 算力错峰 余电消纳 #tools/flex-demand",
+        "纯移峰在完整周期内移出电量等于回补电量。工业中断和回补附加用电另列。实际削峰按响应前后全天最大净负荷之差判断，不能按可调功率上限直接扣减。五省区可带入可调功率，在储能和跨区互济条件相同的前提下另算风光余电净减少量。",
     )
     add(
         "forecast:batch7:green_power_carbon",
         "M19_forecast_workbenches",
         "产业电碳算协同与绿电消纳核算台",
-        "31省物理电网+跨省特高压通道残余电碳因子、24/7逐时绿电时序匹配度与东数西算双省成本比选",
+        "分省清洁电量、外购电假设与用电成本情景对照",
         "#tools/green-power-carbon",
         "电碳算 东数西算 东产西移 绿电直连 绿证 碳双控 电碳因子 24/7逐时绿电 #tools/green-power-carbon",
-        "联动31省本地清洁发电占比与17条西电东送通道送端清洁率、10省现货交易总表与4h储能配比，同屏对比东部负荷中心与西部清洁枢纽的物理电碳因子、PPA扣减后单位产值碳强度、24/7逐时CFE匹配度及全口径度电用能成本。",
+        "年度签约比例用于项目成本及排放情景，不能证明小时交付。逐时匹配请使用新能源消纳与源荷时序匹配页，另行核对同小时风光、负荷、储能和可用互济能力。",
     )
     add(
         "forecast:batch7:model_ensemble",
         "M19_forecast_workbenches",
         "多模型预测交叉对账与工具链总控台",
-        "自上而下电经耦合×双口径新动能去重×自下而上LEAP能流×五年规划锚点交叉校验与净统调峰值折算",
+        "分地区对照已确认的年度电量和峰值口径",
         "#tools/model-ensemble",
         "多模型对比 交叉对账 集成预测 自上而下 自下而上 工具联动 LabToolBus #tools/model-ensemble",
-        "实时读取内存态跨工具总线(LabToolBus)中电经双向耦合、十五五双口径去重预测、LEAP终端能流与柔性需求响应测算结果，输出2025-2035加权共识电量、模型间极差溯源诊断及全社会最大负荷→统调最高负荷→扣柔性响应净统调峰值级联表。",
+        "只读取使用者明确确认的计算副本。地区、基数和年份需要相符，缺少数据不得补数，零权重不出结果。组合差异不是预测区间。",
     )
 
     # ------------------------------------------------------------------
@@ -1512,6 +1644,26 @@ def build_rag_corpus() -> dict[str, Any]:
                 s_body,
             )
 
+    # 仅收入同版公布量、增速及复核提示，不把行业权重分摊作为归因。
+    for row in _load_json("data/econ/annual-review.json")["rows"]:
+        region, year, code = row["region"], row["year"], row["code"]
+        growth = (f"用电量增长{row['publishedGrowth']}%，增速差{row['growthGap']:+g}个百分点。"
+                  if row["growthGap"] is not None else "公布用电同比待核，暂不计算增速差。")
+        add(f"annual:{code}:{year}", "M19_forecast_workbenches", "年度用电与经济核对",
+            f"{year}年{region}全社会用电量与实际GDP增速差",
+            f"#tools/pe-gap-elasticity/{code}/{year}", f"{region} 增速差 用电量 经济 {year} 公布同比",
+            f"{year}年{region}全社会用电量{row['reported']}亿千瓦时，实际GDP增长{row['gdpGrowth']}%。"
+            f"{growth}{row['decision']}。行业权重估算不用于实际归因。出处见{row['sourceName']}和{row['gdpSource']}。")
+    add("forecast:monthly-constraints","M19_forecast_workbenches","迎峰电力电量平衡",
+        "月度煤电可发上限与晚峰供电能力","#tools/security","迎峰 煤电 月度 可用率 日历小时 待替代 缺电",
+        "按地区最近一个有效月份确定起点。按装机、月日历小时、可用率和燃料折合小时校核煤电可发上限。按月列示待替代电量，另算晚峰容量余缺，不能直接认定缺电。")
+    # A canonical entry for every registered tool, including the ones whose
+    # detailed descriptions are indexed under related subjects.
+    for tool_id, rule in usage.items():
+        add(f'tool:{tool_id}', 'M19_forecast_workbenches', '定量工具与适用范围',
+            rule['name'], f'#tools/{tool_id}', f"{rule['name']} {tool_id} {rule['level']}",
+            '打开工具可查输入条件、计算原理和适用范围。')
+
     # Compute module summary stats
     mod_counts: dict[str, int] = {}
     routes_set: set[str] = set()
@@ -1533,7 +1685,7 @@ def build_rag_corpus() -> dict[str, Any]:
     corpus = {
         "schemaVersion": 1,
         "domainTerms": domain_terms,
-        "chipSets": {"hotspot": [["free", "🔥 四大热点总览", "平台热点研判各专题的核心判断与最新动态是什么？"], ["free", "❄️ 迎峰度冬保供", "迎峰度冬寒潮保供专题的核心指标与顶峰协同机制是什么？"], ["free", "📅 统计发数日历", "国家统计局和能源局每月发用电数据几号发布？"], ["free", "🖥️ 解读当前页", "请结合站内台账总结当前浏览页面的核心数据与结论"]], "policy": [["free", "📜 136号文机制", "发改价格136号文新能源入市与机制电价差价结算规则是什么？"], ["free", "🇨🇳 国内十五五规划", "国家和重点省区十五五能源电力规划的核心量化指标有哪些？"], ["free", "🌏 美欧日印规划对比", "美国、欧盟、日本第七次能源基本计划与印度的2030/2035目标有何差异？"], ["free", "🖥️ 解读当前页", "请提炼当前政策/规划页面的关键定量目标与供需影响"]], "data": [["free", "🌍 35国电气化率", "中美欧日印与东盟的一次能源结构及终端电气化率分别是多少？"], ["free", "📈 电力看经济新动能", "2026年1—10月电力看经济三次产业、充换电与算力用电增速如何？"], ["free", "⏱️ 国际电网与空调曲线", "ERCOT、PJM、TEPCO最高负荷及夏季1℃空调负荷敏感度是多少？"], ["free", "🖥️ 解读当前页", "请解读当前数据页面的核心表格指标与统计口径注意事项"]], "knowledge": [["free", "🌡️ 表1各省气温弹性", "经验表1中全国及粤苏浙川等重点电网夏冬1℃气温负荷弹性是多少？"], ["free", "⚡ 25省现货与负电价", "25个现货观察区电价分位数及蒙西、山东现货负电价案例有哪些发现？"], ["free", "🔬 36项核验技术参数", "核验参数库中煤电、光伏、储能、电解槽制氢电耗与PUE基准值是多少？"], ["free", "🖥️ 解读当前页", "请结合全站知识库解读当前页面的机制、参数或实证结论"]], "study": [["free", "⚡ 算力/V2G/绿氢专刊", "三篇白底A4深度专报对算力、V2G、绿氢2030—2040用电预测分别是多少？"], ["free", "🛡️ 11篇区域保供专报", "短期迎峰保供专报中华东、南方、华中、西北的紧平衡等级与核心矛盾如何？"], ["free", "🌐 49篇7×7国别趋势", "7×7趋势专报中中美欧与东盟在电力需求与商业模式演进上有何差异？"], ["free", "🖥️ 解读当前专报", "请提炼当前正在阅读的研究专报核心指标与结论"]], "tools": [["dualpeak", "📐 统调vs全社会去重", "十五五负荷预测为何区分全社会与统调最高负荷？新动能如何扣基期防重算？"], ["free", "🧮 16部门耗电系数", "16部门投入产出表中直接耗电系数与完全拉动系数最高的行业是哪些？"], ["free", "🏛️ 多机构预测对比", "中电联、电规总院、国网能源院、IEA对短期及2030/2035用电预测有何分歧？"], ["free", "🖥️ 解读当前工作台", "请结合模型参数解读当前工作台的测算结果与方法边界"]]},
+        "chipSets": {"hotspot": [["free", "🔥 四大热点总览", "平台热点研判各专题的核心判断与最新动态是什么？"], ["free", "❄️ 迎峰度冬保供", "迎峰度冬寒潮保供专题的核心指标与顶峰协同机制是什么？"], ["free", "📅 统计发数日历", "国家统计局和能源局每月发用电数据几号发布？"], ["free", "🖥️ 解读当前页", "请结合站内台账总结当前浏览页面的核心数据与结论"]], "policy": [["free", "📜 136号文机制", "发改价格136号文新能源入市与机制电价差价结算规则是什么？"], ["free", "🇨🇳 国内十五五规划", "国家和重点省区十五五能源电力规划的核心量化指标有哪些？"], ["free", "🌏 美欧日印规划对比", "美国、欧盟、日本第七次能源基本计划与印度的2030/2035目标有何差异？"], ["free", "🖥️ 解读当前页", "请提炼当前政策/规划页面的关键定量目标与供需影响"]], "data": [["free", "🌍 35国电气化率", "中美欧日印与东盟的一次能源结构及终端电气化率分别是多少？"], ["free", "📈 电力看经济新动能", "2026年1—10月电力看经济三次产业、充换电与算力用电增速如何？"], ["free", "⏱️ 国际电网与空调曲线", "ERCOT、PJM、TEPCO最高负荷及夏季1℃空调负荷敏感度是多少？"], ["free", "🖥️ 解读当前页", "请解读当前数据页面的核心表格指标与统计口径注意事项"]], "knowledge": [["free", "🌡️ 表1各省气温弹性", "经验表1中全国及粤苏浙川等重点电网夏冬1℃气温负荷弹性是多少？"], ["free", "⚡ 25省现货与负电价", "25个现货观察区电价分位数及蒙西、山东现货负电价案例有哪些发现？"], ["free", "🔬 36项核验技术参数", "核验参数库中煤电、光伏、储能、电解槽制氢电耗与PUE基准值是多少？"], ["free", "🖥️ 解读当前页", "请结合全站知识库解读当前页面的机制、参数或实证结论"]], "study": [["free", "⚡ 算力/V2G/绿氢专刊", "三篇白底A4深度专报对算力、V2G、绿氢2030—2040用电预测分别是多少？"], ["free", "🛡️ 11篇区域保供专报", "短期迎峰保供专报中华东、南方、华中、西北的紧平衡等级与核心矛盾如何？"], ["free", "🌐 49篇7×7国别趋势", "7×7趋势专报中中美欧与东盟在电力需求与商业模式演进上有何差异？"], ["free", "🖥️ 解读当前专报", "请提炼当前正在阅读的研究专报核心指标与结论"]], "tools": [["dualpeak", "📐 统调vs全社会去重", "十五五负荷预测为何区分全社会与统调最高负荷？新动能如何扣基期防重算？"], ["free", "🧮 16部门耗电系数", "16部门投入产出表中直接耗电系数与完全拉动系数最高的行业是哪些？"], ["free", "🏛️ 多机构预测对比", "中电联、电规总院、国网能源院、IEA对短期及2030/2035用电预测有何分歧？"], ["free", "🖥️ 解读当前工作台", "请概括当前工作台公开资料中的模型参数与方法边界"]]},
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stats": {
             "totalChunks": len(chunks),

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "moduleId": "batch4-power-economy-monitor",
   "title": "“电力看经济”高频联动监测数据库（按真实公开频次分层建表）",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-13",
   "latestMatchedMonth": "2026-10",
   "boundaryStatement": "严格遵循公开统计真实粒度：每月稳定公开的四分法与高技术装备制造列入月度固定主表；6类新动能细分行业单列多频次观察附表，未公开期次一律如实标“未发布”严禁插值；国家统计局12类重点工业品严守官方同口径可比同比增速，同步配套1—2月合并视角、PPI价格指数参照及鲁苏浙冀粤分布式光伏与鲁疆蒙桂滇自备电厂表观售电影响提示。",
   "monthlyMainTable": {
@@ -26,14 +26,14 @@
           "current": {
             "stations": 10,
             "tMeanC": 20.88,
-            "tAnomC": 2.08,
+            "tAnomC": 2.15,
             "cdd24": 28.8,
             "hdd18": 23.5
           },
           "priorYear": {
             "stations": 10,
             "tMeanC": 20.08,
-            "tAnomC": 1.28,
+            "tAnomC": 1.35,
             "cdd24": 33.2,
             "hdd18": 55.1
           },
@@ -45,31 +45,31 @@
               "basinName": "澜沧江流域(景洪控制区)",
               "province": "云南",
               "precipMm": 60.5,
-              "precipAnomPct": -69.7
+              "precipAnomPct": -58.7
             },
             {
               "stationId": "basin_jinsha",
               "basinName": "金沙江下游(攀枝花控制区)",
               "province": "云南/四川",
               "precipMm": 61.2,
-              "precipAnomPct": -64.3
+              "precipAnomPct": -55.9
             },
             {
               "stationId": "basin_hongshui",
               "basinName": "红水河流域(天生桥/百色区)",
               "province": "广西/贵州",
               "precipMm": 64.4,
-              "precipAnomPct": -53.1
+              "precipAnomPct": -15.8
             },
             {
               "stationId": "basin_wujiang",
               "basinName": "乌江流域(构皮滩/遵义区)",
               "province": "贵州",
               "precipMm": 165.8,
-              "precipAnomPct": 26.5
+              "precipAnomPct": 14.5
             }
           ],
-          "climateTag": "10大负荷中心均温距平 +2.08℃，当月平均 CDD24=28.8℃·日（较上年10月华东华中异常秋老虎期少 4.4℃·日）、HDD18=23.5℃·日（同比少 31.6℃·日），降温与早寒需求双双回落导致居民用电同比 -6.4%（两年复合仍达 +7.7%）；同期澜沧江（-69.7%）、金沙江下游（-64.3%）、红水河（-53.1%）降水显著偏枯，致10月规上水电同比 -18.9%。"
+          "climateTag": "10大负荷中心均温距平 +2.15℃，当月平均 CDD24=28.8℃·日（较上年10月华东华中异常秋老虎期少 4.4℃·日）、HDD18=23.5℃·日（同比少 31.6℃·日），同期居民生活用电同比下降6.4%。10月规上水电同比下降18.9%。控制区降水不等于入库流量，水电出力还受蓄水和运行安排影响。"
         },
         "sectors": [
           {
@@ -154,7 +154,7 @@
             "yoyPct": -6.4,
             "pullPp": -0.86,
             "disclosureFreq": "月度固定公开",
-            "note": "上年10月异常高温致基数高达+23.9%，以2024年10月为基准两年复合 +7.7%"
+            "note": "上年同期增长23.9%，以2024年10月为基准两年年均增长7.7%"
           }
         ]
       },
@@ -170,23 +170,23 @@
         "nbsGenYoYPct": 1.8,
         "totalYiKWh": 89442,
         "totalYoYPct": 3.7,
-        "twoYearCagrNote": "全社会用电累计增速（+3.7%）高于规上工业发电量累计增速（+1.8%）1.9个百分点，主因规下分布式光伏自发自用与全口径增量。",
+        "twoYearCagrNote": "全社会用电累计增速（+3.7%）高于规上工业发电量累计增速（+1.8%）1.9个百分点，两项统计范围不同，不能将差额直接归因于分布式光伏自发自用。",
         "climateCoupling": {
           "current": {
             "months": 10,
-            "avgTAnomC": 0.8,
+            "avgTAnomC": 1.37,
             "cumCdd24": 446.4,
             "cumHdd18": 754.4
           },
           "priorYear": {
             "months": 10,
-            "avgTAnomC": 0.56,
+            "avgTAnomC": 1.13,
             "cumCdd24": 472.4,
             "cumHdd18": 824.5
           },
           "deltaCdd24": -26.0,
           "deltaHdd18": -70.1,
-          "climateTag": "1—10月10大负荷中心累计 CDD24=446.4℃·日（同比 -26.0℃·日）、累计 HDD18=754.4℃·日（同比 -70.1℃·日）；2月偏暖（+2.41℃）与9—10月秋凉拉低居民生活用电累计增速至 -0.8%，剔除气象高基数后二、三产内生增长稳健。"
+          "climateTag": "1—10月10大负荷中心累计 CDD24=446.4℃·日（同比 -26.0℃·日）、累计 HDD18=754.4℃·日（同比 -70.1℃·日）；同期居民生活用电同比下降0.8%。气温的独立影响有待测算。"
         },
         "sectors": [
           {
@@ -199,7 +199,7 @@
             "yoyPct": 3.7,
             "pullPp": 3.7,
             "disclosureFreq": "月度固定公开",
-            "note": "二产与三产合计拉动 +3.80 个百分点，对冲秋凉与暖冬导致的居民微降"
+            "note": "二产与三产合计拉动 +3.80 个百分点，抵消了居民生活用电回落的影响"
           },
           {
             "id": "primary",
@@ -271,7 +271,7 @@
             "yoyPct": -0.8,
             "pullPp": -0.13,
             "disclosureFreq": "月度固定公开",
-            "note": "受2月气温偏高及9—10月降温负荷同比回落影响微降"
+            "note": "与气温指标对照观察，尚未剥离天气影响"
           }
         ]
       },
@@ -291,15 +291,15 @@
         "climateCoupling": {
           "current": {
             "stations": 10,
-            "tMeanC": 24.85,
-            "tAnomC": 0.99,
+            "tMeanC": 24.86,
+            "tAnomC": 1.8,
             "cdd24": 53.4,
             "hdd18": 0.2
           },
           "priorYear": {
             "stations": 10,
             "tMeanC": 24.94,
-            "tAnomC": 1.07,
+            "tAnomC": 1.89,
             "cdd24": 66.3,
             "hdd18": 2.0
           },
@@ -311,31 +311,31 @@
               "basinName": "澜沧江流域(景洪控制区)",
               "province": "云南",
               "precipMm": 133.0,
-              "precipAnomPct": -52.2
+              "precipAnomPct": -33.9
             },
             {
               "stationId": "basin_jinsha",
               "basinName": "金沙江下游(攀枝花控制区)",
               "province": "云南/四川",
               "precipMm": 85.0,
-              "precipAnomPct": -64.1
+              "precipAnomPct": -69.6
             },
             {
               "stationId": "basin_hongshui",
               "basinName": "红水河流域(天生桥/百色区)",
               "province": "广西/贵州",
               "precipMm": 49.2,
-              "precipAnomPct": -80.7
+              "precipAnomPct": -58.8
             },
             {
               "stationId": "basin_wujiang",
               "basinName": "乌江流域(构皮滩/遵义区)",
               "province": "贵州",
               "precipMm": 75.3,
-              "precipAnomPct": -63.2
+              "precipAnomPct": -40.6
             }
           ],
-          "climateTag": "9月10大负荷中心平均 CDD24=53.4℃·日，受台风及降雨影响，华东、华中、南方高负荷区9月上中旬降温负荷较上年回落，居民生活用电同比 -6.0%；西南四大流域9月降水距平 -52.2% 至 -80.7%，规上水电同比 -18.1%。"
+          "climateTag": "9月10大负荷中心平均 CDD24=53.4℃·日，同期居民生活用电同比下降6.0%，规上水电发电量同比下降18.1%。控制区降水仅作气象参照。"
         },
         "sectors": [
           {
@@ -440,19 +440,19 @@
         "climateCoupling": {
           "current": {
             "months": 9,
-            "avgTAnomC": 0.66,
+            "avgTAnomC": 1.29,
             "cumCdd24": 417.6,
             "cumHdd18": 730.9
           },
           "priorYear": {
             "months": 9,
-            "avgTAnomC": 0.48,
+            "avgTAnomC": 1.11,
             "cumCdd24": 439.2,
             "cumHdd18": 769.4
           },
           "deltaCdd24": -21.6,
           "deltaHdd18": -38.5,
-          "climateTag": "前三季度10大负荷中心累计 CDD24=417.6℃·日、累计 HDD18=730.9℃·日，盛夏7—8月高温支撑度夏峰值，但2月暖冬与9月台风降温相抵后前三季度居民用电微降 -0.3%。"
+          "climateTag": "前三季度10大负荷中心累计 CDD24=417.6℃·日、累计 HDD18=730.9℃·日，同期居民生活用电同比下降0.3%。"
         },
         "sectors": [
           {
@@ -557,19 +557,19 @@
         "climateCoupling": {
           "current": {
             "months": 6,
-            "avgTAnomC": 0.7,
+            "avgTAnomC": 1.32,
             "cumCdd24": 135.0,
             "cumHdd18": 730.6
           },
           "priorYear": {
             "months": 6,
-            "avgTAnomC": 0.36,
+            "avgTAnomC": 0.97,
             "cumCdd24": 126.6,
             "cumHdd18": 767.0
           },
           "deltaCdd24": 8.4,
           "deltaHdd18": -36.4,
-          "climateTag": "上半年10大负荷中心累计 HDD18=730.6℃·日、CDD24=135.0℃·日；一季度寒潮尾声与二季度温和气温带动上半年居民生活用电增长 +3.1%，上半年水电来水偏丰（规上水电 +9.3%）。"
+          "climateTag": "上半年10大负荷中心累计 HDD18=730.6℃·日、CDD24=135.0℃·日；同期居民生活用电同比增长3.1%，规上水电发电量同比增长9.3%。"
         },
         "sectors": [
           {
@@ -674,19 +674,19 @@
         "climateCoupling": {
           "current": {
             "months": 2,
-            "avgTAnomC": 1.3,
+            "avgTAnomC": 1.63,
             "cumCdd24": 0.3,
             "cumHdd18": 535.7
           },
           "priorYear": {
             "months": 2,
-            "avgTAnomC": 0.28,
+            "avgTAnomC": 0.61,
             "cumCdd24": 0.0,
             "cumHdd18": 572.6
           },
           "deltaCdd24": 0.3,
           "deltaHdd18": -36.9,
-          "climateTag": "1—2月合并期10大负荷中心累计 HDD18=535.7℃·日（1月寒潮 HDD18=330.8℃·日、2月回暖均温距平 +2.41℃），叠加上年闰年基数消退与1—2月合并消除春节公历错月（2025除夕1月28日 vs 2026除夕2月16日），全社会用电同比增长 +6.1%。"
+          "climateTag": "1—2月合并期10大负荷中心累计 HDD18=535.7℃·日，合并观察可减轻春节错月影响，1—2月全社会用电同比增长6.1%。"
         },
         "sectors": [
           {
@@ -791,19 +791,19 @@
         "climateCoupling": {
           "current": {
             "months": 12,
-            "avgTAnomC": 0.59,
+            "avgTAnomC": 1.14,
             "cumCdd24": 474.0,
             "cumHdd18": 1231.8
           },
           "priorYear": {
             "months": 12,
-            "avgTAnomC": 0.41,
+            "avgTAnomC": 0.95,
             "cumCdd24": 449.0,
             "cumHdd18": 1274.7
           },
           "deltaCdd24": 25.0,
           "deltaHdd18": -42.9,
-          "climateTag": "2025全年10大负荷中心累计 CDD24=474.0℃·日、HDD18=1231.8℃·日；7月（10,226亿千瓦时）、8月（10,154亿千瓦时）连续两月单月破万亿度，10月华东华中罕见晚秋高温推升当月居民用电 +23.9%。"
+          "climateTag": "2025全年10大负荷中心累计 CDD24=474.0℃·日、HDD18=1231.8℃·日；7月（10,226亿千瓦时）、8月（10,154亿千瓦时）连续两月单月破万亿度，10月居民生活用电同比增长23.9%。"
         },
         "sectors": [
           {
@@ -908,7 +908,7 @@
         "climateCoupling": {
           "current": {
             "months": 12,
-            "avgTAnomC": 0.41,
+            "avgTAnomC": 0.95,
             "cumCdd24": 449.0,
             "cumHdd18": 1274.7
           },
@@ -1019,9 +1019,9 @@
       {
         "province": "广西",
         "period": "2026-10",
-        "wholeSocietyYiKWh": "未发布",
-        "wholeSocietyYoYPct": "未发布",
-        "industrialElecNote": "10月有色金属冶炼及压延加工业当月用电 44.95 亿千瓦时（同比 +0.9%），氧化铝与电解铝负荷基本稳产",
+        "wholeSocietyYiKWh": 257.98,
+        "wholeSocietyYoYPct": 7.0,
+        "industrialElecNote": "广西电网初步数据。工业用电156.22亿千瓦时，同比增长5.4%；第三产业增长15.6%。",
         "indVaYoYPct": -1.5,
         "seriesCode": "M6314426 / M6314439 / M0004465",
         "toolHref": "#tools/lmdi-econ"
@@ -1031,7 +1031,7 @@
         "period": "2026-10",
         "wholeSocietyYiKWh": "未发布",
         "wholeSocietyYoYPct": "未发布",
-        "industrialElecNote": "10月转入平枯水衔接期（澜沧江降水距平 -69.7%、金沙江 -64.3%），绿色铝硅维持刚性生产，规上工业增加值 +1.9%",
+        "industrialElecNote": "10月规上工业增加值增长1.9%。累计电量差分仅作旁证，不作为单月直接发布值。",
         "indVaYoYPct": 1.9,
         "seriesCode": "M0004480 / S0029488",
         "toolHref": "#tools/lmdi-econ"
@@ -1041,7 +1041,7 @@
         "period": "2026-10",
         "wholeSocietyYiKWh": "未发布",
         "wholeSocietyYoYPct": "未发布",
-        "industrialElecNote": "10月乌江流域降水较常年偏多 +26.5%，算力集群、磷煤化工与新能源材料拉动规上工业增加值高增 +9.5%",
+        "industrialElecNote": "规上工业增加值与全社会用电量统计范围不同，不据工业增速补推缺失电量。",
         "indVaYoYPct": 9.5,
         "seriesCode": "M0004477 / S0029481",
         "toolHref": "#tools/econ"
@@ -1051,7 +1051,7 @@
         "period": "2026-10",
         "wholeSocietyYiKWh": 51.11,
         "wholeSocietyYoYPct": 11.11,
-        "industrialElecNote": "10月全社会用电 51.11 亿千瓦时（同比 +11.11%），其中工业用电 16.41 亿千瓦时（+0.67%），封关运作带动三产文旅与充换电高增",
+        "industrialElecNote": "10月全社会用电 51.11 亿千瓦时（同比 +11.11%），其中工业用电 16.41 亿千瓦时（+0.67%）。工业用电、规上工业增加值与全社会用电范围不同。",
         "indVaYoYPct": -17.6,
         "seriesCode": "M6310014 / M6407518 / M0004468",
         "toolHref": "#tools/econ"
@@ -1549,7 +1549,7 @@
       {
         "id": "GUARD-04",
         "title": "把关四：分布式光伏大省（鲁、苏、浙、冀、粤）与自备电厂大省（鲁、疆、蒙、桂、滇）表观售电量固定提示",
-        "summary": "2026年10月国家能源局全口径全社会用电量同比 +1.6%（8,709亿度），而国家统计局规上工业发电量同比 -2.1%（7,939.7亿度），两者相差 3.7 个百分点！核心成因在于统计局规上发电未纳入户用、商户及规下企业分布式光伏：在分布式光伏大省（山东、江苏、浙江、河北、广东），晴好午间工商业屋顶自发自用显著压低公用电网表观售电量与统调午间负荷；在自备电厂大省（山东、新疆、内蒙古、广西、云南），电解铝、铁合金、煤化工配套燃煤自备机组网外直供，研判工业景气时严禁将公用网表观售电增速直接等同于全口径工业用电增速。"
+        "summary": "2026年10月国家能源局全口径全社会用电量同比 +1.6%（8,709亿度），而国家统计局规上工业发电量同比 -2.1%（7,939.7亿度），两者相差3.7个百分点。两者统计范围不同。分布式光伏自发自用可能减少电网售电量，但不能由增速差反推其贡献。在自备电厂大省（山东、新疆、内蒙古、广西、云南），电解铝、铁合金、煤化工配套燃煤自备机组网外直供，研判工业景气时严禁将公用网表观售电增速直接等同于全口径工业用电增速。"
       }
     ],
     "provincialSelfGenAlerts": {

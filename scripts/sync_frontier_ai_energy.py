@@ -328,9 +328,15 @@ def stage_frontier_digest_drafts(inspected: list[dict[str, Any]]) -> int:
     import os as _os
     REVIEW_DIGEST.mkdir(parents=True, exist_ok=True)
     digest_path = DATA / "digest.json"
+    from digest_drafts import open_draft, save_draft
+
+    now = datetime.now(CHINA)
+    published = set()
     existing_urls: set[str] = set()
     if digest_path.is_file():
         for d in json.loads(digest_path.read_text(encoding="utf-8")).get("days", []):
+            if d.get("items"):
+                published.add(d["date"])
             for it in d.get("items", []):
                 for s in it.get("sources", []):
                     if s.get("url"):
@@ -339,6 +345,8 @@ def stage_frontier_digest_drafts(inspected: list[dict[str, Any]]) -> int:
     staged = 0
     by_date: dict[str, list[dict[str, Any]]] = {}
     for item in inspected:
+        if open_draft(REVIEW_DIGEST, item.get("date"), now, published) is None:
+            continue
         u_norm = item["url"].rstrip("/")
         if u_norm in existing_urls:
             continue
@@ -404,10 +412,10 @@ def stage_frontier_digest_drafts(inspected: list[dict[str, Any]]) -> int:
 
     for d_str, new_items in by_date.items():
         draft_p = REVIEW_DIGEST / f"{d_str}.json"
-        if draft_p.is_file():
-            draft = json.loads(draft_p.read_text(encoding="utf-8"))
-        else:
-            draft = {"date": d_str, "status": "pending", "items": []}
+        previous = open_draft(REVIEW_DIGEST, d_str, now, published)
+        if previous is None:
+            continue
+        draft = {**previous, "items": list(previous.get("items", []))}
         cur_urls = {s.get("url", "").rstrip("/") for it in draft.get("items", []) for s in it.get("sources", [])}
         added_here = 0
         for ni in new_items:
@@ -419,7 +427,7 @@ def stage_frontier_digest_drafts(inspected: list[dict[str, Any]]) -> int:
                 staged += 1
         if added_here:
             draft["status"] = "pending"
-            draft_p.write_text(json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            save_draft(draft_p, previous, draft)
     return staged
 
 def main() -> int:

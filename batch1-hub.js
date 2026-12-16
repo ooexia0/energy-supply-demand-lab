@@ -64,7 +64,7 @@
             '<b>查阅 ' + termCnt + ' 项词条与换算公式 →</b>' +
           '</a>' +
           '<a class="b1-pillar is-live" href="#knowledge/mechanisms">' +
-            '<span class="b1-badge live">原文核准 · ' + mechCnt + ' 项核心制度</span>' +
+            '<span class="b1-badge live">政策依据 · ' + mechCnt + ' 项核心制度</span>' +
             '<h3>市场与政策机制详解</h3>' +
             '<p>逐项拆解天然气上下游价格联动、电煤长协双轨、全国统一市场“1+N”、省间与南方区域现货衔接、136号文2025-06-01新老划断、煤电抽蓄容量电价、绿证无偿划转边界与非化石跨省抵扣（附依据文号与周三新规巡检）。</p>' +
             '<b>查阅 ' + mechCnt + ' 项核心机制详解卡 →</b>' +
@@ -239,11 +239,14 @@
       let activeTheme = themeOrder.includes(preFilter) ? preFilter : '';
       let query = (!activeTheme && preFilter.startsWith('MECH-')) ? preFilter : '';
 
+      const direct = cards.some(c => c.id === query);
+      const spot = '<div id="b2-spot-ledger-box"></div>';
       mount.innerHTML =
         '<div class="b1-wrap">' +
           '<section class="b2-gov-banner" aria-label="机制详解卡主笔校对与防篡改红线">' +
-            '<div><strong>人工主笔校对责任制 · 新规只提醒绝不自动改写：</strong>本板块全部 15 张核心制度机制详解卡均由<strong>项目负责人 / 团队指定供需业务研究员</strong>逐条核对法规原文与发文字号后定稿签发；每周三凌晨 03:00 后台扫描新入库政策仅生成“待主笔人复核提醒单”，严禁大模型自动覆盖线上正文。</div>' +
+            '<div><strong>制度卡须经人工终审。</strong>主笔与校对人应逐条核对原文、文号和适用条件。校验日期不代表本次修订已经签发。周三新规巡检只作提醒，不自动修改正文。</div>' +
           '</section>' +
+          (direct ? '<details class="reading-intro"><summary>检索其他制度卡</summary>' : '') +
           '<div class="b1-toolbar">' +
             '<div class="b1-pills" role="group" aria-label="按供需制度主题筛选">' +
               '<button type="button" data-mech-theme="" aria-pressed="' + (activeTheme === '') + '">全部核心机制 (' + cards.length + ')</button>' +
@@ -256,9 +259,10 @@
               '<input type="search" id="b2-mech-q" value="' + esc(query) + '" placeholder="如：136号、2025年6月1日、1501号、165元、绿证无偿划转、省间现货、南方区域、天然气联动…">' +
             '</label>' +
           '</div>' +
-          '<div id="b2-spot-ledger-box"></div>' +
+          (direct ? '</details>' : spot) +
           '<div class="b1-status" id="b2-mech-status" aria-live="polite"></div>' +
           '<div class="b1-term-list" id="b2-mech-list"></div>' +
+          (direct ? spot : '') +
         '</div>';
 
       const listEl = mount.querySelector('#b2-mech-list');
@@ -391,7 +395,9 @@
           return words.every(w => hay.includes(w));
         });
 
-        statusEl.textContent = '共展示 ' + filtered.length + ' / ' + cards.length + ' 张已核准核心制度与市场机制详解卡（均已核齐依据文号、生效划断时点与校验日期）';
+        const pending = filtered.filter(c => c.reviewStatus === 'pending_manual_review').length;
+        statusEl.textContent = '展示 ' + filtered.length + ' / ' + cards.length + ' 张制度与市场机制卡' +
+          (pending ? '，其中 ' + pending + ' 张修订待人工终审。' : '。');
         if (!filtered.length) {
           listEl.innerHTML = '<p class="b1-empty">未找到匹配的机制详解卡，请清空关键词或切换至“全部核心机制”。</p>';
           return;
@@ -403,7 +409,7 @@
             '<header class="b1-term-head">' +
               '<div class="b2-mech-top">' +
                 '<div><span class="b1-tag">' + esc(THEME_LABELS[c.themeId] || c.themeId) + '</span><span class="b1-code">' + esc(c.id) + '</span></div>' +
-                '<span class="b2-verify-stamp">最近人工校验：' + esc(c.lastManualVerifiedDate) + '</span>' +
+                '<span class="b2-verify-stamp">' + (c.reviewStatus === 'pending_manual_review' ? '本次修订待人工终审' : '最近人工校验：' + esc(c.lastManualVerifiedDate)) + '</span>' +
               '</div>' +
               '<h3>' + esc(c.title) + '</h3>' +
             '</header>' +

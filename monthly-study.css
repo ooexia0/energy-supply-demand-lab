@@ -1,0 +1,90 @@
+/* Monthly demand · isolated from the other dashboards. */
+.mo{--ink:#173f42;--muted:#526c72;--rule:#d9e5e3;--sea:#066960;min-width:0;max-width:100%;font:14px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mo *{box-sizing:border-box}
+.mo header,.mo-group,.mo-actions,.mo-key,.mo-strip,.mo-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.mo header{position:static;justify-content:space-between;padding:0;margin:0 0 14px;box-shadow:none;background:none;height:auto;border:0}
+.mo h2,.mo h3,.mo h4,.mo p{margin:0;padding:0;color:inherit;line-height:1.55;letter-spacing:0}
+.mo h2{font-size:clamp(19px,2vw,26px);margin-top:4px;color:#fff}
+.mo h3{font-size:18px}.mo h4{font-size:15px}
+.mo p,.mo footer{font-size:13px;color:var(--muted);line-height:1.75}
+.mo button,.mo select,.mo input{font:inherit;max-width:100%;width:auto;border-radius:6px;color:var(--ink);background:white;border:1px solid #c1d4d1;padding:6px 10px;margin:0;line-height:1.6;min-height:34px}
+.mo button,.mo select,.mo summary,.mo label.mo-only{cursor:pointer}
+.mo button{font-weight:600;font-size:13px}
+.mo button:hover,.mo select:hover{background:#e8f7f2;border-color:#33837a}
+.mo :focus-visible{outline:3px solid #e8ac4d;outline-offset:2px}
+.mo label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;flex-wrap:wrap}
+.mo input[type=number]{width:105px}.mo input[type=checkbox]{min-height:0;width:16px;height:16px;accent-color:var(--sea)}
+.mo a,.mo summary{color:#07675f;font-weight:600;text-underline-offset:4px}
+.mo-head{border-radius:14px;padding:22px 28px;background:linear-gradient(105deg,#103b41,#0d5856);color:#fff}
+.mo-head header{margin-bottom:16px}.mo-upper{font-size:12px;letter-spacing:.06em;color:#a8dad1}
+.mo-head button,.mo-head select{color:white;border-color:#6a9b9b;background:#17484b}
+.mo-head button:hover,.mo-head select:hover{background:#196961;color:white}.mo-head option{color:var(--ink);background:white}
+.mo-cards{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-top:1px solid #ffffff36;padding-top:16px}
+.mo-cards>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mo-cards>div+div{border-left:1px solid #ffffff30;padding-left:clamp(12px,3vw,42px)}
+.mo-cards strong{font-size:clamp(22px,2.35vw,31px);line-height:1.35;color:#fff;font-weight:650;letter-spacing:.01em}
+.mo-cards span,.mo-cards small{font-size:13px;color:#cbe2df}
+.mo-cards small{color:#b6eddc}
+.mo-progress tr:last-child>*{font-weight:650!important;background:#eff7f5!important}.mo .mo-reference{margin:9px 0 0;padding:0 5px}.mo-nav{gap:5px;padding:11px 0;border-bottom:1px solid #d4e0de}
+.mo-nav button{padding:8px 18px;border:0;color:#395b5c;background:transparent;font-size:14px}
+.mo-nav button[aria-pressed=true]{background:#09665e;color:white}
+.mo-box{min-width:0;max-width:100%;background:white;border:1px solid var(--rule);border-radius:12px;margin:14px 0 0;padding:20px 24px;scroll-margin-top:90px}
+.mo-strip{gap:10px 26px;padding:10px 14px;border-radius:6px;background:#f0f6f4;font-size:13px}
+.mo-strip b,.mo-loss b{color:#075e56;font-size:15px}
+.mo-strip b{margin-left:6px}
+.mo-plot,.mo-scroll{overflow:auto;max-width:100%;scrollbar-width:thin;scrollbar-color:#adc3c0 transparent}
+.mo-plot svg{display:block;width:100%;min-width:760px;max-height:290px}
+.mo-plot text{font:12px "Microsoft YaHei",sans-serif;fill:#456465}
+.mo-key{margin-top:13px;gap:22px;font-size:12px}
+.mo-key b:before{content:"";display:inline-block;vertical-align:middle;width:22px;border-top:3px solid #076a64;margin-right:6px}
+.mo-key b+b:before{border-top:2px dashed #bf591f}
+.mo-key span{color:var(--muted);margin-left:auto}
+.mo details{border:0;padding:0;margin:0;background:none}.mo summary{padding:9px 0 0;border-top:1px solid var(--rule);font-size:13px}
+.mo details[open] summary{margin-bottom:12px}
+.mo-scroll{max-height:450px}.mo table{width:100%;text-align:right;border-collapse:separate;border-spacing:0;white-space:nowrap;font:inherit;line-height:1.55}
+.mo table :is(th,td){padding:9px 12px;border:0;border-bottom:1px solid #e4eceb;vertical-align:middle;text-align:right;font-size:13px;background:white;color:var(--ink);font-weight:400}
+.mo table thead th{background:#edf3f3;position:sticky;top:0;color:#416064;font-weight:600;z-index:2}
+.mo table th:first-child{position:sticky;left:0;text-align:left;font-weight:600;z-index:1}
+.mo table thead th:first-child{z-index:3}
+.mo table tr:hover>*{background:#f5f9f8}
+.mo-scores tbody th button{border:0;background:transparent;min-height:0;padding:1px 6px}
+.mo-scores button[aria-pressed=true],.mo-best,.mo-tag{color:#076457;background:#dcf2eb;border-radius:5px;text-align:center}
+.mo-best{font-weight:bold;padding:3px 8px}.mo-tag{font-size:12px;padding:2px 7px}
+.mo-mark{color:#924116;background:#ffefdc}
+.mo .mo-note{padding-top:12px;font-size:12.5px}
+.mo-only{margin:12px 0}.mo-loss{margin-top:18px;background:#eff6f4;border-radius:8px;padding:16px}
+.mo-loss .mo-group{margin-top:12px}.mo-loss output{font-size:13px}
+.mo-method{display:grid;grid-template-columns:120px auto;align-items:baseline;gap:8px;border-top:1px solid var(--rule);padding:12px 0}
+.mo-source td:nth-last-child(-n+2){white-space:normal;min-width:142px;text-align:left}
+.mo-warn:not(:empty){color:#893912;border:1px solid #e9c79d;background:#fff9ef;padding:10px 16px;margin-top:12px}
+.mo footer{padding:14px 2px;background:none;text-align:left}
+@media(max-width:760px){
+.mo-head,.mo-box{padding:15px 12px;border-radius:9px}
+.mo-nav{display:grid;grid-template-columns:1fr 1fr}.mo-nav button{font-size:13px;padding:7px 2px}
+.mo-cards{grid-template-columns:1fr 1fr;row-gap:12px;padding-top:12px}
+.mo-cards>div:last-child{grid-column:span 2;padding:10px 0 0;border:0;border-top:1px solid #ffffff30}
+.mo-cards span,.mo-cards small{font-size:12px}
+.mo-strip,.mo-key{gap:5px 12px}.mo-strip{display:grid}.mo-strip b{font-size:14px}
+.mo-method{grid-template-columns:1fr}.mo h3{font-size:16px}.mo header{gap:10px}
+.mo :is(button,select,input){font-size:13px}.mo-group{gap:8px}
+.mo-plot svg{min-width:690px}.mo table :is(th,td){padding:8px 9px;font-size:12px}
+.mo-plot,.mo-scroll{scrollbar-width:auto}
+}
+@media print{
+@page{size:A4 portrait;margin:12mm}
+.mo{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12px}
+.mo .mo-nav,.mo-actions button,.mo-btn,.mo details:not([open]),.mo-box header .mo-group,.mo-only,.mo-warn{display:none!important}
+.mo-head{padding:12px 18px}.mo-head header{margin-bottom:8px}
+.mo-cards{padding-top:8px}.mo-cards strong{font-size:21px}
+.mo-head select{appearance:none}.mo h2{font-size:20px}.mo h3{font-size:16px}
+.mo-box{padding:12px 14px;margin-top:9px;break-inside:auto}
+.mo-box header,.mo-strip{break-after:avoid;margin-bottom:8px}
+.mo-plot,.mo-scroll{overflow:visible;max-height:none}
+.mo-plot svg{min-width:0;max-height:192px}
+.mo table :is(th,td){font-size:11px;padding:5px;white-space:normal;position:static}
+.mo table tr,.mo-method,.mo-loss,.mo-plot,.mo-box:has(.mo-scores){break-inside:avoid}
+.mo-source td:nth-last-child(-n+2){min-width:0}
+.mo footer,.mo p,.mo .mo-note,.mo-strip,.mo-key,.mo-scores button{font-size:11px}
+.mo table tr th button{font-size:11px}
+.mo .mo-strip b{font-size:12px}
+}

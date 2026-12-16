@@ -1,9 +1,12 @@
-"""Give each deployed browser asset (both first-screen and route-lazy-loaded) a name tied to its contents."""
+"""Package the static site in a fresh directory; keep the no-argument Pages entry point."""
+import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from shutil import copytree
+from tempfile import TemporaryDirectory
 from package_series import package_series
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,50 +14,50 @@ SITE = ROOT / "_site"
 ASSET = re.compile(r'((?:href|src)="\./)([^"?]+\.(?:css|js))"')
 
 
-def stage_hashed_file(relative: Path) -> str:
-    content = (ROOT / relative).read_bytes()
+def stage_hashed_file(relative: Path, root=ROOT, site=SITE) -> str:
+    if relative.anchor or '..' in relative.parts:
+        raise ValueError(f"Invalid site asset path: {relative}")
+    content = (root / relative).read_bytes()
     digest = hashlib.sha256(content).hexdigest()[:12]
     versioned = relative.with_name(f"{relative.stem}.{digest}{relative.suffix}")
-    dest = SITE / versioned
+    dest = site / versioned
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(content)
     # Also preserve unversioned path for direct inspection and fallback
-    (SITE / relative).parent.mkdir(parents=True, exist_ok=True)
-    (SITE / relative).write_bytes(content)
+    (site / relative).write_bytes(content)
     return "./" + versioned.as_posix()
 
 
-def install_asset(match):
+def install_asset(match, root=ROOT, site=SITE):
     relative = Path(match[2])
-    hashed_url = stage_hashed_file(relative)
+    hashed_url = stage_hashed_file(relative, root, site)
     return match[1] + hashed_url[2:] + '"'
 
 
-if __name__ == "__main__":
-    SITE.mkdir(exist_ok=True)
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
-    text_dir = ROOT / "data" / "policy-text"
+def _stage(root, site):
+    html = (root / "index.html").read_text(encoding="utf-8")
+    text_dir = root / "data" / "policy-text"
     index = (text_dir / "index.json").read_bytes()
     docs = json.loads(index)
     if docs.get("schemaVersion") != 1 or not docs.get("documents"):
         raise ValueError("The official policy reading collection is empty or invalid.")
-    catalog = json.loads((ROOT / "data" / "policies.json").read_text(encoding="utf-8-sig"))
+    catalog = json.loads((root / "data" / "policies.json").read_text(encoding="utf-8-sig"))
     expected = {item["id"] for item in catalog["items"]}
     if set(docs["documents"]) != expected:
         raise ValueError("The policy catalogue and its reading index describe different documents.")
     for document in docs["documents"].values():
         for attachment in document.get("attachments", []):
-            if attachment.get("path") and not (ROOT / attachment["path"]).is_file():
+            if attachment.get("path") and not (root / attachment["path"]).is_file():
                 raise FileNotFoundError(attachment["path"])
-    policy_site = SITE / "data" / "policy-text"
+    policy_site = site / "data" / "policy-text"
     copytree(text_dir, policy_site, dirs_exist_ok=True)
     version = hashlib.sha256(index).hexdigest()[:12]
 
     # Stage all root lazy-loadable *.js modules and build immutable hash manifest
     script_manifest = {}
-    for js_file in sorted(ROOT.glob("*.js")):
+    for js_file in sorted(root.glob("*.js")):
         rel = Path(js_file.name)
-        script_manifest[js_file.name] = stage_hashed_file(rel)
+        script_manifest[js_file.name] = stage_hashed_file(rel, root, site)
     manifest_json = json.dumps(script_manifest, ensure_ascii=False, separators=(",", ":"))
 
     html = html.replace(
@@ -62,20 +65,75 @@ if __name__ == "__main__":
         '<head>\n  <meta name="policy-text-version" content="' + version + '">\n  <script>window.LabScriptManifest=' + manifest_json + ';</script>',
         1,
     )
-    (SITE / "index.html").write_text(ASSET.sub(install_asset, html), encoding="utf-8")
-    copytree(ROOT / "assets", SITE / "assets", dirs_exist_ok=True)
-    package_series(ROOT / "data" / "lab-series", SITE / "assets" / "lab-series")
+    updates = root / "data" / "forecast" / "monthly-updates.csv"
+    if updates.exists() and len(updates.read_text(encoding="utf-8-sig").strip().splitlines()) > 1:
+        html = html.replace("<head>", "<head><script>window.LabPublicMonthUpdates=true;</script>", 1)
+    html = ASSET.sub(lambda match: install_asset(match, root, site), html)
+    (site / "index.html").write_text(html, encoding="utf-8")
+    copytree(root / "assets", site / "assets", dirs_exist_ok=True)
+    package_series(root / "data" / "lab-series", site / "assets" / "lab-series")
 
-    weather_site = SITE / "data" / "weather"
+    weather_site = site / "data" / "weather"
     weather_site.mkdir(parents=True, exist_ok=True)
     for fname in ("latest.json", "monthly-degree-days.csv", "era5-extremes-1991-2026.json"):
-        src_f = ROOT / "data" / "weather" / fname
+        src_f = root / "data" / "weather" / fname
         if src_f.is_file():
             (weather_site / fname).write_bytes(src_f.read_bytes())
     for subdir in ("literature", "ontology", "ingest", "trends", "chunks", "knowledge", "calendar", "sources", "planning", "views", "econ", "briefs", "short-term", "forecast"):
-        src_d = ROOT / "data" / subdir
+        src_d = root / "data" / subdir
         if src_d.is_dir():
-            copytree(src_d, SITE / "data" / subdir, dirs_exist_ok=True)
-    kg_src = ROOT / "data" / "knowledge-graph.json"
+            copytree(src_d, site / "data" / subdir, dirs_exist_ok=True)
+    kg_src = root / "data" / "knowledge-graph.json"
     if kg_src.is_file():
-        (SITE / "data" / "knowledge-graph.json").write_bytes(kg_src.read_bytes())
+        (site / "data" / "knowledge-graph.json").write_bytes(kg_src.read_bytes())
+
+
+def package_site(root, site, *, sequence=None):
+    """Never merge into or remove an existing directory, including an empty one."""
+    root = Path(root).resolve()
+    site = Path(site).absolute()
+    if os.path.lexists(site):
+        raise FileExistsError(f"Output exists: {site}. Use --output NEW_DIRECTORY --sequence N.")
+    site = site.resolve()
+    if sequence is not None:
+        import local_release
+        local_release.check_sequence(sequence)
+        if site.is_relative_to(root):
+            raise ValueError("Local preview must be outside the source directory.")
+        local_release.outside_preview(site)
+    elif site != root / '_site':
+        raise ValueError('An independent preview requires --sequence N.')
+    site.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=site.parent, prefix='.package-') as tmp:
+        stage = Path(tmp) / 'site'
+        stage.mkdir()
+        _stage(root, stage)
+        if sequence is not None:
+            # Pages copies this CSV immediately after packaging. Seal it here for local previews.
+            csv = Path('data/energy-statistics.csv')
+            (stage / csv).write_bytes((root / csv).read_bytes())
+            receipt = local_release.seal(stage, sequence)
+        if os.path.lexists(site):
+            raise FileExistsError(site)
+        stage.rename(site)
+    if sequence is not None:
+        return {**receipt, 'site': str(site)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, help='New local preview directory outside this repository')
+    parser.add_argument('--sequence', type=int, help='Positive release order assigned before building')
+    args = parser.parse_args()
+    if (args.output is None) != (args.sequence is None):
+        parser.error('--output and --sequence must be supplied together.')
+    try:
+        result = package_site(ROOT, args.output or SITE, sequence=args.sequence)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    if result:
+        print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    main()

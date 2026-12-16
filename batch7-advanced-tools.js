@@ -1,8 +1,8 @@
 /* Batch 7 — Five Interconnected Advanced Quantitative Workbenches:
- *   1. #tools/econ-coupling      “电力—经济”双向耦合预测与景气反演工作台 (Forward IO+Elasticity + Supply Cap Feedback + Reverse Power-to-GDP Nowcasting & OOS Backtest)
+ *   1. #tools/econ-coupling      “电力—经济”双向耦合预测与景气反演工作台 (Forward IO+Elasticity + Supply Cap Feedback + Reverse Power-to-GDP Scenario Comparison)
  *   2. #tools/leap-forecast      LEAP 终端多部门能源需求与新电气化推演台 (SEI LEAP 4-Sector Bottom-Up Activity × Intensity × Electrification Tree 2025-2040)
  *   3. #tools/flex-demand        新型柔性负荷聚合与需求侧削峰填谷测算台 (EV/V2G + AIDC Batch + Commercial HVAC + Industrial Potline Peak Shaving & Top-50h Economics)
- *   4. #tools/green-power-carbon 产业“电—碳—算—氢”协同与绿电消纳核算台 (31-Province Grid + UHV Corridor Residual Carbon Factor, 24/7 Hourly CFE & Dual-Hub Cost)
+ *   4. #tools/green-power-carbon 产业“电—碳—算—氢”协同与绿电消纳核算台 (Scenario comparison, no inferred transfers or hourly matching)
  *   5. #tools/model-ensemble     多模型预测交叉对账与工具链总控台 (Top-Down Coupling × Dual-Peak Dedup × Bottom-Up LEAP × 19 Official Five-Year Plans Reconciliation)
  * Zero-retention browser RAM architecture: cross-tool parameter bus lives purely in window.LabToolBus (no localStorage / sessionStorage / indexedDB).
  */
@@ -90,7 +90,10 @@
     const regions = psb.regions || [];
     const ioSectors = ioData.sectors || [];
     const pemPeriods = pem?.monthlyMainTable?.periods || [];
-    const latestPem = pemPeriods[0] || {};
+    const latestPem = pemPeriods.find(p => p.periodId === pem.latestMatchedMonth && p.periodType === 'monthly');
+    const targetYm = /^\d{4}-(0[1-9]|1[0-2])$/.test(latestPem?.periodId) ? latestPem.periodId : null;
+    // weatherNorm uses administrative codes, whereas the sector model uses HI, GD, etc.
+    const weatherCodes = {'44':'GD', '46':'HI', '45':'GX', '53':'YN', '52':'GZ', '32':'JS', '33':'ZJ', '37':'SD'};
 
     const state = {
       mode: 'forward', // 'forward' | 'reverse'
@@ -108,6 +111,7 @@
       capRule: 'value_priority', // 'value_priority' | 'pro_rata'
       // Reverse mode ("电力看经济" Nowcasting)
       revTotalElecYoY: 5.1,
+      importedYm: null,
       revHeElecYoY: 2.1,
       revEqElecYoY: 9.4,
       revTertElecYoY: 7.6,
@@ -261,7 +265,7 @@
     }
 
     function runReverseNowcast(reg, cal) {
-      // Calibrate 2020->2024 relationship and test out-of-sample on 2024->2025 across all 10 regions!
+      // Ex-post comparison with 2025 electricity inputs, not a real-time forecast.
       const backtestRows = regions.map(r => {
         const c = calibrateRegion(r);
         const trueGdpYoY25 = ((c.gdp25 / c.gdp24) - 1) * 100;
@@ -315,8 +319,6 @@
         impliedGdpYoY,
         impliedIndVaYoY,
         impliedElasticity,
-        ciLow: impliedGdpYoY - mae * 1.15,
-        ciHigh: impliedGdpYoY + mae * 1.15,
         mae,
         sectorInversions,
         backtestRows
@@ -413,11 +415,12 @@
           '<rect x="' + (cx + 1).toFixed(1) + '" y="' + yPred.toFixed(1) + '" width="10" height="' + Math.max(1, y0 - yPred).toFixed(1) + '" fill="#C96442" opacity="' + (isAct ? '1' : '0.82') + '" rx="1.5"/>' +
           '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10.5" font-weight="' + (isAct ? '700' : '500') + '" fill="' + (isAct ? '#C96442' : '#4A463F') + '">' + esc(r.name) + '</text>';
       }).join('');
-      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="10省区样本外电力反演GDP回测对比">' + grid + bars + '</svg>';
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="全国与九省区2025年用电反演与基准表增速对照">' + grid + bars + '</svg>';
     }
 
     function redraw() {
-      const reg = regions.find(r => r.regionCode === state.regionCode) || regions[0];
+      const reg = regions.find(r => r.regionCode === state.regionCode);
+      if (!reg) { mount.innerHTML = '<p role="status">该地区产电基准缺失，暂停测算。</p>'; return; }
       const cal = calibrateRegion(reg);
       const fwd = runForward(reg, cal);
       const rev = runReverseNowcast(reg, cal);
@@ -438,29 +441,30 @@
         elec2035: y35.coupledElec,
         unclElec2030: y30.unclElec,
         cagr25_30,
+        reverseInputYm: state.importedYm,
+        reverseUse: '参数反演情景，非经济实绩',
         impliedNowcastGdpYoY: rev.impliedGdpYoY
       });
 
       const wnBus = bus().get('weatherNorm');
-      const lmdiBus = bus().get('lmdiEcon');
 
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
-          '跨工具协同与内存态数据总线',
-          '串联上游 <strong>气象与春节日历还原</strong>（剥离气温与春节噪音后的常温内生增速）、<strong>10省 LMDI 与 16 部门投入产出表</strong>（历史单耗趋势与产业链完全拉动系数）及 <strong>“电力看经济”高频监测主表</strong>，输出可直接一键送入 <strong>多模型组合预测与规划目标比对</strong>。',
+          '投入产出与电力经济耦合 · 情景试算',
+          '气象还原值只用于反向试算，须与所选地区及监测表当月（' + esc(targetYm || '缺失') + '）相符。其余分行业增速为参数假设。组合台只接收手动导入的正向用电情景。',
           linkChip('#tools/weather-norm', '上游：气象日历还原') +
           linkChip('#tools/lmdi-econ', '上游：LMDI与16部门产电传导') +
           linkChip('#econ', '数据：“电力看经济”高频主表') +
           linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
-          '<button type="button" class="s2-btn is-ghost" id="b7-ec-pull-wn">' + (wnBus ? '拉取已运行气象还原 (' + esc(wnBus.provName) + ' ' + signed(wnBus.normalizedYoY, 2) + '%)' : '套用2026最新气象还原基准') + '</button>' +
-          '<button type="button" class="s2-btn" id="b7-ec-push-ens">送入多模型组合预测比对 →</button>',
+          '<button type="button" class="s2-btn is-ghost" id="b7-ec-pull-wn">核对并导入气象还原值' + (wnBus ? '（' + esc(wnBus.provName) + ' ' + esc(wnBus.latestYm) + '）' : '') + '</button>' +
+          '<button type="button" class="s2-btn" id="b7-ec-push-ens">前往组合台确认导入正向情景 →</button>',
           state.notice
         ) +
         '<div class="s2-subtabs" role="tablist">' +
           '<button type="button" id="b7-ec-tab-fwd" aria-pressed="' + (state.mode === 'forward') + '">① 正向耦合预测与保供反馈（经济 → 电力 ⇄ 保供约束）</button>' +
-          '<button type="button" id="b7-ec-tab-rev" aria-pressed="' + (state.mode === 'reverse') + '">② 反向高频景气反演（“电力看经济”电量 → GDP/工业增加值回测）</button>' +
+          '<button type="button" id="b7-ec-tab-rev" aria-pressed="' + (state.mode === 'reverse') + '">② 反向试算（用电增速 → 经济与工业增加值增速）</button>' +
         '</div>' +
         '<div class="s2-toolbar">' +
           '<label>研究区域 <select id="b7-ec-reg">' +
@@ -475,19 +479,19 @@
                 '<option value="value_priority"' + (state.capRule === 'value_priority' ? ' selected' : '') + '>产电效率优先（柔性引导高载能错峰，优先保高技术与民生）</option>' +
                 '<option value="pro_rata"' + (state.capRule === 'pro_rata' ? ' selected' : '') + '>无差别等比例压限（粗放缺电对照）</option>' +
               '</select></label>'
-            : '<span style="font-size:0.84rem;color:#4A463F">国家统计局最新对账期：<strong>' + esc(pem.latestMatchedMonth || '2026-10') + '</strong>' + (lmdiBus ? ' · 已感知 LMDI 内存态：' + esc(lmdiBus.regionName) : '') + '</span>'
+            : '<span style="font-size:0.84rem;color:#4A463F">反演用电输入：<strong>' + (state.importedYm ? esc(reg.name + ' ' + state.importedYm) + ' 气象还原值' : '手动情景') + '</strong></span>'
           ) +
-          '<button type="button" class="s2-btn is-ghost" id="b7-ec-reset">恢复省区实测标定值</button>' +
-          '<button type="button" class="s2-btn is-ghost" id="b7-ec-csv">导出耦合测算 CSV</button>' +
+          '<button type="button" class="s2-btn is-ghost" id="b7-ec-reset">恢复情景初值</button>' +
+          '<button type="button" class="s2-btn is-ghost" id="b7-ec-csv">导出正向情景 CSV</button>' +
         '</div>' +
         (state.mode === 'forward' ? (
           '<div class="s2-kpis">' +
-            '<div class="s2-kpi"><span>2025 基期实测全社会用电</span><strong>' + fmt(cal.elec25, 0) + '<small>亿kWh</small></strong><em>“十四五”年均 ' + signed(cal.histElecCagr, 2) + '% · 产电弹性 ' + fmt(cal.apparentElast20_25, 2) + '</em></div>' +
+            '<div class="s2-kpi"><span>2025 产电基准表用电量</span><strong>' + fmt(cal.elec25, 0) + '<small>亿kWh</small></strong><em>“十四五”年均 ' + signed(cal.histElecCagr, 2) + '% · 产电弹性 ' + fmt(cal.apparentElast20_25, 2) + '</em></div>' +
             '<div class="s2-kpi"><span>2030 耦合预测用电量</span><strong>' + fmt(y30.coupledElec, 0) + '<small>亿kWh</small></strong><em>“十五五”耦合年均 ' + signed(cagr25_30, 2) + '%（无约束 ' + fmt(y30.unclElec, 0) + '）</em></div>' +
             '<div class="s2-kpi"><span>2035 远景耦合预测用电</span><strong>' + fmt(y35.coupledElec, 0) + '<small>亿kWh</small></strong><em>较 2025 基期净增 ' + signed(y35.coupledElec - cal.elec25, 0) + ' 亿kWh</em></div>' +
             '<div class="s2-kpi"><span>16部门外生冲击拉动电量</span><strong>' + signed(fwd.ioShockTotalElecBy2030, 1) + '<small>亿kWh/30年</small></strong><em>直接占 ' + fmt(fwd.ioDirectShare * 100, 0) + '% · 上游间接占 ' + fmt((1 - fwd.ioDirectShare) * 100, 0) + '%</em></div>' +
             '<div class="s2-kpi"><span>保供上限约束缺口（2030）</span><strong style="color:' + (y30.elecGap > 1 ? '#C96442' : '#0D6E5E') + '">' + fmt(y30.elecGap, 1) + '<small>亿kWh</small></strong><em>' + (y30.elecGap > 1 ? '触发电→经反向约束反馈' : '供电充裕，无产出拖累') + '</em></div>' +
-            '<div class="s2-kpi"><span>电→经反馈后实际 GDP 增速</span><strong>' + fmt(cagrGdpCoupled25_30, 2) + '<small>%/年</small></strong><em>2030 产出受限折损 ' + fmt(y30.gdpDragYi, 0) + ' 亿元不变价</em></div>' +
+            '<div class="s2-kpi"><span>供电约束下 GDP 情景增速</span><strong>' + fmt(cagrGdpCoupled25_30, 2) + '<small>%/年</small></strong><em>2030 产出受限折损 ' + fmt(y30.gdpDragYi, 0) + ' 亿元不变价</em></div>' +
           '</div>' +
           '<div class="s2-sliders">' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>宏观 GDP 目标年均增速（2026—2030）</span><output>' + fmt(state.gdpCagr, 2) + '%/年</output></div>' +
@@ -532,7 +536,7 @@
             '</div>' +
           '</div>' +
           '<div class="s2-card"><h3>2025—2035 逐年“经济 → 电力 ⇄ 保供反馈”双向核算明细表（' + esc(reg.name) + '）</h3>' +
-            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>年份</th><th>无约束 GDP（亿元不变价）</th><th>耦合实际 GDP（亿元）</th><th>无约束总用电（亿kWh）</th><th>供电/双控上限（亿kWh）</th><th>耦合均衡用电（亿kWh）</th><th>四大高载能用电</th><th>高技术装备用电</th><th>第三产业用电</th><th>保供受限 GDP 折损</th></tr></thead><tbody>' +
+            '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>年份</th><th>无约束 GDP（亿元不变价）</th><th>耦合情景 GDP（亿元）</th><th>无约束总用电（亿kWh）</th><th>供电/双控上限（亿kWh）</th><th>耦合均衡用电（亿kWh）</th><th>无约束高载能用电</th><th>无约束高技术装备用电</th><th>无约束第三产业用电</th><th>保供受限 GDP 折损</th></tr></thead><tbody>' +
               fwd.years.filter(x => [2025, 2026, 2027, 2028, 2029, 2030, 2032, 2035].includes(x.year)).map(x => {
                 const he = x.secVals.find(s => s.id === 'sec_he')?.elec || 0;
                 const eq = x.secVals.find(s => s.id === 'sec_eq')?.elec || 0;
@@ -554,16 +558,16 @@
           '</div>'
         ) : (
           '<div class="s2-kpis">' +
-            '<div class="s2-kpi"><span>输入气象还原后全社会用电</span><strong>' + signed(state.revTotalElecYoY, 2) + '<small>%</small></strong><em>加回表后光伏/自备修正后 ' + signed(rev.adjTotalElecYoY, 2) + '%</em></div>' +
-            '<div class="s2-kpi"><span>反演隐含不变价 GDP 增速</span><strong style="color:#0D6E5E">' + signed(rev.impliedGdpYoY, 2) + '<small>%</small></strong><em>反演置信带 [' + fmt(rev.ciLow, 2) + '%, ' + fmt(rev.ciHigh, 2) + '%]</em></div>' +
+            '<div class="s2-kpi"><span>全社会用电增速情景输入</span><strong>' + signed(state.revTotalElecYoY, 2) + '<small>%</small></strong><em>加回表后光伏/自备修正后 ' + signed(rev.adjTotalElecYoY, 2) + '%</em></div>' +
+            '<div class="s2-kpi"><span>反演隐含不变价 GDP 增速</span><strong style="color:#0D6E5E">' + signed(rev.impliedGdpYoY, 2) + '<small>%</small></strong><em>仅作参数敏感性分析，不替代统计核算</em></div>' +
             '<div class="s2-kpi"><span>反演规上/二产增加值增速</span><strong>' + signed(rev.impliedIndVaYoY, 2) + '<small>%</small></strong><em>按各省二产内部高载能与高技术增加值权重合成</em></div>' +
             '<div class="s2-kpi"><span>当前隐含电力消费弹性系数</span><strong>' + fmt(rev.impliedElasticity, 2) + '</strong><em>“十四五”实测平均弹性 ' + fmt(cal.apparentElast20_25, 2) + '</em></div>' +
-            '<div class="s2-kpi"><span>10省区样本外反演平均绝对误差</span><strong>' + fmt(rev.mae, 2) + '<small>个百分点</small></strong><em>仅用 2020—2024 标定，盲测 2025 真实 GDP 增速</em></div>' +
-            '<div class="s2-kpi"><span>最新高频全国全社会参考</span><strong>' + esc(latestPem.periodLabel || '2026年10月') + '</strong><em>点击顶栏可一键导入度日数气象校正与春节日历调整模型实时结果</em></div>' +
+            '<div class="s2-kpi"><span>全国与九省区反演平均绝对误差</span><strong>' + fmt(rev.mae, 2) + '<small>个百分点</small></strong><em>使用 2025 年电量事后反演，非事前预测误差</em></div>' +
+            '<div class="s2-kpi"><span>最新高频全国全社会参考</span><strong>' + esc(latestPem?.periodLabel || '当月缺失') + '</strong><em>仅接收同地区、同月份的用电还原值</em></div>' +
           '</div>' +
           '<div class="s2-sliders">' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>气象春节还原后全社会用电同比</span><output>' + signed(state.revTotalElecYoY, 2) + '%</output></div>' +
-              '<input type="range" id="b7-rev-tot" min="-2.0" max="12.0" step="0.1" value="' + state.revTotalElecYoY + '"><small>建议先在【气象与春节日历还原】剥离极端度日后再导入</small></div>' +
+              '<input type="range" id="b7-rev-tot" min="-2.0" max="12.0" step="0.01" value="' + state.revTotalElecYoY + '"><small>未导入时为手动假设，调整后不再沿用原导入标记。</small></div>' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>四大高载能行业用电同比</span><output>' + signed(state.revHeElecYoY, 1) + '%</output></div>' +
               '<input type="range" id="b7-rev-he" min="-8.0" max="12.0" step="0.2" value="' + state.revHeElecYoY + '"><small>高电耗权重但低增加值权重，防止“高载能拉高电量却高估 GDP”</small></div>' +
             '<div class="s2-slider"><div class="s2-slider-top"><span>高技术及装备制造业用电同比</span><output>' + signed(state.revEqElecYoY, 1) + '%</output></div>' +
@@ -574,9 +578,9 @@
               '<input type="range" id="b7-rev-btm" min="-0.5" max="1.5" step="0.05" value="' + state.revBtmPvOffsetPp + '"><small>鲁苏浙冀粤午间工商业屋顶光伏自发自用会压低电网表观售电增速</small></div>' +
           '</div>' +
           '<div class="s2-grid2">' +
-            '<div class="s2-card"><h3>10 省区严格样本外景气反演回测（2020—2024 标定 → 盲测 2025 实际 GDP 增速）</h3>' +
+            '<div class="s2-card"><h3>全国与九省区反演示例（2020—2024 标定，2025 年对照）</h3>' +
               '<div class="s2-legend">' +
-                '<span><i style="background:#2A2824;width:10px;height:10px;display:inline-block;margin-right:4px"></i>统计局公布 2025 实际 GDP 增速</span>' +
+                '<span><i style="background:#2A2824;width:10px;height:10px;display:inline-block;margin-right:4px"></i>产电基准表 2025 年 GDP 增速</span>' +
                 '<span><i style="background:#C96442;width:10px;height:10px;display:inline-block;margin-right:4px"></i>分行业电量结构反演 GDP 增速（平均绝对误差 ' + fmt(rev.mae, 2) + ' 个百分点）</span>' +
               '</div>' +
               buildBacktestSvg(rev.backtestRows, reg.regionCode) +
@@ -591,7 +595,7 @@
             '</div>' +
           '</div>' +
           (Array.isArray(reg.physicalOutputs2025YoY) && reg.physicalOutputs2025YoY.length ? (
-            '<div class="s2-card"><h3>' + esc(reg.name) + ' 重点工业品实物产量与行业用电产电背离实证校验（2025 基准）</h3>' +
+            '<div class="s2-card"><h3>' + esc(reg.name) + ' 重点工业品产量与行业用电增速对照（2025 年基准表）</h3>' +
               '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>代表性工业品</th><th>实物产量同比</th><th>对应行业用电同比</th><th>产电传导与单耗机制诊断</th></tr></thead><tbody>' +
                 reg.physicalOutputs2025YoY.map(p =>
                   '<tr><td><strong>' + esc(p.product) + '</strong></td><td>' + signed(p.outputYoYPct, 1) + '%</td><td>' + signed(p.sectorElecYoYPct, 1) + '%</td><td style="text-align:left">' + esc(p.diagnosis) + '</td></tr>'
@@ -607,9 +611,12 @@
       bindById(wrap, 'b7-ec-tab-rev', 'click', () => { state.mode = 'reverse'; state.notice = ''; redraw(); });
       bindById(wrap, 'b7-ec-reg', 'change', e => {
         state.regionCode = e.target.value;
-        const nr = regions.find(r => r.regionCode === state.regionCode) || regions[0];
+        const nr = regions.find(r => r.regionCode === state.regionCode);
+        if (!nr) { redraw(); return; }
+        state.importedYm = null;
+        state.revTotalElecYoY = 5.1;
         const nc = calibrateRegion(nr);
-        state.gdpCagr = Number(clamp(nc.histGdpCagr * 0.94, 3.5, 6.5).toFixed(1));
+        state.gdpCagr = nr.regionCode === 'CN' ? 4.9 : Number(clamp(nc.histGdpCagr * 0.94, 3.5, 6.5).toFixed(1));
         state.notice = '已切换至 ' + nr.name + ' 2020—2025 不变价产电标定参数。';
         redraw();
       });
@@ -623,7 +630,7 @@
       bindById(wrap, 'b7-ec-cap', 'change', e => { state.supplyCapCagr = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-ec-iosec', 'change', e => { state.ioSectorIdx = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-ec-ioshock', 'change', e => { state.ioShockYiYuan = Number(e.target.value) || 0; redraw(); });
-      bindById(wrap, 'b7-rev-tot', 'change', e => { state.revTotalElecYoY = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-rev-tot', 'change', e => { state.revTotalElecYoY = Number(e.target.value); state.importedYm = null; state.notice = ''; redraw(); });
       bindById(wrap, 'b7-rev-he', 'change', e => { state.revHeElecYoY = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-rev-eq', 'change', e => { state.revEqElecYoY = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-rev-tert', 'change', e => { state.revTertElecYoY = Number(e.target.value); redraw(); });
@@ -631,30 +638,32 @@
 
       bindById(wrap, 'b7-ec-pull-wn', 'click', () => {
         const w = bus().get('weatherNorm');
-        if (w && Number.isFinite(w.normalizedYoY)) {
-          state.mode = 'reverse';
-          state.revTotalElecYoY = Number(clamp(w.normalizedYoY, -2, 12).toFixed(2));
-          state.notice = '已从【气象与春节日历还原】内存总线导入 ' + w.provName + '（' + w.latestYm + '）常温同日历内生同比 ' + signed(w.normalizedYoY, 2) + '%！';
+        if (!w || !Number.isFinite(w.normalizedYoY)) {
+          state.notice = '未导入：缺少有效气象还原值，请先运行气象校正工具。';
+        } else if (weatherCodes[w.provCode] !== reg.regionCode || w.provName !== reg.name) {
+          state.notice = '未导入：地区不符。气象序列为' + (w.provName || '未知地区') + '，当前选择' + reg.name + '。';
+        } else if (!targetYm || w.latestYm !== targetYm) {
+          state.notice = '未导入：月份不符。气象序列为 ' + (w.latestYm || '未知') + '，监测表当月为 ' + (targetYm || '缺失') + '。';
+        } else if (w.normalizedYoY < -2 || w.normalizedYoY > 12) {
+          state.notice = '未导入：还原增速超过当前试算范围（−2% 至 12%）。';
         } else {
           state.mode = 'reverse';
-          state.revTotalElecYoY = 4.85;
-          state.revEqElecYoY = 9.0;
-          state.revTertElecYoY = 7.4;
-          state.notice = '已套用 2026 年 1—10 月全国剥离暖秋与日历效应后的常温内生用电增速基准（+4.85%，高技术及装备 +9.0%）。';
+          state.importedYm = targetYm;
+          state.revTotalElecYoY = Number(w.normalizedYoY.toFixed(2));
+          state.notice = '已导入' + reg.name + ' ' + targetYm + ' 气象与日历调整后用电同比 ' + signed(state.revTotalElecYoY, 2) + '%，仅供情景反演。';
         }
         redraw();
       });
 
-      bindById(wrap, 'b7-ec-push-ens', 'click', () => {
-        location.hash = '#tools/model-ensemble';
-      });
+      bindById(wrap, 'b7-ec-push-ens', 'click', () => openEnsemble(reg.regionCode));
 
       bindById(wrap, 'b7-ec-reset', 'click', () => {
-        state.gdpCagr = Number(clamp(cal.histGdpCagr * 0.94, 3.5, 6.5).toFixed(1));
+        state.gdpCagr = reg.regionCode === 'CN' ? 4.9 : Number(clamp(cal.histGdpCagr * 0.94, 3.5, 6.5).toFixed(1));
         state.heDeltaPp = -1.8; state.eqDeltaPp = 2.8; state.tertDeltaPp = 0.9;
         state.intDriftPct = -0.15; state.supplyCapCagr = 6.5; state.ioShockYiYuan = 1500;
+        state.importedYm = null;
         state.revTotalElecYoY = 5.1; state.revHeElecYoY = 2.1; state.revEqElecYoY = 9.4; state.revTertElecYoY = 7.6; state.revBtmPvOffsetPp = 0.35;
-        state.notice = '已恢复 ' + reg.name + ' 实测标定初始参数。';
+        state.notice = '已恢复 ' + reg.name + ' 情景初始参数。';
         redraw();
       });
 
@@ -706,6 +715,7 @@
       bldElec2035: 70.5, // Urban/rural heat pump + commercial all-electric cooking/HVAC
       trnActivityCagr: 3.4,
       trnElec2035: 23.5, // EV passenger + electric heavy truck + shore/rail electrification
+      aidcImport: null,
       aidc2035YiKwh: 7800, // National scale (scaled proportionally for provincial archetypes)
       greenH2_2035YiKwh: 1850,
       hpCopDividend: 2.45, // End-use thermodynamic multiplier (heat pump COP & EV drivetrain vs fossil boiler/ICE)
@@ -714,6 +724,7 @@
 
     function applyLeapPreset(p) {
       state.preset = p;
+      state.aidcImport = null;
       if (p === 'conservative') {
         state.indActivityCagr = 2.3; state.indElec2035 = 34.5;
         state.bldActivityCagr = 2.7; state.bldElec2035 = 66.0;
@@ -733,7 +744,8 @@
     }
 
     function runLeapModel() {
-      const arch = ARCHETYPES.find(a => a.id === state.archId) || ARCHETYPES[0];
+      const arch = ARCHETYPES.find(a => a.id === state.archId);
+      if (!arch) return null;
       const scale = arch.elec2025YiKwh / 103682.0;
       // 1 亿kWh = 1.229 万tce = 0.0001229 亿tce (calorific equivalent: 860 kcal/kWh / 7000 kcal/kgce = 0.1229 kgce/kWh)
       const KWH_YI_TO_TCE_YI = 0.0001229;
@@ -782,7 +794,9 @@
         // Digital compute (AIDC) & Green Hydrogen explicit bottom-up branches (scaled to archetype)
         const aidcStock25 = 1700 * scale;
         const aidcTarget35 = state.aidc2035YiKwh * scale;
-        const aidcAddYiKwh = Math.max(0, (aidcTarget35 - aidcStock25) * sCurve);
+        const aidcAddYiKwh = state.aidcImport && yr !== 2025
+          ? state.aidcImport[yr] - aidcStock25
+          : Math.max(0, (aidcTarget35 - aidcStock25) * sCurve);
         const h2AddYiKwh = Math.max(0, (state.greenH2_2035YiKwh * scale - 65 * scale) * (t <= 5 ? (t / 5) * 0.24 : sCurve));
 
         const baseElecTce = indTfec * (indRate / 100) + bldTfec * (bldRate / 100) + trnTfec * (trnRate / 100);
@@ -916,6 +930,7 @@
 
     function redraw() {
       const res = runLeapModel();
+      if (!res) { mount.innerHTML = '<p role="status">该地区无终端能流基准，暂停测算。</p>'; return; }
       const r25 = res.rows[0], r28 = res.rows[1], r30 = res.rows[2], r35 = res.rows[3], r40 = res.rows[4];
       const elecCagr25_30 = (Math.pow(r30.wholeSocietyElecYiKwh / r25.wholeSocietyElecYiKwh, 1 / 5) - 1) * 100;
       const co2Delta35 = r35.directCo2YiTon - r25.directCo2YiTon;
@@ -935,21 +950,20 @@
         tfec2030: r30.tfecCalorific
       });
 
-      const aidcBus = bus().get('aidcForecast');
-
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
           'LEAP 自下而上终端能流树 × 跨工具联动',
-          '底数对齐中国电力企业联合会《中国电气化年度发展报告 2026》与全球 35 国终端能源平衡表，可一键导入 <strong>数据中心与算力用电需求推演</strong> 算力结果，并向 <strong>多模型组合预测与规划目标比对</strong> 输出自下而上全社会用电量。',
+          '以 2025 年为基期，按部门活动水平、能耗强度和电气化率试算。全国可导入算力分年情景，分省仅按基期用电量占比折算。算力和制氢新增用电分别按 55% 和 70% 计入终端增量，均为假设。',
           linkChip('#world/elec', '数据：全球35国电气化率') +
           linkChip('#tools/aidc-forecast', '上游：数据中心与算力用电需求推演') +
           linkChip('#briefs/SPECIAL-H2-ELEC-2028-2040', '专报：绿氢与工业电能替代') +
           linkChip('#briefs/SPECIAL-EV-V2G-2028-2040', '专报：车网互动与交通电动化') +
           linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
-          '<button type="button" class="s2-btn is-ghost" id="b7-lp-pull-aidc">' + (aidcBus ? '同步已运行算力台 (35年 ' + fmt(aidcBus.cn2035Yi, 0) + ' 亿度)' : '从四国算力基准同步算力电量') + '</button>' +
-          '<button type="button" class="s2-btn" id="b7-lp-push-ens">送入多模型组合预测比对 →</button>',
+          '<button type="button" class="s2-btn is-ghost" id="b7-lp-pull-aidc">导入算力台全国分年结果</button>' +
+          '<button type="button" class="s2-btn is-ghost" id="b7-lp-pull-base">导入全国算力基准表</button>' +
+          '<button type="button" class="s2-btn" id="b7-lp-push-ens">前往组合台确认导入 →</button>',
           state.notice
         ) +
         '<div class="s2-subtabs">' +
@@ -984,8 +998,8 @@
             '<input type="range" id="b7-lp-trne" min="9.0" max="38.0" step="0.5" value="' + state.trnElec2035 + '"><small>2025 全国交通 6.9%：新能源乘用车、换电重卡、高铁轨交与港口机场岸电</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>工业/建筑/交通有用能活动增速均值</span><output>' + fmt((state.indActivityCagr + state.bldActivityCagr + state.trnActivityCagr) / 3, 2) + '%/年</output></div>' +
             '<input type="range" id="b7-lp-act" min="1.5" max="4.8" step="0.1" value="' + ((state.indActivityCagr + state.bldActivityCagr + state.trnActivityCagr) / 3).toFixed(1) + '"><small>驱动粗钢、建筑面积与客货周转量底层终端有用能服务需求</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>数字支路：2035 全国算力中心耗电基准</span><output>' + fmt(state.aidc2035YiKwh, 0) + ' 亿kWh</output></div>' +
-            '<input type="range" id="b7-lp-aidc" min="4000" max="12500" step="100" value="' + state.aidc2035YiKwh + '"><small>2025 全国全口径存量 1,700 亿kWh（选分省基线时按电量权重自动折算）</small></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>数字支路：2035 全国算力中心耗电基准</span><output>' + fmt(state.aidcImport?.[2035] ?? state.aidc2035YiKwh, 0) + ' 亿kWh</output></div>' +
+            '<input type="range" id="b7-lp-aidc" min="' + Math.min(4000, state.aidcImport?.[2035] ?? 4000) + '" max="' + Math.max(12500, state.aidcImport?.[2035] ?? 12500) + '" step="' + (state.aidcImport ? 'any' : '100') + '" value="' + (state.aidcImport?.[2035] ?? state.aidc2035YiKwh) + '"><small>' + (state.aidcImport ? '已使用分年导入值；调整滑块将改回单一目标年情景。' : '单一目标年情景，按全国基期 1,700 亿千瓦时插算；分省按电量占比折算。') + '</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>原料支路：2035 全国绿氢与电制醇氨耗电</span><output>' + fmt(state.greenH2_2035YiKwh, 0) + ' 亿kWh</output></div>' +
             '<input type="range" id="b7-lp-h2" min="300" max="5550" step="50" value="' + state.greenH2_2035YiKwh + '"><small>对齐《绿氢及工业终端电能替代专报》化工合成氨/甲醇绿氢替代弹性</small></div>' +
         '</div>' +
@@ -1034,7 +1048,7 @@
       bindById(wrap, 'b7-lp-p-cons', 'click', () => { applyLeapPreset('conservative'); state.notice = '已切换至稳健节能情景。'; redraw(); });
       bindById(wrap, 'b7-lp-p-base', 'click', () => { applyLeapPreset('baseline'); state.notice = '已切换至“十五五”新电气化基准情景（2030 全国终端电气化率约 35%）。'; redraw(); });
       bindById(wrap, 'b7-lp-p-deep', 'click', () => { applyLeapPreset('deep_elec'); state.notice = '已切换至深度电能替代与 AI/绿氢高增情景。'; redraw(); });
-      bindById(wrap, 'b7-lp-arch', 'change', e => { state.archId = e.target.value; state.notice = ''; redraw(); });
+      bindById(wrap, 'b7-lp-arch', 'change', e => { state.archId = e.target.value; state.aidcImport = null; state.notice = ''; redraw(); });
       bindById(wrap, 'b7-lp-tce', 'change', e => { state.tceMethod = e.target.value; redraw(); });
       bindById(wrap, 'b7-lp-inde', 'change', e => { state.indElec2035 = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-lp-blde', 'change', e => { state.bldElec2035 = Number(e.target.value); redraw(); });
@@ -1046,30 +1060,35 @@
         state.trnActivityCagr = Number((v + 0.4).toFixed(2));
         redraw();
       });
-      bindById(wrap, 'b7-lp-aidc', 'change', e => { state.aidc2035YiKwh = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-lp-aidc', 'change', e => { state.aidc2035YiKwh = Number(e.target.value); state.aidcImport = null; state.notice = ''; redraw(); });
       bindById(wrap, 'b7-lp-h2', 'change', e => { state.greenH2_2035YiKwh = Number(e.target.value); redraw(); });
 
-      bindById(wrap, 'b7-lp-pull-aidc', 'click', () => {
+      function importAidc(fromTable) {
         const ab = bus().get('aidcForecast');
-        if (ab && Number.isFinite(ab.cn2035Yi)) {
-          state.aidc2035YiKwh = Math.round(clamp(ab.cn2035Yi, 4000, 12500));
-          state.notice = '已从【中美日欧算力用电预测】内存态同步 2035 年中国算力耗电 ' + fmt(state.aidc2035YiKwh, 0) + ' 亿千瓦时！';
+        const targets = cnAidc.scenarios?.baseline?.targetTotalTWh;
+        const years = [2028, 2030, 2035, 2040];
+        const values = Object.fromEntries(years.map(y => [y, fromTable ? targets?.[y] * 10 : ab?.['cn' + y + 'Yi']]));
+        if (state.archId !== 'CN') {
+          state.notice = '未导入：全国算力情景不能直接用于分省测算。';
+        } else if (years.some(y => !Number.isFinite(values[y]) || values[y] < 1700)) {
+          state.notice = '未导入：全国分年结果缺失或低于当前模型的算力存量，请检查来源。';
         } else {
-          const defTwh = cnAidc?.scenarios?.baseline?.target2035TWh || 780;
-          state.aidc2035YiKwh = Math.round(Number(defTwh) * 10);
-          state.notice = '已同步站内《四国算力预测基准库》中国 2035 基准值（' + fmt(state.aidc2035YiKwh, 0) + ' 亿千瓦时）。';
+          state.aidcImport = values;
+          state.notice = '已导入' + (fromTable ? '基准表' : '算力台') + '全国 2028、2030、2035、2040 年算力电量，分别为 ' + years.map(y => fmt(values[y], 1)).join('、') + ' 亿千瓦时。';
         }
         redraw();
-      });
-
-      bindById(wrap, 'b7-lp-push-ens', 'click', () => { location.hash = '#tools/model-ensemble'; });
+      }
+      bindById(wrap, 'b7-lp-pull-aidc', 'click', () => importAidc(false));
+      bindById(wrap, 'b7-lp-pull-base', 'click', () => importAidc(true));
+      bindById(wrap, 'b7-lp-push-ens', 'click', () => openEnsemble(res.arch.id));
 
       bindById(wrap, 'b7-lp-csv', 'click', () => {
-        const headers = ['archetype', 'year', 'tfec_calorific_yi_tce', 'elec_yi_tce', 'coal_yi_tce', 'oil_yi_tce', 'gas_yi_tce', 'overall_elec_rate_pct', 'industry_elec_pct', 'buildings_elec_pct', 'transport_elec_pct', 'whole_society_elec_yi_kwh', 'direct_co2_yi_ton'];
+        const headers = ['archetype', 'year', 'tfec_calorific_yi_tce', 'elec_yi_tce', 'coal_yi_tce', 'oil_yi_tce', 'gas_yi_tce', 'overall_elec_rate_pct', 'industry_elec_pct', 'buildings_elec_pct', 'transport_elec_pct', 'whole_society_elec_yi_kwh', 'direct_co2_yi_ton', 'aidc_yi_kwh', 'aidc_basis'];
         const csvRows = res.rows.map(r => [
           res.arch.id, r.year, r.tfecCalorific.toFixed(3), r.elecTce.toFixed(3), r.coalTce.toFixed(3),
           r.oilTce.toFixed(3), r.gasTce.toFixed(3), r.overallRate.toFixed(2), r.indRate.toFixed(2),
-          r.bldRate.toFixed(2), r.trnRate.toFixed(2), r.wholeSocietyElecYiKwh.toFixed(1), r.directCo2YiTon.toFixed(3)
+          r.bldRate.toFixed(2), r.trnRate.toFixed(2), r.wholeSocietyElecYiKwh.toFixed(1), r.directCo2YiTon.toFixed(3),
+          r.aidcTotalYiKwh.toFixed(2), state.aidcImport ? '全国分年导入情景' : '目标年插算情景'
         ]);
         downloadCSV('leap-end-use-energy-electrification-' + res.arch.id + '.csv', headers, csvRows);
       });
@@ -1107,6 +1126,7 @@
 
     const state = {
       regionId: 'GD',
+      importedDispatch: null,
       horizonYear: 2030, // 2026 | 2030 | 2035
       season: 'summer', // 'summer' | 'winter'
       evHomeManagedPct: 55, // % of private home slow chargers under smart overnight scheduling
@@ -1127,15 +1147,7 @@
       const b25 = reg.base2025;
       const sc = reg.scenarios.baseline;
       const yr = state.horizonYear;
-      const scaleFactor = yr === 2026 ? 1.045 : yr === 2030 ? (sc.aidc2030YiKwh ? (1 + ((sc.tradEndogenousCagr26_30Pct || 3.6) / 100) * 5.2) : 1.24) : 1.42;
-
-      // Pull live dispatch peak if available from midlong-forecast for same region
-      const mlBus = bus().get('midlongForecast');
-      let dispatchPeakWanKw = b25.dispatchPeakLoad2025WanKw * (yr === 2026 ? 1.048 : yr === 2030 ? 1.255 : 1.44);
-      if (mlBus && mlBus.regionId === reg.id) {
-        if (yr === 2030 && mlBus.dispatchPeak2030) dispatchPeakWanKw = mlBus.dispatchPeak2030;
-        if (yr === 2035 && mlBus.dispatchPeak2035) dispatchPeakWanKw = mlBus.dispatchPeak2035;
-      }
+      const dispatchPeakWanKw = state.importedDispatch ?? (b25.dispatchPeakLoad2025WanKw * (yr === 2026 ? 1.048 : yr === 2030 ? 1.255 : 1.44));
 
       const evEnergyYiKwh = yr === 2026 ? b25.stock2025EvTotalYiKwh * 1.22 : yr === 2030 ? sc.ev2030YiKwh : sc.ev2035YiKwh;
       const aidcEnergyYiKwh = yr === 2026 ? b25.stock2025AidcYiKwh * 1.24 : yr === 2030 ? sc.aidc2030YiKwh : sc.aidc2035YiKwh;
@@ -1259,15 +1271,20 @@
     }
 
     function redraw() {
-      const reg = regions.find(r => r.id === state.regionId) || regions[0];
+      const reg = regions.find(r => r.id === state.regionId);
+      if (!reg) { mount.innerHTML = '<p role="status">该地区负荷基准缺失，暂停测算。</p>'; return; }
       const fx = computeFlex(reg);
 
       bus().publish('flexDemand', {
         toolId: 'flex-demand',
-        label: reg.name + ' · ' + state.horizonYear + '可靠削峰 ' + fmt(fx.totalFirmShaveWanKw, 0) + ' 万kW',
+        label: reg.name + ' · ' + state.horizonYear + ' 典型日净降峰 ' + fmt(fx.netPeakBefore - fx.netPeakAfter, 2) + ' 万千瓦',
         regionId: reg.id,
         regionName: reg.name,
         horizonYear: state.horizonYear,
+        season: state.season,
+        netPeakBefore: fx.netPeakBefore,
+        netPeakAfter: fx.netPeakAfter,
+        netShaveWanKw: fx.netPeakBefore - fx.netPeakAfter,
         firmShaveWanKw: fx.totalFirmShaveWanKw,
         shavePctOfPeak: fx.shavePctOfPeak
       });
@@ -1276,15 +1293,16 @@
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
-          '规划前端需求侧资源聚合 × 现有工具协同',
-          '直接调用 <strong>电力技术经济基准参数对比</strong> 已核验同时率与 VPP/储能基准参数、<strong>中长期电力电量需求情景预测</strong> 分省统调峰值及 <strong>8760h 负荷持续曲线</strong> 尖峰 50 小时特征，测算结果一键回传 <strong>多模型组合预测与规划目标比对</strong> 冲减净统调峰值。（严守规划前端边界：不替代配电网台区重过载潮流校核与 8760h 机组组合模拟）',
+          '需求侧资源聚合 · 典型日情景',
+          '默认按 2025 年统调峰值的 1.048、1.255、1.44 倍分别试算 2026、2030、2035 年，可手动导入同地区同年统调峰值。净降峰取调节前后两条净负荷曲线各自的最大值之差，不等同于资源容量。已包含的有序充电不得重复计入；组合台仅并列对照。',
           linkChip('#tools/params', '上游：40项权威核验参数库') +
           linkChip('#tools/load-balance', '上游：8760h尖峰50h持续曲线') +
           linkChip('#tools/midlong-forecast', '上游：双口径统调负荷预测') +
           linkChip('#tools/security', '联动：迎峰保供有效容量校核') +
           linkChip('#tools/model-ensemble', '下游：多模型组合预测与规划目标比对'),
-          '<button type="button" class="s2-btn is-ghost" id="b7-fd-sync">套用参数库推荐核验值</button>' +
-          '<button type="button" class="s2-btn" id="b7-fd-push">送入多模型组合预测冲减峰值 →</button>',
+          '<button type="button" class="s2-btn is-ghost" id="b7-fd-pull">导入同年中长期统调峰值</button>' +
+          '<button type="button" class="s2-btn is-ghost" id="b7-fd-sync">套用演示参数</button>' +
+          '<button type="button" class="s2-btn" id="b7-fd-push">前往组合台核对典型日净峰 →</button>',
           state.notice
         ) +
         '<div class="s2-toolbar">' +
@@ -1301,8 +1319,8 @@
           '<button type="button" class="s2-btn is-ghost" id="b7-fd-csv">导出柔性调峰台账 CSV</button>' +
         '</div>' +
         '<div class="s2-kpis">' +
-          '<div class="s2-kpi"><span>基准公网统调最高负荷</span><strong>' + fmt(fx.dispatchPeakWanKw, 0) + '<small>万千瓦</small></strong><em>' + state.horizonYear + ' 年未实施主动需求响应前</em></div>' +
-          '<div class="s2-kpi"><span>五类资源聚合可靠削峰容量</span><strong style="color:#0D6E5E">' + fmt(fx.totalFirmShaveWanKw, 0) + '<small>万千瓦</small></strong><em>占统调最高负荷 <strong>' + fmt(fx.shavePctOfPeak, 2) + '%</strong>（对齐5%能力目标）</em></div>' +
+          '<div class="s2-kpi"><span>基准公网统调最高负荷</span><strong>' + fmt(fx.dispatchPeakWanKw, 0) + '<small>万千瓦</small></strong><em>' + state.horizonYear + (state.importedDispatch ? ' 年中长期情景已导入' : ' 年倍率假设') + '</em></div>' +
+          '<div class="s2-kpi"><span>五类资源聚合可靠削峰容量</span><strong style="color:#0D6E5E">' + fmt(fx.totalFirmShaveWanKw, 0) + '<small>万千瓦</small></strong><em>占统调最高负荷 <strong>' + fmt(fx.shavePctOfPeak, 2) + '%</strong>（资源折算值）</em></div>' +
           '<div class="s2-kpi"><span>削峰后净负荷晚峰极值</span><strong>' + fmt(fx.netPeakAfter, 0) + '<small>万千瓦</small></strong><em>较响应前净峰值压降 ' + fmt(fx.netPeakBefore - fx.netPeakAfter, 0) + ' 万千瓦</em></div>' +
           '<div class="s2-kpi"><span>傍晚 3 小时最大净爬坡压降</span><strong>-' + fmt(Math.max(0, fx.ramp3hBefore - fx.ramp3hAfter), 0) + '<small>万kW/3h</small></strong><em>由 ' + fmt(fx.ramp3hBefore, 0) + ' 降至 ' + fmt(fx.ramp3hAfter, 0) + ' 万kW/3h</em></div>' +
           '<div class="s2-kpi"><span>年午间光伏与后夜填谷消纳</span><strong>' + fmt(fx.annualValleyFillYiKwh, 1) + '<small>亿kWh/年</small></strong><em>有效缓解午间负电价与弃风弃光</em></div>' +
@@ -1341,14 +1359,27 @@
             fx.resources.map(r =>
               '<tr><td style="text-align:left"><strong>' + esc(r.name) + '</strong></td><td>' + fmt(r.rawWanKw, 1) + '</td><td>' + fmt((r.firmWanKw / Math.max(0.01, r.rawWanKw)) * 100, 0) + '%</td><td><strong style="color:#0D6E5E">' + fmt(r.firmWanKw, 1) + '</strong></td><td>' + fmt((r.firmWanKw / Math.max(0.1, fx.totalFirmShaveWanKw)) * 100, 1) + '%</td><td style="text-align:left">' + esc(r.paramRef) + '</td></tr>'
             ).join('') +
-            '<tr class="is-total"><td style="text-align:left"><strong>五类需求侧资源聚合合计</strong></td><td>' + fmt(fx.resources.reduce((s, x) => s + x.rawWanKw, 0), 1) + '</td><td>综合有效折算</td><td><strong>' + fmt(fx.totalFirmShaveWanKw, 1) + '</strong></td><td>100.0%</td><td style="text-align:left">折占 ' + state.horizonYear + ' 年统调最高负荷 ' + fmt(fx.shavePctOfPeak, 2) + '%（满足发改运行需求侧响应能力要求）</td></tr>' +
+            '<tr class="is-total"><td style="text-align:left"><strong>五类需求侧资源聚合合计</strong></td><td>' + fmt(fx.resources.reduce((s, x) => s + x.rawWanKw, 0), 1) + '</td><td>综合有效折算</td><td><strong>' + fmt(fx.totalFirmShaveWanKw, 1) + '</strong></td><td>' + (fx.totalFirmShaveWanKw > 0 ? '100.0%' : '—') + '</td><td style="text-align:left">折占 ' + state.horizonYear + ' 年统调最高负荷 ' + fmt(fx.shavePctOfPeak, 2) + '%（不作达标判断）</td></tr>' +
           '</tbody></table></div>' +
         '</div>';
 
       mount.replaceChildren(wrap);
 
-      bindById(wrap, 'b7-fd-reg', 'change', e => { state.regionId = e.target.value; redraw(); });
-      bindById(wrap, 'b7-fd-yr', 'change', e => { state.horizonYear = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-fd-reg', 'change', e => { state.regionId = e.target.value; state.importedDispatch = null; state.notice = ''; redraw(); });
+      bindById(wrap, 'b7-fd-yr', 'change', e => { state.horizonYear = Number(e.target.value); state.importedDispatch = null; state.notice = ''; redraw(); });
+      bindById(wrap, 'b7-fd-pull', 'click', () => {
+        const ml = bus().get('midlongForecast');
+        const peak = ml?.['dispatchPeak' + state.horizonYear];
+        if (ml?.regionId !== reg.id || !Number.isFinite(peak) || peak <= 0) {
+          state.notice = '未导入：缺少同地区、同年中长期统调峰值。';
+        } else {
+          state.importedDispatch = peak;
+          state.evHomeManagedPct = 0;
+          state.evFastV2gPct = 0;
+          state.notice = '已导入统调峰值。两项充电响应率已归零，以免重复扣减；仅可另计未包含的增量资源。';
+        }
+        redraw();
+      });
       bindById(wrap, 'b7-fd-sea', 'change', e => { state.season = e.target.value; redraw(); });
       bindById(wrap, 'b7-fd-evh', 'change', e => { state.evHomeManagedPct = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-fd-evf', 'change', e => { state.evFastV2gPct = Number(e.target.value); redraw(); });
@@ -1357,16 +1388,22 @@
       bindById(wrap, 'b7-fd-ind', 'change', e => { state.indFlexPct = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-fd-hrs', 'change', e => { state.peakCallHoursYr = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-fd-sync', 'click', () => {
-        state.evHomeManagedPct = 60; state.evFastV2gPct = 35; state.aidcBatchShiftPct = 25; state.commHvacDrPct = 30; state.indFlexPct = 40; state.peakCallHoursYr = 40;
+        state.evHomeManagedPct = state.importedDispatch ? 0 : 60; state.evFastV2gPct = state.importedDispatch ? 0 : 35; state.aidcBatchShiftPct = 25; state.commHvacDrPct = 30; state.indFlexPct = 40; state.peakCallHoursYr = 40;
         state.notice = '已套用【电力技术经济基准参数对比】IEA/NREL/中电联核验同时率与广东/华东日前邀约响应补偿基准（' + fmt(verified.vppSubsidyKwh, 1) + ' 元/kWh，年调用 40h）。';
         redraw();
       });
-      bindById(wrap, 'b7-fd-push', 'click', () => { location.hash = '#tools/model-ensemble'; });
+      bindById(wrap, 'b7-fd-push', 'click', () => {
+        if (reg.id === 'CSG' || state.horizonYear === 2026) {
+          state.notice = '组合台仅对照全国及九省区 2030、2035 年典型日结果，当前地区或年份不适用。';
+          redraw();
+        } else openEnsemble(reg.id);
+      });
       bindById(wrap, 'b7-fd-csv', 'click', () => {
-        const headers = ['region', 'horizon_year', 'season', 'resource_name', 'raw_capacity_wan_kw', 'firm_peak_shaving_wan_kw', 'share_of_dispatch_peak_pct', 'parameter_basis'];
+        const headers = ['region', 'horizon_year', 'season', 'resource_name', 'raw_capacity_wan_kw', 'firm_peak_shaving_wan_kw', 'share_of_dispatch_peak_pct', 'parameter_basis', 'scenario_net_peak_before_wan_kw', 'scenario_net_peak_after_wan_kw', 'scenario_net_shave_wan_kw'];
         const rows = fx.resources.map(r => [
           reg.name, state.horizonYear, state.season, r.name, r.rawWanKw.toFixed(2), r.firmWanKw.toFixed(2),
-          ((r.firmWanKw / Math.max(1, fx.dispatchPeakWanKw)) * 100).toFixed(3), r.paramRef
+          ((r.firmWanKw / Math.max(1, fx.dispatchPeakWanKw)) * 100).toFixed(3), r.paramRef,
+          fx.netPeakBefore.toFixed(2), fx.netPeakAfter.toFixed(2), (fx.netPeakBefore - fx.netPeakAfter).toFixed(2)
         ]);
         downloadCSV('flexible-demand-response-' + reg.id + '-' + state.horizonYear + '.csv', headers, rows);
       });
@@ -1379,6 +1416,300 @@
    * 4. #tools/green-power-carbon — 产业“电—碳—算—氢”协同与绿电消纳核算台
    * ========================================================================= */
   async function greenPowerCarbon(mount) {
+    mount.innerHTML = '<p class="b1-loading" role="status">正在加载分省发电结构与通道示意资料…</p>';
+    const atlas = await loadJson('./assets/public-data/provincial-supply-demand-atlas.json');
+
+    const provList = Object.values(atlas.provinces || {}).filter(p =>
+      Number.isFinite(p.cleanPct) && p.cleanPct >= 0 && p.cleanPct <= 100
+    ).sort((a, b) => (a.rank2025 || 99) - (b.rank2025 || 99));
+    if (provList.length < 2) {
+      mount.innerHTML = '<p role="status">有完整清洁发电占比的省区不足两个，暂停两地比较。</p>';
+      return;
+    }
+    const corridors = atlas.corridors || [];
+
+    const ARCH_PROJECTS = [
+      {id: 'aidc_100mw', name: '万卡智算中心集群（100 MW IT · 全部投运 · 负载率 83% · PUE 1.18）', annualYiKwh: 100 * 0.83 * 1.18 * 8760 / 1e5, outputYiYuan: 125, flatLoadFactor: 0.83, scenarioSharePct: 80},
+      {id: 'battery_export', name: '出口型锂电池与光伏组件制造基地（年产值 200 亿元）', annualYiKwh: 11.20, outputYiYuan: 200, flatLoadFactor: 0.76, scenarioSharePct: 65},
+      {id: 'eaf_alu', name: '短流程电炉特钢 / 再生绿色铝材项目（年产值 150 亿元）', annualYiKwh: 21.50, outputYiYuan: 150, flatLoadFactor: 0.80, scenarioSharePct: 50},
+      {id: 'green_h2_nh3', name: '风光绿电制氢合成氨基地（300 MW 柔性电解槽）', annualYiKwh: 13.80, outputYiYuan: 32, flatLoadFactor: 0.52, scenarioSharePct: 90}
+    ];
+
+    const state = {
+      eastCode: '44',
+      westCode: '53',
+      projId: 'aidc_100mw',
+      ppaGreenSharePct: 80, // % annual volumetric green PPA / green direct connection
+      storage4hRatioPct: 25, // % 4h storage pairing assumption
+      greenPremiumFenKwh: 2.2, // 分/kWh environmental green certificate/PPA premium
+      carbonPriceYuanTon: 105, // 元/吨CO2 carbon market / CBAM shadow price
+      eastExternal:0, westExternal:0, externalClean:50, eastPrice:0.50, westPrice:0.50,
+      notice: ''
+    };
+
+    if (!provList.some(p => p.code === state.eastCode)) state.eastCode = provList.find(p => p.code !== state.westCode).code;
+    if (!provList.some(p => p.code === state.westCode)) state.westCode = provList.find(p => p.code !== state.eastCode).code;
+    if (provList.length < Object.keys(atlas.provinces).length) state.notice = '仅列有有效清洁发电占比的省区；缺数地区未参与比较。';
+
+    // Use explicit assumptions only. Neither the coverage gap nor configured transmission
+    // corridor volumes measure a province's physically delivered power purchases.
+    function evalProvinceHub(prov, side) {
+      const incoming = corridors.filter(c => c.to === prov.code);
+      const external = state[side + 'External'];
+      const blendedCleanPct = prov.cleanPct * (1 - external / 100) + state.externalClean * external / 100;
+      const gridFactorKgPerKwh = 0.815 * (1 - blendedCleanPct / 100);
+      const baseTariff = state[side + 'Price'];
+
+      // Project accounting
+      const proj = ARCH_PROJECTS.find(p => p.id === state.projId) || ARCH_PROJECTS[0];
+      const ppaFrac = state.ppaGreenSharePct / 100;
+      // Scenario only: contract coverage is assumed to have zero emissions.
+      const netEmissionFactor = gridFactorKgPerKwh * (1 - ppaFrac);
+      const annualCo2WanTon = (proj.annualYiKwh * 1e8 * netEmissionFactor) / 1e7; // 1e8 kWh * kg / 1000 / 10000 = 万吨
+      const carbonIntensityTonPerWanYuan = (annualCo2WanTon) / Math.max(1, proj.outputYiYuan); // 万吨 / 亿元 = 吨CO2 / 万元产值
+
+      // Illustrative score only: no hourly load, generation or dispatch series.
+      // These weights are illustrative; the index enters neither emissions nor cost.
+      const firmCleanBonus = blendedCleanPct > 70 ? 0.86 : 0.58;
+      const rawIndex = Math.min(99, state.ppaGreenSharePct * firmCleanBonus + (100 - state.ppaGreenSharePct) * (blendedCleanPct / 100) * 0.6 + state.storage4hRatioPct * 0.52);
+      const matchIndex = clamp(rawIndex, Math.min(blendedCleanPct, state.ppaGreenSharePct * 0.55), 98.5);
+
+      // All-in unit electricity + green premium + storage + residual carbon cost (元/kWh)
+      const greenPremYuan = ppaFrac * (state.greenPremiumFenKwh / 100);
+      const storageAdderYuan = (state.storage4hRatioPct / 100) * 0.055;
+      const carbonCostYuan = (netEmissionFactor / 1000) * state.carbonPriceYuanTon;
+      const allInYuanPerKwh = baseTariff + greenPremYuan + storageAdderYuan + carbonCostYuan;
+      const annualTotalCostYiYuan = proj.annualYiKwh * allInYuanPerKwh;
+
+      return {
+        prov,
+        incoming, external,
+        blendedCleanPct,
+        gridFactorKgPerKwh,
+        netEmissionFactor,
+        annualCo2WanTon,
+        carbonIntensityTonPerWanYuan,
+        matchIndex,
+        baseTariff,
+        greenPremYuan,
+        storageAdderYuan,
+        carbonCostYuan,
+        allInYuanPerKwh,
+        annualTotalCostYiYuan
+      };
+    }
+
+    function buildCompareSvg(east, west) {
+      const W = 540, H = 245, padL = 62, padR = 24, padT = 22, padB = 38;
+      const maxV = Math.max(east.allInYuanPerKwh, west.allInYuanPerKwh, 0.65) * 1.16;
+      const yAt = v => padT + (1 - v / maxV) * (H - padT - padB);
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = maxV * (g / 4);
+        const py = yAt(val);
+        grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="#E6E1D6" stroke-dasharray="3 3"/>' +
+          '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + fmt(val, 2) + '</text>';
+      }
+      const hubs = [
+        {label: east.prov.name + '（主选落地省）', d: east, cx: 185},
+        {label: west.prov.name + '（协同对标枢纽）', d: west, cx: 375}
+      ];
+      const bars = hubs.map(h => {
+        const segs = [
+          {v: h.d.baseTariff, c: '#2E5E7D'},
+          {v: h.d.greenPremYuan, c: '#0D6E5E'},
+          {v: h.d.storageAdderYuan, c: '#D9A45B'},
+          {v: h.d.carbonCostYuan, c: '#C96442'}
+        ];
+        let cum = 0;
+        const bw = 74;
+        const rects = segs.map(s => {
+          const y0 = yAt(cum);
+          cum += s.v;
+          const y1 = yAt(cum);
+          return '<rect x="' + (h.cx - bw / 2) + '" y="' + y1.toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + s.c + '" rx="2"/>';
+        }).join('');
+        return rects +
+          '<text x="' + h.cx + '" y="' + (yAt(cum) - 7).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F1E1B">' + fmt(cum, 3) + ' 元/度</text>' +
+          '<text x="' + h.cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2A2824">' + esc(h.label) + '</text>';
+      }).join('');
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="双省绿电与碳排放综合用能成本构成对比">' + grid + bars + '</svg>';
+    }
+
+    function buildMatchSvg(east, west) {
+      const W = 540, H = 245, padL = 56, padR = 24, padT = 22, padB = 38;
+      const yAt = v => padT + (1 - v / 100) * (H - padT - padB);
+      let grid = '';
+      [0, 25, 50, 80, 100].forEach(val => {
+        const py = yAt(val);
+        grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="' + (val === 80 ? '#0D6E5E' : '#E6E1D6') + '" stroke-dasharray="3 3"/>' +
+          '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + val + '%</text>';
+      });
+      const groups = [
+        {name: '情景清洁电量占比', e: east.blendedCleanPct, w: west.blendedCleanPct, cx: 135},
+        {name: '年度签约电量占比', e: state.ppaGreenSharePct, w: state.ppaGreenSharePct, cx: 285},
+        {name: '未签约电量占比', e: 100-state.ppaGreenSharePct, w: 100-state.ppaGreenSharePct, cx: 435}
+      ];
+      const bars = groups.map(g => {
+        const y0 = yAt(0);
+        const ye = yAt(g.e), yw = yAt(g.w);
+        return '<rect x="' + (g.cx - 28) + '" y="' + ye.toFixed(1) + '" width="24" height="' + Math.max(0, y0 - ye).toFixed(1) + '" fill="#2E5E7D" rx="2"/>' +
+          '<text x="' + (g.cx - 16) + '" y="' + (ye - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2E5E7D">' + fmt(g.e, 1) + '%</text>' +
+          '<rect x="' + (g.cx + 4) + '" y="' + yw.toFixed(1) + '" width="24" height="' + Math.max(0, y0 - yw).toFixed(1) + '" fill="#0D6E5E" rx="2"/>' +
+          '<text x="' + (g.cx + 16) + '" y="' + (yw - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0D6E5E">' + fmt(g.w, 1) + '%</text>' +
+          '<text x="' + g.cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3630">' + esc(g.name) + '</text>';
+      }).join('');
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="电源结构和年度签约比例对比">' + grid + bars + '</svg>';
+    }
+
+    function redraw() {
+      const pEast = atlas.provinces[state.eastCode];
+      const pWest = atlas.provinces[state.westCode];
+      const proj = ARCH_PROJECTS.find(p => p.id === state.projId) || ARCH_PROJECTS[0];
+      const east = evalProvinceHub(pEast, 'east');
+      const west = evalProvinceHub(pWest, 'west');
+      const annualSavingYi = east.annualTotalCostYiYuan - west.annualTotalCostYiYuan;
+
+
+      const assumptions = [
+        ['eastExternal', '主选省外购电占比', 0, 100, 1, '%'], ['westExternal', '对标省外购电占比', 0, 100, 1, '%'],
+        ['externalClean', '外购电中清洁电量占比（两地共用）', 0, 100, 1, '%'],
+        ['eastPrice', '主选省基准电价', 0, 1.5, 0.01, '元/千瓦时'], ['westPrice', '对标省基准电价', 0, 1.5, 0.01, '元/千瓦时']
+      ];
+      const wrap = document.createElement('div');
+      wrap.className = 's2-wrap';
+      wrap.innerHTML =
+        synergyBarHtml(
+          '两省用电排放与成本试算',
+          '按省内清洁发电占比和自设外购电比例测算。发用电统计差额和通道配置不作为实际受电量。结果不用于碳核查或项目选址。',
+          linkChip('#atlas', '数据：31省供需与跨省通道地图') +
+          linkChip('#hotspot/aidc-power-2026', '热点：算力建设与算电协同') +
+          linkChip('#knowledge/mechanisms', '知识：136号文与绿电直连机制') +
+          linkChip('#tools/aidc-forecast', '联动：数据中心与算力用电需求推演'),
+          '<button type="button" class="s2-btn is-ghost" id="b7-gp-csv">导出两地情景及参数 CSV</button>',
+          state.notice
+        ) +
+        '<div class="s2-toolbar">' +
+          '<label>主选落地省份 <select id="b7-gp-east">' +
+            provList.map(p => '<option value="' + esc(p.code) + '"' + (p.code === state.eastCode ? ' selected' : '') + '>' + esc(p.name) + '（本地清洁 ' + fmt(p.cleanPct, 1) + '% · ' + esc(p.role) + '）</option>').join('') +
+          '</select></label>' +
+          '<label>协同对标枢纽省份 <select id="b7-gp-west">' +
+            provList.map(p => '<option value="' + esc(p.code) + '"' + (p.code === state.westCode ? ' selected' : '') + '>' + esc(p.name) + '（本地清洁 ' + fmt(p.cleanPct, 1) + '% · 规上发电与用电比值 ' + fmt(p.selfSuff, 0) + '%）</option>').join('') +
+          '</select></label>' +
+          '<label>典型产业/算力载体 <select id="b7-gp-proj">' +
+            ARCH_PROJECTS.map(p => '<option value="' + esc(p.id) + '"' + (p.id === state.projId ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') +
+          '</select></label>' +
+        '</div>' +
+        '<details class="gov-guardrail-box"><summary>外购电、基准电价假设与计算说明（可调整）</summary>' +
+          '<p>外购电占比默认均为零，表示只按省内发电结构演示，不代表两地没有外购电。两地电价默认相同，均为假设。按非清洁电量每千瓦时 0.815 千克二氧化碳折算，年度签约电量按零排放演示，未核验环境权益归属。</p>' +
+          '<p>储能分摊按配比乘每千瓦时 0.055 元估算。示意指数（分）＝签约比例×权重＋未签约比例×清洁电量占比×0.6＋储能配比×0.52（各比例取小数，合计乘 100）。清洁电量占比超过 70% 时权重取 0.86，否则取 0.58；最高 98.5 分。这些系数未经实证标定，指数不参与排放和成本计算。</p>' +
+          '<div class="s2-sliders">' + assumptions.map(([k,label,min,max,step,unit]) =>
+            '<label class="s2-slider">' + label + '：' + state[k] + unit + '<input id="b7-gp-'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[k]+'"></label>').join('') + '</div></details>' +
+        '<div class="s2-kpis">' +
+          '<div class="s2-kpi"><span>' + esc(pEast.name) + ' 情景清洁电量占比</span><strong>' + fmt(east.blendedCleanPct, 1) + '<small>%</small></strong><em>假设排放因子 ' + fmt(east.gridFactorKgPerKwh, 3) + ' kgCO₂/kWh</em></div>' +
+          '<div class="s2-kpi"><span>' + esc(pWest.name) + ' 情景清洁电量占比</span><strong style="color:#0D6E5E">' + fmt(west.blendedCleanPct, 1) + '<small>%</small></strong><em>假设排放因子 ' + fmt(west.gridFactorKgPerKwh, 3) + ' kgCO₂/kWh</em></div>' +
+          '<div class="s2-kpi"><span>假设抵扣后的排放强度</span><strong>' + fmt(east.netEmissionFactor, 3) + ' / ' + fmt(west.netEmissionFactor, 3) + '</strong><em>kgCO₂/kWh（' + esc(pEast.name) + ' vs ' + esc(pWest.name) + '）</em></div>' +
+          '<div class="s2-kpi"><span>年度签约绿电量（两地相同）</span><strong>' + fmt(proj.annualYiKwh * state.ppaGreenSharePct / 100, 2) + '<small>亿千瓦时</small></strong><em>无逐时供需曲线，不能认定逐时匹配</em></div>' +
+          '<div class="s2-kpi"><span>两地情景度电成本</span><strong>' + fmt(east.allInYuanPerKwh, 3) + ' vs ' + fmt(west.allInYuanPerKwh, 3) + '<small>元</small></strong><em>含电能量 + 绿电溢价 + 储能分摊 + 残余碳成本</em></div>' +
+          '<div class="s2-kpi"><span>跨区协同年综合用能成本差</span><strong style="color:' + (annualSavingYi >= 0 ? '#0D6E5E' : '#C96442') + '">' + signed(-annualSavingYi, 2) + '<small>亿元/年</small></strong><em>对标省较主选省每年' + (annualSavingYi >= 0 ? '节约 ' + fmt(annualSavingYi, 2) : '多支 ' + fmt(-annualSavingYi, 2)) + ' 亿元</em></div>' +
+        '</div>' +
+        '<div class="s2-sliders">' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>绿电直连 / 多年期绿电 PPA 签约比例</span><output>' + state.ppaGreenSharePct + '%</output></div>' +
+            '<input type="range" id="b7-gp-ppa" min="0" max="100" step="5" value="' + state.ppaGreenSharePct + '"><small>按年用电量设置，项目预设值不作为政策要求</small></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>源网荷储 4h 储能时序调节配比</span><output>' + state.storage4hRatioPct + '%</output></div>' +
+            '<input type="range" id="b7-gp-sto" min="0" max="60" step="5" value="' + state.storage4hRatioPct + '"><small>储能配比仅影响示意指数和假设成本</small></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>绿证 / 绿电环境价值溢价</span><output>' + fmt(state.greenPremiumFenKwh, 1) + ' 分/kWh</output></div>' +
+            '<input type="range" id="b7-gp-prem" min="0" max="8.0" step="0.2" value="' + state.greenPremiumFenKwh + '"><small>环境溢价随绿证供给与跨省绿电直连机制动态波动</small></div>' +
+          '<div class="s2-slider"><div class="s2-slider-top"><span>影子碳价（假设值）</span><output>' + state.carbonPriceYuanTon + ' 元/吨CO₂</output></div>' +
+            '<input type="range" id="b7-gp-co2" min="50" max="600" step="10" value="' + state.carbonPriceYuanTon + '"><small>仅作碳成本敏感性分析，不代表实际履约支出</small></div>' +
+        '</div>' +
+        '<div class="s2-grid2">' +
+          '<div class="s2-card"><h3>两地情景度电成本构成（元/千瓦时）</h3>' +
+            '<div class="s2-legend">' +
+              '<span><i style="background:#2E5E7D;width:10px;height:10px;display:inline-block;margin-right:4px"></i>基准电能量与输配</span>' +
+              '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>绿电环境溢价</span>' +
+              '<span><i style="background:#D9A45B;width:10px;height:10px;display:inline-block;margin-right:4px"></i>时序储能配比</span>' +
+              '<span><i style="background:#C96442;width:10px;height:10px;display:inline-block;margin-right:4px"></i>残余电碳成本</span>' +
+            '</div>' +
+            buildCompareSvg(east, west) +
+          '</div>' +
+          '<div class="s2-card"><h3>情景清洁电量占比及年度签约覆盖情况</h3>' +
+            '<div class="s2-legend">' +
+              '<span><i style="background:#2E5E7D;width:10px;height:10px;display:inline-block;margin-right:4px"></i>' + esc(pEast.name) + '</span>' +
+              '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>' + esc(pWest.name) + '</span>' +
+            '</div>' +
+            buildMatchSvg(east, west) +
+          '</div>' +
+        '</div>' +
+        '<div class="s2-card"><h3>“东数西算 / 东产西移”双省绿电消纳与用电碳排放成本定量比选台账（载体：' + esc(proj.name) + '）</h3>' +
+          '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>对标维度</th><th>' + esc(pEast.name) + '（主选省）</th><th>' + esc(pWest.name) + '（对标省）</th><th>计算范围与备注</th></tr></thead><tbody>' +
+            '<tr><td style="text-align:left">2025 全社会用电 / 规上发电与用电比值</td><td>' + fmt(pEast.demand2025, 0) + ' 亿度 / ' + fmt(pEast.selfSuff, 1) + '%</td><td>' + fmt(pWest.demand2025, 0) + ' 亿度 / ' + fmt(pWest.selfSuff, 1) + '%</td><td style="text-align:left">' + esc(pEast.role) + ' vs ' + esc(pWest.role) + '</td></tr>' +
+            '<tr><td style="text-align:left">本地清洁发电占比 / 情景清洁电量占比</td><td>' + fmt(pEast.cleanPct, 1) + '% / <strong>' + fmt(east.blendedCleanPct, 1) + '%</strong></td><td>' + fmt(pWest.cleanPct, 1) + '% / <strong>' + fmt(west.blendedCleanPct, 1) + '%</strong></td><td style="text-align:left">' + (east.incoming.length ? '通道示意（不参与计算）：' + east.incoming.map(c => esc(c.label)).join('、') : '未列通道配置，不代表没有外购电') + '</td></tr>' +
+            '<tr><td style="text-align:left">扣减 ' + state.ppaGreenSharePct + '% 绿电后年残余碳排放（万吨CO₂）</td><td>' + fmt(east.annualCo2WanTon, 2) + ' 万吨</td><td><strong style="color:#0D6E5E">' + fmt(west.annualCo2WanTon, 2) + ' 万吨</strong></td><td style="text-align:left">单位产值碳强度：' + fmt(east.carbonIntensityTonPerWanYuan, 3) + ' vs ' + fmt(west.carbonIntensityTonPerWanYuan, 3) + ' 吨CO₂/万元</td></tr>' +
+            '<tr><td style="text-align:left">绿电匹配示意指数</td><td>' + fmt(east.matchIndex, 1) + ' 分</td><td><strong>' + fmt(west.matchIndex, 1) + ' 分</strong></td><td style="text-align:left">非逐时匹配率，系数与算法见上方计算说明</td></tr>' +
+            '<tr class="is-total"><td style="text-align:left"><strong>项目年综合电碳总支出（年用电 ' + fmt(proj.annualYiKwh, 2) + ' 亿度）</strong></td><td><strong>' + fmt(east.annualTotalCostYiYuan, 2) + ' 亿元/年</strong></td><td><strong style="color:#0D6E5E">' + fmt(west.annualTotalCostYiYuan, 2) + ' 亿元/年</strong></td><td style="text-align:left">两地仅比较给定假设下的成本，不作为项目选址意见。</td></tr>' +
+          '</tbody></table></div>' +
+        '</div>';
+
+      mount.replaceChildren(wrap);
+
+      for (const [key] of assumptions) bindById(wrap, 'b7-gp-'+key, 'change', e => {
+        state[key] = Number(e.target.value);
+        redraw();
+        const input = mount.querySelector('#b7-gp-'+key);
+        if (input?.closest) { input.closest('details').open = true; input.focus({preventScroll:true}); }
+      });
+      bindById(wrap, 'b7-gp-east', 'change', e => { state.eastCode = e.target.value; redraw(); });
+      bindById(wrap, 'b7-gp-west', 'change', e => { state.westCode = e.target.value; redraw(); });
+      bindById(wrap, 'b7-gp-proj', 'change', e => {
+        state.projId = e.target.value;
+        const p = ARCH_PROJECTS.find(x => x.id === state.projId);
+        if (p) state.ppaGreenSharePct = p.scenarioSharePct;
+        redraw();
+      });
+      bindById(wrap, 'b7-gp-ppa', 'change', e => { state.ppaGreenSharePct = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-gp-sto', 'change', e => { state.storage4hRatioPct = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-gp-prem', 'change', e => { state.greenPremiumFenKwh = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-gp-co2', 'change', e => { state.carbonPriceYuanTon = Number(e.target.value); redraw(); });
+      bindById(wrap, 'b7-gp-csv', 'click', () => {
+        const headers = ['province', 'role', 'local_clean_pct', 'blended_clean_pct', 'assumed_external_pct','assumed_external_clean_pct','assumed_tariff_yuan_kwh','scenario_factor_kg_kwh','scenario_factor_after_ppa_kg_kwh','heuristic_index_not_hourly', 'all_in_cost_yuan_kwh', 'annual_project_cost_yi_yuan', 'project_id','annual_demand_yi_kwh','contract_share_pct','storage_share_pct','green_premium_fen_kwh','shadow_carbon_yuan_t','assumed_fossil_kg_kwh','assumed_storage_yuan_kwh','scope'];
+        const rows = [east, west].map(h => [
+          h.prov.name, h.prov.role, h.prov.cleanPct, h.blendedCleanPct.toFixed(2),
+          h.external, state.externalClean, h.baseTariff, h.gridFactorKgPerKwh.toFixed(4), h.netEmissionFactor.toFixed(4),
+          h.matchIndex.toFixed(2), h.allInYuanPerKwh.toFixed(4), h.annualTotalCostYiYuan.toFixed(3),
+          proj.id, proj.annualYiKwh.toFixed(6), state.ppaGreenSharePct, state.storage4hRatioPct,
+          state.greenPremiumFenKwh, state.carbonPriceYuanTon, 0.815, 0.055, '情景演示，非实绩或正式碳核算'
+        ]);
+        downloadCSV('green-power-carbon-scenario-' + pEast.code + '-vs-' + pWest.code + '.csv', headers, rows);
+      });
+    }
+
+    redraw();
+  }
+
+  /* =========================================================================
+   * 5. #tools/model-ensemble — 多模型预测交叉对账与工具链总控台
+   * ========================================================================= */
+  // Only an explicit import changes the calculation inputs. Visiting another
+  // tool can replace its candidate run, never a previously confirmed copy.
+  async function hourlyFlex(mount) {
+    mount.innerHTML = '<p role="status">正在读取地区负荷与需求响应参数…</p>';
+    try {
+      const [ds, vp] = await Promise.all([
+        loadJson('./data/forecast/dual-scale-forecast-benchmarks.json'),
+        loadJson('./data/literature/verified-parameters.json')
+      ]);
+      window.FlexStudy.render(mount, ds, vp, bus());
+    } catch (e) {
+      bus().publish('flexDemand', {});
+      mount.innerHTML = '<p role="alert">需求响应试算未加载。' + esc(e.message) + '</p>';
+    }
+  }
+
+  /* =========================================================================
+   * 4. #tools/green-power-carbon — 产业“电—碳—算—氢”协同与绿电消纳核算台
+   * ========================================================================= */
+  async function annualSupply(mount) {
     mount.innerHTML = '<p class="b1-loading" role="status">正在加载 31 省区源荷清洁比重与 17 条跨省通道、10 大现货交易中心台账及 16 部门电耗矩阵…</p>';
     const [atlas, spotLedger, ioData] = await Promise.all([
       loadJson('./assets/public-data/provincial-supply-demand-atlas.json'),
@@ -1401,7 +1732,7 @@
       westCode: '53', // 云南高比例水风光清洁送端（可切换贵州52 / 内蒙古15 / 四川51 / 青海63）
       projId: 'aidc_100mw',
       ppaGreenSharePct: 80, // % annual volumetric green PPA / green direct connection
-      storage4hRatioPct: 25, // % 4h storage pairing for 24/7 hourly CFE matching
+      storage4hRatioPct: 25, // 年度成本情景的储能配比
       greenPremiumFenKwh: 2.2, // 分/kWh environmental green certificate/PPA premium
       carbonPriceYuanTon: 105, // 元/吨CO2 carbon market / CBAM shadow price
       notice: ''
@@ -1434,16 +1765,10 @@
       // Project accounting
       const proj = ARCH_PROJECTS.find(p => p.id === state.projId) || ARCH_PROJECTS[0];
       const ppaFrac = state.ppaGreenSharePct / 100;
-      // Accounting emission factor after deducting physical green PPA / GEC under Carbon Dual-Control rules
+      // 项目层面的简化成本情景，不能作凭证认定或逐时交付结论。
       const netEmissionFactor = gridFactorKgPerKwh * (1 - ppaFrac);
       const annualCo2WanTon = (proj.annualYiKwh * 1e8 * netEmissionFactor) / 1e7; // 1e8 kWh * kg / 1000 / 10000 = 万吨
       const carbonIntensityTonPerWanYuan = (annualCo2WanTon) / Math.max(1, proj.outputYiYuan); // 万吨 / 亿元 = 吨CO2 / 万元产值
-
-      // 24/7 Hourly CFE (Carbon-Free Energy) temporal matching score vs annual volumetric %
-      // Hydro-rich grids (YN/SC/QH) provide high firm nocturnal clean baseload; wind/solar grids rely on 4h storage to bridge night hours
-      const firmCleanBonus = blendedCleanPct > 70 ? 0.86 : 0.58;
-      const rawHourlyMatch = Math.min(99, state.ppaGreenSharePct * firmCleanBonus + (100 - state.ppaGreenSharePct) * (blendedCleanPct / 100) * 0.6 + state.storage4hRatioPct * 0.52);
-      const hourlyCfePct = clamp(rawHourlyMatch, Math.min(blendedCleanPct, state.ppaGreenSharePct * 0.55), 98.5);
 
       // All-in unit electricity + green premium + storage + residual carbon cost (元/kWh)
       const greenPremYuan = ppaFrac * (state.greenPremiumFenKwh / 100);
@@ -1460,7 +1785,6 @@
         netEmissionFactor,
         annualCo2WanTon,
         carbonIntensityTonPerWanYuan,
-        hourlyCfePct,
         baseTariff,
         greenPremYuan,
         storageAdderYuan,
@@ -1517,9 +1841,8 @@
           '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + val + '%</text>';
       });
       const groups = [
-        {name: '物理电网清洁供电比', e: east.blendedCleanPct, w: west.blendedCleanPct, cx: 135},
-        {name: '年度绿电电量匹配率', e: state.ppaGreenSharePct, w: state.ppaGreenSharePct, cx: 285},
-        {name: '24/7 逐时绿电时序匹配度', e: east.hourlyCfePct, w: west.hourlyCfePct, cx: 435}
+        {name: '含外电清洁比例估算', e: east.blendedCleanPct, w: west.blendedCleanPct, cx: 165},
+        {name: '年度绿电签约比例', e: state.ppaGreenSharePct, w: state.ppaGreenSharePct, cx: 395}
       ];
       const bars = groups.map(g => {
         const y0 = yAt(0);
@@ -1530,7 +1853,7 @@
           '<text x="' + (g.cx + 16) + '" y="' + (yw - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0D6E5E">' + fmt(g.w, 1) + '%</text>' +
           '<text x="' + g.cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3A3630">' + esc(g.name) + '</text>';
       }).join('');
-      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="年度绿电覆盖率与24/7逐时绿电匹配率对比">' + grid + bars + '</svg>';
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="含外电清洁供电比例估算与年度绿电签约比例">' + grid + bars + '</svg>';
     }
 
     function redraw() {
@@ -1539,6 +1862,11 @@
       const proj = ARCH_PROJECTS.find(p => p.id === state.projId) || ARCH_PROJECTS[0];
       const east = evalProvinceHub(pEast);
       const west = evalProvinceHub(pWest);
+      const regionIds={'44':'gd','45':'gx','52':'gz','53':'yn','46':'hn'};
+      const a=regionIds[pWest.code],b=regionIds[pEast.code];
+      const pair=a&&b&&a!==b;
+      const link='#load/match'+(pair?'/'+a+'-'+b:'');
+      const linkText=pair?'用'+esc(pWest.name)+'和'+esc(pEast.name)+'的风光与负荷情景开展逐时比较':'进入五省区示例，或导入本地逐时数据';
       const annualSavingYi = east.annualTotalCostYiYuan - west.annualTotalCostYiYuan;
       const natSpot = spotLedger.nationalSummary2026Ytd10 || {};
 
@@ -1546,8 +1874,8 @@
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
-          '31省源荷通道 × 绿电碳双控 × 东数西算/东产西移协同',
-          '直接调用 <strong>31 省区电力供需地图</strong> 省内清洁发电比重与 17 条跨省特高压通道（如滇电送粤、黔电送粤）送端清洁率、<strong>10 大电力现货交易中心总表</strong>（2026 前 10 月全国绿电交易 ' + fmt(natSpot.greenPowerYtdYiKwh || 2830, 0) + ' 亿度）与《能源法》碳排放双控核算规则，量化“东部负荷中心 vs 西部清洁枢纽”绿电时序匹配度与综合电碳成本差。',
+          '项目年度采购与成本比较',
+          '按省内发电结构、跨省来电和年度签约比例估算项目成本。简化排放情景假设签约部分按零计入，不代表实际凭证抵扣或省级考核结果。',
           linkChip('#atlas', '数据：31省供需与跨省通道地图') +
           linkChip('#hotspot/aidc-power-2026', '热点：算力建设与算电协同') +
           linkChip('#knowledge/mechanisms', '知识：136号文与绿电直连机制') +
@@ -1555,6 +1883,7 @@
           '<button type="button" class="s2-btn is-ghost" id="b7-gp-csv">导出双省绿电与碳排放因子比选 CSV</button>',
           state.notice
         ) +
+        '<div class="ms-jump"><a href="'+link+'">'+linkText+' →</a>　只传递地区选择，项目年度采购量不折算成逐时供电。</div>'+
         '<div class="s2-toolbar">' +
           '<label>主选落地省份 <select id="b7-gp-east">' +
             provList.map(p => '<option value="' + esc(p.code) + '"' + (p.code === state.eastCode ? ' selected' : '') + '>' + esc(p.name) + '（本地清洁 ' + fmt(p.cleanPct, 1) + '% · ' + esc(p.role) + '）</option>').join('') +
@@ -1569,16 +1898,16 @@
         '<div class="s2-kpis">' +
           '<div class="s2-kpi"><span>' + esc(pEast.name) + ' 含外电综合清洁率</span><strong>' + fmt(east.blendedCleanPct, 1) + '<small>%</small></strong><em>电网物理基准因子 ' + fmt(east.gridFactorKgPerKwh, 3) + ' kgCO₂/kWh</em></div>' +
           '<div class="s2-kpi"><span>' + esc(pWest.name) + ' 含外电综合清洁率</span><strong style="color:#0D6E5E">' + fmt(west.blendedCleanPct, 1) + '<small>%</small></strong><em>电网物理基准因子 ' + fmt(west.gridFactorKgPerKwh, 3) + ' kgCO₂/kWh</em></div>' +
-          '<div class="s2-kpi"><span>绿电扣减后核算电碳强度</span><strong>' + fmt(east.netEmissionFactor, 3) + ' / ' + fmt(west.netEmissionFactor, 3) + '</strong><em>kgCO₂/kWh（' + esc(pEast.name) + ' vs ' + esc(pWest.name) + '）</em></div>' +
-          '<div class="s2-kpi"><span>24/7 逐时绿电时序匹配度</span><strong>' + fmt(east.hourlyCfePct, 1) + '% vs ' + fmt(west.hourlyCfePct, 1) + '<small>%</small></strong><em>区分“年度电量平衡”与“逐小时绿电实时吻合”</em></div>' +
+          '<div class="s2-kpi"><span>项目用电排放因子情景值</span><strong>' + fmt(east.netEmissionFactor, 3) + ' / ' + fmt(west.netEmissionFactor, 3) + '</strong><em>kgCO₂/kWh（' + esc(pEast.name) + ' vs ' + esc(pWest.name) + '）</em></div>' +
+          '<div class="s2-kpi"><span>年度绿电签约比例</span><strong>'+fmt(state.ppaGreenSharePct,1)+'%</strong><em>逐时匹配另需同期出力与负荷</em></div>' +
           '<div class="s2-kpi"><span>双省全口径综合电碳度电成本</span><strong>' + fmt(east.allInYuanPerKwh, 3) + ' vs ' + fmt(west.allInYuanPerKwh, 3) + '<small>元</small></strong><em>含电能量 + 绿电溢价 + 储能分摊 + 残余碳成本</em></div>' +
           '<div class="s2-kpi"><span>跨区协同年综合用能成本差</span><strong style="color:' + (annualSavingYi >= 0 ? '#0D6E5E' : '#C96442') + '">' + signed(-annualSavingYi, 2) + '<small>亿元/年</small></strong><em>对标省较主选省每年' + (annualSavingYi >= 0 ? '节约 ' + fmt(annualSavingYi, 2) : '多支 ' + fmt(-annualSavingYi, 2)) + ' 亿元</em></div>' +
         '</div>' +
         '<div class="s2-sliders">' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>绿电直连 / 多年期绿电 PPA 签约比例</span><output>' + state.ppaGreenSharePct + '%</output></div>' +
-            '<input type="range" id="b7-gp-ppa" min="0" max="100" step="5" value="' + state.ppaGreenSharePct + '"><small>国家枢纽节点新建算力中心绿电占比目标 ≥80%</small></div>' +
+            '<input type="range" id="b7-gp-ppa" min="0" max="100" step="5" value="' + state.ppaGreenSharePct + '"><small>用于本项目年度采购假设</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>源网荷储 4h 储能时序调节配比</span><output>' + state.storage4hRatioPct + '%</output></div>' +
-            '<input type="range" id="b7-gp-sto" min="0" max="60" step="5" value="' + state.storage4hRatioPct + '"><small>提升夜间无光时段逐时绿电匹配率（24/7 CFE）</small></div>' +
+            '<input type="range" id="b7-gp-sto" min="0" max="60" step="5" value="' + state.storage4hRatioPct + '"><small>仅影响本页储能成本，逐时放电取决于可用库存</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>绿证 / 绿电环境价值溢价</span><output>' + fmt(state.greenPremiumFenKwh, 1) + ' 分/kWh</output></div>' +
             '<input type="range" id="b7-gp-prem" min="0" max="8.0" step="0.2" value="' + state.greenPremiumFenKwh + '"><small>环境溢价随绿证供给与跨省绿电直连机制动态波动</small></div>' +
           '<div class="s2-slider"><div class="s2-slider-top"><span>碳市场配额 / 出口碳关税影子碳价</span><output>' + state.carbonPriceYuanTon + ' 元/吨CO₂</output></div>' +
@@ -1594,7 +1923,7 @@
             '</div>' +
             buildCompareSvg(east, west) +
           '</div>' +
-          '<div class="s2-card"><h3>物理电网清洁率 vs 年度绿电比例 vs 24/7 逐时匹配度</h3>' +
+          '<div class="s2-card"><h3>含外电清洁供电比例估算与年度绿电签约比例</h3>' +
             '<div class="s2-legend">' +
               '<span><i style="background:#2E5E7D;width:10px;height:10px;display:inline-block;margin-right:4px"></i>' + esc(pEast.name) + '</span>' +
               '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>' + esc(pWest.name) + '</span>' +
@@ -1607,7 +1936,7 @@
             '<tr><td style="text-align:left">2025 全社会用电 / 发电自给率</td><td>' + fmt(pEast.demand2025, 0) + ' 亿度 / ' + fmt(pEast.selfSuff, 1) + '%</td><td>' + fmt(pWest.demand2025, 0) + ' 亿度 / ' + fmt(pWest.selfSuff, 1) + '%</td><td style="text-align:left">' + esc(pEast.role) + ' vs ' + esc(pWest.role) + '</td></tr>' +
             '<tr><td style="text-align:left">本地清洁发电占比 / 含跨省通道综合清洁率</td><td>' + fmt(pEast.cleanPct, 1) + '% / <strong>' + fmt(east.blendedCleanPct, 1) + '%</strong></td><td>' + fmt(pWest.cleanPct, 1) + '% / <strong>' + fmt(west.blendedCleanPct, 1) + '%</strong></td><td style="text-align:left">' + (east.incoming.length ? pEast.name + '计入 ' + east.incoming.map(c => c.label).join('、') + ' 清洁来电' : '以省内电源及区域联络线平衡为主') + '</td></tr>' +
             '<tr><td style="text-align:left">扣减 ' + state.ppaGreenSharePct + '% 绿电后年残余碳排放（万吨CO₂）</td><td>' + fmt(east.annualCo2WanTon, 2) + ' 万吨</td><td><strong style="color:#0D6E5E">' + fmt(west.annualCo2WanTon, 2) + ' 万吨</strong></td><td style="text-align:left">单位产值碳强度：' + fmt(east.carbonIntensityTonPerWanYuan, 3) + ' vs ' + fmt(west.carbonIntensityTonPerWanYuan, 3) + ' 吨CO₂/万元</td></tr>' +
-            '<tr><td style="text-align:left">24/7 逐小时无碳电力时序吻合度</td><td>' + fmt(east.hourlyCfePct, 1) + '%</td><td><strong>' + fmt(west.hourlyCfePct, 1) + '%</strong></td><td style="text-align:left">水风光互补及 4h 储能显著改善夜间绿电连续覆盖</td></tr>' +
+            '<tr><td style="text-align:left">逐时匹配</td><td colspan="3"><a href="'+link+'">'+linkText+' →</a></td></tr>' +
             '<tr class="is-total"><td style="text-align:left"><strong>项目年综合电碳总支出（年用电 ' + fmt(proj.annualYiKwh, 2) + ' 亿度）</strong></td><td><strong>' + fmt(east.annualTotalCostYiYuan, 2) + ' 亿元/年</strong></td><td><strong style="color:#0D6E5E">' + fmt(west.annualTotalCostYiYuan, 2) + ' 亿元/年</strong></td><td style="text-align:left">建议：低时延推理/终端贴近 ' + esc(pEast.name) + '，高载能预训练/绿电冶炼/绿氢布局 ' + esc(pWest.name) + '</td></tr>' +
           '</tbody></table></div>' +
         '</div>';
@@ -1627,11 +1956,11 @@
       bindById(wrap, 'b7-gp-prem', 'change', e => { state.greenPremiumFenKwh = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-gp-co2', 'change', e => { state.carbonPriceYuanTon = Number(e.target.value); redraw(); });
       bindById(wrap, 'b7-gp-csv', 'click', () => {
-        const headers = ['province', 'role', 'local_clean_pct', 'blended_clean_pct', 'grid_factor_kg_kwh', 'net_factor_after_ppa_kg_kwh', 'hourly_cfe_pct', 'all_in_cost_yuan_kwh', 'annual_project_cost_yi_yuan'];
+        const headers = ['province', 'role', 'local_clean_pct', 'blended_clean_pct', 'grid_factor_kg_kwh', 'net_factor_after_ppa_kg_kwh', 'annual_ppa_pct', 'all_in_cost_yuan_kwh', 'annual_project_cost_yi_yuan'];
         const rows = [east, west].map(h => [
           h.prov.name, h.prov.role, h.prov.cleanPct, h.blendedCleanPct.toFixed(2),
           h.gridFactorKgPerKwh.toFixed(4), h.netEmissionFactor.toFixed(4),
-          h.hourlyCfePct.toFixed(2), h.allInYuanPerKwh.toFixed(4), h.annualTotalCostYiYuan.toFixed(3)
+          state.ppaGreenSharePct.toFixed(2), h.allInYuanPerKwh.toFixed(4), h.annualTotalCostYiYuan.toFixed(3)
         ]);
         downloadCSV('green-power-carbon-compute-' + pEast.code + '-vs-' + pWest.code + '.csv', headers, rows);
       });
@@ -1643,143 +1972,132 @@
   /* =========================================================================
    * 5. #tools/model-ensemble — 多模型预测交叉对账与工具链总控台
    * ========================================================================= */
-  async function modelEnsemble(mount) {
-    mount.innerHTML = '<p class="b1-loading" role="status">正在汇集自上而下产电耦合、双口径新动能去重、自下而上 LEAP 能流与 19 套五年规划锚点…</p>';
-    const [psb, dsData, weData, aidcData] = await Promise.all([
-      loadJson('./data/ingest/provincial-sector-benchmarks.json'),
-      loadJson('./data/forecast/dual-scale-forecast-benchmarks.json'),
-      loadJson('./assets/public-data/world-energy.json'),
-      loadJson('./data/forecast/aidc-4region-2028-2040.json')
-    ]);
+  // 仅比较同地区、同水平年的三个有效模型输出。极差率不能代替预测误差。
+  function compareModels(values, weights) {
+    const ok = a => Array.isArray(a) && a.length === 3;
+    if (!ok(values) || !ok(weights)) throw new Error('需三个模型输入及对应权重');
+    const missing = ['A','B','C'].filter((_,i)=>!Number.isFinite(values[i]) || values[i]<=0);
+    const sum = weights.reduce((s,x)=>s+x,0);
+    const invalid = !weights.every(w=>Number.isFinite(w) && w>=0) || !(sum>0);
+    if (missing.length || invalid) return {missing, invalid, ens:null, spreadPct:null, close:null,
+      text:invalid ? '权重合计须大于零。' : '模型 ' + missing.join('、') + ' 来源缺失，暂不判断三项结果的离散程度。'};
+    const ens = values.reduce((s,x,i)=>s+x*weights[i],0) / sum;
+    const lo = Math.min(...values), hi = Math.max(...values);
+    const spreadPct = (hi-lo) / ens * 100;
+    return {missing, invalid, ens, lo, hi, spreadPct, close:spreadPct<4,
+      text:'极差率为 ' + fmt(spreadPct,2) + '%，' + (spreadPct<4 ? '低于' : '达到或超过') +
+        '本页设定的 4% 参考线。请核对基期、产业增速和新增负荷计入范围，预测精度仍需用后续实绩检验。'};
+  }
 
-    const regionsMid = (dsData.regionsMidLong || []).filter(r => r.id !== 'CSG'); // Match 10 benchmark regions
-    const psbRegions = psb.regions || [];
 
-    const state = {
-      regionId: 'CN',
-      wCoupling: 35,
-      wMidlong: 35,
-      wLeap: 30,
-      applyFlexShave: true,
-      notice: ''
+  function ensembleSelection() {
+    return bus().get('ensembleSelection') || {
+      toolId: 'model-ensemble', label: '组合台 · 手动导入的情景',
+      regionId: 'CN', byRegion: {}
     };
+  }
 
-    function synthesizeRegion(regId) {
-      const rm = regionsMid.find(r => r.id === regId) || regionsMid[0];
-      const pr = psbRegions.find(r => r.regionCode === rm.id) || psbRegions[0];
-      const b25 = rm.base2025;
-      const sc = rm.scenarios.baseline;
-      const ov = rm.officialPlanOverlay || {};
-      const scale = b25.totalDemandYiKwh / 103682.0;
+  function openEnsemble(regionId) {
+    bus().publish('ensembleSelection', {...ensembleSelection(), regionId});
+    location.hash = '#tools/model-ensemble';
+  }
 
-      const bEc = bus().get('econCoupling');
-      const bMl = bus().get('midlongForecast');
-      const bLp = bus().get('leapForecast');
-      const bFd = bus().get('flexDemand');
+  async function modelEnsemble(mount) {
+    mount.innerHTML = '<p class="b1-loading" role="status">正在核对地区、基期及规划参考值…</p>';
+    const dsData = await loadJson('./data/forecast/dual-scale-forecast-benchmarks.json');
+    const regionsMid = (dsData.regionsMidLong || []).filter(r => r.id !== 'CSG');
+    const state = {...ensembleSelection()};
+    const models = [
+      {key: 'econCoupling', id: 'regionCode', field: 'elec', title: 'A 产电耦合', control: 'wa'},
+      {key: 'midlongForecast', id: 'regionId', field: 'demand', title: 'B 中长期去重', control: 'wb'},
+      {key: 'leapForecast', id: 'archId', field: 'elec', title: 'C LEAP 终端部门', control: 'wc'}
+    ];
+    const positive = v => Number.isFinite(v) && v > 0;
+    const num = (v, d = 0) => Number.isFinite(v) ? fmt(v, d) : '—';
+    const years = [2025, 2028, 2030, 2035];
+    let notice = '';
 
-      // 1. Model A: Top-Down Power-Economy Coupling (live from bus if matching region, else analytical baseline from PSB 2020-2025)
-      let ec28, ec30, ec35, ecSource;
-      if (bEc && bEc.regionCode === rm.id) {
-        ec28 = bEc.elec2028; ec30 = bEc.elec2030; ec35 = bEc.elec2035;
-        ecSource = '实时联动（' + bEc.label + '）';
-      } else {
-        const g20 = pr.years['2020'].sectors.reduce((s, x) => s + x.gdpYi, 0);
-        const g25 = pr.years['2025'].sectors.reduce((s, x) => s + x.gdpYi, 0);
-        const histG = (Math.pow(g25 / Math.max(1, g20), 1 / 5) - 1);
-        const cagr30 = clamp(histG * 0.96, 0.042, 0.064);
-        const cagr35 = cagr30 * 0.68;
-        ec28 = b25.totalDemandYiKwh * Math.pow(1 + cagr30, 3);
-        ec30 = b25.totalDemandYiKwh * Math.pow(1 + cagr30, 5);
-        ec35 = ec30 * Math.pow(1 + cagr35, 5);
-        ecSource = '平台2020—2025不变价标定基线';
-      }
-
-      // 2. Model B: Dual-Caliber Endogenous + 4-Driver Dedup (#tools/midlong-forecast)
-      let ml28, ml30, ml35, mlSource;
-      const stripped25 = b25.totalDemandYiKwh - b25.stock2025AidcYiKwh - b25.stock2025EvTotalYiKwh - b25.stock2025GreenH2YiKwh;
-      const defMl30 = stripped25 * Math.pow(1 + sc.tradEndogenousCagr26_30Pct / 100, 5) + sc.aidc2030YiKwh + sc.ev2030YiKwh + sc.elecSubAdd2030YiKwh + (sc.greenH2OnDefault ? sc.greenH2Add2030YiKwh : 65 * scale);
-      const defMl35 = stripped25 * Math.pow(1 + sc.tradEndogenousCagr26_30Pct / 100, 5) * Math.pow(1 + sc.tradEndogenousCagr31_35Pct / 100, 5) + sc.aidc2035YiKwh + sc.ev2035YiKwh + sc.elecSubAdd2035YiKwh + (sc.greenH2OnDefault ? sc.greenH2Add2035YiKwh : 65 * scale);
-      if (bMl && bMl.regionId === rm.id && bMl.demand2030) {
-        ml30 = bMl.demand2030;
-        ml35 = bMl.demand2035 || defMl35;
-        ml28 = b25.totalDemandYiKwh + (ml30 - b25.totalDemandYiKwh) * 0.59;
-        mlSource = '实时联动（' + (bMl.label || '双口径自定义情景') + '）';
-      } else {
-        ml30 = defMl30;
-        ml35 = defMl35;
-        ml28 = b25.totalDemandYiKwh + (ml30 - b25.totalDemandYiKwh) * 0.59;
-        mlSource = '“十五五”双口径去重基准情景';
-      }
-
-      // 3. Model C: Bottom-Up LEAP End-Use Energy & Electrification Tree (#tools/leap-forecast)
-      let lp28, lp30, lp35, lpSource;
-      if (bLp && (bLp.archId === rm.id || (bLp.archId === 'CN' && !['GD', 'JS', 'SC', 'SD'].includes(rm.id)))) {
-        const ratio = bLp.archId === rm.id ? 1.0 : scale;
-        lp28 = bLp.elec2028 * ratio;
-        lp30 = bLp.elec2030 * ratio;
-        lp35 = bLp.elec2035 * ratio;
-        lpSource = bLp.archId === rm.id ? ('实时联动（' + bLp.label + '）') : ('全国 LEAP 实时联动按省区基期折算');
-      } else {
-        // Bottom-up electrification shift from 29.5% -> ~35.1% (2030) -> ~40.4% (2035)
-        lp28 = b25.totalDemandYiKwh * 1.168;
-        lp30 = b25.totalDemandYiKwh * 1.288;
-        lp35 = b25.totalDemandYiKwh * 1.522;
-        lpSource = 'LEAP 新电气化基准树（2030 电气化率 ~35%）';
-      }
-
-      // Normalize weights
-      const wSum = Math.max(1, state.wCoupling + state.wMidlong + state.wLeap);
-      const wA = state.wCoupling / wSum, wB = state.wMidlong / wSum, wC = state.wLeap / wSum;
-
-      const horizons = [
-        {year: 2025, mA: b25.totalDemandYiKwh, mB: b25.totalDemandYiKwh, mC: b25.totalDemandYiKwh},
-        {year: 2028, mA: ec28, mB: ml28, mC: lp28},
-        {year: 2030, mA: ec30, mB: ml30, mC: lp30},
-        {year: 2035, mA: ec35, mB: ml35, mC: lp35}
-      ].map(h => {
-        const ens = h.year === 2025 ? h.mA : (h.mA * wA + h.mB * wB + h.mC * wC);
-        const lo = Math.min(h.mA, h.mB, h.mC);
-        const hi = Math.max(h.mA, h.mB, h.mC);
-        const planAnchor = ov.pointsDemandYiKwh?.[String(h.year)] || null;
-        // Convert ensemble energy to Whole-Society Peak Load & Dispatch Peak Load using regional load hours & BTM/captive gap
-        const loadHours = b25.wholeMaxLoadHours2025 * (h.year === 2025 ? 1 : h.year <= 2030 ? 0.985 : 0.972);
-        const wholePeakWanKw = (ens * 10000) / Math.max(3500, loadHours);
-        const dispatchRatio = b25.dispatchPeakLoad2025WanKw / Math.max(1, b25.wholeSocietyPeakLoad2025WanKw);
-        const rawDispatchPeakWanKw = wholePeakWanKw * (h.year === 2025 ? dispatchRatio : Math.max(0.76, dispatchRatio - (h.year - 2025) * 0.0022));
-        // Demand-side flexible peak shaving deduction
-        let flexShaveWanKw = 0;
-        if (h.year > 2025 && state.applyFlexShave) {
-          if (bFd && bFd.regionId === rm.id && bFd.horizonYear === h.year) {
-            flexShaveWanKw = bFd.firmShaveWanKw;
-          } else {
-            flexShaveWanKw = rawDispatchPeakWanKw * (h.year === 2028 ? 0.036 : h.year === 2030 ? 0.048 : 0.058);
-          }
+    function importRuns() {
+      const runs = {}, rejected = [];
+      for (const m of [...models, {key: 'flexDemand', id: 'regionId', title: '需求响应'}]) {
+        const run = bus().get(m.key);
+        if (!run) continue;
+        if (run[m.id] !== state.regionId) {
+          rejected.push(m.title + '地区不符');
+          continue;
         }
-        const netDispatchPeakWanKw = rawDispatchPeakWanKw - flexShaveWanKw;
-        return Object.assign(h, {ens, lo, hi, spreadPct: ((hi - lo) / Math.max(1, ens)) * 100, planAnchor, wholePeakWanKw, rawDispatchPeakWanKw, flexShaveWanKw, netDispatchPeakWanKw});
-      });
-
-      // Automated methodological gap diagnosis at 2030
-      const h30 = horizons[2];
-      let diagText = '';
-      if (h30.mA > h30.mB * 1.03) {
-        diagText = '自上而下产电耦合高于双口径去重模型 ' + fmt(h30.mA - h30.mB, 0) + ' 亿度：主因宏观 GDP 弹性外推隐含了传统高载能同步扩张，建议在【投入产出与电力经济耦合预测】中适度下调高载能行业增速差。';
-      } else if (h30.mC > h30.mA * 1.03) {
-        diagText = '自下而上 LEAP 能流模型高于宏观产电耦合 ' + fmt(h30.mC - h30.mA, 0) + ' 亿度：反映交通电动化、热泵替代与算力/绿氢加速突破了历史传统单耗弹性，建议上调单耗正漂移。';
-      } else {
-        diagText = '三大独立范式在 2030 年极差仅 ' + fmt(h30.spreadPct, 2) + '%（<4% 规划收敛阈值），自上而下经济弹性与自下而上终端电气化核算高度自洽！';
+        if (m.key === 'flexDemand' && (![2030, 2035].includes(run.horizonYear) || !['summer', 'winter'].includes(run.season) ||
+            !positive(run.netPeakBefore) || !positive(run.netPeakAfter))) {
+          rejected.push('需求响应缺少同年调节前后净峰');
+          continue;
+        }
+        runs[m.key] = {...run};
       }
+      notice = '本地区已导入 ' + models.filter(m => runs[m.key]).length + ' 个电量模型。' +
+        (rejected.length ? '未导入：' + rejected.join('、') + '。' : '');
+      save({runs});
+    }
 
-      return {rm, ov, horizons, wA, wB, wC, ecSource, mlSource, lpSource, diagText, hasLiveFlex: Boolean(bFd && bFd.regionId === rm.id)};
+    function synthesizeRegion(rm) {
+      const {runs = {}, weights: rawWeights = [35, 35, 30], showFlex = false} = state.byRegion[rm.id] || {};
+      const ml = runs.midlongForecast;
+      const flex = showFlex ? runs.flexDemand : null;
+      const base = rm.base2025?.totalDemandYiKwh;
+      const sum = rawWeights.reduce((a, b) => a + b, 0);
+      const active = models.map((_, i) => i).filter(i => rawWeights[i] > 0);
+      const weights = rawWeights.map(w => sum > 0 ? w / sum : null);
+      const series = models.map(m => {
+        const run = runs[m.key];
+        return years.map(year => {
+          // B's base is the selected entry in the same benchmark file, not
+          // an interpolation of its 2030 result. Missing horizons stay blank.
+          if (!run) return null;
+          const value = year === 2025 && run === ml && !('demand2025' in ml) ? base : run[m.field + year];
+          return positive(value) ? value : null;
+        });
+      });
+      const incompatible = models.map((_, i) => positive(base) && positive(series[i][0]) && Math.abs(series[i][0] - base) > 0.005);
+      const baseMismatch = active.some(i => incompatible[i]);
+      const horizons = years.map((year, idx) => {
+        const values = series.map(row => row[idx]);
+        const absent = active.filter(i => !positive(values[i]) || !positive(series[i][0]));
+        const ref = rm.officialPlanOverlay?.pointsDemandYiKwh?.[year];
+        const h = {year, values, planAnchor: positive(ref) ? ref : null};
+        if (year === 2025) return {...h, status: '基期对照，不参与组合'};
+        if (!sum) return {...h, status: '权重全为零，不能计算'};
+        if (active.length < 2) return {...h, status: '至少两个模型的权重须大于零'};
+        if (!positive(base)) return {...h, status: '地区基期缺失'};
+        const issues = [];
+        if (absent.length) issues.push('结果或基期缺失：' + absent.map(i => models[i].title).join('、'));
+        if (baseMismatch) issues.push('2025 年基期不一致，暂停组合');
+        if (issues.length) return {...h, status: issues.join('；')};
+        const ens = active.reduce((s, i) => s + weights[i] * values[i], 0);
+        const lo = Math.min(...active.map(i => values[i]));
+        const hi = Math.max(...active.map(i => values[i]));
+        if (!positive(ens)) return {...h, status: '加权结果无效'};
+        const spreadPct = Number(((hi - lo) / ens * 100).toFixed(2));
+        const status = (spreadPct < 4 ? '低于' : spreadPct > 4 ? '高于' : '等于') + ' 4%';
+        return {...h, ens, lo, hi, spreadPct, status};
+      });
+      // Peak loads have a different boundary than annual energy. Compare
+      // B's own peaks and the two points from the same flexible-load curve;
+      // do not subtract a portfolio's nominal capacity from another model.
+      const peaks = [2030, 2035].map(year => ({year,
+        whole: positive(ml?.['wholePeak' + year]) ? ml['wholePeak' + year] : null,
+        dispatch: positive(ml?.['dispatchPeak' + year]) ? ml['dispatchPeak' + year] : null,
+        before: flex?.horizonYear === year ? flex.netPeakBefore : null,
+        after: flex?.horizonYear === year ? flex.netPeakAfter : null
+      }));
+      return {runs, horizons, peaks, weights, active, rawWeights, showFlex, incompatible};
     }
 
     function buildEnsembleSvg(syn) {
-      const hs = syn.horizons;
+      const hs = syn.horizons.filter(h => h.ens);
       const W = 540, H = 250, padL = 56, padR = 22, padT = 20, padB = 34;
       const vals = hs.flatMap(h => [h.lo, h.hi, h.planAnchor || h.ens]);
       const yMin = Math.min(...vals) * 0.94;
       const yMax = Math.max(...vals) * 1.05;
-      const xAt = yr => padL + ((yr - 2025) / 10) * (W - padL - padR);
+      const xAt = yr => padL + 35 + ((yr - 2028) / 7) * (W - padL - padR - 70);
       const yAt = v => padT + (1 - (v - yMin) / Math.max(1, yMax - yMin)) * (H - padT - padB);
 
       let grid = '';
@@ -1790,31 +2108,23 @@
           '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + fmt(val, 0) + '</text>';
       }
       const xTicks = hs.map(h => '<text x="' + xAt(h.year).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#4A463F">' + h.year + '</text>').join('');
-      const band = '<path d="' + hs.map((h, i) => (i ? 'L' : 'M') + xAt(h.year).toFixed(1) + ' ' + yAt(h.hi).toFixed(1)).join(' ') + ' ' +
-        [...hs].reverse().map(h => 'L' + xAt(h.year).toFixed(1) + ' ' + yAt(h.lo).toFixed(1)).join(' ') + ' Z" fill="#5E948B" fill-opacity="0.17"/>';
-
-      const line = (key, col, w, dash) => '<path d="' + hs.map((h, i) => (i ? 'L' : 'M') + xAt(h.year).toFixed(1) + ' ' + yAt(h[key]).toFixed(1)).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
-
+      const colors = ['#2E5E7D', '#8A6A3A', '#5E948B'];
+      const points = hs.map(h => {
+        const x = xAt(h.year);
+        return '<line x1="' + x + '" x2="' + x + '" y1="' + yAt(h.lo) + '" y2="' + yAt(h.hi) + '" stroke="#BCD4CA" stroke-width="8"/>' +
+          syn.active.map(i => '<circle cx="' + (x + (i - 1) * 13) + '" cy="' + yAt(h.values[i]) + '" r="4" fill="' + colors[i] + '"/>').join('') +
+          '<path d="M' + (x - 22) + ' ' + yAt(h.ens) + 'h44" stroke="#1F1E1B" stroke-width="2.5"/>';
+      }).join('');
       const planPts = hs.filter(h => Number.isFinite(h.planAnchor)).map(h =>
-        '<polygon points="' + xAt(h.year).toFixed(1) + ',' + (yAt(h.planAnchor) - 5.5).toFixed(1) + ' ' + (xAt(h.year) + 5.5).toFixed(1) + ',' + yAt(h.planAnchor).toFixed(1) + ' ' + xAt(h.year).toFixed(1) + ',' + (yAt(h.planAnchor) + 5.5).toFixed(1) + ' ' + (xAt(h.year) - 5.5).toFixed(1) + ',' + yAt(h.planAnchor).toFixed(1) + '" fill="#C96442" stroke="#FFF" stroke-width="1.4"/>'
+        '<polygon transform="translate(27 0)" points="' + xAt(h.year).toFixed(1) + ',' + (yAt(h.planAnchor) - 5.5).toFixed(1) + ' ' + (xAt(h.year) + 5.5).toFixed(1) + ',' + yAt(h.planAnchor).toFixed(1) + ' ' + xAt(h.year).toFixed(1) + ',' + (yAt(h.planAnchor) + 5.5).toFixed(1) + ' ' + (xAt(h.year) - 5.5).toFixed(1) + ',' + yAt(h.planAnchor).toFixed(1) + '" fill="#C96442" stroke="#FFF" stroke-width="1.4"/>'
       ).join('');
 
-      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="三大预测模型与加权集成及规划锚点包络对比图">' +
-        grid + xTicks + band +
-        line('mA', '#2E5E7D', 1.9, '4 3') +
-        line('mB', '#8A6A3A', 1.9, '4 3') +
-        line('mC', '#5E948B', 1.9, '2 3') +
-        line('ens', '#1F1E1B', 3.2, '') +
-        hs.map(h => '<circle cx="' + xAt(h.year).toFixed(1) + '" cy="' + yAt(h.ens).toFixed(1) + '" r="3.8" fill="#FFF" stroke="#1F1E1B" stroke-width="2.2"/>').join('') +
-        planPts +
-      '</svg>';
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="方法演示：按年比较模型结果、加权值与规划参考值">' + grid + xTicks + points + planPts + '</svg>';
     }
 
     function buildPeakCascadeSvg(syn) {
-      const h30 = syn.horizons[2];
-      const h35 = syn.horizons[3];
       const W = 540, H = 250, padL = 58, padR = 20, padT = 22, padB = 38;
-      const maxV = Math.max(h35.wholePeakWanKw, h30.wholePeakWanKw) * 1.12;
+      const maxV = Math.max(...syn.peaks.flatMap(h => [h.whole, h.dispatch, h.before, h.after]).filter(Number.isFinite)) * 1.12;
       const yAt = v => padT + (1 - v / Math.max(1, maxV)) * (H - padT - padB);
       let grid = '';
       for (let g = 0; g <= 4; g++) {
@@ -1823,127 +2133,122 @@
         grid += '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + py.toFixed(1) + '" stroke="#E6E1D6" stroke-dasharray="3 3"/>' +
           '<text x="' + (padL - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#5C574F">' + fmt(val, 0) + '</text>';
       }
-      const pairs = [{label: '2030“十五五”目标年', d: h30, cx: 185}, {label: '2035 远景水平年', d: h35, cx: 385}];
+      const pairs = syn.peaks.map((d, i) => ({label: d.year + ' 年', d, cx: 175 + i * 225}));
       const y0 = yAt(0);
       const bars = pairs.map(p => {
         const items = [
-          {v: p.d.wholePeakWanKw, c: '#8F8577', dx: -44, tag: fmt(p.d.wholePeakWanKw, 0)},
-          {v: p.d.rawDispatchPeakWanKw, c: '#2E5E7D', dx: -12, tag: fmt(p.d.rawDispatchPeakWanKw, 0)},
-          {v: p.d.netDispatchPeakWanKw, c: '#0D6E5E', dx: 20, tag: fmt(p.d.netDispatchPeakWanKw, 0)}
+          {v: p.d.whole, c: '#8F8577', dx: -90},
+          {v: p.d.dispatch, c: '#2E5E7D', dx: -40},
+          {v: p.d.before, c: '#C96442', dx: 10},
+          {v: p.d.after, c: '#0D6E5E', dx: 60}
         ];
-        return items.map(it => {
+        return items.filter(it => Number.isFinite(it.v)).map(it => {
           const yt = yAt(it.v);
           return '<rect x="' + (p.cx + it.dx) + '" y="' + yt.toFixed(1) + '" width="26" height="' + Math.max(1, y0 - yt).toFixed(1) + '" fill="' + it.c + '" rx="2"/>' +
-            '<text x="' + (p.cx + it.dx + 13) + '" y="' + (yt - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + it.c + '">' + it.tag + '</text>';
+            '<text x="' + (p.cx + it.dx + 13) + '" y="' + (yt - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + it.c + '">' + fmt(it.v, 0) + '</text>';
         }).join('') +
         '<text x="' + p.cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2A2824">' + p.label + '</text>';
       }).join('');
-      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="全社会最大负荷至公网统调及扣除柔性响应后净统调峰值级联折算图">' + grid + bars + '</svg>';
+      return '<svg class="s2-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="情景对照：中长期模型峰值和典型日调节前后净峰值">' + grid + bars + '</svg>';
+    }
+
+    function save(changes) {
+      if (changes) {
+        const id = state.regionId;
+        state.byRegion = {...state.byRegion, [id]: {...state.byRegion[id], ...changes}};
+      }
+      bus().publish('ensembleSelection', state);
+      redraw();
     }
 
     function redraw() {
-      const syn = synthesizeRegion(state.regionId);
-      const h25 = syn.horizons[0], h30 = syn.horizons[2], h35 = syn.horizons[3];
-      const ensCagr30 = (Math.pow(h30.ens / h25.ens, 1 / 5) - 1) * 100;
-      const activeRuns = Object.keys(bus().all()).length;
-
+      const rm = regionsMid.find(r => r.id === state.regionId);
+      if (!rm) {
+        mount.innerHTML = '<p role="status">该地区无可比基期，未切换到其他地区。</p>' +
+          (regionsMid.some(r => r.id === 'CN') ? '<button class="s2-btn" id="b7-me-national">选择全国</button>' : '');
+        bindById(mount, 'b7-me-national', 'click', () => { state.regionId = 'CN'; save(); });
+        return;
+      }
+      const syn = synthesizeRegion(rm);
+      const available = syn.horizons.some(h => h.ens);
+      const hasPeaks = syn.peaks.some(h => h.whole || h.dispatch || h.before);
+      const flex = syn.runs.flexDemand;
       const wrap = document.createElement('div');
       wrap.className = 's2-wrap';
       wrap.innerHTML =
         synergyBarHtml(
-          '多模型组合预测与规划目标比对（内存态已捕获 ' + activeRuns + ' 个工具实时输出）',
-          '将 <strong>① 自上而下电力—经济双向耦合</strong>、<strong>② 双口径传统内生 + 四大新动能扣基期去重</strong>、<strong>③ 自下而上 LEAP 终端多部门电气化能流树</strong> 与 <strong>④ 国家/省级五年规划锚点及需求侧柔性削峰</strong> 置于同一坐标系交叉校验，彻底打通站内现有工具链。',
-          linkChip('#tools/econ-coupling', '模型A：电力—经济双向耦合') +
-          linkChip('#tools/midlong-forecast', '模型B：双口径新动能去重预测') +
-          linkChip('#tools/leap-forecast', '模型C：LEAP终端电气化能流') +
-          linkChip('#tools/flex-demand', '峰值冲减：柔性负荷需求响应') +
-          linkChip('#views/compare', '外部参照：11项多机构预测对比'),
-          '<button type="button" class="s2-btn is-danger" id="b7-me-clear">清空跨工具联动缓存</button>',
-          syn.diagText
+          '多模型组合预测与规划目标比对 · 方法核验中',
+          '先在各工具中选择同一地区并运行，再手动导入。导入将替换本地区已选结果，权重按地区分别设置。仅浏览其他工具不会更新组合。各年度仅比较基期一致、结果齐全的正权重模型，不用其他地区或固定倍率补数。',
+          linkChip('#tools/econ-coupling', 'A 产电耦合') +
+          linkChip('#tools/midlong-forecast', 'B 中长期去重') +
+          linkChip('#tools/leap-forecast', 'C 终端部门') +
+          linkChip('#tools/flex-demand', '需求响应') + linkChip('#views/compare', '机构预测对照'),
+          '<button type="button" class="s2-btn" id="b7-me-import">导入本地区已运行结果</button>' +
+          '<button type="button" class="s2-btn is-danger" id="b7-me-clear">清空跨工具联动缓存</button>', notice
         ) +
         '<div class="s2-toolbar">' +
-          '<label>对账区域 <select id="b7-me-reg">' +
-            regionsMid.map(r => '<option value="' + esc(r.id) + '"' + (r.id === state.regionId ? ' selected' : '') + '>' + esc(r.name) + '（2025实绩 ' + fmt(r.base2025.totalDemandYiKwh, 0) + ' 亿度）</option>').join('') +
+          '<label>对照地区 <select id="b7-me-reg">' +
+            regionsMid.map(r => '<option value="' + esc(r.id) + '"' + (r.id === state.regionId ? ' selected' : '') + '>' + esc(r.name) + '（2025 基期 ' + num(r.base2025?.totalDemandYiKwh, 2) + ' 亿千瓦时）</option>').join('') +
           '</select></label>' +
-          '<label><input type="checkbox" id="b7-me-flex"' + (state.applyFlexShave ? ' checked' : '') + '> 叠加需求侧柔性削峰冲减统调峰值</label>' +
           '<button type="button" class="s2-btn is-ghost" id="b7-me-eq">等权重 (1:1:1)</button>' +
-          '<button type="button" class="s2-btn is-ghost" id="b7-me-csv">导出多模型对账总表 CSV</button>' +
+          '<button type="button" class="s2-btn is-ghost" id="b7-me-csv"' + (available ? '' : ' disabled') + '>导出情景对照表 CSV</button>' +
         '</div>' +
-        '<div class="s2-kpis">' +
-          '<div class="s2-kpi"><span>2030 多模型集成全社会用电</span><strong style="color:#0D6E5E">' + fmt(h30.ens, 0) + '<small>亿kWh</small></strong><em>“十五五”组合预测年均增速 ' + signed(ensCagr30, 2) + '%/年</em></div>' +
-          '<div class="s2-kpi"><span>2030 三大模型预测极差带</span><strong>' + fmt(h30.lo, 0) + '—' + fmt(h30.hi, 0) + '</strong><em>相对离散度 ' + fmt(h30.spreadPct, 2) + '%' + (h30.planAnchor ? ' · 规划锚点 ' + fmt(h30.planAnchor, 0) : '') + '</em></div>' +
-          '<div class="s2-kpi"><span>2035 多模型集成全社会用电</span><strong>' + fmt(h35.ens, 0) + '<small>亿kWh</small></strong><em>区间 [' + fmt(h35.lo, 0) + ', ' + fmt(h35.hi, 0) + '] 亿kWh</em></div>' +
-          '<div class="s2-kpi"><span>2030 全社会 → 公网统调峰值</span><strong>' + fmt(h30.wholePeakWanKw, 0) + ' → ' + fmt(h30.rawDispatchPeakWanKw, 0) + '</strong><em>万千瓦（扣除表后自备与分布式午后贡献）</em></div>' +
-          '<div class="s2-kpi"><span>2030 扣柔性响应后净统调峰值</span><strong style="color:#0D6E5E">' + fmt(h30.netDispatchPeakWanKw, 0) + '<small>万千瓦</small></strong><em>需求侧可靠削峰冲减 -' + fmt(h30.flexShaveWanKw, 0) + ' 万千瓦</em></div>' +
-          '<div class="s2-kpi"><span>上游模型实时接入状态</span><strong>' + activeRuns + ' / 5<small>已激活</small></strong><em>未单独运行的子模型自动采用实测标定基线</em></div>' +
-        '</div>' +
-        '<div class="s2-sliders">' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>模型 A 权重：自上而下电力—经济双向耦合</span><output>' + fmt(syn.wA * 100, 0) + '%</output></div>' +
-            '<input type="range" id="b7-me-wa" min="0" max="100" step="5" value="' + state.wCoupling + '"><small>数据流：' + esc(syn.ecSource) + '</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>模型 B 权重：双口径内生 + 四大新动能去重</span><output>' + fmt(syn.wB * 100, 0) + '%</output></div>' +
-            '<input type="range" id="b7-me-wb" min="0" max="100" step="5" value="' + state.wMidlong + '"><small>数据流：' + esc(syn.mlSource) + '</small></div>' +
-          '<div class="s2-slider"><div class="s2-slider-top"><span>模型 C 权重：自下而上 LEAP 终端能流树</span><output>' + fmt(syn.wC * 100, 0) + '%</output></div>' +
-            '<input type="range" id="b7-me-wc" min="0" max="100" step="5" value="' + state.wLeap + '"><small>数据流：' + esc(syn.lpSource) + '</small></div>' +
+        '<div class="s2-sliders">' + models.map((m, i) => {
+          const run = syn.runs[m.key];
+          const source = !run ? '结果缺失，未导入本地区模型' : '已导入：' + (run.label || m.title) +
+            (syn.incompatible[i] ? '。与本地区 2025 年基期不一致。' : '');
+          return '<div class="s2-slider"><div class="s2-slider-top"><span>' + m.title + ' 权重</span><output>' +
+            (syn.weights[i] === null ? '—' : fmt(syn.weights[i] * 100, 2) + '%') + '</output></div>' +
+            '<input type="range" id="b7-me-' + m.control + '" aria-label="' + m.title + ' 权重" min="0" max="100" step="5" value="' + syn.rawWeights[i] + '"><small>' + esc(source) + '</small></div>';
+        }).join('') + '</div>' +
+        '<div class="s2-card"><h3>' + esc(rm.name) + ' · 全社会用电量对照（亿千瓦时，方法演示）</h3>' +
+          '<p class="s2-sub" role="status">' + (available ? '加权结果仅作情景比较。' : '暂无可组合年份。') +
+          '极差率＝（最大值－最小值）÷加权值，按显示值保留两位小数后与 4% 比较。4% 仅为演示参考线，不代表预测可靠程度。</p>' +
+          '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>年份</th><th>A 产电耦合</th><th>B 中长期去重</th><th>C 终端部门</th><th>加权电量</th><th>极差率</th><th>对照说明</th><th>规划或机构参考值</th></tr></thead><tbody>' +
+          syn.horizons.map(h => '<tr' + (h.ens ? ' class="is-total"' : '') + '><td>' + h.year + '</td>' +
+            h.values.map(v => '<td>' + num(v, h.year === 2025 ? 2 : 0) + '</td>').join('') +
+            '<td><strong>' + num(h.ens) + '</strong></td><td>' + (h.ens ? fmt(h.spreadPct, 2) + '%' : '—') + '</td><td>' + esc(h.status) + '</td><td>' + num(h.planAnchor) + '</td></tr>').join('') +
+          '</tbody></table></div><p class="s2-sub">— 表示未提供或不适用。B 的 2025 年基期和规划参考值来自中长期基准表，参考值不作为已核准目标。基准表版本：' + esc(dsData.updatedAt || '未标注') + '。</p>' +
         '</div>' +
         '<div class="s2-grid2">' +
-          '<div class="s2-card"><h3>2025—2035 三大方法论轨迹、不确定性包络带与规划锚点（亿千瓦时）</h3>' +
-            '<div class="s2-legend">' +
-              '<span><i style="background:#1F1E1B;width:12px;height:3px;display:inline-block;margin-right:4px"></i>加权集成共识线</span>' +
-              '<span><i style="background:#2E5E7D;width:12px;height:2px;display:inline-block;margin-right:4px"></i>A 产电双向耦合</span>' +
-              '<span><i style="background:#8A6A3A;width:12px;height:2px;display:inline-block;margin-right:4px"></i>B 双口径去重</span>' +
-              '<span><i style="background:#5E948B;width:12px;height:2px;display:inline-block;margin-right:4px"></i>C LEAP终端能流</span>' +
-              '<span><i style="background:#C96442;width:8px;height:8px;display:inline-block;margin-right:4px"></i>官方规划参考锚点</span>' +
-            '</div>' +
-            buildEnsembleSvg(syn) +
+          '<div class="s2-card"><h3>分年度情景比较（亿千瓦时）</h3>' +
+            (available ? '<p class="s2-sub">蓝、棕、绿点依次为参与组合的 A、B、C，黑线为加权值，菱形为规划或机构参考值。仅显示可组合年份。</p>' + buildEnsembleSvg(syn)
+              : '<p>待同地区至少两个模型具备同年结果后绘图。确需排除缺失或基期不符的模型时，可将其权重设为零。</p>') +
           '</div>' +
-          '<div class="s2-card"><h3>全社会最大负荷 → 公网统调峰值 → 净统调保供峰值级联折算（万千瓦）</h3>' +
-            '<div class="s2-legend">' +
-              '<span><i style="background:#8F8577;width:10px;height:10px;display:inline-block;margin-right:4px"></i>全社会最大负荷</span>' +
-              '<span><i style="background:#2E5E7D;width:10px;height:10px;display:inline-block;margin-right:4px"></i>原始公网统调峰值</span>' +
-              '<span><i style="background:#0D6E5E;width:10px;height:10px;display:inline-block;margin-right:4px"></i>扣柔性削峰后净统调峰值</span>' +
-            '</div>' +
-            buildPeakCascadeSvg(syn) +
+          '<div class="s2-card"><h3>上游负荷情景对照（万千瓦）</h3>' +
+            '<label><input type="checkbox" id="b7-me-flex"' + (syn.showFlex ? ' checked' : '') + '> 显示典型日调节前后净峰</label>' +
+            '<p class="s2-sub">灰、蓝柱为 B 的全社会及统调峰值，非组合电量折算值。橙、绿柱为同一典型日调节前后净峰，不从统调峰值重复扣减。</p>' +
+            (syn.showFlex ? '<p>' + (flex ? esc(flex.horizonYear) + ' 年' + (flex.season === 'summer' ? '夏季' : '冬季') + '典型日净降峰 ' + fmt(flex.netPeakBefore - flex.netPeakAfter, 2) + ' 万千瓦。' : '缺失同年需求响应曲线，请先导入。') + '</p>' : '') +
+            (hasPeaks ? buildPeakCascadeSvg(syn) : '<p>暂无同地区负荷结果。</p>') +
           '</div>' +
-        '</div>' +
-        '<div class="s2-card"><h3>' + esc(syn.rm.name) + ' 多模型预测交叉对账与负荷折算总表（单位：电量 亿kWh / 负荷 万kW）</h3>' +
-          '<div class="s2-table-wrap"><table class="s2-table"><thead><tr><th>水平年</th><th>模型A：产电双向耦合</th><th>模型B：双口径去重</th><th>模型C：LEAP终端能流</th><th>加权集成电量</th><th>模型间极差率</th><th>规划/机构参考锚点</th><th>全社会最大负荷</th><th>公网统调最高负荷</th><th>扣柔性削峰净统调峰值</th></tr></thead><tbody>' +
-            syn.horizons.map(h =>
-              '<tr' + (h.year === 2030 || h.year === 2035 ? ' class="is-total"' : '') + '>' +
-                '<td><strong>' + h.year + '</strong></td>' +
-                '<td>' + fmt(h.mA, 0) + '</td>' +
-                '<td>' + fmt(h.mB, 0) + '</td>' +
-                '<td>' + fmt(h.mC, 0) + '</td>' +
-                '<td><strong style="color:#0D6E5E">' + fmt(h.ens, 0) + '</strong></td>' +
-                '<td>' + fmt(h.spreadPct, 2) + '%</td>' +
-                '<td>' + (h.planAnchor ? fmt(h.planAnchor, 0) : '待省级规划公开发布') + '</td>' +
-                '<td>' + fmt(h.wholePeakWanKw, 0) + '</td>' +
-                '<td>' + fmt(h.rawDispatchPeakWanKw, 0) + '</td>' +
-                '<td><strong>' + fmt(h.netDispatchPeakWanKw, 0) + '</strong></td>' +
-              '</tr>'
-            ).join('') +
-          '</tbody></table></div>' +
         '</div>';
-
       mount.replaceChildren(wrap);
 
-      bindById(wrap, 'b7-me-reg', 'change', e => { state.regionId = e.target.value; redraw(); });
-      bindById(wrap, 'b7-me-flex', 'change', e => { state.applyFlexShave = e.target.checked; redraw(); });
-      bindById(wrap, 'b7-me-wa', 'change', e => { state.wCoupling = Number(e.target.value); redraw(); });
-      bindById(wrap, 'b7-me-wb', 'change', e => { state.wMidlong = Number(e.target.value); redraw(); });
-      bindById(wrap, 'b7-me-wc', 'change', e => { state.wLeap = Number(e.target.value); redraw(); });
-      bindById(wrap, 'b7-me-eq', 'click', () => { state.wCoupling = 34; state.wMidlong = 33; state.wLeap = 33; redraw(); });
+      bindById(wrap, 'b7-me-import', 'click', importRuns);
+      bindById(wrap, 'b7-me-reg', 'change', e => { state.regionId = e.target.value; notice = ''; save(); });
+      bindById(wrap, 'b7-me-flex', 'change', e => save({showFlex: e.target.checked}));
+      models.forEach((m, i) => bindById(wrap, 'b7-me-' + m.control, 'change', e => {
+        const value = Number(e.target.value);
+        if (Number.isFinite(value) && value >= 0 && value <= 100) {
+          save({weights: syn.rawWeights.map((w, j) => i === j ? value : w)});
+        }
+      }));
+      bindById(wrap, 'b7-me-eq', 'click', () => save({weights: [50, 50, 50]}));
       bindById(wrap, 'b7-me-clear', 'click', () => {
         bus().clear();
-        state.notice = '已清空跨工具内存态联动数据，恢复平台实测标定基线。';
+        Object.assign(state, ensembleSelection(), {regionId: rm.id});
+        notice = '已清空跨工具联动数据，请重新运行并导入。';
         redraw();
       });
-      bindById(wrap, 'b7-me-csv', 'click', () => {
-        const headers = ['region', 'year', 'model_a_econ_coupling_yi_kwh', 'model_b_midlong_dedup_yi_kwh', 'model_c_leap_bottomup_yi_kwh', 'weighted_ensemble_yi_kwh', 'spread_pct', 'official_plan_anchor_yi_kwh', 'whole_society_peak_wan_kw', 'raw_dispatch_peak_wan_kw', 'net_dispatch_peak_after_dr_wan_kw'];
-        const rows = syn.horizons.map(h => [
-          syn.rm.name, h.year, h.mA.toFixed(1), h.mB.toFixed(1), h.mC.toFixed(1), h.ens.toFixed(1),
-          h.spreadPct.toFixed(2), h.planAnchor || '', Math.round(h.wholePeakWanKw), Math.round(h.rawDispatchPeakWanKw), Math.round(h.netDispatchPeakWanKw)
-        ]);
-        downloadCSV('multi-model-ensemble-reconciliation-' + syn.rm.id + '.csv', headers, rows);
+      if (available) bindById(wrap, 'b7-me-csv', 'click', () => {
+        const headers = ['地区', '年份', 'A产电耦合(亿千瓦时)', 'B中长期去重(亿千瓦时)', 'C终端部门(亿千瓦时)', '加权电量(亿千瓦时)', '极差率(%)', '对照说明', '规划或机构参考值(亿千瓦时)', 'A权重', 'B权重', 'C权重', 'A来源', 'B来源', 'C来源', 'B全社会峰值(万千瓦)', 'B统调峰值(万千瓦)', '典型日季节', '调节前净峰(万千瓦)', '调节后净峰(万千瓦)', '基准表版本', '用途'];
+        const rows = syn.horizons.map(h => {
+          const peak = syn.peaks.find(p => p.year === h.year);
+          return [rm.name, h.year, ...h.values, h.ens, h.spreadPct, h.status, h.planAnchor, ...syn.weights,
+            ...models.map(m => syn.runs[m.key] ? syn.runs[m.key].label || m.title : '缺失'), peak?.whole, peak?.dispatch,
+            peak?.before ? flex.season : '', peak?.before, peak?.after, dsData.updatedAt, '方法核验中，仅作情景比较'];
+        });
+        downloadCSV('multi-model-ensemble-scenario-' + rm.id + '.csv', headers, rows);
       });
     }
 
@@ -1951,6 +2256,7 @@
   }
 
   window.LabBatch7Tools = {
+    hourlyFlex, annualSupply, compareModels,
     econCoupling,
     leapForecast,
     flexDemand,

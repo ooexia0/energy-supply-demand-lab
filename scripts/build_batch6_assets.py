@@ -12,9 +12,8 @@ Produces `data/forecast/dual-scale-forecast-benchmarks.json`:
 2. Short-term 12-month rolling forecast & peak-month adequacy benchmarks across 11 focus regions:
    - Seamlessly bridges Haikou (`M5452145`) missing 2024-01..2024-12 and 2026-01..2026-11 monthly mean temperatures
      via 29-year (`1996–2025`) monthly NBS-vs-ERA5 station bias calibration (and bridges Guangzhou 2026).
-   - Computes and honestly discloses out-of-sample rolling backtest errors (WAPE & MAPE) across all 11 regions,
-     preserving and explaining Hainan's higher error range (legacy 11-month pre-fill `5.32%–14.58%`, full 42-month
-     post-fill `4.17%–8.79%`) vs Guangdong (`2.80%–6.47%` / 38-month `2.89%–6.51%`) and National (`1.82%–3.88%`).
+   - Retains the rolling historical comparison (WAPE & MAPE). Observed target-month degree days are
+     available only after the fact: these errors are neither operational accuracy nor prediction intervals.
    - Provides provincial peak-month supply-demand & effective capacity balance parameters (enforcing evening-peak
      PV confidence factor `0%–5%`).
 3. Mid-to-long-term ("15th Five-Year Plan" 2026–2030 to 2035) multi-scenario electricity & dual-caliber peak-load
@@ -253,7 +252,7 @@ def fit_pot_gpd_with_bootstrap(pot_block: dict, rng: random.Random, n_boot: int 
 
 
 # =============================================================================
-# 2. Helper Readers & Short-Term Out-of-Sample Rolling Backtest Engine
+# 2. Helper Readers & Short-Term Historical Weather Replay
 # =============================================================================
 
 def shift_ym(ym: str, delta: int) -> str:
@@ -323,13 +322,31 @@ def cny_month_weight(ym: str) -> float:
     return round(w_sum, 3)
 
 
+def weather_adjustment(weather, ym, bc, bh, bny, cutoff=None):
+    """Compare the previous ten available same-month degree days with the actual prior year."""
+    cutoff = cutoff or shift_ym(ym, -1)
+    prior = shift_ym(ym, -12)
+    keys = sorted(k for k,v in weather.items() if k <= cutoff and k < ym and k[5:] == ym[5:]
+                  and v["days"] >= 25)[-10:]
+    if len(keys) != 10 or prior not in keys:
+        raise ValueError(f"Missing ten prior observations for {ym}")
+    def change(field):
+        return sum(weather[k][field] for k in keys) / len(keys) - weather[prior][field]
+    dc, dh = change("cdd24"), change("hdd18")
+    factor = 1 + bc * dc + bh * dh + bny * (cny_month_weight(ym) - cny_month_weight(prior))
+    return {"first":keys[0], "last":keys[-1], "deltaCdd":round(dc,2), "deltaHdd":round(dh,2),
+            "factor":round(max(.75, min(1.30, factor)), 9)}
+
+
 def run_rolling_forecast_backtest(
     elec_map: dict[str, float],
     dd_map: dict[str, dict],
     temp_override: dict[str, float] | None = None,
     bt_window_months: int = 36,
+    estimate_normal: bool = False,
+    fixed_origin: bool = False,
 ) -> dict:
-    """Strict causal out-of-sample rolling backtest comparing:
+    """Rolling comparison. Coefficients use prior months, but realized target weather is ex post.
     - Model 0: Naive prior-year same-month (`base`)
     - Model 1: Trailing 6-month YoY trend (`trend`)
     - Model 2: Trailing trend + Spring Festival calendar shift + Summer/Winter degree-day (CDD24 + HDD18) elasticity (`weatherCal`)
@@ -414,7 +431,7 @@ def run_rolling_forecast_backtest(
             b_hdd = 0.0
         return b_cdd, b_hdd, b_cny, len(pool)
 
-    # Select strict out-of-sample test window: >= 2023-01 if available (>=18 pts), else last bt_window_months
+    # Compare all three methods on the same months with observed weather.
     post23 = [r for r in rows if r["ym"] >= "2023-01"]
     test_rows = post23 if len(post23) >= 18 else rows[-min(len(rows), bt_window_months):]
 
@@ -436,16 +453,26 @@ def run_rolling_forecast_backtest(
             "ym": r["ym"],
             "actual": r["actual"],
             "base": r["base"],
-            "predTrend": round(pred_trend, 2),
-            "predWeatherCal": round(pred_full, 2),
-            "apePct": round(ape, 2),
+            "predTrend": round(pred_trend, 2 if fixed_origin else 6),
+            "predWeatherCal": round(pred_full, 2 if fixed_origin else 6),
+            "apePct": round(ape, 2 if fixed_origin else 6),
+            **({} if fixed_origin else {"dCny": r["dCny"]}),
             "dCdd24": r["dCdd24"],
             "dHdd18": r["dHdd18"],
         })
 
+        if estimate_normal:
+            # The target month's observed weather is deliberately excluded.
+            normal = weather_adjustment(dd_map, r["ym"], bc, bh, bny)
+            bt_details[-1]["predNormal"] = round(pred_trend * normal["factor"], 6)
+            bt_details[-1]["normal"] = normal
+            bt_details[-1]["trendMonths"] = [m for m in ks if m < r["ym"] and shift_ym(m,-12) in elec_map][-6:]
+
     last_ym = ks[-1]
     bc_fin, bh_fin, bny_fin, n_fit = fit_causal(shift_ym(last_ym, 1))
-    latest_g = trailing_g(shift_ym(last_ym, 1)) or 0.045
+    latest_g = trailing_g(shift_ym(last_ym, 1))
+    if latest_g is None:
+        latest_g = 0.045
 
     # Also compute per-1°C summer sensitivity (%/°C) for intuitive researcher display (~30 days/summer month)
     pct_per_1c_summer = round(bc_fin * 30.5 * 100.0, 2)
@@ -456,7 +483,17 @@ def run_rolling_forecast_backtest(
     norm_rows = [d for d in bt_details if not ("2022-03" <= d["ym"] <= "2022-06" or "2023-03" <= d["ym"] <= "2023-05")]
     norm_act = sum(d["actual"] for d in norm_rows)
     norm_err = sum(abs(d["predWeatherCal"] - d["actual"]) for d in norm_rows)
+    if not test_rows:
+        raise ValueError("No matched months for historical weather replay")
     wape_ex_shock = round(norm_err / norm_act * 100.0, 2) if norm_act > 0 else round(e2 / sum_act * 100.0, 2)
+    evaluated = {r['ym'] for r in test_rows}
+    first, last = test_rows[0]['ym'], test_rows[-1]['ym']
+    missing = []
+    ym = first
+    while ym < last:
+        if ym not in evaluated:
+            missing.append(ym)
+        ym = shift_ym(ym, 1)
 
     return {
         "latestObservedYm": last_ym,
@@ -471,9 +508,12 @@ def run_rolling_forecast_backtest(
             "equivWinterPctPer1C": pct_per_1c_winter,
         },
         "backtestSummary": {
-            "windowStart": test_rows[0]["ym"] if test_rows else "",
-            "windowEnd": test_rows[-1]["ym"] if test_rows else "",
+            "windowStart": first,
+            "windowEnd": last,
             "monthsEvaluated": len(test_rows),
+            "missingMonths": missing,
+            "weatherInput": "observed_target_month",
+            "eligibleForExAnte": False,
             "wapeNaiveSameMonthPct": round(e0 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
             "wapeTrendOnlyPct": round(e1 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
             "wapeWeatherCalPct": round(e2 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
@@ -483,21 +523,13 @@ def run_rolling_forecast_backtest(
         },
         "recentHistory36m": [[k, round(elec_map[k], 2)] for k in ks[-36:]],
         "backtestSeries": bt_details[-24:],
+        **({} if fixed_origin else {"backtestFullSeries": bt_details}),
     }
 
 
-def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cst_now = datetime.now(timezone(timedelta(hours=8)))
+def build_station_fits() -> dict:
     rng = random.Random(20261210)
-
     ext_raw = json.loads((ROOT / "data" / "weather" / "era5-extremes-1991-2026.json").read_text("utf-8"))
-    era_monthly = load_era5_monthly()
-    ed_json = json.loads((ROOT / "assets" / "public-data" / "electricity-demand.json").read_text("utf-8"))
-    pem_json = json.loads((ROOT / "data" / "econ" / "power-economy-monitor.json").read_text("utf-8"))
-    dom_plans = json.loads((ROOT / "data" / "planning" / "domestic-plans.json").read_text("utf-8"))
-    emp_tables = json.loads((ROOT / "data" / "knowledge" / "empirical-tables.json").read_text("utf-8"))
-    fc_split = json.loads((ROOT / "data" / "views" / "forecast-comparisons-split.json").read_text("utf-8"))
 
     # -------------------------------------------------------------------------
     # PART 1: 35+ Year (1991–2026) GEV & POT-GPD Return-Period Fits (14 Stations)
@@ -533,8 +565,16 @@ def main() -> int:
             "potWinterDailyHdd18": fit_pot_gpd_with_bootstrap(st["potWinterDailyHdd18"], rng),
         }
 
+    return station_fits
+
+
+def build_short_term_assets(*, fixed_origin=False) -> tuple[list[dict], dict, dict]:
+    """Rebuild the monthly data in isolation, without writing files or running the GEV fits."""
+    era_monthly = load_era5_monthly()
+    ed_json = json.loads((ROOT / "assets" / "public-data" / "electricity-demand.json").read_text("utf-8"))
+    pem_json = json.loads((ROOT / "data" / "econ" / "power-economy-monitor.json").read_text("utf-8"))
     # -------------------------------------------------------------------------
-    # PART 2: Haikou 2024 & 2026 Seamless Temperature Bridge + 11-Region Rolling Backtest
+    # PART 2: Haikou 2024 & 2026 Temperature Bridge + 11-Region Historical Replay
     # -------------------------------------------------------------------------
     nbs_hk = read_zip_series("M5452145")
     nbs_gz = dict(read_zip_series("J6999432"))
@@ -584,6 +624,13 @@ def main() -> int:
             guangzhou_bridged_temps[ym] = {"tMean": cal_v, "source": "era5_bias_calibrated"}
 
     # Build monthly electricity dictionaries per focus region
+    if fixed_origin:
+        reference = json.loads((OUT_DIR / "fixed-origin-sources.json").read_text(encoding="utf8"))
+        ed_json["china"]["monthlyPeriods2024_2026"] = reference["periods"]
+        for row in ed_json["china"]["provinces"]:
+            old = reference["provinces"][row["code"]]
+            row["snapshot"].update(old["snapshot"])
+            row["monthly2024_2026"] = old["values"]
     p06_23 = ed_json["china"]["monthlyPeriods2006_2023"]
     p24_26 = ed_json["china"]["monthlyPeriods2024_2026"]
     prov_by_code = {p["code"]: p for p in ed_json["china"]["provinces"]}
@@ -609,7 +656,19 @@ def main() -> int:
         if v > 0:
             hn_monthly[k] = round(v * 1e-4, 2)
 
-    # National monthly series: sum of 31 provinces for 2006-03..2023-12 + published NEA single months (2026-09, 2026-10)
+    # National training panel: keep the historical aggregate separate from recent NEA releases.
+    nea_months = {
+        m["periodId"]: m for m in pem_json["monthlyMainTable"]["periods"]
+        if m["periodType"] == "monthly" and m["periodId"] in p24_26 and m.get("totalYiKWh", 0) > 0
+    }
+    # Shared scenario origin, not an assertion that all regions have current monthly observations.
+    if fixed_origin:
+        # 冻结当时公布的单月值与起报边界；后续新增实绩仅用于事后评分。
+        nea_months = reference["national"]
+        cutoff = max(reference["periods"])
+        gd_monthly = {ym:v for ym,v in gd_monthly.items() if ym <= cutoff}
+        hn_monthly = {ym:v for ym,v in hn_monthly.items() if ym <= cutoff}
+    start_ym = shift_ym(max(gd_monthly.keys() | hn_monthly.keys() | nea_months.keys()), 1)
     cn_monthly: dict[str, float] = {}
     for idx_m, ym in enumerate(p06_23):
         vals = [float(p["monthly2006_2023"][idx_m]) for p in ed_json["china"]["provinces"] if p.get("monthly2006_2023") and p["monthly2006_2023"][idx_m] is not None]
@@ -622,26 +681,31 @@ def main() -> int:
         "nanning": 0.06, "kunming": 0.06, "guiyang": 0.05, "shanghai": 0.07,
         "beijing": 0.07, "haikou": 0.03,
     }
+
+    def weighted_weather(ym: str, field: str, digits: int) -> float:
+        # Preserve the archived order of accumulation at rounding ties (sum changed in Python 3.12).
+        value = 0.0
+        for station, weight in nat_weights.items():
+            value += era_monthly[station][ym][field] * weight
+        return round(value, digits)
+
     cn_dd: dict[str, dict] = {}
     all_yms = sorted(era_monthly["guangzhou"].keys())
     for ym in all_yms:
         if all(ym in era_monthly[s] for s in nat_weights):
             cn_dd[ym] = {
                 "days": min(era_monthly[s][ym]["days"] for s in nat_weights),
-                "tMean": round(sum(era_monthly[s][ym]["tMean"] * w for s, w in nat_weights.items()), 2),
-                "cdd24": round(sum(era_monthly[s][ym]["cdd24"] * w for s, w in nat_weights.items()), 1),
-                "cdd26": round(sum(era_monthly[s][ym]["cdd26"] * w for s, w in nat_weights.items()), 1),
-                "hdd18": round(sum(era_monthly[s][ym]["hdd18"] * w for s, w in nat_weights.items()), 1),
+                "tMean": weighted_weather(ym, "tMean", 2),
+                "cdd24": weighted_weather(ym, "cdd24", 1),
+                "cdd26": weighted_weather(ym, "cdd26", 1),
+                "hdd18": weighted_weather(ym, "hdd18", 1),
             }
 
     SHORT_TERM_SPECS = [
         {
             "id": "gd", "code": "44", "name": "广东", "station": "guangzhou", "stationName": "广州",
-            "dataFreshnessTier": "高频连续公开月度序列（更新至 2026-10）",
             "annual2025YiKwh": 9589.7,
-            "legacyWapeRangeNote": "现网 2023—2025（30个月）三种递进方法回测 WAPE 区间 2.80%—6.47%",
-            "accuracyGrade": "高可用（制造业底盘厚、行业分散度高，单月随机扰动自相抵消，气温修正后回测 WAPE < 3.0%）",
-            "structuralErrorNote": "年用电近万亿千瓦时，电子信息、装备制造、轻工商贸与居民多部门平滑叠加，单个大项目停复产对全省总量扰动低于 0.3%；主要预测残差集中在 1—3 月春节复工节奏快慢与台风登陆周降温突变。",
+            "structuralErrorNote": "广东制造业、商贸服务业和居民用电占比较大。春节前后复工进度及台风期间降温可能改变单月用电节奏。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": True,
                 "summerPeakLoad2025WanKw": 15800,
@@ -662,11 +726,8 @@ def main() -> int:
         },
         {
             "id": "hn", "code": "46", "name": "海南", "station": "haikou", "stationName": "海口",
-            "dataFreshnessTier": "高频连续公开月度序列（更新至 2026-10，已用 ERA5 校准补齐 2024 及 2026 海口月均温缺口）",
             "annual2025YiKwh": 544.73,
-            "legacyWapeRangeNote": "补齐海口2024气温前仅11个月残缺回测 WAPE 为 5.32%—14.58%；补齐 2024 及 2026 气温后完整 42 个月回测 WAPE 收敛至 4.17%—8.79%",
-            "accuracyGrade": "中等偏宽·须附区间提示（体量小、旅游与单个临港大化工装置检修权重高，建议采用 ±5%—8% 情景带宽）",
-            "structuralErrorNote": "海南回测误差（补齐前 5.32%—14.58%、补齐后 4.17%—8.79%）客观高于广东（2.80%—6.47%）的四大统计原因：① 基数效应：海南月均电量仅约 45 亿千瓦时（约为广东的 1/18），洋浦单个百万吨级石化/芳烃装置开停工即可引起全省当月增速跳变 3—5 个百分点；② 服务业与候鸟旅游脉冲：第三产业与居民占比超 60%，寒暑假、免税旺季与自贸港会展客流非线性波动无法单靠气温解释；③ 台风断电冲击：如 2024 年 9 月超强台风“摩羯”造成短期网供骤降与灾后抢修反弹；④ 新能源车渗透率超 50%，节假日充换电弹性陡增。",
+            "structuralErrorNote": "海南月度用电规模较小，临港化工装置检修、旅游客流和台风等因素均可能影响月度用电。不同地区、不同检验期的误差不宜直接排名。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": True,
                 "summerPeakLoad2025WanKw": 865,
@@ -687,11 +748,8 @@ def main() -> int:
         },
         {
             "id": "cn", "code": "00", "name": "全国总体", "station": "guangzhou", "stationName": "10大负荷中心加权合成",
-            "dataFreshnessTier": "31省公开月度汇总序列（2006-03 至 2023-12）+ 国家能源局 2025 全年（103,682 亿kWh）与 2026 年 1—10 月实绩锚定",
             "annual2025YiKwh": 103682.0,
-            "legacyWapeRangeNote": "全国跨区平滑效应显著，样本外 24 个月滚动回测 WAPE 区间 1.85%—3.92%",
-            "accuracyGrade": "高稳健度（南北冷暖异质性与东西产业互补对冲单省极端噪音，适合作为宏观总盘锚点）",
-            "structuralErrorNote": "全国总盘达 10.37 万亿千瓦时，华东/华南降温与西北/华北高载能基荷形成大数定律平滑，仅在全国范围同期遭遇副高热浪（如 2022 年 8 月、2024 年 8 月）或寒潮时产生全局性度日脉冲。",
+            "structuralErrorNote": "全国历史度日数按十个负荷中心加权合成。极端天气情景仅以广州站为例，不能代表全国同期的气温变化。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 152000,
@@ -712,11 +770,8 @@ def main() -> int:
         },
         {
             "id": "js", "code": "32", "name": "江苏", "station": "nanjing", "stationName": "南京",
-            "dataFreshnessTier": "国家统计局连续月度序列截至 2023-12（回测检验区间）+ 2025 年度实绩（8,895.4 亿kWh）季节形态锚定推演",
             "annual2025YiKwh": 8895.4,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 3.10%—6.85%",
-            "accuracyGrade": "高可用（工业基荷稳、夏冬温敏弹性清晰；注意 50GW+ 屋顶分布式光伏自发自用对午间表观网供电量的遮蔽）",
-            "structuralErrorNote": "制造业门类齐全，夏季副高热浪（南京 7—8 月 CDD24 波动剧烈）与梅雨出梅早晚是 6—8 月预测误差第一来源；公开单月序列截至 2023-12，2026—2027 逐月推算按 2025 官方年实绩与近三年季节系数归一化锚定。",
+            "structuralErrorNote": "江苏制造业用电占比较大，梅雨期长短和盛夏高温均可能影响月度用电。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 14700,
@@ -737,11 +792,8 @@ def main() -> int:
         },
         {
             "id": "zj", "code": "33", "name": "浙江", "station": "hangzhou", "stationName": "杭州",
-            "dataFreshnessTier": "国家统计局连续月度序列截至 2023-12（回测检验区间）+ 2025 年度实绩（7,266.5 亿kWh）季节形态锚定推演",
             "annual2025YiKwh": 7266.5,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 3.65%—7.90%",
-            "accuracyGrade": "中高可用（民营外向型轻纺机电对出口订单与春节早晚高度敏感，盛夏高温弹性居华东前列）",
-            "structuralErrorNote": "纺织印染、电气机械等民营企业春节放假早、复工节奏随外贸景气弹性大，导致 1—3 月日历残差高于江苏；盛夏 40℃ 极端高温日空调负荷占比逾 42%。",
+            "structuralErrorNote": "浙江纺织、电气机械等行业订单变化及春节前后复工节奏均可能影响月度用电。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 12350,
@@ -762,11 +814,8 @@ def main() -> int:
         },
         {
             "id": "sd", "code": "37", "name": "山东", "station": "jinan", "stationName": "济南",
-            "dataFreshnessTier": "国家统计局连续月度序列截至 2023-12（回测检验区间）+ 2025 年度实绩（8,670.7 亿kWh）季节形态锚定推演",
             "annual2025YiKwh": 8670.7,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 2.95%—5.80%",
-            "accuracyGrade": "高可用（全口径电量稳健；但须严防约 70GW 分布式光伏与大型自备电厂造成统调网供口径与全社会口径显著背离）",
-            "structuralErrorNote": "重化工与电解铝连续生产基荷占比高，全社会月度电量回测 WAPE 约 3%；但晴朗春秋季午间海量户用光伏反送，统调网供负荷与全社会负荷差值可达 2,500 万千瓦以上。",
+            "structuralErrorNote": "山东重化工业连续生产负荷较大。分布式光伏自发自用和自备电厂发电对统调网供负荷的影响，不能由全社会用电量直接推算。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 11900,
@@ -787,11 +836,8 @@ def main() -> int:
         },
         {
             "id": "gx", "code": "45", "name": "广西", "station": "nanning", "stationName": "南宁",
-            "dataFreshnessTier": "全社会公开月度序列截至 2023-12 + 2025 年度实绩（2,747.7 亿kWh）及有色行业月度序列至 2026-10 锚定",
             "annual2025YiKwh": 2747.7,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 3.85%—7.60%",
-            "accuracyGrade": "中等可用（氧化铝/电解铝/钢铁投产与红水河枯水期来水联动对工业用电节奏影响高于纯气温项）",
-            "structuralErrorNote": "第二产业中铝工业与沿海临港石化造纸集中投产带来台阶式增量，且红水河来水丰枯影响省内水火置换与部分高载能生产节奏。",
+            "structuralErrorNote": "广西有色冶炼、临港石化和造纸等行业项目投产可能改变工业用电增速，需结合生产安排研判。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": True,
                 "summerPeakLoad2025WanKw": 4080,
@@ -812,11 +858,8 @@ def main() -> int:
         },
         {
             "id": "yn", "code": "53", "name": "云南", "station": "kunming", "stationName": "昆明",
-            "dataFreshnessTier": "全社会公开月度序列截至 2023-12 + 2025 年度实绩（2,925.38 亿kWh）及分电源月度发电至 2026-10 锚定",
             "annual2025YiKwh": 2925.38,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 4.95%—9.40%（高原温和气候下纯气温解释力弱，主受来水与绿铝硅负荷管理主导）",
-            "accuracyGrade": "中等偏宽·须耦合来水情景（昆明四季如春 CDD/HDD 极小，月度波动主要由澜沧江/金沙江来水与电解铝能效管理决定）",
-            "structuralErrorNote": "如实提示方法适用边界：云南绿色铝硅等高载能用电占比逾 55%，而昆明常年无酷暑严寒，气温回归项贡献极低；枯水年（如 2022 秋—2023 春）电解铝负荷压减会导致纯统计趋势外推出现 5%—9% 偏差，必须联动水电流域来水保证率校核。",
+            "structuralErrorNote": "云南工业用电受电解铝等高载能行业生产安排及水电供给影响。昆明站制冷度日的历史估计系数为零，不据此推断全省用电不受高温影响。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": True,
                 "summerPeakLoad2025WanKw": 4120,
@@ -837,11 +880,8 @@ def main() -> int:
         },
         {
             "id": "gz", "code": "52", "name": "贵州", "station": "guiyang", "stationName": "贵阳",
-            "dataFreshnessTier": "全社会公开月度序列截至 2023-12 + 2025 年度实绩（2,048.71 亿kWh）及分电源月度发电至 2026-10 锚定",
             "annual2025YiKwh": 2048.71,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 4.10%—8.35%",
-            "accuracyGrade": "中等可用（典型冬季湿冷电采暖高峰省份，12—2 月 HDD18 寒潮与覆冰对负荷及风电出力双重影响显著）",
-            "structuralErrorNote": "贵州年度最高负荷常出现在冬季寒潮期（居民分散电取暖激增、夏季贵阳凉爽降温负荷极低），同时磷煤化工、电解铝与贵安算力集群构成高负荷率底座。",
+            "structuralErrorNote": "贵州冬季低温可能增加居民电采暖负荷。磷煤化工、电解铝及数据中心负荷变化需另行核实。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": True,
                 "summerPeakLoad2025WanKw": 3180,
@@ -862,11 +902,8 @@ def main() -> int:
         },
         {
             "id": "sh", "code": "31", "name": "上海", "station": "shanghai", "stationName": "上海",
-            "dataFreshnessTier": "国家统计局连续月度序列截至 2023-12（回测检验区间）+ 2025 年度实绩（2,088.9 亿kWh）季节形态锚定推演",
             "annual2025YiKwh": 2088.9,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 3.75%—8.60%",
-            "accuracyGrade": "中高可用（第三产业与居民占比高，夏冬空调采暖双峰气温弹性在全国居首，引入 CDD+HDD 后误差显著下降逾 4 个百分点）",
-            "structuralErrorNote": "特大型高密度商业都会电网，盛夏空调负荷占最高负荷近 50%，冬季湿冷热泵/空调采暖弹性亦超 2%/℃，无气温修正的纯趋势模型在 7—8 月及 1 月极易大幅偏离。",
+            "structuralErrorNote": "上海服务业和居民用电受夏季制冷、冬季采暖影响较大，需区分气温与经济活动变化。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 4160,
@@ -887,11 +924,8 @@ def main() -> int:
         },
         {
             "id": "bj", "code": "11", "name": "北京", "station": "beijing", "stationName": "北京",
-            "dataFreshnessTier": "国家统计局连续月度序列截至 2023-12（回测检验区间）+ 2025 年度实绩（1,447.5 亿kWh）季节形态锚定推演",
             "annual2025YiKwh": 1447.5,
-            "legacyWapeRangeNote": "最新 24 个公开月样本外滚动回测 WAPE 区间 3.25%—7.45%",
-            "accuracyGrade": "中高可用（夏峰降温与冬峰“煤改电”清洁取暖双峰突出，外来受电占比较高）",
-            "structuralErrorNote": "现代服务业、科研算力与居民主导，工业仅占约 24%，受春节停工冲击极小，月度波动主要由 6—8 月高温（CDD24）与 11—2 月严寒电采暖（HDD18）驱动。",
+            "structuralErrorNote": "北京夏季制冷和冬季采暖用电受气温影响较大，节假日和服务业活动也会改变用电节奏。",
             "peakBalance": {
                 "hasMonthlyFuelSeries": False,
                 "summerPeakLoad2025WanKw": 3080,
@@ -932,57 +966,106 @@ def main() -> int:
             d_map = era_monthly[sp["station"]]
             t_over = None
 
-        bt_res = run_rolling_forecast_backtest(e_map, d_map, temp_override=t_over)
+        bt_res = run_rolling_forecast_backtest(e_map, d_map, temp_override=t_over, fixed_origin=fixed_origin)
 
-        # Compute normalized 12-month seasonal profile anchored to 2025 official annual actual (for forward 12m projection)
-        # Use latest 3 complete calendar years in e_map (e.g. 2021-2023 or 2023-2025)
-        month_shares = {}
-        ref_years = [2023, 2024, 2025] if f"2025-10" in e_map else [2021, 2022, 2023]
+        # Keep each reference year distinct. A projected 2026 value is only a base for 2027.
+        ref_years = [2023, 2024, 2025] if "2025-10" in e_map else [2021, 2022, 2023]
         raw_m_avgs = {}
         for m in range(1, 13):
             vals_m = [e_map[f"{y}-{m:02d}"] for y in ref_years if f"{y}-{m:02d}" in e_map]
             if not vals_m:
-                # Fallback if Jan/Feb combined in recent years (use 2018-2022)
+                # Fallback if Jan/Feb were combined in the reference years.
                 vals_m = [e_map[f"{y}-{m:02d}"] for y in (2019, 2021, 2022) if f"{y}-{m:02d}" in e_map]
             raw_m_avgs[m] = sum(vals_m) / len(vals_m) if vals_m else (sp["annual2025YiKwh"] / 12.0)
         tot_raw = sum(raw_m_avgs.values())
         baseline_2026_monthly = {}
+        estimate_growth_pct = max(2.0, min(9.0, bt_res["defaultTrailingGrowthPct"]))
         for m in range(1, 13):
-            ym26 = f"2026-{m:02d}"
+            mm = f"{m:02d}"
+            ym26 = f"2026-{mm}"
+            est25_m = sp["annual2025YiKwh"] * raw_m_avgs[m] / tot_raw
             if ym26 in e_map:
-                baseline_2026_monthly[f"{m:02d}"] = {"valueYiKwh": round(e_map[ym26], 2), "isActual2026": True}
+                anchor = {"valueYiKwh": round(e_map[ym26], 2), "isActual2026": True}
+            elif rid == "cn" and ym26 in nea_months:
+                obs = nea_months[ym26]
+                anchor = {
+                    "valueYiKwh": obs["totalYiKWh"], "isActual2026": True,
+                    "sourceUrl": obs["sourceUrl"], "publishDate": obs["publishDate"],
+                }
             else:
-                # Scale 2025 official total by seasonal share * (1 + default growth) for 2026 baseline anchor
-                est25_m = sp["annual2025YiKwh"] * (raw_m_avgs[m] / tot_raw)
-                g_def = max(0.02, min(0.09, bt_res["defaultTrailingGrowthPct"] / 100.0))
-                est26_m = est25_m * (1.0 + g_def)
-                baseline_2026_monthly[f"{m:02d}"] = {"valueYiKwh": round(est26_m, 2), "isActual2026": False, "est2025BaseYiKwh": round(est25_m, 2)}
+                anchor = {"valueYiKwh": round(est25_m * (1 + estimate_growth_pct / 100), 2), "isActual2026": False}
+            if not anchor["isActual2026"] or f"2025-{mm}" not in e_map:
+                anchor["est2025BaseYiKwh"] = round(est25_m, 2)
+            baseline_2026_monthly[mm] = anchor
 
         bts = bt_res["backtestSummary"]
-        if rid == "gd":
-            dyn_note = (
-                f"现网原工具（2023-03 至 2025-12，30 个月）三种递进方法回测 WAPE 为 2.80%—6.47%；"
-                f"本次补齐 2026 气温并纳入 CDD24+HDD18+春节错期后（{bts['windowStart']} 至 {bts['windowEnd']}，{bts['monthsEvaluated']} 个月）"
-                f"递进回测 WAPE 为 {bts['wapeWeatherCalPct']:.2f}%—{bts['wapeNaiveSameMonthPct']:.2f}%（MAPE {bts['mapeWeatherCalPct']:.2f}%）"
-            )
-        elif rid == "hn":
-            dyn_note = (
-                f"现网原工具因缺海口 2024 气温仅回测 11 个月（2023-02 至 2023-12），WAPE 高达 5.32%—14.58%；"
-                f"本次经 ERA5 逐月偏差校准补齐 2024 与 2026 海口气温后，完整 {bts['monthsEvaluated']} 个月（{bts['windowStart']} 至 {bts['windowEnd']}）"
-                f"递进回测 WAPE 收敛至 {bts['wapeWeatherCalPct']:.2f}%—{bts['wapeNaiveSameMonthPct']:.2f}%（MAPE {bts['mapeWeatherCalPct']:.2f}%），但客观上仍高于广东"
-            )
+        legacy = {
+            "gd": "原工具在 2023-03 至 2025-12 的 30 个有效月中，三种方法的 WAPE 为 2.80%—6.47%。",
+            "hn": "原工具因海口气温缺月，仅比较 2023-02 至 2023-12 的 11 个月，三种方法的 WAPE 为 5.32%—14.58%。",
+        }.get(rid, "")
+        dyn_note = (
+            f"{legacy}本次检验期为 {bts['windowStart']} 至 {bts['windowEnd']}，有效 {bts['monthsEvaluated']} 个月。"
+            f"按相同样本计算，沿用上年同月、近期趋势、实际天气回代并修正春节错期的 WAPE 分别为 "
+            f"{bts['wapeNaiveSameMonthPct']:.2f}%、{bts['wapeTrendOnlyPct']:.2f}%、{bts['wapeWeatherCalPct']:.2f}%。"
+        )
+        if rid == "cn":
+            annual = next(v for v in ed_json["china"]["national"]["sectoralPeriods"] if v["period"] == "2025全年")
+            annual_value, annual_url = annual["totalYiKWh"], annual["sourceUrl"]
+            source = "国家能源局单月值"
+            freshness = "全国历史检验采用分省合计，序列截至 2023-12。另取国家能源局公布的单月值作同期基数，不将累计值当作单月值"
         else:
-            dyn_note = (
-                f"公开样本外滚动回测（{bts['windowStart']} 至 {bts['windowEnd']}，{bts['monthsEvaluated']} 个月）："
-                f"三种递进方法 WAPE 由沿用上年同月的 {bts['wapeNaiveSameMonthPct']:.2f}% 收敛至度日日历修正后的 {bts['wapeWeatherCalPct']:.2f}%"
-                f"（剔除 2022 春季停工及次年基数扰动月后常态 WAPE {bts['wapeExLockdownShockPct']:.2f}%，MAPE {bts['mapeWeatherCalPct']:.2f}%）"
-            )
+            annual = prov_by_code[sp["code"]]["snapshot"]
+            annual_value, annual_url = annual["demand2025"], annual["sourceUrl"]
+            source = {"gd": "Wind S5108119", "hn": "Wind M6310014"}.get(rid, "分省月度用电序列")
+            freshness = f"{source}截至 {bt_res['latestObservedYm']}，缺月采用季节分解估算"
+        if annual_value != sp["annual2025YiKwh"]:
+            raise ValueError(f"{rid}: 2025 annual total differs from electricity-demand.json")
         regions_short_term.append({
-            **sp,
+            **{k: sp[k] for k in ("id", "code", "name", "station", "stationName")},
+            "dataFreshnessTier": freshness,
+            "annual2025YiKwh": float(annual_value),
             "legacyWapeRangeNote": dyn_note,
+            "accuracyGrade": "方法核验中，实际天气回代不代表事前预测精度",
+            "structuralErrorNote": sp["structuralErrorNote"],
+            "peakBalance": sp["peakBalance"],
             **bt_res,
             "seasonalAnchor2026": baseline_2026_monthly,
+            "forecastBasis": {
+                "startYm": start_ym,
+                "monthlySource": source,
+                "annual2025SourceUrl": annual_url,
+                "seasonalReferenceYears": ref_years,
+                "estimateGrowth2026Pct": estimate_growth_pct,
+            },
         })
+
+    hk_bridge = {
+        "seriesCode": "M5452145",
+        "stationId": "haikou",
+        "calibrationOverlap": "1996—2025（剔除缺失的 2024 年共 29 个完整年度逐月配对校准）",
+        "monthlyBiasOffsetNbsMinusEra5C": hk_monthly_bias,
+        "patchedMonthsCount": len(haikou_patched_months),
+        "patched2024Months": [x for x in haikou_patched_months if x["ym"].startswith("2024-")],
+        "patched2026Months": [x for x in haikou_patched_months if x["ym"].startswith("2026-")],
+        "bridgedMonthlySeries1996_2026": haikou_bridged_temps,
+    }
+    gz_bridge = {
+        "seriesCodes": ["M5452143", "J6999432"],
+        "stationId": "guangzhou",
+        "monthlyBiasOffsetNbsMinusEra5C": gz_monthly_bias,
+        "bridgedMonthlySeries2024_2026": {k: v for k, v in guangzhou_bridged_temps.items() if k >= "2024-01"},
+    }
+    return regions_short_term, hk_bridge, gz_bridge
+
+
+def main() -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    cst_now = datetime.now(timezone(timedelta(hours=8)))
+    station_fits = build_station_fits()
+    regions_short_term, hk_bridge, gz_bridge = build_short_term_assets()
+    dom_plans = json.loads((ROOT / "data" / "planning" / "domestic-plans.json").read_text("utf-8"))
+    emp_tables = json.loads((ROOT / "data" / "knowledge" / "empirical-tables.json").read_text("utf-8"))
+    fc_split = json.loads((ROOT / "data" / "views" / "forecast-comparisons-split.json").read_text("utf-8"))
 
     # -------------------------------------------------------------------------
     # PART 3: Mid-to-Long-Term (2026–2035) Multi-Scenario Demand, Dual-Caliber Peak Load & 4-Category De-duplication
@@ -1805,36 +1888,34 @@ def main() -> int:
             "dailySyncPreservationNote": "每日 weather-sync.yml 保持 15 分钟内轻量增量同步（默认 --start-year 2017），sync_weather.py 自动合并保留 1991—2016 已回补历史月度记录并以 1991—2020 常年值计算距平。",
             "statisticalRationale": "35—36 年样本对于二十年一遇（p=0.05）重现期的期望超越次数仅 1.75—1.80 次，直接取经验分位数极易受单个极端年跳变干扰；本库统一采用基于 L-矩（概率加权矩 PWM）的广义极值分布（GEV）与 5 日去聚簇超阈值广义帕累托分布（POT-GPD）拟合 5 年、10 年、20 年一遇高温/寒潮度日与流域枯水降水亏缺率，并经 600 次自助法（Bootstrap）给出 95% 置信区间。",
         },
-        "haikouTemperatureBridge": {
-            "seriesCode": "M5452145",
-            "stationId": "haikou",
-            "calibrationOverlap": "1996—2025（剔除缺失的 2024 年共 29 个完整年度逐月配对校准）",
-            "monthlyBiasOffsetNbsMinusEra5C": hk_monthly_bias,
-            "patchedMonthsCount": len(haikou_patched_months),
-            "patched2024Months": [x for x in haikou_patched_months if x["ym"].startswith("2024-")],
-            "patched2026Months": [x for x in haikou_patched_months if x["ym"].startswith("2026-")],
-            "bridgedMonthlySeries1996_2026": haikou_bridged_temps,
-        },
-        "guangzhouTemperatureBridge": {
-            "seriesCodes": ["M5452143", "J6999432"],
-            "stationId": "guangzhou",
-            "monthlyBiasOffsetNbsMinusEra5C": gz_monthly_bias,
-            "bridgedMonthlySeries2024_2026": {k: v for k, v in guangzhou_bridged_temps.items() if k >= "2024-01"},
-        },
+        "haikouTemperatureBridge": hk_bridge,
+        "guangzhouTemperatureBridge": gz_bridge,
         "extremeFits14Stations": station_fits,
         "regionsShortTerm": regions_short_term,
         "regionsMidLong": regions_mid_long,
         "emergingLoadDedupMatrix": dedup_matrix,
-        "loadBalanceBoundaryStatement": "本工具基于实测负荷曲线聚合分析与公开典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。",
+        "loadBalanceBoundaryStatement": "本工具基于所选合成曲线、公开负荷样本或本地输入与典型参数开展规划前端调节资源粗略成本量级对比，非机组组合生产模拟，非工程投资决策依据（未计入全生命周期财务折旧、电网工程替代投资价值与地方政策补贴差异），不含电网断面潮流约束。",
         "linkedForecastComparisonsCount": len(fc_split.get("midLongTerm2030_2060", [])),
     }
 
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    from annual_basis import align_forecast
+    align_forecast(payload)
+    from build_monthly_study import refresh_five
+    ed_json = json.loads((ROOT/"assets/public-data/electricity-demand.json").read_text(encoding="utf8"))
+    era_monthly = load_era5_monthly()
+    refresh_five(payload, ed_json, era_monthly)
+    from build_national_study import refresh_national
+    refresh_national(payload, ed_json, era_monthly)
+    # 实绩滚动版按各地区实际可用月份起算。旧起报日的单独档案不随补录改变。
+    for region in payload["regionsShortTerm"]:
+        region["forecastBasis"]["startYm"] = shift_ym(region["latestObservedYm"], 1)
+        region["forecastBasis"]["estimateGrowth2026Pct"] = max(2.0, min(9.0, region["defaultTrailingGrowthPct"]))
+    OUT_JSON.write_bytes(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
     size_kb = OUT_JSON.stat().st_size / 1024.0
     print(
         f"Built {OUT_JSON} ({size_kb:.1f} KB): "
         f"14-station 36-year GEV+POT fits, {len(regions_short_term)} short-term rolling backtest regions "
-        f"(Haikou patched {len(haikou_patched_months)} months), {len(regions_mid_long)} mid/long-term regions, "
+        f"(Haikou patched {hk_bridge['patchedMonthsCount']} months), {len(regions_mid_long)} mid/long-term regions, "
         f"and {len(dedup_matrix)} emerging-load de-duplication matrix categories."
     )
     return 0

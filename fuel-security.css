@@ -1,0 +1,48 @@
+/* Deliberately scoped to the companion panel, including within the standalone cost tool. */
+.fuel-security{container-type:inline-size;min-width:0;margin-top:20px;padding-top:16px;border-top:2px solid #216358;color:#193f39;font-size:13px;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fuel-security *{box-sizing:border-box}
+.fuel-security .fs-heading,.fuel-security .fs-modes,.fuel-security .fs-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.fuel-security .fs-heading{justify-content:space-between}
+.fuel-security .fs-heading h3{margin:0;font-size:18px;line-height:1.45;color:#103e37}
+.fuel-security p{margin:6px 0;color:#38594f;line-height:1.7;font-size:13px}
+.fuel-security .fs-modes{margin:12px 0 10px;gap:6px}
+.fuel-security button{cursor:pointer;padding:6px 10px;border-radius:6px;border:1px solid #9dbeb2;background:#fff;color:#16564c;font:inherit;font-weight:600;line-height:1.45}
+.fuel-security button:hover:not(:disabled){border-color:#126659}
+.fuel-security button[aria-pressed=true]{color:white;background:#104e45;border-color:#104e45}
+.fuel-security button:disabled{cursor:not-allowed;opacity:.55}
+.fuel-security :focus-visible{outline:2px solid #137e71;outline-offset:2px}
+.fuel-security .fs-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px}
+.fuel-security details>.fs-inputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fuel-security fieldset .fs-inputs{grid-template-columns:repeat(8,minmax(0,1fr))}
+.fuel-security .fs-inputs label{display:block;min-width:0;font-size:12.5px;line-height:1.45}
+.fuel-security .fs-inputs small{display:inline-block;font-size:11px;color:#506f65;margin-left:5px}
+.fuel-security fieldset .fs-inputs small{display:block;margin-left:0}
+.fuel-security input[type=number]{display:block;margin-top:4px;width:100%;min-width:0;height:34px;padding:4px 7px;border:1px solid #b8d0c7;border-radius:5px;color:#163832;font:inherit;font-size:14px;background:#fff}
+.fuel-security input:invalid{border-color:#98491d}
+.fuel-security .fs-check{display:flex;align-items:center;gap:6px;margin:9px 0;cursor:pointer}
+.fuel-security input[type=checkbox]{width:16px;height:16px;flex:none;accent-color:#126357}
+.fuel-security .fs-target,.fuel-security .fs-note{padding:8px 12px;border-left:3px solid #0c7465;background:#e7f2ed;color:#154f44;margin:10px 0}
+.fuel-security .fs-note{border-color:#c5812c;background:#fff7e8;color:#664213}
+.fuel-security details{margin:9px 0 0;min-width:0}
+.fuel-security summary{cursor:pointer;font-weight:650;color:#155d51;padding:3px 0}
+.fuel-security details[open]>summary{margin-bottom:5px}
+.fuel-security fieldset{margin:10px 0;padding:4px 9px 10px;min-width:0;border-radius:6px;border:1px solid #c8dbd2}
+.fuel-security fieldset[hidden]{display:none}
+.fuel-security legend{padding:0 4px;font-weight:650;color:#154f44}
+.fuel-security .fs-chart{min-width:0;padding:10px 12px;margin:8px 0;border:1px solid #d0e1da;border-radius:7px;background:#fff}
+.fuel-security .fs-chart figcaption{font-weight:650}
+.fuel-security .fs-legend{font-size:12px;color:#38594f;margin:4px 0}
+.fuel-security .fs-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px}
+.fuel-security .fs-bars>div{display:grid;grid-template-columns:5em minmax(0,1fr) 5.5em;align-items:center;gap:8px;font-size:12px;margin-top:4px}
+.fuel-security .fs-bars b{text-align:right}
+.fuel-security .fs-track{display:flex;height:13px;overflow:hidden;border-radius:3px;background:#edf2ef}
+.fuel-security .fs-gas{background:#0a7669}.fuel-security .fs-coalUsed{background:#3c6795}.fuel-security .fs-drUsed{background:#9570ac}.fuel-security .fs-discharge{background:#81b79a}.fuel-security .fs-unmet{background:repeating-linear-gradient(135deg,#b8660f 0 4px,#e3a352 4px 7px)}
+.fuel-security .fs-scroll{overflow-x:auto;max-width:100%;margin-top:6px}
+.fuel-security table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.fuel-security td,.fuel-security th{text-align:right;padding:6px 8px;border-bottom:1px solid #d5e1dc}
+.fuel-security th{color:#174d43;background:#eaf3ee}
+.fuel-security tr>:first-child{position:sticky;left:0;text-align:left}
+.fuel-security .fs-method{border-top:1px dashed #c6d8cf;padding-top:6px}
+@container (max-width: 950px){.fuel-security fieldset .fs-inputs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width: 530px){.fuel-security details>.fs-inputs,.fuel-security fieldset .fs-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.fuel-security .fs-inputs small{display:block;margin-left:0}.fuel-security .fs-inputs{gap:6px}.fuel-security .fs-inputs label{font-size:12px}.fuel-security .fs-modes button{flex:auto}.fuel-security .fs-bars>div{gap:4px}.fuel-security .fs-chart{padding:8px}}
+@container (max-width: 270px){.fuel-security>.fs-inputs{grid-template-columns:1fr}.fuel-security .fs-inputs small{display:inline-block;margin-left:4px}}

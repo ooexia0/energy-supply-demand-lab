@@ -6,7 +6,7 @@ Rules:
    `--retention-days` (default: 90 days) are summarized into `data/review/archive-manifest.json`
    and removed from the active working tree. (Pending unreviewed drafts are NEVER deleted.)
 2. Bulky multi-round trend drafts in `data/review/trends/draft-*.json` (60–260 KB each):
-   keeps only the `--keep-latest-trends` (default: 2) most recent draft files for immediate audit,
+   keeps pending / annotated records and at least the `--keep-latest-trends` (default: 2) most recent draft files for immediate audit,
    recording compact metadata (filename, generatedAt, triggerEvent, cardCount, cardIds) of older
    runs into `data/review/trends/archive-manifest.json` and removing the superseded bulky JSON files.
 """
@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+from tempfile import NamedTemporaryFile
 import re
 from pathlib import Path
 
@@ -45,10 +46,10 @@ def extract_file_date(path: Path, payload: dict) -> dt.date | None:
 
 def load_manifest(path: Path) -> dict:
     if path.is_file():
-        try:
-            return json.loads(path.read_text("utf-8"))
-        except Exception:
-            pass
+        saved = json.loads(path.read_text('utf8'))
+        if not isinstance(saved.get('archivedEntries'),list):
+            raise ValueError('Invalid archive manifest; refusing to prune')
+        return saved
     return {"schemaVersion": 1, "archivedEntries": []}
 
 
@@ -63,7 +64,36 @@ def save_manifest(path: Path, manifest: dict) -> None:
     manifest["archivedEntries"] = sorted(deduped, key=lambda x: (x.get("date", ""), x.get("file", "")), reverse=True)
     manifest["totalArchivedFiles"] = len(manifest["archivedEntries"])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with NamedTemporaryFile(dir=path.parent,delete=False) as f:
+        tmp=Path(f.name)
+    try:
+        tmp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def archivable(obj):
+    # Unknown states, pending work and human review records do not expire by age.
+    if not isinstance(obj,dict) or obj.get('status') not in {'published','auto_published','superseded'}:
+        return False
+    return not any(obj.get(k) for k in ('review','reviewer','reviewedOn','notes','reviewNotes','approvedBy','approvedSha256'))
+
+
+def finish_prune(manifest_path, manifest, candidates, today):
+    if not candidates:
+        return 0,0
+    manifest['updatedAt']=today.isoformat()
+    save_manifest(manifest_path,manifest)
+    removed=freed=0
+    for path,doc in candidates:
+        raw=path.read_bytes()
+        if json.loads(raw)!=doc:
+            raise ValueError('Draft changed during archive; retaining '+path.name)
+        path.unlink()
+        removed+=1
+        freed+=len(raw)
+    return removed,freed
 
 
 def prune_trends_drafts(keep_latest: int, today: dt.date) -> tuple[int, int]:
@@ -85,22 +115,17 @@ def prune_trends_drafts(keep_latest: int, today: dt.date) -> tuple[int, int]:
         parsed_files.append((sort_key, p, obj))
 
     parsed_files.sort(key=lambda x: x[0], reverse=True)
-    removed_cnt = 0
-    freed_bytes = 0
+    candidates = []
     kept = 0
 
     for _, p, obj in parsed_files:
         status = str(obj.get("status") or "")
-        # Never auto-delete unreviewed drafts that are less than 90 days old unless already auto_published or superseded
         fdate = extract_file_date(p, obj) or today
-        age_days = (today - fdate).days
-        is_pending = status == "pending_human_review" and age_days <= 90
         if kept < keep_latest:
             kept += 1
             continue
-        if is_pending and age_days < 3:
-            # Keep very recent pending drafts (<3 days) only if under cap; older superseded drafts get archived to manifest
-            pass
+        if not archivable(obj):
+            continue
 
         cards = obj.get("cards") or []
         manifest["archivedEntries"].append({
@@ -113,22 +138,16 @@ def prune_trends_drafts(keep_latest: int, today: dt.date) -> tuple[int, int]:
             "sizeBytes": p.stat().st_size,
             "archivedOn": today.isoformat(),
         })
-        freed_bytes += p.stat().st_size
-        p.unlink()
-        removed_cnt += 1
+        candidates.append((p,obj))
 
-    if removed_cnt > 0 or manifest.get("archivedEntries"):
-        manifest["updatedAt"] = today.isoformat()
-        save_manifest(manifest_path, manifest)
-    return removed_cnt, freed_bytes
+    return finish_prune(manifest_path,manifest,candidates,today)
 
 
 def prune_dated_review_queues(retention_days: int, today: dt.date) -> tuple[int, int]:
     manifest_path = REVIEW_DIR / "archive-manifest.json"
     manifest = load_manifest(manifest_path)
     cutoff = today - dt.timedelta(days=retention_days)
-    removed_cnt = 0
-    freed_bytes = 0
+    candidates = []
 
     for sub in ("digest", "views", "literature", "policies"):
         sdir = REVIEW_DIR / sub
@@ -140,8 +159,7 @@ def prune_dated_review_queues(retention_days: int, today: dt.date) -> tuple[int,
             except Exception:
                 continue
             status = str(obj.get("status") or "")
-            # Only archive already-published drafts or obsolete literature candidates past retention window
-            if sub != "literature" and status != "published":
+            if not archivable(obj):
                 continue
             fdate = extract_file_date(p, obj)
             if not fdate or fdate > cutoff:
@@ -153,14 +171,9 @@ def prune_dated_review_queues(retention_days: int, today: dt.date) -> tuple[int,
                 "sizeBytes": p.stat().st_size,
                 "archivedOn": today.isoformat(),
             })
-            freed_bytes += p.stat().st_size
-            p.unlink()
-            removed_cnt += 1
+            candidates.append((p,obj))
 
-    if removed_cnt > 0 or manifest.get("archivedEntries"):
-        manifest["updatedAt"] = today.isoformat()
-        save_manifest(manifest_path, manifest)
-    return removed_cnt, freed_bytes
+    return finish_prune(manifest_path,manifest,candidates,today)
 
 
 def main() -> int:

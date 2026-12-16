@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "title": "全国、南方五省区与重点对标省份（苏浙鲁川）2020—2025分产业不变价增加值与分行业用电对标整编库",
   "publishYear": 2026,
-  "statisticalBasis": "全社会用电量与三次产业、城乡居民生活用电量依据国家能源局年度电力统计通报、中电联《中国电力统计年鉴》及各省国民经济和社会发展统计公报；增加值以2020年不变价为基期按各省公布的分产业不变价增速链式推算；二产内部三大板块（四大高载能、高技术及装备制造、其他工业与建筑）依据规上工业分行业电量与增加值权重校准衔接，专供标准 LMDI 规模/结构/单耗无残差分解及跨省横向对标。",
+  "statisticalBasis": "全社会用电量与分省年度表核对，分项含估算。2025年不变价增速与分地区经济运行表衔接。未取得同口径年值的样本标注为演示，详情见各年 calibration。",
   "sourceName": "国家统计局、国家能源局、中电联及各省统计局公开发布统计公报汇编",
   "sourceUrl": "https://data.stats.gov.cn/",
   "years": [
@@ -24,34 +24,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 78031,
-              "elecYiKwh": 859
+              "elecYiKwh": 859.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
               "gdpYi": 96500,
-              "elecYiKwh": 21760
+              "elecYiKwh": 21760.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及装备制造业",
               "gdpYi": 134200,
-              "elecYiKwh": 7850
+              "elecYiKwh": 7850.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他工业与建筑业",
               "gdpYi": 152862,
-              "elecYiKwh": 21605
+              "elecYiKwh": 21605.0
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 551974,
-              "elecYiKwh": 12087
+              "elecYiKwh": 12087.0
             }
           ],
-          "residentialElecYiKwh": 10949
+          "residentialElecYiKwh": 10949.0,
+          "calibration": {
+            "totalYiKwh": 75110,
+            "originalSumYiKwh": 75110,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              859.0,
+              51215.0,
+              12087.0,
+              10949.0
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -59,69 +75,111 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 91425,
-              "elecYiKwh": 1357
+              "elecYiKwh": 1357.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
               "gdpYi": 111800,
-              "elecYiKwh": 25540
+              "elecYiKwh": 25540.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及装备制造业",
               "gdpYi": 186500,
-              "elecYiKwh": 11380
+              "elecYiKwh": 11380.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他工业与建筑业",
               "gdpYi": 175900,
-              "elecYiKwh": 26954
+              "elecYiKwh": 26954.0
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 675800,
-              "elecYiKwh": 18348
+              "elecYiKwh": 18348.0
             }
           ],
-          "residentialElecYiKwh": 14942
+          "residentialElecYiKwh": 14942.0,
+          "calibration": {
+            "totalYiKwh": 98521,
+            "originalSumYiKwh": 98521,
+            "breakdown": "公开分项，二产细分按权重估算",
+            "reportedFourSectors": [
+              1357.0,
+              63874.0,
+              18348.0,
+              14942.0
+            ],
+            "reportedMinusTotal": 0.0,
+            "sourceUrl": "https://www.nea.gov.cn/20250120/4f7f249bac714e7693adecac996d742f/c.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              1357.0,
+              63874.0,
+              18348.0,
+              14942.0
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 94990,
-              "elecYiKwh": 1494
+              "gdpYi": 94731.006065,
+              "elecYiKwh": 1494.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
-              "gdpYi": 114260,
-              "elecYiKwh": 26020
+              "gdpYi": 113948.46566,
+              "elecYiKwh": 26020.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及装备制造业",
-              "gdpYi": 203660,
-              "elecYiKwh": 12450
+              "gdpYi": 203104.713077,
+              "elecYiKwh": 12450.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他工业与建筑业",
-              "gdpYi": 181180,
-              "elecYiKwh": 27896
+              "gdpYi": 180686.005673,
+              "elecYiKwh": 27896.0
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 712970,
-              "elecYiKwh": 19942
+              "gdpYi": 711026.059525,
+              "elecYiKwh": 19942.0
             }
           ],
-          "residentialElecYiKwh": 15880
+          "residentialElecYiKwh": 15880.0,
+          "calibration": {
+            "totalYiKwh": 103682,
+            "originalSumYiKwh": 103682,
+            "breakdown": "公开分项，二产细分按权重估算",
+            "reportedFourSectors": [
+              1494.0,
+              66366.0,
+              19942.0,
+              15880.0
+            ],
+            "reportedMinusTotal": 0.0,
+            "sourceUrl": "https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              1494.0,
+              66366.0,
+              19942.0,
+              15880.0
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -155,7 +213,10 @@
           "sectorElecYoYPct": 4.1,
           "diagnosis": "电解槽高负荷连续稳产，实物产量与行业用电高度1:1咬合"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.0,
+      "growthSource": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "GD",
@@ -169,34 +230,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 4769,
-              "elecYiKwh": 178
+              "elecYiKwh": 177.9743
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
               "gdpYi": 6850,
-              "elecYiKwh": 1085
+              "elecYiKwh": 1084.8433
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及电子装备制造",
               "gdpYi": 21400,
-              "elecYiKwh": 1420
+              "elecYiKwh": 1419.795
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他轻工制造与建筑业",
               "gdpYi": 15640,
-              "elecYiKwh": 1682
+              "elecYiKwh": 1681.7571
             },
             {
               "id": "tert",
               "name": "第三产业（含算力互联网与商贸）",
               "gdpYi": 62492,
-              "elecYiKwh": 1465
+              "elecYiKwh": 1464.7885
             }
           ],
-          "residentialElecYiKwh": 1096
+          "residentialElecYiKwh": 1095.8418,
+          "calibration": {
+            "totalYiKwh": 6925.0,
+            "originalSumYiKwh": 6926,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              177.9743,
+              4186.3954,
+              1464.7885,
+              1095.8418
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -204,69 +281,106 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 5640,
-              "elecYiKwh": 236
+              "elecYiKwh": 235.9232
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
               "gdpYi": 7620,
-              "elecYiKwh": 1215
+              "elecYiKwh": 1214.6045
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及电子装备制造",
               "gdpYi": 27650,
-              "elecYiKwh": 1910
+              "elecYiKwh": 1909.3783
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他轻工制造与建筑业",
               "gdpYi": 17820,
-              "elecYiKwh": 2035
+              "elecYiKwh": 2034.3375
             },
             {
               "id": "tert",
               "name": "第三产业（含算力互联网与商贸）",
               "gdpYi": 73280,
-              "elecYiKwh": 2210
+              "elecYiKwh": 2209.2806
             }
           ],
-          "residentialElecYiKwh": 1518
+          "residentialElecYiKwh": 1517.5059,
+          "calibration": {
+            "totalYiKwh": 9121.03,
+            "originalSumYiKwh": 9124,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://stats.gd.gov.cn/attachment/0/576/576336/4686764.pdf#page=28",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              235.9232,
+              5158.3203,
+              2209.2806,
+              1517.5059
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 5850,
-              "elecYiKwh": 251
+              "gdpYi": 5808.850948,
+              "elecYiKwh": 249.6126
             },
             {
               "id": "sec_he",
               "name": "第二产业：四大高载能行业",
-              "gdpYi": 7760,
-              "elecYiKwh": 1232
+              "gdpYi": 7705.415959,
+              "elecYiKwh": 1225.1903
             },
             {
               "id": "sec_eq",
               "name": "第二产业：高技术及电子装备制造",
-              "gdpYi": 29680,
-              "elecYiKwh": 2075
+              "gdpYi": 29471.230111,
+              "elecYiKwh": 2063.5308
             },
             {
               "id": "sec_oth",
               "name": "第二产业：其他轻工制造与建筑业",
-              "gdpYi": 18260,
-              "elecYiKwh": 2092
+              "gdpYi": 18131.558687,
+              "elecYiKwh": 2080.4369
             },
             {
               "id": "tert",
               "name": "第三产业（含算力互联网与商贸）",
-              "gdpYi": 76580,
-              "elecYiKwh": 2398
+              "gdpYi": 76041.334295,
+              "elecYiKwh": 2384.7455
             }
           ],
-          "residentialElecYiKwh": 1595
+          "residentialElecYiKwh": 1586.1839,
+          "calibration": {
+            "totalYiKwh": 9589.7,
+            "originalSumYiKwh": 9643,
+            "breakdown": "公开四项原值另列，模型沿用原行业权重估算，不作实际分项归因",
+            "reportedFourSectors": [
+              171.51,
+              5506.04,
+              2285.99,
+              1626.19
+            ],
+            "reportedMinusTotal": 0.03,
+            "sourceUrl": "https://www.zsnews.cn/news/index/view/cateid/37/id/767568.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              249.6126,
+              5369.158,
+              2384.7455,
+              1586.1839
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -294,7 +408,10 @@
           "sectorElecYoYPct": -6.1,
           "diagnosis": "地产链需求偏弱拖累传统建材电量"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 3.9,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "GX",
@@ -308,34 +425,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 3556,
-              "elecYiKwh": 38
+              "elecYiKwh": 37.9438
             },
             {
               "id": "sec_he",
               "name": "第二产业：有色铝业及钢铁建材化工",
               "gdpYi": 3120,
-              "elecYiKwh": 825
+              "elecYiKwh": 823.779
             },
             {
               "id": "sec_eq",
               "name": "第二产业：汽车机械与电子装备",
               "gdpYi": 1680,
-              "elecYiKwh": 112
+              "elecYiKwh": 111.8342
             },
             {
               "id": "sec_oth",
               "name": "第二产业：制糖造纸轻工与建筑业",
               "gdpYi": 2330,
-              "elecYiKwh": 342
+              "elecYiKwh": 341.4938
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 11471,
-              "elecYiKwh": 348
+              "elecYiKwh": 347.485
             }
           ],
-          "residentialElecYiKwh": 362
+          "residentialElecYiKwh": 361.4642,
+          "calibration": {
+            "totalYiKwh": 2024.0,
+            "originalSumYiKwh": 2027,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              37.9438,
+              1277.107,
+              347.485,
+              361.4642
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -343,69 +476,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 4250,
-              "elecYiKwh": 59
+              "elecYiKwh": 57.2155
             },
             {
               "id": "sec_he",
               "name": "第二产业：有色铝业及钢铁建材化工",
               "gdpYi": 3760,
-              "elecYiKwh": 1035
+              "elecYiKwh": 1003.6957
             },
             {
               "id": "sec_eq",
               "name": "第二产业：汽车机械与电子装备",
               "gdpYi": 2240,
-              "elecYiKwh": 168
+              "elecYiKwh": 162.9187
             },
             {
               "id": "sec_oth",
               "name": "第二产业：制糖造纸轻工与建筑业",
               "gdpYi": 2690,
-              "elecYiKwh": 436
+              "elecYiKwh": 422.8128
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 13480,
-              "elecYiKwh": 482
+              "elecYiKwh": 467.4216
             }
           ],
-          "residentialElecYiKwh": 465
+          "residentialElecYiKwh": 450.9357,
+          "calibration": {
+            "totalYiKwh": 2565.0,
+            "originalSumYiKwh": 2645,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://sthjt.gxzf.gov.cn/zfxxgk/zfxxgkgl/fdzdgknr/zdlyxxgk/hjzkgb/P020250613584678791273.pdf#page=39",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              57.2155,
+              1589.4272,
+              467.4216,
+              450.9357
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 4430,
-              "elecYiKwh": 64
+              "gdpYi": 4445.597058,
+              "elecYiKwh": 62.8495
             },
             {
               "id": "sec_he",
               "name": "第二产业：有色铝业及钢铁建材化工",
-              "gdpYi": 3910,
-              "elecYiKwh": 1082
+              "gdpYi": 3923.766252,
+              "elecYiKwh": 1062.5488
             },
             {
               "id": "sec_eq",
               "name": "第二产业：汽车机械与电子装备",
-              "gdpYi": 2450,
-              "elecYiKwh": 188
+              "gdpYi": 2458.625913,
+              "elecYiKwh": 184.6203
             },
             {
               "id": "sec_oth",
               "name": "第二产业：制糖造纸轻工与建筑业",
-              "gdpYi": 2790,
-              "elecYiKwh": 456
+              "gdpYi": 2799.822978,
+              "elecYiKwh": 447.8024
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 14090,
-              "elecYiKwh": 518
+              "gdpYi": 14139.607799,
+              "elecYiKwh": 508.6878
             }
           ],
-          "residentialElecYiKwh": 490
+          "residentialElecYiKwh": 481.1912,
+          "calibration": {
+            "totalYiKwh": 2747.7,
+            "originalSumYiKwh": 2798,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://www.gxnews.com.cn/staticpages/20260124/newgx69749545-21899878.shtml",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              62.8495,
+              1694.9715,
+              508.6878,
+              481.1912
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -421,7 +586,10 @@
           "sectorElecYoYPct": 8.1,
           "diagnosis": "沿海大型林浆纸项目投产拉动轻工用电快增"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.1,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "YN",
@@ -435,34 +603,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 3599,
-              "elecYiKwh": 29
+              "elecYiKwh": 29.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：绿色铝硅有色化工建材",
               "gdpYi": 4120,
-              "elecYiKwh": 1145
+              "elecYiKwh": 1145.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池光伏装备制造",
               "gdpYi": 1150,
-              "elecYiKwh": 98
+              "elecYiKwh": 98.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：烟草食品采矿与建筑业",
               "gdpYi": 4125,
-              "elecYiKwh": 265
+              "elecYiKwh": 265.0
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 11528,
-              "elecYiKwh": 248
+              "elecYiKwh": 248.0
             }
           ],
-          "residentialElecYiKwh": 242
+          "residentialElecYiKwh": 242.0,
+          "calibration": {
+            "totalYiKwh": 2027.0,
+            "originalSumYiKwh": 2027,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              29.0,
+              1508.0,
+              248.0,
+              242.0
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -470,69 +654,111 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 4280,
-              "elecYiKwh": 44
+              "elecYiKwh": 35.75
             },
             {
               "id": "sec_he",
               "name": "第二产业：绿色铝硅有色化工建材",
               "gdpYi": 5160,
-              "elecYiKwh": 1665
+              "elecYiKwh": 1536.1655
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池光伏装备制造",
               "gdpYi": 1980,
-              "elecYiKwh": 238
+              "elecYiKwh": 219.584
             },
             {
               "id": "sec_oth",
               "name": "第二产业：烟草食品采矿与建筑业",
               "gdpYi": 4560,
-              "elecYiKwh": 332
+              "elecYiKwh": 306.3105
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 13540,
-              "elecYiKwh": 374
+              "elecYiKwh": 385.85
             }
           ],
-          "residentialElecYiKwh": 318
+          "residentialElecYiKwh": 304.67,
+          "calibration": {
+            "totalYiKwh": 2788.33,
+            "originalSumYiKwh": 2971,
+            "breakdown": "公开分项，二产细分按权重估算",
+            "reportedFourSectors": [
+              35.75,
+              2062.06,
+              385.85,
+              304.67
+            ],
+            "reportedMinusTotal": 0.0,
+            "sourceUrl": "https://nyj.yn.gov.cn/xwzx/nyxw/202502/t20250206_3197037.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              35.75,
+              2062.06,
+              385.85,
+              304.67
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 4460,
-              "elecYiKwh": 48
+              "gdpYi": 4435.508971,
+              "elecYiKwh": 43.9494
             },
             {
               "id": "sec_he",
               "name": "第二产业：绿色铝硅有色化工建材",
-              "gdpYi": 5440,
-              "elecYiKwh": 1795
+              "gdpYi": 5410.127534,
+              "elecYiKwh": 1643.5233
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池光伏装备制造",
-              "gdpYi": 2190,
-              "elecYiKwh": 266
+              "gdpYi": 2177.974136,
+              "elecYiKwh": 243.5528
             },
             {
               "id": "sec_oth",
               "name": "第二产业：烟草食品采矿与建筑业",
-              "gdpYi": 4690,
-              "elecYiKwh": 345
+              "gdpYi": 4664.245981,
+              "elecYiKwh": 315.8861
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 14120,
-              "elecYiKwh": 405
+              "gdpYi": 14042.463378,
+              "elecYiKwh": 370.8228
             }
           ],
-          "residentialElecYiKwh": 336
+          "residentialElecYiKwh": 307.6456,
+          "calibration": {
+            "totalYiKwh": 2925.38,
+            "originalSumYiKwh": 3195,
+            "breakdown": "公开四项原值另列，模型沿用原行业权重估算，不作实际分项归因",
+            "reportedFourSectors": [
+              39.33,
+              2130.57,
+              424.31,
+              331.27
+            ],
+            "reportedMinusTotal": 0.1,
+            "sourceUrl": "https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              43.9494,
+              2202.9622,
+              370.8228,
+              307.6456
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -548,7 +774,10 @@
           "sectorElecYoYPct": 4.4,
           "diagnosis": "行业阶段性优胜劣汰，头部低电耗产能维持较高开工率"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 4.1,
+      "growthSource": "https://stats.yn.gov.cn/zwgk/zfxxgk/fdzdgknr/tjsj/sjfb/202601/t20260121_3052863.html",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "GZ",
@@ -562,34 +791,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 2540,
-              "elecYiKwh": 17
+              "elecYiKwh": 16.9142
             },
             {
               "id": "sec_he",
               "name": "第二产业：磷煤化工、有色冶金及建材",
               "gdpYi": 2650,
-              "elecYiKwh": 742
+              "elecYiKwh": 738.2573
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池材料与装备",
               "gdpYi": 920,
-              "elecYiKwh": 76
+              "elecYiKwh": 75.6166
             },
             {
               "id": "sec_oth",
               "name": "第二产业：煤炭采选、白酒食品与建筑",
               "gdpYi": 2665,
-              "elecYiKwh": 268
+              "elecYiKwh": 266.6482
             },
             {
               "id": "tert",
               "name": "第三产业（含贵安算力枢纽）",
               "gdpYi": 9049,
-              "elecYiKwh": 238
+              "elecYiKwh": 236.7995
             }
           ],
-          "residentialElecYiKwh": 245
+          "residentialElecYiKwh": 243.7642,
+          "calibration": {
+            "totalYiKwh": 1578.0,
+            "originalSumYiKwh": 1586,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              16.9142,
+              1080.5221,
+              236.7995,
+              243.7642
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -597,69 +842,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 2990,
-              "elecYiKwh": 26
+              "elecYiKwh": 24.1093
             },
             {
               "id": "sec_he",
               "name": "第二产业：磷煤化工、有色冶金及建材",
               "gdpYi": 3180,
-              "elecYiKwh": 865
+              "elecYiKwh": 802.0966
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池材料与装备",
               "gdpYi": 1460,
-              "elecYiKwh": 156
+              "elecYiKwh": 144.6556
             },
             {
               "id": "sec_oth",
               "name": "第二产业：煤炭采选、白酒食品与建筑",
               "gdpYi": 3150,
-              "elecYiKwh": 324
+              "elecYiKwh": 300.4385
             },
             {
               "id": "tert",
               "name": "第三产业（含贵安算力枢纽）",
               "gdpYi": 10680,
-              "elecYiKwh": 368
+              "elecYiKwh": 341.2388
             }
           ],
-          "residentialElecYiKwh": 312
+          "residentialElecYiKwh": 289.3112,
+          "calibration": {
+            "totalYiKwh": 1901.85,
+            "originalSumYiKwh": 2051,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://gz.people.com.cn/n2/2025/0115/c361324-41109018.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              24.1093,
+              1247.1907,
+              341.2388,
+              289.3112
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 3110,
-              "elecYiKwh": 28
+              "gdpYi": 3103.319566,
+              "elecYiKwh": 26.2415
             },
             {
               "id": "sec_he",
               "name": "第二产业：磷煤化工、有色冶金及建材",
-              "gdpYi": 3330,
-              "elecYiKwh": 902
+              "gdpYi": 3322.846995,
+              "elecYiKwh": 845.3506
             },
             {
               "id": "sec_eq",
               "name": "第二产业：新能源电池材料与装备",
-              "gdpYi": 1620,
-              "elecYiKwh": 178
+              "gdpYi": 1616.52016,
+              "elecYiKwh": 166.8208
             },
             {
               "id": "sec_oth",
               "name": "第二产业：煤炭采选、白酒食品与建筑",
-              "gdpYi": 3280,
-              "elecYiKwh": 338
+              "gdpYi": 3272.954397,
+              "elecYiKwh": 316.7722
             },
             {
               "id": "tert",
               "name": "第三产业（含贵安算力枢纽）",
-              "gdpYi": 11220,
-              "elecYiKwh": 412
+              "gdpYi": 11195.898882,
+              "elecYiKwh": 386.1247
             }
           ],
-          "residentialElecYiKwh": 328
+          "residentialElecYiKwh": 307.4002,
+          "calibration": {
+            "totalYiKwh": 2048.71,
+            "originalSumYiKwh": 2186,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://gz.people.com.cn/n2/2026/0120/c372080-41477575.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              26.2415,
+              1328.9436,
+              386.1247,
+              307.4002
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -675,7 +952,10 @@
           "sectorElecYoYPct": 13.6,
           "diagnosis": "“富矿精开”磷酸铁锂产业链电耗拉动强劲"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 4.9,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "HI",
@@ -689,34 +969,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 1136,
-              "elecYiKwh": 18
+              "elecYiKwh": 17.8512
             },
             {
               "id": "sec_he",
               "name": "第二产业：洋浦石化新材料与建材",
               "gdpYi": 420,
-              "elecYiKwh": 74
+              "elecYiKwh": 73.3884
             },
             {
               "id": "sec_eq",
               "name": "第二产业：医药高技术与清洁装备",
               "gdpYi": 210,
-              "elecYiKwh": 16
+              "elecYiKwh": 15.8678
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品加工与建筑业",
               "gdpYi": 426,
-              "elecYiKwh": 56
+              "elecYiKwh": 55.5372
             },
             {
               "id": "tert",
               "name": "第三产业（文旅商贸与充换电）",
               "gdpYi": 3340,
-              "elecYiKwh": 127
+              "elecYiKwh": 125.9504
             }
           ],
-          "residentialElecYiKwh": 72
+          "residentialElecYiKwh": 71.405,
+          "calibration": {
+            "totalYiKwh": 360.0,
+            "originalSumYiKwh": 363,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              17.8512,
+              144.7934,
+              125.9504,
+              71.405
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -724,69 +1020,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 1365,
-              "elecYiKwh": 26
+              "elecYiKwh": 25.3612
             },
             {
               "id": "sec_he",
               "name": "第二产业：洋浦石化新材料与建材",
               "gdpYi": 595,
-              "elecYiKwh": 108
+              "elecYiKwh": 105.3468
             },
             {
               "id": "sec_eq",
               "name": "第二产业：医药高技术与清洁装备",
               "gdpYi": 325,
-              "elecYiKwh": 26
+              "elecYiKwh": 25.3612
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品加工与建筑业",
               "gdpYi": 495,
-              "elecYiKwh": 71
+              "elecYiKwh": 69.2557
             },
             {
               "id": "tert",
               "name": "第三产业（文旅商贸与充换电）",
               "gdpYi": 4190,
-              "elecYiKwh": 196
+              "elecYiKwh": 191.1847
             }
           ],
-          "residentialElecYiKwh": 105
+          "residentialElecYiKwh": 102.4204,
+          "calibration": {
+            "totalYiKwh": 518.93,
+            "originalSumYiKwh": 532,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://stats.hainan.gov.cn/tjj/tjsu/jdsj/2024/202501/P020250127360656758872.pdf#page=3",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              25.3612,
+              199.9637,
+              191.1847,
+              102.4204
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 1425,
-              "elecYiKwh": 28
+              "gdpYi": 1402.517312,
+              "elecYiKwh": 26.526
             },
             {
               "id": "sec_he",
               "name": "第二产业：洋浦石化新材料与建材",
-              "gdpYi": 635,
-              "elecYiKwh": 115
+              "gdpYi": 624.981399,
+              "elecYiKwh": 108.946
             },
             {
               "id": "sec_eq",
               "name": "第二产业：医药高技术与清洁装备",
-              "gdpYi": 360,
-              "elecYiKwh": 29
+              "gdpYi": 354.320163,
+              "elecYiKwh": 27.4733
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品加工与建筑业",
-              "gdpYi": 515,
-              "elecYiKwh": 74
+              "gdpYi": 506.874678,
+              "elecYiKwh": 70.1044
             },
             {
               "id": "tert",
               "name": "第三产业（文旅商贸与充换电）",
-              "gdpYi": 4430,
-              "elecYiKwh": 216
+              "gdpYi": 4360.106448,
+              "elecYiKwh": 204.629
             }
           ],
-          "residentialElecYiKwh": 113
+          "residentialElecYiKwh": 107.0513,
+          "calibration": {
+            "totalYiKwh": 544.73,
+            "originalSumYiKwh": 575,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://hi.people.com.cn/n2/2026/0127/c231190-41483751.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              26.526,
+              206.5237,
+              204.629,
+              107.0513
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -796,7 +1124,10 @@
           "sectorElecYoYPct": 44.5,
           "diagnosis": "封关运作与高比例电动车普及带动三产充换电及商旅空调用电高速增长"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 4.0,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "JS",
@@ -810,34 +1141,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 4498,
-              "elecYiKwh": 62
+              "elecYiKwh": 62.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：化工钢铁建材高载能行业",
               "gdpYi": 10800,
-              "elecYiKwh": 1680
+              "elecYiKwh": 1680.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、光伏锂电与装备制造",
               "gdpYi": 21800,
-              "elecYiKwh": 1720
+              "elecYiKwh": 1720.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织轻工与建筑业",
               "gdpYi": 12266,
-              "elecYiKwh": 1185
+              "elecYiKwh": 1185.0
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 53355,
-              "elecYiKwh": 948
+              "elecYiKwh": 948.0
             }
           ],
-          "residentialElecYiKwh": 779
+          "residentialElecYiKwh": 779.0,
+          "calibration": {
+            "totalYiKwh": 6374.0,
+            "originalSumYiKwh": 6374,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              62.0,
+              4585.0,
+              948.0,
+              779.0
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -845,69 +1192,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 5180,
-              "elecYiKwh": 91
+              "elecYiKwh": 90.9992
             },
             {
               "id": "sec_he",
               "name": "第二产业：化工钢铁建材高载能行业",
               "gdpYi": 12350,
-              "elecYiKwh": 1860
+              "elecYiKwh": 1859.9847
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、光伏锂电与装备制造",
               "gdpYi": 29800,
-              "elecYiKwh": 2590
+              "elecYiKwh": 2589.9786
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织轻工与建筑业",
               "gdpYi": 13950,
-              "elecYiKwh": 1410
+              "elecYiKwh": 1409.9884
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 64900,
-              "elecYiKwh": 1445
+              "elecYiKwh": 1444.9881
             }
           ],
-          "residentialElecYiKwh": 1091
+          "residentialElecYiKwh": 1090.991,
+          "calibration": {
+            "totalYiKwh": 8486.93,
+            "originalSumYiKwh": 8487,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://jsb.nea.gov.cn/dtyw/jgdt/202501/t20250120_275540.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              90.9992,
+              5859.9517,
+              1444.9881,
+              1090.991
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 5360,
-              "elecYiKwh": 97
+              "gdpYi": 5346.62173,
+              "elecYiKwh": 96.4621
             },
             {
               "id": "sec_he",
               "name": "第二产业：化工钢铁建材高载能行业",
-              "gdpYi": 12620,
-              "elecYiKwh": 1885
+              "gdpYi": 12588.501162,
+              "elecYiKwh": 1874.5477
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、光伏锂电与装备制造",
-              "gdpYi": 32150,
-              "elecYiKwh": 2795
+              "gdpYi": 32069.755338,
+              "elecYiKwh": 2779.5018
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织轻工与建筑业",
-              "gdpYi": 14420,
-              "elecYiKwh": 1455
+              "gdpYi": 14384.008459,
+              "elecYiKwh": 1446.932
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 68650,
-              "elecYiKwh": 1565
+              "gdpYi": 68478.653311,
+              "elecYiKwh": 1556.3221
             }
           ],
-          "residentialElecYiKwh": 1148
+          "residentialElecYiKwh": 1141.6343,
+          "calibration": {
+            "totalYiKwh": 8895.4,
+            "originalSumYiKwh": 8945,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://jsb.nea.gov.cn/dtyw/jgdt/202601/t20260116_294284.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              96.4621,
+              6100.9815,
+              1556.3221,
+              1141.6343
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -917,7 +1296,10 @@
           "sectorElecYoYPct": 7.9,
           "diagnosis": "与广东对标：江苏装备与晶硅光伏电池链上游比重更高，制造业单位增加值电耗高于广东约18%"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.3,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "ZJ",
@@ -931,34 +1313,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 2169,
-              "elecYiKwh": 24
+              "elecYiKwh": 24.005
             },
             {
               "id": "sec_he",
               "name": "第二产业：舟山石化化纤与建材冶金",
               "gdpYi": 6120,
-              "elecYiKwh": 1110
+              "elecYiKwh": 1110.2298
             },
             {
               "id": "sec_eq",
               "name": "第二产业：数字安防、汽车与电气机械",
               "gdpYi": 11900,
-              "elecYiKwh": 980
+              "elecYiKwh": 980.2029
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织印染轻工与建筑业",
               "gdpYi": 8980,
-              "elecYiKwh": 1260
+              "elecYiKwh": 1260.2609
             },
             {
               "id": "tert",
               "name": "第三产业（数字经济与平台电商）",
               "gdpYi": 35444,
-              "elecYiKwh": 786
+              "elecYiKwh": 786.1627
             }
           ],
-          "residentialElecYiKwh": 670
+          "residentialElecYiKwh": 670.1387,
+          "calibration": {
+            "totalYiKwh": 4831.0,
+            "originalSumYiKwh": 4830,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              24.005,
+              3350.6936,
+              786.1627,
+              670.1387
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -966,69 +1364,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 2520,
-              "elecYiKwh": 36
+              "elecYiKwh": 37.0211
             },
             {
               "id": "sec_he",
               "name": "第二产业：舟山石化化纤与建材冶金",
               "gdpYi": 7580,
-              "elecYiKwh": 1390
+              "elecYiKwh": 1429.4251
             },
             {
               "id": "sec_eq",
               "name": "第二产业：数字安防、汽车与电气机械",
               "gdpYi": 16450,
-              "elecYiKwh": 1495
+              "elecYiKwh": 1537.4033
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织印染轻工与建筑业",
               "gdpYi": 10320,
-              "elecYiKwh": 1525
+              "elecYiKwh": 1568.2542
             },
             {
               "id": "tert",
               "name": "第三产业（数字经济与平台电商）",
               "gdpYi": 43850,
-              "elecYiKwh": 1215
+              "elecYiKwh": 1249.4616
             }
           ],
-          "residentialElecYiKwh": 932
+          "residentialElecYiKwh": 958.4347,
+          "calibration": {
+            "totalYiKwh": 6780.0,
+            "originalSumYiKwh": 6593,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://zjnews.zjol.com.cn/zjnews/202501/t20250123_30789547.shtml",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              37.0211,
+              4535.0826,
+              1249.4616,
+              958.4347
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 2610,
-              "elecYiKwh": 39
+              "gdpYi": 2599.912925,
+              "elecYiKwh": 40.5659
             },
             {
               "id": "sec_he",
               "name": "第二产业：舟山石化化纤与建材冶金",
-              "gdpYi": 7860,
-              "elecYiKwh": 1435
+              "gdpYi": 7829.622833,
+              "elecYiKwh": 1492.6177
             },
             {
               "id": "sec_eq",
               "name": "第二产业：数字安防、汽车与电气机械",
-              "gdpYi": 17850,
-              "elecYiKwh": 1630
+              "gdpYi": 17781.013686,
+              "elecYiKwh": 1695.4474
             },
             {
               "id": "sec_oth",
               "name": "第二产业：纺织印染轻工与建筑业",
-              "gdpYi": 10720,
-              "elecYiKwh": 1580
+              "gdpYi": 10678.569564,
+              "elecYiKwh": 1643.4397
             },
             {
               "id": "tert",
               "name": "第三产业（数字经济与平台电商）",
-              "gdpYi": 46450,
-              "elecYiKwh": 1320
+              "gdpYi": 46270.480992,
+              "elecYiKwh": 1373.0003
             }
           ],
-          "residentialElecYiKwh": 982
+          "residentialElecYiKwh": 1021.429,
+          "calibration": {
+            "totalYiKwh": 7266.5,
+            "originalSumYiKwh": 6986,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://zj.people.com.cn/n2/2026/0121/c370990-41478912.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              40.5659,
+              4831.5048,
+              1373.0003,
+              1021.429
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -1038,7 +1468,10 @@
           "sectorElecYoYPct": 8.6,
           "diagnosis": "民营出口链高景气与杭州湾算力集群扩张同步支撑工商业电量"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.5,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "SD",
@@ -1052,34 +1485,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 5412,
-              "elecYiKwh": 96
+              "elecYiKwh": 96.0
             },
             {
               "id": "sec_he",
               "name": "第二产业：炼化化工、电解铝钢铁建材",
               "gdpYi": 11600,
-              "elecYiKwh": 3180
+              "elecYiKwh": 3180.0
             },
             {
               "id": "sec_eq",
               "name": "第二产业：机械装备、轨道交通与家电电子",
               "gdpYi": 8950,
-              "elecYiKwh": 745
+              "elecYiKwh": 745.0
             },
             {
               "id": "sec_oth",
               "name": "第二产业：农副食品纺织采矿与建筑",
               "gdpYi": 11062,
-              "elecYiKwh": 1410
+              "elecYiKwh": 1410.0
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 36105,
-              "elecYiKwh": 785
+              "elecYiKwh": 785.0
             }
           ],
-          "residentialElecYiKwh": 724
+          "residentialElecYiKwh": 724.0,
+          "calibration": {
+            "totalYiKwh": 6940.0,
+            "originalSumYiKwh": 6940,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              96.0,
+              5335.0,
+              785.0,
+              724.0
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -1087,69 +1536,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 6420,
-              "elecYiKwh": 138
+              "elecYiKwh": 136.7625
             },
             {
               "id": "sec_he",
               "name": "第二产业：炼化化工、电解铝钢铁建材",
               "gdpYi": 13750,
-              "elecYiKwh": 3420
+              "elecYiKwh": 3389.3321
             },
             {
               "id": "sec_eq",
               "name": "第二产业：机械装备、轨道交通与家电电子",
               "gdpYi": 12280,
-              "elecYiKwh": 1060
+              "elecYiKwh": 1050.4947
             },
             {
               "id": "sec_oth",
               "name": "第二产业：农副食品纺织采矿与建筑",
               "gdpYi": 12850,
-              "elecYiKwh": 1685
+              "elecYiKwh": 1669.8902
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 44500,
-              "elecYiKwh": 1140
+              "elecYiKwh": 1129.7773
             }
           ],
-          "residentialElecYiKwh": 952
+          "residentialElecYiKwh": 943.4632,
+          "calibration": {
+            "totalYiKwh": 8319.72,
+            "originalSumYiKwh": 8395,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://www.cpem.org.cn/list2/104584.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              136.7625,
+              6109.717,
+              1129.7773,
+              943.4632
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 6680,
-              "elecYiKwh": 146
+              "gdpYi": 6693.352935,
+              "elecYiKwh": 145.3579
             },
             {
               "id": "sec_he",
               "name": "第二产业：炼化化工、电解铝钢铁建材",
-              "gdpYi": 14120,
-              "elecYiKwh": 3445
+              "gdpYi": 14148.225066,
+              "elecYiKwh": 3429.8498
             },
             {
               "id": "sec_eq",
               "name": "第二产业：机械装备、轨道交通与家电电子",
-              "gdpYi": 13280,
-              "elecYiKwh": 1150
+              "gdpYi": 13306.545955,
+              "elecYiKwh": 1144.9426
             },
             {
               "id": "sec_oth",
               "name": "第二产业：农副食品纺织采矿与建筑",
-              "gdpYi": 13350,
-              "elecYiKwh": 1740
+              "gdpYi": 13376.68588,
+              "elecYiKwh": 1732.3479
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 47120,
-              "elecYiKwh": 1230
+              "gdpYi": 47214.190164,
+              "elecYiKwh": 1224.5908
             }
           ],
-          "residentialElecYiKwh": 998
+          "residentialElecYiKwh": 993.611,
+          "calibration": {
+            "totalYiKwh": 8670.7,
+            "originalSumYiKwh": 8709,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://www.ccpitep.org.cn/cnt_22596.html",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              145.3579,
+              6307.1403,
+              1224.5908,
+              993.611
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -1159,7 +1640,10 @@
           "sectorElecYoYPct": 2.9,
           "diagnosis": "魏桥部分电解铝外迁云南后，省内向铝深加工与高端化工转型，结构效应显著负向节电"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.5,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     },
     {
       "regionCode": "SC",
@@ -1173,34 +1657,50 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 5557,
-              "elecYiKwh": 26
+              "elecYiKwh": 26.0091
             },
             {
               "id": "sec_he",
               "name": "第二产业：晶硅化工、钒钛钢铁与建材",
               "gdpYi": 5320,
-              "elecYiKwh": 920
+              "elecYiKwh": 920.3211
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、动力电池与装备制造",
               "gdpYi": 6180,
-              "elecYiKwh": 420
+              "elecYiKwh": 420.1466
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品饮料油气与建筑业",
               "gdpYi": 6071,
-              "elecYiKwh": 438
+              "elecYiKwh": 438.1529
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 25471,
-              "elecYiKwh": 536
+              "elecYiKwh": 536.1871
             }
           ],
-          "residentialElecYiKwh": 525
+          "residentialElecYiKwh": 525.1832,
+          "calibration": {
+            "totalYiKwh": 2866.0,
+            "originalSumYiKwh": 2865,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              26.0091,
+              1778.6206,
+              536.1871,
+              525.1832
+            ]
+          }
         },
         "2024": {
           "sectors": [
@@ -1208,69 +1708,101 @@
               "id": "pri",
               "name": "第一产业",
               "gdpYi": 6520,
-              "elecYiKwh": 43
+              "elecYiKwh": 40.6012
             },
             {
               "id": "sec_he",
               "name": "第二产业：晶硅化工、钒钛钢铁与建材",
               "gdpYi": 6580,
-              "elecYiKwh": 1295
+              "elecYiKwh": 1222.7569
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、动力电池与装备制造",
               "gdpYi": 8650,
-              "elecYiKwh": 740
+              "elecYiKwh": 698.7183
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品饮料油气与建筑业",
               "gdpYi": 7020,
-              "elecYiKwh": 545
+              "elecYiKwh": 514.5966
             },
             {
               "id": "tert",
               "name": "第三产业",
               "gdpYi": 31200,
-              "elecYiKwh": 845
+              "elecYiKwh": 797.8607
             }
           ],
-          "residentialElecYiKwh": 768
+          "residentialElecYiKwh": 725.1563,
+          "calibration": {
+            "totalYiKwh": 3999.69,
+            "originalSumYiKwh": 4236,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2025-04-12/1223072827.PDF#page=3",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              40.6012,
+              2436.0718,
+              797.8607,
+              725.1563
+            ]
+          }
         },
         "2025": {
           "sectors": [
             {
               "id": "pri",
               "name": "第一产业",
-              "gdpYi": 6780,
-              "elecYiKwh": 47
+              "gdpYi": 6771.261452,
+              "elecYiKwh": 43.0029
             },
             {
               "id": "sec_he",
               "name": "第二产业：晶硅化工、钒钛钢铁与建材",
-              "gdpYi": 6820,
-              "elecYiKwh": 1340
+              "gdpYi": 6811.209897,
+              "elecYiKwh": 1226.0404
             },
             {
               "id": "sec_eq",
               "name": "第二产业：电子信息、动力电池与装备制造",
-              "gdpYi": 9420,
-              "elecYiKwh": 815
+              "gdpYi": 9407.858832,
+              "elecYiKwh": 745.6888
             },
             {
               "id": "sec_oth",
               "name": "第二产业：食品饮料油气与建筑业",
-              "gdpYi": 7280,
-              "elecYiKwh": 565
+              "gdpYi": 7270.617017,
+              "elecYiKwh": 516.9499
             },
             {
               "id": "tert",
               "name": "第三产业",
-              "gdpYi": 33050,
-              "elecYiKwh": 918
+              "gdpYi": 33007.402802,
+              "elecYiKwh": 839.9292
             }
           ],
-          "residentialElecYiKwh": 815
+          "residentialElecYiKwh": 745.6888,
+          "calibration": {
+            "totalYiKwh": 4117.3,
+            "originalSumYiKwh": 4500,
+            "breakdown": "年度总量约束，行业分项按原权重估算",
+            "reportedFourSectors": null,
+            "reportedMinusTotal": null,
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225117468.PDF#page=3",
+            "table": "assets/public-data/electricity-demand.json",
+            "status": "benchmark",
+            "fourSectorsYiKwh": [
+              43.0029,
+              2488.6791,
+              839.9292,
+              745.6888
+            ]
+          }
         }
       },
       "physicalOutputs2025YoY": [
@@ -1280,7 +1812,10 @@
           "sectorElecYoYPct": 10.1,
           "diagnosis": "与滇黔桂对标：川渝水电基地向锂电与电子制造延伸度更高，抗单一原材料周期波动能力更强"
         }
-      ]
+      ],
+      "gdpGrowth2025Pct": 5.5,
+      "growthSource": "https://delab.uibe.edu.cn/docs/2026-04/abbba6bbe4fa433d8d5f3dc85f7a9206.pdf#page=2",
+      "gdpNote": "2024年为原模型不变价基数，2025年按公布的实际增长率衔接。行业增加值为权重分摊估计。"
     }
   ]
 }

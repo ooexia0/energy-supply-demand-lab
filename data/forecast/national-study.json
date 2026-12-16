@@ -1,0 +1,3618 @@
+{
+  "asOf": "2026-10",
+  "rows": [
+    {
+      "ym": "2022-02",
+      "kind": "pair",
+      "levels": [
+        13467,
+        163,
+        8413,
+        2488,
+        2403
+      ],
+      "ytd": [
+        13467,
+        163,
+        8413,
+        2488,
+        2403
+      ],
+      "ytdRate": 5.8,
+      "rate": 5.8,
+      "gap": null,
+      "published": "2022-03-15",
+      "url": "https://www.nea.gov.cn/2022-03/15/c_1310514668.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-03",
+      "kind": "month",
+      "levels": [
+        6944,
+        78,
+        4790,
+        1063,
+        1013
+      ],
+      "ytd": [
+        20423,
+        241,
+        13214,
+        3551,
+        3417
+      ],
+      "ytdRate": 5.0,
+      "rate": 3.5,
+      "gap": 12,
+      "published": "2022-04-14",
+      "url": "https://www.nea.gov.cn/2022-04/14/c_1310557516.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-04",
+      "kind": "month",
+      "levels": [
+        6362,
+        78,
+        4468,
+        979,
+        837
+      ],
+      "ytd": [
+        26809,
+        320,
+        17704,
+        4531,
+        4254
+      ],
+      "ytdRate": 3.4,
+      "rate": -1.3,
+      "gap": 24,
+      "published": "2022-05-16",
+      "url": "https://www.nea.gov.cn/2022-05/16/c_1310594831.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-05",
+      "kind": "month",
+      "levels": [
+        6716,
+        88,
+        4754,
+        1057,
+        817
+      ],
+      "ytd": [
+        33526,
+        408,
+        22466,
+        5586,
+        5066
+      ],
+      "ytdRate": 2.5,
+      "rate": -1.3,
+      "gap": 1,
+      "published": "2022-06-15",
+      "url": "https://www.nea.gov.cn/2022-06/15/c_1310623336.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-06",
+      "kind": "month",
+      "levels": [
+        7451,
+        105,
+        4949,
+        1351,
+        1046
+      ],
+      "ytd": [
+        40977,
+        512,
+        27415,
+        6938,
+        6112
+      ],
+      "ytdRate": 2.9,
+      "rate": 4.7,
+      "gap": 0,
+      "published": "2022-07-14",
+      "url": "https://www.nea.gov.cn/2022-07/14/c_1310641690.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-07",
+      "kind": "month",
+      "levels": [
+        8324,
+        121,
+        5132,
+        1591,
+        1480
+      ],
+      "ytd": [
+        49303,
+        634,
+        32552,
+        8531,
+        7586
+      ],
+      "ytdRate": 3.4,
+      "rate": 6.3,
+      "gap": 2,
+      "published": "2022-08-12",
+      "url": "https://www.nea.gov.cn/2022-08/12/c_1310651984.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-08",
+      "kind": "month",
+      "levels": [
+        8520,
+        132,
+        5107,
+        1612,
+        1669
+      ],
+      "ytd": [
+        57839,
+        767,
+        37674,
+        10143,
+        9255
+      ],
+      "ytdRate": 4.4,
+      "rate": 10.7,
+      "gap": 16,
+      "published": "2022-09-15",
+      "url": "https://www.nea.gov.cn/2022-09/15/c_1310663044.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-09",
+      "kind": "month",
+      "levels": [
+        7092,
+        105,
+        4676,
+        1234,
+        1077
+      ],
+      "ytd": [
+        64931,
+        857,
+        42364,
+        11379,
+        10331
+      ],
+      "ytdRate": 4.0,
+      "rate": 0.9,
+      "gap": 0,
+      "published": "2022-10-13",
+      "url": "https://www.nea.gov.cn/2022-10/13/c_1310669666.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-10",
+      "kind": "month",
+      "levels": [
+        6834,
+        90,
+        4726,
+        1102,
+        916
+      ],
+      "ytd": [
+        71760,
+        948,
+        47086,
+        12479,
+        11247
+      ],
+      "ytdRate": 3.8,
+      "rate": 2.2,
+      "gap": -5,
+      "published": "2022-11-14",
+      "url": "https://www.nea.gov.cn/2022-11/14/c_1310676596.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-11",
+      "kind": "month",
+      "levels": [
+        6828,
+        88,
+        4789,
+        1097,
+        854
+      ],
+      "ytd": [
+        78588,
+        1051,
+        51860,
+        13576,
+        12101
+      ],
+      "ytdRate": 3.5,
+      "rate": 0.4,
+      "gap": 0,
+      "published": "2022-12-15",
+      "url": "https://www.nea.gov.cn/2022-12/15/c_1310684089.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2022-12",
+      "kind": "residual",
+      "levels": [
+        7784,
+        95,
+        5141,
+        1283,
+        1265
+      ],
+      "ytd": [
+        86372,
+        1146,
+        57001,
+        14859,
+        13366
+      ],
+      "ytdRate": 3.6,
+      "rate": null,
+      "gap": null,
+      "published": "2023-01-18",
+      "url": "https://www.nea.gov.cn/2023-01/18/c_1310691508.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-02",
+      "kind": "pair",
+      "levels": [
+        13834,
+        174,
+        8706,
+        2485,
+        2469
+      ],
+      "ytd": [
+        13834,
+        174,
+        8706,
+        2485,
+        2469
+      ],
+      "ytdRate": 2.3,
+      "rate": 2.3,
+      "gap": null,
+      "published": "2023-03-16",
+      "url": "https://www.nea.gov.cn/2023-03/16/c_1310702980.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-03",
+      "kind": "month",
+      "levels": [
+        7369,
+        92,
+        5110,
+        1212,
+        955
+      ],
+      "ytd": [
+        21203,
+        266,
+        13817,
+        3696,
+        3424
+      ],
+      "ytdRate": 3.6,
+      "rate": 5.9,
+      "gap": 0,
+      "published": "2023-04-14",
+      "url": "https://www.nea.gov.cn/2023-04/14/c_1310710757.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-04",
+      "kind": "month",
+      "levels": [
+        6901,
+        88,
+        4814,
+        1155,
+        844
+      ],
+      "ytd": [
+        28103,
+        351,
+        18632,
+        4852,
+        4268
+      ],
+      "ytdRate": 4.7,
+      "rate": 8.3,
+      "gap": -1,
+      "published": "2023-05-15",
+      "url": "https://www.nea.gov.cn/2023-05/15/c_1310718974.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-05",
+      "kind": "month",
+      "levels": [
+        7222,
+        103,
+        4958,
+        1285,
+        876
+      ],
+      "ytd": [
+        35325,
+        456,
+        23643,
+        6136,
+        5090
+      ],
+      "ytdRate": 5.2,
+      "rate": 7.4,
+      "gap": 0,
+      "published": "2023-06-29",
+      "url": "https://xbj.nea.gov.cn/dtyw/hyxx/202310/t20231014_161016.html",
+      "monthUrl": "https://economy.neamco.com/2023-06/14/content_36630512.htm"
+    },
+    {
+      "ym": "2023-06",
+      "kind": "month",
+      "levels": [
+        7751,
+        122,
+        5027,
+        1494,
+        1108
+      ],
+      "ytd": [
+        43076,
+        578,
+        28670,
+        7631,
+        6197
+      ],
+      "ytdRate": 5.0,
+      "rate": 3.9,
+      "gap": 0,
+      "published": "2023-07-13",
+      "url": "https://www.nea.gov.cn/2023-07/13/c_1310732362.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-07",
+      "kind": "month",
+      "levels": [
+        8888,
+        139,
+        5383,
+        1735,
+        1631
+      ],
+      "ytd": [
+        51965,
+        716,
+        34054,
+        9368,
+        7827
+      ],
+      "ytdRate": 5.2,
+      "rate": 6.5,
+      "gap": 1,
+      "published": "2023-08-14",
+      "url": "https://www.nea.gov.cn/2023-08/14/c_1310736871.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-08",
+      "kind": "month",
+      "levels": [
+        8861,
+        142,
+        5458,
+        1711,
+        1550
+      ],
+      "ytd": [
+        60826,
+        859,
+        39511,
+        11079,
+        9377
+      ],
+      "ytdRate": 5.0,
+      "rate": 3.9,
+      "gap": 0,
+      "published": "2023-09-14",
+      "url": "https://www.nea.gov.cn/2023-09/14/c_1310741272.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-09",
+      "kind": "month",
+      "levels": [
+        7811,
+        117,
+        5192,
+        1467,
+        1035
+      ],
+      "ytd": [
+        68637,
+        976,
+        44703,
+        12546,
+        10412
+      ],
+      "ytdRate": 5.6,
+      "rate": 9.9,
+      "gap": 0,
+      "published": "2023-10-16",
+      "url": "https://www.nea.gov.cn/2023-10/16/c_1310745454.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-10",
+      "kind": "month",
+      "levels": [
+        7419,
+        101,
+        5194,
+        1262,
+        862
+      ],
+      "ytd": [
+        76059,
+        1076,
+        49912,
+        13800,
+        11271
+      ],
+      "ytdRate": 5.8,
+      "rate": 8.4,
+      "gap": 3,
+      "published": "2023-11-15",
+      "url": "https://www.nea.gov.cn/2023-11/15/c_1310750688.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-11",
+      "kind": "month",
+      "levels": [
+        7630,
+        96,
+        5277,
+        1321,
+        936
+      ],
+      "ytd": [
+        83678,
+        1173,
+        55179,
+        15120,
+        12206
+      ],
+      "ytdRate": 6.3,
+      "rate": 11.6,
+      "gap": -11,
+      "published": "2023-12-15",
+      "url": "https://www.nea.gov.cn/2023-12/15/c_1310755543.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2023-12",
+      "kind": "residual",
+      "levels": [
+        8563,
+        105,
+        5566,
+        1574,
+        1318
+      ],
+      "ytd": [
+        92241,
+        1278,
+        60745,
+        16694,
+        13524
+      ],
+      "ytdRate": 6.7,
+      "rate": null,
+      "gap": null,
+      "published": "2024-01-18",
+      "url": "https://www.nea.gov.cn/2024-01/18/c_1310760885.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-02",
+      "kind": "pair",
+      "levels": [
+        15316,
+        192,
+        9520,
+        2869,
+        2735
+      ],
+      "ytd": [
+        15316,
+        192,
+        9520,
+        2869,
+        2735
+      ],
+      "ytdRate": 11.0,
+      "rate": 11.0,
+      "gap": null,
+      "published": "2024-03-20",
+      "url": "https://www.nea.gov.cn/2024-03/20/c_1310768302.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-03",
+      "kind": "month",
+      "levels": [
+        7942,
+        96,
+        5421,
+        1365,
+        1060
+      ],
+      "ytd": [
+        23373,
+        288,
+        15056,
+        4235,
+        3794
+      ],
+      "ytdRate": 9.8,
+      "rate": 7.4,
+      "gap": 115,
+      "published": "2024-04-17",
+      "url": "https://www.nea.gov.cn/2024-04/17/c_1310771602.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-04",
+      "kind": "month",
+      "levels": [
+        7412,
+        96,
+        5171,
+        1270,
+        875
+      ],
+      "ytd": [
+        30772,
+        384,
+        20214,
+        5505,
+        4669
+      ],
+      "ytdRate": 9.0,
+      "rate": 7.0,
+      "gap": -13,
+      "published": "2024-05-17",
+      "url": "https://www.nea.gov.cn/2024-05/17/c_1212363227.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-05",
+      "kind": "month",
+      "levels": [
+        7751,
+        110,
+        5304,
+        1413,
+        924
+      ],
+      "ytd": [
+        38370,
+        495,
+        25365,
+        6918,
+        5592
+      ],
+      "ytdRate": 8.6,
+      "rate": 7.2,
+      "gap": -153,
+      "published": "2024-06-20",
+      "url": "https://www.nea.gov.cn/2024-06/20/c_1310779060.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-06",
+      "kind": "month",
+      "levels": [
+        8205,
+        128,
+        5304,
+        1607,
+        1166
+      ],
+      "ytd": [
+        46575,
+        623,
+        30670,
+        8525,
+        6757
+      ],
+      "ytdRate": 8.1,
+      "rate": 5.8,
+      "gap": 0,
+      "published": "2024-07-19",
+      "url": "https://www.nea.gov.cn/2024-07/19/c_1310782234.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-07",
+      "kind": "month",
+      "levels": [
+        9396,
+        142,
+        5656,
+        1871,
+        1727
+      ],
+      "ytd": [
+        55971,
+        764,
+        36329,
+        10396,
+        8482
+      ],
+      "ytdRate": 7.7,
+      "rate": 5.7,
+      "gap": 0,
+      "published": "2024-08-22",
+      "url": "https://www.nea.gov.cn/2024-08/22/c_1310785024.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-08",
+      "kind": "month",
+      "levels": [
+        9649,
+        149,
+        5679,
+        1903,
+        1918
+      ],
+      "ytd": [
+        65619,
+        914,
+        42006,
+        12301,
+        10398
+      ],
+      "ytdRate": 7.9,
+      "rate": 8.9,
+      "gap": -1,
+      "published": "2024-09-20",
+      "url": "https://www.nea.gov.cn/2024-09/20/c_1212399358.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-09",
+      "kind": "month",
+      "levels": [
+        8475,
+        121,
+        5379,
+        1652,
+        1323
+      ],
+      "ytd": [
+        74094,
+        1035,
+        47385,
+        13953,
+        11721
+      ],
+      "ytdRate": 7.9,
+      "rate": 8.5,
+      "gap": 0,
+      "published": "2024-10-19",
+      "url": "https://www.nea.gov.cn/2024-10/19/c_1212405503.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-10",
+      "kind": "month",
+      "levels": [
+        7742,
+        106,
+        5337,
+        1367,
+        932
+      ],
+      "ytd": [
+        81836,
+        1141,
+        52721,
+        15315,
+        12659
+      ],
+      "ytdRate": 7.6,
+      "rate": 4.3,
+      "gap": 0,
+      "published": "2024-11-20",
+      "url": "https://www.nea.gov.cn/2024-11/20/c_1310787334.htm",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-11",
+      "kind": "month",
+      "levels": [
+        7849,
+        104,
+        5399,
+        1383,
+        963
+      ],
+      "ytd": [
+        89686,
+        1245,
+        58122,
+        16698,
+        13621
+      ],
+      "ytdRate": 7.1,
+      "rate": 2.8,
+      "gap": 1,
+      "published": "2024-12-19",
+      "url": "https://www.nea.gov.cn/20241219/4130c6eff80341cca0b06da153624bfa/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2024-12",
+      "kind": "residual",
+      "levels": [
+        8835,
+        112,
+        5752,
+        1650,
+        1321
+      ],
+      "ytd": [
+        98521,
+        1357,
+        63874,
+        18348,
+        14942
+      ],
+      "ytdRate": 6.8,
+      "rate": null,
+      "gap": null,
+      "published": "2025-01-20",
+      "url": "https://www.nea.gov.cn/20250120/4f7f249bac714e7693adecac996d742f/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-02",
+      "kind": "pair",
+      "levels": [
+        15564,
+        208,
+        9636,
+        2980,
+        2740
+      ],
+      "ytd": [
+        15564,
+        208,
+        9636,
+        2980,
+        2740
+      ],
+      "ytdRate": 1.3,
+      "rate": 1.3,
+      "gap": null,
+      "published": "2025-03-18",
+      "url": "https://www.nea.gov.cn/20250318/59408be749bc4342ac5fe6a3872229ef/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-03",
+      "kind": "month",
+      "levels": [
+        8282,
+        106,
+        5578,
+        1484,
+        1114
+      ],
+      "ytd": [
+        23846,
+        314,
+        15214,
+        4465,
+        3853
+      ],
+      "ytdRate": 2.5,
+      "rate": 4.8,
+      "gap": 0,
+      "published": "2025-04-18",
+      "url": "https://www.nea.gov.cn/20250418/b713f0ff6b314575923add3154070fe8/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-04",
+      "kind": "month",
+      "levels": [
+        7721,
+        110,
+        5285,
+        1390,
+        936
+      ],
+      "ytd": [
+        31566,
+        424,
+        20497,
+        5856,
+        4789
+      ],
+      "ytdRate": 3.1,
+      "rate": 4.7,
+      "gap": -1,
+      "published": "2025-05-20",
+      "url": "https://www.nea.gov.cn/20250520/e4c6d98405d9470d8d16dffe02307500/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-05",
+      "kind": "month",
+      "levels": [
+        8096,
+        119,
+        5414,
+        1550,
+        1013
+      ],
+      "ytd": [
+        39665,
+        543,
+        25914,
+        7406,
+        5802
+      ],
+      "ytdRate": 3.4,
+      "rate": 4.4,
+      "gap": 3,
+      "published": "2025-06-20",
+      "url": "https://www.nea.gov.cn/20250620/3c653e5be5f64d42bfa075868e7804cd/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-06",
+      "kind": "month",
+      "levels": [
+        8670,
+        133,
+        5488,
+        1758,
+        1291
+      ],
+      "ytd": [
+        48418,
+        676,
+        31485,
+        9164,
+        7093
+      ],
+      "ytdRate": 3.7,
+      "rate": 5.4,
+      "gap": 83,
+      "published": "2025-07-21",
+      "url": "https://www.nea.gov.cn/20250721/17447e95efba4071b14cb053e5bd7856/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-07",
+      "kind": "month",
+      "levels": [
+        10226,
+        170,
+        5936,
+        2081,
+        2039
+      ],
+      "ytd": [
+        58633,
+        847,
+        37403,
+        11251,
+        9132
+      ],
+      "ytdRate": 4.5,
+      "rate": 8.6,
+      "gap": -11,
+      "published": "2025-08-22",
+      "url": "https://www.nea.gov.cn/20250822/3c620cf8bbe041efac6f79eb847437e7/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-08",
+      "kind": "month",
+      "levels": [
+        10154,
+        164,
+        5981,
+        2046,
+        1963
+      ],
+      "ytd": [
+        68788,
+        1012,
+        43386,
+        13297,
+        11094
+      ],
+      "ytdRate": 4.6,
+      "rate": 5.0,
+      "gap": 1,
+      "published": "2025-09-23",
+      "url": "https://www.nea.gov.cn/20250923/0ba16226b15041c798deaf8e9fa253f9/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-09",
+      "kind": "month",
+      "levels": [
+        8886,
+        129,
+        5705,
+        1765,
+        1287
+      ],
+      "ytd": [
+        77675,
+        1142,
+        49093,
+        15062,
+        12378
+      ],
+      "ytdRate": 4.6,
+      "rate": 4.5,
+      "gap": 1,
+      "published": "2025-10-23",
+      "url": "https://www.nea.gov.cn/20251023/7c306606d6cf403c9e976cfd655e4733/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-10",
+      "kind": "month",
+      "levels": [
+        8572,
+        120,
+        5688,
+        1609,
+        1155
+      ],
+      "ytd": [
+        86246,
+        1262,
+        54781,
+        16671,
+        13532
+      ],
+      "ytdRate": 5.1,
+      "rate": 10.4,
+      "gap": -1,
+      "published": "2025-11-21",
+      "url": "https://www.nea.gov.cn/20251121/6f2314de203b4d0b944a4ef3e644aba7/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-11",
+      "kind": "month",
+      "levels": [
+        8356,
+        113,
+        5654,
+        1532,
+        1057
+      ],
+      "ytd": [
+        94602,
+        1374,
+        60436,
+        18204,
+        14588
+      ],
+      "ytdRate": 5.2,
+      "rate": 6.2,
+      "gap": 0,
+      "published": "2025-12-24",
+      "url": "https://www.nea.gov.cn/20251224/0892ea6c029f43599745d0d3a5b9efaa/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2025-12",
+      "kind": "residual",
+      "levels": [
+        9080,
+        120,
+        5930,
+        1738,
+        1292
+      ],
+      "ytd": [
+        103682,
+        1494,
+        66366,
+        19942,
+        15880
+      ],
+      "ytdRate": 5.0,
+      "rate": null,
+      "gap": null,
+      "published": "2026-01-17",
+      "url": "https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-02",
+      "kind": "pair",
+      "levels": [
+        16546,
+        223,
+        10279,
+        3231,
+        2813
+      ],
+      "ytd": [
+        16546,
+        223,
+        10279,
+        3231,
+        2813
+      ],
+      "ytdRate": 6.1,
+      "rate": 6.1,
+      "gap": null,
+      "published": "2026-03-17",
+      "url": "https://www.nea.gov.cn/20260317/9d1ddd561f854bf096f88edc1bbf9a1d/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-03",
+      "kind": "month",
+      "levels": [
+        8595,
+        113,
+        5708,
+        1601,
+        1172
+      ],
+      "ytd": [
+        25141,
+        336,
+        15987,
+        4833,
+        3985
+      ],
+      "ytdRate": 5.2,
+      "rate": 3.5,
+      "gap": 0,
+      "published": "2026-04-20",
+      "url": "https://www.nea.gov.cn/20260420/a86eed5481c74c7ca25b969779db2e1d/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-04",
+      "kind": "month",
+      "levels": [
+        8205,
+        112,
+        5584,
+        1517,
+        992
+      ],
+      "ytd": [
+        33345,
+        449,
+        21569,
+        6351,
+        4976
+      ],
+      "ytdRate": 5.4,
+      "rate": 6.0,
+      "gap": -1,
+      "published": "2026-05-19",
+      "url": "https://www.nea.gov.cn/20260519/fdecbf091d654d53a9db438cdc356a5c/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-05",
+      "kind": "month",
+      "levels": [
+        8671,
+        124,
+        5753,
+        1704,
+        1090
+      ],
+      "ytd": [
+        42018,
+        574,
+        27324,
+        8055,
+        6065
+      ],
+      "ytdRate": 5.7,
+      "rate": 6.9,
+      "gap": 2,
+      "published": "2026-06-26",
+      "url": "https://xbj.nea.gov.cn/dtyw/hyxx/202606/t20260626_303637.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-06",
+      "kind": "month",
+      "levels": [
+        8981,
+        136,
+        5734,
+        1860,
+        1251
+      ],
+      "ytd": [
+        50999,
+        711,
+        33057,
+        9916,
+        7315
+      ],
+      "ytdRate": 5.3,
+      "rate": 3.7,
+      "gap": 0,
+      "published": "2026-07-15",
+      "url": "https://www.nea.gov.cn/20260715/ca1da417932c4fbfa26c0006f272d691/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-07",
+      "kind": "month",
+      "levels": [
+        10400,
+        167,
+        6116,
+        2183,
+        1935
+      ],
+      "ytd": [
+        61399,
+        877,
+        39173,
+        12100,
+        9249
+      ],
+      "ytdRate": 4.7,
+      "rate": 1.7,
+      "gap": 0,
+      "published": "2026-08-21",
+      "url": "https://www.nea.gov.cn/20260821/f227e3fb9f05422285e354f4c27aec07/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-08",
+      "kind": "month",
+      "levels": [
+        10332,
+        169,
+        6124,
+        2155,
+        1883
+      ],
+      "ytd": [
+        71730,
+        1046,
+        45297,
+        14256,
+        11132
+      ],
+      "ytdRate": 4.3,
+      "rate": 1.7,
+      "gap": -1,
+      "published": "2026-09-20",
+      "url": "https://www.nea.gov.cn/20260920/bd277235282140f4b43e9e0f5f0af3d9/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-09",
+      "kind": "month",
+      "levels": [
+        8997,
+        135,
+        5800,
+        1852,
+        1210
+      ],
+      "ytd": [
+        80734,
+        1182,
+        51098,
+        16109,
+        12346
+      ],
+      "ytdRate": 3.9,
+      "rate": 1.2,
+      "gap": 7,
+      "published": "2026-10-21",
+      "url": "https://www.nea.gov.cn/20261021/bab7b2135e424adeaacf169cb40115ae/c.html",
+      "monthUrl": null
+    },
+    {
+      "ym": "2026-10",
+      "kind": "month",
+      "levels": [
+        8709,
+        124,
+        5790,
+        1714,
+        1081
+      ],
+      "ytd": [
+        89442,
+        1306,
+        56886,
+        17823,
+        13427
+      ],
+      "ytdRate": 3.7,
+      "rate": 1.6,
+      "gap": -1,
+      "published": "2026-11-23",
+      "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html",
+      "monthUrl": null
+    }
+  ],
+  "tests": [
+    {
+      "ym": "2024-03",
+      "actual": 7942,
+      "base": 7369,
+      "predTrend": 7984.409413,
+      "predWeatherCal": 7991.144828,
+      "apePct": 0.618797,
+      "dCny": 0.0,
+      "dCdd24": 0.7,
+      "dHdd18": 24.6,
+      "predNormal": 7983.062332,
+      "normal": {
+        "first": "2014-03",
+        "last": "2023-03",
+        "deltaCdd": -0.14,
+        "deltaHdd": 27.22,
+        "factor": 0.999831286
+      },
+      "trendMonths": [
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-07",
+          "actual": 8888,
+          "base": 8324,
+          "adjustment": 0.9998795
+        },
+        {
+          "ym": "2023-08",
+          "actual": 8861,
+          "base": 8520,
+          "adjustment": 0.950354
+        },
+        {
+          "ym": "2023-09",
+          "actual": 7811,
+          "base": 7092,
+          "adjustment": 1.0071095
+        },
+        {
+          "ym": "2023-10",
+          "actual": 7419,
+          "base": 6834,
+          "adjustment": 0.992047
+        },
+        {
+          "ym": "2023-11",
+          "actual": 7630,
+          "base": 6828,
+          "adjustment": 1.0006025
+        },
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001205
+        }
+      ]
+    },
+    {
+      "ym": "2024-04",
+      "actual": 7412,
+      "base": 6901,
+      "predTrend": 7491.111846,
+      "predWeatherCal": 7566.943242,
+      "apePct": 2.090438,
+      "dCny": 0.0,
+      "dCdd24": 8.4,
+      "dHdd18": -22.4,
+      "predNormal": 7498.063059,
+      "normal": {
+        "first": "2014-04",
+        "last": "2023-04",
+        "deltaCdd": 0.77,
+        "deltaHdd": 6.37,
+        "factor": 1.000927928
+      },
+      "trendMonths": [
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-08",
+          "actual": 8861,
+          "base": 8520,
+          "adjustment": 0.950354
+        },
+        {
+          "ym": "2023-09",
+          "actual": 7811,
+          "base": 7092,
+          "adjustment": 1.0071095
+        },
+        {
+          "ym": "2023-10",
+          "actual": 7419,
+          "base": 6834,
+          "adjustment": 0.992047
+        },
+        {
+          "ym": "2023-11",
+          "actual": 7630,
+          "base": 6828,
+          "adjustment": 1.0006025
+        },
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001205
+        },
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0008435
+        }
+      ]
+    },
+    {
+      "ym": "2024-05",
+      "actual": 7751,
+      "base": 7222,
+      "predTrend": 7891.597225,
+      "predWeatherCal": 7812.662794,
+      "apePct": 0.795546,
+      "dCny": 0.0,
+      "dCdd24": -8.3,
+      "dHdd18": -0.8,
+      "predNormal": 7886.747033,
+      "normal": {
+        "first": "2014-05",
+        "last": "2023-05",
+        "deltaCdd": -0.51,
+        "deltaHdd": 0.41,
+        "factor": 0.999385398
+      },
+      "trendMonths": [
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-09",
+          "actual": 7811,
+          "base": 7092,
+          "adjustment": 1.0071095
+        },
+        {
+          "ym": "2023-10",
+          "actual": 7419,
+          "base": 6834,
+          "adjustment": 0.992047
+        },
+        {
+          "ym": "2023-11",
+          "actual": 7630,
+          "base": 6828,
+          "adjustment": 1.0006025
+        },
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001205
+        },
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0008435
+        },
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.010122
+        }
+      ]
+    },
+    {
+      "ym": "2024-06",
+      "actual": 8205,
+      "base": 7751,
+      "predTrend": 8433.170315,
+      "predWeatherCal": 8419.838242,
+      "apePct": 2.618382,
+      "dCny": 0.0,
+      "dCdd24": -1.3,
+      "dHdd18": 0.1,
+      "predNormal": 8339.538141,
+      "normal": {
+        "first": "2014-06",
+        "last": "2023-06",
+        "deltaCdd": -9.13,
+        "deltaHdd": 0.21,
+        "factor": 0.988897156
+      },
+      "trendMonths": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-10",
+          "actual": 7419,
+          "base": 6834,
+          "adjustment": 0.9919744
+        },
+        {
+          "ym": "2023-11",
+          "actual": 7630,
+          "base": 6828,
+          "adjustment": 1.000608
+        },
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001216
+        },
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0008512
+        },
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.0102144
+        },
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9899072
+        }
+      ]
+    },
+    {
+      "ym": "2024-07",
+      "actual": 9396,
+      "base": 8888,
+      "predTrend": 9627.332436,
+      "predWeatherCal": 9693.19751,
+      "apePct": 3.163022,
+      "dCny": 0.0,
+      "dCdd24": 5.6,
+      "dHdd18": 0.0,
+      "predNormal": 9423.033096,
+      "normal": {
+        "first": "2014-07",
+        "last": "2023-07",
+        "deltaCdd": -17.37,
+        "deltaHdd": 0.11,
+        "factor": 0.978779237
+      },
+      "trendMonths": [
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-11",
+          "actual": 7630,
+          "base": 6828,
+          "adjustment": 1.000611
+        },
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001222
+        },
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0008554
+        },
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.0102648
+        },
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9898574
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9984114
+        }
+      ]
+    },
+    {
+      "ym": "2024-08",
+      "actual": 9649,
+      "base": 8861,
+      "predTrend": 9508.278536,
+      "predWeatherCal": 10011.746437,
+      "apePct": 3.75942,
+      "dCny": 0.0,
+      "dCdd24": 44.4,
+      "dHdd18": 0.0,
+      "predNormal": 9544.67791,
+      "normal": {
+        "first": "2014-08",
+        "last": "2023-08",
+        "deltaCdd": 3.21,
+        "deltaHdd": 0.07,
+        "factor": 1.003828177
+      },
+      "trendMonths": [
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07"
+      ],
+      "refMonths": [
+        {
+          "ym": "2023-12",
+          "actual": 8563,
+          "base": 7784,
+          "adjustment": 1.0001193
+        },
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0008351
+        },
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.0100212
+        },
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9900981
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9984491
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0066808
+        }
+      ]
+    },
+    {
+      "ym": "2024-09",
+      "actual": 8475,
+      "base": 7811,
+      "predTrend": 8369.997127,
+      "predWeatherCal": 8573.093773,
+      "apePct": 1.157449,
+      "dCny": 0.0,
+      "dCdd24": 24.8,
+      "dHdd18": 0.8,
+      "predNormal": 8333.71817,
+      "normal": {
+        "first": "2014-09",
+        "last": "2023-09",
+        "deltaCdd": -4.43,
+        "deltaHdd": 1.51,
+        "factor": 0.995665595
+      },
+      "trendMonths": [
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-03",
+          "actual": 7942,
+          "base": 7369,
+          "adjustment": 1.0006846
+        },
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.0082152
+        },
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9918826
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9987286
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0054768
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0434232
+        }
+      ]
+    },
+    {
+      "ym": "2024-10",
+      "actual": 7742,
+      "base": 7419,
+      "predTrend": 7959.229076,
+      "predWeatherCal": 7967.496791,
+      "apePct": 2.912643,
+      "dCny": 0.0,
+      "dCdd24": 1.1,
+      "dHdd18": 22.1,
+      "predNormal": 7971.330002,
+      "normal": {
+        "first": "2014-10",
+        "last": "2023-10",
+        "deltaCdd": 1.61,
+        "deltaHdd": 25.39,
+        "factor": 1.001520364
+      },
+      "trendMonths": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-04",
+          "actual": 7412,
+          "base": 6901,
+          "adjustment": 1.0079296
+        },
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9921648
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9987728
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0052864
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234112
+        }
+      ]
+    },
+    {
+      "ym": "2024-11",
+      "actual": 7849,
+      "base": 7630,
+      "predTrend": 8149.677594,
+      "predWeatherCal": 8155.064759,
+      "apePct": 3.899411,
+      "dCny": 0.0,
+      "dCdd24": 0.7,
+      "dHdd18": -37.1,
+      "predNormal": 8142.982121,
+      "normal": {
+        "first": "2014-11",
+        "last": "2023-11",
+        "deltaCdd": -0.87,
+        "deltaHdd": -8.23,
+        "factor": 0.999178437
+      },
+      "trendMonths": [
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9921648
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9987728
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0052864
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234112
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0010384
+        }
+      ]
+    },
+    {
+      "ym": "2024-12",
+      "actual": 8835,
+      "base": 8563,
+      "predTrend": 9086.41249,
+      "predWeatherCal": 9085.554436,
+      "apePct": 2.83593,
+      "dCny": 0.0,
+      "dCdd24": -0.1,
+      "dHdd18": -29.8,
+      "predNormal": 9085.811851,
+      "normal": {
+        "first": "2014-12",
+        "last": "2023-12",
+        "deltaCdd": -0.07,
+        "deltaHdd": -12.19,
+        "factor": 0.999933897
+      },
+      "trendMonths": [
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9987728
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0052864
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234112
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0010384
+        },
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 1.0006608
+        }
+      ]
+    },
+    {
+      "ym": "2025-03",
+      "actual": 8282,
+      "base": 7942,
+      "predTrend": 8390.041731,
+      "predWeatherCal": 8390.737398,
+      "apePct": 1.312936,
+      "dCny": 0.0,
+      "dCdd24": -0.1,
+      "dHdd18": 7.8,
+      "predNormal": 8385.094803,
+      "normal": {
+        "first": "2015-03",
+        "last": "2024-03",
+        "deltaCdd": -0.68,
+        "deltaHdd": 2.31,
+        "factor": 0.999410381
+      },
+      "trendMonths": [
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0052864
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234296
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0015467
+        },
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 0.9998075
+        },
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9992202
+        }
+      ]
+    },
+    {
+      "ym": "2025-04",
+      "actual": 7721,
+      "base": 7412,
+      "predTrend": 7812.524033,
+      "predWeatherCal": 7792.718189,
+      "apePct": 0.928872,
+      "dCny": 0.0,
+      "dCdd24": -2.6,
+      "dHdd18": -4.7,
+      "predNormal": 7766.346969,
+      "normal": {
+        "first": "2015-04",
+        "last": "2024-04",
+        "deltaCdd": -6.75,
+        "deltaHdd": 27.27,
+        "factor": 0.994089354
+      },
+      "trendMonths": [
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-03"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234248
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0014141
+        },
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 1.0000300999999998
+        },
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9993989999999999
+        },
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000381999999999
+        }
+      ]
+    },
+    {
+      "ym": "2025-05",
+      "actual": 8096,
+      "base": 7751,
+      "predTrend": 8103.446224,
+      "predWeatherCal": 8178.397363,
+      "apePct": 1.017754,
+      "dCny": 0.0,
+      "dCdd24": 9.8,
+      "dHdd18": -0.3,
+      "predNormal": 8152.391825,
+      "normal": {
+        "first": "2015-05",
+        "last": "2024-05",
+        "deltaCdd": 6.38,
+        "deltaHdd": 0.9,
+        "factor": 1.006040097
+      },
+      "trendMonths": [
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-03",
+        "2025-04"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234248
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0014141
+        },
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 1.0000300999999998
+        },
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9993989999999999
+        },
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000381999999999
+        },
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9974657
+        }
+      ]
+    },
+    {
+      "ym": "2025-06",
+      "actual": 8670,
+      "base": 8205,
+      "predTrend": 8522.54265,
+      "predWeatherCal": 8567.883728,
+      "apePct": 1.177812,
+      "dCny": 0.0,
+      "dCdd24": 5.7,
+      "dHdd18": 0.2,
+      "predNormal": 8477.168437,
+      "normal": {
+        "first": "2015-06",
+        "last": "2024-06",
+        "deltaCdd": -5.71,
+        "deltaHdd": 0.12,
+        "factor": 0.994675977
+      },
+      "trendMonths": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-03",
+        "2025-04",
+        "2025-05"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.001402
+        },
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 1.0000224
+        },
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9994001
+        },
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000393
+        },
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9974943
+        },
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0091382999999998
+        }
+      ]
+    },
+    {
+      "ym": "2025-07",
+      "actual": 10226,
+      "base": 9396,
+      "predTrend": 9781.706166,
+      "predWeatherCal": 9874.638451,
+      "apePct": 3.435963,
+      "dCny": 0.0,
+      "dCdd24": 10.1,
+      "dHdd18": 0.0,
+      "predNormal": 9602.024704,
+      "normal": {
+        "first": "2015-07",
+        "last": "2024-07",
+        "deltaCdd": -19.53,
+        "deltaHdd": 0.11,
+        "factor": 0.981630867
+      },
+      "trendMonths": [
+        "2024-11",
+        "2024-12",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-11",
+          "actual": 7849,
+          "base": 7630,
+          "adjustment": 1.000028
+        },
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9993993
+        },
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000385
+        },
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9974735
+        },
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0092166999999999
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0053671
+        }
+      ]
+    },
+    {
+      "ym": "2025-08",
+      "actual": 10154,
+      "base": 9649,
+      "predTrend": 10150.554507,
+      "predWeatherCal": 10118.688874,
+      "apePct": 0.347756,
+      "dCny": 0.0,
+      "dCdd24": -3.2,
+      "dHdd18": 0.2,
+      "predNormal": 9810.03084,
+      "normal": {
+        "first": "2015-08",
+        "last": "2024-08",
+        "deltaCdd": -34.16,
+        "deltaHdd": 0.06,
+        "factor": 0.966452703
+      },
+      "trendMonths": [
+        "2024-12",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07"
+      ],
+      "refMonths": [
+        {
+          "ym": "2024-12",
+          "actual": 8835,
+          "base": 8563,
+          "adjustment": 0.9993951999999999
+        },
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000343999999999
+        },
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9973669
+        },
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0096185
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0056008
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0099182
+        }
+      ]
+    },
+    {
+      "ym": "2025-09",
+      "actual": 8886,
+      "base": 8475,
+      "predTrend": 8945.244266,
+      "predWeatherCal": 8977.782967,
+      "apePct": 1.032894,
+      "dCny": 0.0,
+      "dCdd24": 3.7,
+      "dHdd18": 0.5,
+      "predNormal": 8717.481109,
+      "normal": {
+        "first": "2015-09",
+        "last": "2024-09",
+        "deltaCdd": -25.97,
+        "deltaHdd": 0.59,
+        "factor": 0.974538073
+      },
+      "trendMonths": [
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-03",
+          "actual": 8282,
+          "base": 7942,
+          "adjustment": 1.0000345
+        },
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9973695
+        },
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0096086999999998
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0055951
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0099081
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9968642
+        }
+      ]
+    },
+    {
+      "ym": "2025-10",
+      "actual": 8572,
+      "base": 7742,
+      "predTrend": 8177.875452,
+      "predWeatherCal": 8390.88684,
+      "apePct": 2.112846,
+      "dCny": 0.0,
+      "dCdd24": 26.5,
+      "dHdd18": 10.0,
+      "predNormal": 8183.080662,
+      "normal": {
+        "first": "2015-10",
+        "last": "2024-10",
+        "deltaCdd": 0.57,
+        "deltaHdd": 4.7,
+        "factor": 1.000636499
+      },
+      "trendMonths": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-04",
+          "actual": 7721,
+          "base": 7412,
+          "adjustment": 0.9973799
+        },
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0095695
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0055723
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0098677
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.996877
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0036234000000002
+        }
+      ]
+    },
+    {
+      "ym": "2025-11",
+      "actual": 8356,
+      "base": 7849,
+      "predTrend": 8367.894022,
+      "predWeatherCal": 8355.860855,
+      "apePct": 0.001665,
+      "dCny": 0.0,
+      "dCdd24": -1.7,
+      "dHdd18": 19.3,
+      "predNormal": 8359.589849,
+      "normal": {
+        "first": "2015-11",
+        "last": "2024-11",
+        "deltaCdd": -1.39,
+        "deltaHdd": 26.57,
+        "factor": 0.999007615
+      },
+      "trendMonths": [
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0101771
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0059257
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0104939
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9966786
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0038528
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0277035
+        }
+      ]
+    },
+    {
+      "ym": "2025-12",
+      "actual": 9080,
+      "base": 8835,
+      "predTrend": 9445.853925,
+      "predWeatherCal": 9438.720084,
+      "apePct": 3.950662,
+      "dCny": 0.0,
+      "dCdd24": 0.0,
+      "dHdd18": -49.9,
+      "predNormal": 9447.885312,
+      "normal": {
+        "first": "2015-12",
+        "last": "2024-12",
+        "deltaCdd": 0.03,
+        "deltaHdd": 12.15,
+        "factor": 1.000215056
+      },
+      "trendMonths": [
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0059253
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0104939
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9966782
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0038517999999998
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0276835000000002
+        },
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 0.9985232
+        }
+      ]
+    },
+    {
+      "ym": "2026-03",
+      "actual": 8595,
+      "base": 8282,
+      "predTrend": 8812.599007,
+      "predWeatherCal": 8802.982137,
+      "apePct": 2.419804,
+      "dCny": 0.1,
+      "dCdd24": 0.4,
+      "dHdd18": -6.6,
+      "predNormal": 8794.353587,
+      "normal": {
+        "first": "2016-03",
+        "last": "2025-03",
+        "deltaCdd": -0.56,
+        "deltaHdd": -6.43,
+        "factor": 0.997929621
+      },
+      "trendMonths": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0104939
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9966965999999999
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0038977999999998
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0286035
+        },
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 1.0002988
+        },
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9946607
+        }
+      ]
+    },
+    {
+      "ym": "2026-04",
+      "actual": 8205,
+      "base": 7721,
+      "predTrend": 8147.969842,
+      "predWeatherCal": 8172.722614,
+      "apePct": 0.393387,
+      "dCny": 0.0,
+      "dCdd24": 1.8,
+      "dHdd18": 10.2,
+      "predNormal": 8140.346797,
+      "normal": {
+        "first": "2016-04",
+        "last": "2025-04",
+        "deltaCdd": -3.85,
+        "deltaHdd": 26.76,
+        "factor": 0.999064424
+      },
+      "trendMonths": [
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-03"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9966982
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0039018
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0286835
+        },
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 1.0004532
+        },
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9942615
+        },
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988566
+        }
+      ]
+    },
+    {
+      "ym": "2026-05",
+      "actual": 8671,
+      "base": 8096,
+      "predTrend": 8557.881237,
+      "predWeatherCal": 8630.881976,
+      "apePct": 0.462669,
+      "dCny": 0.0,
+      "dCdd24": 8.2,
+      "dHdd18": 0.1,
+      "predNormal": 8533.490736,
+      "normal": {
+        "first": "2016-05",
+        "last": "2025-05",
+        "deltaCdd": -2.89,
+        "deltaHdd": 1.33,
+        "factor": 0.997149937
+      },
+      "trendMonths": [
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-03",
+        "2026-04"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0039018
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0286835
+        },
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 1.0004532
+        },
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9942615
+        },
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988566
+        },
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0030432
+        }
+      ]
+    },
+    {
+      "ym": "2026-06",
+      "actual": 8981,
+      "base": 8670,
+      "predTrend": 9197.793509,
+      "predWeatherCal": 9077.244118,
+      "apePct": 1.071641,
+      "dCny": 0.0,
+      "dCdd24": -12.6,
+      "dHdd18": 0.3,
+      "predNormal": 9106.718677,
+      "normal": {
+        "first": "2016-06",
+        "last": "2025-06",
+        "deltaCdd": -9.49,
+        "deltaHdd": -0.04,
+        "factor": 0.990098187
+      },
+      "trendMonths": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-03",
+        "2026-04",
+        "2026-05"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0287895
+        },
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 1.0004464
+        },
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9942615
+        },
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988582
+        },
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0030504
+        },
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0085641
+        }
+      ]
+    },
+    {
+      "ym": "2026-07",
+      "actual": 10400,
+      "base": 10226,
+      "predTrend": 10729.51465,
+      "predWeatherCal": 10526.614801,
+      "apePct": 1.21745,
+      "dCny": 0.0,
+      "dCdd24": -17.9,
+      "dHdd18": 0.0,
+      "predNormal": 10461.762466,
+      "normal": {
+        "first": "2016-07",
+        "last": "2025-07",
+        "deltaCdd": -23.63,
+        "deltaHdd": 0.08,
+        "factor": 0.975045266
+      },
+      "trendMonths": [
+        "2025-11",
+        "2025-12",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-11",
+          "actual": 8356,
+          "base": 7849,
+          "adjustment": 1.0004243
+        },
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9942615
+        },
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988634
+        },
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0030738000000001
+        },
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0086707000000001
+        },
+        {
+          "ym": "2026-06",
+          "actual": 8981,
+          "base": 8670,
+          "adjustment": 0.9867289
+        }
+      ]
+    },
+    {
+      "ym": "2026-08",
+      "actual": 10332,
+      "base": 10154,
+      "predTrend": 10565.802199,
+      "predWeatherCal": 10413.003931,
+      "apePct": 0.78401,
+      "dCny": 0.0,
+      "dCdd24": -13.4,
+      "dHdd18": -0.2,
+      "predNormal": 10279.646677,
+      "normal": {
+        "first": "2016-08",
+        "last": "2025-08",
+        "deltaCdd": -25.12,
+        "deltaHdd": -0.14,
+        "factor": 0.97291682
+      },
+      "trendMonths": [
+        "2025-12",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07"
+      ],
+      "refMonths": [
+        {
+          "ym": "2025-12",
+          "actual": 9080,
+          "base": 8835,
+          "adjustment": 0.9942615
+        },
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988722
+        },
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0031134000000002
+        },
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0088511
+        },
+        {
+          "ym": "2026-06",
+          "actual": 8981,
+          "base": 8670,
+          "adjustment": 0.9864517
+        },
+        {
+          "ym": "2026-07",
+          "actual": 10400,
+          "base": 10226,
+          "adjustment": 0.9807038
+        }
+      ]
+    },
+    {
+      "ym": "2026-09",
+      "actual": 8997,
+      "base": 8886,
+      "predTrend": 9226.232366,
+      "predWeatherCal": 9059.870143,
+      "apePct": 0.69879,
+      "dCny": 0.0,
+      "dCdd24": -16.4,
+      "dHdd18": -1.7,
+      "predNormal": 8971.830633,
+      "normal": {
+        "first": "2016-09",
+        "last": "2025-09",
+        "deltaCdd": -25.36,
+        "deltaHdd": 0.07,
+        "factor": 0.97242626
+      },
+      "trendMonths": [
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08"
+      ],
+      "refMonths": [
+        {
+          "ym": "2026-03",
+          "actual": 8595,
+          "base": 8282,
+          "adjustment": 0.9988762000000001
+        },
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0031314
+        },
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0089331000000001
+        },
+        {
+          "ym": "2026-06",
+          "actual": 8981,
+          "base": 8670,
+          "adjustment": 0.9863257000000001
+        },
+        {
+          "ym": "2026-07",
+          "actual": 10400,
+          "base": 10226,
+          "adjustment": 0.9805248
+        },
+        {
+          "ym": "2026-08",
+          "actual": 10332,
+          "base": 10154,
+          "adjustment": 0.9853978
+        }
+      ]
+    },
+    {
+      "ym": "2026-10",
+      "actual": 8709,
+      "base": 8572,
+      "predTrend": 8864.30882,
+      "predWeatherCal": 8734.710903,
+      "apePct": 0.295222,
+      "dCny": 0.0,
+      "dCdd24": -9.9,
+      "dHdd18": -32.7,
+      "predNormal": 8636.805031,
+      "normal": {
+        "first": "2016-10",
+        "last": "2025-10",
+        "deltaCdd": -22.99,
+        "deltaHdd": -3.57,
+        "factor": 0.974334853
+      },
+      "trendMonths": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ],
+      "refMonths": [
+        {
+          "ym": "2026-04",
+          "actual": 8205,
+          "base": 7721,
+          "adjustment": 1.0031512
+        },
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0090233
+        },
+        {
+          "ym": "2026-06",
+          "actual": 8981,
+          "base": 8670,
+          "adjustment": 0.9861871000000001
+        },
+        {
+          "ym": "2026-07",
+          "actual": 10400,
+          "base": 10226,
+          "adjustment": 0.9803279
+        },
+        {
+          "ym": "2026-08",
+          "actual": 10332,
+          "base": 10154,
+          "adjustment": 0.9852504
+        },
+        {
+          "ym": "2026-09",
+          "actual": 8997,
+          "base": 8886,
+          "adjustment": 0.9817809
+        }
+      ]
+    }
+  ],
+  "vintages": [
+    {
+      "cutoff": "2023-10",
+      "params": {
+        "fitSampleMonths": 45,
+        "betaCdd24PctPerDegDay": 0.1205,
+        "betaHdd18PctPerDegDay": 0.0,
+        "betaCnyPctPerWeight": -0.8,
+        "equivSummerPctPer1C": 3.68,
+        "equivWinterPctPer1C": 0.0
+      },
+      "weather": {
+        "2023-11": {
+          "first": "2013-11",
+          "last": "2022-11",
+          "deltaCdd": -0.44,
+          "deltaHdd": 40.94,
+          "factor": 0.9994698
+        },
+        "2023-12": {
+          "first": "2013-12",
+          "last": "2022-12",
+          "deltaCdd": 0.02,
+          "deltaHdd": -45.66,
+          "factor": 1.0000241
+        },
+        "2024-03": {
+          "first": "2014-03",
+          "last": "2023-03",
+          "deltaCdd": -0.14,
+          "deltaHdd": 27.22,
+          "factor": 0.9998313
+        },
+        "2024-04": {
+          "first": "2014-04",
+          "last": "2023-04",
+          "deltaCdd": 0.77,
+          "deltaHdd": 6.37,
+          "factor": 1.00092785
+        },
+        "2024-05": {
+          "first": "2014-05",
+          "last": "2023-05",
+          "deltaCdd": -0.51,
+          "deltaHdd": 0.41,
+          "factor": 0.99938545
+        },
+        "2024-06": {
+          "first": "2014-06",
+          "last": "2023-06",
+          "deltaCdd": -9.13,
+          "deltaHdd": 0.21,
+          "factor": 0.98899835
+        },
+        "2024-07": {
+          "first": "2014-07",
+          "last": "2023-07",
+          "deltaCdd": -17.37,
+          "deltaHdd": 0.11,
+          "factor": 0.97906915
+        },
+        "2024-08": {
+          "first": "2014-08",
+          "last": "2023-08",
+          "deltaCdd": 3.21,
+          "deltaHdd": 0.07,
+          "factor": 1.00386805
+        },
+        "2024-09": {
+          "first": "2014-09",
+          "last": "2023-09",
+          "deltaCdd": -4.43,
+          "deltaHdd": 1.51,
+          "factor": 0.99466185
+        },
+        "2024-10": {
+          "first": "2014-10",
+          "last": "2023-10",
+          "deltaCdd": 1.61,
+          "deltaHdd": 25.39,
+          "factor": 1.00194005
+        }
+      },
+      "refMonths": [
+        {
+          "ym": "2023-05",
+          "actual": 7222,
+          "base": 6716,
+          "adjustment": 1.017834
+        },
+        {
+          "ym": "2023-06",
+          "actual": 7751,
+          "base": 7451,
+          "adjustment": 0.9969875
+        },
+        {
+          "ym": "2023-07",
+          "actual": 8888,
+          "base": 8324,
+          "adjustment": 0.9998795
+        },
+        {
+          "ym": "2023-08",
+          "actual": 8861,
+          "base": 8520,
+          "adjustment": 0.950354
+        },
+        {
+          "ym": "2023-09",
+          "actual": 7811,
+          "base": 7092,
+          "adjustment": 1.0071095
+        },
+        {
+          "ym": "2023-10",
+          "actual": 7419,
+          "base": 6834,
+          "adjustment": 0.992047
+        }
+      ]
+    },
+    {
+      "cutoff": "2024-10",
+      "params": {
+        "fitSampleMonths": 55,
+        "betaCdd24PctPerDegDay": 0.0944,
+        "betaHdd18PctPerDegDay": 0.0,
+        "betaCnyPctPerWeight": -0.8,
+        "equivSummerPctPer1C": 2.88,
+        "equivWinterPctPer1C": 0.0
+      },
+      "weather": {
+        "2024-11": {
+          "first": "2014-11",
+          "last": "2023-11",
+          "deltaCdd": -0.87,
+          "deltaHdd": -8.23,
+          "factor": 0.99917872
+        },
+        "2024-12": {
+          "first": "2014-12",
+          "last": "2023-12",
+          "deltaCdd": -0.07,
+          "deltaHdd": -12.19,
+          "factor": 0.99993392
+        },
+        "2025-03": {
+          "first": "2015-03",
+          "last": "2024-03",
+          "deltaCdd": -0.68,
+          "deltaHdd": 2.31,
+          "factor": 0.99935808
+        },
+        "2025-04": {
+          "first": "2015-04",
+          "last": "2024-04",
+          "deltaCdd": -6.75,
+          "deltaHdd": 27.27,
+          "factor": 0.993628
+        },
+        "2025-05": {
+          "first": "2015-05",
+          "last": "2024-05",
+          "deltaCdd": 6.38,
+          "deltaHdd": 0.9,
+          "factor": 1.00602272
+        },
+        "2025-06": {
+          "first": "2015-06",
+          "last": "2024-06",
+          "deltaCdd": -5.71,
+          "deltaHdd": 0.12,
+          "factor": 0.99460976
+        },
+        "2025-07": {
+          "first": "2015-07",
+          "last": "2024-07",
+          "deltaCdd": -19.53,
+          "deltaHdd": 0.11,
+          "factor": 0.98156368
+        },
+        "2025-08": {
+          "first": "2015-08",
+          "last": "2024-08",
+          "deltaCdd": -34.16,
+          "deltaHdd": 0.06,
+          "factor": 0.96775296
+        },
+        "2025-09": {
+          "first": "2015-09",
+          "last": "2024-09",
+          "deltaCdd": -25.97,
+          "deltaHdd": 0.59,
+          "factor": 0.97548432
+        },
+        "2025-10": {
+          "first": "2015-10",
+          "last": "2024-10",
+          "deltaCdd": 0.57,
+          "deltaHdd": 4.7,
+          "factor": 1.00053808
+        }
+      },
+      "refMonths": [
+        {
+          "ym": "2024-05",
+          "actual": 7751,
+          "base": 7222,
+          "adjustment": 0.9921648
+        },
+        {
+          "ym": "2024-06",
+          "actual": 8205,
+          "base": 7751,
+          "adjustment": 0.9987728
+        },
+        {
+          "ym": "2024-07",
+          "actual": 9396,
+          "base": 8888,
+          "adjustment": 1.0052864
+        },
+        {
+          "ym": "2024-08",
+          "actual": 9649,
+          "base": 8861,
+          "adjustment": 1.0419136
+        },
+        {
+          "ym": "2024-09",
+          "actual": 8475,
+          "base": 7811,
+          "adjustment": 1.0234112
+        },
+        {
+          "ym": "2024-10",
+          "actual": 7742,
+          "base": 7419,
+          "adjustment": 1.0010384
+        }
+      ]
+    },
+    {
+      "cutoff": "2025-10",
+      "params": {
+        "fitSampleMonths": 65,
+        "betaCdd24PctPerDegDay": 0.1039,
+        "betaHdd18PctPerDegDay": 0.0017,
+        "betaCnyPctPerWeight": -0.8,
+        "equivSummerPctPer1C": 3.17,
+        "equivWinterPctPer1C": 0.05
+      },
+      "weather": {
+        "2025-11": {
+          "first": "2015-11",
+          "last": "2024-11",
+          "deltaCdd": -1.39,
+          "deltaHdd": 26.57,
+          "factor": 0.99900748
+        },
+        "2025-12": {
+          "first": "2015-12",
+          "last": "2024-12",
+          "deltaCdd": 0.03,
+          "deltaHdd": 12.15,
+          "factor": 1.00023772
+        },
+        "2026-03": {
+          "first": "2016-03",
+          "last": "2025-03",
+          "deltaCdd": -0.56,
+          "deltaHdd": -6.43,
+          "factor": 0.99850885
+        },
+        "2026-04": {
+          "first": "2016-04",
+          "last": "2025-04",
+          "deltaCdd": -3.85,
+          "deltaHdd": 26.76,
+          "factor": 0.99645477
+        },
+        "2026-05": {
+          "first": "2016-05",
+          "last": "2025-05",
+          "deltaCdd": -2.89,
+          "deltaHdd": 1.33,
+          "factor": 0.9970199
+        },
+        "2026-06": {
+          "first": "2016-06",
+          "last": "2025-06",
+          "deltaCdd": -9.49,
+          "deltaHdd": -0.04,
+          "factor": 0.99013921
+        },
+        "2026-07": {
+          "first": "2016-07",
+          "last": "2025-07",
+          "deltaCdd": -23.63,
+          "deltaHdd": 0.08,
+          "factor": 0.97544979
+        },
+        "2026-08": {
+          "first": "2016-08",
+          "last": "2025-08",
+          "deltaCdd": -25.12,
+          "deltaHdd": -0.14,
+          "factor": 0.97389794
+        },
+        "2026-09": {
+          "first": "2016-09",
+          "last": "2025-09",
+          "deltaCdd": -25.36,
+          "deltaHdd": 0.07,
+          "factor": 0.97365215
+        },
+        "2026-10": {
+          "first": "2016-10",
+          "last": "2025-10",
+          "deltaCdd": -22.99,
+          "deltaHdd": -3.57,
+          "factor": 0.9760527
+        }
+      },
+      "refMonths": [
+        {
+          "ym": "2025-05",
+          "actual": 8096,
+          "base": 7751,
+          "adjustment": 1.0101771
+        },
+        {
+          "ym": "2025-06",
+          "actual": 8670,
+          "base": 8205,
+          "adjustment": 1.0059257
+        },
+        {
+          "ym": "2025-07",
+          "actual": 10226,
+          "base": 9396,
+          "adjustment": 1.0104939
+        },
+        {
+          "ym": "2025-08",
+          "actual": 10154,
+          "base": 9649,
+          "adjustment": 0.9966786
+        },
+        {
+          "ym": "2025-09",
+          "actual": 8886,
+          "base": 8475,
+          "adjustment": 1.0038528
+        },
+        {
+          "ym": "2025-10",
+          "actual": 8572,
+          "base": 7742,
+          "adjustment": 1.0277035
+        }
+      ]
+    },
+    {
+      "cutoff": "2026-10",
+      "params": {
+        "fitSampleMonths": 75,
+        "betaCdd24PctPerDegDay": 0.1105,
+        "betaHdd18PctPerDegDay": 0.0115,
+        "betaCnyPctPerWeight": -0.8,
+        "equivSummerPctPer1C": 3.37,
+        "equivWinterPctPer1C": 0.34
+      },
+      "weather": {
+        "2026-11": {
+          "first": "2016-11",
+          "last": "2025-11",
+          "deltaCdd": 0.14,
+          "deltaHdd": 5.06,
+          "factor": 1.0007366
+        },
+        "2026-12": {
+          "first": "2016-12",
+          "last": "2025-12",
+          "deltaCdd": 0.02,
+          "deltaHdd": 56.46,
+          "factor": 1.006515
+        },
+        "2027-03": {
+          "first": "2017-03",
+          "last": "2026-03",
+          "deltaCdd": -0.77,
+          "deltaHdd": -1.77,
+          "factor": 0.9997456
+        },
+        "2027-04": {
+          "first": "2017-04",
+          "last": "2026-04",
+          "deltaCdd": -5.23,
+          "deltaHdd": 16.4,
+          "factor": 0.99610685
+        },
+        "2027-05": {
+          "first": "2017-05",
+          "last": "2026-05",
+          "deltaCdd": -9.5,
+          "deltaHdd": 1.03,
+          "factor": 0.98962095
+        },
+        "2027-06": {
+          "first": "2017-06",
+          "last": "2026-06",
+          "deltaCdd": 3.68,
+          "deltaHdd": -0.29,
+          "factor": 1.00403305
+        },
+        "2027-07": {
+          "first": "2017-07",
+          "last": "2026-07",
+          "deltaCdd": -5.04,
+          "deltaHdd": 0.08,
+          "factor": 0.99444
+        },
+        "2027-08": {
+          "first": "2017-08",
+          "last": "2026-08",
+          "deltaCdd": -10.16,
+          "deltaHdd": 0.06,
+          "factor": 0.9887801
+        },
+        "2027-09": {
+          "first": "2017-09",
+          "last": "2026-09",
+          "deltaCdd": -7.21,
+          "deltaHdd": 1.6,
+          "factor": 0.99221695
+        },
+        "2027-10": {
+          "first": "2017-10",
+          "last": "2026-10",
+          "deltaCdd": -12.02,
+          "deltaHdd": 27.51,
+          "factor": 0.98988155
+        }
+      },
+      "refMonths": [
+        {
+          "ym": "2026-05",
+          "actual": 8671,
+          "base": 8096,
+          "adjustment": 1.0090725
+        },
+        {
+          "ym": "2026-06",
+          "actual": 8981,
+          "base": 8670,
+          "adjustment": 0.9861115
+        },
+        {
+          "ym": "2026-07",
+          "actual": 10400,
+          "base": 10226,
+          "adjustment": 0.9802204999999999
+        },
+        {
+          "ym": "2026-08",
+          "actual": 10332,
+          "base": 10154,
+          "adjustment": 0.98517
+        },
+        {
+          "ym": "2026-09",
+          "actual": 8997,
+          "base": 8886,
+          "adjustment": 0.9816825
+        },
+        {
+          "ym": "2026-10",
+          "actual": 8709,
+          "base": 8572,
+          "adjustment": 0.9853000000000001
+        }
+      ]
+    }
+  ],
+  "splits": [
+    {
+      "year": 2016,
+      "jan": 4950.74,
+      "feb": 3811.54,
+      "days": 29,
+      "janPct": 57.36099439308674
+    },
+    {
+      "year": 2019,
+      "jan": 6175.0,
+      "feb": 4892.0,
+      "days": 28,
+      "janPct": 55.7965121532484
+    }
+  ],
+  "south": {
+    "2024-10": 14120.0,
+    "2025-10": 14926.712173,
+    "2026-10": 15956.154047
+  },
+  "stations": {
+    "广州": 19,
+    "南京": 17,
+    "济南": 16,
+    "杭州": 14,
+    "南宁": 6,
+    "昆明": 6,
+    "贵阳": 5,
+    "上海": 7,
+    "北京": 7,
+    "海口": 3
+  }
+}

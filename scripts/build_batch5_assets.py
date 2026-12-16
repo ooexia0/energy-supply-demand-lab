@@ -1,890 +1,656 @@
 #!/usr/bin/env python3
-"""Build Batch 5 Short-Term Power Supply-Demand & Peak-Season Reliability Reports (`#short-term`).
+"""Reproduce the fixed short-term issue with dated, unapproved corrections.
 
-Strictly adheres to `docs/writing-style.md` and `scripts/deepseek_engine.py` (`EXECUTIVE_BRIEFING_CHARTER`):
-- Authoritative, measured institutional register modeled on CEC (中电联), State Grid ERI (国网能源院),
-  EPPEI (电规总院), and CSG ERI (南网能源院) research monographs.
-- Every section opens with a high-level consensus judgment before citing exact statistical anchors,
-  sectoral/regional breakdowns, and enumerated ("一是……；二是……；三是……") operational/planning priorities.
-- Zero awkward AI coinages, zero empty PR clichés, zero naked English technical abbreviations in prose,
-  and zero double-negative or redundant sign phrasing ("同比增长 +", "同比下降 -", "pp").
+This is not a rolling forecast. Rebuild only this JSON; --output permits an
+isolated comparison before replacing the local copy. The historical catalogue
+and citations are independent of the generated JSON.
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-import zipfile
+from copy import deepcopy
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT_PATH = ROOT / "data" / "short-term" / "short-term-reports.json"
+if __package__:
+    from .short_term_evidence import CORRECTION_DATE, CUM, MONTH, ORIGINAL_DATE, ROOT, load_anchors, require
+else:
+    from short_term_evidence import CORRECTION_DATE, CUM, MONTH, ORIGINAL_DATE, ROOT, load_anchors, require
+
+OUT_PATH = ROOT / 'data/short-term/short-term-reports.json'
+KWH = '亿千瓦时'
+DEMAND = '全社会用电量'
+GEN = '规上工业发电量'
+
+# Original titles, dates, routes, graph IDs and citations. Do not infer a new sign-off from them.
+CATALOG = {
+    'ST-CN-01': {
+        'id': 'ST-CN-01',
+        'order': 1,
+        'track': 'domestic',
+        'groupTag': '全国与区域总览',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年迎峰度冬保供期',
+        'updatedDate': '2026-12-10',
+        'title': '全国总体短期电力供需形势与迎峰度冬保供跟踪专报',
+        'kgEntities': ['REG-CN-ALL', 'FUEL-COAL-THERMAL', 'FUEL-GAS-LNG', 'MECH-SPOT-INTERPROV'],
+        'linkedRoutes': [
+            {'label': '“电力看经济”月度监测底表', 'href': '#econ'},
+            {'label': '表1 各省降温采暖负荷占比与弹性', 'href': '#knowledge/tables'},
+            {'label': '短期12个月滚动预测与极值校核', 'href': '#tools/forecast'},
+        ],
+        'sources': [
+            {'title': '国家能源局《2026年1-10月份全社会用电量同比增长3.7%》', 'url': 'https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html'},
+            {'title': '国家统计局《2026年10月份规模以上工业生产主要数据》', 'url': 'https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965842.html'},
+            {'title': '国家发改委、国家能源局《虚拟电厂参与电力市场交易工作指引》', 'url': 'https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html'},
+        ],
+    },
+    'ST-CSG-02': {
+        'id': 'ST-CSG-02',
+        'order': 2,
+        'track': 'domestic',
+        'groupTag': '全国与区域总览',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年枯水期迎峰度冬',
+        'updatedDate': '2026-12-10',
+        'title': '南方区域（五省区）总体短期电力供需与西电东送迎峰保供专报',
+        'kgEntities': ['REG-CSG', 'MECH-SPOT-CSG', 'BASIN-LANCANG', 'BASIN-HONGSHUI'],
+        'linkedRoutes': [
+            {'label': '南方区域电力市场机制详解卡', 'href': '#knowledge/mechanisms'},
+            {'label': '表8 春节各省负荷回落与复工规律', 'href': '#knowledge/tables-TABLE-08'},
+            {'label': '四大水电流域降水与煤气监测', 'href': '#supply/coal-lng'},
+        ],
+        'sources': [
+            {'title': '国家能源局《2026年1-10月份全社会用电量同比增长3.7%》', 'url': 'https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html'},
+            {'title': '国家能源局《关于加快推动流域水风光一体化发展的指导意见》', 'url': 'https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html'},
+        ],
+    },
+    'ST-GD-03': {
+        'id': 'ST-GD-03',
+        'order': 3,
+        'track': 'domestic',
+        'groupTag': '南方五省区分省专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年迎峰度冬及年度交易衔接期',
+        'updatedDate': '2026-12-10',
+        'title': '广东短期电力供需形势与气煤成本传导保供跟踪专报',
+        'kgEntities': ['REG-CN-GD', 'FUEL-GAS-LNG', 'FUEL-COAL-THERMAL', 'MECH-SPOT-CSG'],
+        'linkedRoutes': [
+            {'label': '广东月度火电与迎峰容量校核器', 'href': '#tools/security'},
+            {'label': '气煤燃料成本价差实时测算', 'href': '#tools/fuel'},
+            {'label': '表2 煤气价格向发电成本与现货传导', 'href': '#knowledge/tables-TABLE-02'},
+        ],
+        'sources': [
+            {'title': '国家统计局《分省月度发电量与工业运行统计》', 'url': 'https://data.stats.gov.cn/'},
+            {'title': '中国电力报《售电公司管理办法解读：从准入规范到履约可靠》', 'url': 'https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html'},
+        ],
+    },
+    'ST-GX-04': {
+        'id': 'ST-GX-04',
+        'order': 4,
+        'track': 'domestic',
+        'groupTag': '南方五省区分省专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年红水河枯水迎峰度冬期',
+        'updatedDate': '2026-12-10',
+        'title': '广西短期电力供需形势与红水河枯水期多能保供跟踪专报',
+        'kgEntities': ['REG-CN-GX', 'BASIN-HONGSHUI', 'IND-NONFERROUS'],
+        'linkedRoutes': [
+            {'label': '“电力看经济”自备电厂大省口径提示', 'href': '#econ'},
+            {'label': '广西有色冶炼用电 Wind 历史序列', 'href': '#series'},
+        ],
+        'sources': [
+            {'title': '国家能源局上半年分省用电形势通报（广西增长10.9%）', 'url': 'https://www.nea.gov.cn/20260730/dfc95991857e48379d1c2493dedf5b0a/c.html'},
+            {'title': '国家统计局分省发电与工业统计数据库', 'url': 'https://data.stats.gov.cn/'},
+        ],
+    },
+    'ST-YN-05': {
+        'id': 'ST-YN-05',
+        'order': 5,
+        'track': 'domestic',
+        'groupTag': '南方五省区分省专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年平枯转换与梯级蓄能控泄期',
+        'updatedDate': '2026-12-10',
+        'title': '云南短期电力供需形势与澜沧江金沙江枯水蓄能保供专报',
+        'kgEntities': ['REG-CN-YN', 'BASIN-LANCANG', 'BASIN-JINSHA', 'IND-NONFERROUS'],
+        'linkedRoutes': [
+            {'label': '云南“十四五/十五五”规划台账核查', 'href': '#policy/cn-plans'},
+            {'label': '澜沧江·金沙江流域36年极值与降水监测', 'href': '#tools/forecast'},
+        ],
+        'sources': [
+            {'title': '《云南省2025年国民经济和社会发展统计公报》', 'url': 'https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html?show=2025new'},
+            {'title': '国家能源局《关于加快推动流域水风光一体化发展的指导意见》', 'url': 'https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html'},
+        ],
+    },
+    'ST-GZ-06': {
+        'id': 'ST-GZ-06',
+        'order': 6,
+        'track': 'domestic',
+        'groupTag': '南方五省区分省专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年迎峰度冬防冰保供期',
+        'updatedDate': '2026-12-10',
+        'title': '贵州短期电力供需形势与高寒防冰及煤电兜底保供专报',
+        'kgEntities': ['REG-CN-GZ', 'BASIN-WUJIANG', 'TECH-AIDC'],
+        'linkedRoutes': [
+            {'label': '表1 贵州冬季采暖负荷占比与弹性', 'href': '#knowledge/tables'},
+            {'label': '粤琼黔分行业月度用电拉动工具', 'href': '#tools/econ'},
+        ],
+        'sources': [
+            {'title': '国家统计局分省工业与能源生产月报', 'url': 'https://data.stats.gov.cn/'},
+            {'title': '国家能源局全国能源电力保供与市场建设动态', 'url': 'https://www.nea.gov.cn/'},
+        ],
+    },
+    'ST-HN-07': {
+        'id': 'ST-HN-07',
+        'order': 7,
+        'track': 'domestic',
+        'groupTag': '南方五省区分省专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年冬春避寒旅游旺季与早夏衔接',
+        'updatedDate': '2026-12-10',
+        'title': '海南短期电力供需形势与自贸港封关冬春旺季保供专报',
+        'kgEntities': ['REG-CN-HN', 'TECH-EV-CHARGING', 'TECH-NUCLEAR'],
+        'linkedRoutes': [
+            {'label': '短期12个月用电预测与海口气温补齐核查', 'href': '#tools/forecast'},
+            {'label': '海南“十四五/十五五”规划对标台账', 'href': '#policy/cn-plans'},
+        ],
+        'sources': [
+            {'title': '国家能源局上半年分省用电增速通报（海南增长12.5%）', 'url': 'https://www.nea.gov.cn/20260730/dfc95991857e48379d1c2493dedf5b0a/c.html'},
+            {'title': '中华人民共和国2025年国民经济和社会发展统计公报（海南封关运作）', 'url': 'https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html'},
+        ],
+    },
+    'ST-EC-08': {
+        'id': 'ST-EC-08',
+        'order': 8,
+        'track': 'domestic',
+        'groupTag': '受端 vs 送端独立对比专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年迎峰度冬晚峰顶峰保供期',
+        'updatedDate': '2026-12-10',
+        'title': '华东受端代表（沪苏浙皖闽）外来电落地与晚峰顶峰保供独立专报',
+        'kgEntities': ['REG-CN-JS', 'REG-CN-ZJ', 'REG-CN-SH', 'REG-CN-AH', 'MECH-SPOT-INTERPROV'],
+        'linkedRoutes': [
+            {'label': '实测8760h晚峰3小时爬坡与尖峰特征', 'href': '#tools/load-balance'},
+            {'label': '对比：华北/西北送端独立保供专报', 'href': '#short-term/ST-NW-09'},
+            {'label': '分布式光伏大省表后电量口径提示', 'href': '#econ'},
+        ],
+        'sources': [
+            {'title': '国家能源局《2026年1-10月份全社会用电量同比增长3.7%》', 'url': 'https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html'},
+            {'title': '国家发改委《电网公平开放监管办法》', 'url': 'https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html'},
+        ],
+    },
+    'ST-NW-09': {
+        'id': 'ST-NW-09',
+        'order': 9,
+        'track': 'domestic',
+        'groupTag': '受端 vs 送端独立对比专报',
+        'updateCadence': '月度及迎峰关键期周度刷新',
+        'seasonPhase': '2026—2027年供暖季外送与新能源消纳协同',
+        'updatedDate': '2026-12-10',
+        'title': '华北/西北送端代表（蒙晋陕甘青宁新）跨区外送、供热调峰与新能源消纳独立专报',
+        'kgEntities': ['REG-CN-NM', 'REG-CN-SX', 'REG-CN-XJ', 'REG-CN-GS', 'REG-CN-NX'],
+        'linkedRoutes': [
+            {'label': '对比：华东受端外来电与晚峰独立专报', 'href': '#short-term/ST-EC-08'},
+            {'label': '北方热电联产“以热定电”与解耦机制卡', 'href': '#knowledge/mechanisms'},
+            {'label': '国内19套五年规划送受端目标对标', 'href': '#policy/cn-plans'},
+        ],
+        'sources': [
+            {'title': '国家能源局西北监管局《西北电网发受电与跨区外送运行通报》', 'url': 'https://xbj.nea.gov.cn/dtyw/hyxx/202601/t20260130_295189.html'},
+            {'title': '国家发改委、国家能源局《“十五五”新型储能实施方案》', 'url': 'https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html'},
+        ],
+    },
+    'ST-INTL-10': {
+        'id': 'ST-INTL-10',
+        'order': 10,
+        'track': 'international_quarterly',
+        'groupTag': '国际重点电网季度跟踪',
+        'updateCadence': '季度定期更新（贴合欧美官方统计 1—2 个月发布滞后）',
+        'seasonPhase': '2026年第四季度（北半球 2026/2027 冬季充裕度评估期）',
+        'updatedDate': '2026-12-10',
+        'title': '欧美重点电网季度供需与冬季充裕度跟踪专报（2026年四季度）',
+        'kgEntities': ['REG-USA', 'REG-EU', 'FUEL-GAS-TTF', 'TECH-AIDC'],
+        'linkedRoutes': [
+            {'label': '中美日欧算力用电预测与机构对标工作台', 'href': '#tools/aidc-forecast'},
+            {'label': '18个国际电网2025—2026逐时负荷曲线', 'href': '#load'},
+            {'label': '国外42份能源电力战略规划库', 'href': '#policy/intl-plans'},
+        ],
+        'sources': [
+            {'title': 'U.S. EIA Short-Term Energy Outlook (STEO, Dec 2026)', 'url': 'https://www.eia.gov/outlooks/steo/'},
+            {'title': 'ENTSO-E Winter Outlook & Transparency Platform', 'url': 'https://www.entsoe.eu/outlooks/seasonal/'},
+            {'title': 'Ember Global Electricity Monthly Data', 'url': 'https://ember-energy.org/data/electricity-data-explorer/'},
+        ],
+    },
+    'ST-INTL-11': {
+        'id': 'ST-INTL-11',
+        'order': 11,
+        'track': 'international_quarterly',
+        'groupTag': '国际重点电网季度跟踪',
+        'updateCadence': '季度定期更新（贴合亚太各国官方公报 1—2 个月滞后）',
+        'seasonPhase': '2026年第四季度（东亚迎峰度冬与南亚东南亚旱季衔接期）',
+        'updatedDate': '2026-12-10',
+        'title': '日印及东南亚重点电网季度供需跟踪专报（2026年四季度）',
+        'kgEntities': ['REG-JPN', 'REG-IND', 'REG-ASEAN', 'FUEL-GAS-LNG'],
+        'linkedRoutes': [
+            {'label': '中美日欧算力用电预测（含日本OCCTO对标）', 'href': '#tools/aidc-forecast'},
+            {'label': '新加坡·柔佛数据中心与曼谷空调实测曲线', 'href': '#load/hvac'},
+            {'label': '日韩印与东南亚能源电力战略规划库', 'href': '#policy/intl-plans'},
+        ],
+        'sources': [
+            {'title': '日本广域电力运营推进机关（OCCTO）电力需给检证报告', 'url': 'https://www.occto.or.jp/jukyu/'},
+            {'title': '印度中央电力局（CEA）Monthly Executive Summary', 'url': 'https://cea.nic.in/monthly-executive-summary/'},
+            {'title': 'Ember Global Electricity Monthly Data', 'url': 'https://ember-energy.org/data/electricity-data-explorer/'},
+        ],
+    },
+}
 
 
-def _load_live_anchors() -> dict:
-    import io
-    ed = json.loads((ROOT / "assets" / "public-data" / "electricity-demand.json").read_text(encoding="utf-8"))
-    gen = json.loads((ROOT / "assets" / "public-data" / "generation.json").read_text(encoding="utf-8"))
-    en = json.loads((ROOT / "data" / "energy.json").read_text(encoding="utf-8"))
-
-    with (ROOT / "data" / "weather" / "monthly-degree-days.csv").open(encoding="utf-8-sig") as f:
-        wrows = list(csv.DictReader(f))
-
-    hydro_oct = {
-        r["station_id"]: (float(r["precip_mm"]), float(r["precip_anom_pct"]))
-        for r in wrows
-        if r["group"] == "hydro_basin" and r["year_month"] == "2026-10"
-    }
-
-    gm = gen["frequencies"]["monthly"]
-    idx_2610 = gm["periods"].index("2026-10")
-    idx_2510 = gm["periods"].index("2025-10")
-
-    prov_by_name = {p["name"]: p for p in ed["china"]["provinces"]}
-    gen_oct = {}
-    for name, p in prov_by_name.items():
-        c = p["code"]
-        t26 = gm["metrics"]["total"].get(c, [None] * 999)[idx_2610]
-        t25 = gm["metrics"]["total"].get(c, [None] * 999)[idx_2510]
-        gen_oct[name] = {
-            "total": t26,
-            "yoyPct": round((t26 / t25 - 1.0) * 100.0, 1) if (t26 and t25) else 0.0,
-            "coal": gm["metrics"]["coalpower"].get(c, [0] * 999)[idx_2610] or 0.0,
-            "hydro": gm["metrics"]["hydro"].get(c, [0] * 999)[idx_2610] or 0.0,
-            "nuclear": gm["metrics"]["nuclear"].get(c, [0] * 999)[idx_2610] or 0.0,
-            "windSolar": round(
-                (gm["metrics"]["wind"].get(c, [0] * 999)[idx_2610] or 0.0)
-                + (gm["metrics"]["solar"].get(c, [0] * 999)[idx_2610] or 0.0),
-                1,
-            ),
-        }
-
-    en_latest = {
-        s["id"]: (s["points"][-1]["period"], s["points"][-1]["value"], s["unit"])
-        for s in en["series"]
-        if s.get("points")
-    }
-
-    lab_wanted = {"S5134468", "S5134474", "T5299188", "H6006939", "L9611498", "S5122457", "D3220808"}
-    lab_latest = {}
-    for zp in sorted((ROOT / "data" / "lab-series").glob("*.zip")):
-        with zipfile.ZipFile(zp) as zf:
-            for nm in zf.namelist():
-                for code in lab_wanted:
-                    if code in nm:
-                        rows = list(csv.reader(io.StringIO(zf.read(nm).decode("utf-8-sig"))))
-                        lab_latest[code] = (rows[-1][0], float(rows[-1][1]))
-
-    global_ec = {}
-    for ec in ed["global"]["economies"]:
-        code = ec.get("iso3") or ec.get("code") or ec.get("id")
-        m = ec.get("monthly") or {}
-        if m.get("periods"):
-            global_ec[code] = {
-                "period": m["periods"][-1],
-                "demandTWh": m["demand"][-1],
-                "yoyPct": m["yoyPct"][-1],
-            }
-    if "EU27" in global_ec and "EU" not in global_ec:
-        global_ec["EU"] = global_ec["EU27"]
-
-    return {
-        "prov": prov_by_name,
-        "genOct": gen_oct,
-        "hydroOct": hydro_oct,
-        "energy": en_latest,
-        "lab": lab_latest,
-        "global": global_ec,
-    }
+def pct(val):
+    return ('同比增长' if val > 0 else '同比下降') + f'{abs(val):g}%' if val else '同比持平'
 
 
-def _pct_phrase(val: float, prefix: str = "同比") -> str:
-    if val >= 0:
-        return f"{prefix}增长 {val:.1f}%"
-    return f"{prefix}下降 {abs(val):.1f}%"
-
-
-def build_reports(a: dict) -> list[dict]:
-    qhd_date, qhd_price = a["lab"]["S5134468"]
-    gz_coal_date, gz_coal_price = a["lab"]["S5134474"]
-    nat_inv_date, nat_inv_days = a["lab"]["T5299188"]
-    south_inv_date, south_inv_days = a["lab"]["H6006939"]
-    south_burn_date, south_burn = a["lab"]["L9611498"]
-    gz_lng_date, gz_lng_price = a["lab"]["S5122457"]
-    bh_lng_date, bh_lng_price = a["lab"]["D3220808"]
-
-    _, brent_val, _ = a["energy"]["intl-brent"]
-    _, ttf_val, _ = a["energy"]["intl-gas-eu"]
-    _, jkm_val, _ = a["energy"]["intl-lng-jp"]
-    _, hh_val, _ = a["energy"]["intl-henry"]
-    _, cn_lng_val, _ = a["energy"]["cn-price-lng"]
-
-    lancang_mm, lancang_anom = a["hydroOct"]["basin_lancang"]
-    jinsha_mm, jinsha_anom = a["hydroOct"]["basin_jinsha"]
-    hongshui_mm, hongshui_anom = a["hydroOct"]["basin_hongshui"]
-    wujiang_mm, wujiang_anom = a["hydroOct"]["basin_wujiang"]
-
-    south5_names = ["广东", "广西", "云南", "贵州", "海南"]
-    south5_dem25 = round(sum(a["prov"][n]["snapshot"]["demand2025"] for n in south5_names), 1)
-    south5_gen_oct = round(sum(a["genOct"][n]["total"] for n in south5_names), 1)
-
-    ec5_names = ["上海", "江苏", "浙江", "安徽", "福建"]
-    ec5_dem25 = round(sum(a["prov"][n]["snapshot"]["demand2025"] for n in ec5_names), 1)
-    ec5_net_imp25 = round(sum(max(0.0, a["prov"][n]["snapshot"]["netImport2025"]) for n in ["上海", "江苏", "浙江"]), 1)
-
-    nw7_names = ["内蒙古", "山西", "陕西", "甘肃", "青海", "宁夏", "新疆"]
-    nw7_net_exp25 = round(sum(abs(min(0.0, a["prov"][n]["snapshot"]["netImport2025"])) for n in nw7_names), 1)
-    nw7_ws_oct = round(sum(a["genOct"][n]["windSolar"] for n in nw7_names), 1)
-
-    return [
-        {
-            "id": "ST-CN-01",
-            "order": 1,
-            "track": "domestic",
-            "groupTag": "全国与区域总览",
-            "regionRole": "全国总体平衡",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年迎峰度冬保供期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·寒潮晚峰局部紧平衡",
-            "tightnessTone": "tight-watch",
-            "title": "全国总体短期电力供需形势与迎峰度冬保供跟踪专报",
-            "coreContradiction": "入冬采暖负荷快速爬坡、西南枯水期水电出力回落与风光高比例并网下无光晚峰可靠容量衔接",
-            "keyMetrics": [
-                {"label": "1—10月全社会用电", "value": "89,442 亿度", "sub": "同比增长 3.7%（10月 8,709亿，增长 1.6%）"},
-                {"label": "重点电厂存煤可用天数", "value": f"{nat_inv_days} 天", "sub": f"截至 {nat_inv_date} 处于安全高位"},
-                {"label": "秦皇岛 Q5500 现货煤价", "value": f"{qhd_price:.0f} 元/吨", "sub": f"截至 {qhd_date} · 长协稳价压舱"},
-                {"label": "全国虚拟电厂可调能力", "value": "2,042.8 万千瓦", "sub": "供暖季天然气资源超 2,000 亿方"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "我国电力消费延续平稳较快增长态势，剔除气象与上年高基数扰动后的内生增长韧性依然稳固。"
-                        "2026年1—10月，全国全社会用电量累计达 89,442 亿千瓦时，同比增长 3.7%；其中10月当月全社会用电量 8,709 亿千瓦时，同比增长 1.6%，增速较9月回升 0.4 个百分点。"
-                        "若剔除上年10月华东、华中晚秋持续高温带来的高基数效应（2025年10月全社会用电增长 10.4%、城乡居民用电增长 23.9%），以2024年同期为基准计算的两年复合增速达 6.1%，居民生活用电两年复合增速达 7.7%。"
-                        "分结构看，高技术及装备制造业（1—10月累计用电 10,729 亿千瓦时，同比增长 8.5%）、充换电服务业（1,500 亿千瓦时，增长 55.9%）和互联网数据服务（892 亿千瓦时，增长 40.8%）已成为拉动用电增长的核心力量；同期全社会用电增速高于规模以上工业发电增速 1.9 至 3.7 个百分点，反映出规模以下工商业与户用分布式光伏自发自用电量持续扩大。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与现货电价表现",
-                    "body": (
-                        "入秋以来主要流域来水转枯特征明显，风电、光伏与核电保持较快增发，电煤库存处于历史同期高位。"
-                        "受秋季西南主要水电流域降水偏少影响，10月全国规模以上水力发电量 1,096.2 亿千瓦时，同比下降 18.9%，水电减发缺额主要由规模以上风电（1,019.0 亿千瓦时，同比增长 33.7%）、规模以上太阳能发电（593.6 亿千瓦时，增长 31.0%）与核电（454.2 亿千瓦时，增长 17.5%）协同补位。"
-                        f"一次能源保供方面，截至 {nat_inv_date}，全国重点电厂电煤库存可用天数达 {nat_inv_days} 天，秦皇岛港 5500 大卡动力煤平仓价稳定在 {qhd_price:.0f} 元/吨左右，电煤中长期合同持续发挥保供稳价压舱石作用。"
-                        f"供暖季全国天然气资源保障总量超过 2,000 亿立方米，储气库实现应储尽储；但受国际航运局势推动进口现货成本上移影响，全国液化天然气流通价升至 {cn_lng_val} 元/吨，带动沿海电力现货市场呈现午间光伏大发期低价与傍晚晚峰顶峰高价并存的分时信号。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "迎峰度冬期间全国电力供需总体平衡，保供主要矛盾集中体现为强寒潮叠加静稳少风天气下的分时段、局部区域晚峰电力紧平衡。"
-                        "随着全国太阳能发电装机历史性超越煤电装机、风电与光伏合计装机接近总装机半数，年度与月度电量供应具备充分保障；但由于光伏在日落晚峰时段有效出力趋近于零，一旦强冷空气南下引发南北采暖负荷集中攀升，且伴随内陆静稳少风或高海拔风机覆冰受阻，华东、华中及西南部分高比例采暖省份在极端寒潮日晚峰仍面临一定顶峰保供压力。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "综合宏观经济稳中向好态势与冬季采暖需求预判，四季度全国用电增速较三季度温和回升，2026年全年全社会用电量预计达 10.8 万亿千瓦时左右，同比增长 4.0%—4.5%；2027年一季度将重点步入春节假期深谷调峰与节后复工负荷爬坡衔接阶段。"
-                        "下阶段保供研判需把握三项重点：一是密切跟踪12月下旬至1月中旬强寒潮过程采暖度日数变化及西南梯级水库蓄能消落节奏；二是抓好新出台《虚拟电厂参与电力市场交易工作指引》与《电网公平开放监管办法》落地衔接，统筹调用全国 2,042.8 万千瓦虚拟电厂与车网互动调节能力；三是充分发挥省间电力现货市场余缺互济功能，精准平抑局部寒潮晚峰缺口。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-ALL", "FUEL-COAL-THERMAL", "FUEL-GAS-LNG", "MECH-SPOT-INTERPROV"],
-            "linkedRoutes": [
-                {"label": "“电力看经济”月度监测底表", "href": "#econ"},
-                {"label": "表1 各省降温采暖负荷占比与弹性", "href": "#knowledge/tables"},
-                {"label": "短期12个月滚动预测与极值校核", "href": "#tools/forecast"},
-            ],
-            "sources": [
-                {"title": "国家能源局《2026年1-10月份全社会用电量同比增长3.7%》", "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"},
-                {"title": "国家统计局《2026年10月份规模以上工业生产主要数据》", "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965842.html"},
-                {"title": "国家发改委、国家能源局《虚拟电厂参与电力市场交易工作指引》", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261201_1409184.html"},
-            ],
-        },
-        {
-            "id": "ST-CSG-02",
-            "order": 2,
-            "track": "domestic",
-            "groupTag": "全国与区域总览",
-            "regionRole": "跨省西电东送与区域现货平台",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年枯水期迎峰度冬",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·枯水期送受端紧平衡协同",
-            "tightnessTone": "tight-watch",
-            "title": "南方区域（五省区）总体短期电力供需与西电东送迎峰保供专报",
-            "coreContradiction": "主力水电流域来水偏枯致西电季节性压减，与大湾区制造业稳增及云贵高寒防冰保供的跨省统筹",
-            "keyMetrics": [
-                {"label": "五省区年度用电总盘", "value": f"{south5_dem25:,.1f} 亿度", "sub": "2025实绩 · 占全国 17.22%"},
-                {"label": "五省区10月规上发电", "value": f"{south5_gen_oct:,.1f} 亿度", "sub": "粤琼火核风增发对冲西部水电转枯"},
-                {"label": "南方电厂存煤可用天数", "value": f"{south_inv_days} 天", "sub": f"日耗 {south_burn} 万吨（{south_inv_date}）"},
-                {"label": "乌江流域10月降水距平", "value": f"{wujiang_anom:+.1f}%", "sub": "水库蓄能回补优于澜沧江与红水河"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "南方五省区外向型制造业与新兴产业运行稳健，区域电力需求保持高于全国平均水平的内生增长态势。"
-                        f"在2025年五省区全社会用电量达 {south5_dem25:,.1f} 亿千瓦时的基数上，2026年四季度东西部用电延续较快扩张：10月广东全社会用电量 928.72 亿千瓦时（同比增长 6.81%，同期规模以上工业增加值增长 5.5%），海南全社会用电量 51.11 亿千瓦时（同比增长 11.11%），广西有色金属冶炼用电量 44.95 亿千瓦时（同比增长 0.9%），贵州规模以上工业增加值同比增长 9.5%。"
-                        f"剔除秋凉及台风降水带来的居民降温用电回落影响后，区域电子信息制造、新能源汽车、韶关与贵安算力枢纽以及绿色铝硅负荷均保持稳健支撑；10月五省区规模以上发电量合计 {south5_gen_oct:,.1f} 亿千瓦时。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与区域现货电价表现",
-                    "body": (
-                        "西电东送主要水电流域来水呈现“三枯一平”分化格局，电煤库存安全垫厚实，区域现货价格信号传导顺畅。"
-                        f"以1991—2020年标准30年常年值为基准，2026年10月澜沧江景洪控制区降水 {lancang_mm} 毫米（{_pct_phrase(lancang_anom, '较常年同期')}）、金沙江下游攀枝花控制区降水 {jinsha_mm} 毫米（{_pct_phrase(jinsha_anom, '较常年同期')}）、红水河百色控制区降水 {hongshui_mm} 毫米（{_pct_phrase(hongshui_anom, '较常年同期')}），仅乌江构皮滩控制区降水达 {wujiang_mm} 毫米（{_pct_phrase(wujiang_anom, '较常年同期')}）。"
-                        f"燃料保障方面，截至 {south_inv_date}，南方统调电厂日耗电煤 {south_burn} 万吨、存煤可用天数达 {south_inv_days} 天；广州港 5500 大卡动力煤库提价报 {gz_coal_price:.0f} 元/吨，广州液化天然气到货价升至 {gz_lng_price} 元/吨，北海接收站供粤挂牌价报 {bh_lng_price:.0f} 元/吨。依托南方区域电力市场连续结算运行，西部水电枯期机会成本与东部火电顶峰报价有效衔接，引导跨省余缺电力按分时供需信号高效调剂。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "迎峰度冬期间南方区域电力电量总体平衡有保障，但东西部保供重心随寒潮天气演进呈现明显差异。"
-                        "一是东部受端广东在西电枯水季节性减送条件下，主要依靠省内统调煤电稳发、沿海核电满发及冬季海上风电大风期出力保障平衡，进口现货气价高位对纯市场化燃气机组非尖峰时段开机形成一定成本约束；"
-                        "二是西部送端云南、贵州及桂北高寒山区需统筹兼顾梯级水库枯末水位控制、连续工业基荷供电与寒潮凝冻期防冰保供，在低温雨雪引发居民采暖负荷激增与高山新能源覆冰受阻时，需及时调用闽粤联网及区域现货紧急互济机制。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计今冬明春枯水期内，南方区域将持续坚持“煤电兜底保基荷、水电蓄能保顶峰、核电海风多发满发、跨省错峰余缺互济”的总体调度方针。"
-                        "后续需重点抓好两阶段衔接：一是2027年1—2月春节期间珠三角制造业集中放假将显著压低受端负荷，为西部梯级水库控制消落速率创造有利窗口；二是2027年4—5月华南提前入夏降温负荷启动与西部前汛期来水转折的“夏汛衔接期”历来是区域保供关键节点，需提前做好春旱偏枯与早热叠加情景的燃料与跨省支援预案。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CSG", "MECH-SPOT-CSG", "BASIN-LANCANG", "BASIN-HONGSHUI"],
-            "linkedRoutes": [
-                {"label": "南方区域电力市场机制详解卡", "href": "#knowledge/mechanisms"},
-                {"label": "表8 春节各省负荷回落与复工规律", "href": "#knowledge/tables-TABLE-08"},
-                {"label": "四大水电流域降水与煤气监测", "href": "#supply/coal-lng"},
-            ],
-            "sources": [
-                {"title": "国家能源局《2026年1-10月份全社会用电量同比增长3.7%》", "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"},
-                {"title": "国家能源局《关于加快推动流域水风光一体化发展的指导意见》", "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html"},
-            ],
-        },
-        {
-            "id": "ST-GD-03",
-            "order": 3,
-            "track": "domestic",
-            "groupTag": "南方五省区分省专报",
-            "regionRole": "全国最大省级受端负荷中心",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年迎峰度冬及年度交易衔接期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·气电成本高企靠煤核海风顶峰",
-            "tightnessTone": "balanced",
-            "title": "广东短期电力供需形势与气煤成本传导保供跟踪专报",
-            "coreContradiction": "进口现货气价高位与年度中长期交易均价上行背景下，枯水期西电减送后的省内煤核海风经济协同保供",
-            "keyMetrics": [
-                {"label": "10月广东全社会用电", "value": "928.72 亿度", "sub": "同比增长 6.81%（1—10月累计 8,688.7亿）"},
-                {"label": "10月广东规上发电量", "value": f"{a['genOct']['广东']['total']} 亿度", "sub": f"增长 {a['genOct']['广东']['yoyPct']}%（煤电 {a['genOct']['广东']['coal']}亿）"},
-                {"label": "广州 LNG / 进口煤价", "value": f"{gz_lng_price:.0f} / {gz_coal_price:.0f}", "sub": "元/吨 · 气煤发电比价走阔"},
-                {"label": "2027年度中长期交易均价", "value": "483.07 元/MWh", "sub": "同比上浮 29.8%（一次能源成本传导）"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "广东全社会用电量在逼近十万亿级全国大盘约十分之一的高基数上保持强劲韧性，先进制造业与数字经济服务业拉动作用突出。"
-                        "继2025年全社会用电量达 9,589.7 亿千瓦时并在2026年7月（1,008.0 亿千瓦时）、8月（1,056.1 亿千瓦时）连续两个月单月突破千亿千瓦时后，2026年1—10月全省用电累计达 8,688.7 亿千瓦时；其中10月当月用电 928.72 亿千瓦时，同比增长 6.81%，同期全省规模以上工业增加值增长 5.5%（1—9月工业累计用电 4,329.11 亿千瓦时，同比增长 7.6%）。"
-                        "电子信息制造、智能家电、新能源汽车与韶关数据中心集群构成用电增长主力；同时省内工商业屋顶分布式光伏装机规模大，晴好天气午间自发自用电量对电网统调表观负荷产生明显削峰作用。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与现货/年度电价表现",
-                    "body": (
-                        "应对秋季西电东送转入枯水运行，广东本地主力火电、核电与新能源增发补位有力，一次能源气煤价差走阔已传导至年度电力中长期交易定价。"
-                        f"2026年10月，广东规模以上工业发电量达 {a['genOct']['广东']['total']} 亿千瓦时，同比增长 {a['genOct']['广东']['yoyPct']}%，其中煤电发电 {a['genOct']['广东']['coal']} 亿千瓦时、风电与光伏合计发电 {a['genOct']['广东']['windSolar']} 亿千瓦时。"
-                        f"燃料价格方面，广州港 5500 大卡动力煤价格维持在 {gz_coal_price:.0f} 元/吨，而广州液化天然气到货价升至 {gz_lng_price} 元/吨、接收站供粤挂牌价达 {bh_lng_price:.0f} 元/吨，燃气发电边际燃料成本显著高于燃煤机组。受燃料成本预期上移推动，广东2027年度电力中长期交易成交均价为 483.07 元/兆瓦时，同比上涨 29.8%，交易机构已同步加强售电公司履约保函与风险监测。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "迎峰度冬期间广东电力供需总体充裕平衡，运行重心在于优化气煤机组开机组合与维护零售市场稳健履约。"
-                        "由于广东冬季采暖负荷占最高负荷比重仅约 5%—10%，冬季统调最高负荷显著低于夏季降温峰值，加之冬季粤东、粤西海域季风强劲，千万千瓦级海上风电处于全年高出力季节，系统可靠容量裕度较为充裕。"
-                        "阶段性需关注两方面运行问题：一是高气价背景下燃气机组主要聚焦早晚尖峰时段顶峰调节，统调煤电承担主力基荷与腰荷支撑；二是需防范批发侧中长期均价上行与现货分时价差波动向未充分锁价售电主体的传导风险。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计2026年全年广东全社会用电量将首次突破 1 万亿千瓦时（约 10,150—10,250 亿千瓦时），迈上省级电网用电新台阶。"
-                        "下阶段工作重点：一是统筹安排2027年春节假期珠三角工业放假低谷期的核电、海上风电与必发火电调峰消纳；二是利用一季度负荷平缓窗口扎实推进统调主力煤气机组春检消缺；三是提前跟踪2027年二季度西南前汛期蓄水进度与国际液化天然气现货价格走势，做好5月入夏早热顶峰保供准备。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-GD", "FUEL-GAS-LNG", "FUEL-COAL-THERMAL", "MECH-SPOT-CSG"],
-            "linkedRoutes": [
-                {"label": "广东月度火电与迎峰容量校核器", "href": "#tools/security"},
-                {"label": "气煤燃料成本价差实时测算", "href": "#tools/fuel"},
-                {"label": "表2 煤气价格向发电成本与现货传导", "href": "#knowledge/tables-TABLE-02"},
-            ],
-            "sources": [
-                {"title": "国家统计局《分省月度发电量与工业运行统计》", "url": "https://data.stats.gov.cn/"},
-                {"title": "中国电力报《售电公司管理办法解读：从准入规范到履约可靠》", "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261209_1932092.html"},
-            ],
-        },
-        {
-            "id": "ST-GX-04",
-            "order": 4,
-            "track": "domestic",
-            "groupTag": "南方五省区分省专报",
-            "regionRole": "区域受端与核风光水火多能互补电网",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年红水河枯水迎峰度冬期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·红水河偏枯靠煤核风光补位",
-            "tightnessTone": "tight-watch",
-            "title": "广西短期电力供需形势与红水河枯水期多能保供跟踪专报",
-            "coreContradiction": "红水河流域秋季来水显著偏枯致水电减发，与铝工业连续高载能负荷及煤核风光多能互补运行统筹",
-            "keyMetrics": [
-                {"label": "1—10月有色冶炼用电", "value": "440.65 亿度", "sub": "10月当月 44.95 亿度（同比增长 0.9%）"},
-                {"label": "10月广西规上发电量", "value": f"{a['genOct']['广西']['total']} 亿度", "sub": f"煤电 {a['genOct']['广西']['coal']}亿 · 风光 {a['genOct']['广西']['windSolar']}亿"},
-                {"label": "红水河10月降水距平", "value": f"{hongshui_anom:+.1f}%", "sub": f"当月降水 {hongshui_mm} 毫米 · 延续枯势"},
-                {"label": "2025全社会用电自给率", "value": "96.8%", "sub": "全年用电 2,747.7 亿千瓦时"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "广西电力消费经历上半年高速扩张后进入四季度的结构调整稳固期，有色金属等支柱产业连续生产用电保持刚性。"
-                        "2025年广西全社会用电量 2,747.7 亿千瓦时，省内发电自给率约 96.8%；2026年上半年全区用电增速达 10.9%，位居全国前列。进入四季度，受传统建材钢铁行业控产影响，10月工业增速有所放缓，但第一用电支柱有色金属冶炼及压延加工业保持平稳高开工，10月当月用电 44.95 亿千瓦时，同比增长 0.9%，1—10月累计用电达 440.65 亿千瓦时。"
-                        "由于百色生态铝等大型工矿企业配套燃煤自备电厂装机比重较高，研判全区公用网统调负荷时需同步掌握企业自备机组检修与并网购电切换情况。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与现货电价表现",
-                    "body": (
-                        "红水河流域秋季降水偏少收紧水电电量空间，核电满发与风电、光伏、煤电协同增发有效稳住了全区电源总供给。"
-                        f"2026年10月，红水河百色控制区降水量仅 {hongshui_mm} 毫米（{_pct_phrase(hongshui_anom, '较常年同期')}），受来水偏枯影响，当月全区规模以上水电发电量回落至 {a['genOct']['广西']['hydro']} 亿千瓦时。"
-                        f"与此同时，防城港核电保持稳定满功率基荷运行，陆上与海上风电及光伏单月合计发电达 {a['genOct']['广西']['windSolar']} 亿千瓦时（占当月总发电量的 {round(a['genOct']['广西']['windSolar']/a['genOct']['广西']['total']*100,1)}%），配合主力煤电发电 {a['genOct']['广西']['coal']} 亿千瓦时，支撑10月全区规模以上总发电量达 {a['genOct']['广西']['total']} 亿千瓦时，同比仅小幅回落 1.3%，多能互补韧性显著增强。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "迎峰度冬期间广西电力供需总体紧平衡，保供核心在于枯水期火电燃料兜底与桂北高寒山区抗冰防寒协同。"
-                        "一是红水河梯级水库入冬蓄能偏少，枯水期水电需兼顾航运与生态基流约束，仅能在早晚高峰开展有限顶峰调节，主力煤电机组长周期稳发与电煤库存接续至关重要；"
-                        "二是桂林、柳州、河池、百色等桂北山区遭遇强寒潮南下时，高海拔风电场易受覆冰影响阶段性减出力，并与城乡居民采暖负荷攀升叠加，晚峰时段需统筹发挥核电、沿海海风及区域跨省现货支援作用。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计今冬明春枯水期内广西统调火电设备利用小时将保持在较高区间，北部湾临港化工、高端造纸与新材料项目陆续投产将继续支撑2027年工业用电稳步增长。"
-                        "下阶段跟踪重点：一是紧盯主力火电厂存煤结构与沿海进口煤到岸接卸效率；二是做好桂北输变电走廊与高海拔新能源场站融冰除冰应急值守；三是跟踪2027年4—5月红水河流域前汛期降水转折时点。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-GX", "BASIN-HONGSHUI", "IND-NONFERROUS"],
-            "linkedRoutes": [
-                {"label": "“电力看经济”自备电厂大省口径提示", "href": "#econ"},
-                {"label": "广西有色冶炼用电 Wind 历史序列", "href": "#series"},
-            ],
-            "sources": [
-                {"title": "国家能源局上半年分省用电形势通报（广西增长10.9%）", "url": "https://www.nea.gov.cn/20260730/dfc95991857e48379d1c2493dedf5b0a/c.html"},
-                {"title": "国家统计局分省发电与工业统计数据库", "url": "https://data.stats.gov.cn/"},
-            ],
-        },
-        {
-            "id": "ST-YN-05",
-            "order": 5,
-            "track": "domestic",
-            "groupTag": "南方五省区分省专报",
-            "regionRole": "高比例水电核心西电东送送端基地",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年平枯转换与梯级蓄能控泄期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "枯水期紧平衡·蓄能控泄与铝硅基荷兼顾",
-            "tightnessTone": "tight",
-            "title": "云南短期电力供需形势与澜沧江金沙江枯水蓄能保供专报",
-            "coreContradiction": "澜沧江与金沙江出汛偏早、来水偏少背景下的外送协议履约、省内绿色铝硅连续基荷与大库枯末水位统筹",
-            "keyMetrics": [
-                {"label": "10月云南规上发电量", "value": f"{a['genOct']['云南']['total']} 亿度", "sub": f"水电 {a['genOct']['云南']['hydro']}亿 · 风光 {a['genOct']['云南']['windSolar']}亿"},
-                {"label": "澜沧江 / 金沙江10月距平", "value": f"{lancang_anom:+.0f}% / {jinsha_anom:+.0f}%", "sub": "秋季转枯偏早 · 梯级严控消落"},
-                {"label": "2025净外送电量规模", "value": "1,925 亿度", "sub": "居全国第二 · 清洁发电占 87.9%"},
-                {"label": "10月规上工业增加值", "value": "增长 1.9%", "sub": "绿色铝硅连续高负荷率运行"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "云南工业用电呈现鲜明的连续高负荷率基荷特征，电力供需运行受流域来水丰枯转换的影响显著大于气温波动。"
-                        "2025年云南全社会用电量达 2,925.38 亿千瓦时，同比增长 4.9%，全年跨省净外送电量 1,925 亿千瓦时，稳居全国第二位；第二产业用电占比达 72.8%，电解铝、工业硅及新能源电池材料生产线保持24小时三班连续运行，全省日负荷率常年维持在 88%—92% 高位。2026年10月，云南规模以上工业增加值同比增长 1.9%，省内绿色铝硅负荷保持平稳。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与现货电价表现",
-                    "body": (
-                        "主力水电流域秋汛降水偏弱、转枯时点偏早，近年来大规模投产的新能源与省内火电在枯期补位中发挥了关键支撑作用。"
-                        f"2026年10月，澜沧江景洪控制区降水 {lancang_mm} 毫米（{_pct_phrase(lancang_anom, '较常年同期')}），金沙江下游攀枝花控制区降水 {jinsha_mm} 毫米（{_pct_phrase(jinsha_anom, '较常年同期')}）。"
-                        f"当月全省规模以上总发电量 {a['genOct']['云南']['total']} 亿千瓦时，同比微降 0.7%，其中水电发电 {a['genOct']['云南']['hydro']} 亿千瓦时；风电与光伏单月合计发电达 {a['genOct']['云南']['windSolar']} 亿千瓦时，占当月全省总发电量的 21.9%，配合省内统调火电顶峰发电 {a['genOct']['云南']['coal']} 亿千瓦时，有效缓解了入枯初期的水电减发压力。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "今冬至明年汛前枯水期云南电力供需处于紧平衡状态，核心矛盾表现为“电量平衡紧于瞬时电力平衡、枯末春季紧于初冬”。"
-                        "一是小湾、糯扎渡等多年及年调节水库必须严格按枯期蓄能计划控制日均出库流量，严防明年4—5月汛前水位过快消落；"
-                        "二是省内火电装机比重仅约一成，枯水期统调燃煤机组需全额开机保持高利用小时运行，对电煤长协稳定供应和机组运行可靠性要求极高；"
-                        "三是高原集中式光伏午间大发、日落归零特性突出，要求主力梯级水电进一步由电量供应主体转向日内灵活调峰与晚峰顶峰主体。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计2026年12月至2027年5月汛前，云南将坚持水风光火储联合优化调度，科学统筹西电东送协议履约与省内重点产业稳产保供。"
-                        "下阶段需着力抓好三方面工作：一是按周滚动跟踪澜沧江、金沙江梯级水库蓄能值同比变化，动态校核枯末电量裕度；二是压实省内统调火电电煤库存保障并加快在建光伏与新型储能并网投产；三是依托南方区域跨省现货市场机制，在明年春季枯末适时组织跨省错峰互济。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-YN", "BASIN-LANCANG", "BASIN-JINSHA", "IND-NONFERROUS"],
-            "linkedRoutes": [
-                {"label": "云南“十四五/十五五”规划台账核查", "href": "#policy/cn-plans"},
-                {"label": "澜沧江·金沙江流域36年极值与降水监测", "href": "#tools/forecast"},
-            ],
-            "sources": [
-                {"title": "《云南省2025年国民经济和社会发展统计公报》", "url": "https://www.ynrd.gov.cn/html/2026/szyw2025_0401/4045337.html?show=2025new"},
-                {"title": "国家能源局《关于加快推动流域水风光一体化发展的指导意见》", "url": "https://www.nea.gov.cn/20261118/86aabd24d92d4eeb93dafb535f819650/c.html"},
-            ],
-        },
-        {
-            "id": "ST-GZ-06",
-            "order": 6,
-            "track": "domestic",
-            "groupTag": "南方五省区分省专报",
-            "regionRole": "水火互济送端与东数西算算力高增区",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年迎峰度冬防冰保供期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·严寒凝冻期晚峰采暖偏紧",
-            "tightnessTone": "tight-watch",
-            "title": "贵州短期电力供需形势与高寒防冰及煤电兜底保供专报",
-            "coreContradiction": "工业与贵安算力集群高速增长叠加冬季低温雨雪凝冻期居民采暖负荷跃升与高山风光覆冰受阻",
-            "keyMetrics": [
-                {"label": "10月规上工业增加值", "value": "增长 9.5%", "sub": "算力集群·磷煤化工·电池材料领跑"},
-                {"label": "10月贵州规上发电量", "value": f"{a['genOct']['贵州']['total']} 亿度", "sub": f"煤电 {a['genOct']['贵州']['coal']}亿 · 水电 {a['genOct']['贵州']['hydro']}亿"},
-                {"label": "乌江流域10月降水距平", "value": f"{wujiang_anom:+.1f}%", "sub": f"降水 {wujiang_mm} 毫米 · 蓄能优于滇桂"},
-                {"label": "年度市场化交易电量", "value": "首破 1,000 亿度", "sub": "中长期与现货交易衔接顺畅"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "贵州工业经济与数字基础设施延续强劲增长态势，推动全省全社会用电增速持续位居南方区域与全国前列。"
-                        "在2025年全社会用电量达 2,048.71 亿千瓦时（同比增长 7.72%）的基础上，2026年下半年全省工业生产进一步提速，10月规模以上工业增加值同比增长 9.5%（8月、9月分别增长 7.4% 和 9.9%）。"
-                        "贵安新区大型数据中心与智算集群、新能源动力电池材料及现代磷煤化工共同构成高负荷率用电底座；12月上旬全省年度电力市场化交易电量首次突破 1,000 亿千瓦时。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与现货电价表现",
-                    "body": (
-                        "乌江流域秋冬季降水充沛，梯级水库入冬蓄能条件明显好于周边水电省区，水火互济保供基础较为扎实。"
-                        f"2026年10月，乌江构皮滩控制区降水量达 {wujiang_mm} 毫米（{_pct_phrase(wujiang_anom, '较常年同期')}，11月降水继续偏多），主力水库蓄水较为理想。"
-                        f"当月全省规模以上总发电量 {a['genOct']['贵州']['total']} 亿千瓦时，其中煤电主力发电 {a['genOct']['贵州']['coal']} 亿千瓦时（占总发电量的 67.4%）、水电 {a['genOct']['贵州']['hydro']} 亿千瓦时、风电与光伏合计 {a['genOct']['贵州']['windSolar']} 亿千瓦时；省内原煤稳产与电煤中长期合同高履约率有力保障了统调火电入冬存煤。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "不同于东南沿海夏峰主导型电网，贵州冬季最高负荷往往高于夏季，低温凝冻天气下的晚峰顶峰与防冰保供是全年迎峰工作的重中之重。"
-                        "据平台通用经验速查表统计，贵州冬季最高负荷中电采暖负荷占比达 25%—32%；每逢1—2月强冷空气与云贵准静止锋形成持续冻雨天气，城乡居民分散式电取暖负荷集中攀升，而高海拔风电场易因叶片覆冰减出力、光伏因阴雨寡照出力极低，晚峰平衡高度依赖统调煤电满发、乌江梯级水电集中顶峰及输电线路直流融冰保障。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计今冬贵州在常态气温下可实现电力电量平衡并按协议稳妥履行黔电送粤任务，遭遇持续冻雨寒潮周时可依托区域市场机制动态优化外送曲线优先保障民生采暖。"
-                        "下阶段工作重点：一是压实主力燃煤电厂高热值电煤储备与设备防寒防冻治理，严控非计划停运；二是提前完成覆冰重灾区输电通道融冰装置带电校验；三是配合贵安智算集群新机架持续投运节奏，加快推进支撑性清洁煤电与新型储能按期并网。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-GZ", "BASIN-WUJIANG", "TECH-AIDC"],
-            "linkedRoutes": [
-                {"label": "表1 贵州冬季采暖负荷占比与弹性", "href": "#knowledge/tables"},
-                {"label": "粤琼黔分行业月度用电拉动工具", "href": "#tools/econ"},
-            ],
-            "sources": [
-                {"title": "国家统计局分省工业与能源生产月报", "url": "https://data.stats.gov.cn/"},
-                {"title": "国家能源局全国能源电力保供与市场建设动态", "url": "https://www.nea.gov.cn/"},
-            ],
-        },
-        {
-            "id": "ST-HN-07",
-            "order": 7,
-            "track": "domestic",
-            "groupTag": "南方五省区分省专报",
-            "regionRole": "自贸港封关运作高增长岛屿型电网",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年冬春避寒旅游旺季与早夏衔接",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体充裕平衡·聚焦核气海风协同与晚峰充电",
-            "tightnessTone": "balanced",
-            "title": "海南短期电力供需形势与自贸港封关冬春旺季保供专报",
-            "coreContradiction": "自贸港封关运作带动现代服务业与高渗透率充换电两位数高增，春节旅游旺季晚峰快充与商业负荷集中叠加",
-            "keyMetrics": [
-                {"label": "10月海南全社会用电", "value": "51.11 亿度", "sub": "同比增长 11.11%（2—10月合计 455.06亿）"},
-                {"label": "10月海南规上发电量", "value": f"{a['genOct']['海南']['total']} 亿度", "sub": f"增长 {a['genOct']['海南']['yoyPct']}% · 清洁占比近半"},
-                {"label": "三产与居民电量权重", "value": "57.85%", "sub": "典型现代服务与消费主导型结构"},
-                {"label": "10月工业用电实绩", "value": "16.41 亿度", "sub": "同比增长 0.67% · 临港装置检修平稳"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与气温春节还原增速",
-                    "body": (
-                        "海南自由贸易港全岛封关运作带动现代服务业与新兴消费用电持续领跑全国，呈现出鲜明的服务业与交通电动化双轮驱动特征。"
-                        "继2026年上半年全社会用电量同比增长 12.5%（增速居全国第二）后，10月当月全社会用电量达 51.11 亿千瓦时，同比增长 11.11%（2—10月当月合计用电 455.06 亿千瓦时）。"
-                        "结构上，10月全省工业用电 16.41 亿千瓦时（同比增长 0.67%，受洋浦个别大型石化装置例行检修影响阶段性放缓），全社会用电高增长主要得益于免税商贸、文旅酒店、跨境数字服务及高普及率新能源汽车充换电需求的快速释放。"
-                    ),
-                },
-                {
-                    "heading": "二、来水蓄能、煤气量价与电源出力表现",
-                    "body": (
-                        "海南省内清洁电源与主力火电装机同步扩张，配合跨海联网双回通道支撑，岛屿电网发受电平衡稳健充裕。"
-                        f"2026年10月，海南规模以上总发电量达 {a['genOct']['海南']['total']} 亿千瓦时，同比增长 {a['genOct']['海南']['yoyPct']}%，发电增速与用电高增长基本同步；其中昌江核电保持满负荷基荷稳发，风电与光伏合计发电 {a['genOct']['海南']['windSolar']} 亿千瓦时，煤电发电 {a['genOct']['海南']['coal']} 亿千瓦时，辅以燃气调峰机组及 500 千伏跨海联网电缆余缺支援，电源供应结构持续优化。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬/度春供需松紧度判断与高峰主要矛盾",
-                    "body": (
-                        "冬春季节海南气候温暖、无采暖用电需求且空调降温负荷处于全年低位，全省电力供需总体宽松充裕。"
-                        "阶段性保供重点集中于元旦与春节避寒旅游黄金周：海南新能源汽车保有量渗透率居全国前列，节假日期间进出岛交通枢纽、环岛旅游公路及海口、三亚重点商圈在晚峰时段（19:00—22:30）出现超快充负荷与商业照明餐饮负荷高度叠加，需重点强化分时电价引导与重点景区充换电设施运维保障。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "结合热带海岛气候特征，海南每年4—5月即提前步入高温高湿迎峰度夏保供周期（2024年4月海口月均温曾高达 29.2 摄氏度），早热降温峰值出现时间明显早于内陆省份。"
-                        "下阶段工作重点：一是把握2027年一季度负荷平缓窗口，高标准完成省内统调煤电与气电机组年度春检消缺；二是加快推进昌江核电后续工程、海上风电及配套新型储能按期投运；三是针对海南用电基数较小、受大型临港项目开停工与旅游脉冲影响弹性较大的客观特点，在滚动预测中合理留足 ±5%—8% 情景裕度。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-HN", "TECH-EV-CHARGING", "TECH-NUCLEAR"],
-            "linkedRoutes": [
-                {"label": "短期12个月用电预测与海口气温补齐核查", "href": "#tools/forecast"},
-                {"label": "海南“十四五/十五五”规划对标台账", "href": "#policy/cn-plans"},
-            ],
-            "sources": [
-                {"title": "国家能源局上半年分省用电增速通报（海南增长12.5%）", "url": "https://www.nea.gov.cn/20260730/dfc95991857e48379d1c2493dedf5b0a/c.html"},
-                {"title": "中华人民共和国2025年国民经济和社会发展统计公报（海南封关运作）", "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"},
-            ],
-        },
-        {
-            "id": "ST-EC-08",
-            "order": 8,
-            "track": "domestic",
-            "groupTag": "受端 vs 送端独立对比专报",
-            "regionRole": "高密度核心受端电网（与西北送端独立成篇）",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年迎峰度冬晚峰顶峰保供期",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "总体平衡·寒潮晚峰外来电与本地顶峰偏紧",
-            "tightnessTone": "tight-watch",
-            "title": "华东受端代表（沪苏浙皖闽）外来电落地与晚峰顶峰保供独立专报",
-            "coreContradiction": "高比例区外受电遇上西南水电枯期减送、庞大表后分布式光伏傍晚归零引发陡峭爬坡及高气价顶峰成本约束",
-            "keyMetrics": [
-                {"label": "华东五省市用电总盘", "value": f"{ec5_dem25:,.1f} 亿度", "sub": "2025实绩 · 占全国近四分之一（24.6%）"},
-                {"label": "沪浙苏年度净受入电量", "value": f"{ec5_net_imp25:,.1f} 亿度", "sub": "上海自给率 50.3% · 浙江 73.4% · 江苏 80.4%"},
-                {"label": "西北—华东两级绿电联交", "value": "62 亿千瓦时", "sub": "2026年12月首笔跨区两级绿电联合交易落地"},
-                {"label": "10月苏浙规上风光发电", "value": f"{round(a['genOct']['江苏']['windSolar'] + a['genOct']['浙江']['windSolar'], 1)} 亿度", "sub": "未含表后数千万千瓦屋顶分布式自发自用"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与表后分布式遮蔽还原",
-                    "body": (
-                        "华东区域先进制造业与数字服务业集聚度高，电力需求底座深厚，分布式光伏自发自用与区外绿电受入持续重塑表观发用电格局。"
-                        f"2025年华东五省市（上海、江苏、浙江、安徽、福建）全社会用电量合计达 {ec5_dem25:,.1f} 亿千瓦时，占全国近四分之一（其中江苏 8,895.4 亿千瓦时、浙江 7,266.5 亿千瓦时、安徽 3,736.3 亿千瓦时、福建 3,547.0 亿千瓦时、上海 2,088.9 亿千瓦时）。"
-                        "2026年以来，长三角集成电路、新能源汽车、工业机器人及算力集群用电保持较快增长；10月苏、浙、皖、沪规模以上工业发电量同比小幅回落，既受上年同期异常晚秋高温高基数影响，也源于江苏、浙江海量工商业屋顶分布式光伏自发自用及区外清洁受电对本地燃煤发电的替代。"
-                    ),
-                },
-                {
-                    "heading": "二、跨区外来电落地、煤气成本与跨区绿电交易表现",
-                    "body": (
-                        "入冬后跨区外来电由西南丰期水电主导平稳切换为“三北”煤风光打捆直流主导，跨省区绿电交易机制进一步畅通受端保供渠道。"
-                        f"沪、苏、浙三省市年度净受入电量达 {ec5_net_imp25:,.1f} 亿千瓦时，区外受电是受端平衡的重要支柱。随着金沙江下游梯级转入枯水控泄运行，复奉、锦苏、宾金及白鹤滩至江浙特高压直流按计划压减至枯期功率，陕北、山西、准东、宁东等北方送华东直流承担主力送电任务。"
-                        "12月上旬，西北与华东完成首笔 62 亿千瓦时跨区两级绿电联合交易，实现送端新能源外送与受端外向型企业绿电消费双赢；沿海统调电厂电煤库存充裕，但进口现货气价高位对长三角大容量燃气调峰机组长时段发电经济性形成一定制约。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与受端特有高峰矛盾",
-                    "body": (
-                        "不同于西北送端以午间消纳受阻为主要矛盾，华东受端迎峰度冬的核心挑战高度集中于强寒潮日晚峰（17:30—20:30）的陡峭净负荷爬坡与有效顶峰容量衔接。"
-                        "一是长三角大部分地区无市政集中供暖，寒潮湿冷天气下居民与商业空调、热泵分户电采暖同时率极高，沪苏浙皖冬峰采暖负荷占比普遍达 22%—30%；"
-                        "二是苏浙皖数千万千瓦分布式光伏在午间大幅压低统调网供负荷，但傍晚日落后光伏出力迅速归零，与晚峰采暖和充电负荷叠加形成3小时数千万千瓦的巨幅净负荷爬坡；"
-                        "三是晚峰无光时段送端电网自身亦处于用电高峰，跨区直流晚峰支援上限受送端配套煤电与新型储能顶峰能力制约。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计迎峰度冬期间华东电网在常态气象下供需总体平衡，遭遇强寒潮连续阴雨雪过程时局部晚峰呈紧平衡态势。"
-                        "下阶段保供着力点：一是统筹用好华东抽水蓄能集群、海上风电、沿海核电与主力煤电协同顶峰，在寒潮极值日精准调用燃气调峰机组；二是依托分时电价、虚拟电厂与工业需求侧响应资源削减晚峰尖峰负荷；三是加快推进受端支撑性电源、新型独立储能及新建跨区输电通道建设，夯实2027年迎峰度夏顶峰能力。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-JS", "REG-CN-ZJ", "REG-CN-SH", "REG-CN-AH", "MECH-SPOT-INTERPROV"],
-            "linkedRoutes": [
-                {"label": "实测8760h晚峰3小时爬坡与尖峰特征", "href": "#tools/load-balance"},
-                {"label": "对比：华北/西北送端独立保供专报", "href": "#short-term/ST-NW-09"},
-                {"label": "分布式光伏大省表后电量口径提示", "href": "#econ"},
-            ],
-            "sources": [
-                {"title": "国家能源局《2026年1-10月份全社会用电量同比增长3.7%》", "url": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"},
-                {"title": "国家发改委《电网公平开放监管办法》", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202612/t20261204_1409265.html"},
-            ],
-        },
-        {
-            "id": "ST-NW-09",
-            "order": 9,
-            "track": "domestic",
-            "groupTag": "受端 vs 送端独立对比专报",
-            "regionRole": "大型风光火基地核心送端（与华东受端独立成篇）",
-            "updateCadence": "月度及迎峰关键期周度刷新",
-            "seasonPhase": "2026—2027年供暖季外送与新能源消纳协同",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "电量充裕·午间消纳受阻与极寒晚峰外送双紧",
-            "tightnessTone": "tight-watch",
-            "title": "华北/西北送端代表（蒙晋陕甘青宁新）跨区外送、供热调峰与新能源消纳独立专报",
-            "coreContradiction": "供暖期热电联产“以热定电”调峰刚性挤压午间风光消纳空间，与极寒静稳晚峰兼顾跨区外送及本地连续基荷的双重平衡",
-            "keyMetrics": [
-                {"label": "七省区年度净外送电量", "value": f"{nw7_net_exp25:,.1f} 亿度", "sub": "蒙3,251亿(第1)·晋1,504亿·疆1,340亿·宁1,010亿"},
-                {"label": "七省区10月规上风光发电", "value": f"{nw7_ws_oct:,.1f} 亿度", "sub": f"内蒙古单月风光达 {a['genOct']['内蒙古']['windSolar']} 亿度"},
-                {"label": "10月新/宁/青发电同比", "value": "增长10% / 15% / 21%", "sub": "大型风光基地与新建特高压投产拉动"},
-                {"label": "青海/宁夏清洁与绿电占比", "value": "88.1% / 87.6%", "sub": "青海清洁发电占比 · 宁夏算力绿电比例"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期发用电实绩与基地型负荷特征",
-                    "body": (
-                        "华北与西北七省区（内蒙古、山西、陕西、甘肃、青海、宁夏、新疆）作为国家大型风电光伏基地与煤炭基地核心承载区，跨省跨区外送与本地新材料、算力基荷实现协同扩张。"
-                        f"2025年七省区合计跨省净外送电量达 {nw7_net_exp25:,.1f} 亿千瓦时，其中内蒙古净外送 3,251 亿千瓦时连续21年位居全国第一，山西（1,504 亿千瓦时）、新疆（1,340 亿千瓦时）、宁夏（1,010 亿千瓦时）均居全国送端前列。"
-                        "省内需求侧，晶硅新材料、绿电铝、现代煤化工以及内蒙古和林格尔、宁夏中卫、甘肃庆阳国家算力枢纽形成高负荷率连续基荷，园区源网荷储一体化与绿电直连消纳规模稳步扩大。"
-                    ),
-                },
-                {
-                    "heading": "二、跨区特高压外送、供热煤电与风光出力表现",
-                    "body": (
-                        "随着陇东至山东、哈密至重庆等新建跨区特高压直流陆续投运，西北送端新能源发电量保持快速增长，电力现货市场分时价格信号充分显化。"
-                        f"2026年10月，新疆规模以上发电量 {a['genOct']['新疆']['total']} 亿千瓦时（同比增长 10.1%）、宁夏 {a['genOct']['宁夏']['total']} 亿千瓦时（增长 15.0%）、青海 {a['genOct']['青海']['total']} 亿千瓦时（增长 20.9%）、陕西 {a['genOct']['陕西']['total']} 亿千瓦时（增长 3.3%）、内蒙古 {a['genOct']['内蒙古']['total']} 亿千瓦时（增长 2.1%）；七省区当月规模以上风电与光伏合计发电达 {nw7_ws_oct:,.1f} 亿千瓦时，其中内蒙古风光发电占全区当月总发电量的 41.7%。"
-                        "在蒙西、山西、甘肃、陕西等连续运行电力现货市场中，午间风光大发时段低电价与晚峰高电价价差清晰，有力引导储能与可调工业负荷移峰填谷。"
-                    ),
-                },
-                {
-                    "heading": "三、迎峰度冬供需松紧度判断与送端特有高峰矛盾",
-                    "body": (
-                        "与华东受端聚焦晚峰缺口不同，华北与西北送端在供暖季面临“午间深谷消纳受阻”与“极寒晚峰外送顶峰趋紧”的日内双向约束。"
-                        "一是午间（11:00—15:00）调峰与消纳压力突出：北方全面进入集中供暖期后，热电联产燃煤机组受民生供热刚性约束（“以热定电”），最小技术出力普遍抬升至额定容量的 55%—65%，叠加跨区直流固定送电曲线限制，大型风光基地午间大发时段系统下调峰空间收窄；"
-                        "二是极寒静稳晚峰（18:00—21:00）顶峰平衡趋紧：当寒潮引发静稳无风或风机超切出风速停机、光伏覆雪归零且黄河上游水电处于封冻控泄期时，送端支撑性煤电需同时保障跨区特高压晚峰送电协议与本地民生供暖及连续工业基荷，青海、甘肃等高比例新能源省份晚峰备用裕度偏紧。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与保供跟踪要点",
-                    "body": (
-                        "预计今冬明春送端各省区总体电量充裕，2027年春秋季非供暖大风期仍将是新能源高效消纳的重点攻坚时段。"
-                        "下阶段需围绕四方面持续发力：一是加快推进供热煤电机组配置储热罐、电极锅炉等热电解耦灵活性改造，释放午间深度调峰空间；二是深化省间现货与跨区绿电联合交易，推动特高压直流输电曲线更好契合送受端风光负荷特性；三是落实《“十五五”新型储能实施方案》，强化送端构网型储能晚峰顶峰能力；四是保障大型外送基地配套支撑性清洁煤电与新能源同步投产。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-CN-NM", "REG-CN-SX", "REG-CN-XJ", "REG-CN-GS", "REG-CN-NX"],
-            "linkedRoutes": [
-                {"label": "对比：华东受端外来电与晚峰独立专报", "href": "#short-term/ST-EC-08"},
-                {"label": "北方热电联产“以热定电”与解耦机制卡", "href": "#knowledge/mechanisms"},
-                {"label": "国内19套五年规划送受端目标对标", "href": "#policy/cn-plans"},
-            ],
-            "sources": [
-                {"title": "国家能源局西北监管局《西北电网发受电与跨区外送运行通报》", "url": "https://xbj.nea.gov.cn/dtyw/hyxx/202601/t20260130_295189.html"},
-                {"title": "国家发改委、国家能源局《“十五五”新型储能实施方案》", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261113_1408810.html"},
-            ],
-        },
-        {
-            "id": "ST-INTL-10",
-            "order": 10,
-            "track": "international_quarterly",
-            "groupTag": "国际重点电网季度跟踪",
-            "regionRole": "北美（PJM/ERCOT/CAISO）与欧洲（ENTSO-E/德法英）电网",
-            "updateCadence": "季度定期更新（贴合欧美官方统计 1—2 个月发布滞后）",
-            "seasonPhase": "2026年第四季度（北半球 2026/2027 冬季充裕度评估期）",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "北美算力走廊冬峰趋紧·欧洲警惕静稳无风严寒",
-            "tightnessTone": "tight-watch",
-            "title": "欧美重点电网季度供需与冬季充裕度跟踪专报（2026年四季度）",
-            "coreContradiction": "北美智算中心高基荷扩张与传统煤电退役压缩极寒天气备用裕度；欧洲高气价下应对冬季持续静稳无风少光时段调峰压力",
-            "keyMetrics": [
-                {"label": "美国最新月度用电", "value": f"{a['global']['USA']['demandTWh']} TWh", "sub": "2026-10（增长 0.9%）· 8—9月增超 7.2%"},
-                {"label": "EIA 2026/2027全美预测", "value": "4.311 / 4.368", "sub": "万亿千瓦时 · 连续两年刷新历史峰值"},
-                {"label": "欧盟27国11月用电", "value": f"{a['global']['EU']['demandTWh']} TWh", "sub": f"2026-11（增长 {a['global']['EU']['yoyPct']}%）· 德国增 10.29%"},
-                {"label": "欧美气价分化（TTF/HH）", "value": f"{ttf_val} / {hh_val}", "sub": "美元/百万英热单位（欧气约为美气9.4倍）"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期季度/月度发用电实绩与负荷实测特征",
-                    "body": (
-                        "北美电力消费步入近二十年来最快增长阶段，欧洲工业与采暖电力需求则呈现温和企稳回升态势。"
-                        f"据美国能源信息署（EIA）《短期能源展望》与站内国际月度库监测，2026年8月、9月美国用电量分别达 461.45 TWh（同比增长 7.24%）和 405.17 TWh（增长 7.37%），10月秋季录得 {a['global']['USA']['demandTWh']} TWh（增长 {a['global']['USA']['yoyPct']}%），全年用电连续刷新历史纪录。实测逐时负荷曲线显示，2026年美国 PJM 电网夏峰达 162.65 GW、得州 ERCOT 达 91.08 GW，而北弗吉尼亚算力密集走廊（PJM-DOM）年度最高负荷（25.41 GW）已转移至冬季2月寒潮期。"
-                        f"欧洲方面，2026年11月欧盟27国用电量回升至 {a['global']['EU']['demandTWh']} TWh（同比增长 {a['global']['EU']['yoyPct']}%），其中德国（{a['global']['DEU']['demandTWh']} TWh，增长 {a['global']['DEU']['yoyPct']}%）、法国（{a['global']['FRA']['demandTWh']} TWh，增长 {a['global']['FRA']['yoyPct']}%）及英国10月（{a['global']['GBR']['demandTWh']} TWh，增长 {a['global']['GBR']['yoyPct']}%）均延续恢复性增长。"
-                    ),
-                },
-                {
-                    "heading": "二、水核风光出力、欧美天然气价差与批发市场电价",
-                    "body": (
-                        "欧美天然气基准价格维持近十倍悬殊价差，直接主导了两地气电边际成本与冬季批发市场电价波动弹性。"
-                        f"2026年11月，美国亨利枢纽（Henry Hub）天然气现货均价仅 {hh_val} 美元/百万英热单位，充沛低价页岩气支撑燃气发电稳居全美四成以上电量主力；同期受国际地缘航运溢价与入冬采暖抽库拉动，欧洲 TTF 基准气价高达 {ttf_val} 美元/百万英热单位（布伦特原油 {brent_val} 美元/桶）。"
-                        "电源运行方面，法国核电机组可用率保持较高水平，发挥了泛欧低碳基荷支撑作用；但11月以来西北欧多次遭遇高压静稳无风少光天气（风电与光伏合计出力一度跌至装机容量的 5%—8% 以下），导致德国、英国日前现货电价在无风晚峰大幅冲高，燃煤与燃气备调机组顶峰作用凸显。"
-                    ),
-                },
-                {
-                    "heading": "三、2026/2027冬季充裕度判断与欧美电网核心矛盾",
-                    "body": (
-                        "对照北美电力可靠性公司（NERC）与欧洲输电运营商联盟（ENTSO-E）冬季充裕度评估结论，欧美电网常态冬季总体可控，但极端寒潮情景下暴露出突出的结构性短板。"
-                        "一是北美算力集中区域面临“刚性基荷高增、传统煤电退役与极寒气电供气脆弱”三重挤压：在 PJM、ERCOT 与 MISO 电网，超大规模智算集群以近九成高负荷率持续抬升底荷，一旦极地寒潮引发电采暖激增与上游天然气井口冻堵减供同时发生，缺乏双燃料储备的气电机组存在被迫降出力风险；"
-                        "二是欧洲电网（法国 RTE 冬峰实测 90.24 GW、德国 78.37 GW、瑞典 25.73 GW）主要风险在于若出现连续两周以上严寒静稳无风天气并叠加跨国联络线输送受限，将加速地下储气库消耗并再度推高工商业用电成本。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度（2027全年）走势预判与对标启示",
-                    "body": (
-                        "预计2027年北美大负荷并网排队拥堵将继续推动容量市场出清价格走高及现场燃气轮机、核电长期购电协议扩张，欧洲则将加快推进跨国电网互联与常态化容量保障机制立法。"
-                        "欧美运行实践对我国规划保供具有三点现实启示：一是在算力中心与电采暖快速增长地区，必须同步夯实冬季极寒静稳无光晚峰的支撑性可靠容量；二是强化气电上游气源合同坚挺度与储气调峰衔接；三是坚持跨区域联网余缺互济与本地兜底调节电源并重。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-USA", "REG-EU", "FUEL-GAS-TTF", "TECH-AIDC"],
-            "linkedRoutes": [
-                {"label": "中美日欧算力用电预测与机构对标工作台", "href": "#tools/aidc-forecast"},
-                {"label": "18个国际电网2025—2026逐时负荷曲线", "href": "#load"},
-                {"label": "国外42份能源电力战略规划库", "href": "#policy/intl-plans"},
-            ],
-            "sources": [
-                {"title": "U.S. EIA Short-Term Energy Outlook (STEO, Dec 2026)", "url": "https://www.eia.gov/outlooks/steo/"},
-                {"title": "ENTSO-E Winter Outlook & Transparency Platform", "url": "https://www.entsoe.eu/outlooks/seasonal/"},
-                {"title": "Ember Global Electricity Monthly Data", "url": "https://ember-energy.org/data/electricity-data-explorer/"},
-            ],
-        },
-        {
-            "id": "ST-INTL-11",
-            "order": 11,
-            "track": "international_quarterly",
-            "groupTag": "国际重点电网季度跟踪",
-            "regionRole": "日本（OCCTO/TEPCO）、印度（CEA）及东盟重点电网",
-            "updateCadence": "季度定期更新（贴合亚太各国官方公报 1—2 个月滞后）",
-            "seasonPhase": "2026年第四季度（东亚迎峰度冬与南亚东南亚旱季衔接期）",
-            "updatedDate": "2026-12-10",
-            "tightnessLevel": "日本严冬紧守备用底线·印越马负荷高速扩张",
-            "tightnessTone": "tight-watch",
-            "title": "日印及东南亚重点电网季度供需跟踪专报（2026年四季度）",
-            "coreContradiction": "日本高价进口LNG背景下核电重启与严冬东京圈备用率保障；印度与越马制造业及算力转移驱动高负荷增长考验旱季晚峰供应",
-            "keyMetrics": [
-                {"label": "日本10月用电 / 东京峰值", "value": f"{a['global']['JPN']['demandTWh']} TWh", "sub": "2026-10（下降 0.71%）· 东京夏峰 56.46 GW"},
-                {"label": "印度最新月度用电", "value": f"{a['global']['IND']['demandTWh']} TWh", "sub": f"2026-09（增长 {a['global']['IND']['yoyPct']}%）· 8月增 12.49%"},
-                {"label": "越南 / 马来西亚10月同比", "value": f"增{a['global']['VNM']['yoyPct']}% / 增{a['global']['MYS']['yoyPct']}%", "sub": f"越南 {a['global']['VNM']['demandTWh']} TWh · 马来 {a['global']['MYS']['demandTWh']} TWh"},
-                {"label": "日本进口 LNG 到岸均价", "value": f"{jkm_val} 美元", "sub": "每百万英热单位（2026-11 · 海运溢价抬升）"},
-            ],
-            "sections": [
-                {
-                    "heading": "一、近期季度/月度发用电实绩与亚太增长两极分化",
-                    "body": (
-                        "亚太地区电力需求呈现成熟经济体总量平稳转型与新兴经济体工业化、数字化高速扩张并行的分化态势。"
-                        f"成熟电网方面，受人口总量缓降、节能改造与上年残暑高基数共同影响，日本2026年10月用电量为 {a['global']['JPN']['demandTWh']} TWh（同比下降 0.71%，东京电力辖区年内最高实测负荷 56.46 GW），但东京千叶印西数据中心走廊与九州、北海道先进晶圆厂新增基荷已开始对冲传统工业用电收缩。"
-                        f"新兴市场方面，印度与东盟核心制造基地延续强劲增长：印度8月用电 184.85 TWh（同比增长 12.49%）、9月 {a['global']['IND']['demandTWh']} TWh（增长 {a['global']['IND']['yoyPct']}%）；越南10月用电 {a['global']['VNM']['demandTWh']} TWh（增长 {a['global']['VNM']['yoyPct']}%）、马来西亚10月 {a['global']['MYS']['demandTWh']} TWh（增长 {a['global']['MYS']['yoyPct']}%）、新加坡8月 {a['global']['SGP']['demandTWh']} TWh（增长 {a['global']['SGP']['yoyPct']}%），出口电子制造、空调普及与跨境智算园区共同拉动负荷快速攀升。"
-                    ),
-                },
-                {
-                    "heading": "二、燃料供应、旱季水电与区域电力成本表现",
-                    "body": (
-                        "国际海运液化天然气与高卡动力煤价格高位运行，对东亚及东南亚进口依赖型电网的供电成本与燃料补库形成直接压力。"
-                        f"2026年11月，日本进口液化天然气到岸均价升至 {jkm_val} 美元/百万英热单位，澳大利亚基准动力煤价报 146.4 美元/吨。"
-                        "在日本国内，已完成核电机组安全审查重启的关西、九州电网批发电价明显低于火电依赖度较高的东京与中部电网；而在印度及越南北部电网，四季度至次年春季进入传统旱季水电减发期，主力燃煤电厂的国内铁路电煤调运与进口煤气库存水平成为决定保供稳价的关键变量。"
-                    ),
-                },
-                {
-                    "heading": "三、冬春季度供需松紧度判断与各国高峰主要矛盾",
-                    "body": (
-                        "冬春交替阶段亚太重点电网保供压力主要集中在东亚严寒晚峰低备用风险与南亚、东南亚季风前干热旱季夜间缺口。"
-                        "一是日本电网（据广域机关冬季供需核查）在2027年1—2月十年一遇严寒晚峰（17:00—19:00）情景下，东京等东部辖区有效备用率虽可守住 3% 稳定运行底线，但安全裕度仍偏紧凑，高度依赖接收站液化天然气罐存周转与现役火电机组稳发；"
-                        "二是马来西亚柔佛至新加坡跨境算力带全年维持近九成高负荷率基荷，而印度与越南将于2027年3—5月步入季风前持续干热高温季，白昼虽有新增光伏对冲空调高峰，但夜间闷热时段（19:00—23:00）全赖煤电、气电与水库蓄能顶峰，夜间电力平衡压力显著大于日间。"
-                    ),
-                },
-                {
-                    "heading": "四、未来 2—4 个季度走势预判与跨国对标关注要点",
-                    "body": (
-                        "预计2027年印度与越南全社会用电增速将继续保持在 7%—11% 的高景气区间，日本则将在《第七次能源基本计划》与长期脱碳电源容量拍卖机制推动下加快东部核电重启、东西跨区变频互联及新建数据中心能效达标。"
-                        "后续季度跟踪重点：一是紧盯今冬日本液化天然气库存消耗与东部火电机组非计划停运情况；二是前瞻评估2027年一季度末南亚与中南半岛旱季水库蓄水及高温热浪预警；三是持续跟踪东南亚超大规模算力园区并网进度与跨境绿电交易规则演进。"
-                    ),
-                },
-            ],
-            "kgEntities": ["REG-JPN", "REG-IND", "REG-ASEAN", "FUEL-GAS-LNG"],
-            "linkedRoutes": [
-                {"label": "中美日欧算力用电预测（含日本OCCTO对标）", "href": "#tools/aidc-forecast"},
-                {"label": "新加坡·柔佛数据中心与曼谷空调实测曲线", "href": "#load/hvac"},
-                {"label": "日韩印与东南亚能源电力战略规划库", "href": "#policy/intl-plans"},
-            ],
-            "sources": [
-                {"title": "日本广域电力运营推进机关（OCCTO）电力需给检证报告", "url": "https://www.occto.or.jp/jukyu/"},
-                {"title": "印度中央电力局（CEA）Monthly Executive Summary", "url": "https://cea.nic.in/monthly-executive-summary/"},
-                {"title": "Ember Global Electricity Monthly Data", "url": "https://ember-energy.org/data/electricity-data-explorer/"},
-            ],
-        },
-    ]
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Batch 5 Short-Term Supply-Demand & Peak Reliability Reports.")
-    parser.add_argument("--scope", choices=["all", "domestic", "international"], default="all")
-    args = parser.parse_args()
-
-    anchors = _load_live_anchors()
-    fresh_reports = build_reports(anchors)
-
-    if args.scope != "all" and OUT_PATH.is_file():
-        existing = json.loads(OUT_PATH.read_text(encoding="utf-8")).get("reports", [])
-        existing_map = {r["id"]: r for r in existing}
-        merged = []
-        for r in fresh_reports:
-            if args.scope == "domestic" and r["track"] != "domestic" and r["id"] in existing_map:
-                merged.append(existing_map[r["id"]])
-            elif args.scope == "international" and r["track"] != "international_quarterly" and r["id"] in existing_map:
-                merged.append(existing_map[r["id"]])
-            else:
-                merged.append(r)
-        reports = merged
+def metric(scope, period, label, amount, unit, sub, refs, *, kind='direct', decimals=2, yoy=None):
+    if kind == 'missing':
+        require(amount is None and yoy is None, scope+' 缺项不能填数')
+        value = '待补'
     else:
-        reports = fresh_reports
+        value = f'{amount:,.{decimals}f}' + ('' if unit == '%' else ' ') + unit
+    data = dict(label=label, value=value, sub=sub, scope=scope, periodId=period, amount=amount,
+                unit=unit, kind=kind, sourceIds=refs.split())
+    if yoy is not None:
+        data['yoyPct'] = yoy
+    return data
 
-    domestic_cnt = sum(1 for r in reports if r["track"] == "domestic")
-    intl_cnt = sum(1 for r in reports if r["track"] == "international_quarterly")
 
-    payload = {
-        "schemaVersion": 1,
-        "moduleId": "batch5-short-term-reliability-reports",
-        "title": "《短期电力供需形势与迎峰保供跟踪专报》（9篇国内高频 + 2篇国际季度）",
-        "updatedAt": "2026-12-10",
-        "currentSeason": "2026—2027年迎峰度冬保供周期",
-        "editorialStandard": "docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)",
-        "layeringPrinciple": (
-            "与【研究】栏49篇中长期（2030/2035/2060）趋势专论严格分层：本专报聚焦近月实绩、迎峰度夏/度冬松紧度与未来2—4个季度走势；"
-            "将主要矛盾截然不同的华东受端（外来电落地与无光晚峰顶峰）与华北/西北送端（跨区直流外送、供热期“以热定电”调峰刚性与午间消纳受阻）独立成篇；"
-            "国外电网贴合官方月度数据普遍滞后1—2个月的客观规律，实事求是按季度刷新。"
-        ),
-        "scopeBoundary": "严守规划前端宏观与区域供需平衡、负荷特性与保供裕度边界，不涉及输配电网架潮流校核与变电站选址。",
-        "stats": {
-            "totalReports": len(reports),
-            "domesticReports": domestic_cnt,
-            "internationalQuarterlyReports": intl_cnt,
-        },
-        "reports": reports,
+def use_metric(row):
+    p, m = row['province'], row['monthly']
+    if m is None:
+        return metric(p, MONTH, '10月'+p+DEMAND, None, KWH, '无单月直接记录；不作零值', 'annex monitor', kind='missing')
+    sub = pct(m['yoy']) + (' · 初步数据' if m['kind'] == 'preliminary' else ' · 按月值计算')
+    return metric(p, MONTH, '10月'+p+DEMAND, m['value'], KWH, sub, m['source'], kind=m['kind'], yoy=m['yoy'])
+
+
+def gen_metric(a, scope, key='total'):
+    row = a['gen'][scope]
+    label = {'total':GEN, 'hydro':'规上水电发电量', 'windSolar':'规上风光发电量', 'coalpower':'规上煤电发电量'}[key]
+    delta = row[key+'Delta']
+    result = metric(scope, MONTH, '10月'+scope+label, row[key], KWH,
+                    f'较上年同月{delta:+,.2f}亿千瓦时 · 按表计算', 'gen',
+                    kind='derived' if key == 'windSolar' or scope.endswith(('省区','省市')) else 'direct')
+    result['priorAmount'] = row[key+'Prior']
+    return result
+
+
+def world_metric(a, code):
+    r = a['world'][code]
+    return metric(r['name'], r['period'], f"{int(r['period'][-2:])}月{r['name']}电力总需求", r['value'], '太瓦时',
+                  pct(r['yoy'])+' · 含厂用电和线损', 'world', yoy=r['yoy'])
+
+
+def section(heading, body, refs=''):
+    return dict(heading=heading, body=body, sourceIds=refs.split(),
+                kind='资料与分析' if refs else '条件分析，非实绩或预测值')
+
+
+def report(a, rid, region, role, watch, headline, boundary, correction, metrics, sections):
+    r = deepcopy(CATALOG[rid])
+    require(r['updatedDate'] == ORIGINAL_DATE, rid+' 原编日期不符')
+    ids = list(dict.fromkeys(ref for entry in metrics + sections for ref in entry['sourceIds']))
+    if 'weather' in ids:
+        ids.append('weatherApi')
+    evidence = {key: dict(a['sources'][key]) for key in ids}
+    if 'world' in evidence:
+        evidence['world']['date'] = max(m['periodId'] for m in metrics if 'world' in m['sourceIds'])
+    if 'weather' in evidence:
+        evidence['weather']['title'] = '气象月表｜代表点，降水距平以1991—2020年为基准'
+    # Retain each old title and URL verbatim. Only the explicitly bound subset
+    # above supports corrected figures; local data links are not public releases.
+    original_count = len(r['sources'])
+    known = {s['url'] for s in r['sources']}
+    for src in evidence.values():
+        if src['url'].startswith(('http://','https://')) and src['url'] not in known:
+            known.add(src['url'])
+            r['sources'].append(dict(src))
+    r.update(regionName=region, regionRole=role, tightnessLevel='待核 · '+watch, tightnessTone='tight-watch',
+             coreContradiction=headline, headlineJudgment=headline, boundary=boundary,
+             correction=dict(date=CORRECTION_DATE, status='待人工复核', scope=correction, originalSourceCount=original_count),
+             keyMetrics=metrics, sections=sections, evidenceSources=evidence)
+    return r
+
+
+def national_report(a):
+    cn, weather = a['cn'], a['weather']
+    m, y, s, oil = cn['monthly'], cn['cumulative'], cn['sectors'], cn['oil']
+    d, dy = cn['digital']
+    require(0 < m['yoy'] < y['yoy'] and s['residential'] < 0 < s['secondary'] < s['tertiary']
+            and cn['generationYoy'] < 0 and d['yoyPct'] > m['yoy'] and weather['prior']['hdd18'] > weather['now']['hdd18'],
+            '全国用电结构、气象或发电增速方向变化，需重审')
+    return report(a, 'ST-CN-01', '全国', '全国电力供需', '寒潮晚峰保障能力',
+        '全国10月用电增速低于前十个月累计增速，第三产业用电增长较快，居民生活用电下降。',
+        '月度发用电增速差不是缺电量；尚未剔除气温影响，也未据此评定冬季备用水平。',
+        '区分单月与累计、规上发电与全社会用电、互联网数据服务与算力设施；补列原油统计版本，撤下无依据的全年预测和保供定级。', [
+            metric('全国', MONTH, '10月'+DEMAND, m['value'], KWH, pct(m['yoy']), 'nea', decimals=0, yoy=m['yoy']),
+            metric('全国', CUM, '1—10月'+DEMAND, y['value'], KWH, pct(y['yoy']), 'nea', decimals=0, yoy=y['yoy']),
+            metric('全国', MONTH, '10月'+GEN, cn['generation'], KWH, pct(cn['generationYoy']), 'nbs', decimals=1, yoy=cn['generationYoy']),
+            metric('全国', MONTH, '10月互联网数据服务用电', d['yiKWh'], KWH, pct(d['yoyPct'])+' · 行业口径', 'nea', decimals=0, yoy=d['yoyPct']),
+        ], [
+            section('一、第三产业用电增长较快，居民生活用电下降',
+                f"全国单月用电增速低于前十个月累计增速。2026年10月全社会用电量{m['value']:,}亿千瓦时，{pct(m['yoy'])}；1—10月累计{y['value']:,}亿千瓦时，{pct(y['yoy'])}。"
+                f"10月第二产业用电{pct(s['secondary'])}，第三产业{pct(s['tertiary'])}，城乡居民生活用电{pct(s['residential'])}。", 'nea'),
+            section('二、气温与行业用电需分开观察',
+                f"居民用电回落与气温变化的关系仍需分地区检验。以18摄氏度为基准，10个代表点10月平均采暖度日数由上年同期{weather['prior']['hdd18']:.1f}降至{weather['now']['hdd18']:.1f}摄氏度日，非全国负荷加权结果。"
+                f"互联网数据服务用电10月为{d['yiKWh']}亿千瓦时，{pct(d['yoyPct'])}；1—10月为{dy['yiKWh']}亿千瓦时，{pct(dy['yoyPct'])}。该行业用电不等于全部算力中心用电。", 'weather nea'),
+            section('三、发用电和燃料统计差异须按来源辨析',
+                f"全社会用电与规上工业发电的统计范围不同。10月规上工业发电量{cn['generation']:,.1f}亿千瓦时，{pct(cn['generationYoy'])}，与全社会用电增速之差不能直接归因于分布式光伏。"
+                f"海关公布1—10月原油进口{oil['published']:,.1f}万吨，{pct(oil['yoy'])}；站内月值合计{oil['series']:,.0f}万吨，高出{oil['delta']:g}万吨。修订批次待核，不能据此推断电厂燃料短缺。", 'nbs nea customs oilSeries'),
+            section('四、迎峰度冬重点核对同一时段的供需条件',
+                '月度电量变化不足以判断寒潮期间的晚峰供需。若采暖需求集中上升且风电出力偏低，需按同一时段核对统调负荷、可用电源及跨区支援能力。对燃气发电还应核对连续供气量和保障时长。核算可调资源时，需剔除已计入基准的需求响应，避免重复计算。'),
+        ])
+
+
+def south_report(a):
+    study, p, g = a['south'], a['provinces'], a['gen']['南方五省区']
+    reg, gap = study['region'], study['gap']
+    sec, ter = reg['sectors'][1:3]
+    gd, gx, hn = [p[k]['monthly'] for k in ('广东','广西','海南')]
+    rain = a['weather']['hydro']
+    require(g['hydroDelta'] < 0 < g['totalDelta'] and rain['lancang'] < 0 < rain['wujiang'], '南方水电或控制区降水方向变化，需重审')
+    return report(a, 'ST-CSG-02', '南方五省区', '南方区域送受端协同', '枯水期跨省互济',
+        f"南方电网经营区前十个月用电增速高于全国{gap:g}个百分点。五省区10月单月资料不全，不能据此判断区域当月增速。",
+        '经营区累计由南方电网发布，并非五省区相加。云南、贵州缺单月直接记录，不计算五省区单月合计、同比和拉动。',
+        '以经营区公报核对累计增速及分产业贡献，分列省区单月资料；撤下由控制区降水推断蓄能、外送及区域平衡的结论。', [
+            metric(reg['scope'], CUM, '1—10月经营区用电同比', reg['yoy'], '%', '南方电网发布 · 非五省区加总', 'csg', decimals=1),
+            metric('全国', CUM, '1—10月全国用电同比', study['national']['cumulative']['yoy'], '%', '同期累计 · 国家能源局', 'nea', decimals=1),
+            metric('南方五省区', MONTH, '10月有单月用电资料', study['coverage'], '省区', '粤桂琼 · 广西为初步数据', 'gd gx hn annex', kind='derived', decimals=0),
+            gen_metric(a, '南方五省区'),
+        ], [
+            section('一、经营区用电增长主要受第二产业拉动',
+                f"南方电网经营区累计用电增速高于全国同期。2026年1—10月，经营区全社会用电量{pct(reg['yoy'])}，高于全国{gap:g}个百分点。"
+                f"第二产业用电占{sec['share']:g}%，{pct(sec['yoy'])}，按公布的占比和增速估算，拉动经营区用电增长约{sec['pull']:.2f}个百分点。第三产业用电{pct(ter['yoy'])}，对增量的贡献率为{ter['contribution']:g}%。", 'csg nea'),
+            section('二、单月用电只列有同期资料的省区',
+                f"五省区10月用电尚不具备合计条件。广东全社会用电量{gd['value']:.2f}亿千瓦时，{pct(gd['yoy'])}；广西初步数据为{gx['value']:.2f}亿千瓦时，{pct(gx['yoy'])}；海南{hn['value']:.2f}亿千瓦时，{pct(hn['yoy'])}。"
+                '云南、贵州缺单月直接记录。云南累计差分仅作参考，贵州规上工业增加值不能替代用电量。', 'gd gx hn annex monitor'),
+            section('三、区域规上发电增加，水电发电量减少',
+                f"五省区规上发电量增长与水电减发并存。10月规上工业发电量合计{g['total']:,.2f}亿千瓦时，较上年同月增加{g['totalDelta']:.2f}亿千瓦时，其中水电减少{abs(g['hydroDelta']):.2f}亿千瓦时。"
+                f"澜沧江景洪、乌江构皮滩一带代表点降水分别较常年偏少{abs(rain['lancang']):g}%、偏多{rain['wujiang']:g}%。点位降水不代表入库流量或跨省送电量。", 'gen weather'),
+            section('四、冬季互济能力取决于送受端高峰是否重叠',
+                '跨省互济能够提供多少晚峰支援，取决于同一时段送端可供电力和受端需求。若云贵低温与广东晚峰重叠，应先核对送端本地负荷、水库可用蓄能及既有外送安排，再与受端已计入的受电计划逐项核对。不能把各省最高负荷简单相加，也不能把合同电量当作临时支援能力。'),
+        ])
+
+
+def guangdong(a):
+    p, g = a['provinces']['广东'], a['gen']['广东']
+    m, y, w = p['monthly'], p['ytd'], p['weather']
+    gas, coal = a['local']['S5122457'], a['local']['S5134474']
+    require(gas['change'] > coal['change'] > 0 and g['totalDelta'] > 0 and 0 < m['yoy'] < y['yoy']
+            and y['contribution'] > 50 and w and w['delta'] > 0, '广东增速、气温或燃料涨幅方向变化，需重审')
+    return report(a, 'ST-GD-03', '广东', '南方受端负荷中心', '晚峰气源及受电条件',
+        '广东10月用电和规上发电均较上年同期增加。广州两类燃料报价涨幅不同，尚不能据此解释年度交易电价。',
+        '发用电差额不代表净受电或供电缺口；未核定到厂成本、连续供气和同期受电条件，不判断气电可用容量。',
+        '区分月值与经营区累计、发用电与受电；改用同月报价均值，不以异日单价推断成本传导、年度电价和可顶峰容量。', [
+            use_metric(p), gen_metric(a, '广东'),
+            metric('广州', '2026-11', '11月液化天然气到货均价', gas['value'], '元/吨', f"{gas['n']}次报价均值 · 比2月上涨{gas['change']:.1f}%", 'S5122457', kind='derived', decimals=1),
+            metric('广州港', '2026-11', '11月进口动力煤到岸均价', coal['value'], '元/吨', f"{coal['n']}次报价均值 · 比2月上涨{coal['change']:.1f}%", 'S5134474', kind='derived', decimals=1),
+        ], [
+            section('一、广东单月用电增速低于累计增速',
+                f"广东对经营区累计用电增量的贡献超过一半。南方电网披露，2026年1—10月广东全社会用电量{pct(y['yoy'])}，对经营区增量的贡献率为{y['contribution']:g}%。"
+                f"按广东月度序列，10月用电量{m['value']:.2f}亿千瓦时，较上年同月增加{m['increment']:.2f}亿千瓦时，{pct(m['yoy'])}。累计贡献率不代表单月贡献。", 'gd csg'),
+            section('二、规上发电增量不能直接折算为受电变化',
+                f"广东规上工业发电量较上年同期增加。10月全省规上工业发电量{g['total']:.2f}亿千瓦时，比上年同月增加{g['totalDelta']:.2f}亿千瓦时。该表未涵盖全部分布式发电，用电与规上发电之差并非净受电量或供电缺口。"
+                f"广州代表点降温度日数由上年同期{w['prior']:.1f}升至{w['current']:.1f}摄氏度日，不能据此还原全省用电增速。", 'gen gd weather'),
+            section('三、液化天然气报价涨幅大于进口动力煤',
+                f"按各月报价算术平均，广州液化天然气价格涨幅较大。11月广州液化天然气到货价平均为{gas['value']:,.1f}元/吨，比2月上涨{gas['change']:.1f}%；广州港进口动力煤到岸价平均为{coal['value']:,.1f}元/吨，上涨{coal['change']:.1f}%。"
+                '两者热值和发电效率不同，还需核对到厂合同价及单位电量燃耗，不能据此解释年度交易均价。', 'S5122457 S5134474'),
+            section('四、气电晚峰保障须同时核对流量和持续时间',
+                '晚峰可供电力既取决于机组可用容量，也取决于能否连续供气。可先按拟保障出力和单位发电耗气量反算每小时需气量，再结合持续时长核算总用气量。若只有日供气总量，仍需核实高峰小时可交付气量及其他用户用气安排，不能将装机容量全额计入可用出力。'),
+        ])
+
+
+def guangxi(a):
+    p, g = a['provinces']['广西'], a['gen']['广西']
+    m, y = p['monthly'], p['ytd']
+    rain = a['weather']['hydro']['hongshui']
+    require(rain < 0 and g['hydroDelta'] < g['totalDelta'] < 0 < g['coalpowerDelta'] and 0 < m['yoy'] < y['yoy']
+            and m['servicesYoy'] > m['industrialYoy'], '广西用电或水电方向变化，需重审')
+    return report(a, 'ST-GX-04', '广西', '南方区域多电源受端', '枯水期可用出力',
+        '广西10月工业用电增加，规上工业增加值下降。水电发电量低于上年同期，核对迎峰能力还需掌握水库蓄能。',
+        '用电为广西电网初步数据。规上发电量与全社会用电量不能相减推定净受电，单点降水不能替代入库流量。',
+        '补列全社会单月和累计，区分工业用电与规上工业增加值；撤下用规上发电推算自给率、降水推算蓄能的判断。', [
+            use_metric(p), metric('广西', CUM, '1—10月'+DEMAND, y['value'], KWH, pct(y['yoy'])+' · 初步数据', 'gx', kind='preliminary', yoy=y['yoy']),
+            gen_metric(a, '广西'), gen_metric(a, '广西', 'hydro'),
+        ], [
+            section('一、第三产业用电增速高于工业',
+                f"广西单月用电增速低于前十个月累计增速。据广西电网初步数据，2026年10月全社会用电量{m['value']:.2f}亿千瓦时，{pct(m['yoy'])}；1—10月累计{y['value']:,.2f}亿千瓦时，{pct(y['yoy'])}。"
+                f"10月工业用电{m['industrial']:.2f}亿千瓦时，{pct(m['industrialYoy'])}；第三产业用电{m['services']:.2f}亿千瓦时，{pct(m['servicesYoy'])}。", 'gx'),
+            section('二、工业生产与用电变化方向不同',
+                f"工业用电增加不等于规上工业增加值同步增长。10月广西规上工业增加值{pct(p['ind'])}，与工业用电变化方向相反。前者反映规模以上企业可比价增加值，后者统计工业用电实物量。"
+                '分辨行业结构和用电强度的作用，需要对照有色金属、建材等行业的同口径产量及用电量。', 'gx '+p['indSource']),
+            section('三、水电减发与煤电增发同时出现',
+                f"广西规上发电量变动小于水电发电量变动。10月规上工业发电量{g['total']:.2f}亿千瓦时，较上年同月减少{abs(g['totalDelta']):.2f}亿千瓦时，其中水电减少{abs(g['hydroDelta']):.2f}亿千瓦时、煤电增加{g['coalpowerDelta']:.2f}亿千瓦时。"
+                f"红水河天生桥、百色一带代表点降水较常年同期偏少{abs(rain):g}%，不能据此判断水库蓄能或水电减发原因。", 'gen weather'),
+            section('四、分别核对工业用电和公用电网负荷',
+                '工业企业自备电源运行方式变化，可能改变公用电网承担的负荷。若自备机组检修而生产负荷不变，企业向电网购电可能增加，全社会用电量却未必同步上升。迎峰期间需把大用户购电变化与水电可用出力、跨省受电安排放在同一时段核对，再判断公用电网供需变化。'),
+        ])
+
+
+def yunnan(a):
+    p, g = a['provinces']['云南'], a['gen']['云南']
+    y, d = p['ytd'], a['south']['delta']
+    rain = a['weather']['hydro']
+    require(d['kind'] == 'derived' and d['yoy'] > 0 and y['yoy'] > 0 and max(rain['lancang'], rain['jinsha']) < 0
+            and g['hydroDelta'] < g['totalDelta'] < 0 < g['windSolarDelta'], '云南差分或水电方向变化，需重审')
+    return report(a, 'ST-YN-05', '云南', '水电送端', '枯水期蓄能与外送',
+        '云南前十个月用电增长，10月缺单月直接记录。同期规上水电减发，风电和太阳能发电合计增加。',
+        '云南10月累计差分仅作旁证，不能作为单月直接发布值或纳入五省区合计。代表点降水不能判定水库蓄能。',
+        '标明两年同期累计数的差分及其限制；撤下铝硅负荷率、出汛时点与枯水期紧平衡等无直接依据的判断。', [
+            metric('云南', CUM, '1—10月'+DEMAND, y['value'], KWH, pct(y['yoy']), 'yn10', yoy=y['yoy']),
+            metric('云南', MONTH, '10月用电累计差分', d['value'], KWH, '推算 · 非单月发布值', 'yn10 yn09 ynPrior10 ynPrior09', kind='derived', yoy=d['yoy']),
+            gen_metric(a, '云南'), gen_metric(a, '云南', 'hydro'),
+        ], [
+            section('一、用电增长以累计公布数为准',
+                f"云南全社会用电累计增长，单月直接记录仍待补充。2026年1—10月全省用电量{y['value']:,.2f}亿千瓦时，{pct(y['yoy'])}。10月规上工业增加值{pct(p['ind'])}，反映工业生产变化，并非工业用电增速。"
+                '在取得分行业用电资料前，尚不能判断电解铝和工业硅对当月用电增量的贡献。', 'yn10 monitor '+p['indSource']),
+            section('二、累计差分只作单月用电旁证',
+                f"相邻两期累计电量之差可能包含前期修订。以当年1—10月累计减去1—9月累计，推算10月用电量为{d['value']:.2f}亿千瓦时。上年按相同方法计算为{d['base']:.2f}亿千瓦时，两者相比约增长{d['yoy']:.2f}%。"
+                '这一结果不是统计部门直接公布的单月值，不纳入五省区单月合计。', 'yn10 yn09 ynPrior10 ynPrior09'),
+            section('三、水电减发幅度大于规上发电总量降幅',
+                f"云南规上水电减发与风光增发同时出现。10月规上工业发电量{g['total']:.2f}亿千瓦时，较上年同月减少{abs(g['totalDelta']):.2f}亿千瓦时。其中水电减少{abs(g['hydroDelta']):.2f}亿千瓦时，风电和太阳能发电合计增加{g['windSolarDelta']:.2f}亿千瓦时。"
+                f"景洪、攀枝花代表点降水分别较常年偏少{abs(rain['lancang']):g}%和{abs(rain['jinsha']):g}%，不能据此判定流域转枯日期。", 'gen weather'),
+            section('四、枯水期持续供电与高峰出力分开校核',
+                '枯水期可供电量取决于期初蓄能和后续来水，晚峰可用出力还受当日水位和供电时长制约。应对照澜沧江、金沙江主要水库的入库流量和蓄能变化，分别核对省内用电与既定外送安排。若来水持续偏少，应先测算汛前可供电量，再评估临时外送余力。'),
+        ])
+
+
+def guizhou(a):
+    p, g = a['provinces']['贵州'], a['gen']['贵州']
+    rain = a['weather']['hydro']['wujiang']
+    require(g['hydroDelta'] < 0 < rain and p['ind'] > 0 and g['coalpowerDelta'] > 0, '贵州工业、降水或水电方向变化，需重审')
+    return report(a, 'ST-GZ-06', '贵州', '水火互济送端', '低温时段供需',
+        '贵州本期缺少全社会用电量直接记录。乌江代表点降水偏多与全省规上水电减发并存，不能据此判定蓄能充足。',
+        '贵州10月单月和1—10月累计用电均待补，规上工业增加值及发电量均不代替用电，不以项目容量推算算力贡献。',
+        '取消由工业增加值推断用电排名、算力贡献和煤电库存的判断；区分点位降水、发电量与入库流量。', [
+            use_metric(p), metric('贵州', MONTH, '10月规上工业增加值同比', p['ind'], '%', '可比价 · 非用电增速', p['indSource'], decimals=1),
+            gen_metric(a, '贵州'), gen_metric(a, '贵州', 'hydro'),
+        ], [
+            section('一、工业增加值增长，电量资料有待补齐',
+                f"贵州工业生产增速不能代替全社会用电增速。2026年10月，全省规模以上工业增加值{pct(p['ind'])}。本期资料未收录贵州10月单月及1—10月累计全社会用电量和同比，暂不判断其在五省区中的增速位次。"
+                '电力市场交易电量也不能代替同期全社会用电量。', 'annex monitor '+p['indSource']),
+            section('二、算力项目用电须区分投运和规划规模',
+                '算力项目对当期用电增长的贡献取决于投产进度和实际利用水平。核算贵安数据中心新增用电，应先区分信息设备容量和园区进线容量，再按投运月份核对计量电量，扣除基期已有负荷。项目自用发电与电网购电应分别列示，不能把规划容量直接折为当期新增用电。'),
+            section('三、乌江代表点降水与全省水电变化方向不同',
+                f"代表点降水偏多并不意味着水电同步增发。10月乌江构皮滩、遵义一带代表点降水较常年同期偏多{rain:g}%。全省规上工业发电量{g['total']:.2f}亿千瓦时，水电较上年同月减少{abs(g['hydroDelta']):.2f}亿千瓦时，煤电增加{g['coalpowerDelta']:.2f}亿千瓦时。"
+                '两项比较的地域和基期均不同，入库流量和水库蓄能需另核。', 'gen weather'),
+            section('四、低温时段重点校核居民采暖与外送安排',
+                '低温持续时间和居民采暖负荷同时率会影响冬季晚峰需求。若寒潮与风电出力下降重叠，应结合本地实测负荷、煤电可用容量、水库可用蓄能和同期外送安排，分时段核算供需余量。缺少同期实测资料时，不能以经验表中的采暖占比直接判定电力偏紧。'),
+        ])
+
+
+def hainan(a):
+    p, g = a['provinces']['海南'], a['gen']['海南']
+    m, y, w = p['monthly'], p['ytd'], p['weather']
+    require(m['yoy'] > y['yoy'] > 0 and g['totalDelta'] > 0 and w and w['delta'] > 0, '海南用电、发电或气温方向变化，需重审')
+    return report(a, 'ST-HN-07', '海南', '海岛电力供需', '假日负荷与跨海受电',
+        '海南10月全社会用电增速高于前十个月累计增速，海口降温度日数增加。现有资料不能分解旅游和充电用电贡献。',
+        '经营区报道仅列海南累计增速，不能用不完整月份之和补列累计电量。海口代表点不能代表全省气温。',
+        '分开直接月值与累计增速，不再以不完整月份之和代替累计；撤下封关、检修及旅游对用电的未经核实归因。', [
+            use_metric(p), metric('海南', CUM, '1—10月全社会用电同比', y['yoy'], '%', '经营区报道未列累计电量', 'csg', decimals=1),
+            gen_metric(a, '海南'), metric('海口', MONTH, '10月海口降温度日数', w['current'], '摄氏度日', f"上年同月{w['prior']:.1f} · 基准温度24℃", 'weather', decimals=1),
+        ], [
+            section('一、单月用电增速高于累计增速',
+                f"海南单月用电增量需结合上年基数观察。2026年10月全社会用电量{m['value']:.2f}亿千瓦时，较上年同月增加{m['increment']:.2f}亿千瓦时，{pct(m['yoy'])}。南方电网披露海南1—10月用电{pct(y['yoy'])}，未列累计电量。"
+                '不同月份披露范围不一，不以部分月份合计代替前十个月累计数。', 'hn csg'),
+            section('二、气温与服务业用电的作用尚需分辨',
+                f"海口降温需求的气象指标高于上年同期。以日均温24摄氏度为基准，海口代表点10月降温度日数为{w['current']:.1f}摄氏度日，上年同月为{w['prior']:.1f}摄氏度日。"
+                '这一变化不能直接折为全省空调用电增量。辨别旅游和充换电的贡献，还需核对住宿餐饮、交通服务等行业的月度用电量。', 'weather'),
+            section('三、省内发电和跨海受电需分别核实',
+                f"海南省内规上发电量较上年同期增加。10月全省规上工业发电量{g['total']:.2f}亿千瓦时，较上年同月增加{g['totalDelta']:.2f}亿千瓦时。全社会用电还涉及规上统计未覆盖的电源，不能把两者差额视为跨海净受电量。"
+                '评估高峰时段对岛外供电的依赖，应核对同期实际受电功率。', 'gen hn'),
+            section('四、节假日重点跟踪充电与商业负荷是否重叠',
+                '节假日用电增长对晚峰的影响取决于负荷出现时间。可对照普通周末和节假日的分时负荷，分别观察交通枢纽充电、酒店空调和商业照明的高峰时刻。若高峰重叠，再结合省内可用电源和同期跨海受电能力评估保供压力，不以充电设施额定功率之和代替同时负荷。'),
+        ])
+
+
+def east(a):
+    region = '华东五省市'
+    g = a['gen'][region]
+    require(g['totalDelta'] < 0 < g['windSolarDelta'] and g['coalpowerDelta'] < 0, '华东发电结构变化，需重审')
+    return report(a, 'ST-EC-08', '华东（沪苏浙皖闽）', '华东受端样本', '晚峰外来电落实情况',
+        '华东五省市10月规上发电量低于上年同期，风电和太阳能发电合计增加。外来电在晚峰的保障作用须按同期受电功率核实。',
+        '沪苏浙皖闽为本期样本，不等同于全部受端。全社会用电与规上发电差额不能认定为实际净受电。',
+        '改列五省市同期规上发电，撤回按发用电差额标注的年度净受电量及未核实的晚峰爬坡、跨区交易规模。', [
+            gen_metric(a, region), gen_metric(a, region, 'windSolar'), gen_metric(a, '江苏'), gen_metric(a, '浙江'),
+        ], [
+            section('一、五省市规上发电量低于上年同期',
+                f"华东受端样本的规上发电量有所减少。按上海、江苏、浙江、安徽、福建分省月表合计，2026年10月规上工业发电量{g['total']:,.2f}亿千瓦时，比上年同月减少{abs(g['totalDelta']):.2f}亿千瓦时。"
+                f"其中江苏、浙江分别为{a['gen']['江苏']['total']:.2f}亿和{a['gen']['浙江']['total']:.2f}亿千瓦时。上述数据反映本地发电，不代表同期用电变化。", 'gen'),
+            section('二、风光增发与煤电减发不能直接解释受电变化',
+                f"本地不同电源发电量变化方向不一。10月五省市规上风电和太阳能合计发电{g['windSolar']:.2f}亿千瓦时，比上年同月增加{g['windSolarDelta']:.2f}亿千瓦时；煤电减少{abs(g['coalpowerDelta']):.2f}亿千瓦时。"
+                '还需掌握未纳入规上统计的分布式发电和跨省交换电量，不能将全社会用电与规上发电之差作为净受电量。', 'gen'),
+            section('三、寒潮晚峰应核对外来电同时可用水平',
+                '受端最需关注的是采暖负荷上升时外来电能否同步增加。若送受端同时遭遇寒潮，月度购电计划不变，晚峰可追加的受电功率仍可能收窄。评估这一风险，应将跨区计划、实际受电和送端同期可用余量对照，避免把已列入基准的合同受电再次计为临时支援。'),
+            section('四、区分日落前后负荷变化和本地调节能力',
+                '评估日落前后净负荷变化，既要看居民和商业用电，也要看分布式光伏出力。应先区分电网供电负荷和全社会负荷，再对照同日光伏出力、区外受电功率及抽水蓄能可持续发电时长。若仅有月度发电量，不宜给出晚峰爬坡幅度或本地调节资源不足的具体规模。'),
+        ])
+
+
+def northwest(a):
+    region = '华北西北七省区'
+    g = a['gen'][region]
+    require(g['windSolarDelta'] > g['totalDelta'] > 0 > g['coalpowerDelta'], '七省区发电结构变化，需重审')
+    return report(a, 'ST-NW-09', '华北和西北（蒙晋陕甘青宁新）', '华北和西北送端样本', '供热期外送余力',
+        '七省区10月规上风光发电增量超过规上发电总增量。供热期需分别核对午间消纳空间与晚峰外送余力。',
+        '七省区为送端样本。规上发电量、跨省结算电量和高峰可外送功率不能相互替代。',
+        '取消以发用电差额加总净外送、由装机推断消纳受阻的结论；分开供热约束与晚峰外送条件。', [
+            gen_metric(a, region), gen_metric(a, region, 'windSolar'), gen_metric(a, '内蒙古', 'windSolar'), gen_metric(a, '新疆', 'windSolar'),
+        ], [
+            section('一、七省区风光发电增量超过发电总增量',
+                f"送端样本规上发电量增加，电源结构发生变化。内蒙古、山西、陕西、甘肃、青海、宁夏、新疆七省区2026年10月规上工业发电量合计{g['total']:,.2f}亿千瓦时，比上年同月增加{g['totalDelta']:.2f}亿千瓦时。"
+                f"其中风电和太阳能合计增加{g['windSolarDelta']:.2f}亿千瓦时，煤电减少{abs(g['coalpowerDelta']):.2f}亿千瓦时。", 'gen'),
+            section('二、风光发电增加不等于跨区外送增加',
+                f"七省区风光发电的消纳去向仍需核对。10月规上风电和太阳能发电量合计{g['windSolar']:.2f}亿千瓦时，其中内蒙古{a['gen']['内蒙古']['windSolar']:.2f}亿千瓦时、新疆{a['gen']['新疆']['windSolar']:.2f}亿千瓦时。"
+                '本地用电和省际交换均会影响外送。汇总跨区电量应剔除样本内部交换，不能把各省规上发电与用电差额之和当作净外送。', 'gen'),
+            section('三、供暖期需单独核对午间消纳条件',
+                '供暖期午间调节空间受供热需求和风光出力共同影响。若供热负荷较高而本地用电较低，需核对供热电源可调范围、储热和储能可用空间以及受端增购条件。只有取得同期可发电量和实际消纳量，才能判断是否存在弃电，不能从风光月度增发直接推断。'),
+            section('四、晚峰外送以保障本地需求后的余量为准',
+                '送端外送能力应与本地用电按同一时段核算。若晚峰采暖需求上升且风电出力下降，需对照本地高峰需求、可用电源和已经承诺的外送功率，再评估追加支援的规模及持续时长。算力园区拟建容量不能计作当期负荷，未投运的储能也不能计入可用余量。'),
+        ])
+
+
+def europe_america(a):
+    world, prices = a['world'], a['prices']
+    us, eu, de, fr, uk = (world[k] for k in ('USA','EU','DEU','FRA','GBR'))
+    hh, ttf = prices['intl-henry'], prices['intl-gas-eu']
+    require(min(us['yoy'], eu['yoy']) > 0 and ttf['value'] > hh['value'], '欧美电力需求或基准气价方向变化，需重审')
+    return report(a, 'ST-INTL-10', '美国、欧盟与英国', '北美（PJM/ERCOT/CAISO）与欧洲（ENTSO-E/德法英）电网', '寒潮期间气电保障',
+        '美国10月、欧盟11月电力总需求均比上年同月增加。两地统计月份不同，不能据此比较同月增速或判断冬季供需。',
+        '国际总需求含厂用电和线损。本期不是四季度完整实绩，枢纽气价不等于电厂到厂价或批发电价。',
+        '固定美国与欧盟各自统计月、气价品种和单位，删除未经核实的年度预测、算力负荷率、极端天气出力及备用判断。', [
+            world_metric(a, 'USA'), world_metric(a, 'EU'),
+            metric('美国', '2026-11', '11月亨利枢纽天然气', hh['value'], hh['unit'], '现货月均价', 'intl-henry'),
+            metric('欧洲', '2026-11', '11月欧洲天然气基准价', ttf['value'], ttf['unit'], '荷兰交易枢纽月均价', 'intl-gas-eu'),
+        ], [
+            section('一、两地电力需求按各自统计月观察',
+                f"美国和欧盟电力总需求均高于各自上年同月。2026年10月美国电力总需求{us['value']:.2f}太瓦时，{pct(us['yoy'])}；11月欧盟27国为{eu['value']:.2f}太瓦时，{pct(eu['yoy'])}。"
+                f"其中德国、法国11月分别{pct(de['yoy'])}、{pct(fr['yoy'])}。英国另列，10月{uk['value']:.2f}太瓦时，{pct(uk['yoy'])}。总需求包括厂用电和线损，以上并非四季度累计数。", 'world'),
+            section('二、基准气价差异不等于发电成本差异',
+                f"欧洲天然气基准价格高于美国亨利枢纽价格。11月欧洲荷兰交易枢纽天然气现货月均价为每百万英热单位{ttf['value']:.2f}美元，美国亨利枢纽为{hh['value']:.2f}美元。"
+                '电厂采购还涉及合同定价、运输和储气费用，单位发电燃耗也有差异，不能按两地气价之比推算批发电价。', 'intl-gas-eu intl-henry'),
+            section('三、大用户并网规模不能替代同期实测负荷',
+                '美国部分地区算力项目集中接入可能改变负荷形态，但全国月度电力需求不能说明具体地区冬季峰值变化。应按供电区域核实项目并网、实际投运和负荷爬升情况，区分信息设备功率与园区总进线功率，并核对高峰时段的实测负荷，避免把排队容量算作当期新增需求。'),
+            section('四、严寒情景需联合核对燃料和跨境支援',
+                '持续严寒期间，采暖用气与发电用气可能在同一时段增加。评估气电保障水平，需核对储气设施可提取量、管道输送条件和电厂合同供气量。欧洲跨境支援还取决于相邻地区同期供需和既有送电安排，不能把平时净进口电量折作寒潮时可获得的额外支援功率。'),
+        ])
+
+
+def asia(a):
+    world, prices = a['world'], a['prices']
+    jp, ind, vn, my, sg = (world[k] for k in ('JPN','IND','VNM','MYS','SGP'))
+    lng, coal = prices['intl-lng-jp'], prices['intl-coal-au']
+    require(jp['yoy'] < 0 < min(ind['yoy'], vn['yoy'], my['yoy']), '亚太电力需求方向变化，需重审')
+    return report(a, 'ST-INTL-11', '日本、印度与东南亚', '日本（OCCTO/TEPCO）、印度（CEA）及东盟重点电网', '严寒与旱季供需条件',
+        '日本10月电力总需求低于上年同月，越南和马来西亚同期增长。印度和新加坡按各自资料期次单列。',
+        '月度总需求不代表地区最高负荷。日本液化天然气进口均价不是现货报价，不能据此判断严寒天气备用率。',
+        '分列各经济体的统计月，区分进口到岸均价与现货价格；撤下未经核实的日本备用率、东南亚算力负荷及增长预测。', [
+            world_metric(a, 'JPN'), world_metric(a, 'IND'), world_metric(a, 'VNM'),
+            metric('日本', '2026-11', '11月进口液化天然气', lng['value'], lng['unit'], '到岸月均价 · 非现货报价', 'intl-lng-jp'),
+        ], [
+            section('一、同月可比经济体的用电走势分化',
+                f"日本与东南亚部分经济体电力需求变化方向不同。2026年10月日本电力总需求{jp['value']:.2f}太瓦时，{pct(jp['yoy'])}；越南{vn['value']:.2f}太瓦时，{pct(vn['yoy'])}；马来西亚{my['value']:.2f}太瓦时，{pct(my['yoy'])}。"
+                f"印度9月为{ind['value']:.2f}太瓦时，{pct(ind['yoy'])}；新加坡8月为{sg['value']:.2f}太瓦时，{pct(sg['yoy'])}。不同月份不作同期排名。", 'world'),
+            section('二、进口燃料价格应区分合同和交货条件',
+                f"日本液化天然气进口均价反映当月到岸的合同组合。11月到岸均价为每百万英热单位{lng['value']:.2f}美元，不能作为现货报价。同期澳大利亚动力煤基准价为每吨{coal['value']:.1f}美元，采用离岸口径。"
+                '两者计量单位和交货条件不同，比较发电成本还须统一到厂热值和单位电量燃耗。', 'intl-lng-jp intl-coal-au'),
+            section('三、日本严寒时段供需须按地区核实',
+                '全国月度电力需求下降不意味着各地区冬季备用增加。若东京等地寒潮期间采暖需求集中上升，需核实同一时段的可用电源、进口液化天然气库存及其他地区可提供的支援。缺少对应气温情景和可用容量资料，不宜给出具体备用率或判断已经达到保障要求。'),
+            section('四、南亚和东南亚重点核对旱季供需',
+                '旱季保供压力取决于降水、蓄能和降温负荷是否同时变化。印度和越南宜分别对照水库蓄能、气温与日落后负荷，核实晚峰可持续出力。马来西亚和新加坡算力项目还需核对投产月份、计量边界和跨境购电安排，不以园区规划规模解释全国用电增长。'),
+        ])
+
+
+def build_reports(anchors):
+    return [fn(anchors) for fn in (national_report, south_report, guangdong, guangxi, yunnan, guizhou,
+                                   hainan, east, northwest, europe_america, asia)]
+
+
+def build_document(anchors=None):
+    reports = build_reports(load_anchors() if anchors is None else anchors)
+    domestic = sum(r['track'] == 'domestic' for r in reports)
+    return {
+        'schemaVersion': 1,
+        'moduleId': 'batch5-short-term-reliability-reports',
+        'title': '《短期电力供需形势与迎峰保供跟踪专报》（9篇国内高频 + 2篇国际季度）',
+        'updatedAt': ORIGINAL_DATE,
+        'correctionDate': CORRECTION_DATE,
+        'currentSeason': '2026—2027年迎峰度冬保供周期',
+        'editorialStandard': 'docs/writing-style.md & scripts/deepseek_engine.py (EXECUTIVE_BRIEFING_CHARTER)',
+        'layeringPrinciple': '按原编期保留近月实绩和迎峰跟踪。国内以2026年10月及1—10月为主，燃料报价和国际资料逐项列明统计月。华东受端和华北西北送端分开研判。',
+        'scopeBoundary': '原编日期不变。2026年12月13日勘误，待人工复核。原引文保留备查，数据依据按指标列示；条件分析不代表供需定级。',
+        'stats': {'totalReports':len(reports), 'domesticReports':domestic, 'internationalQuarterlyReports':len(reports)-domestic},
+        'reports': reports,
     }
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(
-        f"[BATCH5-SHORT-TERM-OK] wrote {OUT_PATH.relative_to(ROOT)} | "
-        f"total={len(reports)} (domestic={domestic_cnt}, international_quarterly={intl_cnt})"
-    )
+
+def write_document(doc, target):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf8', newline='\n')
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scope', choices=['all','domestic','international'], default='all')
+    parser.add_argument('--output', type=Path, default=OUT_PATH, help='Separate output path for offline comparison')
+    args = parser.parse_args()
+    doc = build_document()
+    if args.scope != 'all':
+        previous = args.output if args.output.is_file() else OUT_PATH
+        if previous.is_file():
+            old = {r['id']:r for r in json.loads(previous.read_text(encoding='utf8'))['reports']}
+            track = 'domestic' if args.scope == 'domestic' else 'international_quarterly'
+            doc['reports'] = [r if r['track'] == track else old[r['id']] for r in doc['reports']]
+    write_document(doc, args.output)
+    print(f"[BATCH5-SHORT-TERM-OK] {args.output} | total={len(doc['reports'])} | correction={CORRECTION_DATE} pending review")
+
+
+if __name__ == '__main__':
     main()

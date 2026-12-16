@@ -45,6 +45,15 @@ def main() -> None:
             fail(f"Chunk {cid} route must start with '#': {ch['r']}")
         by_mod[ch["m"]] = by_mod.get(ch["m"], 0) + 1
 
+    usage = json.loads((ROOT / 'data/knowledge/tool-usage.json').read_text('utf-8'))
+    tool_entries = {c['i'][5:]: c for c in chunks if c['i'].startswith('tool:')}
+    if set(tool_entries) != set(usage) or len(usage) != 26:
+        fail('Missing tool scope records or stale tool routes')
+    for key, ref in usage.items():
+        entry = tool_entries[key]
+        if entry['t'] != ref['name'] or entry['r'] != '#tools/' + key or ref['note'] not in entry['b']:
+            fail('Tool index does not match usage record: ' + key)
+
     pol_cnt = len(json.loads((ROOT / "data" / "policies.json").read_text(encoding="utf-8-sig"))["items"])
     hot_cnt = len(json.loads((ROOT / "data" / "hotspots.json").read_text(encoding="utf-8"))["topics"])
 
@@ -106,7 +115,7 @@ def main() -> None:
 
     print(
         f"[RAG-CORPUS-OK] {len(chunks)} chunks | {len(by_mod)} module families | "
-        f"{len(raw_bytes)/1024:.1f} KB | 100% platform coverage verified"
+        f"{len(raw_bytes)/1024:.1f} KB | module minimums and exact tool entries checked"
     )
 
 

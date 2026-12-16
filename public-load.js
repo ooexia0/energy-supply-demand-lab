@@ -73,6 +73,9 @@
         '<a href="#load/hvac" class="pl-mode-tab' + (activeTab === 'hvac' ? ' is-active' : '') + '">' +
           '<strong>全球空调降温与采暖负荷</strong><span>国内 · 东南亚 · 欧美 10 组冷热曲线 + 四大电网气温弹性 + 15 套开源库</span>' +
         '</a>' +
+        '<a href="#load/compare" class="pl-mode-tab' + (activeTab === 'compare' ? ' is-active' : '') + '">' +
+          '<strong>国内外负荷对比与回测</strong><span>五省区模型与 18 个电网 · 午间、晚峰、充电移峰</span>' +
+        '</a>' +
       '</nav>'
     );
   }
@@ -1095,6 +1098,9 @@
   }
 
   async function render(host, focus) {
+    if(focus==='compare') {
+      return window.LoadStudy.render(host);
+    }
     const isDC = typeof focus === 'string' && (focus === 'dc' || focus.startsWith('dc-'));
     const isHvac = typeof focus === 'string' && (focus === 'hvac' || focus.startsWith('hvac-'));
     host.innerHTML = '<section class="pl-view"><div class="pl-main" aria-live="polite">正在读取负荷曲线数据目录…</div></section>';

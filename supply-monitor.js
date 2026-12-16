@@ -199,11 +199,39 @@
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.title || '历史序列对比图')}">${grid}${lines}${xAxis}</svg>`;
   }
 
+  function isFullMonth(m) {
+    // The source's partial flag alone misses months with 27–30 observations.
+    if (!m || m.partial || !/^\d{4}-(0[1-9]|1[0-2])$/.test(m.ym)) return false;
+    const [year, month] = m.ym.split('-').map(Number);
+    return m.days === new Date(Date.UTC(year, month, 0)).getUTCDate();
+  }
+
+  function basinRow(b, baseline) {
+    const months = b.monthly || [];
+    const full = [...months].reverse().find(isFullMonth);
+    const latest = months.at(-1);
+    const partial = latest && !isFullMonth(latest) && latest.days > 0 ? latest : null;
+    const reference = String(b.climatologyBaseline || baseline || '').match(/\d{4}-\d{4}/)?.[0];
+    const rain = mm => Number.isFinite(mm) && mm >= 0 ? fmt(mm, 1) : '—';
+    const anomaly = reference && rain(full?.precipMm) !== '—' && Number.isFinite(full?.precipAnomPct)
+      ? signed(full.precipAnomPct) + '%' : '—';
+    return `<tr>
+      <td><strong>${esc(b.name)}</strong></td>
+      <td>${esc(b.province)}</td>
+      <td>${esc(full?.ym || '—')}</td>
+      <td class="num">${rain(full?.precipMm)}</td>
+      <td class="num">${anomaly}</td>
+      <td>${reference ? reference.replace('-', '—') + '年同月均值' : '待核'}</td>
+      <td class="num">${partial ? `${rain(partial.precipMm)}（${esc(partial.ym)}，已统计${esc(partial.days)}天）` : '—'}</td>
+      <td class="num">${rain(b.forecast14dSummary?.sumPrecipMm)}</td>
+    </tr>`;
+  }
+
   async function renderWeatherTab(box) {
-    box.innerHTML = '<p class="s1-notice">正在读取 Open-Meteo 三段式气象水文与度日数序列…</p>';
+    box.innerHTML = '<p class="s1-notice">正在读取 Open-Meteo 气温、降水与度日数序列…</p>';
     let wx;
     try { wx = await loadWeather(); } catch {
-      box.innerHTML = '<p class="s1-notice is-guard">气象水文数据包加载失败，请稍后刷新重试。</p>';
+      box.innerHTML = '<p class="s1-notice is-guard">气象数据包加载失败，请稍后刷新重试。</p>';
       return;
     }
     const stations = wx.stations || [];
@@ -217,8 +245,8 @@
       const alertCls = fc.alertTag && fc.alertTag !== '气温平稳' ? 'is-warn' : 'is-ok';
       box.innerHTML = `
         <div class="s1-notice">
-          <strong>数据机制（每日 06:40 自动同步，截至 ${esc(wx.referenceToday)}）</strong>：无缝拼接
-          <b>ERA5 历史定版实况（T−6 日前，深色实线）</b>、<b>近期同化实况（近 5 日，圆点实线）</b> 与
+          <strong>气象数据（基准日 ${esc(wx.referenceDate || wx.referenceToday || '待核')}，历史数据截至 ${esc(st.latestObsDate || '待核')}）</strong>：
+          <b>ERA5 历史再分析（T−6 日及以前，深色实线）</b>、<b>近期同化实况（近 5 日，圆点实线）</b> 与
           <b>未来 14 天预报（虚线阴影区，仅供短期保供压力预判，不混入历史实绩）</b>。
           <a class="s1-btn" style="margin-left:0.5rem" download href="./data/weather/monthly-degree-days.csv">下载 14 站月度度日数与降水距平 CSV ↓</a>
         </div>
@@ -238,7 +266,7 @@
           <div class="s1-card-head">
             <div>
               <h2>负荷中心与水电流域三段式逐日气温及月度冷暖度日数</h2>
-              <p>${esc(st.province)} · ${esc(st.name)}（${esc(st.role)}）— 未来 14 天最高 ${fmt(fc.maxTemp, 1)}℃ / 最低 ${fmt(fc.minTemp, 1)}℃，预计累计降水 ${fmt(fc.sumPrecipMm, 1)} mm</p>
+              <p>${esc(st.province)} · ${esc(st.name)}（${esc(st.group === 'hydro_basin' ? '流域控制区气象代表点' : st.role)}）— 未来 14 天最高 ${fmt(fc.maxTemp, 1)}℃ / 最低 ${fmt(fc.minTemp, 1)}℃，预计累计降水 ${Number.isFinite(fc.sumPrecipMm) ? fmt(fc.sumPrecipMm, 1) : '—'} mm</p>
             </div>
             <div class="s1-controls">
               <label>选择代表站
@@ -249,7 +277,7 @@
             </div>
           </div>
           <div class="s1-legend">
-            <span><i class="s1-swatch" style="background:#0f5c52"></i>ERA5 历史定版实况</span>
+            <span><i class="s1-swatch" style="background:#0f5c52"></i>ERA5 历史再分析</span>
             <span><i class="s1-swatch" style="background:#0ca678"></i>近5日同化实况</span>
             <span><i class="s1-swatch is-dashed"></i>未来14天预报</span>
             <span><i class="s1-swatch" style="background:#d96b27;height:8px"></i>月度降温度日 CDD26</span>
@@ -261,31 +289,15 @@
         <section class="s1-card">
           <div class="s1-card-head">
             <div>
-              <h3>西电东送四大水电流域控制区近期降水距平监测（常年基线：2021—2025 同月均值）</h3>
-              <p>按上游集水控制区归集降水，辅助判断滇电、黔电与桂电水电季节来水丰枯态势。</p>
+              <h3>四大水电流域控制区代表点降水</h3>
+              <p>代表点降水不是流域面雨量或入库流量，不能据此判断来水丰枯和水电顶峰能力。后者需另核入库流量、水库蓄能及调度计划。</p>
+              <p>仅完整自然月列示降水距平。非整月只列已统计天数和累计降水量；原始 CSV 中不足 25 天的降水距平按 30 天折算，不作整月比较。</p>
             </div>
           </div>
           <div class="s1-table-wrap">
             <table class="s1-table">
-              <thead><tr><th>流域控制代表区</th><th>关联送端省份</th><th>最新完整月</th><th class="num">完整月降水量(mm)</th><th class="num">完整月降水距平</th><th class="num">当月已观测降水(mm)</th><th class="num">未来14天预报降水(mm)</th><th>来水信号提示</th></tr></thead>
-              <tbody>
-                ${basins.map(b => {
-                  const fullM = [...(b.monthly || [])].reverse().find(m => !m.partial) || (b.monthly || []).at(-1) || {};
-                  const curM = (b.monthly || []).at(-1) || {};
-                  const anom = Number(fullM.precipAnomPct || 0);
-                  const sig = anom <= -30 ? ['is-alert', '显著偏枯（关注水电折减）'] : anom <= -15 ? ['is-warn', '偏枯关注'] : ['is-ok', '正常或偏丰'];
-                  return `<tr>
-                    <td><strong>${esc(b.name)}</strong></td>
-                    <td>${esc(b.province)}</td>
-                    <td>${esc(fullM.ym || '—')}</td>
-                    <td class="num">${fmt(fullM.precipMm, 1)}</td>
-                    <td class="num">${signed(anom, 1)}%</td>
-                    <td class="num">${fmt(curM.precipMm, 1)}（${esc(curM.ym || '')}）</td>
-                    <td class="num">${fmt(b.forecast14dSummary?.sumPrecipMm, 1)}</td>
-                    <td><span class="s1-tag ${sig[0]}">${sig[1]}</span></td>
-                  </tr>`;
-                }).join('')}
-              </tbody>
+              <thead><tr><th>控制区代表点</th><th>关联省份</th><th>最新完整月</th><th class="num">完整月降水量(mm)</th><th class="num">完整月降水距平</th><th>比较基期</th><th class="num">非整月累计降水(mm)</th><th class="num">未来14天预报降水(mm)</th></tr></thead>
+              <tbody>${basins.map(b => basinRow(b, wx.climatologyBaseline)).join('')}</tbody>
             </table>
           </div>
         </section>`;
@@ -513,7 +525,7 @@
           <div class="s1-card-head">
             <div>
               <h2>常用能源电力与宏观统计口径说明（共 ${items.length} 组核心易混口径）</h2>
-              <p>厘清全社会用电与规上发电、网供负荷与全口径负荷、南网与准国网对标、流域控制断面降水及电煤可用天数等统计边界。</p>
+              <p>厘清全社会用电与规上发电、网供负荷与全口径负荷、南网与准国网对标、流域控制区代表点降水及电煤可用天数等统计边界。</p>
             </div>
             <div class="s1-controls">
               <label>类别
@@ -546,8 +558,8 @@
     let tab = validTabs.includes(focus) ? focus : 'weather';
     mount.innerHTML = `
       <div class="s1-wrap">
-        <div class="s1-tabs" role="tablist" aria-label="气象水文与保供监测分栏">
-          <button type="button" data-s1-tab="weather" aria-pressed="${tab === 'weather'}">气象水文与度日数（Open-Meteo）</button>
+        <div class="s1-tabs" role="tablist" aria-label="气象与保供监测分栏">
+          <button type="button" data-s1-tab="weather" aria-pressed="${tab === 'weather'}">气温、降水与度日数（Open-Meteo）</button>
           <button type="button" data-s1-tab="coal-lng" aria-pressed="${tab === 'coal-lng'}">电煤库存运价与广东 LNG 挂牌价</button>
           <button type="button" data-s1-tab="south-econ" aria-pressed="${tab === 'south-econ'}">南方五省经济与分电源实绩</button>
           <button type="button" data-s1-tab="glossary" aria-pressed="${tab === 'glossary'}">常用统计口径说明（12组）</button>

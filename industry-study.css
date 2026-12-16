@@ -1,0 +1,58 @@
+/* Industry and provincial electricity panels. Shared typography comes from monthly-study.css. */
+.ix{scroll-margin-top:175px}
+.ix .mo-head header:last-child{margin-bottom:0}
+.ix .mo-head a{color:#ddf6ec;text-decoration:none;font-size:14px}
+.ix .mo-actions{gap:14px}
+.ix .mo-nav{gap:4px}.ix .mo-nav button{font-weight:600;font-size:14px;padding:9px 16px}
+.ix .mo-box{margin-top:13px}
+.ix .ix-note{padding:10px 14px;background:#ebf5f2;border-radius:5px;color:#165149;margin:12px 0;font-size:14px}
+.ix .ix-amber{background:#fff3e6;color:#724313}
+.ix .ix-key,.ix .ix-extremes{display:flex;align-items:center;flex-wrap:wrap;gap:5px 22px;font-size:13px;margin:13px 0 7px}
+.ix-key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#08796a;margin-right:6px}
+.ix .ix-key span+span::before{background:#c96b35}.ix .ix-blue span+span::before{background:#537aae}
+.ix-key small{margin-left:auto;font-size:12px;color:var(--muted)}
+.ix .ix-extremes{color:var(--muted);margin:5px 0 14px;gap:6px 30px}
+.ix-extremes b{color:var(--ink)}.ix-good{color:#087364}.ix-bad{color:#aa4b1f}
+.ix .ix-bars{padding:10px 0}
+.ix-pair{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:center;border-bottom:1px solid var(--rule);padding:6px 0}
+.ix-hrow{display:grid;grid-template-columns:1fr 72px;text-align:right;font-size:13px;align-items:center;gap:10px}
+.ix-track{height:12px;position:relative;background:#eff4f4;border-radius:2px}
+.ix-track::after{position:absolute;left:50%;height:22px;top:-5px;width:1px;content:"";background:#a9c0c0}
+.ix-track i{display:block;height:100%;position:absolute;border-radius:2px}
+.ix .ix-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.ix .ix-tiles>div{background:#f1f6f5;border-radius:6px;padding:13px;color:var(--muted);font-size:13px}
+.ix-tiles b{display:block;color:var(--ink);font-size:22px}
+.ix .mo-box .ix-compare tbody tr:first-child>*{background:#f2f7f6}
+.ix .ix-ref td:last-child{white-space:normal;min-width:185px;text-align:left}
+.ix .ix-alert:not(:empty),.ix .ix-local:not(:empty){margin-top:10px;color:#923811;font-weight:bold}
+.ix textarea{display:block;width:100%;padding:12px 14px;color:#193c3a;font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif;background:#fbfdfd;border:1px solid #b5cdca;border-radius:7px;resize:vertical;margin:8px 0 12px}
+.ix button[data-import]{background:#0c6a61;color:white}
+.ix .ix-controls{padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ix table{margin-top:8px}
+.ix details[open]{margin-top:8px}
+.ix .mo-plot svg{max-height:255px}
+@media(max-width:740px){
+.ix .mo-upper{font-size:11px;letter-spacing:0}
+.ix .mo-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ix .mo-nav button{font-size:12px;padding:6px 1px;line-height:1.2;min-height:39px}
+.ix .mo-nav button:last-child{grid-column:span 2}
+.ix .mo-head .mo-cards{grid-template-columns:1fr 1.25fr}
+.ix .mo-head .mo-cards small{font-size:11px}
+.ix .ix-controls{display:grid;gap:10px}
+.ix-controls label{justify-content:space-between}
+.ix .ix-tiles{grid-template-columns:1fr;gap:5px}
+.ix .ix-tiles>div{display:flex;align-items:center;justify-content:space-between;padding:9px}
+.ix-tiles b{font-size:17px}
+.ix .ix-key{font-size:12px;gap:4px 10px}.ix .ix-note{font-size:13px}.ix-pair{grid-template-columns:35px 1fr}.ix-hrow{font-size:12px;grid-template-columns:1fr 56px}
+.ix .ix-extremes{font-size:12px}.ix .mo-scroll{max-height:380px}
+}
+@media print{
+.ix .mo-box{break-inside:avoid}.ix .mo-head a,.ix [data-csv],.ix textarea,.ix [data-import],.ix [data-reset]{display:none!important}
+.ix .mo-head header .mo-actions{display:none}
+.ix .mo-box header .mo-group{display:flex!important}
+.ix .mo-box header .mo-group select,.ix .mo-box header .mo-group label{appearance:none;border:0;font-size:11px;min-height:0;padding:0}
+.ix .ix-note,.ix .ix-key,.ix .ix-extremes{font-size:11px}
+.ix .mo-plot svg{max-height:172px}
+.ix .ix-ref td:last-child{min-width:60px}
+.ix table.ix-ref :is(td,th){font-size:9px;padding:3px}
+}

@@ -1,0 +1,53 @@
+/* Scoped to the AIDC article; the fuel tool shares the hs-* scaffolding. */
+.park-schedule { min-width:0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.park-schedule .hs-tool-grid > *, .park-schedule .hs-kpis > div { min-width:0; }
+.park-schedule .hs-presets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.park-schedule [data-preset="example"] { grid-column:1/-1; }
+.park-schedule [data-preset="example"] strong { display:inline; margin-right:10px; }
+.park-schedule h3 { margin:16px 0 8px; color:#164e46; font-size:15px; }
+.park-schedule .hs-field > span { flex-wrap:wrap; }
+.park-schedule .hs-kpis > div { padding:10px; }
+.park-schedule .hs-kpis strong { font-size:clamp(19px,1.7vw,25px); }
+.park-schedule .hs-kpis strong small { display:inline-block; }
+.park-schedule .hs-kpis em { display:block; margin-top:4px; }
+.park-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.park-fields label { min-width:0; color:#36584e; font-size:12.5px; }
+.park-fields label:nth-child(4) { grid-column:span 2; }
+.park-fields input, .park-fields select { display:block; box-sizing:border-box; min-width:0; width:100%; max-width:100%; margin-top:4px; padding:6px; min-height:36px; font:inherit; border:1px solid #b6cfc5; border-radius:5px; background:#fff; color:#163f36; }
+.park-fields input:invalid { border-color:#ad5916; }
+.park-point { grid-template-columns:minmax(208px,1.2fr) minmax(0,1fr); }
+.park-schedule .park-note, .park-schedule .park-power { margin:8px 0; font-size:12.5px; line-height:1.75; color:#425f56; }
+.park-schedule .park-power { border-left:3px solid #0b6d63; padding:9px 12px; background:#e5f3ed; color:#153d35; font-size:14px; }
+.park-schedule .hs-bar { grid-template-columns:minmax(130px,13em) minmax(0,1fr) 64px; }
+.park-legend, .park-compare figcaption, .park-heading { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+.park-legend, .park-compare figcaption { font-size:12px; color:#36584e; }
+.park-legend { margin-top:14px; }
+.park-legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:5px; }
+.park-schedule .park-compare { margin-top:8px; padding:7px 10px; background:#fff; border:1px solid #d6e4dc; border-radius:7px; }
+.park-compare figcaption, .park-heading { justify-content:space-between; font-weight:650; }
+.park-compare figcaption span { font-weight:400; }
+.park-columns { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); margin-top:7px; text-align:center; font-size:11px; color:#53675e; }
+.park-columns > div > div { display:flex; justify-content:center; align-items:end; height:64px; border-bottom:1px solid #afc9bf; background:linear-gradient(transparent 49%,#edf2ef 49%,#edf2ef 51%,transparent 51%); }
+.park-columns i { display:block; width:32%; max-width:14px; border-radius:2px 2px 0 0; }
+.park-legend span:first-child::before, .park-columns i:first-child { background:#12695f; }
+.park-legend span:last-child::before, .park-columns i:last-child { background:#bc7115; }
+.park-columns span::after { content:"月"; }
+.park-sheet { border-top:1px solid #cbd9d0; margin:16px 0; padding-top:12px; }
+.park-heading h3 { margin:0; }
+.park-heading button { padding:7px 12px; border:1px solid #12695f; border-radius:6px; background:#12695f; color:#fff; cursor:pointer; font-size:13px; }
+.park-heading button:disabled { opacity:.55; cursor:not-allowed; }
+.park-scroll { overflow:auto; max-width:100%; }
+.park-scroll table { width:100%; border-spacing:0; border-collapse:separate; font-size:12px; white-space:nowrap; }
+.park-scroll th, .park-scroll td { text-align:right; padding:7px 9px; border-bottom:1px solid #dae5de; }
+.park-scroll th:first-child { position:sticky; left:0; text-align:left; background:#f4f9f6; }
+.park-scroll thead th, .park-scroll tfoot :is(th,td) { background:#e2eee9; color:#154b42; font-weight:650; }
+@media(max-width:600px) {
+  .park-schedule .hs-presets, .park-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .park-fields label:nth-child(4) { grid-column:auto; }
+  .park-point { grid-template-columns:minmax(0,1fr); }
+  .park-compare .park-columns span::after { content:none; }
+  .park-schedule .hs-bar { grid-template-columns:minmax(0,1fr) 64px; }
+}
+@media(max-width:380px) {
+  .park-schedule .hs-presets, .park-fields { grid-template-columns:minmax(0,1fr); }
+}

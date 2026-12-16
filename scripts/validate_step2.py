@@ -63,7 +63,12 @@ def main() -> int:
             E0 = sum(s["elecYiKwh"] for s in y0["sectors"]) + y0["residentialElecYiKwh"]
             ET = sum(s["elecYiKwh"] for s in yT["sectors"]) + yT["residentialElecYiKwh"]
             d_act = d_str = d_int = 0.0
-            for b_sec, t_sec in zip(y0["sectors"], yT["sectors"]):
+            target={s["id"]:s for s in yT["sectors"]}
+            assert len(target)==len(yT["sectors"])==len(y0["sectors"])
+            assert set(target)=={s["id"] for s in y0["sectors"]}
+            for b_sec in y0["sectors"]:
+                t_sec=target[b_sec["id"]]
+                assert min(b_sec["gdpYi"],t_sec["gdpYi"],b_sec["elecYiKwh"],t_sec["elecYiKwh"])>0
                 w = log_mean(t_sec["elecYiKwh"], b_sec["elecYiKwh"])
                 d_act += w * math.log(GT / G0)
                 d_str += w * math.log((t_sec["gdpYi"] / GT) / (b_sec["gdpYi"] / G0))

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T15:38:26Z",
+  "generatedAt": "2026-12-16T02:46:20Z",
   "mode": "shadow",
   "shadowWindow": {
     "start": "2026-12-10",
@@ -9,49 +9,896 @@
   "hardGateThresholdPct": 5.0,
   "circuitBreakerBatchRejectPct": 50.0,
   "circuitBreakerTripped": false,
-  "readyForHardGate": true,
-  "totalCards": 49,
-  "cleanCards": 48,
-  "flaggedCards": 1,
-  "batchFlaggedPct": 2.0,
-  "totalExemptTokens": 536,
-  "totalCheckedTokens": 837,
-  "totalMatchedTokens": 836,
-  "totalUnmatchedTokens": 1,
-  "tokenMatchRatePct": 99.88,
-  "tokenUnmatchedRatePct": 0.12,
-  "matchTypeBreakdown": {
-    "unit_converted_match(energy_twh)": 61,
-    "exact_or_0.5ulp_match": 536,
-    "approx_2.5pct_match": 66,
-    "small_structural_integer": 59,
-    "unit_converted_match(power_gw)": 79,
-    "approx_2.5pct_match(energy_twh)": 28,
-    "approx_2.5pct_match(power_gw)": 7,
-    "unmatched": 1
-  },
-  "flaggedCardDetails": [
+  "readyForHardGate": false,
+  "bindingFailures": 0,
+  "boundClaimCards": 17,
+  "boundClaimCount": 83,
+  "boundEvidence": [
+    {
+      "cardId": "TREND-WRL-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 31984.54,
+          "displayValue": 31984.5
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-10",
+          "unit": "%",
+          "value": 3.08,
+          "displayValue": 3.08
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 2.78,
+          "displayValue": 2.78
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026DemandTWh",
+          "period": "2026-01 至 2026-10",
+          "unit": "TWh",
+          "value": 26716.81,
+          "displayValue": 26716.8
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-WRL-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 10195.12,
+          "displayValue": 10195.1
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 3682.7,
+          "displayValue": 3682.7
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 42.48,
+          "displayValue": 42.5
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 17.44,
+          "displayValue": 17.4
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.hydroElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 13.94,
+          "displayValue": 13.9
+        },
+        {
+          "targetId": "WRL",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.nuclearElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 8.77,
+          "displayValue": 8.8
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-CHN-ENERGY",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalEnergyTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 45053.71,
+          "displayValue": 45053.7
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalEnergyYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 2.15,
+          "displayValue": 2.15
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.fossilEnergySharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 87.55,
+          "displayValue": 87.5
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.tfecAltPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 29.5,
+          "displayValue": 29.5
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.evSharePct",
+          "period": "2026-11 累计",
+          "unit": "%",
+          "value": 60.57,
+          "displayValue": 60.6
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-CHN-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 10486.27,
+          "displayValue": 10486.3
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-10",
+          "unit": "%",
+          "value": 3.18,
+          "displayValue": 3.18
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "china.national.sectoralPeriods.totalYiKWh",
+          "period": "2025全年",
+          "unit": "亿千瓦时",
+          "value": 103682,
+          "displayValue": 103682
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "china.national.sectoralPeriods.yoyPct",
+          "period": "2025全年",
+          "unit": "%",
+          "value": 5.0,
+          "displayValue": 5.0
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "china.national.sectoralPeriods.totalYiKWh",
+          "period": "2026年1—10月",
+          "unit": "亿千瓦时",
+          "value": 89442,
+          "displayValue": 89442
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "china.national.sectoralPeriods.yoyPct",
+          "period": "2026年1—10月",
+          "unit": "%",
+          "value": 3.7,
+          "displayValue": 3.7
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.perCapitaKWh",
+          "period": "2025",
+          "unit": "kWh/人",
+          "value": 7459.9,
+          "displayValue": 7460.0
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-CHN-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 3726.51,
+          "displayValue": 3726.5
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 1842.81,
+          "displayValue": 1842.8
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 41.08,
+          "displayValue": 41.1
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 21.9,
+          "displayValue": 21.9
+        },
+        {
+          "targetId": "CHN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.hydroElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 13.25,
+          "displayValue": 13.2
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-CHN-PLANNING",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "power-plan-942.专栏1第8项.基期",
+          "period": "2025",
+          "unit": "亿千瓦",
+          "value": 5,
+          "displayValue": 5
+        },
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "power-plan-942.专栏1第8项.预期",
+          "period": "2030",
+          "unit": "亿千瓦",
+          "value": 9,
+          "displayValue": 9
+        },
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "power-plan-942.专栏1第9项.预期下界（严格大于）",
+          "period": "2030",
+          "unit": "%",
+          "value": 5,
+          "displayValue": 5
+        },
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "power-plan-942.专栏1第1项.预期",
+          "period": "2030",
+          "unit": "%",
+          "value": 35,
+          "displayValue": 35
+        },
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "capacity-114.二（一）煤电固定成本回收比例下限",
+          "period": "2026",
+          "unit": "%",
+          "value": 50,
+          "displayValue": 50
+        },
+        {
+          "targetId": "CHN",
+          "source": "data/policy-text/index.json",
+          "field": "coal-capacity-1501.二（二）×回收比例下限",
+          "period": "2026",
+          "unit": "元/(千瓦·年)",
+          "value": 165.0,
+          "displayValue": 165.0
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-USA-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 4532.14,
+          "displayValue": 4532.1
+        },
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-10",
+          "unit": "%",
+          "value": 3.04,
+          "displayValue": 3.04
+        },
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 2.89,
+          "displayValue": 2.89
+        },
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.worldSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 14.17,
+          "displayValue": 14.17
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-USA-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 1333.25,
+          "displayValue": 1333.2
+        },
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 370.44,
+          "displayValue": 370.4
+        },
+        {
+          "targetId": "USA",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 43.0,
+          "displayValue": 43.0
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-EU-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 2773.45,
+          "displayValue": 2773.4
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-11",
+          "unit": "%",
+          "value": 2.63,
+          "displayValue": 2.63
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 0.51,
+          "displayValue": 0.51
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.worldSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 8.67,
+          "displayValue": 8.67
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-EU-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 1199.53,
+          "displayValue": 1199.5
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 609.82,
+          "displayValue": 609.8
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 70.93,
+          "displayValue": 70.9
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 30.2,
+          "displayValue": 30.2
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.hydroElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 11.63,
+          "displayValue": 11.6
+        },
+        {
+          "targetId": "EU",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.nuclearElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 23.31,
+          "displayValue": 23.3
+        }
+      ],
+      "bindingErrors": []
+    },
     {
       "cardId": "TREND-JPN-ENERGY",
-      "targetId": "JPN",
-      "domainId": "energy",
-      "exemptCount": 12,
-      "checkedCount": 19,
-      "matchedCount": 18,
-      "unmatchedCount": 1,
-      "pass": false,
-      "unmatchedSamples": [
+      "section": "currentStatus",
+      "claims": [
         {
-          "section": "outlookTrend",
-          "display": "4,500",
-          "value": 4500.0,
-          "tolerance": 0.5,
-          "isRangeEndpoint": false,
-          "matched": false,
-          "matchType": "unmatched",
-          "context": "以上提升，一次能源消费总量在4,500太瓦时上下小幅波动，化石能源占比"
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalEnergyTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 4578.49,
+          "displayValue": 4578.5
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalEnergyYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": -0.75,
+          "displayValue": -0.75
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.fossilEnergySharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 85.68,
+          "displayValue": 85.7
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.tfecElecPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 31.47,
+          "displayValue": 31.47
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.evSharePct",
+          "period": "2026-11 累计",
+          "unit": "%",
+          "value": 4.63,
+          "displayValue": 4.6
         }
-      ]
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-JPN-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 1027.35,
+          "displayValue": 1027.3
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-10",
+          "unit": "%",
+          "value": -3.22,
+          "displayValue": -3.22
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandYoYPct",
+          "period": "2025",
+          "unit": "%",
+          "value": 1.22,
+          "displayValue": 1.22
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.worldSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 3.21,
+          "displayValue": 3.21
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026DemandTWh",
+          "period": "2026-01 至 2026-10",
+          "unit": "TWh",
+          "value": 757.28,
+          "displayValue": 757.3
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-JPN-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 322.91,
+          "displayValue": 322.9
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 98.45,
+          "displayValue": 98.5
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 33.05,
+          "displayValue": 33.0
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 12.03,
+          "displayValue": 12.0
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.hydroElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 7.23,
+          "displayValue": 7.2
+        },
+        {
+          "targetId": "JPN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.nuclearElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 9.16,
+          "displayValue": 9.2
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-IND-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 2094.11,
+          "displayValue": 2094.1
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-09",
+          "unit": "%",
+          "value": 8.36,
+          "displayValue": 8.36
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.worldSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 6.55,
+          "displayValue": 6.55
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.cagr2020_2025Pct",
+          "period": "2020—2025",
+          "unit": "%/年",
+          "value": 5.88,
+          "displayValue": 5.88
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.latestMonthYoYPct",
+          "period": "2026-09",
+          "unit": "%",
+          "value": 11.46,
+          "displayValue": 11.46
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-IND-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 555.46,
+          "displayValue": 555.5
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 190.01,
+          "displayValue": 190.0
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 27.13,
+          "displayValue": 27.1
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 14.82,
+          "displayValue": 14.8
+        },
+        {
+          "targetId": "IND",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.hydroElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 8.52,
+          "displayValue": 8.5
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-ASEAN-DEMAND",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.demandTWh",
+          "period": "2025",
+          "unit": "TWh",
+          "value": 1560.7,
+          "displayValue": 1560.7
+        },
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.ytd2026YoYPct",
+          "period": "2026-01 至 2026-08",
+          "unit": "%",
+          "value": 5.44,
+          "displayValue": 5.44
+        },
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.worldSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 4.88,
+          "displayValue": 4.88
+        },
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/electricity-demand.json",
+          "field": "snapshot.cagr2020_2025Pct",
+          "period": "2020—2025",
+          "unit": "%/年",
+          "value": 5.19,
+          "displayValue": 5.19
+        }
+      ],
+      "bindingErrors": []
+    },
+    {
+      "cardId": "TREND-ASEAN-GENERATION",
+      "section": "currentStatus",
+      "claims": [
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.totalCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 366.09,
+          "displayValue": 366.1
+        },
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.windSolarCapGW",
+          "period": "2025",
+          "unit": "GW",
+          "value": 48.46,
+          "displayValue": 48.5
+        },
+        {
+          "targetId": "ASEAN",
+          "source": "assets/public-data/world-energy.json",
+          "field": "snapshot.cleanElecSharePct",
+          "period": "2025",
+          "unit": "%",
+          "value": 27.05,
+          "displayValue": 27.1
+        }
+      ],
+      "bindingErrors": []
     }
-  ]
+  ],
+  "totalCards": 49,
+  "cleanCards": 49,
+  "flaggedCards": 0,
+  "batchFlaggedPct": 0.0,
+  "totalExemptTokens": 531,
+  "totalCheckedTokens": 820,
+  "totalMatchedTokens": 820,
+  "totalUnmatchedTokens": 0,
+  "tokenMatchRatePct": 100.0,
+  "tokenUnmatchedRatePct": 0.0,
+  "matchTypeBreakdown": {
+    "unit_converted_match(energy_twh)": 59,
+    "exact_or_0.5ulp_match": 525,
+    "approx_2.5pct_match": 63,
+    "small_structural_integer": 60,
+    "unit_converted_match(power_gw)": 78,
+    "approx_2.5pct_match(energy_twh)": 28,
+    "approx_2.5pct_match(power_gw)": 7
+  },
+  "flaggedCardDetails": []
 }
