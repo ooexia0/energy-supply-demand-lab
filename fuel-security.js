@@ -155,7 +155,7 @@
   function mount(container, options = {}) {
     container.innerHTML = `<section class="fuel-security" aria-label="广东典型晚峰条件测算">
       <div class="fs-heading"><h3>广东典型晚峰条件测算</h3><button type="button" data-fs-csv>导出本地 CSV</button></div>
-      <p>价格上涨不等于供气减少。以下示例及自设条件不代表广东实绩，不能据此判断实际供电缺口。手动填写数值后，研究助手仅作本地检索，刷新后可重新连接。</p>
+      <p>价格上涨不等于供气减少。以下示例及自设条件不代表广东实绩，不能据此判断实际供电缺口。手动填写数值后，数据检索助手仅作本地检索，刷新后可重新连接。</p>
       <div class="fs-modes" role="group" aria-label="晚峰条件示例">${Object.entries(modes).map(([key, name]) => `<button type="button" data-fs-scenario="${key}">${name}</button>`).join('')}</div>
       <div class="fs-inputs">${inputGroup(targetFields)}</div>
       <p class="fs-target" data-fs-threshold aria-live="polite"></p>

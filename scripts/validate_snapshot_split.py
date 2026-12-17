@@ -496,7 +496,7 @@ async function flushAsync() {
   const methods = new Map([
     ['#methods', ['研究方法库','data-rg-grid','输入课题选方法','应用举例','国家创新系统理论']],
     ['#methods/studio', ['rt-global','data-rtt-form','研究对象','多层次研判','#methods/design/d13']],
-    ['#methods/chat', ['研究助手','data-rc-form','data-rc-input','本地匹配','已选方法']],
+    ['#methods/chat', ['课题选法与方案助手','data-rc-form','data-rc-input','本地匹配','已选方法']],
     ['#methods/cases', ['应用案例','data-rg-grid','查看研究设计','人工智能']],
     ...['t43','f32','m04','p07','pe-gap-elasticity','d13'].map(id=>['#methods/read/'+id,['rg-detail','适用边界','需要哪些资料']]),
     ['#methods/theory',['rt-diagram','data-rt-edge','适用边界']],
@@ -516,12 +516,23 @@ async function flushAsync() {
   for (const id of Object.keys(require(path.join(ROOT,'rt-core.js')).bridges)) {
     methods.set('#methods/links/'+id, ['可配合使用的方法', 'href="#tools/'+id+'"', '#methods/theory/', '#methods/framework/']);
   }
-  routes.push(...methods.keys());
+  const indexed = JSON.parse(fs.readFileSync(path.join(ROOT,'assets/public-data/rag-corpus.json'),'utf8')).chunks;
+  for(const entry of indexed.filter(x=>x.r.startsWith('#methods/read/'))){
+    methods.set(entry.r,['rg-detail','适用边界','<h1>'+entry.t+'</h1>']);
+  }
+  const aliases = new Map([['#workbench','#load/lab/48'],['#verify','#load/lab/70']]);
+  routes.push(...methods.keys(),...aliases.keys());
   for (const r of routes) {
     locationObj.hash = r;
     await flushAsync();
     // Inspect the body, so that a page with a correct heading and a failed render is caught.
     const mount = mainEl.children.find(child => child.id === 'model-mount');
+    if (aliases.has(r)) {
+      const title=indexed.find(x=>x.r===aliases.get(r)&&x.m==='M23_workbench')?.t;
+      if (!html.includes('href="'+r+'"') || locationObj.hash!==r || !title ||
+          !(mount?.innerHTML||'').includes(title) || mainEl.innerHTML.includes('data-module-retry'))
+        throw new Error('Research alias did not open the intended page: '+r);
+    }
     if(methods.has(r)){
       const body=mount?.innerHTML||'';
       const missing=methods.get(r).filter(part=>!body.includes(part));

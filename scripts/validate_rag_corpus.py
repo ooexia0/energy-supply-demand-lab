@@ -5,6 +5,10 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+if __package__:
+    from .build_rag_corpus import research_catalogue
+else:
+    from build_rag_corpus import research_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_PATH = ROOT / "assets" / "public-data" / "rag-corpus.json"
@@ -54,6 +58,25 @@ def main() -> None:
         if entry['t'] != ref['name'] or entry['r'] != '#tools/' + key or ref['note'] not in entry['b']:
             fail('Tool index does not match usage record: ' + key)
 
+    menu = research_catalogue()
+    index = {x['i']: x for x in chunks}
+    for category, prefix in [('rows','method:'), ('cases','case:')]:
+        for item in menu[category]:
+            key = item['id']
+            doc = index.get(prefix + key, {})
+            if (doc.get('r') != '#methods/read/' + key or doc.get('t') != item['name']
+                    or item['limit'] not in doc['b'] or (key in usage and usage[key]['note'] not in doc['b'])):
+                fail('Missing or stale method, example or use limitation: ' + key)
+    for row in menu['rounds']:
+        number = str(row['round'])
+        doc = index.get('workbench:' + number, {})
+        if doc.get('r') != '#load/lab/' + number or doc.get('t') != row['title']:
+            fail('Missing or stale workbench entry: ' + number)
+    for key in [x['key'] for x in menu['entries']] + ['methods', 'methods/chat', 'methods/cases',
+                'methods/studio', 'methods/design', 'methods/compare', 'directory']:
+        if index.get('entry:' + key, {}).get('r') != '#' + key:
+            fail('Missing research route: ' + key)
+
     pol_cnt = len(json.loads((ROOT / "data" / "policies.json").read_text(encoding="utf-8-sig"))["items"])
     hot_cnt = len(json.loads((ROOT / "data" / "hotspots.json").read_text(encoding="utf-8"))["topics"])
 
@@ -79,6 +102,10 @@ def main() -> None:
         "M18_load_curves": 20,
         "M19_forecast_workbenches": 30,
         "M20_calendar_sources": 20,
+        "M21_methods": 134,
+        "M22_examples": 22,
+        "M23_workbench": 41,
+        "M24_research_routes": 20,
     }
     for mod, min_cnt in expected_mins.items():
         actual = by_mod.get(mod, 0)

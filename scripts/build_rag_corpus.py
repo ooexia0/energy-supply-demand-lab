@@ -94,6 +94,65 @@ process.stdout.write(JSON.stringify({
     return json.loads(res.stdout)
 
 
+def research_catalogue():
+    raw = subprocess.check_output(["node", "scripts/research_catalogue.cjs"], cwd=ROOT)
+    return json.loads(raw)
+
+
+def add_research_entries(add, usage):
+    """Only index published catalogue data. Never read user drafts or dialogue history."""
+    menu = research_catalogue()
+    names = {x["id"]: x["name"] for x in menu["rows"]}
+    for group, family in [("rows", "M21_methods"), ("cases", "M22_examples")]:
+        for item in menu[group]:
+            key = item["id"]
+            related = [names[k] for k in item.get("methods", [])]
+            words = [item["name"], item["group"], item["kind"], *item["tags"], *related]
+            intro = item["intro"]
+            if key == "p08":
+                words += ["政策效应", "政策评估", "对照组设计", "平行趋势"]
+                intro += "先划定政策覆盖对象和生效时间，再选同期未受影响、事前走势相近的对象作对照，核查其他政策冲击和外溢影响。"
+            if key in usage:
+                rule = usage[key]
+                label = "暂缓正式引用" if rule["level"] == "暂缓" else rule["level"]
+                intro = f"【{label}】{rule['note']} {intro}"
+            body = f"{intro} 适用边界：{item['limit']} 应用举例：{item['example']}"
+            if related:
+                body += " 可选方法：" + "、".join(related) + "。"
+            add(("case:" if group == "cases" else "method:") + key, family,
+                item["kind"], item["name"], "#methods/read/" + key,
+                " ".join(filter(None, words)), body)
+    for row in menu["rounds"]:
+        n = str(row["round"])
+        extra = {48:"研究工作台 研究任务 研究流程", 70:"本机自检 版本核对 资源完整性"}.get(row["round"], "")
+        add("workbench:" + n, "M23_workbench", row["group"], row["title"],
+            "#load/lab/" + n, f"第{n}轮 {row['group']} {row['title']} {extra}", row["description"])
+
+    def entry(key, title, words, note):
+        add("entry:" + key, "M24_research_routes", "功能导航", title, "#" + key,
+            f"{title} {words}", note)
+
+    for row in menu["entries"]:
+        key, note = row["key"], row["note"]
+        words = ""
+        if key == "load/risk/endurance":
+            words = "连续多日 限气 断供 减供 日供气 库存 跨日 七天 逐时 保供测算"
+            note += "按同一时段比较日供气量与小时流量受限的情景，结果取决于输入假设。"
+        elif key == "load/scenarios":
+            words = "保存研究包 导出研究包 下载研究包 恢复研究包 核对研究包"
+            note = "进入研究情景管理与对比，点击“保存研究包”下载文件。用“核对研究包”检查内容，需要继续工作时选择“恢复研究包”。研究包可能包含本机补录数据，请妥善保管。"
+        elif key == "data/updates":
+            words = "补录数据 数据更新 修订台账"
+        entry(key, row["title"], words, note)
+    entry("directory", "功能与页面索引", "全站目录 查找功能", "按栏目和关键词查找站内页面，可将检索结果导出为 CSV。")
+    entry("methods", "研究方法库", "综合研究工具箱 理论 模型 框架", "查阅适用问题、应用举例、材料要求和使用边界。")
+    entry("methods/cases", "应用案例", "示范课题 研究设计", "从示例了解研究问题、方法组合、资料要求和研究步骤。")
+    entry("methods/chat", "课题选法与方案助手", "选方法 课题匹配 AI 选法", "输入课题，按对象和问题匹配方法。网页默认本地匹配，连接个人 API 请使用本机版。")
+    entry("methods/studio", "课题工作台", "研究对象 研究范围", "选择研究对象、研究问题和资料条件，组织研究方案。")
+    entry("methods/design", "研究方案设计", "研究设计 方案草稿", "整理研究问题、方法路径、证据和成果用途。")
+    entry("methods/compare", "多层次研判", "国家 行业 公司 企业", "按不同层次核对影响传导、主体行为和需要补充的证据。")
+
+
 def build_rag_corpus() -> dict[str, Any]:
     chunks: list[dict[str, str]] = []
     seen_ids: set[str] = set()
@@ -134,7 +193,7 @@ def build_rag_corpus() -> dict[str, Any]:
         "数据（#data）：电力看经济、国际比较、分省发用电、气象与逐时负荷；政策（#policy）：原文与规划；"
         "观点（#views）：机构观点和预测对照；知识（#knowledge）：制度、参数、案例及图谱；"
         "研究（#briefs、#short-term、#trends）：周报、月报、专项及区域专报；"
-        "工具（#tools）：按核算、情景、方法示范和暂缓正式引用区分用途。"
+        "研究工作台（#workbench）可做研究专题，版本核对见 #verify。工具包括方法库（#methods）、课题选法（#methods/chat）和定量模型（#tools）。"
         + "；".join(f"{row['name']}（#tools/{code}）" for code, row in usage.items()),
     )
 
@@ -1664,6 +1723,7 @@ def build_rag_corpus() -> dict[str, Any]:
             rule['name'], f'#tools/{tool_id}', f"{rule['name']} {tool_id} {rule['level']}",
             '打开工具可查输入条件、计算原理和适用范围。')
 
+    add_research_entries(add, usage)
     # Compute module summary stats
     mod_counts: dict[str, int] = {}
     routes_set: set[str] = set()
@@ -1672,6 +1732,7 @@ def build_rag_corpus() -> dict[str, Any]:
         routes_set.add(ch["r"])
 
     domain_terms = [
+        "政策效应","对照组","研究包","连续多日","限气","课题选法","研究工作台","方法库","数据更新","版本核对",
         "北京","天津","河北","山西","内蒙古","蒙西","蒙东","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆",
         "全国","南方五省","南网","国网","长三角","珠三角","大湾区","京津冀","华东","华北","华中","西北","东北","西南",
         "中国","美国","欧盟","欧洲","日本","印度","东盟","德国","法国","英国","意大利","西班牙","韩国","澳大利亚","越南","印尼","马来西亚","泰国","新加坡","菲律宾","加拿大","墨西哥","巴西","俄罗斯","沙特","阿联酋","伊朗","卡塔尔","南非","土耳其","波兰","荷兰","瑞典","挪威","爱尔兰","得州",

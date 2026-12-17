@@ -96,7 +96,7 @@ function aidcTool(host,topic,r) {
           <label>检修起始月<select data-key="maintenanceMonth"><option value="auto">首个运行月</option>${monthOptions}</select></label>
           ${number('maintenanceHours','停运检修（小时）',0,8784)}
         </div>
-        <p class="park-note">检修从所选月初连续停运，可跨月，不跨年。无检修填 0。手动填写数值或时刻后，研究助手仅作本地检索，刷新后可重新连接。</p>
+        <p class="park-note">检修从所选月初连续停运，可跨月，不跨年。无检修填 0。手动填写数值或时刻后，数据检索助手仅作本地检索，刷新后可重新连接。</p>
         <h3>用电增量与供电方式</h3>
         <div class="park-fields">${number('stockPct','已计入基数（%）')}${number('migrationPct','区内迁移（%）')}${number('gridPct','网供占比（%）')}</div>
         <p class="park-note">前两项均占园区总用电，只扣除未重复计入、原址同期等量退出的区内迁移。区外迁入不扣。自备供电为网供以外的部分。</p>

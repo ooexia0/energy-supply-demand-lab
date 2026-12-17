@@ -31,7 +31,7 @@ exit /b 1
 if errorlevel 1 pause
 endlocal
 """
-GUIDE = """研究方法库与研究助手
+GUIDE = """研究方法库与课题选法助手
 
 1. 先解压所有文件。直接双击“研究方法库与研究助手.html”可浏览全部方法、应用案例和使用本地选法。打开外部模型、文献原文等链接需要联网。
 2. 使用个人 API 时，在 Windows 上双击“启动研究助手.cmd”。需要 Python 3.9 或以上版本，无需安装其他包。
@@ -44,15 +44,7 @@ GUIDE = """研究方法库与研究助手
 
 
 def make_index():
-    code = r"""
-const fs = require('fs');
-for(const name of ['core','scope','applications','general','theory-a','theory-b','theory-c','policy','frameworks','cases','design','methods','model-notes','gallery'])require('./rt-'+name);
-const source=fs.readFileSync('app.js','utf-8');
-const models=[...source.matchAll(/\{id:"([^"]+)",tier:"[^"]+",tab:"([^"]+)"/g)].map(([,id,tab])=>({id,tab}));
-const items=RTGallery.catalogue(RTCore.context(models)).rows;
-process.stdout.write(JSON.stringify(Object.fromEntries(items.map(x=>[x.id,{name:x.name,kind:RTGallery.kinds[x.kind],intro:x.intro,limit:x.limit}]))));
-"""
-    raw = subprocess.check_output(["node", "-e", code], cwd=ROOT)
+    raw = subprocess.check_output(["node", "scripts/research_catalogue.cjs", "--methods"], cwd=ROOT)
     data = json.loads(raw)
     if len(data) != 134 or any(not row.get('intro') or not row.get('limit') for row in data.values()):
         raise ValueError("Please check the public method menu.")

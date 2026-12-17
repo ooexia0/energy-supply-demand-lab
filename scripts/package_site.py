@@ -12,12 +12,14 @@ from package_series import package_series
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 ASSET = re.compile(r'((?:href|src)="\./)([^"?]+\.(?:css|js))"')
+STYLESHEET = re.compile(r'<link rel="stylesheet" href="\./([a-z0-9-]+\.[0-9a-f]{12}\.css)">')
 
 
-def stage_hashed_file(relative: Path, root=ROOT, site=SITE) -> str:
+def stage_hashed_file(relative: Path, root=ROOT, site=SITE, *, content=None) -> str:
     if relative.anchor or '..' in relative.parts:
         raise ValueError(f"Invalid site asset path: {relative}")
-    content = (root / relative).read_bytes()
+    if content is None:
+        content = (root / relative).read_bytes()
     digest = hashlib.sha256(content).hexdigest()[:12]
     versioned = relative.with_name(f"{relative.stem}.{digest}{relative.suffix}")
     dest = site / versioned
@@ -26,6 +28,26 @@ def stage_hashed_file(relative: Path, root=ROOT, site=SITE) -> str:
     # Also preserve unversioned path for direct inspection and fallback
     (site / relative).write_bytes(content)
     return "./" + versioned.as_posix()
+
+
+def bundle_styles(html, root, site):
+    """Join only adjacent, unconditional root styles. Preserve order and URL bases."""
+    links = list(STYLESHEET.finditer(html))
+    if len(links) < 2:
+        return html
+    if any(html[a.end():b.start()].strip() for a, b in zip(links, links[1:])):
+        raise ValueError("The stylesheet block must be contiguous.")
+    names = [link[1] for link in links]
+    if len(set(names)) != len(names) or any(n.startswith("lab-styles.") for n in names):
+        raise ValueError("Duplicate or reserved stylesheet name.")
+    parts = []
+    for name in names:
+        content = (site / name).read_bytes().removeprefix(b"\xef\xbb\xbf")
+        if re.search(rb'@(?:charset|import|namespace)\b', content, re.I):
+            raise ValueError(f"Review top-level CSS directives before bundling {name}.")
+        parts.append(content)
+    url = stage_hashed_file(Path("lab-styles.css"), root, site, content=b"\n".join(parts))
+    return html[:links[0].start()] + f'<link rel="stylesheet" href="{url}">' + html[links[-1].end():]
 
 
 def install_asset(match, root=ROOT, site=SITE):
@@ -69,6 +91,7 @@ def _stage(root, site):
     if updates.exists() and len(updates.read_text(encoding="utf-8-sig").strip().splitlines()) > 1:
         html = html.replace("<head>", "<head><script>window.LabPublicMonthUpdates=true;</script>", 1)
     html = ASSET.sub(lambda match: install_asset(match, root, site), html)
+    html = bundle_styles(html, root, site)
     (site / "index.html").write_text(html, encoding="utf-8")
     copytree(root / "assets", site / "assets", dirs_exist_ok=True)
     package_series(root / "data" / "lab-series", site / "assets" / "lab-series")

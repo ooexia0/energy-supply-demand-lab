@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import math
 import subprocess
 from build_batch6_assets import ROOT, OUT_DIR, read_zip_series
 from build_monthly_study import write
@@ -24,7 +25,7 @@ def build():
     result=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/sector_inputs.cjs')],cwd=ROOT))
     cnrows={q['ym']:q for q in national['rows']}
     def group(key,label,source,names,records):
-        if any(len(q['values'])!=len(names) or min(q['values'])<=0 or abs(q['total']-sum(q['values']))>2.001 for q in records):
+        if any(len(q['values'])!=len(names) or min(q['values'])<=0 or abs(q['total']-math.fsum(q['values']))>2.001 for q in records):
             raise ValueError(label+'分项超出总量或数据无效')
         return dict(id=key,name=label,source=source,names=names,history=records,**result['anchors'][key])
     cn=group('cn','全国','国家能源局等公开资料',['第一产业','第二产业','第三产业','城乡居民'],
@@ -39,7 +40,7 @@ def build():
         ym=r['period']
         subset=[metals[ym] if col=='M6314426' else float(r[col]) for col in GX_ORDER]
         a,b,c,h=q['values']
-        other=round(b-sum(subset),6)
+        other=round(b-math.fsum(subset),6)
         if not 0<other<b or abs(a+b+c+h-q['total'])>.02001:
             raise ValueError('广西第二产业分项待核对 '+ym)
         gxrows.append(dict(ym=ym,total=q['total'],secondary=b,values=[*subset,other,a,c,h],kind='month'))
@@ -60,7 +61,7 @@ def build():
         ym=r['period']
         vals=[float(r[k]) for k in ('industrial','advanced','charge','internet')]
         rates=[float(r[k+'_yoy']) for k in ('industrial','advanced','charge','internet')]
-        if not (0<vals[1]<vals[0]<=cnrows[ym]['levels'][2] and 0<sum(vals[2:])<=cnrows[ym]['levels'][3]):
+        if not (0<vals[1]<vals[0]<=cnrows[ym]['levels'][2] and 0<math.fsum(vals[2:])<=cnrows[ym]['levels'][3]):
             raise ValueError('行业与所属产业量值不符')
         focus.append(dict(ym=ym,values=vals,rates=rates,advanced=r['adv_name'],url=cnrows[ym]['url']))
     if [q['ym'] for q in focus]!=[f'2026-{m:02d}'for m in range(3,11)]:

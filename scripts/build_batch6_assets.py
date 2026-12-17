@@ -277,12 +277,15 @@ def read_zip_series(code: str) -> dict[str, float]:
     return {}
 
 
-def load_era5_monthly() -> dict[str, dict[str, dict]]:
+def load_era5_monthly(*, through: str | None = None) -> dict[str, dict[str, dict]]:
     by_st: dict[str, dict[str, dict]] = defaultdict(dict)
     with (ROOT / "data" / "weather" / "monthly-degree-days.csv").open("r", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             sid = r["station_id"]
             ym = r["year_month"]
+            # Freeze each study at its published cutoff before parsing rolling rows.
+            if through is not None and ym > through:
+                continue
             by_st[sid][ym] = {
                 "days": int(float(r["observed_days"])),
                 "tMean": float(r["t_mean_c"]),
@@ -322,6 +325,8 @@ def cny_month_weight(ym: str) -> float:
     return round(w_sum, 3)
 
 
+# These aggregates enter sealed study inputs. Built-in float sum changed in
+# Python 3.12. Use the same compensated calculation across supported runtimes.
 def weather_adjustment(weather, ym, bc, bh, bny, cutoff=None):
     """Compare the previous ten available same-month degree days with the actual prior year."""
     cutoff = cutoff or shift_ym(ym, -1)
@@ -331,7 +336,7 @@ def weather_adjustment(weather, ym, bc, bh, bny, cutoff=None):
     if len(keys) != 10 or prior not in keys:
         raise ValueError(f"Missing ten prior observations for {ym}")
     def change(field):
-        return sum(weather[k][field] for k in keys) / len(keys) - weather[prior][field]
+        return math.fsum(weather[k][field] for k in keys) / len(keys) - weather[prior][field]
     dc, dh = change("cdd24"), change("hdd18")
     factor = 1 + bc * dc + bh * dh + bny * (cny_month_weight(ym) - cny_month_weight(prior))
     return {"first":keys[0], "last":keys[-1], "deltaCdd":round(dc,2), "deltaHdd":round(dh,2),
@@ -357,8 +362,8 @@ def run_rolling_forecast_backtest(
         ms = [m for m in ks if m < before_ym and shift_ym(m, -12) in elec_map][-6:]
         if len(ms) < 3:
             return None
-        num = sum(elec_map[m] for m in ms)
-        den = sum(elec_map[shift_ym(m, -12)] for m in ms)
+        num = math.fsum(elec_map[m] for m in ms)
+        den = math.fsum(elec_map[shift_ym(m, -12)] for m in ms)
         return (num / den - 1.0) if den > 0 else None
 
     rows = []
@@ -407,15 +412,15 @@ def run_rolling_forecast_backtest(
         # 1) CNY effect on Jan-Mar months
         cny_pool = [r for r in pool if abs(r["dCny"]) > 0.15]
         if len(cny_pool) >= 4:
-            b_cny = sum(r["dCny"] * r["resid"] for r in cny_pool) / (sum(r["dCny"] ** 2 for r in cny_pool) + 2.0)
+            b_cny = math.fsum(r["dCny"] * r["resid"] for r in cny_pool) / (math.fsum(r["dCny"] ** 2 for r in cny_pool) + 2.0)
             b_cny = min(0.0, max(-0.045, b_cny))
         else:
             b_cny = -0.008
         # 2) Summer CDD24 sensitivity on warm months
         hot_pool = [r for r in pool if max(r["cdd24Cur"], r["cdd24Base"]) >= 15.0]
         if len(hot_pool) >= 8:
-            b_cdd = sum(r["dCdd24"] * (r["resid"] - b_cny * r["dCny"]) for r in hot_pool) / (
-                sum(r["dCdd24"] ** 2 for r in hot_pool) + 250.0
+            b_cdd = math.fsum(r["dCdd24"] * (r["resid"] - b_cny * r["dCny"]) for r in hot_pool) / (
+                math.fsum(r["dCdd24"] ** 2 for r in hot_pool) + 250.0
             )
             b_cdd = max(0.0, min(0.006, b_cdd))
         else:
@@ -423,8 +428,8 @@ def run_rolling_forecast_backtest(
         # 3) Winter HDD18 sensitivity on cold months (excluding heavy CNY distortion via residualization)
         cold_pool = [r for r in pool if max(r["hdd18Cur"], r["hdd18Base"]) >= 60.0]
         if len(cold_pool) >= 8:
-            b_hdd = sum(r["dHdd18"] * (r["resid"] - b_cny * r["dCny"]) for r in cold_pool) / (
-                sum(r["dHdd18"] ** 2 for r in cold_pool) + 600.0
+            b_hdd = math.fsum(r["dHdd18"] * (r["resid"] - b_cny * r["dCny"]) for r in cold_pool) / (
+                math.fsum(r["dHdd18"] ** 2 for r in cold_pool) + 600.0
             )
             b_hdd = max(0.0, min(0.0035, b_hdd))
         else:
@@ -481,8 +486,8 @@ def run_rolling_forecast_backtest(
     apes_sorted = sorted(apes_full)
     p90_ape = apes_sorted[min(len(apes_sorted) - 1, int(0.90 * len(apes_sorted)))] if apes_sorted else 0.0
     norm_rows = [d for d in bt_details if not ("2022-03" <= d["ym"] <= "2022-06" or "2023-03" <= d["ym"] <= "2023-05")]
-    norm_act = sum(d["actual"] for d in norm_rows)
-    norm_err = sum(abs(d["predWeatherCal"] - d["actual"]) for d in norm_rows)
+    norm_act = math.fsum(d["actual"] for d in norm_rows)
+    norm_err = math.fsum(abs(d["predWeatherCal"] - d["actual"]) for d in norm_rows)
     if not test_rows:
         raise ValueError("No matched months for historical weather replay")
     wape_ex_shock = round(norm_err / norm_act * 100.0, 2) if norm_act > 0 else round(e2 / sum_act * 100.0, 2)
@@ -517,7 +522,7 @@ def run_rolling_forecast_backtest(
             "wapeNaiveSameMonthPct": round(e0 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
             "wapeTrendOnlyPct": round(e1 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
             "wapeWeatherCalPct": round(e2 / sum_act * 100.0, 2) if sum_act > 0 else 0.0,
-            "mapeWeatherCalPct": round(sum(apes_full) / len(apes_full), 2) if apes_full else 0.0,
+            "mapeWeatherCalPct": round(math.fsum(apes_full) / len(apes_full), 2) if apes_full else 0.0,
             "p90MonthlyApePct": round(p90_ape, 2),
             "wapeExLockdownShockPct": wape_ex_shock,
         },

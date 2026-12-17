@@ -161,5 +161,10 @@
     save.addEventListener("click",()=>{if(matches.length)download(matches)});
     paint();
   }
-  window.LabDirectory = {render,base:(sections,getTitle)=>rows(sections,getTitle).map(x=>({group:x.top,section:x.group,title:x.label,page:x.title,href:'#'+x.key,description:x.note}))};
+  function researchEntries() {
+    return [['load/risk','迎峰保供风险研判'], ...comparisons.links]
+      .filter(([key])=>key.startsWith('load/')||key==='data/updates')
+      .map(([key,title])=>({key,title,note:details[key]}));
+  }
+  window.LabDirectory = {render,researchEntries,base:(sections,getTitle)=>rows(sections,getTitle).map(x=>({group:x.top,section:x.group,title:x.label,page:x.title,href:'#'+x.key,description:x.note}))};
 })();

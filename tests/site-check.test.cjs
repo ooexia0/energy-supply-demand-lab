@@ -27,7 +27,7 @@ function site(mod={}){
   }
   for(const n of names)manifest[n+'.js']=version(n+'.js',n==='app'&&mod.large?' '.repeat(250*1024)+'void 0;':'/* '+n+' */');
   const snapshot=version('data/snapshot.js','window.LabIntelData={};');
-  const style=version('lab-workbench.css','div{display:block}');
+  const style=version('lab-styles.css','div{display:block}');
   const policyVersion=add('data/policy-text/index.json',JSON.stringify({schemaVersion:1,documents:{p1:{}}}));
   if(mod.inject)manifest['site-check.js']=mod.inject;
   const index='<head><meta name="policy-text-version" content="'+policyVersion+'"><script>window.LabScriptManifest='+JSON.stringify(manifest)+';</script>'+
@@ -77,6 +77,21 @@ test('只接受本机回环，拒绝远程页面、被外部基址接管的目�
   }
   for(const s of ['../app.js','./../app.js','https://host.invalid/app.js','./app.js?q','./app.js#x','./%2e%2e/app.js','./not-listed.js','./data/old.js'])eq(A.identify(s),null);
   eq(A.identify('./app.0123456789ab.js').name,'app.js');
+});
+
+test('源站按序接受全部首页样式，发布版只接受带摘要的单一合并样式',()=>{
+  const raw=A.parseIndex(fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'));
+  const check=styles=>A.analyzeIndex({...raw,styles},null,true);
+  const summary=styles=>check(styles).items.find(x=>x.label==='研究工作台样式').state;
+  eq(summary(raw.styles),'相符');
+  eq(check(raw.styles).todos.filter(x=>x.kind==='样式').length,raw.styles.length);
+  eq(raw.styles.filter(x=>x.startsWith('./rt-')).length,7);
+  eq(summary(raw.styles.slice(0,-1)),'异常');
+  eq(summary(raw.styles.slice().reverse()),'异常');
+  const bundle='./lab-styles.012345abcdef.css';
+  eq(summary([bundle]),'相符');
+  for(const styles of [[bundle,raw.styles[0]],['./lab-styles.css'],['./rt-unknown.css'],['./lab-styles.bad.css']])
+    eq(summary(styles),'异常');
 });
 
 test('核对入口、摘要、清单、月表及扩展资料，只发同源只读请求',async()=>{

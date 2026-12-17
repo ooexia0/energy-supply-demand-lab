@@ -3,6 +3,7 @@ import argparse
 import calendar
 import csv
 import json
+import math
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -53,7 +54,7 @@ def read_releases(path=SOURCE):
                 raise ValueError('增速无效 '+ym)
             return x
         for values in (ytd,vals):
-            if min(values)<=0 or abs(sum(values[1:])-values[0])>2:
+            if min(values)<=0 or abs(math.fsum(values[1:])-values[0])>2:
                 raise ValueError('分项加总待核对 '+ym)
         out.append(dict(ym=ym,kind='pair' if feb else 'residual' if dec else 'month',
                  levels=vals,ytd=ytd,ytdRate=pct(r['ytd_yoy']),
@@ -73,7 +74,7 @@ def degree_days(era):
             raise ValueError('气象日数不完整 '+ym)
         data[ym]={'days':days}
         for field in ['tMean','cdd24','hdd18']:
-            data[ym][field]=round(sum(era[s][ym][field]*wt for s,(_,wt) in STATIONS.items())/100,2 if field=='tMean' else 1)
+            data[ym][field]=round(math.fsum(era[s][ym][field]*wt for s,(_,wt) in STATIONS.items())/100,2 if field=='tMean' else 1)
     return data
 
 
@@ -85,7 +86,7 @@ def old_data(china):
             continue
         x=[r['monthly2006_2023'][i] for r in china['provinces']]
         if len(x)==31 and all(v and v>0 for v in x):
-            amounts[ym]=round(sum(x),2)
+            amounts[ym]=round(math.fsum(x),2)
     examples=[]
     for y in [2016,2019]:
         jan,feb=amounts[str(y)+'-01'],amounts[str(y)+'-02']
@@ -162,7 +163,7 @@ def refresh_national(bench,demand,era):
     if monthly['asOf']!=ASOF:
         raise ValueError('全国与五省区用电进度不在同月')
     def south(ym):
-        return round(sum(next(x for x in r['history'] if x['ym']==ym)['ytd'] for r in monthly['regions']),6)
+        return round(math.fsum(next(x for x in r['history'] if x['ym']==ym)['ytd'] for r in monthly['regions']),6)
     return dict(asOf=ASOF,rows=obs,tests=tests,vintages=vintages,splits=splits,
        south={k:south(k) for k in ('2024-10','2025-10','2026-10')},
        stations={s:w for s,w in STATIONS.values()})
@@ -171,7 +172,7 @@ def refresh_national(bench,demand,era):
 def build():
     demand=json.loads(DEMAND.read_bytes())
     bench=json.loads(OUT_JSON.read_bytes())
-    data=refresh_national(bench,demand,load_era5_monthly())
+    data=refresh_national(bench,demand,load_era5_monthly(through=ASOF))
     write(OUT_JSON,bench)
     write(DEST,data,True)
     print(f"全国用电资料 {len(data['rows'])} 期，单月检验 {len(data['tests'])} 期，分年10月底表 {len(data['vintages'])} 组。")

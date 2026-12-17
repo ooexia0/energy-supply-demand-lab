@@ -46,6 +46,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Safe rebase-then-rebuild-snapshot git commit & push helper.")
     parser.add_argument("--message", "-m", required=True, help="Git commit message")
     parser.add_argument("--branch", default="main", help="Target remote branch (default: main)")
+    parser.add_argument("--refresh-readme", action="store_true", help="Update the marked public statistics after rebuilding")
     parser.add_argument(
         "--rebuild-snapshot",
         action="store_true",
@@ -58,6 +59,10 @@ def main() -> int:
         help="Source file/directory paths owned by this workflow (do NOT pass data/snapshot.js if --rebuild-snapshot is used)",
     )
     args = parser.parse_args()
+    if args.refresh_readme:
+        if not args.rebuild_snapshot:
+            parser.error("--refresh-readme requires --rebuild-snapshot")
+        run_git(["diff", "--quiet", "HEAD", "--", "README.md"])
 
     # Filter existing or tracked paths, excluding derivative bundle paths from the initial source commit
     source_paths: list[str] = []
@@ -112,6 +117,9 @@ def main() -> int:
 
         if args.rebuild_snapshot:
             build_snapshot()
+            if args.refresh_readme:
+                subprocess.run([sys.executable, "scripts/update_readme_stats.py", "--write"], cwd=ROOT, check=True)
+                run_git(["add", "--", "README.md"])
             run_git(["add", "-A", "--", *DERIVATIVE_PATHS])
             if run_git(["diff", "--cached", "--quiet"], check=False).returncode != 0:
                 run_git(["commit", "--amend", "--no-edit"])

@@ -143,6 +143,7 @@ jobs:
         run: |
           python3 scripts/git_safe_commit_push.py \
             --rebuild-snapshot \
+            --refresh-readme \
             --message "Refresh energy, policy, 2026 curated digest, hotspot overview, and deterministic knowledge graph observations" \
             --paths data assets/public-data assets/policies
       - name: Prepare public website

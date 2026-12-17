@@ -46,7 +46,7 @@
 
   function privacyNoticeHtml(activeLabel, clearAttr) {
     return '<div class="s2-privacy-bar" role="note">' +
-      '<div><strong>本地数据只在本页内存中计算。</strong>导入或粘贴后，研究助手停止联网。清除当前输入或切换栏目不会恢复联网；请刷新页面清空本次数据后再连接。' +
+      '<div><strong>本地数据只在本页内存中计算。</strong>导入或粘贴后，数据检索助手停止联网。清除当前输入或切换栏目不会恢复联网；请刷新页面清空本次数据后再连接。' +
       (activeLabel ? ' <span class="s2-tag is-warn">当前内存激活：' + esc(activeLabel) + '</span>' : '') + '</div>' +
       (activeLabel ? '<div class="s2-privacy-actions"><button type="button" class="s2-btn is-danger" ' + clearAttr + '>清除本工具输入</button></div>' : '') +
       '</div>';

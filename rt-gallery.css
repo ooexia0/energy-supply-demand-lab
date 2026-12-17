@@ -1,5 +1,5 @@
 /* 收藏在本页内存中。浏览页保留大幅留白，避免把编辑器放进条目卡片。 */
-body[data-page="methods"]:has(.rg-view) #lab-ai-guide{display:none!important}
+body[data-page="methods"]:has(.rc-view) :is(#lab-ai-guide,#aig-restore-pill){display:none!important}
 .rg-view{--ink:#153447;--dim:#526c7a;--green:#076d63;--edge:#d9e4e7;--shade:#eff6f5;color:var(--ink);min-width:0;line-height:1.65}
 .rg-view *{box-sizing:border-box}
 .rg-view a{color:var(--green);text-decoration:none;text-underline-offset:4px}

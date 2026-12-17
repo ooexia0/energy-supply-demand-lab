@@ -88,7 +88,7 @@ function pickButton(x,full=false){
 }
 const link=x=>`#methods/read/${x.id}`;
 function basket(cat){
-  return `<div class="rg-bag" data-rg-bag ${state.selected.size?'':'hidden'}><div><b>已选 ${state.selected.size} 项</b>${[...state.selected].map(id=>`<button type="button" data-rg-pick="${E(id)}" aria-label="移除${E(cat.byId.get(id)?.name)}">${E(cat.byId.get(id)?.name)} ×</button>`).join('')}</div><a class="rg-action" href="#methods/chat">带入研究助手 ${icon('arrow')}</a></div>`;
+  return `<div class="rg-bag" data-rg-bag ${state.selected.size?'':'hidden'}><div><b>已选 ${state.selected.size} 项</b>${[...state.selected].map(id=>`<button type="button" data-rg-pick="${E(id)}" aria-label="移除${E(cat.byId.get(id)?.name)}">${E(cat.byId.get(id)?.name)} ×</button>`).join('')}</div><a class="rg-action" href="#methods/chat">带入课题选法 ${icon('arrow')}</a></div>`;
 }
 function card(x){
   const question=x.kind==='case'?x.example:(x.kind==='framework'||x.kind==='theory')?x.question:x.example;
@@ -103,12 +103,12 @@ function card(x){
 }
 function detail(host,x,cat,ctx){
   const related=x.kind==='case'?x.methods.map(id=>cat.byId.get(id)):cat.cases.filter(v=>v.methods.includes(x.id)).slice(0,3);
-  const back=state.back==='#methods/chat'?'返回研究助手':state.back==='#methods/cases'?'返回应用案例':'返回方法库';
+  const back=state.back==='#methods/chat'?'返回课题选法':state.back==='#methods/cases'?'返回应用案例':'返回方法库';
   const refs=(x.refs||[]).filter(([t,u])=>t&&g.RTCore.url(u));
   const next=x.link?`<a class="rg-action" href="${E(x.link)}">${E(x.action)} ${icon('arrow')}</a>`:'';
   const methods=x.kind==='case';
   function draw(){
-    host.innerHTML=`<div class="rg-view rg-detail"><div class="rg-line"><a href="${state.back}" class="rg-back">← ${back}</a><a href="#methods/chat">研究助手 · 已选 ${state.selected.size} 项 →</a></div>
+    host.innerHTML=`<div class="rg-view rg-detail"><div class="rg-line"><a href="${state.back}" class="rg-back">← ${back}</a><a href="#methods/chat">课题选法 · 已选 ${state.selected.size} 项 →</a></div>
       <article><header>${label(x)}<h1>${E(x.name)}</h1>${x.subtitle?`<small>${E(x.subtitle)}</small>`:''}
       <p>${E(x.intro)}</p>
       ${x.chain?`<div class="rg-chain">${x.chain.map(n=>`<span>${E(n)}</span>`).join('')}</div>`:''}

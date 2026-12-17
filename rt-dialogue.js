@@ -107,7 +107,7 @@ function render(host,ctx,cat){
     if(closed)return;
     const before=get('feed')?.scrollTop||0;
     host.innerHTML=`<div class="rg-view rc-view">
-      <header class="rg-top"><div><h1>研究助手</h1><p>${service?'本机服务已连接 · '+E(service.name):'本地匹配 · 无需密钥'}　对话仅保留在当前页面</p></div>
+      <header class="rg-top"><div><h1>课题选法与方案助手</h1><p>${service?'本机服务已连接 · '+E(service.name):'本地匹配 · 无需密钥'}　对话仅保留在当前页面</p></div>
         <div class="rc-row">${button('new','新对话')}<a class="rc-small" href="#methods">返回方法库</a></div></header>
       <div class="rc-layout"><section class="rc-chat">
         <div class="rc-feed" data-rc-feed role="log" aria-label="研究对话">${s.history.length?s.history.map(reply).join(''):welcome()}

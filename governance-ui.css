@@ -3757,7 +3757,7 @@ a.kg-chip.is-active,
 @media screen {
   .top-inner #aig-restore-pill { position:static; flex:none; margin:0; box-shadow:none; padding:7px 12px; white-space:nowrap; font-size:13px; line-height:1.4; }
   .top-inner #aig-restore-pill[data-local] { font-size:0; }
-  .top-inner #aig-restore-pill[data-local]::after { content:'本地助手'; font-size:13px; }
+  .top-inner #aig-restore-pill[data-local]::after { content:'本地检索'; font-size:13px; }
   .aig-root .aig-card { box-sizing:border-box; z-index:3; max-height:calc(100dvh - 52px); overflow:auto; overscroll-behavior:contain; }
   .aig-card .aig-bhead, .aig-card .aig-form { position:sticky; z-index:2; background:#102b35; }
   .aig-card .aig-bhead { top:0; }
@@ -3769,7 +3769,7 @@ a.kg-chip.is-active,
   .top-inner:has(#aig-restore-pill) { column-gap:6px; }
   .top-inner #aig-restore-pill { position:static; flex:none; padding:7px 9px; font-size:12px; line-height:1.45; height:34px; box-shadow:none; white-space:nowrap; }
   .top-inner #aig-restore-pill[data-local] { font-size:0; }
-  .top-inner #aig-restore-pill[data-local]::after { content:'本地助手'; font-size:12px; }
+  .top-inner #aig-restore-pill[data-local]::after { content:'本地检索'; font-size:12px; }
 }
 @media screen and (max-width:500px) {
   .top-inner:has(#aig-restore-pill) #tour-start { font-size:0; padding:6px 9px; gap:0; height:34px; }
@@ -3779,7 +3779,7 @@ a.kg-chip.is-active,
   .top-inner:has(#aig-restore-pill) { column-gap:4px; padding-inline:10px; }
   .top-inner:has(#aig-restore-pill) #tour-start { padding:4px 5px; }
   .top-inner #aig-restore-pill { font-size:0; padding:5px 6px; }
-  .top-inner #aig-restore-pill::after { content:'助手'; font-size:12px; }
+  .top-inner #aig-restore-pill::after { content:'检索'; font-size:12px; }
   .top-inner #aig-restore-pill[data-local]::after { content:'仅本地'; }
 }
 @media (prefers-reduced-motion:reduce) {

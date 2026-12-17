@@ -23,7 +23,7 @@ def read(name):
 
 def sites():
     places=read('south-city-weights.csv')
-    local=load_era5_monthly()
+    local=load_era5_monthly(through=MONTHS[-1])
     selected={(r['region'],r['city']) for r in places if not r['station']}
     obs={}
     for r in read('south-city-monthly.csv'):
@@ -71,7 +71,7 @@ def records(power,bench):
         if len(recent)<3:
             continue
         ref=shift_ym(t,-12)
-        g=sum(power[k] for k in recent)/sum(power[shift_ym(k,-12)] for k in recent)
+        g=math.fsum(power[k] for k in recent)/math.fsum(power[shift_ym(k,-12)] for k in recent)
         trend=round(power[ref],2)*g
         row=dict(ym=t,a=round(power[t],2),trend=trend,resid=power[t]/(power[ref]*g)-1,
                  cal=round(cny_month_weight(t)-cny_month_weight(ref),3))

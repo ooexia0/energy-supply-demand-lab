@@ -208,6 +208,12 @@ body[data-group="economy"] {--claude-mast-art:url("./assets/diorama/claude_study
 .topic-studies>div:last-child {grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:1061px) {.topic-row:has(>a:nth-child(7)) {grid-template-columns:84px repeat(6,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1370px) {.top-inner .nav {gap:clamp(8px,1vw,14px)}}
+@media screen and (min-width:1151px) and (max-width:1410px) {
+  .top-inner:has(#aig-restore-pill) {column-gap:clamp(10px,1.2vw,16px);padding-inline:1.6vw}
+  .top-inner:has(#aig-restore-pill) .nav {gap:clamp(10px,1vw,14px)}
+  .top-inner:has(#aig-restore-pill) .wordmark img {width:clamp(164px,15vw,206px);height:auto}
+  .top-inner:has(#aig-restore-pill) .tour-start {padding-inline:9px;gap:5px}
+}
 @media(max-width:1150px) {.top-inner:has(#aig-restore-pill) {flex-wrap:wrap;row-gap:0;padding-top:9px}.top-inner:has(#aig-restore-pill) .nav {order:4;width:100%;justify-content:space-between}.top-inner:has(#aig-restore-pill) .nav a {padding-block:8px}}
 @media(max-width:760px) {.topic-row b {grid-column:1/-1}.research-pair a {font-size:13px;padding:5px}.quick-evidence a{margin-right:0}}
 @media print {.research-pair,.db-observatory .obs-pulse-strip.extra-prices {display:none!important}}

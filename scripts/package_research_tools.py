@@ -50,7 +50,7 @@ def build():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>研究方法库与研究助手</title>
+<title>研究方法库与课题选法助手</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#152f42;background:#f3f6f7;font:15px/1.65 'Microsoft YaHei UI','PingFang SC',sans-serif}
 html{scroll-padding-top:15px}
@@ -72,7 +72,7 @@ header.offline{background:#fff;border-bottom:1px solid #d9e4e5}
 <div class="off-top"><a href="#methods"><img alt="能源电力供需实验室" src="data:image/png;base64,''' + logo + '''"></a>
 <small>研究工具箱　·　电力政策目录截至 '''+stamp+'''</small></div>
 <nav class="off-menu" aria-label="研究方法">
-<a href="#methods">方法库</a><a href="#methods/cases">应用案例</a><a href="#methods/chat">研究助手</a>
+<a href="#methods">方法库</a><a href="#methods/cases">应用案例</a><a href="#methods/chat">课题选法</a>
 <a href="#methods/studio">课题工作台</a><a href="#methods/compare">多层次研判</a><a href="#methods/design">方案设计</a><a href="#tools">定量模型 ↗</a>
 </nav></header>
 <main class="rt-page" tabindex="-1"><div id="model-mount"></div></main>
@@ -82,7 +82,7 @@ header.offline{background:#fff;border-bottom:1px solid #d9e4e5}
     bridge = r'''
 (function(){
   const host=document.querySelector('#model-mount');
-  const labels={home:'方法库',read:'方法与应用',chat:'研究助手',cases:'应用案例',studio:'课题工作台',compare:'多层次研判',theory:'理论模型',framework:'分析框架',policy:'政策研究',design:'方案设计'};
+  const labels={home:'方法库',read:'方法与应用',chat:'课题选法与方案助手',cases:'应用案例',studio:'课题工作台',compare:'多层次研判',theory:'理论模型',framework:'分析框架',policy:'政策研究',design:'方案设计'};
   function external(el){
     for(const a of el.querySelectorAll('a[href^="#"]')){
       const hash=a.getAttribute('href');

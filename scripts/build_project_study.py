@@ -60,8 +60,8 @@ def build():
             continue
         refs=t['trendMonths']
         priors=[shift_ym(k,-12) for k in refs]
-        a=sum(pool[k] for k in refs)
-        b=sum(pool[k] for k in priors)
+        a=math.fsum(pool[k] for k in refs)
+        b=math.fsum(pool[k] for k in priors)
         if abs(t['base']*a/b*t['normal']['factor']-t['predNormal'])>1e-5:
             raise ValueError('未复现月度模型 '+ym)
         if any(k>=ym for k in refs) or len(refs)!=6 or len(set(refs))!=6:
@@ -69,7 +69,7 @@ def build():
         cases.append(dict(ym=ym,refs=refs,base=t['base'],actual=t['actual'],start=a,prior=b,
                           factor=t['normal']['factor'],platform=t['predNormal']))
     hist={k:dict(total=pool[k],parts=v) for k,v in series.items()}
-    if len(cases)!=28 or len(hist)!=44 or any(sum(v['parts'])>=v['total'] for v in hist.values()):
+    if len(cases)!=28 or len(hist)!=44 or any(math.fsum(v['parts'])>=v['total'] for v in hist.values()):
         raise ValueError('广西可比样本不完整')
     data=dict(asOf=ASOF,ref=REF,months=NEXT,regions=regions,**sources,
               gx=dict(names=gx['names'][:7],hist=hist,cases=cases))

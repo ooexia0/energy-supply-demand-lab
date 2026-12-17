@@ -70,7 +70,7 @@ def build():
     gxdates=[shift_ym('2022-02',i) for i in range(57)
              if shift_ym('2022-02',i)[5:]!='01' and shift_ym('2022-02',i)!='2022-04']
     gx=read_table('gx-sector-monthly.csv',gxdates)
-    if any(abs(row["total"]*2-sum(row.values()))>.020001 for row in gx.values()):
+    if any(abs(row["total"]*2-math.fsum(row.values()))>.020001 for row in gx.values()):
         raise ValueError("广西分项与总量超出取整核对范围")
     sectors=[dict(ym=d, total=q["total"], values=[q[k] for k in ('primary','secondary','tertiary','household')])
              for d,q in gx.items()]
@@ -95,7 +95,7 @@ def build():
             if q['ym'] in hist and abs(q['actual']-hist[q['ym']])>.005001:
                 raise ValueError('回测样本与原实绩不一致')
         # Same base and precision as the monthly dashboard for the next unobserved month.
-        trend=sum(q['actual'] for q in records[-6:])/sum(q['base'] for q in records[-6:])
+        trend=math.fsum(q['actual'] for q in records[-6:])/math.fsum(q['base'] for q in records[-6:])
         next_base=hist['2025-11']
         forecast=dict(ym='2026-11',base=next_base,normal=next_base*trend*m['future']['2026-11']['factor'])
         result["regions"].append(dict(id=key,name=m["name"],ivaId=va,product=name,unit=unit,

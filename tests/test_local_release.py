@@ -57,6 +57,31 @@ class LocalReleaseTests(unittest.TestCase):
         package_site(self.src, site, sequence=seq)
         return site
 
+    def test_real_styles_are_bundled_in_source_order_and_sealed(self):
+        import re
+        html = (SCRIPTS.parent / 'index.html').read_text('utf8')
+        tags = re.findall(r'<link rel="stylesheet" href="\./[a-z0-9-]+\.css">', html)
+        self.assertEqual(len(tags), html.count('rel="stylesheet"'))
+        parts = []
+        for tag in tags:
+            name = tag.split('./')[1].split('"')[0]
+            shutil.copyfile(SCRIPTS.parent / name, self.src / name)
+            parts.append((self.src / name).read_bytes().removeprefix(b'\xef\xbb\xbf'))
+        index = self.src / 'index.html'
+        index.write_text(index.read_text('utf8').replace('<link href="./style.css">','\n'.join(tags)), 'utf8')
+        site = self.build(1)
+        page = (site / 'index.html').read_text('utf8')
+        combined = b'\n'.join(parts)
+        version = hashlib.sha256(combined).hexdigest()[:12]
+        self.assertEqual(page.count('rel="stylesheet"'), 1)
+        self.assertIn(f'href="./lab-styles.{version}.css"', page)
+        self.assertEqual((site / 'lab-styles.css').read_bytes(), combined)
+        self.assertEqual((site / f'lab-styles.{version}.css').read_bytes(), combined)
+        release.verify(site, 1)
+        (self.src / 'rt-gallery.css').write_text('@import "other.css";', 'utf8')
+        with self.assertRaisesRegex(ValueError, 'CSS directives'):
+            self.build(2)
+
     def activate(self, site, seq, digest=None):
         if digest is None:
             digest = release.verify(site, seq)['sha256']

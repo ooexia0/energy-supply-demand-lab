@@ -41,6 +41,31 @@ function guide({delayed = false, liveIndex = false, viewport} = {}) {
   return {node,enter,connect,send,sent,release,marker,offset:window.cardOffset,rank:q=>window.ranked(q,4)[0]?.ch};
 }
 const flush = () => new Promise(resolve=>setImmediate(resolve));
+test('跨栏目查找对照组、连续限气、导出研究包与版本核对，保留资料限制和本地处理',async()=>{
+  const g=guide({liveIndex:true});
+  await g.connect();
+  for(const [query,route,part] of [
+    ['怎么做政策效应的对照组设计','#methods/read/p08','事前走势'],
+    ['连续多日限气保供去哪测算','#load/risk/endurance','日供气量'],
+    ['怎么导出研究包','#load/scenarios','保存研究包'],
+    ['版本核对在哪里','#load/lab/70','核对'],
+    ['打开第61轮工作台','#load/lab/61','互济']
+  ]){
+    g.send(query);await flush();
+    assert.equal(g.rank(query).r,route);
+    assert.ok(g.node('.aig-bot-text').innerHTML.includes(part),query);
+    assert.ok(g.node('.aig-jump-wrap').innerHTML.includes('href="'+route+'"'),query);
+  }
+  assert.equal(g.sent.length,0);
+  assert.equal(g.rank('气价上涨会导致晚峰电力缺口吗').i,'scope:unavailable');
+  assert.equal(g.rank('平台验收与版本核对').r,'#load/lab/50');
+  assert.equal(g.rank('八个业务栏目与功能索引').r,'#load/lab/48');
+  const subject='南方五省区用电与经济增速差异的行业归因';
+  g.send(subject);await flush();
+  assert.equal(g.rank(subject).i,'scope:unavailable');
+  assert.match(g.node('.aig-jump-wrap').innerHTML,/#methods\/read\/d09/);
+  assert.equal(g.sent.length,0);
+});
 test('联网只发送提问和站内检索信息，不读取用户页面表格',async()=>{
   const g=guide();await g.connect();g.send('全社会用电');await flush();
   assert.equal(g.sent.length,1);assert.ok(!g.sent[0].includes(g.marker));

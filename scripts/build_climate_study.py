@@ -40,7 +40,7 @@ def climate(era,weights):
             raise ValueError('气象记录缺日 '+ym)
         q=dd[ym]=dict(days=days)
         for k in ['tMean','cdd24','hdd18']:
-            q[k]=round(sum(era[s][ym][k]*w for s,w in weights.items())/100,2 if k=='tMean' else 1)
+            q[k]=round(math.fsum(era[s][ym][k]*w for s,w in weights.items())/100,2 if k=='tMean' else 1)
             if not math.isfinite(q[k]) or (k!='tMean' and q[k]<0):
                 raise ValueError('气温数据异常 '+ym)
     return dd
@@ -53,7 +53,7 @@ def springs(china,prov):
             i=china['monthlyPeriods2006_2023'].index(str(y)+'-'+mm)
             vals=[p['monthly2006_2023'][i] for p in ([prov] if prov else china['provinces'])]
             assert all(v and v>0 for v in vals) and len(vals)==(1 if prov else 31)
-            return round(sum(vals),2)
+            return round(math.fsum(vals),2)
         out.append(dict(year=y,date=CNY_DATES[y],jan=volume('01'),feb=volume('02')))
     return out
 
@@ -66,7 +66,7 @@ def build():
     obs=read_observations()
     lookup={r['id']:r for r in json.loads(OUT_JSON.read_bytes())['regionsShortTerm']}
     anchors=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/sector_inputs.cjs')],cwd=ROOT))['anchors']
-    era=load_era5_monthly()
+    era=load_era5_monthly(through=WEATHER[-1])
     iva_cn,urls=national_iva()
     groups=[]
     for key in ['cn',*GROUP]:

@@ -8,7 +8,9 @@ const stages=['supply','forecast','economy','resources','carbon','governance','q
 const shared=['lab-records.js','lab-workbench.js','page-directory.js','study-package.js','study-package-ui.js','scenario-workbench.js',
   'monthly-register.js','indicator-register.js','rolling-study.js','rolling-forecast.js','adaptive-forecast.js','project-core.js',
   'forecast-review.js','research-scenarios.js','site-check.js','views-detail.js'];
-const css=["style.css","dashboard.css","intel.css","series-browser.css","knowledge.css","public-research.css","hotspot.css","fuel-security.css","park-schedule.css","views.css","layout.css","step1-workbench.css","step2-tools.css","knowledge-graph.css","domain-trends.css","governance-ui.css","gd-fuel.css","load-study.css","match-study.css","monthly-study.css","rolling-study.css","scenario-workbench.css","forecast-log.css","peak-risk.css","data-updates.css","industry-study.css","sector-study.css","climate-study.css","cities-study.css","project-study.css","national-study.css","navigation.css","briefing.css","lab-workbench.css"];
+const css=["style.css","dashboard.css","intel.css","series-browser.css","knowledge.css","public-research.css","hotspot.css","fuel-security.css","park-schedule.css","views.css","layout.css","step1-workbench.css","step2-tools.css","knowledge-graph.css","domain-trends.css","governance-ui.css","gd-fuel.css","load-study.css","match-study.css","monthly-study.css","rolling-study.css","scenario-workbench.css","forecast-log.css","peak-risk.css","data-updates.css","industry-study.css","sector-study.css","climate-study.css","cities-study.css","project-study.css","national-study.css","navigation.css","briefing.css","lab-workbench.css",
+  "rt-library.css","rt-experiments.css","rt-policy.css","rt-design.css","rt-compare.css","rt-topic.css","rt-gallery.css"];
+const bundle='lab-styles.css';
 const ledgers=['monthly','national','industry','cities','climate','sector','project'].map(k=>'data/forecast/'+k+'-study.json');
 const extra=['data/forecast/repair-teaching.json','data/forecast/dual-scale-forecast-benchmarks.json',
   'data/forecast/source-hourly.json','data/econ/annual-review.json','assets/public-data/generation.json',
@@ -16,7 +18,7 @@ const extra=['data/forecast/repair-teaching.json','data/forecast/dual-scale-fore
   'assets/lab-series/catalog.json','assets/lab-series/latest-observations.json','assets/lab-series/points/M0048824.csv','data/energy-statistics.csv'];
 const fixed=['index.html','release-manifest.json','assets/lab-wordmark-sm.png','assets/lab-wordmark.png','data/forecast/monthly-updates.csv',...ledgers,...extra];
 const scripts=[...new Set([...starters,...stages,...shared])];
-const pinned=new Set([...css,...scripts]),allowed=new Set([...pinned,...fixed]);
+const pinned=new Set([...css,bundle,...scripts]),allowed=new Set([...pinned,...fixed]);
 const own=(x,k)=>!!x&&Object.prototype.hasOwnProperty.call(x,k);
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const list=x=>Array.isArray(x)&&x.length>0;
@@ -86,7 +88,8 @@ function analyzeIndex(index,live,full){
   for(const kind of ['boot','styles']){
     for(const [i,path] of index[kind].entries()){
       const id=identify(path);
-      const ok=id&&(kind==='boot'?starters:css).includes(id.name);
+      const ok=id&&(kind==='boot'?starters.includes(id.name):
+        css.includes(id.name)||(id.name===bundle&&id.version&&index.styles.length===1));
       if(!ok||refs.has(id.name)){
         items.push(issue('首页', (kind==='boot'?'脚本':'样式')+'第 '+(i+1)+' 项',bad,
           ok?'存在重复引用。':'引用不在本机检查清单或格式异常，未读取。'));continue;
@@ -97,7 +100,10 @@ function analyzeIndex(index,live,full){
   const boot=starters.filter(x=>refs.has(x));
   const required=['app.js','dashboard.js','data/snapshot.js'];
   for(const k of required)if(!refs.has(k))items.push(issue('首页',k,bad,'缺少首屏引用。'));
-  count('首页','研究工作台样式',refs.has('lab-workbench.css'),'首页登记 '+index.styles.length+' 份外部样式。');
+  const packed=refs.has(bundle);
+  const inOrder=index.styles.length===css.length&&css.every((name,i)=>refs.get(name)===index.styles[i]);
+  count('首页','研究工作台样式',packed||inOrder,packed?'首页引用一份合并样式，完整检查可核对文件摘要。':
+    inOrder?'首页样式与清单顺序一致。':'请核对首页样式文件及顺序，应有 '+css.length+' 份，登记 '+index.styles.length+' 份。');
   const validMap=object(index.map)&&object(live);
   const changed=[];
   for(const name of scripts){
@@ -117,7 +123,7 @@ function analyzeIndex(index,live,full){
   }
   count('清单','页面与当前脚本清单',validMap&&!changed.length,changed.length?
     '缺少或地址不同的脚本 '+changed.join('、')+'。请检查预览目录与标签页版本。':'核对所列首屏与按需脚本在两份清单中的对应关系。');
-  if(full)for(const name of css)if(refs.has(name))todos.push({name,path:refs.get(name),kind:'样式'});
+  if(full)for(const name of (packed?[bundle]:css))if(refs.has(name))todos.push({name,path:refs.get(name),kind:'样式'});
   for(const name of fixed.slice(2)){
     if(!full&&extra.includes(name))continue;
     todos.push({name,path:'./'+name,kind:name.endsWith('.png')?'标志文件':ledgers.includes(name)?'月表':'配套资料'});

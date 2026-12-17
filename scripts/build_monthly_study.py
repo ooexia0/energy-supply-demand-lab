@@ -172,7 +172,7 @@ def preview():
 def build():
     demand = json.loads(DEMAND.read_bytes())
     bench = json.loads(OUT_JSON.read_bytes())
-    study = refresh_five(bench, demand, load_era5_monthly())
+    study = refresh_five(bench, demand, load_era5_monthly(through=ASOF))
     write(DEMAND,demand,True)
     write(OUT_JSON,bench)
     write(STUDY,study)
