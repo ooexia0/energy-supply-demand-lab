@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T09:54:46+08:00",
+  "updatedAt": "2026-12-17T19:01:26+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 184
+      "count": 186
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 635,
+  "totalEntities": 637,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -1358,6 +1358,15 @@
           "加工增值免关税"
         ],
         "subType": "mechanism"
+      },
+      {
+        "id": "POL-DOC-auto-5c0d304b3ca320db",
+        "policyId": "auto-5c0d304b3ca320db",
+        "name": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+        "docNumber": "发改能源〔2026〕1770号",
+        "date": "2026-12-17",
+        "category": "supply",
+        "subType": "official_document"
       },
       {
         "id": "POL-DOC-grid-openness-52",
@@ -2800,6 +2809,12 @@
         "id": "POL-REF-国能发监管规-2021-56号",
         "name": "前序引用政策文件（国能发监管规〔2021〕56号）",
         "docNumber": "国能发监管规〔2021〕56号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发资质规-2025-107号",
+        "name": "前序引用政策文件（国能发资质规〔2025〕107号）",
+        "docNumber": "国能发资质规〔2025〕107号",
         "subType": "predecessor_cited_document"
       },
       {

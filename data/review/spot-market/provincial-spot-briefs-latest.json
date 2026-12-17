@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T09:54:22+08:00",
+  "updatedAt": "2026-12-17T19:00:44+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 6,
+  "matchedCount": 8,
   "items": [
+    {
+      "sourcePortal": "华中能源监管局",
+      "publisher": "国家能源局华中监管局",
+      "region": "江西",
+      "title": "华中能源监管局推动江西电力市场规则体系提质增效",
+      "url": "https://hzj.nea.gov.cn/dtyw/jgdt/202612/t20261217_314611.html",
+      "date": "2026-12-17",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
+    {
+      "sourcePortal": "中国能源新闻网·地方能源",
+      "publisher": "中国电力报（中能传媒）",
+      "region": "辽宁",
+      "title": "辽宁首笔小时级绿电交易落地",
+      "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261217_1933680.html",
+      "date": "2026-12-17",
+      "linkedPdfs": [],
+      "metrics": {
+        "flex_entities": [
+          "730万千瓦"
+        ]
+      },
+      "keySentences": [
+        "来源： 中国电力报 时间： 2026-12-17 10:28 12月10日，辽宁完成首笔小时级绿电交易，成交绿电量730万千瓦时。"
+      ]
+    },
     {
       "sourcePortal": "中国能源新闻网·电力频道",
       "publisher": "中国电力报（中能传媒）",
