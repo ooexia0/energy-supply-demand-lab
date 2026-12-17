@@ -1,6 +1,6 @@
 {
-  "executedAt": "2026-12-17T11:01:26Z",
-  "latestDigestDate": "2026-12-17",
+  "executedAt": "2026-12-17T17:23:58Z",
+  "latestDigestDate": "2026-12-18",
   "windowDays": 32,
   "totalTopics": 4,
   "evolvedExistingTopics": 0,
@@ -18,10 +18,10 @@
     {
       "id": "hormuz-2026",
       "title": "霍尔木兹海峡局势对能源电力供需的影响",
-      "updated": "2026-12-17",
-      "latestLinkedDate": "2026-12-17",
-      "timelineCount": 35,
-      "sourcesCount": 66
+      "updated": "2026-12-18",
+      "latestLinkedDate": "2026-12-18",
+      "timelineCount": 38,
+      "sourcesCount": 69
     },
     {
       "id": "winter-supply-2026",
@@ -34,10 +34,10 @@
     {
       "id": "grid-storage-15fyp-2026",
       "title": "“十五五”电力规划开局与新型储能及市场机制深化",
-      "updated": "2026-12-16",
-      "latestLinkedDate": "2026-12-16",
-      "timelineCount": 25,
-      "sourcesCount": 41
+      "updated": "2026-12-18",
+      "latestLinkedDate": "2026-12-18",
+      "timelineCount": 29,
+      "sourcesCount": 45
     }
   ]
 }
