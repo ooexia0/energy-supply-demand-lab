@@ -12,6 +12,7 @@ import build_batch6_assets as weather
 import build_cities_study as cities
 import build_climate_study as climate
 import build_industry_study as industry
+import build_load_study as load
 import build_project_study as project
 import build_sector_study as sector
 
@@ -23,6 +24,19 @@ def sequential_sum(values, start=0):
 
 
 class FrozenInputs(unittest.TestCase):
+    def test_load_profiles_with_sequential_float_sum(self):
+        # NYISO's 5-minute readings used to shift the February weekday profile
+        # by 1e-7 at 02:00 and 03:00 when built with Python 3.11.
+        original = load.OUT.read_bytes()
+        with TemporaryDirectory() as directory:
+            target = Path(directory) / load.OUT.name
+            with patch.object(load, "OUT", target), patch.object(load, "sum", sequential_sum, create=True):
+                result = load.build()
+            nyiso = next(s for s in result["series"] if s["id"] == "nyiso")
+            weekday = next(p[3] for p in nyiso["profiles"] if p[:2] == [2, 0])
+            self.assertEqual(weekday[2:4], [16106.1185938, 16015.5070313])
+            self.assertEqual(target.read_bytes(), original)
+
     def test_old_float_accumulation_and_rolling_weather(self):
         with TemporaryDirectory() as directory, ExitStack() as stack:
             folder = Path(directory)

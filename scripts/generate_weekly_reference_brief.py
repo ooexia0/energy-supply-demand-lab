@@ -175,7 +175,8 @@ def _load_anti_omission_reminders(ref_date: dt.date, data_dir=None) -> list[dict
     data_dir = data_dir or ROOT / "data"
     for rel in ("calendar/release-calendar.json", "review/calendar/overdue-window-reminders.json"):
         path = data_dir / rel
-        if not path.is_file():
+        # Python 3.9's zipfile.Path.is_file() can be true for a missing entry.
+        if not path.exists() or not path.is_file():
             continue
         doc = json.loads(path.read_text(encoding="utf-8"))
         if _calendar_date(doc.get("referenceDate")) != ref_date or not _available(doc, ref_date):

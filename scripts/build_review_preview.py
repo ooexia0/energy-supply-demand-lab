@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """生成独立单文件试用页，复用平台模块与公开底表，不访问网络。"""
 from base64 import b64encode
 import json

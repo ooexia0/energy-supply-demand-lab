@@ -19,6 +19,8 @@ Environment:
   DEEPSEEK_BASE_URL     optional, defaults to https://api.deepseek.com.
 """
 
+from __future__ import annotations
+
 import argparse
 import html
 from http.client import IncompleteRead

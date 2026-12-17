@@ -16,7 +16,8 @@ class ForecastEvidenceTest(unittest.TestCase):
         rebuilt, _, _ = builder.build_short_term_assets(fixed_origin=True)
         validate_short_term_regions(rebuilt)
         self.assertEqual(sum(len(r["backtestSeries"]) for r in rebuilt), 264)
-        for actual, archived in zip(rebuilt, self.snapshot, strict=True):
+        self.assertEqual(len(rebuilt), len(self.snapshot))
+        for actual, archived in zip(rebuilt, self.snapshot):
             with self.subTest(region=actual["id"]):
                 self.assertEqual(actual, archived)
                 self.assertEqual(actual["forecastBasis"]["startYm"], "2026-11")

@@ -100,7 +100,8 @@ def hourly(meta, months):
             bad=sum(v is None or not math.isfinite(v) or v<=0 for v in vs)
             missing+=bad
             valid+=not bad
-            groups[ts.date()].append((ts.hour,None if bad else sum(vs)/cnt))
+            # 先稳定小时内的浮点求和。日型均值无法消除上游舍入误差。
+            groups[ts.date()].append((ts.hour,None if bad else math.fsum(vs)/cnt))
     good={}
     dst=[]
     gaps=[]
@@ -133,7 +134,7 @@ def rolling(histories):
             for k,v in enumerate(h[d]):
                 past=[h[d-7*j*DAY][k] for j in range(1,5)]
                 errors.append([v,abs(v-past[0]),abs(v-median(past))])
-        totals=list(map(sum,zip(*errors)))
+        totals=list(map(math.fsum,zip(*errors)))
         scores=[] if not errors else [[round(err/len(errors),4),round(100*err/totals[0],6)] for err in totals[1:]]
         records[key]=dict(days={d.isoformat():[round(x,5) for x in v] for d,v in h.items() if START-28*DAY<=d<=END},
                           scores=scores)

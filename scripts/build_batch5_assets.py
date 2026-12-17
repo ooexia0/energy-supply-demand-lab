@@ -633,7 +633,7 @@ def build_document(anchors=None):
 
 def write_document(doc, target):
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf8', newline='\n')
+    target.write_bytes((json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf8'))
 
 
 def main():
