@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 18,
+    "digest7d": 11,
     "views7d": 0,
     "policies7d": 8
   },
@@ -577,55 +577,6 @@
         "publishedAt": "2026-12-17T04:27:01+08:00",
         "origin": "digest/2026-12-17.json#7",
         "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:国家能源局部署2027年“电力市场建设深化提升年”行动",
-        "sha256": "a5ab30637993251131f6b5766bf9b60fa422258d68541be0c6cc1af59a5134b0",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#0",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:两部门印发通知 自2027年1月1日起核发核电零碳电力证书",
-        "sha256": "965897ba24bd48da865cecdb568f8773c3065e1b272b65b13ae05ec91d4920d1",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:疆电送川渝±800千伏塔里木换流站配套工程开工",
-        "sha256": "92ce9d68ab45a2f55ecea93a7668c3a1262190a3ccca9bb8ff0d323c3e87df51",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#2",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:陇电入浙配套新能源330千伏送出工程首条线路贯通",
-        "sha256": "239daf5cf43e25fdb372f29e3c69ac5b429195452ad3832f2ab51d2d72090a5c",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#3",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:国际能源署预计2026年全球石油需求同比减少270万桶/日",
-        "sha256": "a0f918c4f292a67a8ddeaa6396a06cf28fc82de7307ddd6d5ebb8c42259ce79c",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:伊朗宣布霍尔木兹海峡进入“新阶段管理”",
-        "sha256": "eaec9340ae21078c9193e265152dcc09a744913cfcfb1aeb837f914c2005f9de",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#5",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-18:美国能源信息署：全球柴油海运出口10月以来回升",
-        "sha256": "8c6f76f84aacc616ba9aa3fd2af50b162bc239a89b2aecabb90c719272dba464",
-        "publishedAt": "2026-12-18T01:23:49+08:00",
-        "origin": "digest/2026-12-18.json#6",
-        "basis": "autoPublication"
       }
     ],
     "views": [],
@@ -690,7 +641,14 @@
   },
   "unmatchedReceipts": {
     "digest": [
-      "digest/2026-12-16.json#2"
+      "digest/2026-12-16.json#2",
+      "digest/2026-12-18.json#0",
+      "digest/2026-12-18.json#1",
+      "digest/2026-12-18.json#2",
+      "digest/2026-12-18.json#3",
+      "digest/2026-12-18.json#4",
+      "digest/2026-12-18.json#5",
+      "digest/2026-12-18.json#6"
     ],
     "views": [],
     "policies": []
@@ -698,7 +656,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 18
+      "denominator": 11
     },
     "views": {
       "sampled": 0,

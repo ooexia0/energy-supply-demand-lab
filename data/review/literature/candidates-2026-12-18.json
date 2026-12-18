@@ -1,62 +1,89 @@
 {
-  "generatedAt": "2026-12-18T09:32:33+08:00",
-  "candidateCount": 2,
+  "generatedAt": "2026-12-18T18:35:52+08:00",
+  "candidateCount": 3,
   "items": [
     {
-      "id": "cr-10.1016/j.gloei.2026.08.006",
-      "title": "Flexibility-oriented expansion planning under multi-timescale renewable forecast errors: A data-driven three-stage framework",
+      "id": "arxiv-2612.28933v1",
+      "title": "Sustainable and Resilient Hyperscale AI Data Centers: A Systematic Review and Integrated Multi-Domain Framework",
       "authors": [
-        "Wu Jiawei",
-        "Jiang Han",
-        "Hou Jinming",
-        "Fang Yuchen"
+        "Md Fazley Rafy",
+        "Muhammad Imran Hossain",
+        "Md. Salehin Seyam",
+        "Whashak Faeid"
       ],
-      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-17",
       "year": 2026,
-      "doi": "10.1016/j.gloei.2026.08.006",
-      "url": "https://doi.org/10.1016/j.gloei.2026.08.006",
-      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.08.006",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.28933v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.28933v1",
       "isOpenAccess": true,
-      "channel": "Crossref核心期刊目录",
-      "domain": "硬科学",
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
       "topics": [
-        "需求侧灵活性与虚拟电厂"
+        "数据中心与新型负荷特性",
+        "电力市场机制与能源政策"
       ],
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "",
+      "abstract": "The rapid expansion of hyperscale artificial intelligence (AI) data centers is creating coupled challenges across facility operation, electric-grid interaction, environmental sustainability, and cyber-physical security. This paper presents a systematic review of this coupled problem using a documented search and screening protocol. The evidence is organized into four domains: operational infrastructure, grid and energy interaction, environmental sustainability, and cyber-physical security. Across these domains, the…",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "cr-10.1016/j.joule.2026.102547",
-      "title": "Geopolymer-based electrolytes derived from industrial solid waste for structural energy storage",
+      "id": "arxiv-2612.28845v1",
+      "title": "The Evolution of Foundation Models for Power Systems: From Cross-Domain Foundation Models to Grid-Native Intelligence",
       "authors": [
-        "Xu Gang",
-        "Yuan Sihan",
-        "Miao Chunyang",
-        "Zhou Keyu"
+        "Saleh Sadeghi Gougheri",
+        "Wei Sun"
       ],
-      "journal": "Joule",
-      "pubDate": "2026-07-09",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-17",
       "year": 2026,
-      "doi": "10.1016/j.joule.2026.102547",
-      "url": "https://doi.org/10.1016/j.joule.2026.102547",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.28845v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.28845v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Foundation models (FMs) introduce a paradigm shift from task-specific learning toward reusable representations that can be adapted across tasks, domains, and operating conditions. This survey provides a comprehensive review of the evolution of FMs from cross-domain learning to grid-native intelligence. The first part establishes the technical foundations of modern FMs, covering input representations, embeddings, backbone architectures, pretraining, fine-tuning, and inference-time adaptation. The second part examine…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.27734v1",
+      "title": "Confidence-Mapped Power Flexibility Region of Virtual Power Plant",
+      "authors": [
+        "Yuxiang Ying",
+        "Yifan Su",
+        "Bo Hu",
+        "Yanbo Chen"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-17",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.27734v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.27734v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
         "需求侧灵活性与虚拟电厂"
       ],
       "methods": [
-        "理论与机制分析"
+        "随机与概率规划优化"
       ],
-      "abstract": "",
+      "abstract": "Stochastic flexibility of a virtual power plant (VPP) is conventionally characterized by power flexibility regions (PFRs) constructed at prescribed confidence levels, which obscures confidence differences among operating points within the PFR and excludes potentially valuable operating points outside the prescribed confidence boundary. This letter proposes a confidence-mapped power flexibility region (CM-PFR), which extends the conventional (P)-(Q) PFR with a confidence dimension by mapping each operating point to …",
       "candidateHint": "",
-      "citedBy": 4
+      "citedBy": 0
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T08:57:05+08:00",
+  "updatedAt": "2026-12-18T18:36:04+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 186
+      "count": 188
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 637,
+  "totalEntities": 639,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -1358,6 +1358,15 @@
           "加工增值免关税"
         ],
         "subType": "mechanism"
+      },
+      {
+        "id": "POL-DOC-auto-bb0a3ccc10501fd5",
+        "policyId": "auto-bb0a3ccc10501fd5",
+        "name": "国家能源局综合司关于开展煤炭洗选提质增效试点工作的通知",
+        "docNumber": "国能综通煤炭〔2026〕105号",
+        "date": "2026-12-18",
+        "category": "supply",
+        "subType": "official_document"
       },
       {
         "id": "POL-DOC-auto-5c0d304b3ca320db",
@@ -2797,6 +2806,12 @@
         "id": "POL-REF-国能发新能规-2024-67号",
         "name": "前序引用政策文件（国能发新能规〔2024〕67号）",
         "docNumber": "国能发新能规〔2024〕67号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发煤炭-2025-86号",
+        "name": "前序引用政策文件（国能发煤炭〔2025〕86号）",
+        "docNumber": "国能发煤炭〔2025〕86号",
         "subType": "predecessor_cited_document"
       },
       {
