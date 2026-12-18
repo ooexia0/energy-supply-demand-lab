@@ -1,32 +1,48 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T18:35:23+08:00",
+  "updatedAt": "2026-12-19T00:55:43+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
   "matchedCount": 1,
   "items": [
     {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Global Electricity, Water and Carbon Footprints of Data Center Expansion: Scenario-Based Projections and Uncertainty Analysis for 2026--2035",
-      "url": "http://arxiv.org/abs/2612.24583v1",
-      "date": "2026-12-15",
-      "snippet": "We develop a global scenario model of data-center electricity use, water consumption, greenhouse-gas emissions and water-stress exposure from 2026 to 2035. The model crosses four infrastructure scenarios with three AI adoption paths, using an assumed demand elasticity to adjust reference capacity. We quantify condition",
-      "defaultHotspot": "aidc-power-2026",
+      "feedId": "eia_today",
+      "publisher": "U.S. EIA",
+      "title": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
+      "date": "2026-12-18",
+      "snippet": "U.S. nuclear power plant operators plan to add about 1,049 megawatts of nuclear capacity additions through planned uprates by 2034, according to reports filed to us in our latest Preliminary Monthly Electric Generator Inventory (EIA-860M). The electrical output of the nuclear power plant fleet can increase from either ",
+      "defaultHotspot": "",
       "defaultTopics": [
         "电力供需",
+        "天然气",
         "国际"
       ],
       "linkedPdfs": [],
       "metrics": {
         "mentions": {
           "macro_power_energy": [
-            "451 GW"
+            "110 MW",
+            "75 MW",
+            "150 MW",
+            "162 MW",
+            "2,740 MW",
+            "1,401 MW"
+          ],
+          "efficiency_ratio": [
+            "16% increase",
+            "14% increase"
           ]
         },
-        "keySentences": []
+        "keySentences": [
+          "The largest uprates in this region are expected at Catawba Unit 1, with an increase of 75 MW, and McGuire, units 1 and 2, with a total increase of 150 MW.",
+          "In the Northwest, the Energy Northwest plans a capacity uprate at the Columbia Generating Station of 162 MW in 2031—a 14% increase in its current summer capacity."
+        ]
       },
-      "keySentences": []
+      "keySentences": [
+        "The largest uprates in this region are expected at Catawba Unit 1, with an increase of 75 MW, and McGuire, units 1 and 2, with a total increase of 150 MW.",
+        "In the Northwest, the Energy Northwest plans a capacity uprate at the Columbia Generating Station of 162 MW in 2031—a 14% increase in its current summer capacity."
+      ]
     }
   ]
 }

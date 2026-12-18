@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-19",
   "dateBasis": "日期按官方网站公开或栏目收录日期展示，已核实的成文日期单独列示。",
   "categories": [
     {
@@ -26,9 +26,9 @@
   ],
   "sync": {
     "status": "partial",
-    "lastAttempt": "2026-12-18T18:33:56+08:00",
+    "lastAttempt": "2026-12-19T00:47:22+08:00",
     "lastSuccess": "2026-12-14T17:38:43+08:00",
-    "message": "已检查8/8个栏目，新增1份待研判政策。",
+    "message": "已检查8/8个栏目，新增0份待研判政策。",
     "sources": [
       {
         "id": "ndrc-notices",
@@ -49,7 +49,7 @@
         "id": "ndrc-rules",
         "name": "国家发展改革委 · 规范性文件",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -64,7 +64,7 @@
         "id": "ndrc-orders",
         "name": "国家发展改革委 · 部门规章",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -79,7 +79,7 @@
         "id": "ndrc-plans",
         "name": "国家发展改革委 · 规划文本",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -109,9 +109,9 @@
         "id": "nea-home",
         "name": "国家能源局 · 本部正式文件",
         "url": "https://www.nea.gov.cn/",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 33,
-        "added": 1,
+        "added": 0,
         "pagesChecked": 1,
         "status": "ok",
         "message": "已检查1页官方目录"
@@ -120,7 +120,7 @@
         "id": "nea-index",
         "name": "国家能源局贵州监管办 · 国家政策索引",
         "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -131,7 +131,7 @@
         "id": "gov-mirror",
         "name": "生态环境部 · 国务院有关文件",
         "url": "https://www.mee.gov.cn/zcwj/gwywj/",
-        "lastSuccess": "2026-12-18T18:33:56+08:00",
+        "lastSuccess": "2026-12-19T00:47:22+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
