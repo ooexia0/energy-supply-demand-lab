@@ -14936,11 +14936,11 @@
       "organization": "国际能源署（IEA）",
       "category": "intl-org",
       "frequency": "月度",
-      "latestEdition": "2026年11月刊",
-      "latestDate": "2026-11-13",
-      "nextExpected": "2026年12月中旬",
-      "coreJudgement": "预计2026年全球石油需求下降270万桶/日至1.023亿桶/日，2027年反弹200万桶/日；2027年全球石油供应恢复660万桶/日至1.081亿桶/日，市场重回显著过剩。",
-      "url": "https://www.iea.org/reports/oil-market-report-november-2026"
+      "latestEdition": "2026年12月刊",
+      "latestDate": "2026-12-11",
+      "nextExpected": "2027年1月中旬",
+      "coreJudgement": "预计2026年四季度及全年全球石油需求同比均下降270万桶/日，2027年回升220万桶/日至1.044亿桶/日、仍低于2025年水平；11月全球石油供应环比减少230万桶/日至1.031亿桶/日，2027年供应预测下调130万桶/日至1.069亿桶/日。",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026"
     },
     {
       "id": "eia-steo",
@@ -14948,10 +14948,10 @@
       "organization": "美国能源信息署（EIA）",
       "category": "intl-org",
       "frequency": "月度",
-      "latestEdition": "2026年11月刊（另含OPEC月报对照）",
-      "latestDate": "2026-11-10",
-      "nextExpected": "2026-12-08（2026年12月刊）",
-      "coreJudgement": "预计布伦特原油均价由2026年的97美元/桶降至2027年的86美元/桶（2027Q4降至77美元/桶）；2027年美国LNG出口增至190亿立方英尺/日，Henry Hub气价均价降至2.88美元/百万英热。",
+      "latestEdition": "2026年12月刊",
+      "latestDate": "2026-12-08",
+      "nextExpected": "2027-01-12（2027年1月刊）",
+      "coreJudgement": "预计布伦特原油现货均价由2026年的96美元/桶降至2027年的85美元/桶；2026年全球液体燃料消费减少230万桶/日，2027年增加190万桶/日；2027年美国LNG出口192亿立方英尺/日，Henry Hub气价均价2.91美元/百万英热。",
       "url": "https://www.eia.gov/outlooks/steo/"
     },
     {
