@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-18T09:32:33+08:00",
+  "candidateCount": 2,
+  "items": [
+    {
+      "id": "cr-10.1016/j.gloei.2026.08.006",
+      "title": "Flexibility-oriented expansion planning under multi-timescale renewable forecast errors: A data-driven three-stage framework",
+      "authors": [
+        "Wu Jiawei",
+        "Jiang Han",
+        "Hou Jinming",
+        "Fang Yuchen"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-17",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.08.006",
+      "url": "https://doi.org/10.1016/j.gloei.2026.08.006",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.08.006",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.joule.2026.102547",
+      "title": "Geopolymer-based electrolytes derived from industrial solid waste for structural energy storage",
+      "authors": [
+        "Xu Gang",
+        "Yuan Sihan",
+        "Miao Chunyang",
+        "Zhou Keyu"
+      ],
+      "journal": "Joule",
+      "pubDate": "2026-07-09",
+      "year": 2026,
+      "doi": "10.1016/j.joule.2026.102547",
+      "url": "https://doi.org/10.1016/j.joule.2026.102547",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 4
+    }
+  ]
+}
