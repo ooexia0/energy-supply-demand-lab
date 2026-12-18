@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-9df1863170bae3a0",
+ "title": "关于鼓励可再生能源发电企业自建或购买调峰能力增加并网规模的通知(发改运行〔2021〕1138号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202108/t20210810_1293396.html",
+ "category": "transition",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:30:51+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 27.98,
+  "finalScore45": 28.64,
+  "scoreGain45": 0.66,
+  "reasoningTokens": 11646,
+  "completionTokens": 18555,
+  "totalTokens": 50258,
+  "totalLatencySec": 119.94,
+  "pricingWindow": "off_peak",
+  "charCount": 906,
+  "uniqueDomainTerms": 5,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3566,
+    "completionTokens": 5037,
+    "totalTokens": 11426,
+    "latencySec": 33.67,
+    "deterministicScore45": 27.98,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 4.21,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.13,
+    "uniqueDomainTerms": 4,
+    "totalChars": 867,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3059,
+    "completionTokens": 4819,
+    "totalTokens": 13195,
+    "latencySec": 32.31,
+    "deterministicScore45": 27.54,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 4.16,
+    "disciplineScore10": 7.77,
+    "structureScore8": 0.92,
+    "uniqueDomainTerms": 4,
+    "totalChars": 912,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "supplyDemandImpact开头直接进入15%、20%折算步骤，总体判断层级不足，未先点明机制对电源规划与供需平衡的结构性影响。",
+      "macro中“重要制度设计”偏笼统，未突出“首次以并网规模挂钩方式建立新能源开发与调节能力协同配置机制”的制度增量。",
+      "micro部分数据与机制混排，段内“总判断—核心约束—分项规则—监管传导”层次不够清晰。"
+     ],
+     "upgradesApplied": [
+      "supplyDemandImpact首句改写为“市场化并网新能源调峰资源挂钩机制，将新增风光并网节奏与配套调节能力建设时序直接关联”，先立制度判断再列测算参数。",
+      "macro改为“在电网企业承担保障性并网责任的基础上，本通知首次明确市场化并网新能源通过自建或购买调峰储能能力增加并网规模……”突显首次制度设计与成本疏导定位。",
+      "micro按“准入比例—资源范围—确认原则—运行交易与监管”顺序重组，实现总体判断、核心数据、分项传导、监管约束的专报框架。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2923,
+    "completionTokens": 4645,
+    "totalTokens": 13234,
+    "latencySec": 25.72,
+    "deterministicScore45": 28.64,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 5.06,
+    "disciplineScore10": 7.97,
+    "structureScore8": 0.92,
+    "uniqueDomainTerms": 5,
+    "totalChars": 906,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "micro字段首句超过95字，未按专报习惯断句，影响可读性；",
+      "supplyDemandImpact中“将新增风光并网节奏与配套调节能力建设时序直接关联”表述生硬，不够行业化；",
+      "“高峰净负荷满足率”非国内行业通用术语，宜用“高峰时段电力平衡裕度”；",
+      "macro中“关键制度设计”略显书面化，应为“重要制度安排”更沉稳。"
+     ],
+     "upgradesApplied": [
+      "对micro首句进行分号断句，将“达到20%以上优先并网”另起，使层次清晰；",
+      "将“直接关联”改为“直接挂钩”，更符合行业表达习惯；",
+      "统一采用“高峰时段电力平衡裕度”替代“高峰净负荷满足率”；",
+      "全文持庄重平实，句式调整对标国网能源院、中电联专报语感，去除机器翻译痕迹。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2098,
+    "completionTokens": 4054,
+    "totalTokens": 12403,
+    "latencySec": 28.24,
+    "deterministicScore45": 26.52,
+    "anchorQuoteScore15": 14.69,
+    "terminologyScore12": 2.63,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.25,
+    "uniqueDomainTerms": 3,
+    "totalChars": 969,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "个别表述仍带咨询腔，如“形成新能源开发与调节能力配置的量化边界”不够凝练，可与“为市场化并网配置调节能力提供量化依据”统一。",
+      "宏观制度定位中“推动保障性并网与市场化并网统筹、新能源发展与调节能力建设协同”动宾结构稍显空泛，未直接点明“新增并网规模与调峰能力配套”这一机制核心。",
+      "supplyDemandImpact中“须按15%和20%两档挂钩比例……”偏技术指令，与专报表述衔接生硬，宜改为“应将市场化并网规模与配套调峰能力统一纳入测算”。",
+      "micro部分“项目可自主运营参与市场或交由电网调度管理，调峰指标可在省内交易，不得结转下年”句子略碎，未完整呈现“运营—调度—交易”链条。"
+     ],
+     "upgradesApplied": [
+      "按照国内权威机构专报语态，将新表述说明改为“为市场化并网新能源配置调节能力提供了量化依据”，直接对应制度增量。",
+      "宏观定位改写为“建立市场化并网新能源增加并网规模的制度通道，形成‘保障性并网+市场化并网’并举、新增并网规模与调节能力配套的消纳责任机制”，突出制度坐标与机制失灵应对。",
+      "supplyDemandImpact改为“应将市场化并网规模与配套调峰能力统一纳入测算”，并重点说明高峰时段有效供应能力评估，突出专报的宏观判断属性。",
+      "micro部分整合运行管理链条为“项目可选择自主运营参与电力市场或交由电网调度机构统一调度；当年未用完的调峰指标可在省内交易，不得结转下年”，并补充“不含已列为应急备用和调峰电源的资源”，强化边界。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 4202,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "可再生能源发电企业（风电、太阳能发电项目业主）",
+   "电网企业（国家电网、南方电网及所属省级电网企业）",
+   "调峰资源市场主体（抽水蓄能、电化学储能、气电、光热电站、灵活性改造煤电项目业主）",
+   "省级政府主管部门（发展改革委、能源局）",
+   "电力调度机构",
+   "以独立市场主体身份参与电力市场的自主运营调峰储能项目"
+  ],
+  "newExpressions": [
+   {
+    "term": "市场化并网风电、太阳能发电项目按15%配套调峰能力，20%以上优先并网",
+    "note": "首次明确保障性并网以外新增风光项目，初期按装机功率15%配建调峰能力（时长4小时以上），达到20%以上优先并网；比例2022年后动态调整，省级可结合实际适度调整，形成新能源开发与调节能力配置的量化边界。",
+    "locator": "三（一）"
+   },
+   {
+    "term": "调峰和储能能力确认实行“企业承诺、政府备案、过程核查、假一罚二”",
+    "note": "建立承诺备案制认定机制：对未按承诺建设的企业，按未完成容量2倍扣除其认定调峰能力；限期整改不到位的，不得参与下年度可再生能源市场化并网，构成硬性合规约束。",
+    "locator": "三（三）"
+   },
+   {
+    "term": "购买调峰能力初期按15%挂钩，购买对象为本年度新建调峰资源",
+    "note": "购买方式与自建同标准起步，初期15%、鼓励20%以上购买；被购买主体限定为本年度新建的抽水蓄能、电化学储能、气电、光热和灵活性改造火电，避免将既有系统调节能力重复计入新增消纳空间。",
+    "locator": "四（一）（二）"
+   }
+  ],
+  "macro": "在保障性并网制度基础上，本通知首次明确市场化并网新能源通过自建或购买调峰储能能力增加并网规模，将新能源开发与调节能力建设直接挂钩，推动保障性并网与市场化并网统筹、新能源发展与调节能力建设协同，是新型电力系统建设初期解决调节能力不足、完善可再生能源消纳责任机制的重要制度安排。",
+  "micro": "对保障性并网以外新增风电、太阳能发电项目，初期按装机功率15%的挂钩比例（时长4小时以上）自建或购买调峰能力；达到20%以上的优先并网。调峰资源限定为抽水蓄能、电化学储能、气电、光热和煤电灵活性改造，购买对象仅限本年度新建项目。自建合建实行“企业承诺、政府备案、过程核查、假一罚二”，未按承诺建设的按未完成容量的2倍扣除；限期整改不到位的，不得参与下年度市场化并网。项目可自主运营参与市场或交由电网调度管理，调峰指标可在省内交易，不得结转下年。",
+  "supplyDemandImpact": "市场化并网新能源调峰资源挂钩机制，将新增并网规模与配套调峰能力建设直接挂钩。在开展省级电力供需平衡和规划研究中，须按15%和20%两档挂钩比例，将市场化并网项目折算为新增调峰容量（储能按4小时折算可调节电量），纳入系统调峰能力和高峰时段可靠出力评估；同步设置“自建达标”和“购买服务未落地”两类情景，测算高峰时段电力缺口和新能源限电水平，校核市场化并网节奏与保障性消纳责任权重完成情况。"
+ },
+ "highlights": [
+  {
+   "text": "自建调峰资源挂钩：保障性并网以外新能源项目初期按功率15%配建调峰能力（时长4小时以上），达到20%以上优先并网；2022年后比例动态调整。",
+   "quote": "超过电网企业保障性并网以外的规模初期按照功率15%的挂钩比例（时长4小时以上，下同）配建调峰能力，按照20%以上挂钩比例进行配建的优先并网。",
+   "locator": "三（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "自建合建调峰储能能力实行“企业承诺、政府备案、过程核查、假一罚二”原则；未按承诺建设按未完成容量的2倍扣除，未整改不得参与下年度市场化并网。",
+   "quote": "对于发现未按承诺履行建设责任的企业，在计算调峰能力时按照未完成容量的2倍予以扣除；相关企业要限期整改，未按期整改的企业不得参与下年度可再生能源市场化并网。",
+   "locator": "三（三）",
+   "quoteFound": true
+  },
+  {
+   "text": "购买调峰资源初期按15%挂钩比例购买调峰能力，鼓励20%以上购买；被购买主体仅限本年度新建调峰资源，比例后续动态调整。",
+   "quote": "超过电网企业保障性并网以外的规模初期按照15%的挂钩比例购买调峰能力，鼓励按照20%以上挂钩比例购买。",
+   "locator": "四（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在省级电力电量平衡模型中，按15%和20%挂钩比例将市场化并网新能源折算为调峰容量（储能按4小时折算电能量），叠加至系统调峰能力；设置“按期建成”和“购买服务部分未落地”两类情景，测算高峰时段电力平衡裕度与限电概率；煤电灵活性改造按可调出力差值、气电按实际最大出力核定可调能力，校核新增并网规模与消纳责任权重。",
+ "locator": "三（一）至三（四）、四（一）至四（四）、五（一）至五（五）、六（一）至六（三）、七（二）",
+ "keyTerms": [
+  "保障性并网",
+  "市场化并网",
+  "自建调峰资源"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "原文未明确调峰服务购买价格形成机制及容量补偿细则，测算调峰成本时需叠加后续辅助服务市场、容量电价等政策；15%挂钩比例为初期值，规划测算须按年度公布值滚动更新；注意区分保障性并网与市场化并网边界，避免重复计入调峰资源。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "495a7d9a39c8c8c5f9ed632c3db9b982fd1485439ca09e6beac562161e1385c0",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "自建调峰资源挂钩：保障性并网以外新能源项目初期按功率15%配建调峰能力（时长4小时以上），达到20%以上优先并网；2022年后比例动态调整。",
+    "quote": "超过电网企业保障性并网以外的规模初期按照功率15%的挂钩比例（时长4小时以上，下同）配建调峰能力，按照20%以上挂钩比例进行配建的优先并网。",
+    "locator": "三（一）"
+   },
+   {
+    "text": "自建合建调峰储能能力实行“企业承诺、政府备案、过程核查、假一罚二”原则；未按承诺建设按未完成容量的2倍扣除，未整改不得参与下年度市场化并网。",
+    "quote": "对于发现未按承诺履行建设责任的企业，在计算调峰能力时按照未完成容量的2倍予以扣除；相关企业要限期整改，未按期整改的企业不得参与下年度可再生能源市场化并网。",
+    "locator": "三（三）"
+   },
+   {
+    "text": "购买调峰资源初期按15%挂钩比例购买调峰能力，鼓励20%以上购买；被购买主体仅限本年度新建调峰资源，比例后续动态调整。",
+    "quote": "超过电网企业保障性并网以外的规模初期按照15%的挂钩比例购买调峰能力，鼓励按照20%以上挂钩比例购买。",
+    "locator": "四（二）"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

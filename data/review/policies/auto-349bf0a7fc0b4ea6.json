@@ -1,0 +1,231 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-349bf0a7fc0b4ea6",
+ "title": "关于开展全国煤电机组改造升级的通知(发改运行〔2021〕1519号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202111/t20211103_1302856.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-19T06:29:38+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 29.45,
+  "finalScore45": 30.74,
+  "scoreGain45": 1.29,
+  "reasoningTokens": 22072,
+  "completionTokens": 28336,
+  "totalTokens": 65475,
+  "totalLatencySec": 180.04,
+  "pricingWindow": "off_peak",
+  "charCount": 1015,
+  "uniqueDomainTerms": 7,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3188,
+    "completionTokens": 4537,
+    "totalTokens": 12388,
+    "latencySec": 33.18,
+    "deterministicScore45": 29.45,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 5.8,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.78,
+    "uniqueDomainTerms": 6,
+    "totalChars": 1013,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5412,
+    "completionTokens": 7003,
+    "totalTokens": 16702,
+    "latencySec": 39.73,
+    "deterministicScore45": 30.91,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 6.73,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.41,
+    "uniqueDomainTerms": 7,
+    "totalChars": 970,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮macro首句提炼层级够但表述稍显冗长，可更直接点明煤电功能定位转变",
+      "micro、impact、supplyDemandImpact存在超过95字长句，程序化审校已指出，需按行业专报习惯断句",
+      "supplyDemandImpact中“迎峰度夏、度冬”应规范为“迎峰度夏、迎峰度冬”",
+      "部分句子用词如“严控增量能效与灵活性准入”略显堆砌，可优化为“严格新增机组能效与灵活性准入”"
+     ],
+     "upgradesApplied": [
+      "macro首句改写为直接点明煤电功能定位由电量主体向兜底保障与灵活调节电源转变，提升站位并精简文字",
+      "将micro、impact、supplyDemandImpact中的长句按语义拆分，使用句号分隔，增强层次感和可读性",
+      "统一将“度冬”规范为“迎峰度冬”，符合国内行业通用表述",
+      "优化部分用词和语序，使表述更加庄重平顺，符合权威机构专报语态"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1284,
+    "completionTokens": 2939,
+    "totalTokens": 12844,
+    "latencySec": 19.57,
+    "deterministicScore45": 30.74,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 6.66,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.31,
+    "uniqueDomainTerms": 7,
+    "totalChars": 1015,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "“首次在全国性实施方案中明确”中“首次”判断依据不足，易引发争议。",
+      "“改造窗口停运”表述略显生硬，不够符合行业专报惯用语。",
+      "“地方制定实施方案报国家评估，电网合理安排检修时序，辅助服务市场、电量奖补、合同能源管理等机制保障改造收益”一句并列堆砌，缺乏主次与公文节奏。",
+      "“新建机组执行270克/285克/300克标准煤每千瓦时分层能效门槛”中数字连写不够清晰，宜分档表述。"
+     ],
+     "upgradesApplied": [
+      "删除“首次”，改写为“将煤电节能降耗改造、供热改造和灵活性改造制造统筹推进”，更审慎。",
+      "将“改造窗口停运”改为“煤电机组改造期间停机情景”，使表述自然。",
+      "micro部分调整为“各地编制改造实施方案报国家评估论证；电网企业合理安排检修计划，保障改造期间电网安全运行。完善辅助服务市场、电量奖补和合同能源管理等机制，保障改造主体合理收益。”层次分明。",
+      "将能效门槛改写为“按270克、285克、300克标准煤/千瓦时分档设定能效准入条件”，更符合中文习惯。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 12188,
+    "completionTokens": 13857,
+    "totalTokens": 23541,
+    "latencySec": 87.56,
+    "deterministicScore45": 29.56,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 6.0,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.1,
+    "uniqueDomainTerms": 6,
+    "totalChars": 876,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮micro与supplyDemandImpact将灵活性改造后最小出力统一表述为30%—35%，未体现原文中“现役机组30%左右额定负荷”与“新建纯凝35%额定负荷”“热电机组供热期单日6小时最小出力40%额定负荷”的分档要求，测算时易混用。",
+      "上轮macro主要落在清洁低碳转型，未直接点明政策针对煤电在新型电力系统中电量主体地位弱化后的兜底保供和灵活调节功能定位，提炼层级不够。",
+      "上轮部分测算表述偏步骤化，未充分落到“尖峰电力缺口、设备利用小时、电煤需求”等可直接校验的供需分析参数。"
+     ],
+     "upgradesApplied": [
+      "将macro首句改为煤电功能由电量主体向兜底保供和灵活调节电源转变的行业共识表达，并以“三改联动”、增量严控、存量升级、应急备用为主线重组政策定位。",
+      "在micro与impact中按30%左右、35%、40%额定负荷分层设置参数，并将节煤降耗、供热改造、灵活性改造规模及1500万千瓦应急备用能力分别列为平衡校核输入，避免参数混用。",
+      "三条highlights均逐字核对原文数字、单位和标点；对受换行断句影响的供热改造目标不作逐字截取，在reviewNote中如实提示，提升审校可信度。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 6725,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "燃煤发电企业（含中央发电企业、地方发电企业）",
+   "省级能源主管部门（发展改革委、经信委、能源局）",
+   "电网企业（国家电网、南方电网及地方电网）",
+   "电力交易机构（涉及市场化交易机制落实）",
+   "金融机构",
+   "设备制造企业",
+   "技术服务机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "三改联动",
+    "note": "将煤电节能降耗改造、供热改造和灵活性改造制造统筹推进，明确存量煤电转型的组合路径，强化煤电兜底保障与灵活调节功能。",
+    "locator": "通知第三条；附件主要目标（三）与基本原则（二）"
+   },
+   {
+    "term": "关而不拆、应急备用",
+    "note": "明确淘汰关停的煤电机组原则上全部创造条件转为应急备用和调峰电源，并设定了“十四五”期间保持1500万千瓦应急备用能力的目标，将落后产能退出与顶峰保供相衔接。",
+    "locator": "附件第六部分（一）（二）"
+   },
+   {
+    "term": "新建煤电机组能效与灵活性双准入",
+    "note": "对新建机组设置分档能效门槛并统一要求灵活性制造能力，纯凝工况最小出力35%额定负荷，热电机组供热期热电解耦后力争单日6小时最小出力40%额定负荷。",
+    "locator": "附件主要目标（三）、第五部分（一）、第九部分（一）"
+   }
+  ],
+  "macro": "在碳达峰碳中和目标与构建新型电力系统进程中，煤电功能定位正由电量主体向兜底保障与灵活调节电源转变。本方案以节能降耗改造、供热改造和灵活性改造制造“三改联动”为主线，严格新增机组能效与灵活性准入，分类实施存量改造，将落后机组转为应急备用，推动煤电清洁低碳转型，为新能源安全可靠替代提供支撑。",
+  "micro": "方案分类设定“十四五”改造规模，节煤降耗改造不低于3.5亿千瓦，供热改造力争5000万千瓦，灵活性改造完成2亿千瓦，增加系统调节能力3000—4000万千瓦。新建机组按270克、285克、300克标准煤/千瓦时分档设定能效准入条件，纯凝最小出力35%额定负荷，热电机组供热期热电解耦后力争单日6小时最小出力40%额定负荷。淘汰机组“关而不拆”转为应急备用，常态停机、应急启动，形成并保持1500万千瓦应急备用能力。各地编制改造实施方案报国家评估论证；电网企业合理安排检修计划，保障改造期间电网安全运行。完善辅助服务市场、电量奖补和合同能源管理等机制，保障改造主体合理收益。",
+  "supplyDemandImpact": "在年度电力电量平衡与方式安排中，应将煤电机组改造计划与检修退役计划联立测算，分区域量化可用容量变化。灵活性改造后机组最小出力降至额定容量的30%—35%，系统调节能力增加3000—4000万千瓦，有利于拓宽新能源消纳空间。改造过程可能造成部分机组短时停运，需在迎峰度夏、迎峰度冬典型方式中设置“煤电机组改造期间停机”与“应急备用机组调用”两种情景，校核尖峰电力缺口。供电煤耗降至300克/千瓦时以下将降低电煤需求，影响燃料成本与设备利用小时。"
+ },
+ "highlights": [
+  {
+   "text": "明确“十四五”末全国火电平均供电煤耗降至300克标准煤/千瓦时以下，并对新建机组能效门槛作出硬约束。",
+   "quote": "到2025年，全国火电平均供电煤耗降至300克标准煤/千瓦时以下。",
+   "locator": "附件主要目标（三）",
+   "quoteFound": true
+  },
+  {
+   "text": "“十四五”期间完成煤电机组灵活性改造2亿千瓦，增加系统调节能力3000—4000万千瓦，促进清洁能源消纳。",
+   "quote": "存量煤电机组灵活性改造应改尽改，“十四五”期间完成2亿千瓦，增加系统调节能力3000—4000万千瓦，促进清洁能源消纳。",
+   "locator": "附件主要目标（三）",
+   "quoteFound": true
+  },
+  {
+   "text": "淘汰关停煤电机组“关而不拆”，原则上转为应急备用和调峰电源，“十四五”形成并保持1500万千瓦应急备用能力。",
+   "quote": "“十四五”期间，形成并保持1500万千瓦的应急备用能力。",
+   "locator": "附件第六部分（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电力电量平衡模型中，将“十四五”分年度煤电节能改造、灵活性改造及关停转应急备用计划作为检修与退役情景输入。灵活性改造机组按额定容量不变、最小出力降至30%—35%设定，系统调峰能力增加3000—4000万千瓦。新建机组按270克、285克、300克标准煤/千瓦时分档校核设计煤耗。在迎峰度夏、迎峰度冬典型方式中增设“1500万千瓦应急备用调用”与“煤电机组改造期间停机”两种情景，核验尖峰电力缺口及设备利用小时。",
+ "locator": "通知第二、三条；附件主要目标、四、五、六、十",
+ "keyTerms": [
+  "供电煤耗",
+  "灵活性改造",
+  "关而不拆"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "复核确认：供热改造规模表述原文存在换行断句，已按“力争达到5000万千瓦”完整语义提炼；注意区分30%左右额定负荷（现役机组改造后）、35%额定负荷（新建纯凝）及40%额定负荷（热电机组供热期）等不同数值要求，避免在测算中混用。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": false
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ]
+}

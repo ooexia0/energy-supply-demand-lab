@@ -1,0 +1,258 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-3cc855dfa37f7c37",
+ "title": "关于印发《完善政府猪肉储备调节机制 做好猪肉市场保供稳价工作预案》的通知(发改价格〔2021〕770号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202106/t20210609_1282866.html",
+ "category": "supply",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:33:30+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 23.24,
+  "finalScore45": 27.3,
+  "scoreGain45": 4.06,
+  "reasoningTokens": 15722,
+  "completionTokens": 21554,
+  "totalTokens": 53968,
+  "totalLatencySec": 159.29,
+  "pricingWindow": "off_peak",
+  "charCount": 914,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1523,
+    "completionTokens": 1838,
+    "totalTokens": 8655,
+    "latencySec": 17.27,
+    "deterministicScore45": 23.24,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 0.0,
+    "disciplineScore10": 8.0,
+    "structureScore8": 2.44,
+    "uniqueDomainTerms": 0,
+    "totalChars": 184,
+    "hardPass": false,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3414,
+    "completionTokens": 5339,
+    "totalTokens": 13009,
+    "latencySec": 44.14,
+    "deterministicScore45": 24.76,
+    "anchorQuoteScore15": 13.74,
+    "terminologyScore12": 1.77,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.75,
+    "uniqueDomainTerms": 2,
+    "totalChars": 938,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮以“不适用”直接拒收，未体现跨行业制度比较的专报视角，导致五维框架空转。",
+      "总篇幅仅184字，未展开政策原文中的核心条款与量化指标，内容单薄，不符合专报不少于450字的基本要求。",
+      "macro、micro等字段缺乏宏观提炼和机制拆解，未体现国内权威机构专报的庄重平实语态。",
+      "未提取原文关键词和量化条款，highlight空缺，无法体现分析深度和原文引用要求。"
+     ],
+     "upgradesApplied": [
+      "确立跨行业制度借鉴的研判定位，从“不适用”调整为“对电力保供稳价预案建设具有方法论参考意义”，保持专业边界的同时拓展分析深度。",
+      "逐字核对原文，提取预警分级、储备规模、响应触发等核心量化条款，形成2至3条高密度highlight并附一字不差原文引语及准确条款位置。",
+      "按照“总体判断→核心数据→机制拆解→政策着力点”的专报脉络重写macro、micro、supplyDemandImpact，首句提炼宏观制度定位，语言庄重平实。",
+      "补充targets、newExpressions、keyTerms等字段，总篇幅扩充至800字以上，满足程序化审校要求。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 6200,
+    "completionTokens": 8017,
+    "totalTokens": 17162,
+    "latencySec": 56.82,
+    "deterministicScore45": 27.3,
+    "anchorQuoteScore15": 13.74,
+    "terminologyScore12": 3.56,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.6,
+    "uniqueDomainTerms": 4,
+    "totalChars": 914,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "targets中纳入了“重点用能单位、售电公司、虚拟电厂运营商、新型储能企业”，但文件并不直接规制上述主体，主体边界与五维研判要求不符",
+      "newExpressions第一条和第二条note存在长句连续堆叠阈值，超过95字且读感偏紧，未按“触发条件—动作”分号切分",
+      "supplyDemandImpact表述为“可借鉴其连续监测期、量化阈值、分区联动等设计”偏机械，未先明确“本预案不直接改变电力参数、不可移植量纲”的边界",
+      "micro中“形成从预警到执行、从中央到地方的闭环管理”属抽象概括，缺少分区同步启动、市长负责制考核、中央财政负担等可操作链条"
+     ],
+     "upgradesApplied": [
+      "将targets严格收束为文件直接规制的地方政府、主管部门、储备承储企业和生猪行业市场主体，删除能源电力类主体",
+      "对超长句按“指标阈值—分级动作—地区联动”分号断句，降低连续并列阈值堆叠",
+      "supplyDemandImpact先明确原文不产生可代入电力电量平衡的参数变化，再说明仅作为保供预案情景库设置的框架参考",
+      "micro补入“区域内任一省份启动收储时其他省份同步启动”“纳入菜篮子市长负责制考核”“中央储备支出由中央财政负担”等具体传导链条"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4585,
+    "completionTokens": 6360,
+    "totalTokens": 15142,
+    "latencySec": 41.06,
+    "deterministicScore45": 26.59,
+    "anchorQuoteScore15": 13.74,
+    "terminologyScore12": 4.44,
+    "disciplineScore10": 7.05,
+    "structureScore8": 1.36,
+    "uniqueDomainTerms": 5,
+    "totalChars": 921,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro中“重点解决储备体系不健全、规模弹性不足、吞吐机制不灵活、工作协同性不强等机制短板”直接沿用原文表述，稍显平铺，未充分提炼为行业专报定论式语态。",
+      "supplyDemandImpact中“不得将猪粮比价、储备规模等猪肉市场参数直接代入电力电量平衡”语气偏口语化，不够庄重平实。",
+      "newExpressions部分note叙述略长，信息密度可进一步提升，部分表述与highlights重复。"
+     ],
+     "upgradesApplied": [
+      "将macro首句改为以政府猪肉储备为核心政策工具、构建逆周期调节体系的定论式表述，并补齐政策目标与机制短板。",
+      "将supplyDemandImpact改为“为能源电力领域电煤库存、天然气储备、高峰时段电力缺口等情景管理和应急响应设计提供跨行业机制参照”，并采用“应严格区分生猪市场与电力市场属性”等规范表述。",
+      "对newExpressions和highlights进行交叉精简，避免重复，同时确保原文引语零误差。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 4842,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "各省、自治区、直辖市人民政府及新疆生产建设兵团",
+   "发展改革、财政、农业农村、商务、市场监管等主管部门",
+   "中央和地方猪肉储备承储企业",
+   "生猪养殖、屠宰、流通等市场主体"
+  ],
+  "newExpressions": [
+   {
+    "term": "猪粮比价7∶1为生猪生产盈亏平衡点，并以猪粮比价、能繁母猪存栏量变化率、精瘦肉零售价格设置分级预警阈值",
+    "note": "首次明确以猪粮比价7∶1对应盈亏平衡点；过度下跌设三级预警，分别以6∶1、连续3周处于5∶1～6∶1或能繁母猪存栏量降幅、5∶1或降幅10%为触发条件；过度上涨以9∶1、10∶1～12∶1、12∶1为分级阈值。",
+    "locator": "三、监测预警（三）预警机制"
+   },
+   {
+    "term": "政府猪肉常规储备实行中央、省级、城市三级配置，城市按3天消费量、省级按不低于城市50%安排，冻猪肉占比不低于50%",
+    "note": "首次明确城市常规储备按城区常住人口3天消费量安排，城区常住人口100万以上适当增加；省级常规储备不低于本省城市储备规模50%；冻猪肉存储占比不少于50%，重大动物疫情等特殊情形及时提高占比。",
+    "locator": "四、储备调节（一）常规储备1.储备规模；2.储备品类"
+   },
+   {
+    "term": "建立过度下跌临时收储、过度上涨储备投放分级响应机制，并与非洲猪瘟分区防控机制联动",
+    "note": "过度下跌三级预警不启动临时收储，二级视情启动，一级启动收储；过度上涨二级预警启动投放，一级加大投放；重大动物疫情等特殊情形提高价格涨幅容忍度；区域内任一省份启动收储时其他省份同步启动。",
+    "locator": "四、储备调节（二）价格过度下跌情形下的储备响应1.启动条件；2.启动层级；（三）价格过度上涨情形下的储备响应1.启动条件；2.启动层级"
+   }
+  ],
+  "macro": "该预案针对生猪和猪肉市场周期性波动，以政府猪肉储备为核心政策工具，构建监测预警、储备吞吐、政策协同联动的逆周期调节体系；重点解决储备体系不健全、规模弹性不足、吞吐机制不灵活、工作协同性不强等机制短板，通过量化预警阈值和分级储备响应平滑“猪周期”波动。",
+  "micro": "监测预警设置猪粮比价、能繁母猪存栏量变化率、36个大中城市精瘦肉平均零售价格三项指标，分别规定过度下跌、过度上涨三级预警阈值和连续监测时长；常规储备按中央、省级、城市三级配置，城市按城区常住人口3天消费量安排，省级按不低于本省城市储备规模50%落实，冻猪肉存储占比不低于50%；过度下跌二级预警视情启动临时收储、一级预警启动收储，过度上涨二级预警启动投放、一级预警加大投放力度；非洲猪瘟分区防控机制下区域内任一省份启动收储时其他省份同步启动，储备工作纳入“菜篮子”市长负责制考核，中央储备支出由中央财政负担。",
+  "supplyDemandImpact": "本预案不直接改变电力负荷或电源出力参数，但其分级预警阈值、连续监测期和央地分区联动框架，对电力保供稳价预案的情景设计具有方法借鉴意义；在研判迎峰度夏度冬期间电煤库存可用天数、高峰时段电力缺口比例、新能源出力预测偏差等指标时，可参照其设定量化触发阈值和响应时序，但不得将猪粮比价、储备规模等猪肉市场参数直接代入电力电量平衡。"
+ },
+ "highlights": [
+  {
+   "text": "过度下跌三级预警触发条件为猪粮比价低于6∶1；二级预警为连续3周处于5∶1～6∶1，或能繁母猪存栏量单月同比降幅达到5%；一级预警为猪粮比价低于5∶1，或单月同比降幅达到10%。",
+   "quote": "当猪粮比价低于6∶1时，由国家发展改革委发布三级预警",
+   "locator": "三、监测预警（三）预警机制1.过度下跌情形预警分级",
+   "quoteFound": true
+  },
+  {
+   "text": "城市常规储备按城区常住人口3天消费量安排，省级常规储备按不低于本省城市储备规模的50%安排；冻猪肉存储占比不少于50%，重大动物疫情等特殊情形及时提高占比。",
+   "quote": "地方常规储备分为省级和城市两级，其中城市常规储备按城区常住人口3天消费量安排，城区常住人口100万以上的应适当增加规模；省级常规储备按不低于本省城市常规储备规模的50%安排",
+   "locator": "四、储备调节（一）常规储备1.储备规模",
+   "quoteFound": true
+  },
+  {
+   "text": "在市场周期性波动情形下，过度上涨二级预警发布时启动储备投放，一级预警发布时加大投放力度；重大动物疫情等特殊情形提高价格涨幅容忍度，重点时段集中组织投放。",
+   "quote": "在市场周期性波动情形下，过度上涨二级预警发布时启动储备投放；一级预警发布时加大投放力度",
+   "locator": "四、储备调节（三）价格过度上涨情形下的储备响应1.启动条件",
+   "quoteFound": true
+  }
+ ],
+ "impact": "若仅作机制类比，可在保供模型中增设“连续周数+偏离阈值”的分级触发情景，如电煤库存可用天数连续低于安全天数、高峰电力缺口超过最大负荷一定比例；分别校准二级、一级预警下跨省互济、需求侧响应与应急备用调用时序和规模。不得将猪粮比价、3天消费量等参数直接套入电力模型。",
+ "locator": "发改价格〔2021〕770号：三、监测预警（三）；四、储备调节（一）（二）（三）；五、政策协同；六、组织保障",
+ "keyTerms": [
+  "猪粮比价",
+  "常规储备",
+  "储备投放"
+ ],
+ "relevance": "medium",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "财政部",
+  "农业农村部",
+  "商务部",
+  "市场监管总局"
+ ],
+ "reviewNote": "本预案属于重要民生商品保供稳价政策，不直接作用于能源电力供需；本轮仅提炼其分级预警、储备配置与央地联动框架，作为跨行业机制参考，未将猪肉市场参数直接移植至电力模型。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "46375aebaebb59f591e615704790f1fb63840a6b46e41a7bb824a50765b1e2a7",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "过度下跌三级预警触发条件为猪粮比价低于6∶1；二级预警为连续3周处于5∶1～6∶1，或能繁母猪存栏量单月同比降幅达到5%；一级预警为猪粮比价低于5∶1，或单月同比降幅达到10%。",
+    "quote": "当猪粮比价低于6∶1时，由国家发展改革委发布三级预警",
+    "locator": "三、监测预警（三）预警机制1.过度下跌情形预警分级"
+   },
+   {
+    "text": "城市常规储备按城区常住人口3天消费量安排，省级常规储备按不低于本省城市储备规模的50%安排；冻猪肉存储占比不少于50%，重大动物疫情等特殊情形及时提高占比。",
+    "quote": "地方常规储备分为省级和城市两级，其中城市常规储备按城区常住人口3天消费量安排，城区常住人口100万以上的应适当增加规模；省级常规储备按不低于本省城市常规储备规模的50%安排",
+    "locator": "四、储备调节（一）常规储备1.储备规模"
+   },
+   {
+    "text": "在市场周期性波动情形下，过度上涨二级预警发布时启动储备投放，一级预警发布时加大投放力度；重大动物疫情等特殊情形提高价格涨幅容忍度，重点时段集中组织投放。",
+    "quote": "在市场周期性波动情形下，过度上涨二级预警发布时启动储备投放；一级预警发布时加大投放力度",
+    "locator": "四、储备调节（三）价格过度上涨情形下的储备响应1.启动条件"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

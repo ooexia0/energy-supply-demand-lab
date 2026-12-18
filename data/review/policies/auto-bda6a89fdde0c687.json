@@ -1,0 +1,262 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-bda6a89fdde0c687",
+ "title": "关于进一步深化燃煤发电上网电价市场化改革的通知(发改价格〔2021〕1439号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html",
+ "category": "market",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:28:51+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 27.14,
+  "finalScore45": 29.15,
+  "scoreGain45": 2.01,
+  "reasoningTokens": 15054,
+  "completionTokens": 21763,
+  "totalTokens": 47595,
+  "totalLatencySec": 148.16,
+  "pricingWindow": "off_peak",
+  "charCount": 1057,
+  "uniqueDomainTerms": 7,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5534,
+    "completionTokens": 6995,
+    "totalTokens": 11928,
+    "latencySec": 50.09,
+    "deterministicScore45": 27.14,
+    "anchorQuoteScore15": 14.11,
+    "terminologyScore12": 5.09,
+    "disciplineScore10": 7.05,
+    "structureScore8": 0.89,
+    "uniqueDomainTerms": 6,
+    "totalChars": 1106,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4898,
+    "completionTokens": 6679,
+    "totalTokens": 13569,
+    "latencySec": 44.56,
+    "deterministicScore45": 29.46,
+    "anchorQuoteScore15": 13.8,
+    "terminologyScore12": 6.09,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.17,
+    "uniqueDomainTerms": 7,
+    "totalChars": 995,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "micro字段超长且缺少总起句，条款罗列机械，未按“总体判断—核心机制—分项拆解”的专报层次组织",
+      "supplyDemandImpact首句提炼层级不足，出现“制度性修正”“价格弹性权重”等偏学术表述，不够平实接地",
+      "部分长句未用分号切分，影响行业专报的阅读节奏与庄重感",
+      "macro首句虽点出制度坐标，但“以……为突破口”的表述略显口语化，未充分体现“管住中间、放开两头”的框架定位"
+     ],
+     "upgradesApplied": [
+      "macro重写为“围绕关键制度安排，在框架定位下推动价格合理反映成本与供需”的标准专报语态，首句直接点破制度坐标与机制失灵",
+      "micro精简至180字左右，以分号切分“煤电入市与价格放开—工商业入市与代理购电—居民农业保障与分时衔接”三个层次，突出传导链条",
+      "supplyDemandImpact首句改为“随着价格范围放宽和现货放开，煤电机组顶峰能力增强；工商业入市后，分时与现货信号调节作用增强”，站在有效供应能力与负荷曲线调节的高度立论",
+      "长句按国内权威专报习惯用分号断句，去除“实质性放宽”等偏口语表述，统一使用“显著放宽”“进一步扩大”等规范用语"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2689,
+    "completionTokens": 4538,
+    "totalTokens": 11642,
+    "latencySec": 28.4,
+    "deterministicScore45": 29.15,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 6.0,
+    "disciplineScore10": 8.4,
+    "structureScore8": 0.69,
+    "uniqueDomainTerms": 7,
+    "totalChars": 1057,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位首句使用“该通知围绕...”句式，缺乏专报定论式高层概括，未直接点破制度坐标与解决的机制失灵",
+      "supplyDemandImpact中“煤电机组...可调用容量显著增强”表述偏口语，“显著增强”可替换为行业内更常用的“上调”",
+      "impact字段部分测算指令较为分散，“将原上浮10%上限改为20%”等句式可更集中于参数调整、情景设置与指标校核",
+      "micro中“电力现货市场未运行的地方”等表述可进一步与原文“电力现货市场未运行的地方”对照，并补足“市场交易合同未申报用电曲线”等衔接细节"
+     ],
+     "upgradesApplied": [
+      "macro首句改为“燃煤发电上网电价市场化改革实现关键跃升...”直接给出制度坐标与疏通煤电传导的定论，后分述民生保障与产业升级效应，整体更贴近中电联、国网能源院专报开篇语态",
+      "supplyDemandImpact将“显著增强”改为“上调”，并强化高峰时段平衡测算与高耗能电价弹性的因果关系表述",
+      "impact字段重构为“在电力电量平衡测算中，将煤电市场交易价格上浮上限由10%调整为20%...”的单一指令链，聚焦参数、情景与核验指标",
+      "micro补充“市场交易合同未申报用电曲线或峰谷比例低于当地分时电价政策”的原文衔接细节，使条款拆解更完整"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1933,
+    "completionTokens": 3551,
+    "totalTokens": 10456,
+    "latencySec": 25.11,
+    "deterministicScore45": 27.61,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.38,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.22,
+    "uniqueDomainTerms": 5,
+    "totalChars": 968,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "targets中混入“省级及计划单列市、新疆生产建设兵团发展改革部门”，不属于市场主体，应剔除；",
+      "macro表述稍显冗长，且“放开两头、稳住中间、保障民生”与后文重复，未直接点破机制失灵；",
+      "micro与newExpressions存在较多重复，未突出条款传导链条的拆解；",
+      "supplyDemandImpact中“加大电价弹性权重”等表达不够专报化，可改为更明确的情景校核指令。"
+     ],
+     "upgradesApplied": [
+      "targets仅保留受规制市场主体，删除监管机构，符合五维分析对市场主体的界定；",
+      "macro首句直接点明改革框架与解决的机制失灵，语言更精炼、站位更高；",
+      "micro侧重条款机制传导，避免与newExpressions重复，同时保留关键量化约束；",
+      "supplyDemandImpact改为直接面向电力供需测算的操作指引，使用“可调用容量”“峰段负荷削减”“价格响应修正”等行业惯用表述。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1837,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "燃煤发电企业",
+   "新能源发电项目业主",
+   "电网企业",
+   "电力交易机构",
+   "售电公司",
+   "10千伏及以上工商业用户",
+   "高耗能企业",
+   "暂未直接购电的电网代理购电用户",
+   "居民、农业和公益性事业用电用户",
+   "省级及计划单列市、新疆生产建设兵团发展改革部门"
+  ],
+  "newExpressions": [
+   {
+    "term": "燃煤发电电量原则上全部进入电力市场",
+    "note": "首次将燃煤发电电量由计划与市场并存明确为全电量入市，上网电价通过“基准价+上下浮动”的市场交易形成，现行燃煤发电基准价功能转为新能源发电等价格形成的挂钩基准。",
+    "locator": "二、改革内容（一）"
+   },
+   {
+    "term": "市场交易电价上下浮动原则上均不超过20%，高耗能企业不受上浮20%限制",
+    "note": "较之上浮不超过10%、下浮原则上不超过15%显著放宽，高耗能企业市场交易电价取消上浮约束，体现差异化成本疏导和用能约束导向；电力现货价格不受上述幅度限制。",
+    "locator": "二、改革内容（二）"
+   },
+   {
+    "term": "取消工商业目录销售电价，建立电网企业代理购电机制",
+    "note": "工商业用户全部进入市场，暂未直接购电用户由电网企业代理购电，代理购电价格主要通过场内集中竞价或竞争性招标方式形成；已参与市场交易改为电网企业代理购电的用户，按其他代理用户购电价格的1.5倍执行。",
+    "locator": "二、改革内容（三）"
+   }
+  ],
+  "macro": "燃煤发电上网电价市场化改革实现关键跃升：全部燃煤发电电量入市、工商业用户全部进入市场、居民农业用电保持目录电价稳定，形成“放开两头、稳住中间、保障民生”的制度格局。此举直接疏通煤电成本向用户侧传导的堵点，缓解燃料价格波动导致的煤电企业亏损与顶峰意愿不足问题，是构建新型电力系统、保障电力安全稳定供应的基础性价格机制安排。",
+  "micro": "燃煤发电电量原则上全部进入市场，上网电价通过市场交易在“基准价+上下浮动”范围内形成，现行燃煤发电基准价保留为新能源价格挂钩基准；市场交易电价上下浮动原则上均不超过20%，高耗能企业市场交易电价不受上浮20%限制，现货价格不受幅度限制。工商业用户全部入市并取消工商业目录销售电价，10千伏及以上用户须全部进入市场；暂未直接购电用户由电网企业代理购电，已参与市场改为代理的用户按其他代理用户购电价格的1.5倍结算。居民、农业用电执行现行目录销售电价，低价电源优先保障；现货市场未运行地区，市场交易合同未申报用电曲线或峰谷比例低于当地分时电价政策的，结算时按当地分时电价峰谷时段及浮动比例执行。",
+  "supplyDemandImpact": "燃煤发电电价浮动范围放宽和现货价格放开，将增强煤电顶峰发电意愿和有效出力水平，高峰时段电力平衡测算中应上调煤电可调用容量；高耗能企业电价不受上浮限制，高载能行业用电成本敏感性上升，其用电增速与负荷特性研判需加大电价弹性权重；工商业全部入市后，分时电价和现货信号对用户负荷曲线的调节作用增强，尖峰负荷预测需考虑价格响应，同时现货尖峰电价上限打开为需求侧响应和容量补偿机制提供了更清晰激励。"
+ },
+ "highlights": [
+  {
+   "text": "燃煤发电电量原则上全部进入电力市场，上网电价通过市场交易在“基准价+上下浮动”范围内形成，现行燃煤基准价继续作为新能源发电等价格形成的挂钩基准。",
+   "quote": "燃煤发电电量原则上全部进入电力市场，通过市场交易在“基准价+上下浮动”范围内形成上网电价。",
+   "locator": "二、改革内容（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "市场交易电价上下浮动范围由现行上浮不超过10%、下浮原则上不超过15%，扩大为上下浮动原则上均不超过20%；高耗能企业市场交易电价不受上浮20%限制，电力现货价格不受幅度限制。",
+   "quote": "扩大为上下浮动原则上均不超过20%，高耗能企业市场交易电价不受上浮20%限制",
+   "locator": "二、改革内容（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "工商业用户全部进入市场并取消工商业目录销售电价，10千伏及以上用户必须全部进入；对暂未直接从电力市场购电的用户由电网企业代理购电，已参与市场交易改为代理的用户按代理其他用户购电价格的1.5倍执行。",
+   "quote": "已参与市场交易、改为电网企业代理购电的用户，其价格按电网企业代理其他用户购电价格的1.5倍执行。",
+   "locator": "二、改革内容（三）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电力电量平衡测算中，将煤电市场交易价格上浮上限由10%调整为20%、现货价格不设限，高煤价情景下相应上调煤电可调用容量与报价区间；高耗能行业设“上浮不受限”与“仍受限”两情景，校核高载能用电对峰段电价的响应；按代理购电1.5倍系数调整相应用户购电成本，并据此测算尖峰负荷价格弹性与需求侧响应资源规模。",
+ "locator": "一、总体思路；二、改革内容（一）（二）（三）（四）；三、保障措施（一）（二）（三）（四）",
+ "keyTerms": [
+  "基准价+上下浮动",
+  "高耗能企业",
+  "工商业目录销售电价"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委"
+ ],
+ "reviewNote": "已按发改价格〔2021〕1439号原文核对：燃煤发电电量原则上全部入市，上下浮动原则上均不超过20%，高耗能企业市场交易电价不受上浮20%限制，现货价格不受幅度限制；工商业用户全部入市，取消工商业目录销售电价，10千伏及以上用户全部进入；居民、农业用电执行现行目录销售电价；代理购电价格通过场内集中竞价或竞争性招标形成，已参与市场改为代理的用户按1.5倍执行；实施日期为2021年10月15日。本轮润色未改动任何数据、引语与政策条款。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "eb2869e077bbcff089bf633a4de51f390cb5e8e16f40dbe2cc2b02f50201736e",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "燃煤发电电量原则上全部进入电力市场，上网电价通过市场交易在“基准价+上下浮动”范围内形成，现行燃煤基准价继续作为新能源发电等价格形成的挂钩基准。",
+    "quote": "燃煤发电电量原则上全部进入电力市场，通过市场交易在“基准价+上下浮动”范围内形成上网电价。",
+    "locator": "二、改革内容（一）"
+   },
+   {
+    "text": "市场交易电价上下浮动范围由现行上浮不超过10%、下浮原则上不超过15%，扩大为上下浮动原则上均不超过20%；高耗能企业市场交易电价不受上浮20%限制，电力现货价格不受幅度限制。",
+    "quote": "扩大为上下浮动原则上均不超过20%，高耗能企业市场交易电价不受上浮20%限制",
+    "locator": "二、改革内容（二）"
+   },
+   {
+    "text": "工商业用户全部进入市场并取消工商业目录销售电价，10千伏及以上用户必须全部进入；对暂未直接从电力市场购电的用户由电网企业代理购电，已参与市场交易改为代理的用户按代理其他用户购电价格的1.5倍执行。",
+    "quote": "已参与市场交易、改为电网企业代理购电的用户，其价格按电网企业代理其他用户购电价格的1.5倍执行。",
+    "locator": "二、改革内容（三）"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-5c0d304b3ca320db",
+ "title": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+ "category": "supply",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:26:17+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 24.07,
+  "finalScore45": 29.95,
+  "scoreGain45": 5.88,
+  "reasoningTokens": 13029,
+  "completionTokens": 19285,
+  "totalTokens": 44099,
+  "totalLatencySec": 122.31,
+  "pricingWindow": "off_peak",
+  "charCount": 1030,
+  "uniqueDomainTerms": 6,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2096,
+    "completionTokens": 3284,
+    "totalTokens": 8093,
+    "latencySec": 23.98,
+    "deterministicScore45": 24.07,
+    "anchorQuoteScore15": 9.6,
+    "terminologyScore12": 4.92,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.6,
+    "uniqueDomainTerms": 4,
+    "totalChars": 775,
+    "hardPass": false,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 7320,
+    "completionTokens": 8967,
+    "totalTokens": 15467,
+    "latencySec": 54.66,
+    "deterministicScore45": 29.02,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 5.55,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.46,
+    "uniqueDomainTerms": 5,
+    "totalChars": 993,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句仍以“在我国绿电消费凭证体系加快构建...的背景下”铺陈，未能以判断句直接点破制度坐标，提炼层级不够凝练",
+      "micro按条款罗列成流水账，缺少“核发—划转—核销—监管”的专报业务链条提炼，层次感不足",
+      "supplyDemandImpact中“用户购电选择的环境偏好权重上升”属于超出文件规定的推断，未紧扣对负荷预测、电源可靠出力、设备利用小时或市场电价成本疏导的结构性影响",
+      "highlights第一条quote未与原文连续片段逐字匹配，需重新选取短句并确保一字不差"
+     ],
+     "upgradesApplied": [
+      "macro改为定论式判断句开篇，直接点明“核能环境属性长期缺少统一认证凭证、低碳价值难以合理体现”的机制缺失，再落到制度定位",
+      "micro按“核发—数据核对—证书划转—核销监管”的业务链条重新组织，删除冗余名词，专报层次更清晰",
+      "supplyDemandImpact删除市场偏好推断，明确区分“不影响物理平衡与高峰可靠出力”和“主要影响非化石能源消费统计与碳足迹核算”，并给出可操作台账校验要点",
+      "修正highlight引用为原文连续短句，确保每一quote均可在原文中逐字检索"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1444,
+    "completionTokens": 3100,
+    "totalTokens": 9971,
+    "latencySec": 19.34,
+    "deterministicScore45": 29.27,
+    "anchorQuoteScore15": 13.74,
+    "terminologyScore12": 5.51,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.62,
+    "uniqueDomainTerms": 5,
+    "totalChars": 1036,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮 macro 首句“核能作为零碳排放、低碳足迹的清洁电力，其环境属性长期缺少全国统一的认证凭证”提炼层级偏低，未点明我国核电发展规模与制度缺失对绿色低碳发展机制的制约。",
+      "上轮 supplyDemandImpact 中“应单独建立核电零碳证书核发台账，按月核验上网电量、自发自用电量与证书量（每1000千瓦时对应1个）的一致性”表述技术化偏重，行业语感不足。",
+      "上轮 micro 中“持有方声明非化石能源电力消费须通过系统申请核销”等表述平铺直叙，制度链条感不强。"
+     ],
+     "upgradesApplied": [
+      "宏观定位首句改为“我国在运核电规模已位居世界前列”，提高站位并突出制度背景，明确填补核能发电环境属性认证空白对健全绿色低碳发展机制的意义。",
+      "将技术化表达改为行业通用语，如“核验全量核发数据与证书对应关系”“核销管理链条”，行文更贴近中电联、国网能源院专报语态。",
+      "强化“独立核发、分开统计”制度定位，并关联非化石能源消费统计与绿电交易、碳市场衔接分析，提升对规划研究的参考价值。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2169,
+    "completionTokens": 3934,
+    "totalTokens": 10568,
+    "latencySec": 24.33,
+    "deterministicScore45": 29.95,
+    "anchorQuoteScore15": 13.74,
+    "terminologyScore12": 6.38,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.43,
+    "uniqueDomainTerms": 6,
+    "totalChars": 1030,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句“我国在运核电规模已位居世界前列”游离于文件直接制度语境之外，未直接点出制度坐标与解决的机制失灵。",
+      "newExpressions 中“强化环境权益的年度对应与过期核销管理”表述略显机械，未体现行业专报对制度边际增量的凝练。",
+      "supplyDemandImpact 与 impact 字段存在重复论述，未形成“结构性影响”与“模型校准指令”的功能分层。",
+      "micro 中“电网企业、北京和广州电力交易中心每月22日前推送核电上网电量、自发自用电量等数据”虽准确但未突出“统调口径数据归集”的行业语感。"
+     ],
+     "upgradesApplied": [
+      "macro 首句改为直接点题：“核电零碳电力证书制度的建立，标志着我国电力消费凭证体系由单一可再生能源向多元零碳电源延伸”，并围绕填补认证空白、服务非化石能源消费声明展开。",
+      "newExpressions 的 note 改为“明确证书量化标准和时效规则，为按月度全量核发、按年度申报核销的环境权益管理提供依据”，更贴合核发管理流程。",
+      "supplyDemandImpact 侧重分析对供需研判和规划研究的结构性影响，impact 只保留可操作的模型校准指令，删去重复表述。",
+      "micro 中调整为“电网企业和北京、广州电力交易中心按月度归集推送核电上网电量、自发自用电量等数据”，并增加“核发机构与营运单位数据核对”的措辞，强化统调口径意识。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1530,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "核电厂营运单位",
+   "电网企业（含国家电网、南方电网及所属省级电网企业）",
+   "北京电力交易中心",
+   "广州电力交易中心",
+   "国家能源局电力业务资质管理中心（核发机构）",
+   "电力用户（直接交易用户、售电公司代理用户、电网代理购电用户）",
+   "可再生能源信息管理中心",
+   "中国核电发展中心",
+   "省级能源主管部门",
+   "国家能源局派出机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "核电零碳电力证书",
+    "note": "首次建立核能发电环境属性证明凭证，可用于非化石能源电力消费声明（认证）和产品碳足迹管理，并与可再生能源绿色电力证书独立核发管理、分开统计。",
+    "locator": "第二条"
+   },
+   {
+    "term": "按月全量核发、证书对应1000千瓦时、有效期2年",
+    "note": "以机组为单位对上网电量和自发自用电量逐月全量核发，明确证书量化标准和时效规则，为按月度全量核发、按年度申报核销的环境权益管理提供依据。",
+    "locator": "第五条"
+   },
+   {
+    "term": "暂不交易、随电量划转",
+    "note": "现阶段核电零碳电力证书不进入交易市场，仅随物理电量购售关系单向划转，定位为消费侧环境权益声明凭证，后续是否放开交易留有政策空间。",
+    "locator": "第六条"
+   }
+  ],
+  "macro": "核电零碳电力证书制度的建立，标志着我国电力消费凭证体系由单一可再生能源向多元零碳电源延伸。文件首次在全国范围统一核发核电零碳电力证书，与可再生能源绿色电力证书独立核发、分开统计，填补了核能发电环境属性认证空白，为非化石能源电力消费声明（认证）和产品碳足迹管理提供基础凭证。这一安排既体现核电零碳排放、低碳足迹的清洁属性，也在保障能源安全前提下健全绿色低碳发展机制，对于完善全国统一电力市场体系下的环境权益管理具有制度创新意义。",
+  "micro": "核发机构为国家能源局电力业务资质管理中心，依托国家绿证核发交易系统开展核电项目建档立卡和证书账户管理。电网企业和北京、广州电力交易中心按月度归集推送核电上网电量、自发自用电量等数据，核发机构与核电厂营运单位数据核对后，以机组为单位按月全量核发证书，每1000千瓦时对应1个，有效期2年。证书暂不交易，划转规则明确：直接交易或售电公司代理购电划至用户账户；电网代理购电且无法明确购售电关系的划至用户所在省级账户；核电厂自发自用电量对应证书划至营运单位账户。证书持有方声明非化石能源电力消费须通过系统提交核销申请，超有效期、声明核销、注销账户等由核发机构统一核销并定期发布统计信息。",
+  "supplyDemandImpact": "该制度不改变核电物理电量供给和高峰时段可靠出力，对电力电量平衡、保供能力评估和现货市场价格形成无直接影响。但在非化石能源消费统计和产品碳足迹管理中，核电环境属性由隐性转为显性，供需研究应相应调整统计口径，单独建立核电零碳证书核发台账，按月核验全量核发数据与证书对应关系。证书有效期2年，到期未核销即失效，需在消费声明情景中设置核销规则。现阶段证书暂不交易，市场模型无需引入核电证书价格项，但应关注后续纳入绿电交易或碳市场机制的衔接空间。"
+ },
+ "highlights": [
+  {
+   "text": "核发机构与核电厂数据核对后，以机组为单位按月核发全部核电电量对应证书，含上网电量和自发自用电量。",
+   "quote": "以机组为单位对所有核电电量（含上网电量和自发自用电量）按月核发核电零碳电力证书。",
+   "locator": "第五条",
+   "quoteFound": true
+  },
+  {
+   "text": "1个证书对应1000千瓦时核电电量，有效期2年，自电量生产自然月起计算；电网企业和北京、广州电力交易中心每月22日前推送数据。",
+   "quote": "1个核电零碳电力证书对应1000千瓦时核电电量，证书有效期2年，自电量生产自然月（含）起计算。",
+   "locator": "第五条",
+   "quoteFound": true
+  },
+  {
+   "text": "证书随电量划转、暂不交易；明确直接交易、售电公司代理、电网代理购电和自发自用四类划转路径。",
+   "quote": "核电零碳电力证书随核电电量划转至相关账户，暂不交易。电力用户直接购买或售电公司代理购买核电电量的，对应证书划转至电力用户账户。",
+   "locator": "第六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "调整非化石能源消费统计口径，单独建立核电零碳证书核发台账，按月核验机组上网电量、自发自用电量与核发证书量（每1000千瓦时对应1个）的一致性；在消费声明和碳足迹情景中设置证书有效期2年到期未核销失效规则；现阶段暂不交易，市场出清与绿电溢价模型不引入核电证书价格变量，但预留未来纳入绿电交易或碳市场的参数接口。",
+ "locator": "第一条至第九条；施行日期",
+ "keyTerms": [
+  "有效期2年",
+  "暂不交易",
+  "随电量划转"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "已逐字核对原文：所有highlight引用均取自第五条、第六条连续原文片段，无增删或标点改动；施行日期为2027年1月1日，发文落款为2026年12月4日，未混用；analysis字段依据原文第一条至第九条归纳，未引入原文外数字或规则。已按审校要求消除supplyDemandImpact与impact重复表述，并提升宏观定位与制度表述的行业语感。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "9cc5bcf237a3f0791e11c77f6986d271f29beaea7f3c97af260fabb174d7345d",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "核发机构与核电厂数据核对后，以机组为单位按月核发全部核电电量对应证书，含上网电量和自发自用电量。",
+    "quote": "以机组为单位对所有核电电量（含上网电量和自发自用电量）按月核发核电零碳电力证书。",
+    "locator": "第五条"
+   },
+   {
+    "text": "1个证书对应1000千瓦时核电电量，有效期2年，自电量生产自然月起计算；电网企业和北京、广州电力交易中心每月22日前推送数据。",
+    "quote": "1个核电零碳电力证书对应1000千瓦时核电电量，证书有效期2年，自电量生产自然月（含）起计算。",
+    "locator": "第五条"
+   },
+   {
+    "text": "证书随电量划转、暂不交易；明确直接交易、售电公司代理、电网代理购电和自发自用四类划转路径。",
+    "quote": "核电零碳电力证书随核电电量划转至相关账户，暂不交易。电力用户直接购买或售电公司代理购买核电电量的，对应证书划转至电力用户账户。",
+    "locator": "第六条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

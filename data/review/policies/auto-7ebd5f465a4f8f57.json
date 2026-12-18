@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-7ebd5f465a4f8f57",
+ "title": "关于做好发电供热企业直保煤炭中长期合同全覆盖铁路运力保障有关工作的通知(发改办运行〔2021〕750号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202109/t20210929_1298125.html",
+ "category": "supply",
+ "status": "pending",
+ "generatedAt": "2026-12-19T06:28:56+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 3,
+  "configuredMaxRounds": 4,
+  "earlyStopped": true,
+  "selectedRound": 3,
+  "initialScore45": 25.2,
+  "finalScore45": 23.79,
+  "scoreGain45": -1.41,
+  "reasoningTokens": 9751,
+  "completionTokens": 14103,
+  "totalTokens": 31853,
+  "totalLatencySec": 94.31,
+  "pricingWindow": "off_peak",
+  "charCount": 930,
+  "uniqueDomainTerms": 3,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1586,
+    "completionTokens": 2857,
+    "totalTokens": 7530,
+    "latencySec": 22.22,
+    "deterministicScore45": 25.2,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.54,
+    "disciplineScore10": 7.95,
+    "structureScore8": 0.91,
+    "uniqueDomainTerms": 4,
+    "totalChars": 929,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5020,
+    "completionTokens": 6480,
+    "totalTokens": 12945,
+    "latencySec": 42.88,
+    "deterministicScore45": 24.93,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.72,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.46,
+    "uniqueDomainTerms": 3,
+    "totalChars": 844,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“重构产运需协同链路”表述略生硬，宜改为“强化产运需衔接”。",
+      "条款拆解段落平铺直叙，未充分体现权责主体分层与机制传导。",
+      "供需影响段落首句提炼层级偏低，未从电煤运输与电力保供全局关联切入。",
+      "模型测算指令表述略冗长，可更聚焦关键参数与情景设置。"
+     ],
+     "upgradesApplied": [
+      "宏观定位首句改为“立足采暖季能源保供大局”，直接点明制度坐标与解决机制失灵，并将“重构链路”改为“强化衔接”。",
+      "条款拆解按经济运行部门、铁路局集团、供需企业主体分层，突出权责闭环，行文更贴近专报拆解习惯。",
+      "供需影响首句提升至电煤运输与高峰时段煤电有效出力的关联层面，再展开具体参数约束。",
+      "测算指令精简为铁路运量兑现率、库存阈值、通道发运量等关键参数，便于直接纳入电力平衡测算。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3145,
+    "completionTokens": 4766,
+    "totalTokens": 11378,
+    "latencySec": 29.21,
+    "deterministicScore45": 23.79,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.66,
+    "disciplineScore10": 7.5,
+    "structureScore8": 0.83,
+    "uniqueDomainTerms": 3,
+    "totalChars": 930,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“该通知立足采暖季能源保供大局，针对电煤中长期合同签订后铁路运力衔接不畅、产运需脱节导致电厂存煤难以补足的现实约束”提炼层级偏低，未突出“发电供热用煤运输保障是采暖季电力热力保供的重要前提”这一行业共识判断。",
+      "micro中“督促协调多签有运力保障的三方合同”与原文表述存在偏差，容易忽略“多签有运力保障的电煤中长期合同”这一前置要求，且三方合同作为落实形式应在后展开。",
+      "supplyDemandImpact与impact中“前置扣减系数”、“低运力兑现情景”等表述尚有模型术语痕迹，宜改为“作为扣减因素”、“低兑现情景”等更贴近行业专报习惯的表达。"
+     ],
+     "upgradesApplied": [
+      "将macro首句改为“发电供热用煤运输保障是采暖季电力热力保供的重要前提”，直接点破制度坐标，再将机制失灵落到“电煤中长期合同签订后铁路运力衔接不畅、产运需脱节”。",
+      "理顺micro条款顺序，先写督促签订有运力保障的电煤中长期合同，再写铁路局组织签订产运需三方合同并应保尽保，最后写履约监管与运力倾斜、库存应急，避免概念混淆。",
+      "将supplyDemandImpact中“前置约束”、“低运力兑现情景”等统一改为“前置条件”、“低兑现情景”，并将impact中“前置扣减系数”改为“扣减因素”，消除模型味。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1298,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "各省、自治区、直辖市发展改革委、经信委（厅）、能源局等经济运行部门",
+   "各铁路局集团公司",
+   "煤炭生产及销售企业",
+   "发电供热企业（含燃煤电厂、热电厂）"
+  ],
+  "newExpressions": [
+   {
+    "term": "产运需三方合同",
+    "note": "通知首次明确要求铁路局集团公司积极签订产运需三方合同，将铁路运输责任纳入合同约束，实现产运需权责一体。",
+    "locator": "第二部分"
+   },
+   {
+    "term": "虚假合同计入企业信用记录并限制下年度签订",
+    "note": "针对以抢占铁路运力为目的签订虚假合同的行为，设立信用惩戒与跨年度中长期合同签订限制，形成合同签订的外部约束。",
+    "locator": "第二部分"
+   },
+   {
+    "term": "库存7天以下电厂保供运输",
+    "note": "将电厂煤炭库存7天作为应急保供启动红线，建立电煤库存与铁路运力的联动机制。",
+    "locator": "第六部分"
+   }
+  ],
+  "macro": "发电供热用煤运输保障是采暖季电力热力保供的重要前提。该通知直接针对电煤中长期合同签订后铁路运力衔接不畅、产运需脱节导致电厂存煤难以补足的问题，通过运力配置与合同履约挂钩、重点煤运通道倾斜和库存红线应急保供，强化发电供热用煤运输保障，稳定度冬电煤供应基本盘。",
+  "micro": "各地经济运行部门在组织电煤中长期合同全覆盖时，要将运力保障作为重要内容，督促协调多签有运力保障的电煤中长期合同，并指导企业及时将合同提供给铁路部门。各铁路局集团公司要积极签订产运需三方合同，对补签的三方合同做到应保尽保；严禁以抢占铁路运力为目的签订虚假合同，一经发现计入企业信用记录，并在下年度中长期合同签订中实施限制。对合同兑现率高、发货均衡的供需企业，在2022年度优先配置铁路运量；因企业自身原因兑现率低的，按违约程度核减运量。铁路部门要对蒙东、晋北、鄂尔多斯、榆林等先进产能地区和晋陕蒙新主产区加大运力投放，发挥大秦、唐包、浩吉、瓦日等通道作用，优先装运发电供热用煤，必要时压缩其他物资运量，并对库存7天以下电厂启动应急保供机制。",
+  "supplyDemandImpact": "电煤运输保障直接关系度冬高峰时段煤电机组有效出力，应在电力供需平衡中引入铁路运量兑现率与电厂库存天数作为燃煤机组可发电能力的前置条件。评估火电顶峰能力时，应将库存低于7天的电厂标注为高风险机组，结合机组煤耗水平按可用煤量折算可发电量及支撑小时数；对铁路运力兑现偏低的地区，设置低兑现情景，核减相应煤电机组有效出力，避免高估煤电可调容量。"
+ },
+ "highlights": [
+  {
+   "text": "对补签的电煤中长期三方合同做到应保尽保；严禁以抢占铁路运力为目的签订虚假合同，一经发现计入企业信用记录，并在下年度中长期合同签订中实施限制。",
+   "quote": "对补签的电煤中长期三方合同做到应保尽保。严禁以抢占铁路运力为目的签订虚假合同，一经发现计入企业信用记录，并在下年度中长期合同签订中实施限制。",
+   "locator": "第二部分",
+   "quoteFound": true
+  },
+  {
+   "text": "铁路局集团公司对电煤中长期合同兑现率高、发货均衡的供需企业优先配置2022年度运量；因企业自身原因兑现率低的，按违约程度减少配置2022年度运量。",
+   "quote": "各铁路局集团公司对于电煤中长期合同兑现率高、发货均衡的供需企业，在2022年度优先配置铁路运量；对于因供需企业自身原因导致中长期合同铁路运量兑现率低的，根据违约程度减少配置2022年度铁路运量。",
+   "locator": "第三部分",
+   "quoteFound": true
+  },
+  {
+   "text": "各铁路局集团公司要重点加强对库存7天以下电厂的保供运输，及时启动煤炭应急保供机制，全力保障发电供热用煤运输需求。",
+   "quote": "各铁路局集团公司要重点加强对库存7天以下电厂的保供运输，及时启动煤炭应急保供机制，全力保障发电供热用煤运输需求。",
+   "locator": "第六部分",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电力平衡测算中，将铁路运量兑现率作为扣减因素，分区域设置高、中、低兑现情景；以电厂库存7天为风险阈值，折减高峰时段可调出力；跟踪大秦、唐包、浩吉、瓦日等重点煤运通道发送量，反推样本电厂进煤与库存天数，校核度冬可支撑出力和缺煤风险。",
+ "locator": "第一部分至第六部分",
+ "keyTerms": [
+  "电煤中长期合同",
+  "虚假合同",
+  "库存7天以下"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [],
+ "reviewNote": "已按第3轮审校要求，去除模型化表达，对齐国内行业专报语态；原文引语经逐字核对为连续复制，未增删标点；未引用原文外数字、文号或口径。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ]
+}

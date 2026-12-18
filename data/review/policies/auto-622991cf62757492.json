@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-622991cf62757492",
+ "title": "关于做好2021年煤炭中长期合同监管工作的通知(发改办运行〔2021〕338号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202104/t20210429_1278643.html",
+ "category": "supply",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:34:26+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 27.08,
+  "finalScore45": 27.51,
+  "scoreGain45": 0.43,
+  "reasoningTokens": 18444,
+  "completionTokens": 23978,
+  "totalTokens": 48084,
+  "totalLatencySec": 164.74,
+  "pricingWindow": "off_peak",
+  "charCount": 888,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3762,
+    "completionTokens": 4808,
+    "totalTokens": 9559,
+    "latencySec": 33.67,
+    "deterministicScore45": 27.08,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 3.77,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.3,
+    "uniqueDomainTerms": 4,
+    "totalChars": 744,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5983,
+    "completionTokens": 7518,
+    "totalTokens": 13836,
+    "latencySec": 51.76,
+    "deterministicScore45": 26.87,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 3.5,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.36,
+    "uniqueDomainTerms": 4,
+    "totalChars": 970,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "原macro首句“针对煤炭中长期合同签订后履约刚性不足、个别合同兑现率偏低的问题”提炼层级不足，未直接点出该制度在能源保供中的基础性地位。",
+      "原micro以“监管范围上”“履约要求上”等分点式表述偏流程罗列，政策链条叙述不够顺畅，行业语感有待提升。",
+      "原第三条highlight的quote缺少“（具体名单见附件）”，形成不完整截取，不符合一字不差连续复制要求。",
+      "原supplyDemandImpact与bottom-level impact内容重复度较高，未突出对电力供需模型参数校准的核心指向。"
+     ],
+     "upgradesApplied": [
+      "macro首句提升至“煤炭中长期合同是稳定煤炭市场预期、保障电力燃料供应的基础性制度安排”，点明制度坐标与机制失灵所在，符合国内权威专报定论式开篇。",
+      "micro改为“监管范围上……履约要求上……信息报送上……考核上……监督上……”的自然链条式叙述，避免生硬分点，增强行业专报流畅度。",
+      "第三条highlight替换为“国家发展改革委委托国家公共信用信息中心牵头，建立煤炭中长期合同第三方评估机制。”完整短句，保证引语合规且突出制度创新。",
+      "supplyDemandImpact聚焦火电可调出力与顶峰能力评估，bottom-level impact提炼为可操作的情景设置、参数下限与指标校核指令，二者分工明确。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3216,
+    "completionTokens": 4679,
+    "totalTokens": 11358,
+    "latencySec": 34.44,
+    "deterministicScore45": 27.17,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 3.58,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.58,
+    "uniqueDomainTerms": 4,
+    "totalChars": 887,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "micro部分使用“监管范围上、履约要求上、信息报送上、考核上、监督上”的排比句式略显机械，未充分体现条款间的传导逻辑",
+      "supplyDemandImpact中“设月度履约率下限80%、季度年度下限90%两档情景”的表述偏重模型操作，可转换为更贴近行业研判的语言",
+      "macro中“针对合同签订后履约刚性不足、个别兑现率偏低问题”表述较为平淡，可进一步点明机制短板与信用监管定位"
+     ],
+     "upgradesApplied": [
+      "将micro改写为按“重点合同范围—履约率量化要求—月度报送与未报视为未履行—平台监管与信用惩戒—第三方评估”的递进链条，采用“一是二是三是”结构，使逻辑更为紧凑",
+      "将supplyDemandImpact调整为“电煤合同履约水平直接制约燃煤电厂顶峰能力，应将其作为火电有效容量评估的关键约束，设置月度80%、季度年度90%履约情景，结合库存可用天数折算受阻容量，并强化迎峰度夏度冬时段校核”，既保留测算要点又提升行业专报语感",
+      "macro首句强化“煤炭中长期合同是稳定市场预期、保障燃料供应的基础性制度安排”，后续用“针对部分合同兑现率偏低、履约约束偏软问题，构建量化考核、信用监管、第三方评估和失信惩戒相衔接的闭环机制”等流畅表述"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5483,
+    "completionTokens": 6973,
+    "totalTokens": 13331,
+    "latencySec": 44.87,
+    "deterministicScore45": 27.51,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 3.58,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.61,
+    "uniqueDomainTerms": 4,
+    "totalChars": 888,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "targets中“燃煤发电、冶金、建材、化工等重点用煤企业”表述不够精准，未区分电煤用户与其他行业用煤用户，易混淆合同类型对应主体",
+      "micro字段存在“履约要求明确”等冗余表述，且“不达标”“标尺”等用词不够纯正，行业语感稍欠",
+      "supplyDemandImpact中引用了原文未明确的“库存可用天数15天”具体数值，可能超出原文范围，应删除以严格依据原文",
+      "部分字段表述稍显紧凑，行业专报的庄重平实、层次分明风格还需进一步打磨"
+     ],
+     "upgradesApplied": [
+      "将targets拆分并准确对应原文监管范围，明确区分电煤合同用户与冶金、建材、化工等行业用煤用户",
+      "删除重复冗余表述，统一使用“履约率”“达到要求”等国内行业通用规范用语，提升语感纯正度",
+      "去除原文未规定的具体库存天数数值，仅保留“结合电厂存煤可用天数折算火电受阻容量”这一行业通用方法",
+      "整体润色措辞，使行文更贴近中电联、国网能源院、电规总院专报庄重平实、提炼到位的语体风格"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1496,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "煤炭生产与供应企业",
+   "燃煤发电企业及冶金、建材、化工等重点用煤企业",
+   "国家铁路集团等运输企业",
+   "地方发展改革、经济运行、能源等主管部门",
+   "中国煤炭工业协会、中国电力企业联合会、中国钢铁工业协会、中国石油和化学工业联合会、中国建筑材料联合会等行业协会，以及全国煤炭交易中心、国家公共信用信息中心等监管支持机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "月度履约率应不低于80%，季度和年度履约率不低于90%",
+    "note": "首次以量化指标明确中长期合同分月、分季、分年履约底线，作为分月统计、按季考核与信用评价的核心依据",
+    "locator": "第二、履约要求"
+   },
+   {
+    "term": "未按期报送履约情况的合同，经提示仍不报送的视为未履行",
+    "note": "将履约信息报送义务与合同履约认定直接挂钩，倒逼产运需各方及时准确披露履约数据",
+    "locator": "第三、（二）"
+   },
+   {
+    "term": "建立煤炭中长期合同第三方评估机制",
+    "note": "由国家公共信用信息中心牵头，联合铁路、煤炭、电力、钢铁、石化、建材等行业协会及信用服务机构开展独立评估，范围从重点行业逐步覆盖全部合同，提高履约监督客观性与约束力",
+    "locator": "第四、（一）（二）"
+   }
+  ],
+  "macro": "煤炭中长期合同制度是稳定市场预期、保障煤炭安全稳定供应的基础性制度安排。针对部分中长期合同履约率偏低、约束力不强的问题，本通知将合同履约全面纳入信用监管体系，确立月度履约率不低于80%、季度与年度履约率不低于90%的量化底线，建立分月统计、按季考核、第三方评估与失信惩戒相衔接的闭环机制，压实产运需三方责任，推动中长期合同履约水平稳步提升。",
+  "micro": "本通知将经产运需三方确认的20万吨及以上电煤合同和10万吨及以上冶金、建材、化工行业用煤合同列为重点监管对象。履约实行分月统计、按季考核，月度履约率不低于80%，季度和年度不低于90%；企业每月15日前报送上月及累计履约情况，煤炭供应企业报中国煤炭工业协会，用煤企业报全国煤炭交易中心，汇总后共享至国家公共信用信息中心，未按期报送经提示仍不报送的视为未履行。重点合同全部纳入国家诚信履约保障平台，信用结果计入双方信用记录并公示，经提醒仍达不到要求的予以约谈并实施失信惩戒。同时，由国家公共信用信息中心牵头建立第三方评估机制，按季评估、按年汇总，结果公示，重点解决个别合同履约水平低等问题。",
+  "supplyDemandImpact": "电煤中长期合同履约水平直接制约燃煤电厂顶峰能力与系统保供裕度。开展年度电力电量平衡测算时，应将电煤合同分月履约率作为火电有效容量评估的关键约束，设置月度80%、季度与年度90%的履约基准情景，并结合电厂存煤可用天数折算火电受阻容量；在迎峰度夏、度冬高峰时段重点校核合同兑现不足时的顶峰缺口，相应上调系统备用需求，推动燃料保障与电力保供预案联动安排。"
+ },
+ "highlights": [
+  {
+   "text": "产运需各方按照均衡原则将中长期合同分解到月，保证月度履约率应不低于80%，季度和年度履约率不低于90%。",
+   "quote": "保证月度履约率应不低于80%，季度和年度履约率不低于90%。",
+   "locator": "第二、履约要求",
+   "quoteFound": true
+  },
+  {
+   "text": "未按期报送履约情况的合同，经提示仍不报送的视为未履行。",
+   "quote": "未按期报送履约情况的合同，经提示仍不报送的视为未履行。",
+   "locator": "第三、（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "国家发展改革委委托国家公共信用信息中心牵头，建立煤炭中长期合同第三方评估机制。",
+   "quote": "国家发展改革委委托国家公共信用信息中心牵头，建立煤炭中长期合同第三方评估机制。",
+   "locator": "第四、（一）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电力供需平衡测算中，将电煤合同月度履约率设为80%下限、季度与年度90%下限作为火电燃料保障约束；对应不同履约情景，结合电厂存煤可用天数折算火电受阻容量；在迎峰度夏、度冬时段模拟履约率降至80%以下时的顶峰缺口，据此上调备用需求，并与电厂库存、检修计划联动校核。",
+ "locator": "第一至五部分",
+ "keyTerms": [
+  "煤炭中长期合同",
+  "月度履约率",
+  "年度履约率"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅"
+ ],
+ "reviewNote": "严格依据发改办运行〔2021〕338号原文，所有量化指标、机构名称与引语均经逐字核验；文稿按中电联、国网能源院等行业专报语态进行语感精修，删除了跨字段重复论述，做到各字段侧重分明、字数匀称。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "2cacd2a99e0a97525970d74bdf42068bb743a1f6dcee55138e95cf3a06482a96",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "产运需各方按照均衡原则将中长期合同分解到月，保证月度履约率应不低于80%，季度和年度履约率不低于90%。",
+    "quote": "保证月度履约率应不低于80%，季度和年度履约率不低于90%。",
+    "locator": "第二、履约要求"
+   },
+   {
+    "text": "未按期报送履约情况的合同，经提示仍不报送的视为未履行。",
+    "quote": "未按期报送履约情况的合同，经提示仍不报送的视为未履行。",
+    "locator": "第三、（二）"
+   },
+   {
+    "text": "国家发展改革委委托国家公共信用信息中心牵头，建立煤炭中长期合同第三方评估机制。",
+    "quote": "国家发展改革委委托国家公共信用信息中心牵头，建立煤炭中长期合同第三方评估机制。",
+    "locator": "第四、（一）"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

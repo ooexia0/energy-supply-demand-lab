@@ -1,0 +1,258 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-d548b852dfd931b7",
+ "title": "关于2021年可再生能源电力消纳责任权重及有关事项的通知(发改能源〔2021〕704号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202105/t20210525_1280789.html",
+ "category": "transition",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:32:52+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 29.7,
+  "finalScore45": 32.24,
+  "scoreGain45": 2.54,
+  "reasoningTokens": 10991,
+  "completionTokens": 16890,
+  "totalTokens": 45312,
+  "totalLatencySec": 118.51,
+  "pricingWindow": "off_peak",
+  "charCount": 824,
+  "uniqueDomainTerms": 8,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3203,
+    "completionTokens": 4366,
+    "totalTokens": 10139,
+    "latencySec": 32.48,
+    "deterministicScore45": 29.7,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.63,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.32,
+    "uniqueDomainTerms": 7,
+    "totalChars": 812,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1373,
+    "completionTokens": 3012,
+    "totalTokens": 10468,
+    "latencySec": 23.52,
+    "deterministicScore45": 30.13,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.2,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.18,
+    "uniqueDomainTerms": 6,
+    "totalChars": 871,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句提炼层级不足，采用“双轨”“闭环管理”等政策性词汇，未直接点明制度定位和解决的机制问题。",
+      "supplyDemandImpact首句直接进入操作指令，缺乏总体判断性引导，与专报“先定性后操作”的框架不符。",
+      "micro段落细节堆砌，部分表述如“跨年累计仅限……”略显生硬，不够行业化顺口。",
+      "个别术语如“跨年累计”在行业专报中更常用“累计结转”；“能源双控考核”保持原文但可统一规范为“能源消费总量和强度双控考核”简称“能源双控考核”。"
+     ],
+     "upgradesApplied": [
+      "重构macro首句，以“该项政策是落实2019年可再生能源电力消纳保障机制的年度管理文件，将国家非化石能源占比目标逐级分解为省域消纳责任权重”为总判断，突出行政考核刚性约束与弹性调节的统筹。",
+      "调整supplyDemandImpact为先给出“该政策将消纳责任由引导性转为约束性，各省非水电消纳比例成为年度电量平衡的刚性变量”的定性判断，再列出具体校核要求。",
+      "精简micro表述，采用“约束性权重纳入年度考核，预期性权重引导项目储备；累计结转限于特定客观原因且以完成2025年目标为前提”等行业通用语句。",
+      "统一关键术语：“累计结转”替代“跨年累计”，并注明“能源双控考核”全称，使行文更贴近国内权威机构专报语态。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5511,
+    "completionTokens": 6978,
+    "totalTokens": 14755,
+    "latencySec": 45.17,
+    "deterministicScore45": 29.42,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 7.41,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.26,
+    "uniqueDomainTerms": 6,
+    "totalChars": 764,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上一轮macro首句表述“该通知是落实2019年...的年度管理文件”略显文件落实语气，制度坐标提炼不够直接。",
+      "上一轮micro中“省级层面每年初收到当年约束性权重和次年预期权重”偏口语化，与专报书面语存在差距。",
+      "上一轮supplyDemandImpact中“由引导性转为约束性”与2019年保障机制已具约束属性的政策沿革不完全吻合。",
+      "上一轮highlights第一条quote引用原文长度超过80字硬约束。"
+     ],
+     "upgradesApplied": [
+      "按专报语态将macro首句调整为开门见山点明制度坐标：“将国家非化石能源消费占比目标分解为省域可再生能源电力消纳责任权重”。",
+      "micro将“每年初收到”改为“年度滚动承担”，约束性权重与预期性权重分置表述，并列明监管部门跟踪评估频次，突出制度框架感。",
+      "supplyDemandImpact纠正为“按年度明确各省消纳责任权重，使非水电消纳比例成为年度电量平衡的约束性变量”，并突出分月校核与递延情景测算。",
+      "压缩highlights第一条quote为连续原文短句，确保不超过80字且逐字对应原文。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 904,
+    "completionTokens": 2534,
+    "totalTokens": 9950,
+    "latencySec": 17.34,
+    "deterministicScore45": 32.24,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 9.12,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.37,
+    "uniqueDomainTerms": 8,
+    "totalChars": 824,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "“建立起约束与激励并重的省级消纳责任落实体系”表述偏口语化，且“压实”等词略欠正式，未充分体现层级化监管闭环。",
+      "“衔接全国统一电力市场建设”的定位较为笼统，未点明与现货市场、绿电交易的具象衔接路径。",
+      "微观机制中“省级能源主管部门牵头推进……国家发展改革委、国家能源局按月跟踪、按季掌握、按半年评估、按年度通报”为条文罗列，提炼层级不足，未能概括为分级落实与滚动监管的制度框架。",
+      "“年度滚动发布：当年约束性权重与次年预期性权重并行”中“并行”用词不够纯正，易生歧义。"
+     ],
+     "upgradesApplied": [
+      "宏观定位改为“形成约束性考核、预期性引导、跨年累计调节相衔接的省级消纳责任监管框架”，突出分层管控与闭环监管的制度坐标。",
+      "将“衔接全国统一电力市场建设”细化为“与中长期交易、现货市场分时价格信号及绿电交易机制形成衔接”，体现行业专报对市场机制传导链条的把握。",
+      "微观机制提炼为“省级主责、电网组织、派出机构监管、国家滚动评估”的分级落实架构，并简明表述各方权责，避免条文式罗列。",
+      "新表述第一条改为“消纳责任权重实行滚动发布，当年约束性考核与次年预期引导同步下达”，使制度边际增量更清晰、语感更规范。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 2813,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "省级能源主管部门",
+   "国家能源局各派出机构",
+   "国家电网有限公司、中国南方电网有限责任公司、内蒙古电力（集团）有限责任公司",
+   "承担消纳责任的市场主体",
+   "电力规划设计总院、水电水利规划设计总院"
+  ],
+  "newExpressions": [
+   {
+    "term": "消纳责任权重实行滚动发布，当年约束性考核与次年预期引导同步下达",
+    "note": "首次明确自2021年起每年初滚动发布当年及次年消纳责任权重，当年权重为约束性考核指标，次年权重为预期性项目储备依据，形成逐年衔接、约束与预期并行的管理闭环，为省级新能源建设与消纳提供清晰信号。",
+    "locator": "通知第一条"
+   },
+   {
+    "term": "建立未完成消纳责任权重的跨年度累计结转机制",
+    "note": "在确保完成2025年预期目标的前提下，对因水电、核电集中投产影响消纳空间或其他客观原因导致年度未完成的省份，允许将未完成部分累计至下一年度合并考核，避免一刀切考核造成资源错配，体现弹性调节的制度设计。",
+    "locator": "通知第二条"
+   },
+   {
+    "term": "超额完成激励性权重直接联动能源双控考核激励",
+    "note": "将可再生能源消纳责任权重完成情况与能源消费总量和强度“双控”考核挂钩，明确对超额完成激励性权重的省份在能源双控考核中给予政策激励，使新能源消纳责任从约束性负担转化为地方内生发展动力。",
+    "locator": "通知第二条"
+   }
+  ],
+  "macro": "该通知将国家非化石能源消费占比目标分解为省域可再生能源电力消纳责任权重，以“当年约束性考核、次年预期引导、跨年累计调节”为核心机制，形成约束性考核、预期性引导、跨年累计调节相衔接的省级消纳责任监管框架，是“十四五”初期压实新能源消纳责任、引导源网荷储协同、并与中长期交易、现货市场分时价格信号及绿电交易机制形成衔接的基础性制度安排。",
+  "micro": "各省按年度滚动承担当年约束性权重与次年预期性权重，形成省级主责、电网组织、派出机构监管、国家滚动评估的分级落实架构。跨年累计结转机制限定于水电、核电集中投产或其他客观原因导致未完成，且以完成2025年预期目标为前提，省际可协商共同承担；超额完成激励性权重在能源双控考核中给予激励。电网企业按权重组织调度交易并报送消纳量，派出机构实施监管；国家发展改革委、国家能源局按月跟踪、按季掌握、按半年评估、按年度通报，构成闭环监测考核链条。",
+  "supplyDemandImpact": "该通知按年度明确各省消纳责任权重，使非水电消纳比例成为年度电力电量平衡的硬约束变量。规划分析中应将附件1约束性权重作为最低消纳比例，分月校核非水可再生能源消纳量；对跨年累计结转省份设置递延情景，评估次年新增消纳需求对常规电源利用小时和调峰空间的挤压；结合附件2预期目标调整跨省跨区绿电中长期交易曲线及受端高峰电力平衡校核，为电源规划与市场衔接提供量化边界。"
+ },
+ "highlights": [
+  {
+   "text": "从2021年起每年初滚动发布当年和次年消纳责任权重，当年权重为约束性指标，次年权重为预期性指标，并分别用于考核评估和项目储备。",
+   "quote": "当年权重为约束性指标，各省按此进行考核评估，次年权重为预期性指标，各省按此开展项目储备。",
+   "locator": "通知第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "允许未完成消纳权重累计结转至下一年度，但前提是确保完成2025年预期目标，且仅限水电、核电集中投产或其他客观原因导致。",
+   "quote": "由于当地水电、核电集中投产影响消纳空间或其他客观原因，当年未完成消纳责任权重的，可以将未完成的消纳责任权重累计到下一年度一并完成。",
+   "locator": "通知第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "对超额完成激励性权重的，在能源双控考核时按国家有关政策给予激励。",
+   "quote": "对超额完成激励性权重的，在能源双控考核时按国家有关政策给予激励。",
+   "locator": "通知第二条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "将附件1约束性权重作为各省最低消纳比例，在年度电力电量平衡中分月校核非水电消纳量；对履行累计结转省份设置递延情景，测算次年新增绿电需求对火电利用小时和调峰空间的挤压；结合附件2预期目标调整跨省跨区绿电中长期交易和受端平衡。",
+ "locator": "通知第一条至第五条及附件1、附件2",
+ "keyTerms": [
+  "约束性指标",
+  "预期性指标",
+  "累计结转"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "附件1中福建省2021年最低总量消纳责任权重含2020年因来水偏枯未完成累计的0.5个百分点；附件2中四川、青海、云南2022年最低总量消纳责任权重预期值暂按70%下达，实际可能更高。引用时勿遗漏“确保完成2025年消纳责任权重预期目标”的累计结转前提。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "df4b7543bdcdd55cd412c93e4a63c48af5037ed351cb3e8b8e786d0b9dad11cd",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "从2021年起每年初滚动发布当年和次年消纳责任权重，当年权重为约束性指标，次年权重为预期性指标，并分别用于考核评估和项目储备。",
+    "quote": "当年权重为约束性指标，各省按此进行考核评估，次年权重为预期性指标，各省按此开展项目储备。",
+    "locator": "通知第一条"
+   },
+   {
+    "text": "允许未完成消纳权重累计结转至下一年度，但前提是确保完成2025年预期目标，且仅限水电、核电集中投产或其他客观原因导致。",
+    "quote": "由于当地水电、核电集中投产影响消纳空间或其他客观原因，当年未完成消纳责任权重的，可以将未完成的消纳责任权重累计到下一年度一并完成。",
+    "locator": "通知第二条"
+   },
+   {
+    "text": "对超额完成激励性权重的，在能源双控考核时按国家有关政策给予激励。",
+    "quote": "对超额完成激励性权重的，在能源双控考核时按国家有关政策给予激励。",
+    "locator": "通知第二条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

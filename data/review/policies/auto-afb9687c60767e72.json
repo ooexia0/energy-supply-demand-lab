@@ -1,0 +1,268 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-afb9687c60767e72",
+ "title": "关于2021年新能源上网电价政策有关事项的通知(发改价格〔2021〕833号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202106/t20210611_1283088.html",
+ "category": "market",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:31:49+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 23.7,
+  "finalScore45": 27.66,
+  "scoreGain45": 3.96,
+  "reasoningTokens": 12484,
+  "completionTokens": 18772,
+  "totalTokens": 41102,
+  "totalLatencySec": 131.02,
+  "pricingWindow": "off_peak",
+  "charCount": 911,
+  "uniqueDomainTerms": 5,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3669,
+    "completionTokens": 4949,
+    "totalTokens": 9145,
+    "latencySec": 36.07,
+    "deterministicScore45": 23.7,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.41,
+    "disciplineScore10": 7.5,
+    "structureScore8": 0.99,
+    "uniqueDomainTerms": 2,
+    "totalChars": 855,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 935,
+    "completionTokens": 2562,
+    "totalTokens": 8524,
+    "latencySec": 17.69,
+    "deterministicScore45": 26.15,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.32,
+    "disciplineScore10": 8.57,
+    "structureScore8": 1.46,
+    "uniqueDomainTerms": 3,
+    "totalChars": 844,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句‘该通知确立了……制度框架’表述偏平，缺少碳达峰碳中和与新型电力系统建设背景下新能源电价机制转型的更高站位提炼。",
+      "micro 与 supplyDemandImpact 存在整段长句堆叠，未按‘总体判断—具体规则—规划启示’分层，影响专报可读性与政策传导链条的清晰度。",
+      "个别表述如‘价格锚点’偏市场营销口吻，不符合能源电力政策专报庄重平实的用语习惯。",
+      "newExpressions 中‘替代原指导价’未准确体现‘按当地燃煤发电基准价执行’的制度内涵，边际增量提炼不够聚焦。"
+     ],
+     "upgradesApplied": [
+      "macro 首句改为站在‘双碳’目标和新型电力系统建设高度，点明新能源全面平价上网的制度坐标与机制失灵治理。",
+      "micro 与 supplyDemandImpact 拆分为短句，按‘电价形成规则—结算责任—对规划测算影响’分条陈述，层次更清晰。",
+      "将‘价格锚点’改为‘执行当地燃煤发电基准价’，全篇使用‘电力电量平衡’‘顶峰能力’‘设备利用小时’等行业通用语。",
+      "newExpressions 聚焦‘中央财政不再补贴、实行平价上网’‘按当地燃煤发电基准价执行’‘可自愿参与市场化交易’三条核心规则，note 直指制度边际变化。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3555,
+    "completionTokens": 5189,
+    "totalTokens": 11395,
+    "latencySec": 35.97,
+    "deterministicScore45": 26.06,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 3.91,
+    "disciplineScore10": 8.55,
+    "structureScore8": 0.8,
+    "uniqueDomainTerms": 3,
+    "totalChars": 866,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“为构建新型电力系统奠定价格基础”表述偏虚、不够专报化，缺乏明确的机制坐标与问题指向。",
+      "微观拆解中“电价形成规则上”开头像操作规程而非专报，且引入了原文未出现的“存量补贴项目仍执行原政策”推断，超出原文边界。",
+      "供需影响中“改变系统边际出清价格分布”属于偏生硬的量化表述，未转换为行业内通行的价格形成与消纳评估口径。",
+      "impact字段“区分存量补贴与新增平价项目”未结合原文时限精确表述，应改为“区分新增平价项目与既有带补贴项目”。"
+     ],
+     "upgradesApplied": [
+      "将宏观首句改写为“我国新能源发展由补贴扶持全面转入平价上网新阶段”，以机制坐标切入，点明解决“补贴依赖与价格信号缺位”问题。",
+      "微观部分按“电价形成—交易衔接—结算规则—政策授权边界”重排，删除超出原文的存量项目表述，严格限定在通知授权范围。",
+      "供需影响将“边际出清价格分布”改为“市场价格形成与消纳水平评估”，并补充对投资决策、设备利用小时的影响判断。",
+      "impact测算指引改为行业标准口径，明确参数、情景与核验指标，突出分省燃煤基准价、市场化交易价格与海风光热省级定价的差异。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4325,
+    "completionTokens": 6072,
+    "totalTokens": 12038,
+    "latencySec": 41.29,
+    "deterministicScore45": 27.66,
+    "anchorQuoteScore15": 12.28,
+    "terminologyScore12": 5.65,
+    "disciplineScore10": 8.26,
+    "structureScore8": 1.47,
+    "uniqueDomainTerms": 5,
+    "totalChars": 911,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮 macro 中“本通知围绕解决补贴依赖与价格信号缺位问题”表述偏直白，未充分体现价格机制改革与新能源高质量发展的制度联系，缺少行业专报常用的“平价上网阶段”“价格信号作用”等高位提炼。",
+      "上轮 micro 中“超出部分本通知未规定，留待地方支持政策或市场机制衔接”表述略显口语化，且未与电力市场建设直接挂钩。",
+      "上轮 supplyDemandImpact 中“投资决策对初始投资、利用小时数和市场价格波动更敏感”的表述较为泛化，未突出对供需研究和规划研判的具体参数影响。",
+      "上轮 highlights[2].quote 仅从“新核准”开始截取，未包含条款开头的“2021年起，”虽为连续原文子串，但在表述上可能引起歧义，建议在 reviewNote 中明确说明。"
+     ],
+     "upgradesApplied": [
+      "将 macro 首句改为“我国新能源电价机制实现由补贴扶持向平价上网的关键转换，价格信号在项目投资与资源配置中的引导作用显著增强”，突出制度坐标。",
+      "将 micro 的结算表述改为“基准价以内部分由电网企业结算，超出部分由地方支持政策或市场机制衔接，并与电力中长期交易、现货市场报价结算规则相协调”，更贴合电力市场建设语境。",
+      "细化 supplyDemandImpact，增加“分省测算新增装机时序和有效供应能力”“市场化交易电量规模扩大影响系统边际价格和消纳评估”等具体指引。",
+      "在 reviewNote 中补充说明第三条 quote 的截取原则，确保引用一致性。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 536,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "新备案集中式光伏电站、工商业分布式光伏项目业主",
+   "新核准陆上风电项目业主",
+   "新核准（备案）海上风电项目、光热发电项目业主",
+   "省级价格主管部门",
+   "电网企业",
+   "电力交易机构及市场化购电主体"
+  ],
+  "newExpressions": [
+   {
+    "term": "中央财政不再补贴，实行平价上网",
+    "note": "2021年起新建集中式光伏、工商业分布式光伏及新核准陆上风电项目不再获得中央财政补贴，发电收益完全由上网电价决定。",
+    "locator": "第一条"
+   },
+   {
+    "term": "上网电价按当地燃煤发电基准价执行",
+    "note": "以当地燃煤发电基准价作为新建项目上网电价形成的基准，替代原有固定补贴和指导价，稳定投资预期。",
+    "locator": "第二条"
+   },
+   {
+    "term": "可自愿通过参与市场化交易形成上网电价",
+    "note": "赋予新建项目自主选择参与市场化交易的权利，通过分时价格信号体现绿色电力价值，推动新能源参与中长期和现货市场。",
+    "locator": "第二条"
+   },
+   {
+    "term": "海上风电、光热项目电价由省级制定或竞争性配置形成",
+    "note": "海上风电和光热项目不执行全国统一平价政策，由省级价格主管部门定价或通过竞争性配置确定，体现区域资源与成本差异。",
+    "locator": "第三条"
+   },
+   {
+    "term": "上网电价高于当地燃煤发电基准价的，基准价以内部分由电网企业结算",
+    "note": "对海上风电、光热项目设置燃煤发电基准价保底结算，基准价以内部分由电网企业结算，超出部分需地方政策或市场机制另行明确。",
+    "locator": "第三条"
+   }
+  ],
+  "macro": "我国新能源电价机制实现由补贴扶持向平价上网的关键转换，价格信号在项目投资与资源配置中的引导作用显著增强。本通知明确2021年起新建集中式光伏、工商业分布式光伏和陆上风电停止中央补贴，上网电价执行当地燃煤发电基准价，并可自愿参与市场化交易还原绿色电力价值；海上风电、光热项目转为省级定价或竞争配置。上述安排推动新能源收益从固定补贴转向市场定价，为新能源有序发展和全国统一电力市场建设提供了清晰的价格机制坐标。",
+  "micro": "新备案集中式光伏、工商业分布式光伏及新核准陆上风电项目自2021年8月1日起取消中央财政补贴，上网电价按当地燃煤发电基准价执行，可自主选择参与电力市场交易，按市场成交价结算。海上风电、光热项目电价由省级价格主管部门制定或通过竞争性配置形成，其中高于燃煤基准价部分，基准价以内由电网企业结算，超出部分由地方支持政策或市场机制衔接，并与电力中长期交易、现货市场报价结算规则相协调。电网企业按上述规则结算电费，确保政策平稳落地。",
+  "supplyDemandImpact": "新能源上网电价与燃煤基准价和市场交易价格直接挂钩，投资决策对初始投资、利用小时数和市场电价的敏感性显著上升。分省测算新增装机时序和有效供应能力时，应区分平价项目、竞价配置项目与存量带补贴项目的收益结构；市场化交易电量规模扩大还将影响系统边际价格和新能源消纳水平评估；海上风电、光热项目区域电价差异较大，分省电力电量平衡和购电成本测算需分别修正上网电价参数。"
+ },
+ "highlights": [
+  {
+   "text": "2021年起，对新备案集中式光伏电站、工商业分布式光伏项目和新核准陆上风电项目，中央财政不再补贴，实行平价上网。",
+   "quote": "2021年起，对新备案集中式光伏电站、工商业分布式光伏项目和新核准陆上风电项目（以下简称“新建项目”），中央财政不再补贴，实行平价上网。",
+   "locator": "第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "2021年新建项目上网电价按当地燃煤发电基准价执行；新建项目可自愿通过参与市场化交易形成上网电价。",
+   "quote": "2021年新建项目上网电价，按当地燃煤发电基准价执行；新建项目可自愿通过参与市场化交易形成上网电价，以更好体现光伏发电、风电的绿色电力价值。",
+   "locator": "第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "新核准（备案）海上风电项目、光热发电项目上网电价由省级价格主管部门制定或竞争性配置形成；上网电价高于当地燃煤发电基准价的，基准价以内部分由电网企业结算。",
+   "quote": "新核准（备案）海上风电项目、光热发电项目上网电价由当地省级价格主管部门制定，具备条件的可通过竞争性配置方式形成，上网电价高于当地燃煤发电基准价的，基准价以内的部分由电网企业结算。",
+   "locator": "第三条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算模型校准：2021年起新备案集中式光伏、新核准陆上风电上网电价按当地燃煤发电基准价设定；市场化交易电量按中长期与现货预测价格取值并做敏感性分析；海上风电、光热按省级定价或竞配结果设定，基准价以内计入电网购电成本；分省更新燃煤发电基准价，校核项目收益率、利用小时与投产时序。",
+ "locator": "第一条、第二条、第三条、施行日期",
+ "keyTerms": [
+  "平价上网",
+  "燃煤发电基准价",
+  "市场化交易"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委"
+ ],
+ "reviewNote": "复核确认：原文未给出各省级燃煤发电基准价具体数值，引用与测算不得代入外部价格；第三条仅明确基准价以内部分由电网企业结算，超出部分本通知未规定，专报分析已作限定。第三条quote自“新核准”起连续摘录，未包含条款开头“2021年起，”，但保持了原文一字不差，符合摘录规范。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "dd0f77c13bc8f8a43a1842338455bf08f21e83ae9ca58fc7c9197e79a9af0225",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "2021年起，对新备案集中式光伏电站、工商业分布式光伏项目和新核准陆上风电项目，中央财政不再补贴，实行平价上网。",
+    "quote": "2021年起，对新备案集中式光伏电站、工商业分布式光伏项目和新核准陆上风电项目（以下简称“新建项目”），中央财政不再补贴，实行平价上网。",
+    "locator": "第一条"
+   },
+   {
+    "text": "2021年新建项目上网电价按当地燃煤发电基准价执行；新建项目可自愿通过参与市场化交易形成上网电价。",
+    "quote": "2021年新建项目上网电价，按当地燃煤发电基准价执行；新建项目可自愿通过参与市场化交易形成上网电价，以更好体现光伏发电、风电的绿色电力价值。",
+    "locator": "第二条"
+   },
+   {
+    "text": "新核准（备案）海上风电项目、光热发电项目上网电价由省级价格主管部门制定或竞争性配置形成；上网电价高于当地燃煤发电基准价的，基准价以内部分由电网企业结算。",
+    "quote": "新核准（备案）海上风电项目、光热发电项目上网电价由当地省级价格主管部门制定，具备条件的可通过竞争性配置方式形成，上网电价高于当地燃煤发电基准价的，基准价以内的部分由电网企业结算。",
+    "locator": "第三条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

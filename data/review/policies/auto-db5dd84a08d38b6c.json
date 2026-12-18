@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-db5dd84a08d38b6c",
+ "title": "关于陕北～湖北、雅中～江西特高压直流工程临时输电价格的通知(发改办价格〔2021〕958号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211209_1307305.html",
+ "category": "market",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:25:23+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 28.45,
+  "finalScore45": 28.45,
+  "scoreGain45": 0.0,
+  "reasoningTokens": 6931,
+  "completionTokens": 12660,
+  "totalTokens": 34704,
+  "totalLatencySec": 83.97,
+  "pricingWindow": "off_peak",
+  "charCount": 758,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2534,
+    "completionTokens": 3656,
+    "totalTokens": 7832,
+    "latencySec": 25.15,
+    "deterministicScore45": 28.45,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 5.0,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.13,
+    "uniqueDomainTerms": 4,
+    "totalChars": 727,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1082,
+    "completionTokens": 2654,
+    "totalTokens": 8478,
+    "latencySec": 19.96,
+    "deterministicScore45": 28.63,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.89,
+    "disciplineScore10": 7.96,
+    "structureScore8": 1.72,
+    "uniqueDomainTerms": 4,
+    "totalChars": 803,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句原为“本通知依据……核定临时输电价格，是在专项工程投运初期成本监审条件尚不具备的情况下……”，起点偏低，未体现跨省跨区专项工程输电价格在资源优化配置中的制度坐标。",
+      "micro中“实现临时价格与正式价格有序衔接”表述机械，缺少行业专报常见的因果承接语感。",
+      "supplyDemandImpact中“扣除5%和6%的输电环节线损”表述偏工程化，未与省间净受入电量、高峰互济能力等研判口径自然融合。"
+     ],
+     "upgradesApplied": [
+      "将macro首句重塑为“跨省跨区专项工程输电价格是打通省间交易价格链、促进电力资源大范围优化配置的关键环节”，先点破制度坐标与机制缺失，再引出临时定价作用，符合中电联、国网能源院专报首句立论范式。",
+      "micro改用“形成临时价格先行、正式价格经成本监审后核定的管理闭环”等表述，强化政策链条的连贯性，避免程序性语言堆砌。",
+      "supplyDemandImpact以“净受入电量纳入省间受电规模”“扣除相应的输电环节损耗”等惯用研判话语替代具体百分数清单，将线损影响自然融入平衡测算逻辑。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2166,
+    "completionTokens": 3777,
+    "totalTokens": 9951,
+    "latencySec": 21.96,
+    "deterministicScore45": 28.45,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 4.95,
+    "disciplineScore10": 8.16,
+    "structureScore8": 1.28,
+    "uniqueDomainTerms": 4,
+    "totalChars": 758,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位中“打通省间交易价格链”“填补价格形成真空”等表述略显财务化与文学化，与国内权威专报庄重平实的语感存在差距。",
+      "微观机制中“形成临时价格先行、正式价格经成本监审后核定的管理闭环”中“管理闭环”一词偏管理学术语，不够自然流畅。",
+      "supplyDemandImpact中“按线损率折减后的净受入电量”与“评估高峰时段互济能力时，需扣除相应的输电环节损耗”存在语义重复，表达不够精炼。",
+      "reviewNote中“首句提炼至跨省跨区价格机制层面，行文按中电联年度专报语态调整”略显冗余，可更简洁。"
+     ],
+     "upgradesApplied": [
+      "宏观定位改为“完善跨省跨区电力交易价格体系、促进电力资源大范围优化配置的关键环节”“及时明确含税含线损的临时结算价格”，更贴合行业话语体系。",
+      "微观机制将“管理闭环”改为“先临时后正式的价格管理机制”，消弭管理学术语感，句末补充“为跨省跨区中长期交易和现货结算提供价格基础”，使传导链条更完整。",
+      "supplyDemandImpact合并线损折减与高峰可用电力扣除损耗的表述，改为“按线损率折算的净受入电量纳入省间受电规模，评估高峰时段受端可用电力时须相应扣除输电环节损耗”，避免重复。",
+      "reviewNote精简为“价格、线损率及结算起始日以通知原文为准，未延伸正式价格预测；宏观定位及机制描述已按行业专报语态整理”，更显沉稳。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1149,
+    "completionTokens": 2573,
+    "totalTokens": 8443,
+    "latencySec": 16.9,
+    "deterministicScore45": 26.5,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 2.55,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.49,
+    "uniqueDomainTerms": 2,
+    "totalChars": 674,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "targets中主体表述略显冗长，可聚焦工程运营主体与相关市场主体。",
+      "macro首句未直接点破“价格机制缺失”这一背景，提炼层级可再提高。",
+      "newExpressions的note中“明晰送受端结算边界”等表述稍显泛化，可更精确指向结算基准。",
+      "supplyDemandImpact中“临时价格水平将直接计入跨区交易结算价格”可进一步明确传导路径。"
+     ],
+     "upgradesApplied": [
+      "简化targets表述，突出国家电网公司及其省级电网企业为工程运营与结算主体，并保留价格管理与市场主体。",
+      "macro开篇明确“专项工程输电价格是跨省跨区电力交易价格机制的重要环节”，点出投运初期成本监审条件不具备的制度背景，直接衔接临时价格的作用。",
+      "newExpressions的note聚焦“含税含线损的临时价格作为结算基准”，突出价格与线损率对交易结算的实质性意义。",
+      "supplyDemandImpact细化线损折减与购电成本传导的测算逻辑，使对供需研判的指导更具体。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 428,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "国家电网公司及其所属省级电网企业（陕北～湖北、雅中～江西特高压直流工程运营与结算主体）",
+   "湖北、陕西、江西、四川省发展改革委（价格管理与监督执行主体）",
+   "参与上述跨省跨区交易的发电企业、售电公司与电力用户（输电价格费用的实际承受主体）"
+  ],
+  "newExpressions": [
+   {
+    "term": "陕北～湖北±800千伏特高压直流工程临时输电价格为每千瓦时5.12分（含税，含输电环节线损，线损率5%）",
+    "note": "首次明确该工程临时输电价格与线损率，将线损纳入价格构成，统一跨区交易结算口径，明晰送受端结算边界。",
+    "locator": "通知第一条"
+   },
+   {
+    "term": "雅中～江西±800千伏特高压直流工程临时输电价格为每千瓦时6.85分（含税，含输电环节线损，线损率6%）",
+    "note": "首次明确该工程临时输电价格与线损率，与陕北～湖北直流价差体现工程投资和运行成本差异，为不同通道交易提供差异化价格信号。",
+    "locator": "通知第二条"
+   },
+   {
+    "term": "两条特高压直流工程具备成本监审条件后，在成本监审基础上核定正式输电价格",
+    "note": "确立“临时价格先行、成本监审后正式定价”的管理程序，形成先临时后正式的价格衔接机制，稳定跨区交易预期。",
+    "locator": "通知第三条"
+   }
+  ],
+  "macro": "跨省跨区专项工程输电价格是完善跨省跨区电力交易价格体系、促进电力资源大范围优化配置的关键环节。本通知对陕北～湖北、雅中～江西两条特高压直流工程核定临时输电价格，在工程投运初期成本监审条件尚不具备的情况下，及时明确含税含线损的临时结算价格，为跨区中长期交易和结算提供价格依据，并为后续成本监审后核定正式价格奠定基础。",
+  "micro": "临时输电价格为含税、含输电环节线损的统一结算价格，陕北～湖北直流线损率5%、雅中～江西直流线损率6%，送受端按线损率折减计算可用电量。工程具备成本监审条件后，在成本监审基础上核定正式输电价格，形成先临时后正式的价格管理机制。通知自印发之日起执行，并对工程并网至执行之日期间输送电量按临时价格追溯结算，明晰结算边界，为跨省跨区中长期交易和现货结算提供价格基础。",
+  "supplyDemandImpact": "跨区直流临时输电价格与线损率明确后，受端省份开展电力电量平衡测算时，应将陕北～湖北、雅中～江西直流按线损率折算的净受入电量纳入省间受电规模，评估高峰时段受端可用电力时须相应扣除输电环节损耗。临时价格水平将直接计入跨区交易结算价格，影响受端综合购电成本；后续正式价格核定后，需关注价格调整对受端购电成本的影响。"
+ },
+ "highlights": [
+  {
+   "text": "陕北～湖北±800千伏特高压直流工程临时输电价格为每千瓦时5.12分（含税，含输电环节线损，线损率5%）。",
+   "quote": "陕北～湖北±800千伏特高压直流工程临时输电价格为每千瓦时5.12分（含税，含输电环节线损，线损率5%）。",
+   "locator": "通知第一条",
+   "quoteFound": true
+  },
+  {
+   "text": "雅中～江西±800千伏特高压直流工程临时输电价格为每千瓦时6.85分（含税，含输电环节线损，线损率6%）。",
+   "quote": "雅中～江西±800千伏特高压直流工程临时输电价格为每千瓦时6.85分（含税，含输电环节线损，线损率6%）。",
+   "locator": "通知第二条",
+   "quoteFound": true
+  },
+  {
+   "text": "本通知自印发之日起执行，工程并网至本通知执行之日期间输送电量按上述临时输电价格结算。",
+   "quote": "本通知自印发之日起执行。工程并网至本通知执行之日期间输送电量，按上述临时输电价格结算。",
+   "locator": "通知第四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在省间受入电量测算中，对陕北～湖北直流按5%线损、雅中～江西直流按6%线损折减受端可用电量；在跨省交易结算价格中计入每千瓦时5.12分、6.85分输电价格；设正式价格核定前临时价格不变的基准情景，校核受端综合购电成本及高峰时段可用电力变化。",
+ "locator": "通知第一条、第二条、第三条、第四条",
+ "keyTerms": [
+  "陕北～湖北±800千伏特高压直流工程",
+  "雅中～江西±800千伏特高压直流工程",
+  "临时输电价格"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅"
+ ],
+ "reviewNote": "价格、线损率及结算起始日以通知原文为准，未延伸正式价格预测；宏观定位及机制描述已按行业专报语态整理。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "2778bf422d9d7512595be1676867c31bb4ac3cd087828b294ddc5ae8ba83d099",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "陕北～湖北±800千伏特高压直流工程临时输电价格为每千瓦时5.12分（含税，含输电环节线损，线损率5%）。",
+    "quote": "陕北～湖北±800千伏特高压直流工程临时输电价格为每千瓦时5.12分（含税，含输电环节线损，线损率5%）。",
+    "locator": "通知第一条"
+   },
+   {
+    "text": "雅中～江西±800千伏特高压直流工程临时输电价格为每千瓦时6.85分（含税，含输电环节线损，线损率6%）。",
+    "quote": "雅中～江西±800千伏特高压直流工程临时输电价格为每千瓦时6.85分（含税，含输电环节线损，线损率6%）。",
+    "locator": "通知第二条"
+   },
+   {
+    "text": "本通知自印发之日起执行，工程并网至本通知执行之日期间输送电量按上述临时输电价格结算。",
+    "quote": "本通知自印发之日起执行。工程并网至本通知执行之日期间输送电量，按上述临时输电价格结算。",
+    "locator": "通知第四条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}

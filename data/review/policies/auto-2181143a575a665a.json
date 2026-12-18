@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-2181143a575a665a",
+ "title": "关于组织开展电网企业代理购电工作有关事项的通知(发改办价格〔2021〕809号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211026_1300892.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-19T06:28:45+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 24.84,
+  "finalScore45": 27.55,
+  "scoreGain45": 2.71,
+  "reasoningTokens": 15341,
+  "completionTokens": 22294,
+  "totalTokens": 53079,
+  "totalLatencySec": 148.11,
+  "pricingWindow": "off_peak",
+  "charCount": 1023,
+  "uniqueDomainTerms": 3,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4175,
+    "completionTokens": 5588,
+    "totalTokens": 11735,
+    "latencySec": 37.63,
+    "deterministicScore45": 24.84,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 0.85,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.98,
+    "uniqueDomainTerms": 1,
+    "totalChars": 1089,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2511,
+    "completionTokens": 4556,
+    "totalTokens": 12639,
+    "latencySec": 31.12,
+    "deterministicScore45": 24.17,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 0.82,
+    "disciplineScore10": 7.5,
+    "structureScore8": 1.79,
+    "uniqueDomainTerms": 1,
+    "totalChars": 1267,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro 首句“过渡性制度安排”站位稍平，未充分点出其在发用电计划放开、用户直接入市衔接中的制度坐标",
+      "micro 中“准入条件上……监管考核上……”的列举式排布略显呆板，未体现“分类入市—价格形成—偏差结算—监管闭环”的传导链条",
+      "supplyDemandImpact 中“样本边界”“供给侧价格接受者体量”等表述偏生硬，与行业专报用语习惯有差距",
+      "impact 测算指令中“调整市场化负荷集合”“刚性购电需求”不够具体，可操作性不足"
+     ],
+     "upgradesApplied": [
+      "将 macro 首句改写为“在燃煤发电上网电价全面市场化、工商业目录销售电价取消的背景下，电网企业代理购电机制作为一项阶段性、兜底性制度安排，承担着平稳衔接发用电计划放开与用户直接入市、保障市场价格信号有序传导的职能”，提高制度站位",
+      "将 micro 按“用户分类—价格形成—偏差结算与交易衔接—监管与信息公开”的传导链条重排，突出“能直接交易不代理、代理则支付更高成本”的激励约束和现货市场报量不报价、负荷曲线单独预测等交易衔接规则",
+      "将 supplyDemandImpact 中“样本边界”“体量”等改为“测算口径”“购电规模”等规范表述，并突出电网月度分时段负荷曲线预测对分时段平衡校核的支撑",
+      "细化 impact 为“在电力电量平衡测算中单独剥离代理购电分时段电量，按10千伏以上用户直接入市比例滚动调整代理购电负荷集合；市场出清校核将电网报量不报价需求作为价格接受者纳入，设置1.5倍惩罚电价情景校核高耗能需求响应及偏差结算成本传导”"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4328,
+    "completionTokens": 6109,
+    "totalTokens": 14591,
+    "latencySec": 39.24,
+    "deterministicScore45": 26.69,
+    "anchorQuoteScore15": 14.06,
+    "terminologyScore12": 2.33,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.9,
+    "uniqueDomainTerms": 2,
+    "totalChars": 1014,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮newExpressions第二条中“构成反向激励，抑制用户随意退出市场”表述稍欠专报语感，宜改为“合理约束不合理代理购电、促进用户直接入市”。",
+      "上轮macro定位长句偏绕，且micro与supplyDemandImpact存在超过规定字数的长句堆叠，需要按分号切分短句，增强可读性。",
+      "上轮supplyDemandImpact中“代理购电用户负荷集合”表述偏技术腔，应改为“代理购电用户群体”或直接描述代理购电用户用电规模。",
+      "上轮部分字段如micro未能严格控制在110至220字区间，需按行业专报习惯精简，避免信息冗余。"
+     ],
+     "upgradesApplied": [
+      "按国内权威行业机构专报语态，将宏观定位首句改写为“电网企业代理购电机制是燃煤发电上网电价市场化改革过渡期的阶段性制度安排”，语言更简练、定位更清晰。",
+      "取消“反向激励”“负荷集合”等较生硬表述，改用“合理约束”“代理购电用户群体”等地道提法。",
+      "micro和supplyDemandImpact按内容拆分为两至三个短句，控制各字段字数在规范范围内，并保留分句层次。",
+      "全面复核英文缩写，正文未出现ELCC、现货缩写等，关键机制均用规范中文表述。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4327,
+    "completionTokens": 6041,
+    "totalTokens": 14114,
+    "latencySec": 40.12,
+    "deterministicScore45": 27.55,
+    "anchorQuoteScore15": 14.37,
+    "terminologyScore12": 3.19,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.59,
+    "uniqueDomainTerms": 3,
+    "totalChars": 1023,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "newExpressions第二条note中“合理约束不合理代理购电”表述拗口，行业专报惯用“抑制不合理代理购电行为”更顺。",
+      "micro部分按“用户分类、价格形成、交易衔接、监管”并列分点，层级感略弱，且与newExpressions重复度较高。",
+      "macro中“阶段性制度安排，重点解决……”表述偏平实，站位提炼不足。",
+      "supplyDemandImpact中“代理购电范围划定直接改变市场化电量与统调负荷测算口径”过于笼统，缺乏具体落点。"
+     ],
+     "upgradesApplied": [
+      "将“合理约束不合理代理购电”改为“抑制不合理代理购电行为”，提升表述地道性。",
+      "micro重新梳理为“用户准入—价格形成—交易衔接—偏差结算—信息公开”的传导链条，删除与newExpressions重复的细节，聚焦机制拆解。",
+      "macro首句提升为“燃煤发电上网电价市场化改革转入全面实施阶段的过渡性制度安排”，并突出“价格接受者”与“加快全部进入市场”的机制定位。",
+      "supplyDemandImpact细化为“直接影响市场化电量口径与统调负荷预测边界”，并补充负荷特性、分时段预测、价格接受者规模等结构性影响。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 3848,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "电网企业（国家电网有限公司、中国南方电网有限责任公司、内蒙古电力（集团）有限责任公司）",
+   "电力交易机构",
+   "暂未直接参与市场交易的工商业用户（含10千伏及以上用户、高耗能用户、拥有燃煤发电自备电厂用户）",
+   "售电公司",
+   "燃煤发电企业（作为市场化机组参与集中交易）"
+  ],
+  "newExpressions": [
+   {
+    "term": "10千伏及以上用户直接入市原则",
+    "note": "首次按电压等级明确用户入市方式：10千伏及以上用户原则上直接参与市场交易，暂无法直接参与的由电网企业代理购电；其他工商业用户未直接参与的由电网企业代理，形成直接交易优先、代理兜底机制。",
+    "locator": "第二部分第（一）条"
+   },
+   {
+    "term": "1.5倍惩罚性电价约束",
+    "note": "对无正当理由退出直接交易、拥有燃煤发电自备电厂及暂不能直接参与的高耗能用户，其代理购电价格按正常水平的1.5倍执行，叠加输配电价与政府性基金附加，抑制不合理代理购电行为。",
+    "locator": "第二部分第（五）条"
+   },
+   {
+    "term": "代理购电月度定价与偏差结算规则",
+    "note": "首次明确代理购电价格及用户电价按月测算、提前发布、次月执行，偏差电量按现货市场、上下调预挂牌或最近一次场内集中竞价价格结算，形成可预期的价格传导与偏差处理机制。",
+    "locator": "第二部分第（五）条"
+   }
+  ],
+  "macro": "电网企业代理购电机制是燃煤发电上网电价市场化改革转入全面实施阶段的过渡性制度安排，主要应对工商业目录销售电价取消后部分用户暂不具备直接交易条件的机制衔接问题。政策坚持市场方向、强化政策协同，电网企业以报量不报价方式作为价格接受者参与市场，保障未直接入市用户价格形成平稳，同时以1.5倍惩罚电价约束不合理代理，推动工商业用户加快全部进入市场。",
+  "micro": "用户准入方面，10千伏及以上用户原则上直接参与市场交易，暂无法直接参与或未参与的其他工商业用户由电网企业代理购电。价格形成方面，代理购电用户电价由代理购电价格、输配电价、政府性基金及附加构成；对无正当理由退出直接交易、拥有燃煤发电自备电厂及暂不能直接参与的高耗能用户，代理购电价格按1.5倍执行。交易衔接方面，2021年12月底前电网企业经挂牌交易购电，2022年1月起以报量不报价方式作为价格接受者参与场内集中交易；现货市场运行地区单独预测代理用户负荷曲线参与出清。偏差电量按现货价格、上下调预挂牌或最近一次集中竞价出清价格结算。电网企业按月公开代理购电电量预测、价格构成及用户电价执行情况。",
+  "supplyDemandImpact": "代理购电用户范围划定直接影响市场化电量口径与统调负荷预测边界。10千伏及以上用户原则上直接入市后，代理用户以中小规模工商业群体为主，负荷特性分散、峰谷差值相对较小；电网企业按月预测代理用户分时段电量与典型负荷曲线，为分时段电力平衡校核提供基础。1.5倍惩罚电价抑制不合理代理需求，进而影响高峰时段负荷形态。代理购电偏差按现货或挂牌价格结算，电网企业以报量不报价方式参与出清，扩大价格接受者规模，对现货出清价格与峰谷价差形成结构性影响。"
+ },
+ "highlights": [
+  {
+   "text": "明确代理购电用户边界：10千伏及以上用户原则上直接参与市场交易，暂无法直接参与的可由电网企业代理购电；其他工商业用户未直接参与的由电网企业代理。",
+   "quote": "10千伏及以上用户原则上要直接参与市场交易（直接向发电企业或售电公司购电，下同），暂无法直接参与市场交易的可由电网企业代理购电",
+   "locator": "第二部分第（一）条",
+   "quoteFound": true
+  },
+  {
+   "text": "对无正当理由退出直接交易、拥有燃煤发电自备电厂及暂不能直接交易的高耗能用户，其用电价格按代理购电价格的1.5倍、输配电价及政府性基金附加执行，形成惩罚性价格约束。",
+   "quote": "拥有燃煤发电自备电厂、由电网企业代理购电的用户，用电价格由电网企业代理购电价格的1.5倍、输配电价、政府性基金及附加组成。",
+   "locator": "第二部分第（五）条",
+   "quoteFound": true
+  },
+  {
+   "text": "电网企业代理购电价格与用户电价按月测算，提前3日公布、次月执行，并按用户实际用电量全额结算。",
+   "quote": "电网企业代理购电价格、代理购电用户电价应按月测算，并提前3日通过营业厅等线上线下渠道公布，于次月执行，并按用户实际用电量全额结算电费。",
+   "locator": "第二部分第（五）条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在电力电量平衡测算中，将代理购电用户分时段电量单独剥离，依据10千伏及以上用户直接入市比例滚动调整代理用户规模；市场出清校核时，将电网企业报量不报价购电需求作为价格接受者纳入供给侧，设置1.5倍惩罚电价情景，校核高耗能用户需求响应幅度及偏差结算对现货出清价格、代理购电均价的影响。",
+ "locator": "第二部分第（一）（四）（五）条，第三部分第（二）（三）条，第四部分第（二）条",
+ "keyTerms": [
+  "电网企业代理购电"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委办公厅"
+ ],
+ "reviewNote": "本通知暂定有效期至2022年12月31日，中长期供需研判应结合后续延续政策及各地实施细则，关注代理购电范围动态变化和偏差结算规则调整对用户侧价格与负荷特性的影响。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-19T06:34:27+08:00",
+  "sha256": "8b3895c5a20ad8644a18601779e804cf95f5301fa2216925151a38b1b07a84cf",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "明确代理购电用户边界：10千伏及以上用户原则上直接参与市场交易，暂无法直接参与的可由电网企业代理购电；其他工商业用户未直接参与的由电网企业代理。",
+    "quote": "10千伏及以上用户原则上要直接参与市场交易（直接向发电企业或售电公司购电，下同），暂无法直接参与市场交易的可由电网企业代理购电",
+    "locator": "第二部分第（一）条"
+   },
+   {
+    "text": "对无正当理由退出直接交易、拥有燃煤发电自备电厂及暂不能直接交易的高耗能用户，其用电价格按代理购电价格的1.5倍、输配电价及政府性基金附加执行，形成惩罚性价格约束。",
+    "quote": "拥有燃煤发电自备电厂、由电网企业代理购电的用户，用电价格由电网企业代理购电价格的1.5倍、输配电价、政府性基金及附加组成。",
+    "locator": "第二部分第（五）条"
+   },
+   {
+    "text": "电网企业代理购电价格与用户电价按月测算，提前3日公布、次月执行，并按用户实际用电量全额结算。",
+    "quote": "电网企业代理购电价格、代理购电用户电价应按月测算，并提前3日通过营业厅等线上线下渠道公布，于次月执行，并按用户实际用电量全额结算电费。",
+    "locator": "第二部分第（五）条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T06:34:27+08:00"
+}
