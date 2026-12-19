@@ -90,13 +90,20 @@ const topic=/数据中心|算力(?:中心)?|智算(?:中心)?|机柜|上架率/;
 function describe(q,until){
   const codes=Object.keys(REGION).filter(k=>q.includes(REGION[k]));
   const refs=docRefs(q);
-  const policy=refs.length>0||/政策|规定|文件|通知|办法|文号|规则|条款|原文|第.{1,5}条|发改|国能|核算指南|零碳电力证书|核电证书|绿证交易|绿证认定|上网电价市场化/.test(q);
+  const certificate=/零碳(?:电力|电|发电)?证书|核电(?:绿证|证书)|绿色电力证书|绿证/.test(q);
+  const policy=certificate||refs.length>0||/政策|规定|文件|通知|办法|文号|规则|条款|原文|第.{1,5}条|发改|国能|核算指南|非化石能源电力消费|上网电价市场化/.test(q);
   const method=/方法|模型|用电量预测|用电预测|需求预测|怎么估|怎样估|选法|如何测算|回测|校正|分解|分析框架|算法|理论|弹性系数|月度用电预测|月度用电量预测|气象修正|春节错期|滚动预测/.test(q);
   const project=/项目|装置|投产|达产|试产|投运|上架|开工|关停|停产|复产|退役|检修|停运|产线|爬坡|延期|复工/.test(q);
   const news=/动态|新闻|要闻|快讯|近期|最近|最新|本周|本月|提醒|有哪些变化/.test(q);
   const scope=/五省|南方区域|南方电网经营区/.test(q);
   const text=refs.reduce((s,r)=>r.agency?s.replace(r.agency,' '):s,q);
-  return {q,until,codes,refs,policy,method,project,news,scope,terms:words(text)};
+  const terms=words(text);
+  const localOnly=/地方政策|地方文件|地方细则|地方规定|本省出台|本地政策|本地文件|省内政策|不含国家|仅限本省|只查本省|(?:只查|只看|仅限|仅查|只要|只列).{0,5}(广东|广西|云南|贵州|海南)/.test(q)||
+    codes.some(c=>new RegExp(REGION[c]+'(?:省|壮族自治区)?(?:近日|近期|最近|已经|最新|自行|今年|本月)?(?:政府|发改委|发展改革委|能源局|印发|出台|发布|颁布|制定|下发|本地|地方|省级|单独|专门)').test(q));
+  const fuel=q.match(/核电|核能发电|风电|水电|光伏|生物质发电/)?.[0]?.replace('核能发电','核电');
+  const green=certificate&&fuel!=='核电'&&/绿证|绿色电力证书/.test(q);
+  const detailed=certificate&&!news&&!refs.length&&/如何|怎么|措施|建议|可以做|能做|目标|作用|减排|降碳|应用|核算|认定|落实|应对/.test(q);
+  return {q,until,codes,refs,policy,method,project,news,scope,terms,certificate,green,localOnly,fuel,detailed};
 }
 function clip(text,terms){
   if(text.length<=260)return text;
@@ -117,7 +124,7 @@ function matchNumber(p,refs){
   return docRefs(norm(p.number)).some(actual=>refs.some(want=>
     want.number===actual.number&&(!want.year||want.year===actual.year)&&(!want.agency||want.agency===actual.agency)));
 }
-function passage(p,doc,a){
+function passage(p,doc,a,excerpts){
   const url=external(p.url,true);
   if(!url||doc?.pageVerified!==true||doc.status!=='full'||external(doc.url,true)!==url)return null;
   let best=null;
@@ -127,11 +134,17 @@ function passage(p,doc,a){
       if(body.length<16||body===norm(p.title)||/^(各省|各市|国家发展改革委.{0,7}国家能源局|国家能源局综合司关于|关于.{2,60}通知$)/.test(body))continue;
       const specific=/原则上|不得|按月取小|上限为|有效期|暂不交易|每个证书|须按照|不得超过/.test(body);
       const rule=/上限/.test(a.q)&&/上限为|最大不超过/.test(body)||/有效期/.test(a.q)&&body.includes('有效期')||
-        /能否交易|可以交易|是否交易/.test(a.q)&&body.includes('暂不交易')||
+        /能否交易|可以交易|是否交易|可否买卖|能否购买|可以购买|能买/.test(a.q)&&body.includes('暂不交易')||
+        /用途|有什么用|做什么|用于什么/.test(a.q)&&body.includes('可用于')||
         /上网电价/.test(a.q)&&body.includes('上网电价通过市场交易形成');
-      const score=hits(body,a.terms)*6+16*Number(rule)+3*Number(specific)+Number(/交易形成|上限为|有效期/.test(body))+Number(/应当|不得|参与|原则上|认定|施行|自.*起|采取|按照|核算|进入|上限|由.*负责|交易|计入/.test(body))*2+
+      const dateRule=/何时|什么时候|哪天|实施日期|生效日期|施行日期/.test(a.q)&&/自.{1,18}起(?:施行|实施|执行)/.test(body);
+      const score=hits(body,a.terms)*6+16*Number(rule)+100*Number(dateRule)+3*Number(specific)+Number(/交易形成|上限为|有效期/.test(body))+Number(/应当|不得|参与|原则上|认定|施行|自.*起|采取|按照|核算|进入|上限|由.*负责|交易|计入/.test(body))*2+
         Number(body.length>=40)-Number(/^为(?:深入|全面|进一步|贯彻|落实|完善)/.test(body))*3;
-      if(!best||score>best.score)best={score,text:clip(para,a.terms),url:link,where:label+'第'+(i+1)+'段'};
+      if(excerpts||!best||score>best.score){
+        const part={score,text:clip(para,a.terms),url:link,where:label+'第'+(i+1)+'段'};
+        if(excerpts)excerpts.push(part);
+        if(!best||score>best.score)best=part;
+      }
     }
   };
   take(doc.paragraphs,url,'正文');
@@ -141,33 +154,80 @@ function passage(p,doc,a){
   }
   return best;
 }
+// 提问中的省区可能是政策应用对象。按发文机关和标题区分文件归属，不从正文提及的地名推断。
+const areas=/北京|天津|河北|山西|内蒙古|辽宁|吉林|黑龙江|上海|江苏|浙江|安徽|福建|江西|山东|河南|湖北|湖南|广东|广西|海南|重庆|四川|贵州|云南|西藏|陕西|甘肃|青海|宁夏|新疆|香港|澳门|台湾/;
+function policyScope(p,a){
+  const issuer=str(p.issuer)||str(p.sourceName);
+  const central=/^(国家|国务院|全国人大|中共中央|生态环境部|财政部|工业和信息化部|住房城乡建设部|交通运输部|市场监管总局)/.test(issuer);
+  const local=a.codes.some(c=>(issuer+p.title).includes(REGION[c]));
+  const national=central&&!areas.test(issuer+p.title)&&!/复函|批复|派出机构|能源监管办/.test(p.title+issuer);
+  if(!a.refs.length&&a.codes.length&&!local){
+    if(!national||a.localOnly)return null;
+    // 只有省名、时间和泛词时，不拿全国政策填充本地清单。
+    if(!/全国|国家层面/.test(a.q)&&!a.terms.length)return null;
+  }
+  return national?'国家政策':local&&central?'国家部门涉地方文件':'';
+}
+function policyRow(p,title,scope,quote,summary,score){
+  return {score,item:{
+    id:p.id,kind:'政策',title,date:p.date,href:'#policy/'+p.id,url:quote?.url||external(p.url,true),
+    source:[scope,p.issuer||p.sourceName,quote?.where||'已审摘要',p.dateType||'公开日期'].filter(Boolean).join(' · '),
+    text:quote?.text||summary,verified:!!quote
+  }};
+}
+// 同一证书的划转、用途和施行日期可能分散在不同条款。每段单独列出处，不拼接为一段引语。
+function selectClauses(parts,patterns){
+  const ordered=parts.slice().sort((x,y)=>y.score-x.score);
+  const selected=new Set();
+  for(const re of patterns){
+    const part=ordered.find(x=>re.test(x.text));
+    if(part)selected.add(part);
+  }
+  return [...selected];
+}
 function policies(catalog,originals,a,warnings){
-  const rows=[];
+  const rows=[],accounting=[];
   const cut=valid(catalog?.asOf)&&catalog.asOf<a.until?catalog.asOf:a.until;
   for(const p of arr(catalog?.items)){
     if(!p||p.reviewStatus!=='reviewed'||!slug(p.id)||!valid(p.date)||p.date>a.until||!external(p.url,true))continue;
     if(a.refs.length&&!matchNumber(p,a.refs))continue;
     if(a.news&&!a.refs.length&&Date.parse(cut)-Date.parse(p.date)>=30*86400000)continue;
     const title=p.title+(p.number&&!p.title.includes(p.number)?'（'+p.number+'）':'');
-    // 地方政策必须能从文件标题或发文机关识别归属。全国文件仅在用户明确要求时并列。
-    if(!a.refs.length&&a.codes.length&&!/全国|国家层面/.test(a.q)&&
-       !a.codes.some(c=>(title+str(p.issuer)+str(p.sourceName)).includes(REGION[c])))continue;
-    const head=hits(norm(title),a.terms);
+    const scope=policyScope(p,a);
+    if(scope===null)continue;
+    const relatedGuide=a.detailed&&a.fuel&&/电力消费核算|用电核算/.test(title);
+    if(!a.refs.length&&a.certificate&&a.fuel==='核电'&&!relatedGuide&&(!/核电/.test(title)||!/证书|绿证/.test(title)))continue;
+    const greenTitle=a.green&&/绿色电力证书|绿证/.test(title);
+    const head=hits(norm(title),a.terms)+Number(greenTitle);
     const highlights=arr(p.highlights).filter(s=>typeof s==='string');
     const summary=hits(norm(highlights.join(' ')),a.terms);
-    const quote=passage(p,originals?.documents?.[p.id],a);
+    const excerpts=a.detailed?[]:null;
+    const quote=passage(p,originals?.documents?.[p.id],a,excerpts);
+    const make=x=>policyRow(p,title,scope,x,'',x.score);
+    if(relatedGuide){
+      // 电源对应的电量认定须查核算文件本身，不能套用其他证书的交易规则。
+      const matched=excerpts.filter(x=>x.text.includes(a.fuel)&&/认定|核算/.test(x.text));
+      accounting.push(...selectClauses(matched,[/省级行政区域|本省/,/省间.*(?:结算|扣除)/]).map(make));
+      continue;
+    }
     const body=quote?hits(norm(quote.text),a.terms):0;
-    const strength=head*6+summary*2+body*3;
-    if(!a.refs.length&&a.terms.length&&(!strength||(!head&&body+summary<Math.min(3,a.terms.length+1))))continue;
+    const greenRule=a.green&&/绿证/.test(quote?.text)&&/认定|核算|上限|扣除/.test(a.q)&&/认定|上限|扣除/.test(quote.text);
+    if(a.green&&!a.refs.length&&!greenTitle&&!greenRule)continue;
+    const strength=head*6+summary*2+body*3+(greenRule?15:0);
+    if(a.codes.length&&!a.refs.length&&!a.green&&scope==='国家政策'&&a.terms.length>2&&!/全国|国家层面/.test(a.q)){
+      // 不允许凭“技术”“领域”等单个泛词把国家文件当作省级查询的答案。
+      if(!head||hits(norm([title,...highlights,quote?.text].join(' ')),a.terms)<2)continue;
+    }
+    if(!a.refs.length&&!greenRule&&a.terms.length&&(!strength||(!head&&body+summary<Math.min(3,a.terms.length+1))))continue;
     if(!quote&&(!highlights.length||(valid(p.reviewedOn)&&p.reviewedOn>a.until)))continue;
     const best=highlights.sort((x,y)=>hits(norm(y),a.terms)-hits(norm(x),a.terms))[0];
-    if(/核电.{0,4}证书/.test(a.q)&&!a.refs.length&&!/核电/.test(title))continue;
-    const where=quote?.where||'已审摘要';
-    rows.push({score:strength,item:{
-      id:p.id,kind:'政策',title,date:p.date,href:'#policy/'+p.id,url:quote?.url||external(p.url,true),
-      source:[p.issuer||p.sourceName,where,p.dateType||'公开日期'].filter(Boolean).join(' · '),
-      text:quote?.text||clip(best,a.terms),verified:!!quote
-    }});
+    const clauses=quote&&excerpts&&/证书|绿证/.test(title)?selectClauses(excerpts,[
+      /暂不交易|不得交易|划转至|转让限制/,/可用于|分开统计|唯一凭证/,/自.{1,18}起(?:施行|实施|执行)/,
+      /有效期/,/需.*核销/
+    ]):[];
+    const row=policyRow(p,title,scope,clauses[0]||quote,quote?'':clip(best,a.terms),strength);
+    row.more=clauses.slice(1).map(make);
+    rows.push(row);
   }
   rows.sort(rank);
   if(a.refs.length){
@@ -178,7 +238,14 @@ function policies(catalog,originals,a,warnings){
     }
     return rows;
   }
-  return rows.filter(r=>!a.terms.length||r.score>=rows[0].score*.5).slice(0,a.news?5:3);
+  const matches=rows.filter(r=>!a.terms.length||r.score>=rows[0].score*.5).slice(0,a.news?5:3);
+  if(!matches.length)return [];
+  if(a.codes.length&&matches.some(r=>r.item.source.startsWith('国家政策')))
+    warnings.push('国家政策用于核对制度依据，省区执行细则及考核口径需另行核实。');
+  if(!a.detailed)return matches;
+  const [first,...rest]=matches;
+  return [first,...accounting.slice(0,1),...first.more.slice(0,1),...accounting.slice(1,2),
+    ...first.more.slice(1),...rest].slice(0,6);
 }
 const locationWords=/广东|广西|云南|贵州|海南|省区|科技|集团|公司|项目|数据中心|智算中心|算力中心|信息园|生产装置|电解铝|氧化铝|新能源汽车|超充站|低碳|工业硅|化工|建设|工业园|光储充|广州|冶炼|充电|产业|水泥/g;
 function names(p,q){
@@ -336,6 +403,22 @@ function library(corpus,a,warnings){
   const high=rows[0]?.score||0;
   return rows.filter(x=>x.score>=high*.58).slice(0,scope||codes.length>1?6:4);
 }
+// 仅引入相应省区、相应电源的公开历史电量，保留统计范围和年份。
+function provincialGeneration(corpus,a){
+  const date=stamp(str(corpus?.updatedAt).slice(0,10));
+  if(!date||date>a.until)return null;
+  for(const x of arr(corpus.chunks)){
+    if(!/^prov:\d\d$/.test(x?.i)||!internal(x.r)||!str(x.t).includes(REGION[a.codes[0]]))continue;
+    const sentences=str(x.b).split(/(?<=。)/);
+    const metrics=sentences.find(s=>s.includes(a.fuel)&&/20\d\d年?分品种发电/.test(s));
+    if(!metrics||metrics.length>260)continue;
+    const context=sentences[0]+metrics;
+    const text=sentences[0]!==metrics&&context.length<=260&&sentences[0].includes('规上发电量')?context:metrics;
+    return {item:{id:x.i,title:x.t,kind:'数据',text,verified:false,href:x.r,url:'',date,
+      source:str(x.c)+' · 历史发电量，非消费认定量 · 索引更新'}};
+  }
+  return null;
+}
 async function search(query,options={}){
   const {signal}=options;
   if(signal?.aborted)throw aborted();
@@ -367,6 +450,10 @@ async function search(query,options={}){
     const [catalog,originals]=await Promise.all([get('policies','政策目录'),get('originals','政策原文')]);
     const rows=policies(catalog,originals,a,warnings);
     if(rows.length)groups.unshift(rows);
+    if(rows.length&&a.detailed&&a.fuel&&a.codes.length===1){
+      const history=provincialGeneration(await get('corpus','分省发电资料'),a);
+      if(history)rows.splice(4,0,history);
+    }
   }
   if(!a.refs.length&&!a.named){
     if(a.news&&!a.project&&(!a.policy||/政策[和与及、].*(?:动态|新闻|要闻)|(?:动态|新闻|要闻)[和与及、].*政策/.test(q))){
@@ -386,7 +473,8 @@ async function search(query,options={}){
     for(const rows of groups){
       const x=rows[i]?.item;
       if(!x||!str(x.text)||!str(x.title)||!str(x.id)||!internal(x.href)||items.length>=limit)continue;
-      const title=norm(x.title),key=x.url||x.id;
+      const part=x.verified&&x.kind==='政策'?'\n'+x.text:'';
+      const title=norm(x.title)+part,key=(x.url||x.id)+part;
       if(used.has(key)||titles.has(title))continue;
       used.add(key);titles.add(title);items.push(x);
     }
