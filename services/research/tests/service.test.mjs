@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
+import {generateKeyPairSync,publicEncrypt} from 'node:crypto';
 import {readFileSync,readdirSync} from 'node:fs';
 import worker from '../dist/server/index.js';
 import {prepare,publicQuestion} from '../../../scripts/check_online_research.mjs';
@@ -51,7 +52,7 @@ function init(t,status=200){
   t.mock.method(globalThis,'fetch',async(url,config)=>{
     assert.equal(url,'https://api.deepseek.com/chat/completions');
     assert.equal(config.method,'POST');
-    assert.equal(config.redirect,'error');
+    assert.equal(config.redirect,'manual');
     out.push(JSON.parse(config.body));
     if(status!==200)return new Response(question+env.DEEPSEEK_API_KEY,{status});
     return Response.json({model:'deepseek-flash',usage,choices:[
@@ -113,6 +114,31 @@ test('匿名跨域请求只传已确认字段。密钥、IP、记忆、正文及
   assert.match(row.id,/^[0-9a-f]{64}$/);
   for(const str of [note,ip,id,env.DEEPSEEK_API_KEY,question,answer.summary])assert.ok(!JSON.stringify(row).includes(str));
   assert.ok(!JSON.stringify(out).includes(ip));
+});
+test('服务可解封专用公钥绑定，解封异常时不占额度、不发送密文',async t=>{
+  const DB=database(t),secret=crypto.randomUUID();
+  const {publicKey,privateKey}=generateKeyPairSync('rsa',{modulusLength:3072});
+  const options={key:publicKey,oaepHash:'sha256',oaepLabel:Buffer.from('energy-lab-research-gateway/DEEPSEEK_API_KEY/v1')};
+  const sealed='sealed:v1:'+publicEncrypt(options,Buffer.from(secret)).toString('base64');
+  const env={DB,DEEPSEEK_API_KEY:sealed,LAB_KEY_UNWRAP:privateKey.export({format:'der',type:'pkcs8'}).toString('base64')};
+  let sent=0;
+  t.mock.method(globalThis,'fetch',async(url,config)=>{
+    sent++;
+    assert.equal(url,'https://api.deepseek.com/chat/completions');
+    assert.equal(config.headers.Authorization,'Bearer '+secret);
+    return Response.json({model:'deepseek-flash',usage,choices:[
+      {finish_reason:'stop',message:{content:JSON.stringify(answer)}}]});
+  });
+  for(const patch of [{LAB_KEY_UNWRAP:''},{DEEPSEEK_API_KEY:'sealed:v2:invalid'},{DEEPSEEK_API_KEY:sealed.slice(0,-8)}]){
+    await rejected(await submit({...env,...patch}),503,'service_unavailable');
+  }
+  assert.equal(sent,0);
+  assert.equal(DB.rows().length,0);
+  const result=await submit(env);
+  assert.equal(result.status,200);
+  assert.equal(sent,1);
+  const stored=JSON.stringify([await result.json(),DB.rows()]);
+  for(const value of [secret,sealed,env.LAB_KEY_UNWRAP])assert.ok(!stored.includes(value));
 });
 test('拒绝非指定来源、路径、格式、无关业务与任意转发，且不占名额',async t=>{
   const {env,out}=init(t);

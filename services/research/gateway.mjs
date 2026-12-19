@@ -63,6 +63,21 @@ const encodeUtf8=new TextEncoder();
 const hexOf=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
 const bjDay=ms=>new Date(ms+8*3600*1000).toISOString().slice(0,10);
 
+// 兼容直接绑定的密钥和由 GitHub Actions 使用本站公钥封装的密钥，仅在服务端内存中解封。
+async function serviceKey(env){
+  const value=env.DEEPSEEK_API_KEY,prefix='sealed:v1:';
+  if(!value.startsWith('sealed:'))return value;
+  if(!value.startsWith(prefix)||!env.LAB_KEY_UNWRAP)throw Error();
+  const decode=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+  const key=await crypto.subtle.importKey('pkcs8',decode(env.LAB_KEY_UNWRAP),
+    {name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  const label=encodeUtf8.encode('energy-lab-research-gateway/DEEPSEEK_API_KEY/v1');
+  const bytes=await crypto.subtle.decrypt({name:'RSA-OAEP',label},key,decode(value.slice(prefix.length)));
+  const secret=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  if(!/^[!-~]{8,318}$/.test(secret))throw Error();
+  return secret;
+}
+
 // 仅接受边缘网络填写的来源字段。原始地址只参与内存中的 HMAC，不传给上游或数据库。
 async function sourceTags(env,headers,day,prior){
   const ip=headers.get('CF-Connecting-IP')?.trim().toLowerCase();
@@ -124,12 +139,13 @@ export default {
     let data;
     try{data=await payload(req)}catch{return reject('invalid_input')}
     if(req.signal.aborted)return reject('aborted');
+    let apiKey;
     try{
+      apiKey=await serviceKey(env);
       if(!await reserve(env,h,id,Date.now()))return reject('rate_limited');
     }catch{return reject('service_unavailable')}
     try{
-      return json(await generateAnalysis(data,{apiKey:env.DEEPSEEK_API_KEY,
-        model,effort,signal:req.signal}));
+      return json(await generateAnalysis(data,{apiKey,model,effort,signal:req.signal}));
     }catch(error){
       return reject(Object.hasOwn(statuses,error?.code)?error.code:'service_unavailable');
     }

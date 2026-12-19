@@ -39,7 +39,7 @@ test('单次官方请求，按北京时间解释明年，返回可供页面引�
   assert.equal(count,1);
   assert.equal(wire.url,'https://api.deepseek.com/chat/completions');
   assert.equal(wire.method,'POST');
-  assert.equal(wire.redirect,'error');
+  assert.equal(wire.redirect,'manual');
   assert.equal(wire.headers.Authorization,'Bearer '+apiKey);
   assert.ok(!wire.body.includes(apiKey));
   const sent=JSON.parse(wire.body);
@@ -57,6 +57,23 @@ test('单次官方请求，按北京时间解释明年，返回可供页面引�
   assert.deepEqual(result,{analysis:answer,model:'deepseek-flash',reasoning_effort:'max',usage});
   assert.deepEqual(C.validateAnalysis(result.analysis,request),answer);
   assert.ok(!JSON.stringify(result).includes('不应回传'));
+});
+
+test('不跟随上游重定向，仅转交合理的思考 token 数，不返回推理正文',async()=>{
+  let calls=0;
+  await assert.rejects(call(async(_url,config)=>{
+    calls++;
+    assert.equal(config.redirect,'manual');
+    return Response.redirect('https://example.org/',307);
+  }),code('upstream_error'));
+  assert.equal(calls,1);
+  for(const count of [123,0,-1,401,'123']){
+    const data=reply();
+    data.usage.completion_tokens_details={reasoning_tokens:count};
+    const result=await call(mock(data));
+    assert.equal(result.usage.reasoning_tokens,count===123?123:undefined);
+    assert.ok(!JSON.stringify(result).includes('不应回传'));
+  }
 });
 
 test('输入为白名单且可跨运行时传递，不泄漏链接、凭据、历史、无关字段及未经选择的记忆',async()=>{

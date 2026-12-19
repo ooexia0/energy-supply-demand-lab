@@ -16,6 +16,10 @@ python3 -B services/research/tests/replay_portal.py
 
 ## 正式环境
 
+正式服务使用原有 Sites 工程 `energy-lab-research-gateway`，仅接受来自 `https://ooexia0.github.io` 的 `/api/analyze` 请求。访客无需登录。服务拒绝跟随上游重定向，响应仅在上游提供有效用量时附带 `usage.reasoning_tokens`，不含思考正文。
+
+初次部署时由 GitHub Actions 用服务公钥封装仓库密钥，经指定提交的 GitHub OIDC 身份校验后交付。Sites 将封装值作为 `DEEPSEEK_API_KEY` 保护，前缀为 `sealed:v1:`，配套私钥保存在 `LAB_KEY_UNWRAP`。正式服务不保留交付入口或中转表。GitHub 密钥轮换不会自动同步。轮换时可在 Sites 直接用新密钥替换 `DEEPSEEK_API_KEY` 并重新部署，无需改动前端。保留托管工程已应用的迁移及其顺序。
+
 1. 将 `dist/server/index.js` 和 `drizzle` 中的迁移与现有托管工程一同发布。按编号依次应用迁移，使用原有的 DB 绑定。已有初始表的环境从下一项迁移开始。
 2. 通过托管环境的受保护配置提供 `DEEPSEEK_API_KEY`，将 `DEEPSEEK_MODEL` 设为 `deepseek-flash`，`DEEPSEEK_REASONING_EFFORT` 设为 `max`。服务固定启用思考模式，每轮最多 16,384 个输出 token，含思考消耗。模型或思考强度不符时拒绝请求。仅构建时可见的 GitHub Actions 密钥不会自动进入运行环境。不得写入前端、提交记录、静态文件或构建日志。
 3. 限额按北京时间计算。全站每个自然日最多 60 次，任意连续 60 秒最多 5 次。有可信网络来源时，单个来源每天最多 15 次、任意连续 60 秒最多 2 次。缺少可信来源时仍受全站额度约束。请求经校验后先占用名额，失败也计数，不自动重试。次数上限无法保证固定费用。

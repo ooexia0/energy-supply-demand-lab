@@ -174,7 +174,8 @@ export async function generateAnalysis(data,{apiKey,model=MODEL,effort=EFFORT,fe
   const timer=setTimeout(stop,TIMEOUT_MS);
   try{
     const response=await Promise.race([cancelled,fetcher(ENDPOINT,{
-      method:'POST',redirect:'error',signal:controller.signal,
+      // Workers 支持 manual。禁止自动跟随，readReply 拒绝所有跳转和非 200 响应。
+      method:'POST',redirect:'manual',signal:controller.signal,
       headers:{'Content-Type':'application/json','Accept':'application/json','Authorization':'Bearer '+apiKey},
       body:JSON.stringify({model,stream:false,max_tokens:MAX_TOKENS,thinking:{type:'enabled'},reasoning_effort:effort,
         response_format:{type:'json_object'},messages:[{role:'system',content:instructions(date,input.mode==='method')},{role:'user',content:user}]})
@@ -190,6 +191,9 @@ export async function generateAnalysis(data,{apiKey,model=MODEL,effort=EFFORT,fe
       requireThat(Number.isSafeInteger(n)&&n>0);
       usage[k]=n;
     }
+    // 公网验收只核对上游报告的思考用量，不返回思考内容。
+    const thinking=reply.usage.completion_tokens_details?.reasoning_tokens;
+    if(Number.isSafeInteger(thinking)&&thinking>0&&thinking<=usage.completion_tokens)usage.reasoning_tokens=thinking;
     let raw;
     try{raw=JSON.parse(entry.message.content)}catch{throw new AnalysisError('invalid_response')}
     const analysis=validateAnalysis(raw,input,Number(date.slice(0,4)));
