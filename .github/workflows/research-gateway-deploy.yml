@@ -1,31 +1,42 @@
-name: Validate the production research gateway before binding
+name: Bind DeepSeek to the production research gateway
 on:
   push:
     branches: [ci/research-gateway-deploy-20261219]
     paths: [.github/workflows/research-gateway-deploy.yml]
 permissions: {}
 jobs:
-  readiness:
-    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner
+  bind:
+    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner && github.ref == 'refs/heads/ci/research-gateway-deploy-20261219'
+    permissions:
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Confirm anonymous production preflight and existing repository secret availability
+      # The public key belongs to this one Sites project. Only its Worker holds the
+      # corresponding private key. No checkout, third-party action or artifact.
+      - name: Provision the dedicated gateway using its public key and GitHub OIDC
         shell: bash
         env:
-          KEY_AVAILABLE: ${{ secrets.DEEPSEEK_API_KEY != '' }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           set -euo pipefail
-          test "$KEY_AVAILABLE" = "true"
           node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          const endpoint='https://energy-lab-research-gateway.linedorchid9.chatgpt.site/api/analyze';
-          for (const [origin,status] of [['https://ooexia0.github.io',204],['https://example.org',403]]) {
-            const res=await fetch(endpoint,{method:'OPTIONS',redirect:'error',headers:{
-              Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-lab-request'
-            }});
-            assert.equal(res.status,status);
-            assert.equal(res.headers.get('Access-Control-Allow-Origin'),status===204?origin:null);
-            console.log('Preflight',origin,status);
-          }
+          import {createHash,createPublicKey,publicEncrypt,constants} from 'node:crypto';
+          const target='https://energy-lab-research-gateway.linedorchid9.chatgpt.site/_deploy/research-key';
+          const key=createPublicKey({type:'spki',format:'der',key:Buffer.from('MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAk1mTou7jknLQFpJWTgnxfBclnBOna27pnimcKnnTLOOuYnYQb9ueVXIFJ9IN/Qlk55TcwWMtQCidMQXT5qYCfm3ifZFg8TfOFPVrAKdlI5XS29UVCdAvOujHnaalyr0OWDimOwP6Eb6GPaClRtTPXm49efndSsqUew5hwPGFweAE2JFC5iheIfZEYq4FQp3fCVhqV7Br86HLHIIChBTFUVhWp4szZSE529MjiBm3Qcqp9avl73yFSIpz147/YxuCiEM2Ru5z0c6y7iJOx6sgUNX4sKMVeQqX6L+Aw3ahR5bK87Zasq1upOCMUSGFmQlyWus79EcFElBJxB4LXBeZBgP+CB5joLMGDYUkwJFFmZ9eBAeiNJb2gjNx1M8XuS+qtx/m6SLtwvYFwrjmBKSX/v9MIGPOPIdNjpZ7ZCM7xgQWA8bdu4XD5oNO8wFYyVZg0ckTwELRPkhkhG0zSaUHfqpWAo/SpUqnuT0yTVbenOpvwRKDoPZVZXdmIC0+B7UHAgMBAAE=','base64')});
+          const secret=process.env.DEEPSEEK_API_KEY;
+          if(!/^[!-~]{8,318}$/.test(secret||'')) throw Error('Invalid production configuration');
+          const body=publicEncrypt({key,padding:constants.RSA_PKCS1_OAEP_PADDING,oaepHash:'sha256',
+            oaepLabel:Buffer.from('energy-lab-research-gateway/DEEPSEEK_API_KEY/v1')},Buffer.from(secret));
+          delete process.env.DEEPSEEK_API_KEY;
+          const url=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          url.searchParams.set('audience',target+'#'+createHash('sha256').update(body).digest('hex'));
+          const token=await fetch(url,{redirect:'error',headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
+          if(!token.ok)throw Error('OIDC unavailable');
+          const proof=(await token.json()).value;
+          if(!proof)throw Error('No OIDC identity');
+          const response=await fetch(target,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
+            headers:{'Content-Type':'application/octet-stream','X-Deploy-Identity':proof},body});
+          console.log('Research gateway binding status',response.status);
+          if(response.status!==204)throw Error('Deployment not confirmed');
           JS
