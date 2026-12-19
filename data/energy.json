@@ -4,8 +4,8 @@
   "sync": {
     "lastAttempt": "2026-12-19",
     "lastSuccess": "2026-12-19",
-    "status": "ok",
-    "message": "已核对 7/7 个采集来源，各序列按原发布频率更新。",
+    "status": "partial",
+    "message": "已核对 5/7 个采集来源，各序列按原发布频率更新。",
     "sources": [
       {
         "id": "owid",
@@ -18,18 +18,18 @@
       {
         "id": "brent",
         "name": "布伦特原油现货价",
-        "status": "ok",
+        "status": "error",
         "lastSuccess": "2026-12-19",
         "lastAttempt": "2026-12-19",
-        "message": "已核对公开来源"
+        "message": "来源未完成核对，沿用上次有效序列"
       },
       {
         "id": "henry",
         "name": "Henry Hub 气价",
-        "status": "ok",
+        "status": "error",
         "lastSuccess": "2026-12-19",
         "lastAttempt": "2026-12-19",
-        "message": "已核对公开来源"
+        "message": "来源未完成核对，沿用上次有效序列"
       },
       {
         "id": "worldbank",
