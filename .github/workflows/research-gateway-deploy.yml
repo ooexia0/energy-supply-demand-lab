@@ -1,0 +1,31 @@
+name: Validate the production research gateway before binding
+on:
+  push:
+    branches: [ci/research-gateway-deploy-20261219]
+    paths: [.github/workflows/research-gateway-deploy.yml]
+permissions: {}
+jobs:
+  readiness:
+    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm anonymous production preflight and existing repository secret availability
+        shell: bash
+        env:
+          KEY_AVAILABLE: ${{ secrets.DEEPSEEK_API_KEY != '' }}
+        run: |
+          set -euo pipefail
+          test "$KEY_AVAILABLE" = "true"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const endpoint='https://energy-lab-research-gateway.linedorchid9.chatgpt.site/api/analyze';
+          for (const [origin,status] of [['https://ooexia0.github.io',204],['https://example.org',403]]) {
+            const res=await fetch(endpoint,{method:'OPTIONS',redirect:'error',headers:{
+              Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-lab-request'
+            }});
+            assert.equal(res.status,status);
+            assert.equal(res.headers.get('Access-Control-Allow-Origin'),status===204?origin:null);
+            console.log('Preflight',origin,status);
+          }
+          JS
