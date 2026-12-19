@@ -189,7 +189,7 @@ def build_rag_corpus() -> dict[str, Any]:
         "能源电力供需研究平台栏目与工具索引",
         "#overview",
         "平台架构 栏目 导航 全部内容 功能 模块 目录 研究栏目",
-        "总览（#overview）可直达常用分析，功能与页面索引见 #directory。用电预测包括五省区（#load/monthly）、全国（#load/national）和起报日检验（#tools/forecast/gd）。负荷与保供可查逐时匹配（#load/match）、广东晚峰供气（#tools/fuel/peak）。电力看经济包括区域对比（#econ/south）。热点研判（#hotspot）收录专题、动态和发布日历。"
+        "总览（#overview）可直达常用分析，功能与页面索引见 #directory。用电预测包括五省区（#load/monthly）、全国（#load/national）和起报日检验（#tools/forecast/gd）。负荷与保供可查逐时匹配（#load/match）、广东晚峰供气（#tools/fuel/peak）。电力看经济包括区域对比（#econ/south）。动态跟踪（#hotspot）收录五省区重大用电项目（#hotspot/projects）、电源与电网、政策与市场、专题及数据日历。"
         "数据（#data）：电力看经济、国际比较、分省发用电、气象与逐时负荷；政策（#policy）：原文与规划；"
         "观点（#views）：机构观点和预测对照；知识（#knowledge）：制度、参数、案例及图谱；"
         "研究（#briefs、#short-term、#trends）：周报、月报、专项及区域专报；"
@@ -200,14 +200,29 @@ def build_rag_corpus() -> dict[str, Any]:
     # ------------------------------------------------------------------
     # M01. Hotspots (4+ auto-evolving topics + daily overview)
     # ------------------------------------------------------------------
+    # 项目检索只引用已整理的公开记录，不把自动提取的待核候选当作进展。
+    tracking = _load_json("data/tracking/projects.json") or {}
+    if tracking:
+        add("tracking:index", "M01_hotspots", "动态跟踪", "南方五省区重大用电项目动态跟踪",
+            "#hotspot/projects", "投产 爬坡 检修 复产 停运 退役 关停 置换 进度 重大项目",
+            "按省区、行业和披露日期查看进度，核对计划与实际。待核线索不进入正式预测。")
+    for project in tracking.get("projects", []):
+        region = {"gd": "广东", "gx": "广西", "yn": "云南", "gz": "贵州", "hn": "海南"}[project["region"]]
+        events = sorted(project["events"], key=lambda e: e.get("published") or "", reverse=True)
+        history = " ".join(f"{e.get('published') or '日期待核'}披露（{e['status']}）{e['summary']}" for e in events)
+        add("tracking:" + project["id"], "M01_hotspots", "动态跟踪 · 重大用电项目",
+            region + " " + project["name"], "#hotspot/projects/" + project["id"],
+            " ".join([region, project["city"], project["industry"], *project.get("aliases", []),
+                      *(e["type"] for e in events)]),
+            history + " 待核事项包括" + project["next"] + "。项目进展未自动计入预测。")
     hs = _load_json("data/hotspots.json") or {}
     if hs.get("dailyOverview"):
         do = hs["dailyOverview"]
         add(
             "hotspot:daily_overview",
             "M01_hotspots",
-            "热点研判·每日总览",
-            f"热点研判每日脉冲总览（{do.get('date', '')}）",
+            "动态跟踪·每日总览",
+            f"每日供需动态（{do.get('date', '')}）",
             "#hotspot/daily",
             f"热点 每日动态 最新动态 今日综述 {do.get('date', '')}",
             f"更新日期 {do.get('date', '')}（归集 {do.get('itemCount', '')} 条一手动态）：{do.get('brief', '')}",
@@ -227,7 +242,7 @@ def build_rag_corpus() -> dict[str, Any]:
         add(
             f"hotspot:{tid}",
             "M01_hotspots",
-            "热点研判专题",
+            "热点专题",
             f"{tp.get('title')}（更新至 {tp.get('updated')}）",
             f"#hotspot/{tid}",
             f"{tp.get('short','')} {' '.join(tp.get('tags', []))} 热点专题 追踪 {tid}",
@@ -258,7 +273,7 @@ def build_rag_corpus() -> dict[str, Any]:
         series = watch["series"]
         gas = series["gas"]
         quarter, oil, lng = watch["transit"][-1]
-        add("hotspot:hormuz-gas-evidence", "M01_hotspots", "热点研判专题",
+        add("hotspot:hormuz-gas-evidence", "M01_hotspots", "热点专题",
             "从霍尔木兹海峡油气通行到广东气电供气", "#hotspot/hormuz-2026",
             "霍尔木兹 海峡 LNG 原油 气态天然气 进口量 交付 广州 到货价 广东气电",
             f"美国能源信息署短期能源展望表4显示，{quarter}海峡石油及石油产品日均运输量为{oil}万桶，"
@@ -1746,7 +1761,7 @@ def build_rag_corpus() -> dict[str, Any]:
     corpus = {
         "schemaVersion": 1,
         "domainTerms": domain_terms,
-        "chipSets": {"hotspot": [["free", "🔥 四大热点总览", "平台热点研判各专题的核心判断与最新动态是什么？"], ["free", "❄️ 迎峰度冬保供", "迎峰度冬寒潮保供专题的核心指标与顶峰协同机制是什么？"], ["free", "📅 统计发数日历", "国家统计局和能源局每月发用电数据几号发布？"], ["free", "🖥️ 解读当前页", "请结合站内台账总结当前浏览页面的核心数据与结论"]], "policy": [["free", "📜 136号文机制", "发改价格136号文新能源入市与机制电价差价结算规则是什么？"], ["free", "🇨🇳 国内十五五规划", "国家和重点省区十五五能源电力规划的核心量化指标有哪些？"], ["free", "🌏 美欧日印规划对比", "美国、欧盟、日本第七次能源基本计划与印度的2030/2035目标有何差异？"], ["free", "🖥️ 解读当前页", "请提炼当前政策/规划页面的关键定量目标与供需影响"]], "data": [["free", "🌍 35国电气化率", "中美欧日印与东盟的一次能源结构及终端电气化率分别是多少？"], ["free", "📈 电力看经济新动能", "2026年1—10月电力看经济三次产业、充换电与算力用电增速如何？"], ["free", "⏱️ 国际电网与空调曲线", "ERCOT、PJM、TEPCO最高负荷及夏季1℃空调负荷敏感度是多少？"], ["free", "🖥️ 解读当前页", "请解读当前数据页面的核心表格指标与统计口径注意事项"]], "knowledge": [["free", "🌡️ 表1各省气温弹性", "经验表1中全国及粤苏浙川等重点电网夏冬1℃气温负荷弹性是多少？"], ["free", "⚡ 25省现货与负电价", "25个现货观察区电价分位数及蒙西、山东现货负电价案例有哪些发现？"], ["free", "🔬 36项核验技术参数", "核验参数库中煤电、光伏、储能、电解槽制氢电耗与PUE基准值是多少？"], ["free", "🖥️ 解读当前页", "请结合全站知识库解读当前页面的机制、参数或实证结论"]], "study": [["free", "⚡ 算力/V2G/绿氢专刊", "三篇白底A4深度专报对算力、V2G、绿氢2030—2040用电预测分别是多少？"], ["free", "🛡️ 11篇区域保供专报", "短期迎峰保供专报中华东、南方、华中、西北的紧平衡等级与核心矛盾如何？"], ["free", "🌐 49篇7×7国别趋势", "7×7趋势专报中中美欧与东盟在电力需求与商业模式演进上有何差异？"], ["free", "🖥️ 解读当前专报", "请提炼当前正在阅读的研究专报核心指标与结论"]], "tools": [["dualpeak", "📐 统调vs全社会去重", "十五五负荷预测为何区分全社会与统调最高负荷？新动能如何扣基期防重算？"], ["free", "🧮 16部门耗电系数", "16部门投入产出表中直接耗电系数与完全拉动系数最高的行业是哪些？"], ["free", "🏛️ 多机构预测对比", "中电联、电规总院、国网能源院、IEA对短期及2030/2035用电预测有何分歧？"], ["free", "🖥️ 解读当前工作台", "请概括当前工作台公开资料中的模型参数与方法边界"]]},
+        "chipSets": {"hotspot": [["free", "重大用电项目", "南方五省区重大用电项目的投产、停运和复产进度如何核查？"], ["free", "❄️ 迎峰度冬保供", "迎峰度冬寒潮保供专题的核心指标与顶峰协同机制是什么？"], ["free", "📅 统计发数日历", "国家统计局和能源局每月发用电数据几号发布？"], ["free", "🖥️ 解读当前页", "请结合站内台账总结当前浏览页面的核心数据与结论"]], "policy": [["free", "📜 136号文机制", "发改价格136号文新能源入市与机制电价差价结算规则是什么？"], ["free", "🇨🇳 国内十五五规划", "国家和重点省区十五五能源电力规划的核心量化指标有哪些？"], ["free", "🌏 美欧日印规划对比", "美国、欧盟、日本第七次能源基本计划与印度的2030/2035目标有何差异？"], ["free", "🖥️ 解读当前页", "请提炼当前政策/规划页面的关键定量目标与供需影响"]], "data": [["free", "🌍 35国电气化率", "中美欧日印与东盟的一次能源结构及终端电气化率分别是多少？"], ["free", "📈 电力看经济新动能", "2026年1—10月电力看经济三次产业、充换电与算力用电增速如何？"], ["free", "⏱️ 国际电网与空调曲线", "ERCOT、PJM、TEPCO最高负荷及夏季1℃空调负荷敏感度是多少？"], ["free", "🖥️ 解读当前页", "请解读当前数据页面的核心表格指标与统计口径注意事项"]], "knowledge": [["free", "🌡️ 表1各省气温弹性", "经验表1中全国及粤苏浙川等重点电网夏冬1℃气温负荷弹性是多少？"], ["free", "⚡ 25省现货与负电价", "25个现货观察区电价分位数及蒙西、山东现货负电价案例有哪些发现？"], ["free", "🔬 36项核验技术参数", "核验参数库中煤电、光伏、储能、电解槽制氢电耗与PUE基准值是多少？"], ["free", "🖥️ 解读当前页", "请结合全站知识库解读当前页面的机制、参数或实证结论"]], "study": [["free", "⚡ 算力/V2G/绿氢专刊", "三篇白底A4深度专报对算力、V2G、绿氢2030—2040用电预测分别是多少？"], ["free", "🛡️ 11篇区域保供专报", "短期迎峰保供专报中华东、南方、华中、西北的紧平衡等级与核心矛盾如何？"], ["free", "🌐 49篇7×7国别趋势", "7×7趋势专报中中美欧与东盟在电力需求与商业模式演进上有何差异？"], ["free", "🖥️ 解读当前专报", "请提炼当前正在阅读的研究专报核心指标与结论"]], "tools": [["dualpeak", "📐 统调vs全社会去重", "十五五负荷预测为何区分全社会与统调最高负荷？新动能如何扣基期防重算？"], ["free", "🧮 16部门耗电系数", "16部门投入产出表中直接耗电系数与完全拉动系数最高的行业是哪些？"], ["free", "🏛️ 多机构预测对比", "中电联、电规总院、国网能源院、IEA对短期及2030/2035用电预测有何分歧？"], ["free", "🖥️ 解读当前工作台", "请概括当前工作台公开资料中的模型参数与方法边界"]]},
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stats": {
             "totalChunks": len(chunks),

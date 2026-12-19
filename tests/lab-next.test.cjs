@@ -69,9 +69,13 @@ test('只迁移已识别的原版工作台，保留程序差异，拒绝不明�
   const pkg=await P.read(prior);
   const source=Object.fromEntries(['monthly','national','cities','industry','sector','project','climate'].map(k=>[k,JSON.parse(read('data/forecast/'+k+'-study.json'))]));
   const box={window:{}};vm.runInNewContext(read('batch6-forecast.js'),box);
-  const env={source,publicRows:R.decode(read('data/forecast/monthly-updates.csv'),source),manifest:{},api:box.window.LabBatch6Forecast,
+  const env={source,publicRows:R.decode(read('data/forecast/monthly-updates.csv'),source),manifest:require('./legacy-study-check.cjs').publishedManifest(),api:box.window.LabBatch6Forecast,
     bench:JSON.parse(read('data/forecast/dual-scale-forecast-benchmarks.json'))};
-  // 用当前其余摘要，单独复核已存的旧工作台程序与记录。
+  // 未知程序不能仅凭工作台摘要迁移。再用已核实的线上版本单独复核工作台升级。
+  const missing={...env,manifest:{}};
+  const mixed=await P.read(await P.save(pkg.session,missing));
+  mixed.snapshot.fingerprints.lab=pkg.snapshot.fingerprints.lab;
+  assert.equal((await P.verify(mixed,missing)).migration,false);
   const next=await P.read(await P.save(pkg.session,env));
   assert.equal((await P.verify(next,env)).ok,true);
   next.snapshot.fingerprints.lab=pkg.snapshot.fingerprints.lab;

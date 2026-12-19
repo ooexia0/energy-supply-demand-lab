@@ -103,6 +103,15 @@ jobs:
       - name: Refresh the monthly brief only on data updates
         if: github.event_name != 'push'
         run: python3 scripts/generate_monthly_econ_brief.py
+      - name: Prepare sourced overview alerts and planning brief
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)
+        timeout-minutes: 7
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_ENFORCE_OFFPEAK: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: python3 scripts/build_overview_brief.py --deepseek
       - name: Validate and assemble browser data
         run: |
           python3 scripts/build_ontology_glossary.py

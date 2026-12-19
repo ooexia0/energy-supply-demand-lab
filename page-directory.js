@@ -2,6 +2,16 @@
 (() => {
   "use strict";
   const details = {
+    "hotspot":"对比上次起报后新披露的进度，查看五省区重大项目待核事项。",
+    "hotspot/planning":"选择产业布局、需求合理性、算电协同和电力看经济研究任务，核对依据并试算。",
+    "hotspot/assessment":"比较项目分月用电与原预测已含量，核对2030年和2035年规划情景。",
+    "hotspot/projects":"分省区、行业和项目跟踪投产、爬坡、停运、复产、检修、退役和置换。",
+    "hotspot/review":"逐条核实自动识别的项目变化和原文来源，导出核查意见。",
+    "hotspot/supply":"按建设阶段筛选电源、电网和储能工程，核查供电条件。",
+    "hotspot/market":"检索供需政策、市场交易和价格机制变化。",
+    "hotspot/topics":"查看算力用电、保供与能源市场专题，进入情景试算。",
+    "hotspot/calendar":"查看项目复核安排与统计数据发布窗口。",
+    "hotspot/daily":"按年度、月份、主题和工程进度检索历史动态。",
     "data/updates":"检查八类指标的统计期、资料日期、来源与缺项，分批补录，比较修订前后的预测。",
     "load/scenarios":"对比用电、气温、项目、迎峰及中长期方案，保存或恢复研究包，自动核对资料、参数和计算结果。",
     "load/updates":"核对全国及五省区月表、分项与冷暖度日，导入 CSV，回看各版本并查看缺项。",
@@ -53,7 +63,8 @@
     "overview": "查看当月用电量和累计同比增速。点击“打印简报”可查看分项拉动图或另存为 PDF。",
     "hotspot/hormuz-2026": "跟踪霍尔木兹海峡通行及燃料市场变化，联动测算广东限气和增购成本。"
   };
-  const other = {name:"总览与热点", links:[
+  const tracking = {name:"动态跟踪",links:[["hotspot","本期变化"],["hotspot/planning","AI＋规划工作台"],["hotspot/assessment","项目复核与采纳"],["hotspot/projects","重大用电项目"],["hotspot/review","待核线索"],["hotspot/supply","电源与电网"],["hotspot/market","政策与市场"],["hotspot/topics","热点专题"],["hotspot/calendar","数据日历"],["hotspot/daily","精选动态归档"]]};
+  const other = {name:"总览与专题", links:[
     ["overview","全国用电简报与分项拉动"],
     ["hotspot/hormuz-2026","霍尔木兹海峡与广东气电"]
   ]};
@@ -79,7 +90,7 @@
     return [...sections,other,comparisons,reports].flatMap(section => section.links.map(([key,label]) => {
       const path=key.split("/").slice(0,2).join("/");
       const primary=window.LabTopics.byRoute.get(key) || window.LabTopics.byRoute.get(path);
-      const top = key==="data/updates"?"数据":key.startsWith("hotspot/") ? "热点研判" : section===reports ? "研究" :
+      const top = key==="data/updates"?"数据":(key==="hotspot"||key.startsWith("hotspot/")) ? "动态跟踪" : section===reports ? "研究" :
         key==="overview" ? "总览" : primary?.group==="forecast" ? "用电预测" : primary?.name || "工具";
       return {key, label, top, group:section.name, title:getTitle(key), note:details[key]};
     }));
@@ -97,7 +108,9 @@
   }
   function render(mount, sections, getTitle) {
     const extra=(window.LabRoundRecords?.rounds||[]).map(x=>({key:'load/lab/'+x.round,label:x.title,top:'研究',group:'专题 · '+x.group,title:x.title,note:x.description,round:x.round}));
-    const list = [...rows(sections, getTitle),...extra], groups = [...new Set(list.map(r => r.group))];
+    // 独立列出跟踪资料入口，保留原有业务研究目录和验收编号。
+    const channels=tracking.links.map(([key,label])=>({key,label,group:tracking.name,top:tracking.name,title:label,note:details[key]}));
+    const list = [...rows(sections, getTitle),...extra,...channels], groups = [...new Set(list.map(r => r.group))];
     const attr = v=>esc(v).replaceAll('"','&quot;');
     mount.innerHTML = `<section class="page-list" aria-label="按功能查找研究页面">
       <div class="page-filters">
@@ -110,12 +123,13 @@
             `<button type="button" data-filter="${attr(g)}" aria-pressed="${i===0}">${esc(g)} <span></span></button>`).join("")}</div>
         </details>
       </div>
-      <p role="status"></p><div id="page-results"></div>
+      <p role="status"></p><div id="page-results"></div><nav id="page-tracking" class="dt-index" aria-label="动态跟踪入口"></nav>
     </section>`;
     const search = mount.querySelector('input[type="search"]');
     const controls = mount.querySelectorAll("[data-filter]");
     const save = mount.querySelector("[data-export]");
     const results = mount.querySelector("#page-results");
+    const channelsHost = mount.querySelector("#page-tracking");
     const status = mount.querySelector('[role="status"]');
     const business = mount.querySelector('[data-business]');
     let active = "全部", matches = list;
@@ -136,7 +150,11 @@
       status.textContent = active+'　'+(matches.length ? "共 " + matches.length + " 项功能。多关键词用空格分开，按 Enter 打开首项。":
         found.length?'当前组未命中，其他组有 '+found.length+' 项，请改选“全部”。':'没有匹配的页面，请缩短关键词或重置。');
       save.disabled = !matches.length;
-      results.innerHTML = groups.map(group => {
+      const matchingChannels=matches.filter(r=>r.group===tracking.name);
+      channelsHost.hidden=!matchingChannels.length;
+      channelsHost.innerHTML=matchingChannels.length?'<h2>动态跟踪 · '+matchingChannels.length+'</h2><div>'+
+        matchingChannels.map(r=>'<a href="#'+attr(r.key)+'"><b>'+esc(r.label)+'</b><small>'+esc(r.note)+'</small></a>').join('')+'</div>':'';
+      results.innerHTML = groups.filter(group=>group!==tracking.name).map(group => {
         const items = matches.filter(r => r.group === group);
         if (!items.length) return "";
         const parent = items[0].top;
@@ -155,7 +173,7 @@
     search.addEventListener("keydown",event=>{
       if(event.isComposing||event.keyCode===229||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
       if(event.key==="Escape"){event.preventDefault();search.value="";paint()}
-      if(event.key==="Enter"&&matches.length){event.preventDefault();results.querySelector('a')?.click()}
+      if(event.key==="Enter"&&matches.length){event.preventDefault();(results.querySelector('a')||channelsHost.querySelector('a'))?.click()}
     });
     mount.querySelector('[data-clear]').addEventListener('click',()=>{active='全部';search.value='';paint();search.focus()});
     save.addEventListener("click",()=>{if(matches.length)download(matches)});

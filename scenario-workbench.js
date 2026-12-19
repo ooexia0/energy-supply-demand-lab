@@ -217,7 +217,7 @@ function edition(r){
 }
 function compact(o,area){
   if(area==='cn'||area==='CN')return '全国增速调整 '+sign(o.cnShift,1)+' 个百分点　制冷 '+sign(o.summer,0)+' / 采暖 '+sign(o.winter,0)+' ℃·日　全国不计分省项目';
-  return '分省增速调整 '+sign(o.shift,1)+' 个百分点　制冷 '+sign(o.summer,0)+' / 采暖 '+sign(o.winter,0)+' ℃·日　项目'+(o.includeProjects?'已计入':'未计入');
+  return '分省增速调整 '+sign(o.shift,1)+' 个百分点　制冷 '+sign(o.summer,0)+' / 采暖 '+sign(o.winter,0)+' ℃·日　统一计划'+(o.includeProjects?'已计入':'未计入')+(o.projectRevisions?'　单项修正 '+o.projectRevisions.length+' 项':'');
 }
 function bar(k,area){
   const o=book().options;
@@ -236,7 +236,7 @@ function weatherFields(o){
     note('在每个相关预测月增加或减少指定的 ℃·日，按各地敏感系数换算。1—2 月按合计值修正一次。已计入的项目用电单独核算，临时冷暖影响不进入中长期增长基数。');
 }
 function projectFields(o){
-  return controls(toggle('includeProjects','将项目净修正计入预测',o.includeProjects)+
+  return controls(toggle('includeProjects','将统一计划净修正计入预测',o.includeProjects)+
     num('util','达产利用水平（%）',o.util,0,100)+num('delay','未投产项目推迟（月）',o.delay,0,24));
 }
 function climate(r,o){
@@ -246,6 +246,20 @@ function climate(r,o){
       return [title(id),year(q.asOf)+1,fmt(q.original),sign(q.ambient),sign(q.project,4),fmt(q.future)];
     }))+note('单位为亿千瓦时。全国单独测算，分省取五地共同期，未另计线损。下方最近一期增量分解使用实况，不受此处假设影响。')+
     controls(link('load/monthly','查看逐期电量')+link('load/projects','查看项目修正'))+message)+'</div>';
+}
+function projectTrace(r,o,id='sum'){
+  const entries=(o.projectRevisions||[]).filter(e=>id==='sum'||id===e.region);
+  const active=entries.filter(e=>root.ProjectRevisions.allowed(e,r.edition));
+  const action=link('hotspot/assessment','AI＋规划 · 项目复核');
+  if(!entries.length)return '<div class="sc sc-readout">'+action+'　按项目比较上版和本次安排，核实后另存方案。</div>';
+  const details=active.map(e=>{
+    const q=S.calculate(r,o,e.region,id==='sum'?r.common:r.areas[e.region].asOf);
+    const lines=root.ProjectRevisions.lines(e,o.includeProjects?q.plans:[]).filter(x=>x.month>q.asOf&&x.month<=q.rows.at(-1).ym);
+    return '<div><a href="#hotspot/assessment/'+esc(e.id)+'/'+e.params.year+'">'+esc(e.name)+'</a>　'+e.params.year+'年　'+
+      (lines.length?sign(F.sum(lines,x=>x.net),2)+' 万千瓦时':'不在预测期')+'　'+esc(e.reason)+'</div>';
+  }).join('');
+  return '<div class="sc sc-readout" data-project-trace>'+action+'　单项修正 '+active.length+' 项，已并入项目净修正。'+
+    (entries.length>active.length?'已排除晚于当前资料版本的记录。':'')+details+'</div>';
 }
 function projects(r,o){
   const q=S.calculate(r,o,'sum',r.common,{preview:true}),y=year(r.common)+1;
@@ -259,11 +273,12 @@ function projects(r,o){
   return '<div class="sc" data-sc-scope>'+section(y+' 年项目净增量 · 亿千瓦时',
     controls(sel('method','分省预测方法',o.method,S.methods)+num('shift','分省增速调整（百分点）',o.shift,-10,10,.1)+btn('projectReset','重置项目参数'))+
     projectFields(o)+message+
-    note('五省区共同期 '+r.common+'。调整前电量包含本方案的气温变化及新增负荷。'+(o.includeProjects?'当前采用计入项目后的结果。':'当前只做对照，勾选“将项目净修正计入预测”后同步至月度和迎峰测算。'))+
-    table(headings,[...q.list.map(row),row(q)])+note('样本仅含广东 '+q.plans.length+' 个公开计划。先扣除同期基数和近期趋势已包含的项目电量，再加入按计划推算的电量。其他省份本批未纳入项目。')+
+    note('五省区共同期 '+r.common+'。调整前电量包含本方案的气温变化及新增负荷。'+(o.includeProjects?'已采用统一计划。':'统一计划仅作对照。单项修正按已采纳的方案计算。'))+
+    table(headings,[...q.list.map(row),row(q)])+note('统一计划含广东 '+q.plans.length+' 个项目。“项目电量”和“已包含”为统一计划口径。“可净增”另含下列单项修正。同编号项目用新进度替换，避免重复计入。')+
+    projectTrace(r,o)+
     table(['项目','省区','计划投产','方案投产','利用水平','处理方式'],plan)+
     fold('逐期核对',table(['统计期','原预测','冷暖偏移','新增负荷','项目电量','已包含','可净增','实际采用'],q.rows.map(z=>[F.label(z.ym),fmt(z.original),sign(z.ambient),fmt(z.added),fmt(z.full,4),fmt(z.embedded,4),sign(z.available,4),fmt(z.value)])))+
-    controls(link('load/monthly','核对五省区预测')+link('load/scenarios','对比研究情景')))+'</div>';
+    controls(link('hotspot/projects','查看五省区项目进度')+link('load/monthly','核对五省区预测')+link('load/scenarios','对比研究情景')))+'</div>';
 }
 function annualFields(o){
   return controls(sel('path','中长期预设',o.path,S.paths)+toggle('anchor','按滚动预测衔接年度电量',o.anchor))+
@@ -335,6 +350,12 @@ function exportRows(r,o,b){
   for(const [t,z] of [[book().title,x.p],[x.baseName,x.q]]){
     rows.push([],['方案',t,'截至',z.forecast.asOf],['预测期','原预测','冷暖偏移','项目净修正','新增负荷','采用电量（亿千瓦时）']);
     for(const v of z.forecast.rows)rows.push([F.label(v.ym),v.original,v.ambient,v.project,v.added,v.value]);
+    const settings=z===x.p?o:x.base;
+    if(settings.projectRevisions){
+      rows.push([],['项目','年度','披露日','原文','核对口径','上版起始日','本次起始日','复核依据']);
+      for(const e of root.ProjectRevisions.active(r,settings))rows.push([e.name,e.params.year,e.published,e.url,
+        root.ProjectRevisions.bases[e.coverage],e.params.oldStart||'未列',e.params.newStart,e.reason]);
+    }
     rows.push([],['中长期电量（亿千瓦时）','区域模型','分省合计','差额','传统用电','算力','充电','电能替代','绿氢']);
     for(const v of z.mid.comparison)rows.push([v.year,v.area,v.five,v.gap,...v.components]);
     rows.push([],['迎峰月份','用电量（亿千瓦时）','非火电及净受入','气电','煤电','待替代','待消纳','基数口径']);
@@ -342,7 +363,7 @@ function exportRows(r,o,b){
     rows.push(['夏季晚峰年份','有效供应（万千瓦）','负荷','备用','晚峰余量'],[z.balance.summerYear,z.balance.totalEffectiveSupplyWanKw,z.balance.projPeakLoadWanKw,z.balance.reserveReqWanKw,z.balance.effectiveBalanceGapWanKw]);
   }
   rows.push([],['研究试算，不能直接认定为实际缺电。中长期衔接剔除临时气温偏移。']);
-  return R.encode(rows);
+  return R.encode(rows.map(line=>line.map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v)));
 }
 function setReference(){
   if(compare.id===book().active||!book().list().some(x=>x.id===compare.id))compare.id=0;
@@ -463,7 +484,10 @@ function bind(host,redraw,b){
       }
       if(a==='unify'){delete o.festival;linkPower()}
       if(a==='temperate')Object.assign(o,{summer:0,winter:0});
-      if(a==='projectReset')Object.assign(o,{delay:0,util:70,includeProjects:false});
+      if(a==='projectReset'){
+        if(o.projectRevisions&&!root.confirm('将重置本方案的统一计划和单项修正，其他方案保留。'))return;
+        delete o.projectRevisions;Object.assign(o,{delay:0,util:70,includeProjects:false});
+      }
       if(a==='json'){
         const record=JSON.parse(choice.config(edition(get().current())));
         if(risk.get())record.peakRisk=risk.get();
@@ -503,12 +527,12 @@ async function mount(host){
         '<div class="sc-caption">'+esc(edition(r))+'　'+link('load/updates','核对资料')+'　'+link('load/tracking','留档与实绩核对')+'　'+link('load/tracking/balance','供需实绩回测')+'　'+btn('json','导出参数')+
         '<label class="sc-file">导入参数<input type="file" data-sc-field="config" accept=".json,application/json"></label></div>'+
         note('单独导出含当前方案的迎峰校准资料和来源。保留全部方案、对照关系和已应用的本地补录，请使用上方的“保存研究包”。')+message+'</div>'+
-        x.cards+x.html+'<div class="sc-grid">'+
+        x.cards+projectTrace(r,o)+x.html+'<div class="sc-grid">'+
         section('用电趋势',controls(sel('method','分省预测',o.method,S.methods)+num('shift','分省调整（百分点）',o.shift,-10,10,.1)+
           sel('national','全国预测',o.national,{...S.methods,normal:'前期与预测期气温修正'})+num('cnShift','全国调整（百分点）',o.cnShift,-10,10,.1))+
           note(summary+' 全国与分省的增速分别调整。可在各地月度预测页设置算力、充换电和工业电气化净增量。')+controls(link('load/monthly','五省区月度预测')+link('load/national','全国预测')))+
         section('气温假设',weatherFields(o)+link('load/climate','查看各省影响'))+
-        section('产业项目',projectFields(o)+note('按五省区月度预测中的同期基数和近期趋势去重。仅覆盖广东四个公开计划，推迟月数只作用于截止期之后计划投产的项目。')+link('load/projects','核对项目电量'))+
+        section('产业项目',projectFields(o)+note('统一调整广东四个公开计划。单项修正以项目编号与年度核对，在项目复核页单独调整。')+link('load/projects','核对项目电量'))+
         section('迎峰电量与电力',supplyFields(o)+link('load/risk','五省区迎峰风险推演')+'　'+link('load/risk/exchange','跨省送受电与互济')+'　'+link('load/risk/relief','跨省保供方案比较')+'　'+link('load/risk/endurance','连续多日保供评估')+'　'+link('load/risk/cost','保供成本与优选')+'　'+link('load/risk/robust','保供方案稳健性')+'　'+link('load/risk/repair','分省缺口与补强')+'　'+link('load/lab/30','核对资源兑现与准备时间')+'　'+link('load/tracking/execution','送受电执行复盘')+'　'+link('load/risk/calibration','数据校准')+'　'+link('tools/security','核对原迎峰平衡')+
           (risk.get()?note('本方案另存 '+risk.get().projects.length+' 个增量电源、'+risk.get().responses.length+' 组响应及 '+risk.get().overrides.length+' 个月度参数，另有 '+(risk.get().calibration?.length||0)+' 条校准资料、'+(risk.get().exchange?.length||0)+' 条送受电计划、'+(risk.get().relief?.length||0)+' 个月广东专项保供措施。'+(risk.conditions()?'已保存 '+risk.conditions().ym+' 连续 '+risk.conditions().days+' 天保供条件。':'')+(cost?(risk.conditions()?(robust?(repair?'保存研究包时一并核对保供成本、稳健性和分省补强。':'保存研究包时一并核对保供成本和稳健性。'):'保存研究包时一并核对保供成本。'):'已保存计价假设，当前方案缺少连续条件。'):'')+'原迎峰平衡与扩展推演分别列示。'):'') )+'</div>'+
         section('中长期需求对账',annualFields(o)+annualTable(r,o,b,false)+controls(link('tools/midlong-forecast/CSG','调整中长期参数')+link('tools/forecast','查看月度平衡')))+
@@ -592,7 +616,20 @@ function security(host){
     link('tools/security/gd-gas','广东专题 · 测算限气和增购对午后及晚峰的影响')+'</div>');
   root.LabBatch6Forecast.renderPeakSecurityCheck(host);
 }
-root.LabScenarioUI={mount,risk,security,dirty,refresh,workspace,bar,bind,climate,projects,breakdown,linkPower,numericUpdate,invalidateLong,ready:()=>get().initialise(),
+function forkProject(settings){
+  const reg=get().current(),choice=book(),from=choice.active;
+  if(get().packageContext().pending||reg.edition!=='latest')throw Error('请先核对补录并使用最新资料。');
+  S.validate(settings);
+  const common=S.calculate(reg,settings,'sum');
+  S.monthly(common,settings);
+  for(const id of provinces)S.monthly(S.calculate(reg,settings,id),settings);
+  const prior=risk.get(),conditions=risk.conditions();
+  choice.add('项目复核 '+nextName(),settings);
+  if(prior)risk.set(prior);
+  if(conditions)risk.saveConditions(conditions);
+  compare.id=from;linkPower();invalidateLong();refresh();
+}
+root.LabScenarioUI={mount,risk,forkProject,projectTrace,security,dirty,refresh,workspace,bar,bind,climate,projects,breakdown,linkPower,numericUpdate,invalidateLong,ready:()=>get().initialise(),
   isLinked:()=>powerLinked,settings:()=>book().options,setPower,keepPower,powerPanel,afterPower,
   prepareLong,longChange,setPath,longPanel,exportMeta};
 })(globalThis);

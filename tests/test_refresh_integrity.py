@@ -34,6 +34,11 @@ class RefreshIntegrity(unittest.TestCase):
         self.path=job.DATA/(key+'.json')
         self.old=json.loads((ROOT/'data'/(key+'.json')).read_bytes())
         self.old['asOf']='2026-12-12'
+        if key=='policies':
+            # Reconstruct the dated fixture before simulating a refresh. The current
+            # catalogue also contains policies published after the simulated run.
+            self.old['items']=[row for row in self.old['items'] if row['date']<=self.old['asOf']]
+            self.assertGreaterEqual(len(self.old['items']),2)
         self.old['sync'].update(lastAttempt='2026-12-12',lastSuccess='2026-12-12')
         self.original=json.dumps(self.old).encode();self.path.write_bytes(self.original)
         self.new=copy.deepcopy(self.old);self.new['asOf']='2026-12-14'
@@ -92,7 +97,16 @@ class RefreshIntegrity(unittest.TestCase):
             self.load('policies');stamp='2026-12-14T12:01:02+08:00'
             self.new['sync'].update(lastAttempt=stamp,lastSuccess=stamp)
             if drop:self.new['items'].pop();self.kept()
-            else:self.assertEqual(self.run_child(),'ok')
+            else:
+                self.assertEqual(self.run_child(),'ok')
+                self.assertEqual(json.loads(self.path.read_bytes()),self.new)
+
+    def test_fresh_policy_timestamp_does_not_allow_future_disclosures(self):
+        self.load('policies')
+        stamp='2026-12-14T12:01:02+08:00'
+        self.new['sync'].update(lastAttempt=stamp,lastSuccess=stamp)
+        self.new['items'][0]['date']='2026-12-15'
+        self.kept()
 
     def test_late_worker_must_not_replace_intervening_revision(self):
         with self.assertRaises(RuntimeError):self.run_child(race=True)

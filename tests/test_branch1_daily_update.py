@@ -114,9 +114,16 @@ class DailyUpdate(unittest.TestCase):
         self.assertEqual(json.loads(self.path.read_bytes()), reviewed)
         self.assertFalse(list(self.review.glob("*.tmp")))
 
-    def test_all_three_scheduled_invocations_enforce_cost_window(self):
+    def test_all_four_scheduled_invocations_enforce_cost_window(self):
         workflow = (ROOT / ".github/workflows/observatory.yml").read_text(encoding="utf-8")
-        self.assertEqual(workflow.count("DEEPSEEK_ENFORCE_OFFPEAK:"), 3)
-        self.assertEqual(workflow.count("DEEPSEEK_ENFORCE_OFFPEAK: \x24{{ github.event_name == 'schedule' && '1' || '0' }}"), 3)
+        self.assertEqual(workflow.count("DEEPSEEK_ENFORCE_OFFPEAK:"), 4)
+        self.assertEqual(workflow.count("DEEPSEEK_ENFORCE_OFFPEAK: \x24{{ github.event_name == 'schedule' && '1' || '0' }}"), 4)
         self.assertIn("daily_digest.py --catchup-days 2", workflow)
+        step = workflow.split("      - name: Prepare sourced overview alerts", 1)[1].split("      - name:", 1)[0]
+        self.assertIn("github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.digest)", step)
+        self.assertIn("DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}", step)
+        self.assertIn("DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}", step)
+        self.assertIn("build_overview_brief.py --deepseek", step)
+        self.assertLess(workflow.index("scripts/auto_publish_verified.py"), workflow.index("build_overview_brief.py"))
+        self.assertLess(workflow.index("build_overview_brief.py"), workflow.index("git_safe_commit_push.py"))
         self.assertTrue(all(schedule in workflow for schedule in ("30 21 * * *", "20 4 * * *", "15 11 * * *")))

@@ -43,6 +43,19 @@ function protect(x){
   }
   return x;
 }
+// 留档时锁定相同预测底表下的上版进度。甲可用采用值减全部项目净修正直接还原。
+function eventDeltas(o,id){
+  const deltas=new Map();
+  for(const e of o.projectRevisions||[]){
+    if(id!=='sum'&&id!==e.region)continue;
+    const calc=node?require('./tracking-impact'):root.LabTrackingImpact;
+    for(const m of calc.calculate(e.params).months){
+      const period=m.month.endsWith('-01')?shift(m.month,1):m.month;
+      deltas.set(period,(deltas.get(period)||0)+m.delta/10000);
+    }
+  }
+  return deltas;
+}
 function validate(entry){
   fields(entry,['id','body']);
   const b=entry.body;
@@ -56,6 +69,7 @@ function validate(entry){
   check(month(b.base)&&date(b.through)&&(['latest','base'].includes(b.edition)||date(b.edition)),'预测资料日期无效');
   check(b.type!=='formal'||b.edition==='latest'&&b.through<=day(b.created),'正式预测须使用留档时可用的最新资料');
   S.validate(b.options);
+  if(b.options.projectRevisions)check(b.options.projectRevisions.every(e=>e.asOf<=b.through),'项目依据晚于本次留档的资料日');
   fields(b.regions,ids);
   for(const id of ids){
     const a=b.regions[id];
@@ -64,10 +78,12 @@ function validate(entry){
       new Set(a.sectors).size===a.sectors.length&&(!a.sectors.length||['cn','gx','hn'].includes(id)),'行业名称不完整或地区不匹配');
     check(month(a.cut)&&a.cut>=b.base&&positive(a.ytd)&&positive(a.prior)&&Array.isArray(a.rows),'预测地区或截止期无效');
     if(b.type==='formal')check(shift(a.cut,1)+'-01'<=day(b.created),'正式留档不能使用尚未结束月份的实绩');
-    const dates=F.horizon(a.cut);
+    const dates=F.horizon(a.cut),deltas=eventDeltas(b.options,id);
     check(a.rows.length===dates.length,'留档的预测期数不完整');
     for(const [i,x] of a.rows.entries()){
-      fields(x,['ym','value',...methods,'manual','ambient','project','added','jan','by','sectors']);
+      const amended=deltas.has(x.ym);
+      fields(x,['ym','value',...methods,'manual','ambient','project','added','jan','by','sectors',...(amended?['priorCase']:[])]);
+      if(amended)check(positive(x.priorCase)&&close(x.value-x.priorCase,deltas.get(x.ym)),'上版进度与留档项目用电差额不符');
       check(x.ym===dates[i]&&['value',...methods].every(k=>positive(x[k]))&&
         ['manual','ambient','project','added'].every(k=>number(x[k]))&&x.added>=0,'预测月份或电量无效');
       check(close(x.value,x[methodFor(b.options,id)]+x.manual+x.ambient+x.project+x.added),'预测值与各项修正不一致');
@@ -98,13 +114,13 @@ async function verify(list){
   }
 }
 function region(r,o,id){
-  const p=S.calculate(r,o,id),cut=p.asOf;
+  const p=S.calculate(r,o,id),cut=p.asOf,deltas=eventDeltas(o,id);
   const ref=Object.fromEntries(methods.map(k=>[k,F.totals(r,id,0,k,cut).rows]));
   const jan=S.monthly(p,o).find(q=>q.ym.endsWith('-01')).value;
   const parts=id==='sum'?null:review.parts(r,p)[0];
   const rows=p.rows.map((x,i)=>{
     const raw=Object.fromEntries(methods.map(k=>[k,ref[k][i].value]));
-    return {ym:x.ym,value:x.value,...raw,manual:x.original-raw[methodFor(o,id)],ambient:x.ambient,
+    return {ym:x.ym,value:x.value,...(deltas.has(x.ym)?{priorCase:x.value-deltas.get(x.ym)}:{}),...raw,manual:x.original-raw[methodFor(o,id)],ambient:x.ambient,
       project:x.project,added:x.added,jan:pair(x.ym)?jan:null,
       sectors:parts&&parts.rows[i][1]!=null?parts.rows[i].slice(5):null,by:id==='sum'?p.list.map(fc=>fc.rows[i].value):null};
   });
@@ -119,7 +135,11 @@ async function capture(r,options,meta,manifest,clock=()=>new Date()){
   const b={study:meta.study,version:meta.version,scheme:meta.scheme,note:meta.note.trim(),type:meta.type,
     base:r.base,edition:r.edition,through:known,model:pkg().model,options:optionsCopy};
   check(b.type!=='formal'||b.edition==='latest','历史资料版本仅供试算。请切换到最新资料后正式留档');
-  b.code=await pkg().program(manifest);
+  if(optionsCopy.projectRevisions){
+    check(r.edition==='latest','含单项修正的方案须使用最新资料留档。历史复演请选择原始方案。');
+    b.through=[known,...optionsCopy.projectRevisions.map(e=>e.asOf)].sort().at(-1);
+  }
+  b.code=await pkg().program(manifest,!!optionsCopy.projectRevisions);
   b.inputs=await pkg().digest({source:r.source,chosen:r.chosen.map(x=>x.fields)});
   b.regions=Object.fromEntries(ids.map(id=>[id,region(r,optionsCopy,id)]));
   if(meta.supply){
@@ -255,6 +275,17 @@ function scores(rows,mode='single',lead=0,periods=0){
   const chosen=[...seen.values()].sort((a,b)=>a.ym.localeCompare(b.ym)).slice(-periods);
   return {chosen,stats:Object.keys(modelNames).map(k=>({k,...metrics(chosen,k)}))};
 }
+// 采用同一批事前留档、同一实绩口径和同一提前期。没有真实实绩时不计成绩。
+function projectScores(chosen){
+  const samples=chosen.filter(q=>q.eligible&&Number.isFinite(q.actual)&&Number.isFinite(q.x.priorCase))
+    .map(q=>({...q,x:{...q.x,noProject:q.x.value-q.x.project}}));
+  const labels={noProject:'甲 · 未单列项目',priorCase:'乙 · 沿用上版进度',value:'丙 · 采用本次进度'};
+  const report=list=>{
+    const improved=list.filter(q=>abs(q.x.value-q.actual)+1e-8<abs(q.x.priorCase-q.actual)).length;
+    return {n:list.length,improved,stats:Object.entries(labels).map(([k,label])=>({label,...metrics(list,k)}))};
+  };
+  return {samples,all:report(samples),changed:report(samples.filter(q=>!close(q.x.priorCase,q.x.value)))};
+}
 function compare(rows,selected,against){
   const a=rows.filter(q=>q.entry===selected),b=new Map(rows.filter(q=>q.entry===against).map(q=>[q.ym,q]));
   return a.map(q=>{
@@ -317,6 +348,14 @@ function csv(entries,r,events,options){
     included.has(q.entry+'/'+q.ym)?'是':'否',...(q.causes||Array(6).fill(null)),q.x.base,q.x.trend,q.x.normal,q.x.blend,q.obs[q.basis]?.origin]);
   rows.push([],['同样本方法比较','期数','加权绝对百分比误差（%）','平均绝对百分比误差（%）','平均绝对误差','偏差率（%）']);
   for(const x of picked.stats)rows.push([modelNames[x.k],x.n,x.wape,x.mape,x.mae,x.bias]);
+  const project=projectScores(picked.chosen);
+  if(project.samples.length){
+    rows.push([],['项目进度核对','原模型未单列项目','沿用上版进度','采用本次进度','核对实绩','提前统计期']);
+    for(const q of project.samples)rows.push([q.ym,q.x.noProject,q.x.priorCase,q.x.value,q.actual,q.lead]);
+    rows.push([],['样本范围','情景','期数','平均绝对误差','偏差率（%）','本次较上版改善期数']);
+    for(const [scope,z] of [['全部可比期',project.all],['进度改变预测值的统计期',project.changed]])
+      for(const v of z.stats)rows.push([scope,v.label,v.n,v.mae,v.bias,z.improved]);
+  }
   rows.push([],['当次留档预测期','当次方案','对照方案','预测变化',...factorLabels.map(k=>k+'变化')]);
   for(const q of selectedRows)rows.push([F.label(q.ym),q.x.value,q.previous,q.delta,...(q.impacts||Array(6).fill(null))]);
   rows.push([],['查看版年份','年电量','全年实绩','偏差','说明']);
@@ -342,6 +381,6 @@ function csv(entries,r,events,options){
   return R.encode(rows.map(row=>row.map(safe)));
 }
 const api={names,ids,modelNames,factorLabels,format,max,limit,day,time,issue,protect,validate,verify,capture,
-  save,read,merge,actuals,totals,explain,assess,metrics,scores,compare,byProvince,sectors,annual,pendingLabel,csv};
+  save,read,merge,actuals,totals,explain,assess,metrics,scores,projectScores,compare,byProvince,sectors,annual,pendingLabel,csv};
 if(node)module.exports=api;else root.ForecastLog=api;
 })(globalThis);

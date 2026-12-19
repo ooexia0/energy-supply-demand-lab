@@ -1,0 +1,932 @@
+{
+  "version": 1,
+  "asOf": "2026-12-19",
+  "projects": [
+    {
+      "id": "gd-turing",
+      "region": "gd",
+      "city": "广州市",
+      "name": "图灵新智运推理算力中心",
+      "industry": "数据中心",
+      "aliases": [
+        "图灵新智运",
+        "图灵新智运科技（广州）有限公司推理算力中心建设项目"
+      ],
+      "scope": "黄埔区推理算力中心，含机柜和配套设施",
+      "forecast": "核实首次送电及实际上架月份，按分月运行进度估算用电量。",
+      "planning": "分别核对设备交付、上架和达到稳定负荷的时间。",
+      "next": "首送电进度、在用机柜数量及运行功率",
+      "reviewOn": "2027-01-04",
+      "legacyId": "2602-440112-04-05-515992",
+      "events": [
+        {
+          "id": "gd-turing-plan",
+          "type": "计划",
+          "status": "节能审查已披露",
+          "date": null,
+          "planned": "2027-02",
+          "published": "2026-09-07",
+          "summary": "广州市发展改革委的节能审查意见列明，项目预计2027年2月投产，年用电量不高于7629.33万千瓦时。",
+          "sources": [
+            {
+              "title": "广州市发展改革委 · 图灵新智运推理算力中心节能审查意见",
+              "url": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10993859.html",
+              "published": "2026-09-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-hengsuan",
+      "region": "gd",
+      "city": "广州市",
+      "name": "恒算广州智算产业赋能中心",
+      "industry": "数据中心",
+      "aliases": [
+        "广东恒算科技",
+        "广州智算产业赋能中心"
+      ],
+      "scope": "黄埔区科学城智算中心及配套制冷设施",
+      "forecast": "核对风冷、液冷机柜分批启用情况，投产当年按实际运行月数测算。",
+      "planning": "比较年末投运和跨年投运对次年用电需求的影响。",
+      "next": "机楼交付日期及风冷、液冷机柜上架批次",
+      "reviewOn": "2027-11-01",
+      "legacyId": "2510-440112-04-01-919023",
+      "events": [
+        {
+          "id": "gd-hengsuan-plan",
+          "type": "计划",
+          "status": "节能审查已披露",
+          "date": null,
+          "planned": "2027-12",
+          "published": "2026-09-07",
+          "summary": "广州市发展改革委的节能审查意见列明，项目预计2027年12月投产，年用电量不高于6420.53万千瓦时。",
+          "sources": [
+            {
+              "title": "广州市发展改革委 · 恒算广州智算产业赋能中心节能审查意见",
+              "url": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10993848.html",
+              "published": "2026-09-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-keli",
+      "region": "gd",
+      "city": "广州市",
+      "name": "科力新能高效低碳智算中心",
+      "industry": "数据中心",
+      "aliases": [
+        "科力新能",
+        "科力新能高效低碳智算中心项目"
+      ],
+      "scope": "黄埔区中新知识城科利园区2号楼一至三层",
+      "forecast": "按机柜类型和上架进度估算用电，核对是否已计入园区用电。",
+      "planning": "按分期负荷核对园区新增用电规模，排除其他楼栋的存量用电。",
+      "next": "各类机柜启用日期、运行负载及供电计量范围",
+      "reviewOn": "2027-11-01",
+      "legacyId": "2509-440112-04-01-918481",
+      "events": [
+        {
+          "id": "gd-keli-plan",
+          "type": "计划",
+          "status": "节能审查已披露",
+          "date": null,
+          "planned": "2027-12",
+          "published": "2026-08-21",
+          "summary": "广州市发展改革委的节能审查意见列明，项目预计2027年12月投产，年用电量不高于7069.88万千瓦时。",
+          "sources": [
+            {
+              "title": "广州市发展改革委 · 科力新能高效低碳智算中心节能审查意见",
+              "url": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10974085.html",
+              "published": "2026-08-21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-xinyue",
+      "region": "gd",
+      "city": "广州市",
+      "name": "琶洲算谷芯越智算中心",
+      "industry": "数据中心",
+      "aliases": [
+        "琶洲算谷芯越",
+        "芯越智算中心"
+      ],
+      "scope": "琶洲南区项目2号楼的机柜和配套设施",
+      "forecast": "按机柜在用数量和运行负载测算。已含制冷用电的总量无需再按能效指标放大。",
+      "planning": "核对新增机柜与园区其他算力项目的计量范围。",
+      "next": "设备进场、分批上架和实测用电效率",
+      "reviewOn": "2027-11-01",
+      "legacyId": "2608-440105-04-01-865351",
+      "events": [
+        {
+          "id": "gd-xinyue-plan",
+          "type": "计划",
+          "status": "节能审查已披露",
+          "date": null,
+          "planned": "2027-12",
+          "published": "2026-09-16",
+          "summary": "广州市发展改革委的节能审查意见列明，项目预计2027年12月投产，年用电量不高于6381.71万千瓦时。",
+          "sources": [
+            {
+              "title": "广州市发展改革委 · 琶洲算谷芯越智算中心节能审查意见",
+              "url": "https://fgw.gz.gov.cn/zmhd/zsk/gcjs/content/post_11006749.html",
+              "published": "2026-09-16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-gac-toyota",
+      "region": "gd",
+      "city": "广州市",
+      "name": "广汽丰田新能源汽车扩建项目",
+      "industry": "新能源汽车制造",
+      "aliases": [
+        "广汽丰田年产20万辆",
+        "广汽丰田新能源汽车",
+        "广汽丰田南沙工厂"
+      ],
+      "scope": "南沙区黄阁镇新能源汽车产能扩建项目4号总装车间",
+      "forecast": "先核实新增生产环节及实际产量，剔除由旧线转入的用电量。",
+      "planning": "分开核对原有产线改造与新增产能，按实际量产时间安排负荷。",
+      "next": "车间启用日期、原线替代范围和单车厂内电耗",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "gd-gac-toyota-planning-permit",
+          "type": "计划",
+          "status": "总装车间规划许可已公示",
+          "date": null,
+          "planned": null,
+          "published": "2026-12-07",
+          "summary": "南沙区年产20万辆新能源汽车产能扩建项目的4号总装车间取得规划许可，实际量产规模待核。",
+          "sources": [
+            {
+              "title": "广州市规划和自然资源局 · 总装车间规划许可公示",
+              "url": "https://ghzyj.gz.gov.cn/ywpd/cxgh/ghxkgsgb/phgbnew/gbt/2025/content/post_11143485.html",
+              "published": "2026-12-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-xpeng",
+      "region": "gd",
+      "city": "广州市",
+      "name": "小鹏广州智造基地二期续建",
+      "industry": "汽车零部件",
+      "aliases": [
+        "小鹏汽车广州智能网联汽车智造基地二期续建项目",
+        "小鹏汽车广州智造基地二期续建",
+        "小鹏广州智造基地二期"
+      ],
+      "scope": "黄埔区二期续建项目的车身零部件涂装工序",
+      "forecast": "核对新增涂装线和原线增产部分的电耗，避免套用整车制造单耗。",
+      "planning": "对照现有产线和续建项目的生产计划，按工序核实新增用电规模。",
+      "next": "新增涂装线启用时间、产量和单位产品电耗",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "gd-xpeng-assessment",
+          "type": "计划",
+          "status": "环评拟审查公示",
+          "date": null,
+          "planned": null,
+          "published": "2025-12-18",
+          "summary": "续建项目拟新增一条自动涂装线并改造原线，计划每年增产30万套新能源乘用车车身零部件。",
+          "sources": [
+            {
+              "title": "广州市生态环境局网站 · 二期续建项目环评公示",
+              "url": "https://sthjj.gz.gov.cn/hjgl/jsxm/hpspqgs/content/post_10599203.html",
+              "published": "2025-12-18"
+            }
+          ]
+        },
+        {
+          "id": "gd-xpeng-approval",
+          "type": "计划",
+          "status": "续建项目环评获批",
+          "date": "2025-12-25",
+          "planned": null,
+          "published": "2025-12-25",
+          "summary": "广州开发区行政审批局印发环评批复，明确扩建后全厂年产60万套车身零部件，具体投运日期待核。",
+          "sources": [
+            {
+              "title": "广州开发区行政审批局 · 二期续建项目环评批复（印发日）",
+              "url": "https://sthjj.gz.gov.cn/attachment/7/7950/7950786/10613119.pdf",
+              "published": "2025-12-25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-basf",
+      "region": "gd",
+      "city": "湛江市",
+      "name": "巴斯夫湛江一体化基地",
+      "industry": "石油化工",
+      "aliases": [
+        "湛江巴斯夫",
+        "巴斯夫湛江",
+        "巴斯夫（广东）一体化基地",
+        "巴斯夫广东一体化基地"
+      ],
+      "scope": "东海岛一体化基地总表，乙烯联合装置为其中一部分",
+      "forecast": "用基地投产后的月均用电核对原测算，分清已有装置与新增装置，避免重复加总。",
+      "planning": "跟踪主要装置稳定运行后的分时负荷，核对东海岛工业用电变化。",
+      "next": "分装置投产月份、基地总表用电及原预测已含电量",
+      "reviewOn": "2026-12-21",
+      "events": [
+        {
+          "id": "gd-basf-ethylene",
+          "type": "投产",
+          "status": "乙烯联合装置投产",
+          "date": null,
+          "planned": null,
+          "published": "2026-01-07",
+          "summary": "巴斯夫披露，乙烯联合装置近日投产，设计年产乙烯100万吨。未披露具体投产日。",
+          "sources": [
+            {
+              "title": "巴斯夫 · 乙烯联合装置投产公告",
+              "url": "https://www.basf.com/cn/zh/media/news-releases/asia-pacific/2026/01/cn-26-01",
+              "published": "2026-01-07"
+            }
+          ]
+        },
+        {
+          "id": "gd-basf-site",
+          "type": "投产",
+          "status": "基地全面投产",
+          "date": "2026-03",
+          "planned": null,
+          "published": "2026-03-26",
+          "summary": "巴斯夫于3月26日宣布基地全面投产。基地范围包括此前已投产的乙烯联合装置。",
+          "sources": [
+            {
+              "title": "巴斯夫 · 湛江一体化基地全面投产",
+              "url": "https://www.basf.com/cn/zh/media/news-releases/global/2026/03/apac-26-31",
+              "published": "2026-03-26"
+            }
+          ]
+        },
+        {
+          "id": "gd-basf-reported-use",
+          "type": "实绩",
+          "status": "披露投产后月均用电",
+          "date": null,
+          "planned": null,
+          "published": "2026-08-05",
+          "summary": "据南方＋报道，基地全面投产后月均用电量为1.61亿千瓦时。该数值为全基地用电水平，未单列净增量。",
+          "sources": [
+            {
+              "title": "南方＋ · 广东7月用电情况",
+              "url": "https://static.nfnews.com/content/202608/05/c12694398.html",
+              "published": "2026-08-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gd-tapai",
+      "region": "gd",
+      "city": "梅州市",
+      "name": "塔牌集团鑫达旋窑熟料线",
+      "industry": "水泥制造",
+      "aliases": [
+        "鑫达旋窑",
+        "蕉岭鑫达",
+        "塔牌集团蕉岭分公司",
+        "塔牌蕉岭"
+      ],
+      "scope": "蕉岭鑫达日产5000吨熟料线及蕉岭分公司两条承接线",
+      "forecast": "分别核算原线关停减量和承接线实际增量，保留厂内其他工序用电。",
+      "planning": "核对新增产能的启用条件与需求，按新旧工艺电耗估算当地净变化。",
+      "next": "承接线是否启用补充产能及月度产量",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "gd-tapai-close",
+          "type": "退出",
+          "status": "原熟料线关停",
+          "date": "2025-12",
+          "planned": null,
+          "published": "2026-03-19",
+          "summary": "公司年报披露，2025年末关停鑫达旋窑日产5000吨熟料生产线，相关产能补充至蕉岭分公司两条万吨线。",
+          "sources": [
+            {
+              "title": "塔牌集团 · 2025年年度报告",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-03-19/1225017027.PDF#page=13",
+              "published": "2026-03-19"
+            }
+          ]
+        },
+        {
+          "id": "gd-tapai-transfer",
+          "type": "置换",
+          "status": "承接产能启用待核",
+          "date": null,
+          "planned": null,
+          "published": "2026-11-03",
+          "summary": "公司披露，补充产能须在完成超低排放改造并取得环保A级绩效后方可投产。实际增产时间待核。",
+          "sources": [
+            {
+              "title": "塔牌集团 · 投资者关系活动记录表",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-11-03/1225654903.PDF#page=4",
+              "published": "2026-11-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gx-longlin",
+      "region": "gx",
+      "city": "百色市",
+      "name": "隆林县电解铝存量",
+      "industry": "电解铝",
+      "aliases": [
+        "隆林电解铝",
+        "隆林县电解铝",
+        "隆林各族自治县电解铝"
+      ],
+      "scope": "隆林各族自治县存量产能线索，涉及多家企业",
+      "forecast": "县域产能只供比对。逐项核实电解槽新增、复产和退出，整县存量不计作项目增量。",
+      "planning": "分别跟踪存量冶炼负荷和下游铝加工项目，核实各企业的产能变化。",
+      "next": "企业和产线清单、新增通电槽数及停槽进度",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "gx-longlin-stock",
+          "type": "核查",
+          "status": "县域存量线索",
+          "date": null,
+          "planned": null,
+          "published": "2026-09-12",
+          "summary": "当地披露的27.5万吨是县内已有电解铝产能，不能据此推定新增项目投产。",
+          "sources": [
+            {
+              "title": "隆林融媒体中心 · 隆林工业发展综述",
+              "url": "https://www.longlin.gov.cn/index.php?c=show&id=81107",
+              "published": "2026-09-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gx-zhongsilu",
+      "region": "gx",
+      "city": "防城港市",
+      "name": "防城港中丝路氧化铝项目",
+      "industry": "氧化铝",
+      "aliases": [
+        "中丝路氧化铝",
+        "防城港中丝路新材料",
+        "防城港港口生态铝产业链项目"
+      ],
+      "scope": "氧化铝生产线及配套设施，分线核实生产进度",
+      "forecast": "按各条产线实际产量与氧化铝单位电耗测算，避免套用电解铝单耗。",
+      "planning": "比较两条线集中达产与分批达产对港区用电需求的影响。",
+      "next": "各条线运行天数、月产量及单位电耗",
+      "reviewOn": "2026-12-21",
+      "events": [
+        {
+          "id": "gx-zhongsilu-trial",
+          "type": "投产",
+          "status": "已进入试生产",
+          "date": null,
+          "planned": null,
+          "published": "2026-07-10",
+          "summary": "7月8日现场报道显示，项目生产线已进入试生产阶段。具体试产起始日和实际产量待核。",
+          "sources": [
+            {
+              "title": "防城港日报 · 中丝路氧化铝项目试运行",
+              "url": "https://paper.fcgtvb.com/szb/pad/content/202607/10/content_46427.html",
+              "published": "2026-07-10"
+            }
+          ]
+        },
+        {
+          "id": "gx-zhongsilu-shipment",
+          "type": "爬坡",
+          "status": "第二条线产品已发运",
+          "date": null,
+          "planned": null,
+          "published": "2026-07-17",
+          "summary": "项目设计单位披露，第二条生产线已有氧化铝产品装车发运。各生产线稳定运行水平尚待核实。",
+          "sources": [
+            {
+              "title": "贵阳铝镁设计研究院 · 中丝路项目试运行进展",
+              "url": "https://gami.chinalco.com.cn/xwzx/gsyw/202607/t20260717_173744.html",
+              "published": "2026-07-17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yn-honghe",
+      "region": "yn",
+      "city": "红河州",
+      "name": "云南宏合低碳铝项目",
+      "industry": "电解铝",
+      "aliases": [
+        "云南宏合",
+        "宏合低碳铝",
+        "宏合193万吨",
+        "云南宏合新型材料有限公司",
+        "宏合铝一期",
+        "宏合电解铝"
+      ],
+      "scope": "泸西县宏合低碳铝项目一期及后续分期，不含云南宏桥其他厂区",
+      "forecast": "核实各系列电解槽通电数量和实际产量，扣除已进入历史基数的用电。",
+      "planning": "按期比较新增负荷形成时间与配套供电进度，核对转入与退出产能。",
+      "next": "后续产能转入、分期投产时间及稳定负荷",
+      "reviewOn": "2026-12-21",
+      "events": [
+        {
+          "id": "yn-honghe-first",
+          "type": "投产",
+          "status": "首批生产线投产",
+          "date": "2025-07-09",
+          "planned": null,
+          "published": "2025-07-10",
+          "summary": "泸西县绿色低碳示范产业园投产，宏合项目首批生产线同步投产。193万吨是全项目规划年产能。",
+          "sources": [
+            {
+              "title": "云南网 · 绿色低碳示范产业园投产（云南宣传网转载）",
+              "url": "https://www.ynxc.gov.cn/html/2025/focus_0710/3026193.html",
+              "published": "2025-07-10"
+            }
+          ]
+        },
+        {
+          "id": "yn-honghe-series-b",
+          "type": "核查",
+          "status": "一期B系列投运规模披露",
+          "date": "2025",
+          "planned": null,
+          "published": "2026-02-13",
+          "summary": "州政府工作报告明确，2025年一期B系列投产产能为37.8万吨。该口径为投运产能，不能直接代替实际产量。",
+          "sources": [
+            {
+              "title": "红河州人民政府 · 2026年政府工作报告",
+              "url": "https://www.hh.gov.cn/info/11051/1241512.htm",
+              "published": "2026-02-13"
+            },
+            {
+              "title": "上海证券交易所 · 企业披露的2025年末分项目产能",
+              "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-07-27/243511_20260727_5U2J.pdf#page=6",
+              "published": "2026-07-27"
+            }
+          ]
+        },
+        {
+          "id": "yn-honghe-phase-two",
+          "type": "核查",
+          "status": "二期投产时间待定",
+          "date": null,
+          "planned": null,
+          "published": "2026-05-08",
+          "summary": "州发展改革委答复明确，2025年7月9日点火的是一期B系列，答复时二期投产时间尚未明确。",
+          "sources": [
+            {
+              "title": "红河州发展改革委 · 项目分期与供电需求答复",
+              "url": "https://www.hh.gov.cn/info/203442/1262782.htm",
+              "published": "2026-05-08"
+            }
+          ]
+        },
+        {
+          "id": "yn-honghe-regional-total",
+          "type": "核查",
+          "status": "核对企业云南合计口径",
+          "date": null,
+          "planned": null,
+          "published": "2026-08-22",
+          "summary": "半年报所列约228.02万吨是企业截至2026年上半年末在云南投产的电解铝产能合计，不能全部归入泸西宏合项目。",
+          "sources": [
+            {
+              "title": "山东宏桥 · 2026年半年度报告",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490536.PDF#page=12",
+              "published": "2026-08-22"
+            }
+          ]
+        },
+        {
+          "id": "yn-honghe-power-facility",
+          "type": "建设",
+          "status": "一期供电配套工程投运",
+          "date": "2026-08",
+          "planned": null,
+          "published": "2026-10-20",
+          "summary": "一期相关供电间隔扩建工程于8月投运。州能源局答复时，二期相关供电工程尚在前期，需核实稳定负荷、投产时序和用电手续。",
+          "sources": [
+            {
+              "title": "红河州能源局 · 绿色铝项目配套供电进度答复",
+              "url": "https://www.hh.gov.cn/info/204702/1293192.htm",
+              "published": "2026-10-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yn-yongchang",
+      "region": "yn",
+      "city": "保山市",
+      "name": "永昌硅业水电硅节能环保项目",
+      "industry": "工业硅",
+      "aliases": [
+        "永昌硅业",
+        "云南永昌硅业股份有限公司",
+        "永昌10万吨水电硅"
+      ],
+      "scope": "龙陵县年产10万吨水电硅项目及配套余热发电设施",
+      "forecast": "分炉核对开炉天数和丰枯期用电，分开计算全社会用电与电网购电。",
+      "planning": "按生产用电和余热自发自用分别评估工业用电及网供需求。",
+      "next": "实际开炉数量、分月产量与余热自发自用电量",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "yn-yongchang-commissioning",
+          "type": "建设",
+          "status": "项目进入调试试生产阶段",
+          "date": null,
+          "planned": null,
+          "published": "2025-03-27",
+          "summary": "龙陵县披露，项目配套变电站已送电。项目设计年产工业硅10万吨，配套36兆瓦余热发电装置。",
+          "sources": [
+            {
+              "title": "龙陵县人民政府 · 永昌硅业项目建设进展",
+              "url": "https://longling.gov.cn/info/5634/4214299.htm",
+              "published": "2025-03-27"
+            }
+          ]
+        },
+        {
+          "id": "yn-yongchang-operation",
+          "type": "投产",
+          "status": "项目已投产",
+          "date": "2025",
+          "planned": null,
+          "published": "2025-06-05",
+          "summary": "云南省国资委披露，年产10万吨水电硅节能环保项目于2025年投产。各炉启用时间和实际产量待核。",
+          "sources": [
+            {
+              "title": "国务院国资委网站 · 云南国资国企项目进展",
+              "url": "https://wap.sasac.gov.cn/n2588025/n2588129/c33672404/content.html",
+              "published": "2025-06-05"
+            },
+            {
+              "title": "龙陵县人民政府 · 2025年计划执行情况",
+              "url": "https://longling.gov.cn/info/11004/4370589.htm",
+              "published": "2026-02-27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yn-muguang",
+      "region": "yn",
+      "city": "玉溪市",
+      "name": "云南穆光工贸钢铁装置",
+      "industry": "钢铁冶炼",
+      "aliases": [
+        "云南穆光工贸有限公司",
+        "穆光工贸",
+        "穆光钢铁"
+      ],
+      "scope": "通海县穆光工贸烧结机、高炉及转炉，不含其他工序",
+      "forecast": "按实际停产月份核对生产负荷退出量，转炉拆除和公示时不再扣减。",
+      "planning": "核实剩余工序及有无异地承接，区分本地负荷退出与区域净减量。",
+      "next": "停产前后分项用电、辅助用电及承接安排",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "yn-muguang-stop",
+          "type": "停运",
+          "status": "相关设备停止生产",
+          "date": "2025-12",
+          "planned": null,
+          "published": "2026-10-14",
+          "summary": "市发展改革委公示，2025年12月相关烧结机、高炉和50吨转炉实施破坏性停产，生产动力电源被切断。",
+          "sources": [
+            {
+              "title": "玉溪市发展改革委 · 整改任务验收销号公示",
+              "url": "https://www.yuxi.gov.cn/yxszfxxgk/tzgg1780/20261014/1684593.html",
+              "published": "2026-10-14"
+            }
+          ]
+        },
+        {
+          "id": "yn-muguang-retire",
+          "type": "退出",
+          "status": "原停产转炉已拆除",
+          "date": "2026-05",
+          "planned": null,
+          "published": "2026-10-14",
+          "summary": "2026年5月拆除的是此前已停产的50吨转炉。拆除补充了退出证据，不产生第二次停产减量。",
+          "sources": [
+            {
+              "title": "玉溪市发展改革委 · 整改任务验收销号公示",
+              "url": "https://www.yuxi.gov.cn/yxszfxxgk/tzgg1780/20261014/1684593.html",
+              "published": "2026-10-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gz-telecom",
+      "region": "gz",
+      "city": "贵安新区",
+      "name": "中国电信云计算贵州信息园",
+      "industry": "数据中心",
+      "aliases": [
+        "电信云计算贵州信息园",
+        "中国电信贵州信息园",
+        "贵州信息园B5",
+        "贵州信息园B6"
+      ],
+      "scope": "贵安新区信息园B5、B6机楼，另列园区整体用电参照",
+      "forecast": "按机楼核实上电、上架和运行功率，避免把园区预计用电总量当成新增电量。",
+      "planning": "比较集中上架与逐步上架时的用电需求，核实园区总表和机楼分表的关系。",
+      "next": "机楼送电和设备调试进度、在用机架数及实测功率",
+      "reviewOn": "2026-12-21",
+      "events": [
+        {
+          "id": "gz-telecom-structure",
+          "type": "建设",
+          "status": "两栋机楼主体封顶",
+          "date": null,
+          "planned": null,
+          "published": "2026-04-22",
+          "summary": "中国建筑披露，B5、B6数据中心主体结构已封顶。该节点仅反映建设进度。",
+          "sources": [
+            {
+              "title": "中国建筑 · 贵州信息园2.1期二标主体封顶",
+              "url": "https://www.cscec.com.cn/xwzx_new/zqydt_new/202604/3939955.html",
+              "published": "2026-04-22"
+            }
+          ]
+        },
+        {
+          "id": "gz-telecom-park-use",
+          "type": "实绩",
+          "status": "披露全园用电情况",
+          "date": "2025",
+          "planned": null,
+          "published": "2026-05-05",
+          "summary": "贵州日报报道，2025年全园用电约4亿千瓦时，预计未来两年升至约7亿千瓦时。后一个数为园区预期值。",
+          "sources": [
+            {
+              "title": "贵州日报 · 贵安新区算电协同",
+              "url": "https://szb.eyesnews.cn/pc/cont/202605/05/content_179257.html",
+              "published": "2026-05-05"
+            },
+            {
+              "title": "玉屏网 · 贵州日报天眼新闻报道转载",
+              "url": "https://www.yp.gov.cn/contents/2026/05/06/receive-f685d78e-6ddc-487a-ba67-78c5a2afb867.html",
+              "published": "2026-05-06"
+            }
+          ]
+        },
+        {
+          "id": "gz-telecom-civil",
+          "type": "建设",
+          "status": "B5、B6土建验收",
+          "date": "2026-09-20",
+          "planned": null,
+          "published": "2026-09-22",
+          "summary": "B5、B6两栋数据中心土建工程通过竣工验收。设备调试、正式上电和上架情况需另行核实。",
+          "sources": [
+            {
+              "title": "中建五局 · 信息园二标段土建竣工验收",
+              "url": "https://5bur.cscec.com/5bur/oa/dtxw/202609/3960801.html",
+              "published": "2026-09-22"
+            },
+            {
+              "title": "中国建筑 · 同一标段土建竣工报道",
+              "url": "https://www.cscec.com/zgjz_new/xwzx_new/zqydt_new/202611/3968665.html",
+              "published": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gz-tongzi",
+      "region": "gz",
+      "city": "遵义市",
+      "name": "赤天化桐梓化工生产装置",
+      "industry": "化学原料制造",
+      "aliases": [
+        "桐梓化工",
+        "贵州赤天化桐梓化工有限公司",
+        "赤天化桐梓"
+      ],
+      "scope": "桐梓化工生产装置年度检修，保留厂内辅助用电",
+      "forecast": "若上版已计入35天检修，只核对多停的1天及复产进度。核实是否存在检修后补产。",
+      "planning": "将例行检修与产能退出分开，按正常生产水平核实长期需求。",
+      "next": "下一轮检修计划、检修期间负荷和复产后产量",
+      "reviewOn": "2027-01-04",
+      "events": [
+        {
+          "id": "gz-tongzi-maintenance",
+          "type": "检修",
+          "status": "计划停车检修",
+          "date": null,
+          "planned": "2025-08-20",
+          "published": "2025-08-20",
+          "summary": "公司公告计划从8月20日起停车检修，预计持续35天。",
+          "sources": [
+            {
+              "title": "赤天化 · 生产装置停产检修公告",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-08-20/1224519720.PDF#page=1",
+              "published": "2025-08-20"
+            }
+          ]
+        },
+        {
+          "id": "gz-tongzi-reopen",
+          "type": "复产",
+          "status": "装置恢复生产",
+          "date": "2025-09-25",
+          "planned": null,
+          "published": "2025-09-27",
+          "summary": "公司披露，桐梓化工生产装置9月25日恢复生产，检修期间横跨8月和9月。",
+          "sources": [
+            {
+              "title": "赤天化 · 完成检修并恢复生产公告（中国证券报B004版）",
+              "url": "https://epaper.cs.com.cn/zgzqb/images/2025-09/27/B004/zqB00427.pdf#page=1",
+              "published": "2025-09-27"
+            }
+          ]
+        },
+        {
+          "id": "gz-tongzi-confirmed",
+          "type": "核查",
+          "status": "年报确认检修时长",
+          "date": null,
+          "planned": null,
+          "published": "2026-04-28",
+          "summary": "年报确认2025年本次停车大修实际持续36天，比原计划多1天。",
+          "sources": [
+            {
+              "title": "赤天化 · 2025年年度报告",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225206568.PDF#page=33",
+              "published": "2026-04-28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hn-baimajing",
+      "region": "hn",
+      "city": "儋州市",
+      "name": "儋州白马井重卡超充站",
+      "industry": "充换电设施",
+      "aliases": [
+        "儋州白马井重卡充电基地",
+        "白马井重卡超充站",
+        "白马井“光储充”超充站",
+        "白马井超充站"
+      ],
+      "scope": "白马井重卡充电站站端输入，区分充电终端和场站总表",
+      "forecast": "核对场站实际用电与车辆充电量，避免站端和车端重复计入。",
+      "planning": "按车辆到站时段核对充电负荷，不能将充电桩总功率当作网供高峰负荷。",
+      "next": "分时输入电量、重卡到站时间和光储运行方式",
+      "reviewOn": "2026-12-28",
+      "events": [
+        {
+          "id": "hn-baimajing-open",
+          "type": "投产",
+          "status": "超充站投运",
+          "date": "2026-01-28",
+          "planned": null,
+          "published": "2026-01-28",
+          "summary": "白马井光储充超充站正式投产，总装机功率8000千瓦。场站用电量仍需核对实际利用水平。",
+          "sources": [
+            {
+              "title": "海南日报 · 白马井光储充超充站投产",
+              "url": "https://res.hndaily.cn/file/news/20260128/cid_92_627261.html",
+              "published": "2026-01-28"
+            }
+          ]
+        },
+        {
+          "id": "hn-baimajing-service",
+          "type": "核查",
+          "status": "核对场站运行规模",
+          "date": null,
+          "planned": null,
+          "published": "2026-09-04",
+          "summary": "公开报道显示，一、二期合计建成20台400千瓦双枪充电桩。单日最高服务200台次重卡，不能据此推算日均电量。",
+          "sources": [
+            {
+              "title": "中国电力企业联合会网站 · 海南重卡补能网络运行报道",
+              "url": "https://www.chinapower.org.cn/detail/462125.html",
+              "published": "2026-09-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hn-kaimeite",
+      "region": "hn",
+      "city": "儋州市",
+      "name": "海南凯美特生产装置",
+      "industry": "工业气体",
+      "aliases": [
+        "海南凯美特气体有限公司",
+        "海南凯美特",
+        "凯美特海南"
+      ],
+      "scope": "洋浦开发区海南凯美特生产装置，关联上游海南炼化供气进度",
+      "forecast": "分别核实实际停车和复产日期，按原预测未覆盖的检修时间修正，保留停机辅助负荷。",
+      "planning": "核对上游供气恢复情况，剔除短期检修对正常年份用电基数的影响。",
+      "next": "实际恢复生产日期、装置负荷及次年同期基数",
+      "reviewOn": "2026-12-21",
+      "events": [
+        {
+          "id": "hn-kaimeite-maintenance",
+          "type": "检修",
+          "status": "计划停车检修",
+          "date": null,
+          "planned": "2026-06-28",
+          "published": "2026-06-27",
+          "summary": "公司公告，海南装置计划从6月28日起随上游海南炼化同步停车，预计检修80天。",
+          "sources": [
+            {
+              "title": "凯美特气 · 海南装置例行停车检修公告",
+              "url": "https://epaper.cs.com.cn/zgzqb/html/2026-06/27/nw.D110000zgzqb_20260627_1-B002.htm",
+              "published": "2026-06-27"
+            }
+          ]
+        },
+        {
+          "id": "hn-kaimeite-stopped",
+          "type": "停运",
+          "status": "确认实际停车",
+          "date": "2026-06-28",
+          "planned": null,
+          "published": "2026-10-10",
+          "summary": "公司在10月公告中确认，海南装置已于6月28日开始与海南炼化同步停车。",
+          "sources": [
+            {
+              "title": "凯美特气 · 海南装置检修进展公告",
+              "url": "https://epaper.cs.com.cn/zgzqb/html/2026-10/10/nw.D110000zgzqb_20261010_7-B003.htm",
+              "published": "2026-10-10"
+            }
+          ]
+        },
+        {
+          "id": "hn-kaimeite-delay",
+          "type": "延期",
+          "status": "检修延期",
+          "date": null,
+          "planned": null,
+          "published": "2026-10-10",
+          "summary": "受上游检修安排调整影响，海南装置检修时间同步延长，复产日期取决于上游供气和检修进度。",
+          "sources": [
+            {
+              "title": "凯美特气 · 海南装置检修进展公告",
+              "url": "https://epaper.cs.com.cn/zgzqb/html/2026-10/10/nw.D110000zgzqb_20261010_7-B003.htm",
+              "published": "2026-10-10"
+            }
+          ]
+        },
+        {
+          "id": "hn-kaimeite-reopen",
+          "type": "复产",
+          "status": "已恢复正常生产",
+          "date": null,
+          "planned": null,
+          "published": "2026-11-14",
+          "summary": "截至11月14日公告披露时，海南装置已恢复正常生产。公告未列明确切复产日，同文仍在检修的是安庆装置。",
+          "sources": [
+            {
+              "title": "凯美特气 · 子公司检修进展公告",
+              "url": "https://epaper.cs.com.cn/zgzqb/html/2026-11/14/nw.D110000zgzqb_20261114_4-B021.htm",
+              "published": "2026-11-14"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

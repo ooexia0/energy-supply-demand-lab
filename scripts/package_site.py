@@ -106,6 +106,20 @@ def _stage(root, site):
         src_d = root / "data" / subdir
         if src_d.is_dir():
             copytree(src_d, site / "data" / subdir, dirs_exist_ok=True)
+    # 仅收录公开项目及待核线索。排除人工处置、留档和本地补充资料。
+    tracking = root / "data" / "tracking"
+    if (tracking / "projects.json").is_file():
+        target = site / "data" / "tracking"
+        target.mkdir(parents=True, exist_ok=True)
+        for name, fields in (("projects", ("version", "asOf", "projects")),
+                             ("planning", ("version", "asOf", "items")),
+                             ("candidates", ("version", "asOf", "candidates", "reviews"))):
+            source = tracking / (name + ".json")
+            raw = json.loads(source.read_text(encoding="utf-8-sig"))
+            if raw.get("version") != 1 or not isinstance(raw.get(fields[2]), list):
+                raise ValueError(f"无效的动态跟踪数据 {name}")
+            public = {key: raw[key] for key in fields if key in raw}
+            (target / source.name).write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     kg_src = root / "data" / "knowledge-graph.json"
     if kg_src.is_file():
         (site / "data" / "knowledge-graph.json").write_bytes(kg_src.read_bytes())

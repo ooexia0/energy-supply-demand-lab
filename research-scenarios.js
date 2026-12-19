@@ -7,6 +7,7 @@ const F=node?require('./rolling-forecast.js'):root.RollingForecast;
 const P=node?require('./project-core.js'):root.ProjectCore;
 const {year,pair,shift,prev,names,provinces}=R;
 const {sum}=F;
+const revise=()=>node?require('./project-revisions'):root.ProjectRevisions;
 const midIds={CN:'cn',CSG:'sum',GD:'gd',GX:'gx',YN:'yn',GZ:'gz',HI:'hn'};
 const water={normal:'平水',T5yr:'五年一遇偏枯',T10yr:'十年一遇枯水',T20yr:'二十年一遇特枯'};
 const paths={conservative:'保守',baseline:'基准',high_elec_ai:'高电气化与算力增长'};
@@ -52,8 +53,14 @@ function validate(o){
   const keys=Object.keys(initial());
   if(o&&own(o,'loads'))keys.push('loads');
   if(o&&own(o,'festival'))keys.push('festival');
+  if(o&&own(o,'projectRevisions')){
+    keys.push('projectRevisions');
+    revise().validate(o.projectRevisions);
+    for(const e of o.projectRevisions)if(e.legacy&&e.params.mode==='launch')
+      check((e.coverage==='catalog')===o.includeProjects,'同编号计划已单独复核。切换统一计划前，请先移除该项目的单项修正。');
+  }
   check(o&&typeof o==='object'&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k)),'参数表不完整或格式不匹配');
-  for(const k of keys)if(k!=='regional'&&k!=='loads')validParam(k,o[k]);
+  for(const k of keys)if(k!=='regional'&&k!=='loads'&&k!=='projectRevisions')validParam(k,o[k]);
   if(own(o,'loads')){
     check(o.loads&&typeof o.loads==='object'&&!Array.isArray(o.loads),'请检查新增负荷设置');
     for(const [id,z] of Object.entries(o.loads)){
@@ -73,7 +80,7 @@ function validate(o){
 }
 function createBook(){
   const options=initial();
-  function assign(s){delete options.loads;delete options.festival;Object.assign(options,copy(s))}
+  function assign(s){delete options.loads;delete options.festival;delete options.projectRevisions;Object.assign(options,copy(s))}
   let serial=1,active=1;
   const saved=new Map([[1,{title:'方案一',options:copy(options)}]]);
   function label(s,skip){
@@ -151,17 +158,23 @@ function calculate(r,o,id='sum',cut,options={}){
   const net=!cn&&(use||options.preview)?F.projects(r,P,extra,method,o.util,{id,cutoff:t,delay:o.delay,forecast:input}):null;
   const list=input.list.map(fc=>{
     const fit=F.coeff(r,fc.id),plan=net?.rows.find(x=>x.id===fc.id);
+    const revisions=!cn&&o.projectRevisions?revise().amounts(r,o,fc.id,use?net.plans:[]):null;
+    const planView=revisions&&!use&&net?revise().amounts(r,o,fc.id,net.plans):revisions;
     const rows=fc.rows.map((point,i)=>{
       const project=plan?.details[i],frac=delta(point.ym,o,fit);
       const ambient=point.value*frac;
       const adjustment=project?project.net-project.included*frac:0;
-      const adopted=use?adjustment:0;
+      const event=revisions?revise().period(revisions,point.ym):null;
+      const available=adjustment+(planView?revise().period(planView,point.ym).net:0);
+      const adopted=(use?adjustment:0)+(event?.net||0);
       const added=netLoad(o,fc.id,point.ym);
       const value=point.value+ambient+adopted+added;
       check(Number.isFinite(value)&&value>0,fc.name+' 情景电量无效，请核对假设');
       return {...point,original:point.value,ambient,weather:point.weather+ambient,
         standard:point.value+(use?project.net:0)+added,added,full:project?.full||0,embedded:(project?.included||0)*(1+frac),
-        project:adopted,available:adjustment,value};
+        // 单年事件不递推到远期基数，持续性变化单独核对规划已含量。
+        project:adopted,available,value,
+        ...(event?{revision:event.net,revisionJan:event.jan}:{})};
     });
     const calendar=o.festival?(node?require('./adaptive-forecast'):root.AdaptiveForecast).spring(r,fc.id,year(t)+1):null;
     return {...fc,rows,janShare:calendar?.share??o.janShare,current:fc.ytd+sum(rows.filter(x=>year(x.ym)===year(t)),x=>x.value),
@@ -170,6 +183,7 @@ function calculate(r,o,id='sum',cut,options={}){
   const rows=list[0].rows.map((z,i)=>{
     const q={...input.rows[i]};
     for(const k of ['original','ambient','weather','standard','full','embedded','project','available','added','value'])q[k]=sum(list,v=>v.rows[i][k]);
+    if(!cn&&o.projectRevisions)q.revision=sum(list,v=>v.rows[i].revision);
     return q;
   });
   const future=rows.filter(x=>year(x.ym)>year(t));
@@ -193,8 +207,11 @@ function monthly(fc,o){
     const dates=pair(q.ym)?[shift(q.ym,-1),q.ym]:[q.ym];
     for(const ym of dates){
       const part=dates.length===1?1:ym.endsWith('-01')?share/100:1-share/100;
-      const full=o.includeProjects&&fc.id!=='cn'?sum(fc.plans.filter(p=>fc.list.some(a=>a.id===p.region)),p=>P.energy(p,ym)):0;
-      const planned=o.includeProjects&&fc.id!=='cn'?q.full:0;
+      // 1—2月统计口径合并，投产和停运仍以各自然月的实际天数分配。
+      const revision=q.revision||0,jan=q.revisionJan||0;
+      const monthlyRevision=dates.length===1?revision:ym.endsWith('-01')?jan:revision-jan;
+      const full=(o.includeProjects&&fc.id!=='cn'?sum(fc.plans.filter(p=>fc.list.some(a=>a.id===p.region)),p=>P.energy(p,ym)):0)+monthlyRevision;
+      const planned=(o.includeProjects&&fc.id!=='cn'?q.full:0)+revision;
       const added=sum(fc.list,a=>netLoad(o,a.id,ym,false));
       const amount=(q.value-planned-q.added)*part+full+added;
       check(amount>0&&Number.isFinite(amount),'缺少有效的分月电量');

@@ -245,8 +245,17 @@ function exportsFor(r,k){
       if(a.id==='sum'&&loss!=='')data.push([...prefix,(year(p.asOf)+i)+' 年','','','','','',v+Number(loss),'含额外线损',loss]);
     }
   }
-  for(const v of data.slice(1))v.push(book.title,opts.summer,opts.winter,k==='national'?'全国不计项目':opts.includeProjects?('利用水平 '+opts.util+'%，推迟 '+opts.delay+' 个月'):'不计入');
-  return R.encode(data);
+  for(const v of data.slice(1))v.push(book.title,opts.summer,opts.winter,k==='national'?'全国不计项目':(opts.includeProjects?('统一计划利用水平 '+opts.util+'%，推迟 '+opts.delay+' 个月'):'不计统一计划')+(opts.projectRevisions?'，另见单项修正明细':''));
+  if(k!=='national'&&opts.projectRevisions){
+    data.push([],['单项修正','地区','项目','月份','本次项目电量或减量（万千瓦时）','已包含','实际净修正','披露日','来源','采纳依据']);
+    for(const e of root.ProjectRevisions.active(r,opts)){
+      if(p.id!=='sum'&&e.region!==p.id)continue;
+      for(const x of root.ProjectRevisions.lines(e,opts.includeProjects?p.plans:[])){
+        if(x.month>p.asOf&&x.month<=p.rows.at(-1).ym)data.push([e.id,names[e.region],e.name,x.month,x.new,x.embedded,x.net,e.published,e.url,e.reason]);
+      }
+    }
+  }
+  return R.encode(data.map(line=>line.map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v)));
 }
 function sector(r){
   const id=opts.sector,a=r.areas[id],z=F.sectors(r,id,root.SectorCore);
@@ -317,7 +326,7 @@ async function mount(host,k,legacy){
         btn('current','滚动测算',archive?'':'rr-main')+btn('archive','完整专题与回测 · '+r.base,archive?'rr-main':'')+link('updates','更新与核对'))+
         '<span>'+(archive?'当前为归档复盘':masterText(r))+(session.local.length?'　·　本地补录 '+session.local.length+' 条':'')+'</span></div>';
       const panel=archive?notice('以下为 '+r.base+' 固定研究版本。补录和滚动调整仅在“滚动测算”中生效，历史回测数据与专题参数保持不变。'):
-        renderers[k](r,k)+ (k==='updates'?'':notice('按当前资料重算，温度敏感系数沿用 '+r.base+' 归档。调整仅在本标签有效。历史曲线、详细方法和原专题导出可在“完整专题与回测”中查看。'));
+        (k==='monthly'?UI().projectTrace(r,opts,opts.region):'')+renderers[k](r,k)+ (k==='updates'?'':notice('按当前资料重算，温度敏感系数沿用 '+r.base+' 归档。调整仅在本标签有效。历史曲线、详细方法和原专题导出可在“完整专题与回测”中查看。'));
       const opened=new Set(Array.from(host.querySelectorAll?.('.rr details[open] > summary')||[],n=>n.textContent));
       host.innerHTML='<div class="rr">'+(archive?'':UI().bar(k))+banner+'<div data-rerror role="alert"></div>'+panel+'</div>'+(archive?'<div data-rarchive></div>':'');
       for(const s of host.querySelectorAll?.('.rr details > summary')||[])if(opened.has(s.textContent))s.parentNode.open=true;

@@ -1,5 +1,6 @@
 /* 稳健性分析只使用本地资料。分离价格变化、实物约束和研究包回读。 */
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const R=require('../monthly-register'),S=require('../research-scenarios'),K=require('../peak-risk'),C=require('../peak-calibration');
 const F=require('../rolling-forecast'),I=require('../indicator-register'),X=require('../interchange'),P=require('../study-package');
@@ -121,9 +122,9 @@ test('导出含情景、分省和双口径临界价格，文本防止表格公�
   assert.doesNotMatch(read('robustness.js')+read('peak-risk-ui.js'),/localStorage|sessionStorage|indexedDB|sendBeacon/);
 });
 test('旧包可复算。本轮教学包与导出表一致，能识别参数和程序变化',async()=>{
-  const prior=await P.read(read('docs/branch1-cost-study.json'));assert.ok((await P.verify(prior,archive)).ok);
+  const prior=await P.read(read('docs/branch1-cost-study.json'));assertArchive(await P.verify(prior,archive));
   const doc=await P.read(read('docs/branch1-robustness-study.json')),st=doc.session;
-  const verified=await P.verify(doc,archive);assert.ok(verified.ok);
+  assertArchive(await P.verify(doc,archive));await assertReexport(P,doc,archive);
   assert.equal(doc.snapshot.results[13]['稳健性 全部达标方案数'],3);
   const items=st.book.items.map(x=>({key:x.id,label:x.title,settings:x.settings,plan:st.risks.find(y=>y.id===x.id).plan}));
   const q=items.find(i=>i.key===st.book.active),opt=q.settings;
@@ -185,7 +186,7 @@ test('首页与成本页互通，独立预览、切换目标和已存研究包�
   const teaching=(await P.read(read('docs/branch1-robustness-study.json'))).session;
   ui.workspace.restore(teaching,[]);await ctx.PeakRiskUI.mount(host);shows('已存方案');shows('27,997.76');
   const restored=await P.verify(await P.read(read('docs/branch1-robustness-study.json')),archive,ui.workspace.capture());
-  assert.ok(restored.ok,JSON.stringify(restored.failed.slice(0,2)));
+  assertArchive(restored);
   action('rbCost');action('costClear');assert.equal(ui.risk.robust(),null);assert.equal(ui.risk.cost(),null);
   ui.workspace.restore(saved,[]);await ctx.PeakRiskUI.mount(host);
   action('relief','prTab');action('rvDemo');action('robust','prTab');shows('独立预览');shows('3 / 13');

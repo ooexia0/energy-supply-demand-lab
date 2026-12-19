@@ -1,5 +1,6 @@
 /* 保供成本离线回归。使用归档数据和教学假设。 */
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const R=require('../monthly-register'),S=require('../research-scenarios'),K=require('../peak-risk'),C=require('../peak-calibration');
 const F=require('../rolling-forecast'),I=require('../indicator-register'),X=require('../interchange'),P=require('../study-package');
@@ -92,9 +93,9 @@ test('导出保留范围、出处、受端电量与实物量，文本字段按�
 });
 test('旧包与本轮教学包均可复验，改变单价、目标、程序或核对值能识别，窗口外不沿用旧结果',async()=>{
   const old=await P.read(read('docs/branch1-endurance-study.json'));
-  assert.ok((await P.verify(old,archive)).ok);
+  assertArchive(await P.verify(old,archive));
   const body=await P.read(read('docs/branch1-cost-study.json'));
-  assert.ok((await P.verify(body,archive)).ok);
+  assertArchive(await P.verify(body,archive));await assertReexport(P,body,archive);
   const st=body.session,x=body.snapshot.results[13];
   assert.equal(x['成本比较 达标数'],4);close(x['保供成本 3 增量成本'],12989.52213336);
   const drift=await P.verify(body,{...archive,manifest:{...manifest,'cost-study.js':'changed.js'}});

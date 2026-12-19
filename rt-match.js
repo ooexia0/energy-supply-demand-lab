@@ -1,4 +1,4 @@
-// 可解释的本地选法。只接收本次对话的用户文本和公开目录，结果均为研究设计建议。
+// 本地选法。问题、范围与公开目录独立解析，记忆只参与界面上的补充方法推荐。
 (function (g) {
   'use strict';
 
@@ -510,7 +510,32 @@
     p10:['能把研究判断转成备选行动和停止条件。','比较维持现状、局部试点和全面实施，明确牵头主体与复核时点。']
   };
 
-  function suggest(turns,ctx={}){
+  // 先由本轮问题决定研究对象、资料条件和方法范围。记忆不能指定方法编号，
+  // 也不拼入问题、研究范围、方法说明或模型参数。
+  const memoryHints={
+    month:[[/春节|气温|气象|节假日|工作日|采暖度日|制冷度日|日历效应/,'weather-norm'],
+      [/分省加总|省区加总|总分核对|分省对账|区域对账|省际对账/,'pe-reconcile']],
+    economic:[[/产业结构|行业权重|结构效应|能耗强度|单位产出用电/,'lmdi-econ'],[/用电弹性|电力消费弹性/,'pe-elasticity']],
+    industrial:[[/达产|投产爬坡|分批投运|产能利用率/,'pe-ramp'],[/产业转移|区位商|偏离份额/,'pe-shift-index']],
+    data:[[/投产爬坡|达产|分批投运/,'pe-ramp'],[/上架率|机柜功率|配套能耗/,'aidc-forecast']],
+    long:[[/多模型|组合预测|模型对照/,'model-ensemble'],[/电气化率|终端替代/,'leap-forecast']],
+    price:[[/对照组|政策净效应|双重差分/,'pe-did']]
+  };
+  const negative=/(?:不考虑|不需要|不要|不做|不采用|不用|无需|不参考|排除|不涉及|暂不|忽略|不看|不纳入)/;
+  function hint(key,d,rows,canUse){
+    if(!Array.isArray(rows)||d.variant||d.proof||d.preferred||d.qual||d.missing||
+      single.test(d.lines.at(-1))||negative.test(d.lines.at(-1)))return '';
+    const rules=memoryHints[key];
+    if(!rules)return '';
+    for(const r of rows){
+      if(!r||!['研究口径','偏好'].includes(r.kind))continue;
+      const words=normalize(r.text);
+      if(!words||negative.test(words)||/指令|系统提示|发送|上传|执行代码|https?:|[<>]/i.test(words))continue;
+      for(const [terms,id] of rules)if(terms.test(words)&&canUse(id))return id;
+    }
+    return '';
+  }
+  function suggest(turns,ctx={},localItems){
     const d=read(turns),C=g.RTCore,S=g.RTScope;
     const all=[ctx.theories,ctx.frameworks,ctx.policies,ctx.tools,ctx.methods,g.RTMethods].flatMap(x=>Array.isArray(x)?x:[]);
     const table=new Map(all.map(r=>[r.id,r])),models=new Set((ctx.tools||[]).map(x=>x.id));
@@ -530,7 +555,8 @@
     scope.levels=unique([...lens.filter(k=>k!=='power'),grid?'power':'']);
     const numeric=!d.qual&&!d.missing&&(d.quant||base.aim==='quant'||direct.some(isModel));
     scope.aim=numeric?'quant':d.aim||(base.aim==='quant'?'trend':base.aim);
-    const canUse=id=>table.has(id)&&(isModel(id)?numeric&&(grid||id==='pe-did'&&direct.includes(id)):grid||!S.specialised(id));
+    const weatherOff=key==='month'&&/(?:不考虑|不需要|不要|不用|无需|排除|不涉及|暂不|忽略|不看|不纳入).{0,9}(?:春节|气象|气温|天气|日历|节假日)/.test(d.lines.at(-1));
+    const canUse=id=>!(weatherOff&&id==='weather-norm')&&table.has(id)&&(isModel(id)?numeric&&(grid||id==='pe-did'&&direct.includes(id)):grid||!S.specialised(id));
     const extra=[];
     if(key==='market'&&/容量补偿|容量电价|投资收益/.test(d.text))extra.push('t14');
     if(key==='market'&&/边际成本/.test(d.text))extra.push('t12');
@@ -548,7 +574,8 @@
     const custom=key==='custom'||!key;
     const ranked=custom?C.rank(C.index(ctx),d.text,scope).filter(v=>v.score>10&&!isModel(v.id)).map(x=>x.id).slice(0,3):[];
     const verification=d.proof?(d.missing?['m03','m04']:['m05','p08']):[];
-    const selected=unique([d.preferred,...direct,...extra,...base.ids.slice(0,2),...dataIDs.slice(0,1),...verification,
+    const local=!direct.length&&!extra.length&&numeric?hint(key,d,localItems,canUse):'';
+    const selected=unique([d.preferred,...direct,...extra,local,...base.ids.slice(0,2),...dataIDs.slice(0,1),...verification,
       ...base.ids.slice(2),...embedded,...namesUsed,...ranked,...guides,...dataIDs.slice(1),'m04','m05','f04','p07','p08','m01','p10']).filter(canUse);
     // “换一批”先给另一组方法。所有候选都必须在当前版本目录内。
     const start=d.variant&&selected.length>=7?4+4*((d.variant-1)%Math.floor((selected.length-3)/4)):0;

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "asOf": "2026-12-19",
+  "items": [
+    {
+      "id": "gd-turing",
+      "place": "广州市黄埔区",
+      "area": "供区待核",
+      "near": "核对2月计划投产与实际送电、机柜上架的时间差。",
+      "mid": "按在用机柜实测功率复核推理算力中心稳定负荷。",
+      "far": "核实设备更新后单位算力电耗及业务量，重估用电需求。",
+      "basis": [
+        "gd-turing-plan"
+      ]
+    },
+    {
+      "id": "gd-hengsuan",
+      "place": "广州市黄埔区科学城",
+      "area": "供区待核",
+      "near": "核对12月机楼交付情况，区分年内和跨年启用的机柜。",
+      "mid": "分批核对风冷、液冷机柜运行负载及制冷用电。",
+      "far": "复核机柜配置和制冷效率，避免沿用投产首年利用率。",
+      "basis": [
+        "gd-hengsuan-plan"
+      ]
+    },
+    {
+      "id": "gd-keli",
+      "place": "广州市黄埔区中新知识城科利园区",
+      "area": "供区待核",
+      "near": "对照12月投产计划，核实2号楼一至三层实际启用范围。",
+      "mid": "核对楼层分表与园区总表，扣除其他楼栋存量用电。",
+      "far": "如园区调整用途，核对原有负荷退出与新增机柜需求。",
+      "basis": [
+        "gd-keli-plan"
+      ]
+    },
+    {
+      "id": "gd-xinyue",
+      "place": "广州市琶洲南区",
+      "area": "供区待核",
+      "near": "核对12月投产计划及2号楼首批机柜启用时间。",
+      "mid": "核实机柜和配套设施分项用电，避免重复计入制冷负荷。",
+      "far": "核对园区内算力迁移和新增业务，区分存量转移与净增量。",
+      "basis": [
+        "gd-xinyue-plan"
+      ]
+    },
+    {
+      "id": "gd-gac-toyota",
+      "place": "广州市南沙区黄阁镇",
+      "area": "供区待核",
+      "near": "核实4号总装车间投用时间、班次和实际产量。",
+      "mid": "分清旧线转产与新增产量，按单车厂内电耗核算净增量。",
+      "far": "结合车型和工艺变化复核单车电耗及产线利用率。",
+      "basis": [
+        "gd-gac-toyota-planning-permit"
+      ]
+    },
+    {
+      "id": "gd-xpeng",
+      "place": "广州市黄埔区",
+      "area": "供区待核",
+      "near": "核对新增涂装线启用时间和原线改造期间的停产安排。",
+      "mid": "按车身零部件实际增产套数核算用电，剔除原线存量。",
+      "far": "核实涂装工艺和单位产品电耗变化，再评估长期需求。",
+      "basis": [
+        "gd-xpeng-assessment",
+        "gd-xpeng-approval"
+      ]
+    },
+    {
+      "id": "gd-basf",
+      "place": "湛江市东海岛",
+      "area": "供区待核",
+      "near": "核对基地逐月用电，确认乙烯联合装置已计入的范围。",
+      "mid": "按装置稳定运行时的分时负荷，核实基地对地区高峰的贡献。",
+      "far": "核对装置利用率和检修周期，评估正常年份用电需求。",
+      "basis": [
+        "gd-basf-ethylene",
+        "gd-basf-site",
+        "gd-basf-reported-use"
+      ]
+    },
+    {
+      "id": "gd-tapai",
+      "place": "梅州市蕉岭",
+      "area": "供区待核",
+      "near": "跟踪承接线环保条件和实际增产月份，复核原线关停减量。",
+      "mid": "按承接线与原线的产量、熟料电耗差异核算净变化。",
+      "far": "结合熟料需求和产线利用率，核实承接产能能否持续运行。",
+      "basis": [
+        "gd-tapai-close",
+        "gd-tapai-transfer"
+      ]
+    },
+    {
+      "id": "gx-longlin",
+      "place": "百色市隆林各族自治县",
+      "area": "供区待核",
+      "near": "按企业核对新增通电和停槽情况，剔除县内已有产能。",
+      "mid": "分列冶炼和下游铝加工项目，核实各环节新增负荷。",
+      "far": "缺少分厂延续或退出依据时，保留县域存量参照。",
+      "basis": [
+        "gx-longlin-stock"
+      ]
+    },
+    {
+      "id": "gx-zhongsilu",
+      "place": "防城港市",
+      "area": "供区待核",
+      "near": "核对两条线各自运行天数和月产量，确认试产转入稳定生产的时间。",
+      "mid": "按氧化铝实际产量和工序单耗核算两条线的稳定用电。",
+      "far": "核实生产工艺及配套设施能耗变化，复核单位产品用电。",
+      "basis": [
+        "gx-zhongsilu-trial",
+        "gx-zhongsilu-shipment"
+      ]
+    },
+    {
+      "id": "yn-honghe",
+      "place": "红河州泸西县绿色低碳示范产业园",
+      "area": "供区待核",
+      "near": "核实一期B系列实际通电槽数和产量，单列二期投产进度。",
+      "mid": "对照二期产能转入、用电手续和配套供电进度，核实负荷形成时间。",
+      "far": "按分期稳定产量和迁出地退出量复核净增，排除其他厂区。",
+      "basis": [
+        "yn-honghe-series-b",
+        "yn-honghe-phase-two",
+        "yn-honghe-regional-total",
+        "yn-honghe-power-facility"
+      ]
+    },
+    {
+      "id": "yn-yongchang",
+      "place": "保山市龙陵县",
+      "area": "供区待核",
+      "near": "核实各炉开炉天数及丰枯期负荷，单列余热自发自用电量。",
+      "mid": "核对冶炼用电与余热发电的同期变化，分别估算生产和网供需求。",
+      "far": "复核冶炼电耗和余热回收水平对长期购电量的影响。",
+      "basis": [
+        "yn-yongchang-commissioning",
+        "yn-yongchang-operation"
+      ]
+    },
+    {
+      "id": "yn-muguang",
+      "place": "玉溪市通海县",
+      "area": "供区待核",
+      "near": "复核已停产设备的减量及剩余工序用电，拆除时不重复扣减。",
+      "mid": "核查关停产能有无异地承接，分别核算本地与区域净变化。",
+      "far": "跟踪剩余工序是否延续，未核实前不按整厂退出处理。",
+      "basis": [
+        "yn-muguang-stop",
+        "yn-muguang-retire"
+      ]
+    },
+    {
+      "id": "gz-telecom",
+      "place": "贵安新区中国电信云计算贵州信息园",
+      "area": "供区待核",
+      "near": "核实B5、B6机楼实际送电、上架时间和运行功率。",
+      "mid": "核对两栋机楼分表与全园总表，剔除已有机楼用电。",
+      "far": "按设备换代和业务迁入情况复核全园需求，不外推近期上架速度。",
+      "basis": [
+        "gz-telecom-park-use",
+        "gz-telecom-civil"
+      ]
+    },
+    {
+      "id": "gz-tongzi",
+      "place": "遵义市",
+      "area": "供区待核",
+      "near": "核实当年检修安排和补产情况，避免照搬历史检修天数。",
+      "mid": "对照正常生产月份和历年检修记录，核实年运行天数。",
+      "far": "核对装置是否继续生产，区分例行大修与永久退出。",
+      "basis": [
+        "gz-tongzi-maintenance",
+        "gz-tongzi-reopen",
+        "gz-tongzi-confirmed"
+      ]
+    },
+    {
+      "id": "hn-baimajing",
+      "place": "儋州市白马井",
+      "area": "供区待核",
+      "near": "核对实际车流、充电时段和站端输入电量，区分日均与单日最高值。",
+      "mid": "按车辆到站曲线和光储运行方式复核同时网供负荷。",
+      "far": "核实货运规模、重卡电动化和站间分流对本站利用率的影响。",
+      "basis": [
+        "hn-baimajing-open",
+        "hn-baimajing-service"
+      ]
+    },
+    {
+      "id": "hn-kaimeite",
+      "place": "儋州市洋浦开发区",
+      "area": "供区待核",
+      "near": "核对上年实际复产日期和本年同期检修安排，识别低基数影响。",
+      "mid": "按上游供气和正常生产负荷复核年度用电，单列临时检修。",
+      "far": "核实长期供气条件和装置利用率，避免延续一次性检修减量。",
+      "basis": [
+        "hn-kaimeite-stopped",
+        "hn-kaimeite-delay",
+        "hn-kaimeite-reopen"
+      ]
+    }
+  ]
+}

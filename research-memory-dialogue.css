@@ -1,0 +1,16 @@
+/* 选法页的本地参考，与方法库回答及外发预览分开。 */
+.rc-view .rc-memory{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 14px;padding:8px 13px;border:1px solid #d6e6e4;border-radius:10px;background:#f4faf9;color:#34545a;font-size:13px;overflow-wrap:anywhere}
+.rc-view .rc-memory b{color:#124f49;max-width:100%;font-size:14px}
+.rc-view .rc-memory small{margin-left:auto;font-size:12.5px;color:#48636a}
+.rc-memo-row{display:flex;justify-content:flex-end;margin-top:5px}
+.rc-memo-row:empty{display:none}
+.rc-view .rc-memo-row button{padding:3px 10px;font-size:12.5px}
+.rc-view .rc-memo{margin-top:12px;max-width:100%;padding:11px 14px;border:1px solid #d3e8df;border-radius:8px;background:#f3faf5;color:#274e48;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.rc-memo details{margin-top:5px}
+.rc-memo summary{cursor:pointer;color:#16675e}
+.rc-memo [data-rc-local-pick]{margin:5px 0}
+.rc-memo [data-rc-local-pick] a{font-weight:650;color:#00685b;text-decoration:underline;text-underline-offset:3px}
+.rc-memo-entry{border-top:1px solid #dcece6;padding:7px 0 0;margin-top:6px;white-space:pre-wrap}
+.rc-memo-entry small{display:block;margin-top:3px;font-size:12px;color:#53676a}
+@media(max-width:680px){.rc-view .rc-memory small{margin-left:0}.rc-view .rc-memory{padding:8px 10px;gap:4px 9px}.rc-view .rc-memo{padding:10px}}
+@media print{.rc-view :is(.rc-memory,.rc-memo,.rc-memo-row){display:none!important}}

@@ -39,7 +39,7 @@ function calendar(r,p,o={}){
   const shares=p.list.map(fc=>{
     const info=A.spring(r,fc.id,y);
     const q=fc.rows.find(x=>pair(x.ym));
-    return {name:fc.name,info,volume:q.value-(o.includeProjects?q.full:0)-q.added};
+    return {name:fc.name,info,volume:q.value-(o.includeProjects?q.full:0)-(q.revision||0)-q.added};
   });
   if(shares.some(x=>!x.info))return null;
   return {...shares[0].info,shares,share:Math.round(2*sum(shares,x=>x.info.share*x.volume)/sum(shares,x=>x.volume))/2};
@@ -89,7 +89,9 @@ function recheck(r,p,o){
   });
   const stress=offset=>S.calculate(r,{...o,[id==='cn'?'cnShift':'shift']:Math.max(-10,Math.min(10,extra+offset))},id,t);
   const low=S.monthly(stress(-1),o),high=S.monthly(stress(1),o);
-  const plain=S.calculate(r,{...o,shift:0,cnShift:0,summer:0,winter:0,includeProjects:false,loads:{}},id,t);
+  const plainOptions={...o,shift:0,cnShift:0,summer:0,winter:0,includeProjects:false,loads:{}};
+  delete plainOptions.projectRevisions;
+  const plain=S.calculate(r,plainOptions,id,t);
   const months=S.monthly(p,o).map((x,i)=>{
     const j=p.rows.findIndex(q=>q.ym===x.period),lead=j+1;
     const band=A.interval(trace,method,lead,pair(x.period));

@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "asOf": "2026-12-19",
+  "candidates": [
+    {
+      "id": "lead-6c6c6febaa48515ad099",
+      "projectId": null,
+      "region": "yn",
+      "title": "云南雄业水泥有限责任公司日产4500吨水泥熟料生产线补充产能项目产能置换方案的公示",
+      "type": "置换",
+      "signals": [
+        "置换"
+      ],
+      "source": "曲靖市工业和信息化局",
+      "url": "https://www.qj.gov.cn/html/2026/tzgg_1218/278828.html",
+      "published": "2026-12-18",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "曲靖市工业和信息化局",
+          "url": "https://www.qj.gov.cn/html/2026/tzgg_1218/278828.html",
+          "published": "2026-12-18",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及置换。分别核实旧线退出和新线投产。",
+      "brief": "云南雄业水泥熟料生产线产能置换方案进入公示期，拟补充产能。需核实退出和承接进度。"
+    },
+    {
+      "id": "lead-4bf0160c95e8887206e2",
+      "projectId": null,
+      "region": "gz",
+      "title": "贵州省能源局关于自愿申请关闭煤矿的通告（2026年第2批）",
+      "type": "退出",
+      "signals": [
+        "退出"
+      ],
+      "source": "贵州省能源局",
+      "url": "https://nyj.guizhou.gov.cn/xwzx/gsgg/202612/t20261214_91202853.html",
+      "published": "2026-12-14",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "贵州省能源局",
+          "url": "https://nyj.guizhou.gov.cn/xwzx/gsgg/202612/t20261214_91202853.html",
+          "published": "2026-12-14",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及退出。区分停产、拆除和披露日期。",
+      "brief": "贵州公布本批3座煤矿关闭退出名单。需核实各矿停产月份及通风、排水等剩余用电。"
+    },
+    {
+      "id": "lead-3193c87d4b6f378bd485",
+      "projectId": null,
+      "region": "gd",
+      "title": "恒申新材高性能聚酰胺差异化纤维智能制造项目正式开车",
+      "type": "投产",
+      "signals": [
+        "投产"
+      ],
+      "source": "江门市新会区人民政府",
+      "url": "https://www.xinhui.gov.cn/zwgk/xhdt/bddt/content/post_3602033.html",
+      "published": "2026-12-14",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "江门市新会区人民政府",
+          "url": "https://www.xinhui.gov.cn/zwgk/xhdt/bddt/content/post_3602033.html",
+          "published": "2026-12-14",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及投产。区分试产、投产和稳定运行。",
+      "brief": "江门恒申新材聚酰胺生产线于10月通电试产、12月正式开车，需区分试产用电和新增用电。"
+    },
+    {
+      "id": "lead-197e78f286b4ad7f5cf1",
+      "projectId": null,
+      "region": "gz",
+      "title": "铜仁：厚植营商沃土 撬动招商之兴",
+      "type": "建设",
+      "signals": [
+        "建设",
+        "计划"
+      ],
+      "source": "铜仁网（微铜仁）",
+      "url": "https://www.tongren.gov.cn/2026/1211/357210.shtml",
+      "published": "2026-12-11",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "铜仁网（微铜仁）",
+          "url": "https://www.tongren.gov.cn/2026/1211/357210.shtml",
+          "published": "2026-12-11",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及建设、计划。土建或设备进度不能替代送电和投产记录。",
+      "brief": "贵州凯金新能源二期锂电池材料项目在推进场平与环评。现有产线用电与二期需求需分别核实。"
+    },
+    {
+      "id": "lead-a2df933215dcfbddde9f",
+      "projectId": null,
+      "region": "gd",
+      "title": "喜报！清溪投资6.65亿元产业园全面投产",
+      "type": "置换",
+      "signals": [
+        "置换",
+        "投产"
+      ],
+      "source": "东莞市清溪镇人民政府",
+      "url": "https://www.dg.gov.cn/qingxi/jjqx/qxyw/content/post_4612283.html",
+      "published": "2026-12-02",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "东莞市清溪镇人民政府",
+          "url": "https://www.dg.gov.cn/qingxi/jjqx/qxyw/content/post_4612283.html",
+          "published": "2026-12-02",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及置换、投产。分别核实旧线退出和新线投产。",
+      "brief": "东莞朗泰通集团电池产业园整体搬迁后全面投产。需对照旧址减量和新址实际用电。"
+    },
+    {
+      "id": "lead-2f2327fda21555389580",
+      "projectId": null,
+      "region": "gx",
+      "title": "市领导到隆林开展相关工作调研",
+      "type": "建设",
+      "signals": [
+        "建设"
+      ],
+      "source": "隆林各族自治县政府（隆林融媒体中心）",
+      "url": "https://www.longlin.gov.cn/index.php?c=show&id=89442",
+      "published": "2026-11-26",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "隆林各族自治县政府（隆林融媒体中心）",
+          "url": "https://www.longlin.gov.cn/index.php?c=show&id=89442",
+          "published": "2026-11-26",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及建设。土建或设备进度不能替代送电和投产记录。",
+      "brief": "广西安喆尔新材料铝合金杆线材生产线项目仍在建设，需与同一报道中的电解铝项目分别跟踪。"
+    },
+    {
+      "id": "lead-a9939fb9186e66e1e1dd",
+      "projectId": null,
+      "region": "hn",
+      "title": "一条千亿级产业链的“内生韧性”",
+      "type": "复产",
+      "signals": [
+        "复产",
+        "检修"
+      ],
+      "source": "海南日报",
+      "url": "https://news.hndaily.cn/html/2026-11/24/content_58464_20048273.htm",
+      "published": "2026-11-24",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "海南日报",
+          "url": "https://news.hndaily.cn/html/2026-11/24/content_58464_20048273.htm",
+          "published": "2026-11-24",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及复产、检修。核实实际恢复日期和复产负荷。",
+      "brief": "海南炼化装置完成检修，11月10日转入正常生产。上游复产时间不能直接套用于下游企业。"
+    },
+    {
+      "id": "lead-bd3745d5f379cb8b4e57",
+      "projectId": null,
+      "region": "yn",
+      "title": "江川区聚力打造现代产业激活发展新引擎",
+      "type": "投产",
+      "signals": [
+        "投产",
+        "建设"
+      ],
+      "source": "玉溪市人民政府（玉溪网）",
+      "url": "https://www.yuxi.gov.cn/yxs/xqjcq/20261112/1688878.html",
+      "published": "2026-11-12",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "玉溪市人民政府（玉溪网）",
+          "url": "https://www.yuxi.gov.cn/yxs/xqjcq/20261112/1688878.html",
+          "published": "2026-11-12",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及投产、建设。区分试产、投产和稳定运行。",
+      "brief": "玉溪坤天新能源锂电池负极材料项目已有12万吨产能投产，二期二阶段8万吨在建。需分期核实。"
+    }
+  ],
+  "reviews": [
+    {
+      "projectId": "gd-basf",
+      "region": "gd",
+      "reviewOn": "2026-12-21",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gx-zhongsilu",
+      "region": "gx",
+      "reviewOn": "2026-12-21",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gz-telecom",
+      "region": "gz",
+      "reviewOn": "2026-12-21",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "hn-kaimeite",
+      "region": "hn",
+      "reviewOn": "2026-12-21",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "yn-honghe",
+      "region": "yn",
+      "reviewOn": "2026-12-21",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-gac-toyota",
+      "region": "gd",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-tapai",
+      "region": "gd",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-xpeng",
+      "region": "gd",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gx-longlin",
+      "region": "gx",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "hn-baimajing",
+      "region": "hn",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "yn-muguang",
+      "region": "yn",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "yn-yongchang",
+      "region": "yn",
+      "reviewOn": "2026-12-28",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-turing",
+      "region": "gd",
+      "reviewOn": "2027-01-04",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gz-tongzi",
+      "region": "gz",
+      "reviewOn": "2027-01-04",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-hengsuan",
+      "region": "gd",
+      "reviewOn": "2027-11-01",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-keli",
+      "region": "gd",
+      "reviewOn": "2027-11-01",
+      "due": false,
+      "reason": "建议复核"
+    },
+    {
+      "projectId": "gd-xinyue",
+      "region": "gd",
+      "reviewOn": "2027-11-01",
+      "due": false,
+      "reason": "建议复核"
+    }
+  ],
+  "archive": []
+}

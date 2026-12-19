@@ -1,0 +1,156 @@
+/* 统一研究助手。对话框独立于正文，关闭后保留原页面和工具状态。 */
+.ra-dialog{
+  --ra-ink:#173640;--ra-teal:#00695f;--ra-dark:#103e43;--ra-sub:#536e75;--ra-line:#d9e6e5;
+  --ra-tint:#eef7f4;--ra-light:#f5f8f9;
+  width:min(1150px,94vw);height:min(865px,91vh);height:min(865px,91dvh);margin:auto;padding:0;max-width:100vw;max-height:100dvh;
+  border:0;border-radius:18px;box-shadow:0 24px 94px #09292f59;color:var(--ra-ink);background:white;
+  font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  overflow:hidden;overflow-wrap:anywhere;overscroll-behavior:contain
+}
+.ra-dialog::backdrop{background:#0a2a3b68}
+body:has(.ra-dialog[open]){overflow:hidden}
+.ra-dialog *{min-width:0;box-sizing:border-box}
+.ra-dialog :is(p,h2,h3,h4,form,ul,table){margin:0;letter-spacing:normal;color:inherit;text-align:left}
+.ra-dialog :is(button,a,summary){cursor:pointer;color:var(--ra-teal);font:inherit;font-weight:600;text-decoration:none}
+.ra-dialog button{border:1px solid var(--ra-line);background:white;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;font-size:14px;border-radius:8px;box-shadow:none;line-height:1.55}
+.ra-dialog button:hover{border-color:#7baca7;background:#f0f8f6}
+.ra-dialog button:disabled{opacity:.5;cursor:default}
+.ra-dialog :is(button,a,summary,input):focus-visible,.ra-dialog [data-source]:focus{outline:3px solid #d88b23;outline-offset:2px}
+.ra-dialog :is(a,summary):hover{text-decoration:underline;text-underline-offset:3px}
+.ra-dialog svg{flex:none;display:block}
+.ra-dialog [hidden]{display:none!important}
+.ra-offline,.ra-dialog .ra-primary,.ra-dialog [data-ra-send]{color:white;background:#00695f;border:1px solid #00695f}
+.ra-offline{border-radius:9px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.5;padding:8px 13px;cursor:pointer;white-space:nowrap}
+.ra-dialog :is(.ra-primary,[data-ra-send]):hover,.ra-offline:hover{color:white;background:#084e4a}
+.ra-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.ra-top,.ra-top>div,.ra-dialog .ra-meta,.ra-actions,.ra-footer,.ra-preview label,.ra-answer .ra-byline,.ra-pending{display:flex;align-items:center;gap:9px}
+.ra-dialog .ra-top{padding:15px 22px;justify-content:space-between;border-bottom:1px solid var(--ra-line);background:linear-gradient(107deg,#113642,#0a514d);color:white}
+.ra-dialog .ra-top h2{color:white;font-size:21px;font-weight:700}
+.ra-dialog .ra-title>svg{width:27px;height:27px;color:#9ce6d8}
+.ra-top [data-ra-status]{font-size:12px;color:#c3e6df;border-left:1px solid #719797;margin-left:5px;padding-left:14px}
+.ra-dialog .ra-top button{color:white;border-color:#ffffff50;background:transparent}
+.ra-dialog .ra-top button:hover{background:#ffffff20}
+.ra-dialog .ra-top [data-ra=close]{border:0;padding:8px}
+.ra-top [data-ra=close] svg{width:22px;height:22px}
+.ra-main{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:0}
+.ra-dialog [data-ra-side]{border-right:1px solid var(--ra-line);padding:22px 16px 16px;display:flex;flex-direction:column;gap:12px;min-height:0;background:var(--ra-light);overflow:auto}
+.ra-project{display:grid;gap:8px;padding:3px 5px}
+.ra-project b{font-size:16px;line-height:1.55}
+.ra-project span,.ra-dialog .ra-recents p,.ra-recents small,.ra-caption,.ra-footer,.ra-dialog .ra-meta{font-size:13px;color:var(--ra-sub)}
+.ra-dialog .ra-mem-button{justify-content:flex-start;font-size:13px}
+.ra-dialog .ra-continue,.ra-dialog .ra-side-foot button,.ra-dialog .ra-recents button{justify-content:flex-start;background:transparent;border:0;padding:7px;gap:8px;text-align:left}
+.ra-dialog .ra-recents{padding:16px 0 8px;border-top:1px solid var(--ra-line);overflow:auto;flex:1;min-height:88px}
+.ra-dialog .ra-recents p{padding:0 6px 6px}
+.ra-dialog .ra-recents small{font-size:12px;white-space:nowrap;flex:none}
+.ra-recents>small{padding-left:6px}
+.ra-dialog .ra-recents button{width:100%;color:var(--ra-ink);font-size:13px;font-weight:500}
+.ra-recents button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ra-dialog :is(.ra-recents,.ra-side-foot) button:hover,.ra-dialog .ra-continue:hover{background:#e0eeea}
+.ra-side-foot:empty{display:none}
+.ra-side-foot{display:grid;gap:3px;padding-top:9px;border-top:1px solid var(--ra-line)}
+.ra-work{min-height:0;display:flex;flex-direction:column}
+.ra-mobile{display:none}
+.ra-dialog [data-ra-feed]{flex:1;position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:22px clamp(16px,3vw,44px) 16px;outline-offset:-3px}
+.ra-dialog .ra-welcome{max-width:720px;min-height:100%;display:flex;flex-direction:column;justify-content:center;margin:auto;padding:12px 0 24px}
+.ra-dialog .ra-welcome h3{font-weight:700;font-size:clamp(23px,2.2vw,30px);color:var(--ra-dark)}
+.ra-dialog .ra-welcome p{margin:5px 0 25px;color:var(--ra-sub)}
+.ra-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ra-dialog .ra-choices button{padding:19px 20px 20px;align-items:start;flex-direction:column;justify-content:start;text-align:left;min-height:123px;gap:9px;font-weight:500;color:var(--ra-ink);font-size:15px;line-height:1.6;border-radius:12px}
+.ra-choices span{display:flex;align-items:center;gap:7px;width:100%;color:var(--ra-teal);font-weight:700;font-size:14px}
+.ra-choices span svg:last-of-type{margin-left:auto;color:#77a69f}
+.ra-dialog .ra-case{display:flex;justify-content:flex-start;text-align:left;gap:12px;padding:12px 16px;background:var(--ra-tint);border-color:#d3e7e2;margin-top:14px;color:var(--ra-ink);font-weight:500}
+.ra-dialog .ra-case b{color:var(--ra-teal);flex:none}
+.ra-dialog .ra-case svg{margin-left:auto;color:var(--ra-teal)}
+.ra-dialog .ra-resume{padding:11px 17px;justify-content:start;gap:13px;background:var(--ra-tint);margin-bottom:15px;font-weight:400;text-align:left}
+.ra-resume b{display:block}
+.ra-resume svg:last-of-type{margin-left:auto}
+.ra-round{position:relative;margin:0 auto 32px;max-width:820px}
+.ra-user{background:#0c655e;color:white;border-radius:14px 14px 3px 14px;max-width:87%;width:fit-content;margin:0 0 17px auto;padding:11px 17px;white-space:pre-wrap}
+.ra-dialog .ra-byline{font-size:14px;color:var(--ra-teal);margin-bottom:11px;flex-wrap:wrap}
+.ra-byline span{color:var(--ra-sub);font-size:12px}
+.ra-dialog .ra-lead{font-weight:600;font-size:17px;line-height:1.7;margin:7px 0 11px}
+.ra-dialog p.ra-caption{font-size:13px;color:var(--ra-sub);margin:9px 0}
+.ra-model{padding:4px 0}
+.ra-scroll{overflow:auto;border:1px solid var(--ra-line);border-radius:10px}
+.ra-model table{border-spacing:0;border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}
+.ra-model :is(td,th){border:none;text-align:right;color:var(--ra-ink);background:white;padding:7px 11px;border-bottom:1px solid #e6eeed}
+.ra-model th:first-child{text-align:left;position:sticky;left:0;background:#f9fbfb}
+.ra-model thead th,.ra-model thead th:first-child{background:#eaf4f1;color:#225852;font-weight:600}
+.ra-model tbody tr:last-child>*{border-bottom:none}
+.ra-dialog .ra-source,.ra-dialog .ra-ai,.ra-dialog .ra-preview{margin:10px 0 12px;padding:15px 18px;border-radius:11px;border:1px solid var(--ra-line);background:white}
+.ra-dialog .ra-meta{gap:5px 12px;flex-wrap:wrap}
+.ra-meta b{color:var(--ra-teal)}
+.ra-dialog :is(.ra-source,.ra-ai,.ra-preview) h4{font-size:16px;margin:6px 0}
+.ra-dialog .ra-actions{gap:6px 14px;flex-wrap:wrap;font-size:13px}
+.ra-dialog .ra-source .ra-actions{margin-top:9px}
+.ra-dialog .ra-actions button{padding:6px 11px;font-size:13px}
+.ra-dialog .ra-link,.ra-dialog .ra-cite{border:none;padding:3px 0;font-size:13px;color:var(--ra-teal);background:none}
+.ra-dialog .ra-link:hover{text-decoration:underline}
+.ra-link svg{width:15px;height:15px}
+.ra-dialog .ra-hint,.ra-dialog .ra-next{background:#f1f7f6;color:#345855;font-size:14px;margin:10px 0 7px;border-radius:6px;padding:9px 12px}
+.ra-dialog .ra-next{border-left:3px solid #2e867b;border-radius:0 7px 7px 0}
+.ra-more,.ra-notes{font-size:14px;margin:12px 0}
+.ra-dialog summary{padding:3px 0}
+.ra-dialog summary svg{display:inline-block;vertical-align:middle;margin-right:5px}
+.ra-notes summary small{margin-left:10px;color:#6b787d;font-weight:500}
+.ra-note{padding:12px 15px;border:1px dashed #c0d4d4;border-radius:8px;margin:7px 0}
+.ra-note>div{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--ra-sub);font-size:13px}
+.ra-note p{white-space:pre-wrap}
+.ra-dialog .ra-tools{margin:14px 0 8px}
+.ra-dialog .ra-suggest button{border-color:transparent;font-size:13px;padding:6px 9px;background:var(--ra-light)}
+.ra-dialog .ra-suggest button:hover{background:#e1f0ed}
+.ra-dialog .ra-warning,.ra-dialog [data-ra-tip]{background:#fffaec;color:#854920;padding:8px 11px;margin:8px 0;font-size:14px;border-radius:7px}
+.ra-dialog .ra-ai{background:#f5f9fd;border-color:#cedeeb}
+.ra-dialog .ra-ai p{margin-top:9px}
+.ra-dialog .ra-cite{background:#e0edf7;padding:0 6px;color:#0d517f}
+.ra-dialog .ra-preview{background:#fcfaf4;border-color:#dfd8bb}
+.ra-dialog .ra-preview p{font-size:14px}
+.ra-dialog .ra-preview .ra-question{margin:9px 0;font-weight:600}
+.ra-preview label{font-size:13px;align-items:start;gap:9px;border-top:1px solid #d7dbd9;padding:11px 0}
+.ra-preview label b{display:block}
+.ra-dialog .ra-preview input{width:16px;height:16px;flex:none;accent-color:var(--ra-teal)}
+.ra-pending{justify-content:space-between;padding:10px 0;color:var(--ra-sub)}
+.ra-dialog .ra-composer{padding:8px clamp(16px,3vw,44px) 14px;background:white}
+.ra-dialog [data-ra-banner]:not(:empty){display:flex;align-items:center;gap:7px;padding:0 0 9px;font-size:13px}
+.ra-dialog [data-ra-banner] span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ra-dialog [data-ra-banner] button{font-size:13px;flex:none;padding:4px 7px}
+.ra-input{border:1px solid #91b6b0;background:white;border-radius:13px;padding:10px 12px;display:flex;gap:10px;align-items:end;box-shadow:0 4px 16px #174b480b}
+.ra-input:focus-within{border-color:#0e8171;box-shadow:0 0 0 2px #16827216}
+.ra-dialog textarea{flex:1;line-height:1.6;font:inherit;resize:vertical;min-height:51px;max-height:140px;border:0;box-shadow:none;padding:2px 3px;outline:none;background:white;color:var(--ra-ink)}
+.ra-footer{justify-content:space-between;margin-top:6px;font-size:12px}
+@media(max-width:850px){
+  .ra-dialog{width:98vw;height:96dvh;border-radius:13px}
+  .ra-main{grid-template-columns:minmax(0,1fr)}
+  .ra-dialog [data-ra-side]{display:none}
+  .ra-mobile{display:flex;padding:6px 12px;border-bottom:1px solid var(--ra-line);gap:6px;background:#f5f9f8}
+  .ra-mobile button{font-size:12px;padding:4px 6px;white-space:nowrap;flex:none;border:0;background:transparent}
+  .ra-mobile [data-ra-mobile]{flex:1;justify-content:start;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left}
+}
+@media(max-width:620px){
+  .ra-dialog{height:100dvh;width:100vw;border-radius:0;font-size:14px}
+  .ra-dialog .ra-top{padding:11px 14px}
+  .ra-dialog .ra-title h2{font-size:18px}
+  .ra-top [data-ra-status]{display:none}
+  .ra-dialog .ra-top button{padding:5px 7px;font-size:13px}
+  .ra-dialog [data-ra-feed]{padding:14px}
+  .ra-dialog .ra-welcome{justify-content:flex-start;padding:9px 0}
+  .ra-dialog .ra-welcome p{margin-bottom:13px}
+  .ra-choices{grid-template-columns:1fr;gap:9px}
+  .ra-dialog .ra-choices button{padding:12px 14px;min-height:0;gap:4px;font-size:14px}
+  .ra-dialog .ra-source,.ra-dialog .ra-preview,.ra-dialog .ra-ai{padding:12px}
+  .ra-dialog .ra-model :is(td,th){font-size:13px;padding:6px 9px}
+  .ra-dialog .ra-lead{font-size:15px}
+  .ra-dialog .ra-composer{padding:5px 11px 9px}
+  .ra-input{padding:7px;gap:6px}
+  .ra-dialog .ra-footer{font-size:11px;gap:5px}
+  .ra-dialog .ra-footer span:last-child{display:none}
+  .ra-dialog .ra-actions{gap:5px 9px}
+  .ra-dialog .ra-tools button{font-size:12px;padding:6px 8px}
+  .ra-dialog [data-ra-send]{padding:7px 9px}
+  .ra-offline{padding:6px 8px}
+}
+@media(max-width:400px){
+ .top-inner #aig-restore-pill[aria-label="AI 研究助手"]{font-size:0;padding:6px}
+ .top-inner #aig-restore-pill[aria-label="AI 研究助手"]::after{content:'AI 助手';font-size:12px}
+}
+@media print{.ra-dialog,.ra-dialog::backdrop,.ra-offline{display:none!important}}

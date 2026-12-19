@@ -32,14 +32,37 @@ test('八个方向都有入口，缺少市场观测时保留空值，历史索�
   assert.ok(m.rows.some(x=>x.name==='全社会用电量（单月）'&&x.region==='全国'&&x.published==='2026-11-23'));
 });
 test('按原始来源状态跟进失败记录，保留上次观测和实际统计期',()=>{
-  const m=material(),fails=m.status.filter(x=>x.status==='error').map(x=>x.id);
+  // 采集源与指标并非一一同名。固定异常源和各自的尝试日，避免日更改变用例含义。
+  const inputs={...assets};
+  const attempts=new Map([['brent','2026-12-13'],['henry','2026-12-14'],['gz-coal',at]]);
+  const ids=new Map([['intl-brent','brent'],['intl-henry','henry'],['gz-coal','gz-coal']]);
+  for(const key of ['energy','provinces']){
+    const block=assets[key];
+    const sources=block.sync.sources.map(s=>({...s,
+      status:attempts.has(s.id)?'error':s.id==='gd-dapeng-gas-purchase'?'archive':'ok',
+      lastAttempt:attempts.get(s.id)||at,lastSuccess:attempts.has(s.id)?first:at}));
+    const series=block.series.map(s=>ids.has(s.id)?{...s,points:s.points.filter(p=>p.period<=first)}:s);
+    inputs[key]={...block,series,sync:{...block.sync,sources}};
+  }
+  const m=material([],[],'latest',inputs);
+  const fails=m.status.filter(x=>x.status==='error').map(x=>x.id);
   const bad=Q.filtered(m.rows,{state:'采集异常'});
-  for(const x of bad){assert.ok(fails.includes(x.code));assert.ok(Number.isFinite(x.value));assert.ok(x.checked)}
-  const gz=assets.provinces.sync.sources.find(x=>x.id==='gz-coal');
-  const latest=assets.provinces.series.find(x=>x.id==='gz-coal').points.at(-1);
-  assert.equal(gz.status,'error');
-  assert.ok(gz.lastAttempt>latest.period);
-  assert.ok(bad.some(x=>x.code==='gz-coal'&&x.region==='贵州'&&x.period===latest.period&&x.checked===gz.lastAttempt));
+  assert.deepEqual(fails.sort(),[...attempts.keys()].sort());
+  assert.deepEqual(bad.map(x=>x.code).sort(),[...ids.keys()].sort());
+  for(const x of bad){
+    const sid=ids.get(x.code);
+    const series=[...inputs.energy.series,...inputs.provinces.series].find(s=>s.id===x.code);
+    const latest=series.points.at(-1);
+    assert.equal(x.checked,attempts.get(sid));
+    assert.ok(x.checked>latest.period);
+    assert.equal(x.region,series.region);
+    assert.equal(x.period,latest.period);
+    assert.equal(x.value,latest.value);
+    assert.ok(Number.isFinite(x.value));
+    assert.ok(m.tasks.some(t=>t.code===x.code));
+  }
+  assert.ok(bad.some(x=>x.code==='gz-coal'&&x.region==='贵州'));
+  assert.ok(m.rows.some(x=>x.code==='gd-dapeng-gas-purchase'&&x.state==='按期归档'));
   assert.ok(!m.tasks.some(x=>x.code==='gd-dapeng-gas-purchase'));
 });
 test('历史序列校验正常时展示真实末值，单位或时间不符时留空并登记',()=>{

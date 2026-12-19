@@ -76,10 +76,12 @@ function renderReport(item,stale){
   let actions='';
   if(stage&&!stale&&result.ok)actions='<p class="sp-warning">确认后将替换本标签页的工作方案、补录、预测台账和工作台草稿。需要保留原内容时，请先取消并保存现有研究包。</p>'+
     '<div class="sp-actions">'+button('apply','确认恢复',true)+button('cancel','取消')+'</div>';
-  if(result.migration)actions='<p class="sp-warning">'+(result.labUpgrade?
-    '识别到第 '+result.labVersion+' 轮工作台。原包摘要和其他核对项相符，工作台参数与草稿可恢复。旧成果会标为待更新，请返回专题重算并核对简报文字。':
-    '旧版程序与本版不同。底表、参数和原包结果均已逐项复算一致。')+
-    (mode.startsWith('已迁移')?'请另存新版研究包，原文件保持不变。':stage?'确认迁移后会替换当前标签页的方案、补录和预测台账，请另存新版研究包。':'如需迁移，请选择“恢复研究包”。')+'</p>'+
+  if(result.migration)actions='<p class="sp-warning">'+
+    (result.weatherUpgrade?'2026 年 11 月的分省和城市气象资料有修订。已用原版和新版资料分别复算，均与包内核对值一致。恢复后使用新版气象资料。':'')+
+    (result.labUpgrade?
+    '已核对第 '+result.labVersion+' 轮工作台的原始程序和记录。可恢复方案、专题参数和草稿。程序或资料变化涉及的旧成果须返回专题重算，再核对简报文字。':
+    '已识别旧版程序，方案参数和包内核对值均已复核。')+
+    (mode.startsWith('已迁移')?'请另存新版研究包，原文件保持不变。':stage?'确认迁移后将替换本页方案、补录、预测台账和工作台草稿。请先保存现有内容，迁移后另存新版研究包。':'如需迁移，请选择“恢复研究包”。')+'</p>'+
     (stage&&!stale?'<div class="sp-actions">'+button('apply','确认迁移旧版方案',true)+button('cancel','取消')+'</div>':'');
   else if(!result.ok)actions='<p class="sp-warning">'+(stage?'未恢复，原会话保留。请检查原平台版本、底表和模型参数。':'原会话未改动。请核对资料版本、补录及方案设置。')+
     (result.failed.length>8?' 已显示前 8 项，完整差异见核对报告。':'')+'</p>';
@@ -162,7 +164,7 @@ function mount(host,ws,b,draw){
         return;
       }
       if(!stage&&result.ok)ws.saved('已回读核对');
-      say(result.labUpgrade?'已识别旧工作台。请查看迁移范围和待更新提示。':
+      say(result.migration?'已核实可迁移的版本差异。请核对下方说明和原始记录。':
         stage&&result.ok?'已完成预检，请核对方案和资料后确认恢复。':
         result.ok?(root.LabRoundRecords?.changed()?'已纳入的内容核对一致。工作台尚有未纳入的内容，文件不包含这些改动。':'已纳入的研究内容与文件核对一致。'):'发现差异，请查看下方核对结果。',!result.ok||!!root.LabRoundRecords?.pending());
     });
@@ -201,7 +203,10 @@ function mount(host,ws,b,draw){
           const precheck=last;
           const key=ws.stamp();
           const post=await P.verify(body,env(b),ws.installed());
-          if((!post.ok&&!(result.migration&&post.migration))||key!==ws.stamp())throw Error('恢复复核不一致，本次未生效。');
+          // 恢复后的允许差异必须与用户确认的预检逐项相符。
+          if(post.ok!==result.ok||post.migration!==result.migration||post.labVersion!==result.labVersion||
+             post.weatherUpgrade!==result.weatherUpgrade||JSON.stringify(post.failed)!==JSON.stringify(result.failed)||
+             key!==ws.stamp())throw Error('恢复复核不一致，本次未生效。');
           post.time=new Date().toISOString();
           last={...precheck,stage:false,result:post,mode:'恢复后核对',stamp:key,revision:roll.packageContext().revision};
           if(result.migration){

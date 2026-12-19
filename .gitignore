@@ -4,3 +4,7 @@ _site/
 /backups/
 *.tmp
 data/weather/archive-cache/
+/data/tracking/decisions.json
+# Personal research memory must stay out of version control.
+research-memory-v1.json
+研究记忆_*.json

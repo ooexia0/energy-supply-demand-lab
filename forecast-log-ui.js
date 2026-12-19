@@ -53,6 +53,7 @@ function preview(r){
     return [title(q.id),q.asOf,F.label(x.ym),fmt(x.value),first?F.label(first.ym):'—',fmt(q.current),fmt(q.future)];
   });
   return section('当前方案预览 · 尚未留档',
+    (o.projectRevisions?UI.projectTrace(r,o):'')+
     note('先核对各地截止期和预测值，再点击上方留档。下次补录用电实绩后，页面自动配对。只统计实际留存的事前预测。')+
     table(['范围','截至','下一统计期','预测电量','最早可事前留档','当年电量','次年电量'],rows)+
     note('单位为亿千瓦时。五省区按共同期加总，未另计线损。各地最新资料期不同时，单省预览与共同期分项可能不同。')+
@@ -70,6 +71,8 @@ function assumptions(e){
     table(['范围','资料截至','方法','累计实绩','当年电量','次年电量','额外年电量'],rows)+
     note('全国调幅 '+sign(o.cnShift)+' 个百分点，分省调幅 '+sign(o.shift)+' 个百分点。夏季制冷度日增量 '+o.summer+'，冬季采暖度日增量 '+o.winter+
       '。春节按'+(o.festival?'各地日历拆分':'1 月占 '+o.janShare+'% 拆分')+'。广东项目'+(o.includeProjects?'已计入，利用率 '+o.util+'%，投产推迟 '+o.delay+' 个月':'未计入')+'。')+
+    (o.projectRevisions?table(['来源项目','年度','进展披露日','上版起始日','本次起始日','已含量口径','采纳依据','原文'],
+      o.projectRevisions.map(e=>[e.name,e.params.year,e.published,e.params.oldStart||'未列',e.params.newStart,root.ProjectRevisions.bases[e.coverage],e.reason,e.url])):'')+
     note('归档底表 '+b.base+'，资料选择 '+esc(b.edition==='latest'?'最新':b.edition==='base'?'原始':b.edition)+'，已用资料日期至 '+b.through+'。模型 '+esc(b.model)+'。')+
     '<p class="fl-hash">版本摘要　'+e.id+'<br>程序摘要　'+b.code+'<br>资料摘要　'+b.inputs+'</p>');
 }
@@ -170,6 +173,23 @@ function historyChart(chosen){
   return '<figure class="fl-chart"><figcaption>留档方案逐期偏差率　<small>左侧为低估，右侧为高估，显示最近 '+list.length+' 期</small></figcaption>'+
     rows.join('')+(compare===null?'':note('最近 6 期加权绝对误差率较前 6 期变化 '+sign(compare)+' 个百分点。两段覆盖的月份可能不同。'))+'</figure>';
 }
+function projectScoreTable(chosen){
+  const result=J.projectScores(chosen);
+  if(!result.samples.length)return '';
+  const values=[];
+  for(const [label,report] of [['全部可比期',result.all],['进度影响期',result.changed]]){
+    if(!report.n)continue;
+    for(const v of report.stats)values.push([label,v.label,v.n,fmt(v.mae,4),pct(v.wape),pct(v.bias)]);
+  }
+  const z=result.changed;
+  return '<h4>单项修正是否改善预测</h4>'+
+    note('采用相同起报日期、天气和经济假设。乙与丙仅改变已复核项目的进度。正偏差表示高估。'+
+      (z.n?'进度改变预测结果的 '+z.n+' 期中，'+z.improved+' 期绝对偏差缩小，占 '+pct(z.improved*100/z.n)+'。':'本批项目进度未改变预测值。'))+
+    table(['样本范围','留档情景','期数','平均绝对误差（亿千瓦时）','加权绝对误差率','偏差率'],values)+
+    fold('核对各期项目修正与实际用电',table(['统计期','未单列项目','沿用上版','本次进度','实绩','绝对偏差缩小量（亿千瓦时）'],
+      result.samples.map(q=>[F.label(q.ym),fmt(q.x.noProject,4),fmt(q.x.priorCase,4),fmt(q.x.value,4),fmt(q.actual,4),
+        sign(Math.abs(q.x.priorCase-q.actual)-Math.abs(q.x.value-q.actual),4)])));
+}
 function scoreView(rows){
   const steps=[...new Set(rows.filter(q=>R.pair(q.ym)===(state.mode==='pair')).map(q=>q.lead))].sort((a,b)=>a-b);
   if(!steps.includes(state.lead))state.lead=0;
@@ -188,7 +208,7 @@ function scoreView(rows){
       stats.map(v=>[J.modelNames[v.k],v.n,pct(v.wape),pct(v.mape),fmt(v.mae),pct(v.bias)]))+
     note('留档方案保留当时的全部调整。其余四行取当时同步留存的独立结果，未叠加手动调幅、冷暖偏移、计划项目及额外净增量。'+
       (m.n<6?'目前可比样本不足 6 期，建议继续积累。':''))+
-    historyChart(chosen)+'<h4>实际纳入的预测</h4>'+table(['目标期','资料截至','提前期','留档日','方案','预测','实绩','偏差','偏差率'],history);
+    projectScoreTable(chosen)+historyChart(chosen)+'<h4>实际纳入的预测</h4>'+table(['目标期','资料截至','提前期','留档日','方案','预测','实绩','偏差','偏差率'],history);
 }
 // 供需回测与原台账共用资料版本、留档和研究包。当前方案只在点击留档时读取。
 const T=root.SupplyReview,I=root.IndicatorRegister,H=root.HydroForecast;

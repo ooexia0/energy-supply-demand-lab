@@ -1,5 +1,6 @@
 /* 只读取冻结的本地底表。补录和情景增量均为内存中的合成样例。 */
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const {readFileSync}=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const R=require('../monthly-register'),F=require('../rolling-forecast'),S=require('../research-scenarios');
 const A=require('../adaptive-forecast'),V=require('../forecast-review'),P=require('../study-package');
@@ -161,10 +162,40 @@ test('增量仅随指定方案保存，切换、清除与输入校验不会污�
     assert.throws(()=>S.validate({...S.initial(),loads}));
   book.select(2);book.reset();assert.deepEqual(book.options,S.initial());
 });
-test('研究包完整回算，程序变动可检出，旧包仅允许版本和程序两项差异同时存在时迁移',async()=>{
+test('两份历史气象资料必须配套，修订仅限已核实版本，重新封装和重算不得污染底表',async()=>{
+  const file=read('docs/branch1-study-example.json');
+  const old=await P.read(file);
+  const stamp=await P.digest(source);
+  const fresh=await P.read(await P.save(old.session,env));
+  const current=fresh.snapshot.fingerprints.inputs;
+  for(const field of ['climate','cities']){
+    for(const hash of ['0'.repeat(64),current[field]]){
+      const copy=JSON.parse(file);
+      copy.body.snapshot.fingerprints.inputs[field]=hash;
+      copy.sha256=await P.digest(copy.body);
+      const result=await P.verify(await P.read(JSON.stringify(copy)),env);
+      assert.ok(!result.ok&&!result.migration,field+' 单表替换必须拒绝');
+    }
+    const changed=structuredClone(source[field]);
+    const row=field==='climate'?changed.regions.find(x=>x.id==='gx').dd[430]:
+      changed.regions.flatMap(x=>x.sites).find(x=>x.name==='南宁').dd[214];
+    row[0]+=.01;
+    const drift=await P.verify(old,{...env,source:{...source,[field]:changed}});
+    assert.ok(!drift.ok&&!drift.migration,field+' 新资料有额外修改');
+  }
+  const extra=structuredClone(old);
+  extra.snapshot.fingerprints.unrecognised='0'.repeat(64);
+  assert.equal((await P.verify(extra,env)).migration,false);
+  assertArchive(await P.verify(old,env),0,true);
+  assert.equal(await P.digest(source),stamp);
+  assert.deepEqual(old,JSON.parse(file).body);
+});
+
+test('研究包完整回算，程序变动可检出，首版包须同时核对版本、程序和两份气象资料',async()=>{
   const old=await P.read(read('docs/branch1-study-example.json'));
   const first=await P.verify(old,env);
-  assert.equal(first.ok,false);assert.equal(first.migration,true);
+  assertArchive(first,0,true);
+  await assertReexport(P,old,env);
   const broken=structuredClone(old);
   broken.snapshot.fingerprints.code='unknown';
   assert.equal((await P.verify(broken,env)).migration,false);
@@ -175,7 +206,7 @@ test('研究包完整回算，程序变动可检出，旧包仅允许版本和�
     const key=id+'.js',hash=require('node:crypto').createHash('sha256').update(readFileSync(path.join(__dirname,'..',key))).digest('hex');
     manifest[key]='./'+id+'.'+hash.slice(0,12)+'.js';
   }
-  assert.equal((await P.verify(old,{...env,manifest})).migration,true);
+  assertArchive(await P.verify(old,{...env,manifest}),0,true);
   const changed=structuredClone(old);
   const target=changed.snapshot.results['0'];
   target[Object.keys(target)[0]]+=1;

@@ -11,6 +11,7 @@ Resilience guarantees:
    filtered out before URL resolution and prompt construction.
 3. Supports `--catchup-days N` to automatically backfill recent missed calendar days, plus a deterministic
    verified-article fallback draft if the LLM API encounters a transient outage.
+4. Check major electricity users before digest selection; --projects-only runs just that check.
 
 Environment:
   DEEPSEEK_API_KEY      required unless --dry-run or --fallback-only; falls back deterministically on API error.
@@ -24,6 +25,7 @@ from __future__ import annotations
 import argparse
 import html
 from http.client import IncompleteRead
+from itertools import zip_longest
 import json
 import os
 import re
@@ -271,10 +273,10 @@ def collect_direct_portals(now: datetime, since: datetime) -> tuple[list[dict], 
     return items, errors
 
 
-def resolve_google(url):
+def resolve_google(url, timeout=18):
     """Return the publisher URL behind a Google News RSS link, or None."""
     article = urlsplit(url).path.rstrip("/").split("/")[-1]
-    page = urlopen(Request("https://news.google.com/articles/" + article, headers={"User-Agent": BROWSER}), timeout=18)
+    page = urlopen(Request("https://news.google.com/articles/" + article, headers={"User-Agent": BROWSER}), timeout=timeout)
     text = page.read().decode("utf-8", "replace")
     signature = re.search(r'data-n-a-sg="([^"]+)"', text)
     stamp = re.search(r'data-n-a-ts="([^"]+)"', text)
@@ -284,7 +286,7 @@ def resolve_google(url):
                         "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], article, int(stamp.group(1)), signature.group(1)])
     form = urlencode({"f.req": json.dumps([[["Fbv4je", inner, None, "generic"]]])}).encode()
     reply = urlopen(Request("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=form, headers={
-        "User-Agent": BROWSER, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}), timeout=18)
+        "User-Agent": BROWSER, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}), timeout=timeout)
     body = reply.read().decode("utf-8", "replace").split("\n\n", 1)[1]
     found = json.loads(json.loads(body)[0][2])[1]
     return found if isinstance(found, str) and found.startswith("http") else None
@@ -450,6 +452,119 @@ def collect(now, hours):
             keys.add(key)
             unique.append(item)
     return unique, errors
+
+
+# 专项检索只使用预设公开词，不将台账内容、核查记录或用户输入作为网络查询。
+PROJECT_FEEDS = [
+    ("广东用电项目", "广东 (石化 OR 芯片 OR 数据中心 OR 汽车 OR 水泥)"),
+    ("广西用电项目", "广西 (氧化铝 OR 电解铝 OR 钢铁 OR 化工 OR 电池)"),
+    ("云南用电项目", "云南 (电解铝 OR 工业硅 OR 钢铁 OR 硅片)"),
+    ("贵州用电项目", "贵州 (数据中心 OR 智算 OR 磷化工 OR 电解铝)"),
+    ("海南用电项目", "海南 (炼化 OR 化工 OR 乙烯 OR 超充站 OR 数据中心)"),
+    ("五省区重点产线", "(湛江巴斯夫 OR 鑫达旋窑 OR 中丝路氧化铝 OR 云南宏合 OR 永昌硅业 OR 穆光工贸)"),
+    ("算力与装置进度", "(图灵新智运 OR 贵州信息园 OR 桐梓化工 OR 海南凯美特 OR 海南炼化)"),
+]
+PROJECT_STAGES = ("(节能审查 OR 开工 OR 封顶 OR 竣工 OR 上架 OR 试产 OR 投产 OR 达产 OR 检修 OR 延期 "
+                  "OR 减产 OR 停运 OR 停产 OR 复产 OR 关停 OR 退出 OR 退役 OR 置换) when:7d")
+PROJECT_PORTALS = [
+    ("广州市发展改革委", "https://fgw.gz.gov.cn/tzgg/xmgg/"),
+    ("云南省能源局", "https://nyj.yn.gov.cn/xwzx/nyxw/"),
+    ("贵州省能源局", "https://nyj.guizhou.gov.cn/xwzx/gsgg/"),
+    ("贵阳铝镁设计研究院", "https://gami.chinalco.com.cn/xwzx/gsyw/"),
+    ("中建五局", "https://5bur.cscec.com/5bur/oa/dtxw/"),
+]
+
+
+def _project_listing(publisher, base, page, since, today):
+    """保留同站原文和明确的发布日期。项目公示也可能提供重要进度。"""
+    for item in re.findall(r"(?is)<li\b[^>]*>(.*?)</li>", page):
+        link = re.search(r"""(?is)<a\b[^>]*?href=["']([^"'#]+)["'][^>]*>(.*?)</a>""", item)
+        if not link:
+            continue
+        title = clean(link[2])
+        url = urljoin(base, html.unescape(link[1]).strip())
+        if not title or urlsplit(url).hostname != urlsplit(base).hostname:
+            continue
+        stamp = infer_date_from_url(url)
+        if not stamp:
+            # 只读链接外侧的发布时间，不将标题中的计划投产日误作披露日。
+            dates = re.findall(r"20\d{2}-\d{2}-\d{2}", clean(item[:link.start()] + item[link.end():]))
+            if len(dates) != 1:
+                continue
+            try:
+                stamp = date.fromisoformat(dates[0])
+            except ValueError:
+                continue
+        if since <= stamp <= today:
+            yield {"title": title, "date": stamp.isoformat(), "publisher": publisher,
+                   "feed": publisher, "url": url, "isDirect": True}
+
+
+def collect_project_leads(now, collected, projects):
+    """先查直达目录，再补充五省区专项检索。候选仅送待核区，不回填每日要闻。"""
+    from editorial_gate import current
+    from track_demand_projects import is_project_lead, key
+
+    since = now - timedelta(days=7)
+    sources = PROJECT_PORTALS + [(name, gnews(query + " " + PROJECT_STAGES)) for name, query in PROJECT_FEEDS]
+
+    def pull(source):
+        name, url = source
+        try:
+            raw, encoding = fetch(url, timeout=8)
+            if urlsplit(url).hostname == "news.google.com":
+                # 无来源时 parse_feed 会以栏目名兜底，栏目名不能作为公开出版方。
+                return [r for r in parse_feed(name, raw, since) if r["publisher"] != name][:20]
+            page = decode_payload(raw, encoding)
+            return list(_project_listing(name, url, page, since.date(), now.date()))[:60]
+        except Exception as error:
+            print(f"项目跟踪：{name} 取数失败（{type(error).__name__}）", file=sys.stderr)
+            return None
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        batches = list(pool.map(pull, sources))
+    if not collected and all(batch is None for batch in batches):
+        raise RuntimeError("项目专项源均不可用，保留原记录")
+    # 同一原文只需还原一次。每轮限制还原次数，遇限流即停止，保留所有可用直达来源。
+    leads, google = [], {}
+    # 分来源轮流还原，避免第一省区占用全部配额。
+    ordered = zip_longest(*(batch for batch in [collected, *batches] if batch))
+    for row in (item for group in ordered for item in group if item):
+        if not current(row, now.date(), now) or not is_project_lead(row, projects):
+            continue
+        url, publisher = row.get("url"), row.get("publisher")
+        if not isinstance(url, str) or not publisher:
+            continue
+        if key(url, publisher):
+            leads.append(dict(row))
+        elif url.startswith(("https://news.google.com/rss/articles/", "https://news.google.com/articles/")):
+            google.setdefault(url, row)
+    for url, row in list(google.items())[:8]:
+        try:
+            original = resolve_google(url, timeout=5)
+            if original and key(original, row["publisher"]):
+                leads.append(dict(row, url=original, isDirect=True))
+        except HTTPError as error:
+            if error.code == 429:
+                print("项目跟踪：链接还原遇到限流，保留可核对来源。", file=sys.stderr)
+                break
+        except Exception:
+            continue  # 未取得原始链接的聚合报道不得进入待核列表。
+    return leads
+
+
+def refresh_project_tracking(now, collected, *, dry_run=False):
+    from track_demand_projects import update_candidates
+    path = DATA / "tracking" / "projects.json"
+    if not path.is_file():
+        return
+    registry = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not registry.get("projects") or date.fromisoformat(registry["asOf"]) > now.date():
+        return
+    leads = collect_project_leads(now, collected, registry["projects"])
+    result = update_candidates(leads, as_of=now.date().isoformat(), data_dir=DATA, dry_run=dry_run)
+    print(f"项目跟踪：本次匹配 {len(leads)} 条，累计待核 {len(result['candidates'])} 条，"
+          f"到期复核 {sum(r['due'] for r in result['reviews'])} 项。")
 
 
 def data_notes(now):
@@ -814,10 +929,16 @@ def main():
     parser.add_argument("--loop-rounds", type=int, default=0, help="number of self-refinement rounds (3-5)")
     parser.add_argument("--dry-run", action="store_true", help="collect candidates without calling the model")
     parser.add_argument("--fallback-only", action="store_true", help="use deterministic direct-portal fallback without LLM")
+    parser.add_argument("--projects-only", action="store_true", help="只更新重大用电项目待核线索，不生成要闻，不调用模型")
     args = parser.parse_args()
 
     now = datetime.now(CHINA)
     today = now.strftime("%Y-%m-%d")
+    if args.projects_only:
+        if args.date and args.date != today:
+            parser.error("专项采集仅限当日，历史复演请使用对应起报记录")
+        refresh_project_tracking(now, [], dry_run=args.dry_run)
+        return
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not key and not args.dry_run and not args.fallback_only:
         print("DEEPSEEK_API_KEY is not set; using deterministic primary-portal fallback mode.")
@@ -837,11 +958,18 @@ def main():
     published = drafts.published_days(DATA)
     target_days = [d.isoformat() for d in days
                    if drafts.open_draft(REVIEW, d.isoformat(), now, published) is not None]
-    if not target_days:
-        return
-    age = (now.date() - date.fromisoformat(target_days[0])).days
-    lookback_hours = max(args.hours, (age + 2) * 24)
-    collected, errors = collect(now, lookback_hours)
+    collected, errors = [], []
+    if target_days:
+        age = (now.date() - date.fromisoformat(target_days[0])).days
+        lookback_hours = max(args.hours, (age + 2) * 24)
+        collected, errors = collect(now, lookback_hours)
+
+    # 当日要闻已发布时，后续调度仍可检查项目进度。补录历史要闻不改变当前项目版本。
+    if (not args.date or args.date == today) and (DATA / "tracking" / "projects.json").is_file():
+        try:
+            refresh_project_tracking(now, collected, dry_run=args.dry_run)
+        except Exception as error:
+            print(f"项目跟踪未更新，原有要闻流程继续：{error}", file=sys.stderr)
 
     for d_str in target_days:
         draft_single_day(d_str, now, collected, errors, args, key)

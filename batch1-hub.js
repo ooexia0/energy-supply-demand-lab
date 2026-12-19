@@ -594,7 +594,7 @@
     });
   }
 
-  // 5. 【热点研判】→ 国内外 35 项权威统计与旗舰报告预计发布日历
+  // 5. 【动态跟踪】→ 国内外 35 项权威统计与旗舰报告预计发布日历
   function renderReleaseCalendar(mount) {
     mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在读取国内外权威数据预计发布日历…</p></div>';
     fetchJson('./data/calendar/release-calendar.json').then(cal => {
@@ -612,9 +612,9 @@
         '<div class="b1-wrap">' +
           '<header class="pg-mast">' +
             '<div class="pg-copy">' +
-              '<div class="pg-kicker">热点研判 · 发数窗口与防漏项闭环</div>' +
+              '<div class="pg-kicker">动态跟踪 · 统计资料发布与复核</div>' +
               '<h1>国内外 35 项权威统计与旗舰报告发布日历</h1>' +
-              '<p class="pg-lead">系统梳理国家统计局、国家能源局、海关总署、中电联、国家气候中心、水利部、电力交易中心及 IEA、EIA、Ember、Energy Institute、NERC、ENTSO-E 全年 35 项核心发数时间窗口。站内自动直连源实时联动最新入库期次；其余项目在进入预计窗口但未核实入库时自动汇入每周日《参阅周报》末尾提醒清单，彻底杜绝漏跟。</p>' +
+              '<p class="pg-lead">按发布机构和频率查看预计发布时间。已接入的资料显示最新入库期次，进入预计发布窗口但尚未核实的数据列入周报提醒。</p>' +
             '</div>' +
             '<dl class="pg-facts">' +
               '<div><dt>监测发数项目</dt><dd>' + (st.totalItems || items.length) + '<small>项</small></dd></div>' +

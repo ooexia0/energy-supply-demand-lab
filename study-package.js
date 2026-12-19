@@ -112,14 +112,15 @@ function register(s,env){
   return {r,local,obs,actualTransfers};
 }
 const modelFiles=['monthly-register','rolling-forecast','adaptive-forecast','project-core','research-scenarios','batch6-forecast'];
-async function program(manifest={}){
-  return digest(modelFiles.map(k=>manifest[k+'.js']||k+'.js'));
+async function program(manifest={},revisions=false){
+  const files=revisions?[...modelFiles,'tracking-impact','project-revisions']:modelFiles;
+  return digest(files.map(k=>manifest[k+'.js']||k+'.js'));
 }
 async function fingerprints(s,r,env){
   const inputs={};
   for(const [k,v] of Object.entries(env.source))inputs[k]=await digest(v);
   return {
-    model,code:await program(env.manifest||{}),coefficients:await digest(env.bench),
+    model,code:await program(env.manifest||{},s.book.items.some(v=>v.settings.projectRevisions)),coefficients:await digest(env.bench),
     inputs,publicRows:await digest(env.publicRows.map(x=>x.fields)),
     local:await digest(s.local),selected:await digest(r.chosen.map(x=>x.fields)),
     parameters:await digest(s.book)
@@ -205,9 +206,7 @@ async function compute(s,env){
   const {r,local,obs,actualTransfers}=register(s,env);
   const fingerprintsNow=await fingerprints(s,r,env);
   if(s.lab){
-    const used=lab().rounds.filter(x=>own(s.lab.inputs,x.round)||own(s.lab.results,x.round));
-    const files=[...new Set(['lab-records.js','lab-workbench.js',...used.flatMap(x=>lab().filesFor(x.round))])];
-    fingerprintsNow.lab=await digest({records:s.lab,files:files.map(f=>env.manifest?.[f]||f)});
+    fingerprintsNow.lab=await workbenchDigest(s.lab,workbenchFiles(s.lab,currentFiles),env.manifest);
   }
   if(s.forecasts?.length){
     await journal().verify(s.forecasts);
@@ -306,7 +305,7 @@ async function read(text){
 const title=(s,id)=>id===0?'原始基准':s.book.items.find(x=>x.id===id)?.title;
 const fpNames={model:'模型版本',code:'模型程序',coefficients:'模型参数底表',publicRows:'公开补录',local:'本地补录内容',selected:'本次采用的补录',parameters:'全部方案参数'};
 const inputs={monthly:'分省电量',national:'全国电量',sector:'分项',industry:'工业',project:'项目',climate:'气温',cities:'城市气温'};
-const params={shift:'分省增速调整',cnShift:'全国增速调整',method:'分省方法',national:'全国方法',region:'电量对比范围',supply:'迎峰地区',
+const params={projectRevisions:'逐项项目修正及依据',shift:'分省增速调整',cnShift:'全国增速调整',method:'分省方法',national:'全国方法',region:'电量对比范围',supply:'迎峰地区',
   summer:'制冷度日',winter:'采暖度日',util:'项目利用率',delay:'推迟月数',includeProjects:'项目净修正',janShare:'1 月占比',
   path:'中长期预设',anchor:'中长期衔接',hydroPreset:'水情',coalAvailablePct:'煤电可用率',coalFuelHours:'供煤小时',gasFuelHours:'供气小时',
   eveningPvPct:'晚峰光伏系数',windPeakPct:'风电系数',netImportAdjPct:'受送电调整',regional:'中长期分区调整',sector:'分项地区',city:'城市权重',
@@ -397,7 +396,7 @@ function compare(body,session,snapshot){
     const group='方案 '+id;
     add(group,'方案名称',a[id]?.title,b[id]?.title);
     if(!a[id]||!b[id])continue;
-    const formatSettings=o=>({...o,regional:canonical(o.regional),loads:canonical(o.loads||{})});
+    const formatSettings=o=>({...o,regional:canonical(o.regional),loads:canonical(o.loads||{}),...(o.projectRevisions?{projectRevisions:canonical(o.projectRevisions)}:{})});
     compareMap(group+' 参数',formatSettings(a[id].settings),formatSettings(b[id].settings),params);
   }
   for(const id of keys(base.results,snapshot.results)){
@@ -481,30 +480,127 @@ function workbench90Files(x){
   if(x.round===70)f.push('site-check.js');
   return f;
 }
-async function knownWorkbench(body,session,result){
-  const records=body.session.lab;
-  if(!records||!session.lab||result.failed.length!==1||result.failed[0].group!=='研究工作台'||
-     result.failed[0].label!=='已存参数、成果快照与程序摘要'||canonical(records)!==canonical(session.lab))return 0;
+// 线上 d4e58795 和候选版按实际用到的专题文件核验。不能用不受信任的包指定依赖或版本。
+const publishedWorkbench=Object.freeze({...workbench90,
+  'stage-transition.js':'./stage-transition.132dbec91434.js',
+  'stage-outcomes.js':'./stage-outcomes.645c62ec9b2e.js',
+  'stage-resources.js':'./stage-resources.6b6f0316a71b.js',
+  'lab-records.js':'./lab-records.34dfc2e44773.js',
+  'lab-workbench.js':'./lab-workbench.f166080c777c.js',
+  'stage-forecast.js':'./stage-forecast.45f60594533c.js',
+  'stage-governance.js':'./stage-governance.08584ef0ec37.js',
+  'stage-outlook.js':'./stage-outlook.1cc6ee24692b.js',
+  'stage-quality.js':'./stage-quality.5c7686c8dc26.js',
+  'rolling-study.js':'./rolling-study.6a631b27e7b1.js',
+  'site-check.js':'./site-check.30585ae8e757.js'
+});
+const currentWorkbench=Object.freeze({...publishedWorkbench,
+  'rolling-study.js':'./rolling-study.a42c1c66835b.js',
+  'site-check.js':'./site-check.958d5611c47f.js'
+});
+const publishedCode='896feb5b9f3e0c30100425a042a460fe8e6ac7719207ac0375ba579ac2700ed2';
+const currentCode='0c3ae019c1087a374610e4b1457c9393c41067dcc7f3e234942e8bd922958adb';
+function workbenchFiles(records,select){
   const used=lab().rounds.filter(x=>own(records.inputs,x.round)||own(records.results,x.round));
-  for(const [version,programs,references] of [[50,previousWorkbench,x=>[x.file]],[70,workbench70,workbench70Files],[90,workbench90,workbench90Files]]){
+  return [...new Set(['lab-records.js','lab-workbench.js',...used.flatMap(select)])];
+}
+const currentFiles=x=>lab().filesFor(x.round);
+function workbenchDigest(records,files,manifest){
+  return digest({records,files:files.map(f=>manifest?.[f]||f)});
+}
+// 同时验证原记录和两份清单。程序升级时，即便包中工作台摘要恰好等于新版，也要核对其旧版来源。
+async function workbenchOrigin(body,manifest,changed,target){
+  const records=body.session.lab;
+  if(!records)return changed?null:0;
+  const destination=target===currentCode?currentWorkbench:publishedWorkbench;
+  const active=workbenchFiles(records,currentFiles);
+  if(!active.every(f=>own(destination,f)&&manifest?.[f]===destination[f]))return null;
+  const used=lab().rounds.filter(x=>own(records.inputs,x.round)||own(records.results,x.round));
+  const versions=[
+    [100,publishedWorkbench,currentFiles],
+    [90,workbench90,workbench90Files],
+    [70,workbench70,workbench70Files],
+    [50,previousWorkbench,x=>[x.file]]
+  ];
+  for(const [version,programs,references] of versions){
     if(used.some(x=>x.round>version))continue;
-    const files=[...new Set(['lab-records.js','lab-workbench.js',...used.flatMap(references)])];
-    if(files.every(f=>own(programs,f))&&body.snapshot.fingerprints.lab===await digest({records,files:files.map(f=>programs[f])}))return version;
+    const files=workbenchFiles(records,references);
+    if(files.every(f=>own(programs,f))&&body.snapshot.fingerprints.lab===await workbenchDigest(records,files,programs)){
+      return changed?version:0;
+    }
   }
-  return 0;
+  return null;
+}
+const codeRow=x=>x.group==='版本及内容'&&x.label==='模型程序';
+const labRow=x=>x.group==='研究工作台'&&x.label==='已存参数、成果快照与程序摘要';
+function supportedProgram(fp,next,session){
+  return fp.model===model&&next.model===model&&fp.code===publishedCode&&next.code===currentCode&&
+    session.book.items.every(x=>!own(x.settings,'projectRevisions'));
+}
+// 早期单方案包只兼容旧版没有的设置均未启用的情况。
+function firstEdition(fp,next,s,failed){
+  return !s.risks?.length&&!s.forecasts?.length&&!s.lab&&fp.model==='rolling-2026.12/1'&&
+    fp.code==='65bfe8b1ad6b3417e11631687ff99c9425a1237868200a2e8fdcc9aceaacda42'&&next.model===model&&
+    [publishedCode,'d275df1fb1a5dcec6cb91da9708442a143954b23e1f61cdab904cda6126a2b4d',currentCode].includes(next.code)&&
+    s.book.items.every(({settings:o})=>!own(o,'loads')&&!own(o,'festival')&&!own(o,'projectRevisions')&&o.method!=='blend'&&o.national!=='blend')&&
+    failed.length===2&&failed.every(x=>x.group==='版本及内容'&&['模型版本','模型程序'].includes(x.label));
+}
+// ef17fd9 与 d4e58795 之间，2026 年 11 月的度日数及均温有一次公开修订。
+// 只在两个完整的源表摘要和当前表摘要全部匹配时，用副本还原当时的资料。
+// 两次复算均要与包内核对值一致；保留差异和人工确认，不把旧表装入工作区。
+const weatherPair={
+  climate:['c9116fef677feb8bf5cff5e0b2b27b77f11bdef9925626d2eda7ae6c1ce98049','07cda7ca0a24fa6c0bead49ab6775503bb2293be89724d123edd16bb614c1bf9'],
+  cities:['7321782c81f9200e4ee47d85ee3bdd572da72c53318aa0b684cc17099e6ac10b','3819dbf2c0af6c3a501ee984d230d69b7e93bc818031a22e68e2966fce720c21']
+};
+const metRow=x=>x.group==='归档内容'&&['气温','城市气温'].includes(x.label);
+function priorWeather(source){
+  // 分省表为制冷度日、采暖度日、均温，城市表为均温、制冷度日、采暖度日。
+  const provinces={cn:[4.8,150.6,14],gx:[5.8,21.3,19.58],yn:[0,178.2,12.26],gz:[0,209.2,11.03]};
+  const stations={'南宁':[19.58,5.8,21.3],'百色':[19.02,4,30],'昆明':[12.26,0,178.2],'贵阳':[11.03,0,209.2],'遵义':[11.83,0,185.1]};
+  const climate=JSON.parse(JSON.stringify(source.climate)),cities=JSON.parse(JSON.stringify(source.cities));
+  for(const r of climate.regions)if(own(provinces,r.id))r.dd[430]=provinces[r.id];
+  for(const r of cities.regions)for(const v of r.sites)if(own(stations,v.name))v.dd[214]=stations[v.name];
+  return {...source,climate,cities};
+}
+async function replayWeather(body,env,session,snapshot){
+  const before=body.snapshot.fingerprints.inputs,after=snapshot.fingerprints.inputs;
+  if(!Object.entries(weatherPair).every(([k,[a,b]])=>before[k]===a&&after[k]===b))return false;
+  const source=priorWeather(env.source);
+  for(const k of Object.keys(weatherPair))if(await digest(source[k])!==before[k])return false;
+  const replay=await compute(session,{...env,source});
+  // 只允许气象版本变化，所有实际电量、分省预测、结果表及其他摘要须保持可比。
+  const diff=compare({session,snapshot:replay.snapshot},session,snapshot).failed;
+  return diff.length===2&&diff.every(metRow)&&compare(body,session,replay.snapshot).failed.every(x=>
+    codeRow(x)||labRow(x)||(x.group==='版本及内容'&&x.label==='模型版本'));
+}
+async function migrationPlan(body,session,env,snapshot,failed){
+  if(!failed.length||canonical(body.session)!==canonical(session))return null;
+  const fp=body.snapshot.fingerprints,next=snapshot.fingerprints;
+  const met=failed.filter(metRow),other=failed.filter(x=>!metRow(x));
+  const earlier=firstEdition(fp,next,session,other);
+  let labVersion=0;
+  if(!earlier){
+    const programChanged=other.some(codeRow),labChanged=other.some(labRow);
+    if(!other.every(x=>codeRow(x)||labRow(x)))return null;
+    if(programChanged){
+      if(!supportedProgram(fp,next,session))return null;
+    }else if(fp.model!==model||fp.code!==publishedCode||next.code!==publishedCode)return null;
+    labVersion=await workbenchOrigin(body,env.manifest,labChanged,next.code);
+    if(labVersion===null)return null;
+  }
+  // 对照真实字段，避免把多出的摘要或重名的显示标签当成已获准的差异。
+  const expected={...next,model:fp.model,code:fp.code};
+  if(labVersion)expected.lab=fp.lab;
+  if(met.length)expected.inputs={...next.inputs,climate:fp.inputs.climate,cities:fp.inputs.cities};
+  if(canonical(fp)!==canonical(expected))return null;
+  if(met.length&&(met.length!==2||!await replayWeather(body,env,session,snapshot)))return null;
+  return {labVersion,weatherUpgrade:!!met.length};
 }
 async function verify(body,env,session=body.session){
   const {snapshot,local}=await compute(session,env);
   const result=compare(body,session,snapshot);
-  // 仅识别已核实的上一版程序。保留两项差异，不把跨版本复算标为全部一致。
   const fp=body.snapshot.fingerprints;
-  const migration=!body.session.risks?.length&&!body.session.forecasts?.length&&fp.model==='rolling-2026.12/1'&&
-    fp.code==='65bfe8b1ad6b3417e11631687ff99c9425a1237868200a2e8fdcc9aceaacda42'&&
-    snapshot.fingerprints.model==='rolling-2026.12/2'&&
-    ['896feb5b9f3e0c30100425a042a460fe8e6ac7719207ac0375ba579ac2700ed2',
-      'd275df1fb1a5dcec6cb91da9708442a143954b23e1f61cdab904cda6126a2b4d'].includes(snapshot.fingerprints.code)&&
-    body.session.book.items.every(({settings:o})=>!own(o,'loads')&&!own(o,'festival')&&o.method!=='blend'&&o.national!=='blend')&&
-    result.failed.length===2&&result.failed.every(x=>x.group==='版本及内容'&&['模型版本','模型程序'].includes(x.label));
+  const plan=await migrationPlan(body,session,env,snapshot,result.failed);
   // 只接受已复验的旧打包版和当前版组合。资料、其他程序或任一结果改变时仍须重核。
   // 分别核对原始、仅带校准、仅带送受电、两者兼有的版本。前一项是本次程序摘要。
   const peaks=[
@@ -525,8 +621,9 @@ async function verify(body,env,session=body.session){
   const peakUpgrade=!!body.session.risks?.length&&!body.session.endurance&&!hasPlan('relief')&&
     fp.model===model&&previousPeak.includes(fp.riskData)&&snapshot.fingerprints.riskData===currentPeak&&
     result.failed.length===1&&result.failed[0].group==='迎峰风险'&&result.failed[0].label==='发电量、曲线与程序摘要';
-  const labVersion=await knownWorkbench(body,session,result);
-  return {...result,local,labVersion,labUpgrade:!!labVersion,migration:migration||peakUpgrade||!!labVersion};
+  const labVersion=plan?.labVersion||0;
+  return {...result,local,labVersion,labUpgrade:!!labVersion,weatherUpgrade:!!plan?.weatherUpgrade,
+    migration:!!plan||peakUpgrade};
 }
 const csvText=x=>{
   const s=String(x??'');

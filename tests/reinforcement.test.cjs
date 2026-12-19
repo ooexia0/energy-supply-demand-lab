@@ -1,5 +1,6 @@
 /* 针对分省归因和补强规则的本地单元用例。所有资料取自仓库。 */
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const R=require('../monthly-register'),S=require('../research-scenarios'),K=require('../peak-risk'),W=require('../cost-study');
 const U=require('../endurance'),D=require('../robustness'),Z=require('../reinforcement'),P=require('../study-package');
@@ -76,9 +77,9 @@ test('资源不足、燃料受限、单日回补、换省与原条件均正确�
   assert.equal(before,JSON.stringify(st));
 });
 test('新旧研究包均可核对。新增设置、逐时明细和文件可复现',async()=>{
-  const old=await P.read(read('docs/branch1-robustness-study.json'));assert.ok((await P.verify(old,archive)).ok);
+  const old=await P.read(read('docs/branch1-robustness-study.json'));assertArchive(await P.verify(old,archive));
   const body=await P.read(read('docs/branch1-reinforcement-study.json'));
-  assert.ok((await P.verify(body,archive)).ok);assert.deepEqual(body.session.repair,spec);
+  assertArchive(await P.verify(body,archive));await assertReexport(P,body,archive);assert.deepEqual(body.session.repair,spec);
   const normalize=t=>t.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').trimEnd();
   assert.equal(normalize(read('docs/branch1-reinforcement-example.csv')),normalize(Z.csv(q)));
   assert.equal(body.snapshot.results[13]['补强 达标组合数'],840);

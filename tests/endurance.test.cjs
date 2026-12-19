@@ -1,5 +1,6 @@
 /* 连续保供回归。只用本地资料与合成条件，不启动站点或访问外部资源。 */
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const R=require('../monthly-register'),S=require('../research-scenarios'),K=require('../peak-risk'),C=require('../peak-calibration');
 const F=require('../rolling-forecast'),I=require('../indicator-register'),X=require('../interchange'),P=require('../study-package');
@@ -141,9 +142,9 @@ test('固定样本、期初煤量和实物供气后，累计电量和最大不�
   assert.ok(all[0].gdPeak<all.at(-1).gdPeak);
   assert.match(U.csv(t,'教学',null,all),/同窗口多方案复算/);
 });
-test('旧版研究包继续通过。新包检查条件、版本、输出数值及越过预测期后的留存',async()=>{
+test('旧版研究包可复核迁移。新包检查条件、版本、输出数值及越过预测期后的留存',async()=>{
   const old=await P.read(read('docs/branch1-relief-study.json'));
-  const prior=await P.verify(old,archive);assert.ok(prior.ok);
+  assertArchive(await P.verify(old,archive));await assertReexport(P,old,archive);
   const session={study:old.session.study,local:[],edition:'latest',book:{active:13,items:old.session.book.items.slice(-1)},reference:0,
     risks:old.session.risks.slice(-1),endurance:[{id:13,params:p}]};
   const body=await P.read(await P.save(session,archive));assert.ok((await P.verify(body,archive)).ok);
@@ -195,7 +196,7 @@ test('首页入口、教学隔离、参数调整、从上轮组合接续、切�
 });
 test('随附教学包与核对表逐项回读，13 组共用同一窗口，补给与逐时明细一致',async()=>{
   const doc=await P.read(read('docs/branch1-endurance-study.json')),verified=await P.verify(doc,archive);
-  assert.ok(verified.ok);assert.equal(doc.session.endurance.length,13);assert.equal(doc.session.book.active,13);
+  assertArchive(verified);await assertReexport(P,doc,archive);assert.equal(doc.session.endurance.length,13);assert.equal(doc.session.book.active,13);
   const plans=doc.session.book.items.map(x=>({label:x.title,plan:doc.session.risks.find(y=>y.id===x.id).plan}));
   const params=doc.session.endurance.find(x=>x.id===13).params;
   for(const item of doc.session.endurance)assert.deepEqual(item.params,params);

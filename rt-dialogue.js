@@ -4,13 +4,52 @@
 const E=v=>g.RTCore.esc(v),G=()=>g.RTGallery;
 const initial=()=>({history:[],input:'',preview:false,info:false,busy:false,error:'',controller:null});
 let s=initial();
+// 课题名称只作为当前标签页的索引。匹配正文每次由管理器按编号和版本重新返回。
+const chats=new Map(),references=new WeakMap();
+let project;
+function status(){
+  try{return g.LabMemoryUI?.status?.()||null}catch{return null}
+}
+function changeProject(bag){
+  const name=status()?.project;
+  if(typeof name!=='string'||!bag)return false;
+  if(project===undefined)project=name;
+  if(name===project)return false;
+  s.controller?.abort();
+  s.controller=null;s.busy=false;s.preview=false;s.error='';
+  chats.set(project,{state:s,ids:[...bag]});
+  const restored=chats.get(name);
+  chats.delete(name);project=name;
+  s=restored?.state||initial();
+  bag.clear();
+  for(const id of restored?.ids||[])bag.add(id);
+  return true;
+}
+function localOnly(task,input,st=status()){
+  if(!st?.ready||st.paused||st.project!==project)return [];
+  try{
+    const rows=g.LabMemoryUI[task](input);
+    return Array.isArray(rows)?rows.filter(r=>r&&r.id&&r.updatedAt&&typeof r.text==='string'&&
+      (r.project===project||(!r.project&&r.kind==='偏好'))).slice(0,5):[];
+  }catch{return []}
+}
+function recall(round,st){
+  const refs=references.get(round);
+  if(!refs?.length)return [];
+  return localOnly('resolve',refs,st).filter(r=>refs.some(x=>x.id===r.id&&x.updatedAt===r.updatedAt));
+}
+function localDate(stamp){
+  const ms=Date.parse(stamp);
+  return Number.isFinite(ms)?new Date(ms+28800000).toISOString().slice(0,10):'日期待核';
+}
+
 const starters=[
  ['公司战略','电网公司如何确定人工智能应用的优先次序？只有少量试点材料，可以做访谈。'],
  ['产业格局','人工智能怎样改变制造业的竞争格局和上下游议价能力？'],
  ['政策研究','如何判断国家科技创新政策是否解决了中试成果走向市场的难题？'],
  ['电力供需','怎样测算分时电价能否减轻广东晚峰供电压力？我有用户分时负荷数据。']
 ];
-function prefill(text){s.input=String(text).slice(0,1200);s.preview=false;s.error=''}
+function prefill(text){changeProject(G()?.state?.selected);s.input=String(text).slice(0,1200);s.preview=false;s.error=''}
 function turns(history){return history.map(r=>r.user).filter(Boolean).slice(-6)}
 function normalizeAnswer(a,cat){
   if(!a||typeof a!=='object'||!Array.isArray(a.picks))throw Error('回复缺少方法清单。');
@@ -28,7 +67,7 @@ function normalizeAnswer(a,cat){
 }
 function config(){
   if(!/^127\.0\.0\.1$/.test(g.location?.hostname||'')||g.location.protocol!=='http:')return null;
-  const val=k=>document.querySelector('meta[name="research-'+k+'"]')?.content||'';
+  const val=k=>g.document?.querySelector?.('meta[name="research-'+k+'"]')?.content||'';
   const token=val('token'),name=val('service');
   return token&&name?{token,name}:null;
 }
@@ -55,17 +94,45 @@ function makePlan(history,ids,cat){
 }
 function render(host,ctx,cat){
   const ui=G(),icon=ui.icon,bag=ui.state.selected,service=config();
+  changeProject(bag);
+  const projectQuestion=g.LabAssistant?.takeQuestion?.()||g.LabPlanningDesk?.takeQuestion?.()||g.LabProjectReview?.takeQuestion?.();
+  let offered=!!(projectQuestion&&s.input);
+  if(projectQuestion&&!offered)prefill(projectQuestion);
   let closed=false;
   const get=k=>host.querySelector('[data-rc-'+k+']');
   const button=(tag,name,style='')=>`<button type="button" class="rc-small ${style}" data-rc-act="${tag}">${name}</button>`;
+  function memoryBar(st){
+    if(!st||typeof g.LabOpenMemory!=='function')return '';
+    const hint=!st.ready?'尚未就绪':st.paused?'已暂停引用':('已存 '+Number(st.count||0)+' 条'+(st.reviewCount?'，待核 '+Number(st.reviewCount)+' 条':''));
+    return `<div data-rc-memory class="rc-memory">${button('memory','研究记忆')}<b>${E(st.project||'全局偏好')}</b>
+      <span>${hint}</span><small>仅供本地参考，切换课题可找回本页对话</small></div>`;
+  }
+  function relevant(m,i,st){
+    const items=recall(m,st);
+    if(!items.length)return '';
+    // 补充推荐只在此处展示。选法记录、方案及请求沿用不含任何记忆的原匹配。
+    const extra=[];
+    try{
+      const result=g.RTMatch.suggest(turns(s.history.slice(0,i+1)),ctx,items);
+      const first=result.picks.find(p=>cat.byId.has(p.id)&&!m.picks.some(x=>x.id===p.id));
+      if(first)extra.push(first);
+    }catch{}
+    const cards=items.map(x=>`<div class="rc-memo-entry"><b>${E(x.kind)}</b> ${E(x.text)}<small>来源　${E(x.source||x.url||'手动记录')}　·　${localDate(x.updatedAt)} 更新${x.reviewOn?'　·　'+E(x.reviewOn)+' 复核':''}</small></div>`).join('');
+    const pick=extra.map(p=>{
+      const x=cat.byId.get(p.id);
+      return `<div data-rc-local-pick>可补充 <a href="${E(ui.link(x))}">${E(x.name)} ↗</a>　${E(p.why)}</div>`;
+    }).join('');
+    return `<div class="rc-memo" data-rc-recalled><b>本轮相关记忆 · 仅本地</b>${pick}
+      <details open><summary>查看 ${items.length} 条记忆与来源</summary>${cards}</details></div>`;
+  }
   function welcome(){
     return `<section class="rc-welcome"><div class="rc-insignia">${icon('chat')}</div>
       <h2>你想研究什么问题？</h2>
       <p>用一句话说说课题。我会从方法库中选出适合的工具，解释选择依据和具体用法。</p>
       <div class="rc-starters">${starters.map(([name,q],i)=>`<button type="button" data-rc-act="start" data-n="${i}"><b>${name} ${icon('arrow')}</b>${E(q)}</button>`).join('')}</div></section>`;
   }
-  function reply(m,i){
-    return `<section class="rc-round">${m.user?`<div class="rc-user">${E(m.user)}</div>`:''}
+  function reply(m,i,st){
+    return `<section class="rc-round">${m.user?`<div class="rc-user">${E(m.user)}</div><div class="rc-memo-row">${st?.ready&&!st.paused&&typeof g.LabOpenMemory==='function'?`<button type="button" class="rc-small" data-rc-act="remember" data-n="${i}">记住本轮</button>`:''}</div>${relevant(m,i,st)}`:''}
       <div class="rc-name">${icon(m.ai?'chat':'search')} ${m.ai?'AI 分析 · '+E(m.ai):'本地匹配 · 方法库'}</div>
       <div class="rc-answer"><p>${E(m.summary)}</p>
       ${m.picks.map((p,j)=>{
@@ -105,12 +172,12 @@ function render(host,ctx,cat){
   }
   function draw(scroll='keep'){
     if(closed)return;
-    const before=get('feed')?.scrollTop||0;
+    const before=get('feed')?.scrollTop||0,st=status();
     host.innerHTML=`<div class="rg-view rc-view">
       <header class="rg-top"><div><h1>课题选法与方案助手</h1><p>${service?'本机服务已连接 · '+E(service.name):'本地匹配 · 无需密钥'}　对话仅保留在当前页面</p></div>
-        <div class="rc-row">${button('new','新对话')}<a class="rc-small" href="#methods">返回方法库</a></div></header>
-      <div class="rc-layout"><section class="rc-chat">
-        <div class="rc-feed" data-rc-feed role="log" aria-label="研究对话">${s.history.length?s.history.map(reply).join(''):welcome()}
+        <div class="rc-row">${g.LabOpenAssistant?button('consult','AI 研究助手'):''}${offered?button('insertProject','插入研究问题'):''}<a class="rc-small" href="#hotspot/assessment">AI＋规划 · 项目复核</a>${button('new','新对话')}<a class="rc-small" href="#methods">返回方法库</a></div></header>
+      ${memoryBar(st)}<div class="rc-layout"><section class="rc-chat">
+        <div class="rc-feed" data-rc-feed role="log" aria-label="研究对话">${s.history.length?s.history.map((m,i)=>reply(m,i,st)).join(''):welcome()}
         ${s.busy?`<p role="status">正在等待模型回复… ${button('abort','停止等待')}</p>`:''}
         ${s.error?`<p role="alert" class="rc-error">${E(s.error)}</p>`:''}${preview()}</div>
         <form class="rc-composer" data-rc-form>
@@ -128,8 +195,15 @@ function render(host,ctx,cat){
     form.onsubmit=e=>{e.preventDefault();local(box.value)};
     if(scroll==='answer'||scroll==='edit')box.focus({preventScroll:true});
   }
+  function refresh(){
+    const switched=changeProject(bag);
+    if(switched)offered=false;
+    draw(switched?'last':'keep');
+    return switched;
+  }
   function local(value){
-    if(s.busy)return;
+    if(closed||s.busy)return;
+    if(changeProject(bag)){offered=false;draw('last');return}
     const q=String(value||'').trim().slice(0,1200);
     if(!q){get('input')?.focus();return}
     if(/(?:^|\s|[：:])(sk-[a-zA-Z0-9_-]{12,}|Bearer\s+\S{12,})/i.test(q)){ctx.notify('请勿在对话中输入密钥，请先移除。');return}
@@ -137,7 +211,10 @@ function render(host,ctx,cat){
     try{
       const a=g.RTMatch.suggest(context,ctx);
       const answer=normalizeAnswer(a,cat);
-      s.history.push({user:q,...answer,scope:g.RTScope.normalize(a.scope)});
+      const round={user:q,...answer,scope:g.RTScope.normalize(a.scope)};
+      const refs=localOnly('context',q).map(({id,updatedAt})=>({id,updatedAt}));
+      if(refs.length)references.set(round,refs);
+      s.history.push(round);
       s.input='';s.preview=false;s.error='';draw('answer');
     }catch{ctx.notify('暂时无法匹配，请补充研究对象或换一种表述。')}
   }
@@ -153,22 +230,44 @@ function render(host,ctx,cat){
       const obj=await res.json();
       if(!res.ok)throw Error(typeof obj?.error==='string'?obj.error.slice(0,180):'模型接口调用未成功。');
       const answer=normalizeAnswer(obj,cat);
-      if(!closed&&!control.signal.aborted&&active===s)active.history.push({...answer,scope:active.history.at(-1).scope,ai:service.name});
+      if(!closed&&!control.signal.aborted&&active===s&&active.controller===control)active.history.push({...answer,scope:active.history.at(-1).scope,ai:service.name});
     }catch(err){
-      active.error=control.signal.aborted?'已停止等待，服务端可能仍在处理。':err instanceof TypeError||err instanceof SyntaxError?'未能连接本机服务，请检查启动窗口。':String(err.message).slice(0,200);
+      if(active.controller===control)active.error=control.signal.aborted?'已停止等待，服务端可能仍在处理。':err instanceof TypeError||err instanceof SyntaxError?'未能连接本机服务，请检查启动窗口。':String(err.message).slice(0,200);
     }finally{
-      clearTimeout(timer);active.controller=null;active.busy=false;
-      if(active===s)draw(active.error?'last':'answer');
+      clearTimeout(timer);
+      if(active.controller===control){
+        active.busy=false;active.controller=null;
+        if(active===s)draw(active.error?'last':'answer');
+      }
     }
   }
   host.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
+    if(changeProject(bag)){offered=false;draw('last');return}
     const a=b.dataset.rcAct,pick=b.dataset.rgPick;
+    if(a==='consult'){
+      const q=s.input.trim()||turns(s.history).at(-1);
+      g.LabOpenAssistant?.(q?{title:'课题选法',question:q}:undefined);return
+    }
+    if(a==='memory'){g.LabOpenMemory?.();return}
+    if(a==='remember'){
+      const round=s.history[Number(b.dataset.n)],st=status();
+      if(round?.user&&!round.ai&&st?.ready&&!st.paused){
+        const text=Array.from(round.user).slice(0,500).join('');
+        if(text!==round.user)ctx.notify('本轮问题超过500字，草稿只带入前500字。请在保存前核对。');
+        g.LabOpenMemory?.({kind:'待办',text,source:'研究助手 · 本轮问题'});
+      }
+      return
+    }
     if(pick||a==='clear'||a==='all'){
       if(pick)ui.toggle(pick,cat,ctx.notify);
       if(a==='clear')bag.clear();
       if(a==='all')for(const p of s.history[Number(b.dataset.n)].picks)if(!bag.has(p.id)&&!ui.toggle(p.id,cat,ctx.notify))break;
       s.preview=false;draw();return
+    }
+    if(a==='insertProject'&&offered){
+      if(s.input.length+projectQuestion.length+1>1200){ctx.notify('请先缩短已输入内容，再插入项目问题。');return}
+      prefill(s.input+'\n'+projectQuestion);offered=false;draw('edit');return
     }
     if(a==='start'){local(starters[Number(b.dataset.n)][1]);return}
     if(a==='info'){s.info=!s.info;draw();return}
@@ -191,7 +290,12 @@ function render(host,ctx,cat){
     }
   };
   draw(s.history.length?'last':'keep');
-  return ()=>{closed=true;s.controller?.abort();s.preview=false;host.onclick=null};
+  const stop=g.LabMemoryUI?.subscribe?.(()=>{if(!closed)refresh()});
+  return ()=>{
+    closed=true;
+    if(typeof stop==='function')stop();
+    s.controller?.abort();s.preview=false;host.onclick=null;
+  };
 }
 const api={render,prefill,normalizeAnswer,payload,makePlan};
 g.RTDialogue=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;

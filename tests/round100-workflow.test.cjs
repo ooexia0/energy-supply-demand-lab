@@ -1,6 +1,7 @@
 // 本地试用版回归。文件、下载和浏览器事件仅在内存中模拟。
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const test=require('node:test'),assert=require('node:assert/strict');
+const {assertArchive,assertReexport}=require('./legacy-study-check.cjs');
 const {webcrypto,createHash}=require('node:crypto'),{TextEncoder:Encoder}=require('node:util');
 const clone=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const root=path.join(__dirname,'..');
@@ -84,13 +85,13 @@ test('旧程序只迁移已核实的历史包，当前包逐项回读，未知�
   const {L,P,ws,api}=await makeDock();
   const {source,publicRows}=L.packageContext();
   const env={manifest,source,publicRows,api,bench:json('data/forecast/dual-scale-forecast-benchmarks.json')};
-  for(const [name,version] of [['parallel-study',50],['joint-study',70],['round90-standard',90],['round100-standard',0]]){
+  for(const [name,version] of [['parallel-study',50],['joint-study',70],['round90-standard',90],['round100-standard',100]]){
     const pkg=await P.read(read('docs/branch1-'+name+'.json')),res=await P.verify(pkg,env);
-    assert.equal(res.ok,!version,name);
-    assert.equal(res.labVersion,version,name);assert.equal(res.failed.length,version?1:0,name);
+    assertArchive(res,version);
     ws.restore(pkg.session,res.local);
     const post=await P.verify(pkg,env,ws.installed());
-    assert.equal(post.ok,!version);assert.equal(post.labVersion,version);
+    assertArchive(post,version);
+    await assertReexport(P,pkg,env,ws.installed());
     pkg.snapshot.fingerprints.lab='0'.repeat(64);
     const altered=await P.verify(pkg,env);assert(!altered.ok&&!altered.migration,'拒绝未知程序');
   }
