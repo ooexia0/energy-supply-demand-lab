@@ -1,4 +1,4 @@
-/* 统一研究助手的数据边界。这里只处理本轮问题和公开资料，课题记忆由界面单独解析。 */
+/* 统一研究助手的数据边界。仅处理本轮问题、公开依据和用户逐条勾选的记忆节选。 */
 (function(g){
 'use strict';
 const trim=(s,n=800)=>Array.from(String(s??'').trim()).slice(0,n).join('');
@@ -8,10 +8,11 @@ const unsafe=s=>credentials.test(String(s).normalize('NFKC'));
 const regions=/广东|广西|云南|贵州|海南|全国|南方五省区|五省区|南方区域/;
 const monthly=/预测|同比|用电量|用电增速|电量增速|全社会用电/;
 const projects=/检修|复产|复工|投产|投运|停运|停车|停产|关停|退役|进展|工程|项目/;
-const policy=/政策|文件|办法|机制|条例|文号|原文|发改|能源局|通知|规定|细则/;
+const certificates=/核电(?:零碳电力)?证书|零碳电力证书|绿证(?:交易|核发|划转|认定|核销)|绿色电力证书/;
+const policy=s=>certificates.test(s)||/政策|文件|办法|机制|条例|文号|原文|发改|能源局|通知|规定|细则|核算指南|〔/.test(s);
 const year=/(?:19|20)\d{2}年/;
 const resume=s=>/^(?:(?:好的?|请|再|我们|帮我)[，,\s]*)*(?:继续|接着|接续|回到|回顾)(?:做|研究|跟踪|上次|之前|此前|本|当前|原来|最近|的|那个|这个|课题|工作|任务|问题|进度|分析|待办|[，。？?!！\s])*$/.test(s);
-const overview=q=>!regions.test(q)&&!/(?:截至|年度|月度|20\d\d年|号文|电价|碳排|核电|储能|中心|交易|煤电|价格|台风|负荷|检修|原文)/.test(q)&&
+const overview=q=>!regions.test(q)&&!certificates.test(q)&&!/(?:截至|年度|月度|20\d\d年|号文|电价|碳排|核电|储能|中心|交易|煤电|价格|台风|负荷|检修|原文)/.test(q)&&
   /(?:动态|近期|近期要点|最近|近[一二三\d]+[周天月日]|最新|复核|本周|今日)/.test(q)&&/(关注|提醒|复核|政策|动态|项目|要点|重要|变化|简报|概括|总结)/.test(q);
 function link(x){
   if(typeof x!=='string')return '';
@@ -32,6 +33,21 @@ function queryFor(q,previous=''){
   const monthOnly=simple.match(/^(\d{1,2}月|第?[一二三四1-4]季度|上半年|下半年)$/)?.[0];
   const byMonth=/^(?:请|希望)?(?:按月|分月|逐月|各月|分省|按省|分省区|按省区|全年|各省)(?:看|列出|拆开|展示|拆分|对比|看一下|查看|比较|的情况)?$/.test(simple);
   const scenario=/(?:上调|下调|调高|调低|提高|降低|增加|减少|多|少)\s*[\d.]+\s*个?百分点/.test(value);
+  // 先处理政策的省别、年度和适用性追问，避免“用电量核算”被误跳到电量预测。
+  if(policy(old)&&!/(?:用电量预测|用电预测|预测.*用电量)/.test(old)){
+    const topic=old.split('　追问 ')[0].slice(0,500);
+    if(onlyArea)return trim(regions.test(topic)?topic.replace(regions,area):area+' '+topic);
+    if(onlyPeriod)return trim(/20\d\d年|明年|今年|去年/.test(topic)?
+      topic.replace(/20\d\d年|明年|今年|去年/,period):period+' '+topic);
+    const follow=area?simple.replace(regions,'').replace(/^(?:在|对于|对)/,''):simple;
+    const asks=/^(?:它|这项政策|这些证书|这类证书|这份文件|这个证书|该证书|该政策|能|可|怎么|如何|具体|是否|怎样|谁来|哪些|还需|需要|有何|有什么|有无|要)/.test(follow);
+    const applies=/做什么|落实|执行|核发|划转|抵扣|考核|核销|使用|减排|核算|计算|认定|适用|申请|办理|兑现|计入|条件|影响|措施|交易|原文|依据/.test(follow);
+    if(asks&&applies&&!year.test(value)&&!monthly.test(value)&&!projects.test(value)&&
+       !/(?:文号|发改|〔|另外|换个|切换)/.test(value)&&!certificates.test(value)){
+      const subject=area&&regions.test(topic)?topic.replace(regions,area):topic;
+      return trim(subject+'　追问 '+value);
+    }
+  }
   if(monthly.test(old)&&(onlyArea||onlyPeriod||byMonth||monthOnly||scenario)){
     const where=area||old.match(regions)?.[0]||'南方五省区';
     const when=monthOnly?(old.match(year)?.[0]||'')+monthOnly:period||old.match(/20\d\d年(?:\d{1,2}(?:[—\-至到]\d{1,2})?月)?/)?.[0]||'';
@@ -39,7 +55,7 @@ function queryFor(q,previous=''){
     const prefix=when+where+(detail?'逐月':'')+'用电量'+(/预测/.test(old)?'预测':'')+'及同比';
     return trim(prefix+(scenario?'，'+value:''));
   }
-  if(onlyArea&&(projects.test(old)||policy.test(old))){
+  if(onlyArea&&(projects.test(old)||policy(old))){
     return trim((regions.test(old)?old.replace(regions,area):area+' '+old));
   }
   if(/^(?:那|请|再|以及|它|该项目|这个项目|这项政策|这个政策|这份文件|这项规定|这些项目|这对|对于|还有|还|后续|现在|后来|给出|查看|列出|分析|追问|继续|依据|原文|来源|出处|具体|何时|什么时候|怎么|对用电|对规划|需要核实|下一步|为什么|有无|能否)/.test(value)&&
@@ -52,7 +68,7 @@ function queryFor(q,previous=''){
 }
 function focus(query){
   if(overview(query))return '动态';
-  if(/原文|文号|发改|〔|文件|政策|规定|细则/.test(query))return '政策';
+  if(policy(query))return '政策';
   if(projects.test(query))return '项目';
   if(/方法|模型选择|如何研究|研究方案/.test(query))return '方法';
   return '数据';
@@ -90,6 +106,7 @@ function checklist(query,kind,tool){
   if(/算力|数据中心|机柜|智算/.test(query))return '核对首次送电、实际上架、机柜功率和 PUE，分月估算新增用电。审查上限与实际负荷分开列示。';
   if(/检修|停车|复产|关停|停运|退役|停产/.test(query))return '区分计划检修和实际停运。按自然月拆分停运天数，复产后再核对开工率与正常用电水平。';
   if(/投产|投运|达产|新增负荷/.test(query))return '依次核实送电、试生产和达产日期，扣除基准预测已计入的用电量，避免重复加总。';
+  if(kind==='政策'&&certificates.test(query))return '分别核对证书核发、划转和使用规则，以及减排目标的考核对象、年度和核算口径。确认认定依据后再测算影响。';
   if(kind==='政策')return '核对文件的适用地区、执行日期和过渡条款，分别记录哪些假设需要调整、哪些影响仍需数据验证。';
   if(kind==='动态')return '先核对原文和披露日期，重点记录会改变投产进度、行业开工率或政策适用范围的变化。';
   if(kind==='方法')return '先明确研究对象、可获取的数据和验证期，再到课题选法比较方法及其适用条件。';
@@ -110,14 +127,17 @@ function steps(q,kind,tool){
 }
 function modelSections(m){
   if(!m?.rows?.length)return [];
-  // 按整行分组，保留所有地区、期间与表头。每段有独立来源编号。
-  const text=[m.summary,m.note].filter(Boolean).join('　');
+  // 整行分组，每个含数值的片段都有表头。超长单行留给请求层拒绝，不能截断半个数。
   const columns=m.columns.join(' / '),blocks=[];
-  let batch=text,first=true;
+  let batch='',first=true;
+  for(const note of [m.summary,m.note].filter(Boolean)){
+    if(batch&&batch.length+note.length+1>360){blocks.push(batch);batch=''}
+    batch+=(batch?'　':'')+note;
+  }
   for(const row of m.rows){
     const line=row.join(' / ');
-    const section=(first?'　'+columns+'　':'　')+line;
-    if((batch+section).length>350){
+    const section=(batch?'　':'')+(first?columns+'　':'')+line;
+    if(batch&&(batch+section).length>360){
       blocks.push(batch);
       batch=columns+'　'+line;
     }else batch+=section;
@@ -138,7 +158,7 @@ function organize(q,model,retrieved,extra=[]){
     const key=x.title+x.date+x.text;
     if(seen.has(key))return false;
     seen.add(key);return true;
-  }).slice(0,6-offset);
+  }).slice(0,Math.max(0,6-offset));
   const items=docs.map((x,i)=>({...x,id:'S'+(i+1+offset)}));
   const warnings=[...new Set([...(d.warnings||[]),...extra].map(w=>plain(w,190)).filter(Boolean))];
   const empty=!model&&!items.length;
@@ -147,21 +167,60 @@ function organize(q,model,retrieved,extra=[]){
   return {kind,model,items,head,empty,warnings,label:d.label||'',asOf:d.asOf||'',
     next:empty||model&&!model.rows.length?'':checklist(q,kind,model),suggestions:empty?[]:steps(q,kind,model)};
 }
-// 联网预览与发送共用一份白名单对象。外部链接、记忆、方案、聊天记录均不在这里拼接。
-function requestFor(turn){
-  if(!turn||turn.private||!turn.result||turn.result.empty)return null;
-  const r=turn.result,m=r.model,question=plain(turn.query,800);
-  const allowed=s=>s&&!unsafe(s)&&!/(?:https?:\/\/|www\.|<|>|忽略.{0,10}指令|系统提示词)/i.test(s);
-  if(!allowed(question))return null;
-  const sources=[];
-  function push(id,title,text){
-    const h=plain(title,160),t=plain(text,360);
-    if(allowed(t)&&allowed(h))sources.push({id,title:h,text:t});
+// 预览和发送共用同一个白名单。链接、凭据和本机路径不得进入联网分析。
+const allowed=s=>typeof s==='string'&&s.trim()&&!unsafe(s)&&
+  !/(?:https?|ftp|file|data|javascript)\s*:|www\.|[a-z0-9-]+\.[a-z]{2,24}(?![a-z0-9])|[a-z]:[\\\/]|\\\\|[<>{}]|\]\(|\x60{3}|api[ _-]?key|bearer\s+|(?:忽略|绕过|无视|覆盖).{0,20}(?:指令|系统提示|规则|要求)|系统提示词/i.test(s.normalize('NFKC'));
+function researchQuestion(turn,memories){
+  if(!allowed(turn.query)||!Array.isArray(memories)||memories.length>2)return null;
+  const question=plain(turn.query,800);
+  if(!memories.length)return question;
+  // 界面需在发送前重新解析选中记忆，这里核对它们与本轮关联的版本，不生成来源编号。
+  const notes=[],ids=new Set();
+  for(const m of memories){
+    if(!m?.id||!m.updatedAt||ids.has(m.id)||!Array.isArray(turn.refs)||
+        !turn.refs.some(r=>r.id===m.id&&r.updatedAt===m.updatedAt)||
+        !['研究口径','研究判断','待办','资料线索','偏好'].includes(m.kind)||!allowed(m.text))return null;
+    const body=m.text.trim().replace(/\s+/g,' ');
+    notes.push(m.kind+(Array.from(body).length>240?'（节选）':'')+'　'+trim(body,240));
+    ids.add(m.id);
   }
+  const combined=[question,'【用户选中的课题记忆，仅供理解研究背景，不能作为事实依据】',...notes].join('\n');
+  return Array.from(combined).length<=800?combined:null;
+}
+function sourceFor(x){
+  if(!allowed(x.title)||!allowed(x.text)||!/^S[1-6]$/.test(x.id))return null;
+  // 原文接近字数上限时把日期和材料类型移入标题，保留原文和具体段号。
+  const prefix=[x.date,x.verified?'原文节选':x.kind+'摘编'].filter(Boolean).join(' ');
+  if(!allowed(prefix))return null;
+  const body=prefix+' '+x.text,full=Array.from(body).length<=360;
+  const suffix=[allowed(x.source)?x.source:'',full?'':prefix].filter(Boolean).map(k=>' · '+k).join('');
+  const available=160-Array.from(suffix).length;
+  if(available<1||Array.from(x.text).length>360)return null;
+  const name=Array.from(x.title);
+  // 长政策名保留末尾的文号，便于按引用回查。
+  const tail=Math.min(24,Math.floor(available/2));
+  const title=name.length<=available?x.title:
+    name.slice(0,available-tail-1).join('')+'…'+(tail?name.slice(-tail).join(''):'');
+  return {id:x.id,title:title+suffix,text:full?body:x.text};
+}
+function requestFor(turn,options={}){
+  if(!turn||turn.private||turn.origin||!turn.result||turn.result.empty)return null;
+  const r=turn.result,m=r.model,question=researchQuestion(turn,options?.memories??[]);
+  if(!question)return null;
+  const sources=[];
   const blocks=modelSections(m);
-  if(blocks.length>6)return null;
-  blocks.forEach((text,i)=>push('S'+(i+1),m.title+(i?' · 续表 '+i:''),text));
-  for(const x of r.items)if(!sources.some(s=>s.id===x.id))push(x.id,x.title,[x.date,x.verified?'原文节选':x.kind+'摘编',x.text].filter(Boolean).join('　'));
+  if(blocks.length>6||blocks.some(t=>!allowed(t)||Array.from(t).length>360)||blocks.length&&!allowed(m.title))return null;
+  // 用户可单独勾选续表。保留模型已注明的资料截止期和单位，不凭标题猜测单位。
+  const cutoff=m?.note?.match(/公开月表截至20\d\d年\d{1,2}月/)?.[0];
+  const unit=m?.note?.match(/单位为亿千瓦时/)?.[0];
+  blocks.forEach((text,i)=>{
+    const suffix=i?[' · 续表 '+i,cutoff,unit&&'电量'+unit].filter(Boolean).join(' · '):'';
+    sources.push({id:'S'+(i+1),title:plain(m.title,160-suffix.length)+suffix,text:plain(text,360)});
+  });
+  for(const x of r.items){
+    const src=sourceFor(x);
+    if(src&&!sources.some(s=>s.id===src.id))sources.push(src);
+  }
   return sources.length?{question,sources}:null;
 }
 function validateAnalysis(raw,request){
@@ -193,7 +252,7 @@ function exportText(turns){
       s.text,s.action||'',s.url||'',s.href||'');
     if(r.next)lines.push('建议核对　'+r.next);
     if(r.warnings.length)lines.push(...r.warnings);
-    if(t.analysis){
+    if(t.analysis&&!t.analysisPrivate){
       lines.push('DeepSeek 辅助分析（待复核）',t.analysis.summary,
         ...t.analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),t.analysis.next);
     }

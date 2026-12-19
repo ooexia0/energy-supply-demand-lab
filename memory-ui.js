@@ -232,7 +232,7 @@ function draw(){
   const current=root?view:'';
   const msg=failure||(paused?'已暂停本页记忆。研究助手不会引用或新增记忆，仍可在这里管理已有记录。':'');
   dialog.innerHTML='<header class="rm-head"><div><h2 id="rm-heading">研究记忆</h2>'+
-    '<p>'+(token?'本机长期保存':'仅本次会话')+'　·　个人记录不发送给模型</p></div>'+button('close','关闭')+'</header>'+
+    '<p>'+(token?'本机长期保存':'仅本次会话')+'　·　默认不发送，仅当逐条勾选并确认后用于本次 DeepSeek 分析</p></div>'+button('close','关闭')+'</header>'+
     '<div class="rm-content">'+(root?scopeBar():'')+
     (root?'<nav class="rm-tabs" aria-label="研究记忆功能">'+buttons.map(([key,label,n])=>
       '<button type="button" data-rm="'+key+'" aria-pressed="'+(current===key)+'">'+label+(n?' <small>'+n+'</small>':'')+'</button>').join('')+'</nav>':'')+

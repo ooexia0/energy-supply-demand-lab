@@ -1,0 +1,38 @@
+name: DeepSeek research integration
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'Run one predefined public test'
+        type: choice
+        options: [policy, combined]
+        default: policy
+permissions:
+  contents: read
+concurrency:
+  group: research-integration
+  cancel-in-progress: false
+jobs:
+  public-case:
+    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check offline evidence, request validation and public model
+        run: node --test tests/assistant-evidence.test.cjs tests/assistant-core.test.cjs tests/assistant-forecast.test.cjs tests/online-deepseek.test.cjs
+      - name: Test a fixed public case with the real API
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SCENARIO: ${{ inputs.scenario }}
+        run: |
+          if [ "$SCENARIO" = "combined" ]; then
+            node scripts/check_online_research.mjs --live --combined
+          else
+            node scripts/check_online_research.mjs --live
+          fi

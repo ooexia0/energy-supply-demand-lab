@@ -55,6 +55,88 @@ test('政策文号严格匹配年份、机关和完整序号，核对官方原�
   assert.equal((await search('136号文',{asOf:'2025-02-08'})).items.length,0);
   assert.equal(reads.length,2);
 });
+const gdQuestion='广东如果想要完成明年的碳减排目标，其在核电零碳电力证书方面可以做什么吗？';
+test('省级应用问题同时查国家文件、核算附件与本省统计，逐条核对原段和出处',async()=>{
+  const {search}=lab();
+  const result=await search(gdQuestion),docs=raw('./data/policy-text/index.json').documents;
+  const rows=result.items,policies=rows.filter(x=>x.kind==='政策');
+  assert.equal(rows.length,6);
+  assert.match(rows[0].title,/1770号/);
+  assert.match(rows[0].text,/随核电电量划转.*暂不交易/);
+  const source=id=>policies.filter(x=>x.title.includes(id)).map(x=>x.text).join('\n');
+  assert.match(source('1770号'),/分开统计/);
+  assert.match(source('1770号'),/2027年1月1日起施行/);
+  assert.match(source('622号'),/核电电力消费量.*电能量交易进行认定/);
+  assert.match(source('622号'),/按月取小.*从售电省份相应扣除/);
+  assert.equal(new Set(policies.map(x=>x.url+x.text)).size,policies.length);
+  for(const p of policies){
+    assert.ok(p.verified&&p.text.length<=260);
+    assert.match(p.source,/国家政策/);
+    const doc=docs[p.id],part=[doc,...(doc.attachments||[])].find(f=>f.url===p.url);
+    const index=Number(p.source.match(/第(\d+)段/)[1])-1;
+    assert.ok(part.paragraphs[index].includes(p.text));
+  }
+  assert.match(result.warnings.join(''),/考核口径需另行核实/);
+  const history=rows.find(x=>x.kind==='数据');
+  assert.equal(history.href,'#demand/cn-44');
+  assert.equal(history.verified,false);
+  assert.match(history.source,/历史发电量，非消费认定量/);
+  assert.match(history.text,/2025.*核电/);
+  const subset=await search(gdQuestion,{limit:2});
+  assert.deepEqual(subset.items,rows.slice(0,2));
+});
+test('识别政策主题与发文范围，地方文件清单不混入国家文件或其他省份文件',async()=>{
+  const {search}=lab();
+  for(const name of ['广东','广西','云南','贵州','海南']){
+    const [notice]=(await search(name+'核电零碳电力证书能否交易？')).items;
+    assert.match(notice.title,/1770号/);
+    assert.match(notice.text,/暂不交易/);
+  }
+  assert.match((await search('广东核电证书何时生效？')).items[0].text,/2027年1月1日起施行/);
+  assert.match((await search('广东核电零碳证书有哪些用途？')).items[0].text,/可用于非化石能源电力消费声明/);
+  assert.ok((await search('广东新能源上网电价市场化政策')).items.some(x=>x.id==='renewable-tariff-136'));
+  const green=(await search('广东购买省外绿证认定上限')).items;
+  assert.match(green[0].text,/认定上限为本省全年受入/);
+  assert.ok(!green.some(x=>x.title.includes('核电零碳')));
+  for(const q of ['广东省出台的核电零碳电力证书政策','广东能源局发布的核电证书规定','近期广东政策','广东近日发布的核电零碳电力证书规定','只查广东核电证书','广东某不存在领域的政策']){
+    assert.deepEqual((await search(q)).items,[],q);
+  }
+  const fixture=lab((file,data)=>{
+    if(!file.includes('chunks/policies'))return;
+    const template=data.items.find(x=>x.title.includes('1770号'));
+    for(const province of ['广东','广西']){
+      data.items.push({...template,id:province==='广东'?'gd-doc':'gx-doc',title:province+'核电证书实施细则',
+        issuer:province+'能源局',number:'',url:'https://www.gov.cn/'+(province==='广东'?'gd':'gx')+'/example.html',
+        sourceName:province+'能源局',highlights:['核电证书实施细则测试资料。']});
+    }
+  });
+  const local=await fixture.search('广东省发布的核电证书实施细则');
+  assert.deepEqual(local.items.map(x=>x.id),['gd-doc']);
+  assert.equal(local.items[0].verified,false);
+  assert.doesNotMatch(local.items[0].source,/国家政策/);
+});
+test('政策应用按披露日截断，证书文件缺失、待审或核算附件校验不通过时不作无依据的补充',async()=>{
+  const {search}=lab();
+  assert.deepEqual((await search(gdQuestion,{asOf:'2026-12-16'})).items,[]);
+  const published=await search('截至2026年12月17日，'+gdQuestion);
+  assert.ok(published.items.length>0&&published.items.every(x=>x.date<=published.asOf&&x.kind==='政策'));
+  assert.ok(published.items.every(x=>!/退役准备/.test(x.title)));
+  const pending=lab((file,d)=>{
+    if(file.includes('chunks/policies'))d.items.find(x=>x.title.includes('1770号')).reviewStatus='pending';
+  });
+  assert.deepEqual((await pending.search(gdQuestion)).items,[]);
+  const invalid=lab((file,d)=>{
+    if(file.includes('policy-text'))d.documents['nonfossil-622'].attachments[0].sha256='';
+  });
+  const fallback=await invalid.search(gdQuestion);
+  assert.ok(fallback.items.some(x=>x.title.includes('1770号')));
+  assert.ok(!fallback.items.some(x=>x.id==='nonfossil-622'));
+  const missing=lab(file=>{if(file.includes('rag-corpus'))throw Error('无分省资料')});
+  const onlyPolicy=await missing.search(gdQuestion);
+  assert.ok(onlyPolicy.items.some(x=>x.title.includes('1770号')));
+  assert.ok(onlyPolicy.items.every(x=>x.kind==='政策'));
+  assert.match(onlyPolicy.warnings.join(''),/分省发电资料暂不可用/);
+});
 test('附件依据、同号不同年提示及待审排除',async()=>{
   const {search}=lab();
   const x=(await search('发改能源〔2026〕622号省间绿证交易认定上限')).items[0];
