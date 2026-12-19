@@ -1,0 +1,68 @@
+name: Verify hosted research library
+on:
+  push:
+    branches: [ci/assistant-pages-check-20261219]
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare a fresh browser without a user profile
+        run: python3 -m pip install --disable-pip-version-check playwright==1.56.0
+      - name: Check published site, URLs, evidence and absence of API traffic
+        run: |
+          python3 -B - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from time import sleep
+          from urllib.parse import urlsplit
+          home="https://ooexia0.github.io/energy-supply-demand-lab/"
+          question="广东如果想要完成明年的碳减排目标，其在核电零碳电力证书方面可以做什么吗？"
+          with sync_playwright() as runner:
+              browser=runner.chromium.launch(channel="chrome",headless=True)
+              for width in (1440,390):
+                  ctx=browser.new_context(locale="zh-CN",timezone_id="Asia/Shanghai",
+                      viewport={"width":width,"height":900},service_workers="block")
+                  page=ctx.new_page()
+                  post=[]
+                  page.on("request",lambda r: post.append(urlsplit(r.url).hostname) if r.method=="POST" else None)
+                  for tries in range(4):
+                      res=page.goto(home+"?verify-public-briefs="+str(tries),wait_until="domcontentloaded")
+                      assert res.status==200
+                      if "assistant-public.js" in res.text(): break
+                      sleep(15)
+                  assert "assistant-public.js" in res.text()
+                  assert "lab-online-service" not in res.text()
+                  page.locator("#aig-restore-pill").click()
+                  panel=page.locator(".ra-dialog")
+                  expect(panel.locator(".ra-shelf [data-report]")).to_have_count(4)
+                  box=panel.locator("textarea")
+                  if width==1440:
+                      box.fill(question)
+                      box.press("Enter")
+                  else:
+                      panel.locator("[data-report=nuclear]").click()
+                  card=panel.locator(".ra-published")
+                  expect(card).to_contain_text("非实时回答")
+                  expect(card).to_contain_text("暂不交易")
+                  expect(card).to_contain_text("按月取小")
+                  card.locator("[data-ref=S4]").first.click()
+                  src=panel.locator("[data-source=S4]")
+                  expect(src).to_be_focused()
+                  expect(src).to_contain_text("622")
+                  expect(src.locator('a[href^="https://www.ndrc.gov.cn/"]')).to_have_count(1)
+                  panel.locator(".ra-catalog > summary").click()
+                  panel.locator("[data-report=south]:visible").click()
+                  expect(panel.locator(".ra-published").last).to_contain_text("20,044.86")
+                  expect(panel.locator(".ra-model")).to_contain_text("10,859.12")
+                  assert panel.evaluate("el=>el.scrollWidth-el.clientWidth")<=1
+                  assert not post
+                  assert page.evaluate("localStorage.length + sessionStorage.length") == 0
+                  print("Published site verified",width,"four reports, nuclear question, policy 622, model table, no POST")
+                  ctx.close()
+              browser.close()
+          PY
