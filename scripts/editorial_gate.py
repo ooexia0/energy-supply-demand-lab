@@ -10,6 +10,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 from policy_notes import signatories, source_text, squeeze
 from publish_digest import CHINA, as_date, available_by, valid_pub_url
 from views_collect import quote_check, squash
+from institutional_feeds import original_item
 
 
 # Publisher, not speaker/relay. Unknown pairs stay in review; neither a suffix in
@@ -131,11 +132,13 @@ def exact_view(view, candidates, cutoff, now):
     source = view.get('source')
     if (view.get('quoteCheck') != 'exact' or not current(source, cutoff, now)
             or not all(text(source.get(k)) for k in ('url', 'title', 'publisher', 'date'))
-            or not primary(source['url'], source['publisher'])):
+            or not valid_pub_url(source.get('url'), source.get('publisher')) or not article_key(source['url'])):
         return False
     source_id = text(view.get('sourceId'))
     matches = [c for c in candidates if isinstance(c, dict) and c.get('id') == source_id]
     return (bool(source_id) and len(matches) == 1 and matching_article(source, matches[0], cutoff, now)
+            and (original_item(source, matches[0]) if matches[0].get('institutionalFeed')
+                 else primary(source['url'], source['publisher']))
             and quote_check(text(view.get('quote')), text(matches[0].get('text'))) == 'exact')
 
 

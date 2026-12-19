@@ -1,5 +1,6 @@
 """Offline fixtures for six publisher channels and their use by weekly and daily jobs."""
 import io
+import json
 import os
 import sys
 import tempfile
@@ -12,6 +13,8 @@ from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import daily_digest
+import editorial_gate as gate
+import institutional_feeds as streams
 import international_sources as src
 import views_collect as views
 import sync_frontier_ai_energy as frontier
@@ -126,6 +129,7 @@ class International(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, patch.object(views, 'REVIEW', Path(temp)), \
                 patch.dict(os.environ, GITHUB_ACTIONS='true', GITHUB_STEP_SUMMARY='', DEEPSEEK_API_KEY=''), \
                 patch.object(views, 'collect_channel', return_value=([], 'HTTP 403', True)) as collect, \
+                patch.object(views, 'collect_supplement', return_value=([], 'HTTP 403', True)), \
                 patch.object(views, 'run_batches') as model, redirect_stdout(io.StringIO()):
             target = Path(temp) / 'reviewed.json'
             target.write_text('{"status":"published"}', encoding='utf-8')
@@ -146,3 +150,63 @@ class International(unittest.TestCase):
             cfg = next(c for c in frontier.FRONTIER_FEEDS if c['id'] == 'eia_today')
             self.assertEqual(frontier.parse_feed_entries(cfg, day)[0]['url'], direct[0]['url'])
             self.assertEqual(direct[0]['publisher'], 'U.S. EIA')
+
+    def test_author_feed_requires_both_identifiers_and_no_repost(self):
+        handle, did = streams.ACCOUNTS['ember_energy']
+        record = {'$type': 'app.bsky.feed.post', 'createdAt': '2026-12-17T09:00:00Z', 'text': TEXT}
+        post = dict(author=dict(handle=handle, did=did), record=record,
+                    uri=f'at://{did}/app.bsky.feed.post/3mwaypea6ob23')
+        bad = [dict(post=post, reason={'$type': 'repost'}), dict(post=dict(post, author=dict(handle=handle, did='wrong'))),
+               dict(post=dict(post, author=dict(handle='wrong', did=did))),
+               dict(post=dict(post, record=dict(record, reply={'root': {}}))),
+               dict(post=dict(post, uri=post['uri'] + '?spoof'))]
+        with patch.object(streams, '_request', return_value=json.dumps({'feed': bad + [{'post': post}]})):
+            rows, note, failed = streams.collect_supplement('ember_energy', SINCE, UNTIL, 20)
+        self.assertFalse(failed, note)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['text'], TEXT)
+        candidate = dict(rows[0], id='a1')
+        source = {k: candidate[k] for k in ('title', 'publisher', 'url', 'date')}
+        view = dict(source=source, quoteCheck='exact', quote=TEXT[:54], sourceId='a1')
+        now = datetime(2026, 12, 20, tzinfo=views.CHINA)
+        def accepted(v, c):
+            return gate.exact_view(v, [c], now.date(), now)
+        self.assertTrue(accepted(view, candidate))
+        self.assertFalse(accepted(view, dict(candidate, institutionalFeed='iea')))
+        self.assertFalse(accepted(view, dict(candidate, institutionalFeed='')))
+        self.assertFalse(accepted(dict(view, quote='Unrelated fabricated quote'), candidate))
+        wrong = source['url'].replace(did, 'did:plc:another')
+        self.assertFalse(accepted(dict(view, source=dict(source, url=wrong)), dict(candidate, url=wrong)))
+        self.assertFalse(gate.primary(source['url'], source['publisher']))
+
+    def test_institutional_publications_preserve_format_and_account(self):
+        for key, url in [
+            ('oxford_energy', 'https://sites.libsyn.com/450990/website/oies-podcast-market-update'),
+            ('iea_audio', 'https://www.iea.org/podcasts/everything-energy/energy-markets'),
+            ('ember_insights', 'https://www.electrotech-revolution.com/p/annual-review'),
+        ]:
+            identity = streams.SUBSCRIPTIONS[key][1]
+            xml = (f'<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>{identity}</title>'
+                   f'<item><title>Electricity demand outlook</title><link>{url}</link>'
+                   '<pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate>'
+                   f'<description>{TEXT}</description><content:encoded>{TEXT} End.</content:encoded></item></channel></rss>')
+            with self.subTest(key=key), patch.object(streams, '_request', return_value=xml):
+                rows, note, failed = streams.collect_supplement(key, SINCE, UNTIL, 10)
+                self.assertFalse(failed, note)
+                self.assertEqual(rows[0]['url'], url)
+                self.assertTrue(streams.original_item(rows[0], rows[0]))
+                self.assertFalse(streams.verified_link(key, url.replace('https://', 'https://other.example/')))
+            with patch.object(streams, '_request', return_value=xml.replace(identity, 'Other source')):
+                self.assertTrue(streams.collect_supplement(key, SINCE, UNTIL, 10)[2])
+            if key == 'ember_insights':
+                with patch.object(streams, '_request', return_value=xml.replace('content:encoded', 'preview')):
+                    self.assertFalse(streams.collect_supplement(key, SINCE, UNTIL, 10)[0])
+        self.assertFalse(streams.verified_link('oxford_energy', 'https://sites.libsyn.com/999999/website/oies-podcast-x'))
+
+    def test_supplement_only_on_failure(self):
+        now = datetime(2026, 12, 20, tzinfo=views.CHINA)
+        with patch.object(views, 'report_progress'), \
+                patch.object(views, 'collect_channel', return_value=([], '旧文', False)), \
+                patch.object(views, 'collect_supplement') as other:
+            self.assertEqual(views.collect_international(now, 8, 10), ([], []))
+            other.assert_not_called()
