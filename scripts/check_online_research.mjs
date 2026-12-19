@@ -10,7 +10,7 @@ const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
 const files=new Set(['./data/chunks/policies.json','./data/policy-text/index.json','./assets/public-data/rag-corpus.json',
   './assets/public-data/overview-brief.json','./data/tracking/projects.json']);
-export const publicQuestion='广东面向明年的碳减排目标，在核电零碳电力证书方面可以采取哪些措施？';
+export const publicQuestion='广东如果想要完成明年的碳减排目标，其在核电零碳电力证书方面可以做什么吗？';
 
 export async function prepare(question=publicQuestion){
   const context={URL,fetch:async(path,opts)=>{
@@ -39,7 +39,18 @@ export async function smoke(){
   const apiKey=process.env.DEEPSEEK_API_KEY;
   if(!apiKey){console.error('当前运行环境未配置 DeepSeek 凭据');process.exitCode=1;return}
   try{
-    const {analysis,model,usage}=await generateAnalysis(request,{apiKey});
+    const fetcher=async(url,options)=>{
+      const res=await fetch(url,options);
+      console.log('HTTP',res.status);
+      if(res.status===200){
+        const envelope=await res.clone().json();
+        const item=envelope?.choices?.[0], text=item?.message?.content;
+        console.log('JSON response',JSON.stringify({stop:item?.finish_reason==='stop',length:typeof text==='string'?text.length:0,
+          usageReported:Number.isSafeInteger(envelope?.usage?.total_tokens),modelNameRecognized:/^deepseek-[a-z0-9._-]{1,64}$/i.test(envelope?.model||'')}));
+      }
+      return res;
+    };
+    const {analysis,model,usage}=await generateAnalysis(request,{apiKey,fetcher});
     C.validateAnalysis(analysis,request);
     const refs=new Set(analysis.findings.flatMap(x=>x.refs));
     const cited=request.sources.filter(x=>refs.has(x.id));
@@ -50,7 +61,8 @@ export async function smoke(){
     console.log('ONLINE_RESEARCH_PASS '+JSON.stringify(report));
   }catch(e){
     const safe=String(e?.code||'validation_failed');
-    console.error('ONLINE_RESEARCH_FAIL '+(/^[a-z_]{3,40}$/.test(safe)?safe:'validation_failed'));
+    const at=Array.from(String(e?.stack||'').matchAll(/online-deepseek\.mjs:(\d+):\d+/g),x=>Number(x[1])).slice(0,6);
+    console.error('ONLINE_RESEARCH_FAIL '+(/^[a-z_]{3,40}$/.test(safe)?safe:'validation_failed'),at);
     process.exitCode=1;
   }
 }
