@@ -147,6 +147,10 @@ def published(page):
                 continue
             if stamp := day_of(value):
                 return stamp
+    # Libsyn prints the episode date in its own paragraph.
+    for block in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', body)[:5]:
+        if STAMP.fullmatch(plain(block)):
+            return day_of(plain(block))
     return ''
 
 
@@ -170,6 +174,9 @@ def index_entries(channel, base, raw):
                     nearby = page[link.end():link.end()+280].split('<a ')[0]
                 else:
                     nearby = page[max(0, link.start()-320):link.start()].split('</a>')[-1]
+                stamp = day_of(plain(nearby))
+            if not stamp and channel.host == 'sites.libsyn.com':
+                nearby = page[link.end():link.end()+420].split('<a ')[0]
                 stamp = day_of(plain(nearby))
             title = re.search(r'(?is)<h[1-6]\b[^>]*>(.*?)</h[1-6]>', link[2])
             yield link[1], plain(title[1]) if title else STAMP.sub('', label).strip(), stamp
@@ -225,12 +232,13 @@ def collect_channel(key, since, until, limit=20, *, check=False):
                 raise SourceError('目录无可识别原文链接')
         except (OSError, HTTPException, ValueError, ET.ParseError) as exc:
             notes.append(f'{path} {reason(exc)}')
-            if isinstance(exc, HTTPError) and exc.code in (401, 429) or reason(exc).startswith('robots'):
+            if (isinstance(exc, HTTPError) and exc.code in (401, 429)) or reason(exc).startswith('robots'):
                 break
             continue
         notes.append(f'{path} 目录 {len(entries)}')
-        recent = [row for row in entries if not row[2] or since <= row[2] <= until]
-        batch = (recent or entries)[:1] if check else recent[:limit]
+        ordered = sorted(entries, key=lambda row: row[2], reverse=True)
+        recent = [row for row in ordered if not row[2] or since <= row[2] <= until]
+        batch = (recent or ordered)[:1] if check else recent[:limit]
         failed, readable, last_day = [], 0, ''
         for n, (url, label, stamp) in enumerate(batch):
             if n:
@@ -257,5 +265,10 @@ def collect_channel(key, since, until, limit=20, *, check=False):
         notes.append(f'原文可读 {readable}/{len(batch)}，窗口内 {len(items)}' + (f'，样本日期 {last_day}' if last_day else ''))
         if failed:
             notes.append(f'原文异常 {len(failed)}（{failed[0]}）')
+        # The JS insights directory can expose only pinned articles even when
+        # the publisher's public home page lists newly published analysis.
+        if key == 'ember_insights' and path == channel.paths[0] and not items and not failed:
+            notes.append('核对首页最新研究')
+            continue
         return items, '，'.join(notes), bool(failed)
     return [], '，'.join(notes), True

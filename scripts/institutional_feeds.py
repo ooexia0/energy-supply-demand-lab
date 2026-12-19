@@ -11,21 +11,20 @@ from http.client import HTTPException
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from international_sources import CHANNELS, SourceError, _request, plain, reason, visible
+from international_sources import (CHANNELS, Channel, SourceError, _request, article, fetch_official,
+                                   index_entries, plain, reason, visible)
 
 # Match both the verified domain handle and its stable account identifier.
 ACCOUNTS = {
     'iea': ('iea.org', 'did:plc:ppavi77mhpt7smqco4zeswop'),
     'ember_energy': ('ember-energy.org', 'did:plc:dabqc2c73f6wm3sdq4sofdzf'),
 }
-SUBSCRIPTIONS = {
-    'oxford_energy': ('https://feeds.libsyn.com/450990/rss', 'Oxford Institute for Energy Studies',
-                      r'https://(?:sites\.libsyn\.com/450990/(?:website/)?|www\.oxfordenergy\.org/(?:podcasts?|publications)/)oies-podcast-[a-z0-9-]+/?'),
-    'iea_audio': ('https://feeds.transistor.fm/everything-energy', 'Everything Energy',
-                  r'https://(?:(?:everything-?energy|iea)\.transistor\.fm/episodes/|www\.iea\.org/podcasts/everything-energy/)[a-z0-9-]+/?'),
-    'ember_insights': ('https://www.electrotech-revolution.com/feed', 'The Electrotech Revolution',
-                       r'https://www\.electrotech-revolution\.com/p/[a-z0-9-]+/?'),
+PODCASTS = {
+    'oxford_energy': (1230521700, 'Oxford Institute for Energy Studies'),
+    'iea_audio': (1512991587, 'Everything Energy'),
 }
+OIES = Channel('OIES Podcast', 'Oxford Institute for Energy Studies', 'sites.libsyn.com',
+               ('/450990/website', '/450990/website/'), r'/450990/(?:website/)?oies-podcast-[a-z0-9-]+/?')
 BYLINES = {
     'iea': 'IEA（官方短讯）',
     'ember_energy': 'Ember（官方短讯）',
@@ -39,7 +38,12 @@ def verified_link(key, url):
     if key in ACCOUNTS:
         did = ACCOUNTS[key][1]
         return bool(re.fullmatch(r'https://bsky\.app/profile/' + re.escape(did) + r'/post/[a-z2-7]{13}', url))
-    return key in SUBSCRIPTIONS and bool(re.fullmatch(SUBSCRIPTIONS[key][2], url))
+    if key == 'oxford_energy' and re.fullmatch('https://sites[.]libsyn[.]com' + OIES.article, url):
+        return True
+    if key in PODCASTS:
+        collection = PODCASTS[key][0]
+        return bool(re.fullmatch(rf'https://podcasts\.apple\.com/us/podcast/(?:[a-z0-9-]+/)?id{collection}\?i=\d+', url))
+    return key == 'ember_insights' and bool(re.fullmatch(r'https://www\.electrotech-revolution\.com/p/[a-z0-9-]+/?', url))
 
 
 def original_item(source, candidate):
@@ -74,10 +78,9 @@ def posts(key):
         yield url, title, stamp, body.strip()
 
 
-def subscription(key):
-    endpoint, identity, _ = SUBSCRIPTIONS[key]
-    feed = ET.fromstring(_request(endpoint)).find('channel')
-    if feed is None or identity.casefold() not in (feed.findtext('title') or '').casefold():
+def newsletter():
+    feed = ET.fromstring(_request('https://www.electrotech-revolution.com/feed')).find('channel')
+    if feed is None or 'the electrotech revolution' not in (feed.findtext('title') or '').casefold():
         raise SourceError('订阅名称不符')
     for item in feed.findall('item')[:60]:
         try:
@@ -87,20 +90,63 @@ def subscription(key):
         url = (item.findtext('link') or '').strip().split('?')[0].split('#')[0]
         title = plain(item.findtext('title') or '')
         content = item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded')
-        # Newsletter descriptions are previews. For podcasts, the published
-        # episode description itself is the source, never the audio or a transcript.
-        if key != 'ember_insights':
-            content = item.findtext('description') or content
         yield url, title, stamp, plain(visible(content or ''))
+
+
+def podcast_notes(key):
+    """Use only issuer-written episode notes in the specified show. Never fetch audio."""
+    collection, identity = PODCASTS[key]
+    endpoint = f'https://itunes.apple.com/lookup?id={collection}&entity=podcastEpisode&country=US&limit=12'
+    results = json.loads(_request(endpoint))['results']
+    if not any(row.get('collectionId') == collection and row.get('kind') == 'podcast'
+               and identity.casefold() in str(row.get('collectionName', '')).casefold() for row in results):
+        raise SourceError('节目身份不符')
+    for row in results:
+        if row.get('collectionId') != collection or row.get('kind') != 'podcast-episode':
+            continue
+        episode = row.get('trackId')
+        url = str(row.get('trackViewUrl', '')).split('&')[0]
+        if not isinstance(episode, int) or not url.endswith(f'?i={episode}'):
+            continue
+        try:
+            stamp = datetime.fromisoformat(row['releaseDate'].replace('Z', '+00:00'))
+        except (KeyError, ValueError, TypeError):
+            continue
+        body = plain(visible(row.get('description') or ''))
+        body = re.split(r'\[…\]|\[\.\.\.\]|The post OIES Podcast', body)[0].strip()
+        yield url, plain(row.get('trackName') or ''), stamp, body
+
+
+def oxford_notes(since, until):
+    """The original programme archive uses a fixed numeric account and per-episode pages."""
+    base = 'https://sites.libsyn.com/450990/website'
+    entries = index_entries(OIES, base, fetch_official(OIES, base))
+    for url, title, stamp in entries[:5]:
+        if stamp and not since <= stamp <= until:
+            continue
+        _, body, published = article(fetch_official(OIES, url))
+        if published or stamp:
+            yield url, title, datetime.fromisoformat(published or stamp).replace(tzinfo=timezone.utc), body
 
 
 def collect_supplement(key, since, until, limit):
     byline = BYLINES[key]
     source = 'iea' if key == 'iea_audio' else key
+    if key == 'oxford_energy':
+        items, status, _ = read_rows(key, source, byline, oxford_notes(since, until), since, until, limit)
+        if items:
+            return items, status, False
+        rows, note, failed = read_rows(key, source, byline, podcast_notes(key), since, until, limit)
+        return rows, f'Libsyn {status}，Apple Podcasts {note}', failed
+    stream = posts(key) if key in ACCOUNTS else podcast_notes(key) if key in PODCASTS else newsletter()
+    return read_rows(key, source, byline, stream, since, until, limit)
+
+
+def read_rows(key, source, byline, stream, since, until, limit):
     found, matched, readable, newest, urls = [], 0, 0, '', set()
     now = datetime.now(timezone.utc)
     try:
-        for url, title, stamp, body in (posts(key) if key in ACCOUNTS else subscription(key)):
+        for url, title, stamp, body in stream:
             if not verified_link(key, url) or url in urls or not stamp.tzinfo or stamp > now:
                 continue
             day = stamp.date().isoformat()
@@ -116,7 +162,7 @@ def collect_supplement(key, since, until, limit):
                 found.append(dict(title=title, url=url, date=day, publisher=byline, feed=byline,
                                   text=body[:6000], category=CHANNELS[source].category, english=True,
                                   isDirect=True, officialChannel=source, institutionalFeed=key))
-    except (OSError, HTTPException, ValueError, ET.ParseError, TypeError, AttributeError) as exc:
+    except (OSError, HTTPException, ValueError, ET.ParseError, TypeError, AttributeError, KeyError) as exc:
         return [], f'{byline} {reason(exc)}', True
     found.sort(key=lambda item: item['date'], reverse=True)
     note = f'{byline} 链接匹配 {matched}，可读 {readable}，窗口内 {len(found)}'

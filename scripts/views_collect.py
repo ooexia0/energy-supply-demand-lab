@@ -349,7 +349,7 @@ def collect_international(now, days, per_feed, *, check=False):
         if failed:
             errors.append(f'{channel.label} {status}')
         items.extend(rows)
-        if failed and not rows and key in BYLINES:
+        if not rows and key in BYLINES and (failed or key == 'ember_insights'):
             for feed in ([key, 'iea_audio'] if key == 'iea' else [key]):
                 extra, note, unavailable = collect_supplement(feed, since, until, per_feed)
                 report_progress(f'[INTL-ALT] {note}', warning=unavailable)

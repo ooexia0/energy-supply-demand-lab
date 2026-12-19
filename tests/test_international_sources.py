@@ -179,34 +179,64 @@ class International(unittest.TestCase):
         self.assertFalse(accepted(dict(view, source=dict(source, url=wrong)), dict(candidate, url=wrong)))
         self.assertFalse(gate.primary(source['url'], source['publisher']))
 
-    def test_institutional_publications_preserve_format_and_account(self):
-        for key, url in [
-            ('oxford_energy', 'https://sites.libsyn.com/450990/website/oies-podcast-market-update'),
-            ('iea_audio', 'https://www.iea.org/podcasts/everything-energy/energy-markets'),
-            ('ember_insights', 'https://www.electrotech-revolution.com/p/annual-review'),
-        ]:
-            identity = streams.SUBSCRIPTIONS[key][1]
-            xml = (f'<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>{identity}</title>'
-                   f'<item><title>Electricity demand outlook</title><link>{url}</link>'
-                   '<pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate>'
-                   f'<description>{TEXT}</description><content:encoded>{TEXT} End.</content:encoded></item></channel></rss>')
-            with self.subTest(key=key), patch.object(streams, '_request', return_value=xml):
-                rows, note, failed = streams.collect_supplement(key, SINCE, UNTIL, 10)
-                self.assertFalse(failed, note)
-                self.assertEqual(rows[0]['url'], url)
-                self.assertTrue(streams.original_item(rows[0], rows[0]))
-                self.assertFalse(streams.verified_link(key, url.replace('https://', 'https://other.example/')))
-            with patch.object(streams, '_request', return_value=xml.replace(identity, 'Other source')):
-                self.assertTrue(streams.collect_supplement(key, SINCE, UNTIL, 10)[2])
-            if key == 'ember_insights':
-                with patch.object(streams, '_request', return_value=xml.replace('content:encoded', 'preview')):
-                    self.assertFalse(streams.collect_supplement(key, SINCE, UNTIL, 10)[0])
-        self.assertFalse(streams.verified_link('oxford_energy', 'https://sites.libsyn.com/999999/website/oies-podcast-x'))
+    def test_ember_uses_homepage_for_stale_featured_articles(self):
+        key = 'ember_insights'
+        response = [listing(key, '21 April 2026'), HTML, listing(key), HTML]
+        with patch.object(src, 'fetch_official', side_effect=response) as get:
+            rows, note, failed = src.collect_channel(key, SINCE, UNTIL, check=True)
+        self.assertFalse(failed, note)
+        self.assertEqual(rows[0]['date'], '2026-12-18')
+        self.assertEqual(get.call_args_list[2].args[1], 'https://ember-energy.org/')
 
-    def test_supplement_only_on_failure(self):
+    def test_newsletter_requires_full_text_and_publisher(self):
+        key = 'ember_insights'
+        identity = 'The Electrotech Revolution'
+        url = 'https://www.electrotech-revolution.com/p/annual-review'
+        xml = (f'<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>{identity}</title>'
+               f'<item><title>Electricity demand outlook</title><link>{url}</link>'
+               '<pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate>'
+               f'<description>{TEXT}</description><content:encoded>{TEXT} End.</content:encoded></item></channel></rss>')
+        with patch.object(streams, '_request', return_value=xml):
+            rows, note, failed = streams.collect_supplement(key, SINCE, UNTIL, 10)
+            self.assertFalse(failed, note)
+            self.assertEqual(rows[0]['url'], url)
+            self.assertTrue(streams.original_item(rows[0], rows[0]))
+        for bad in (xml.replace(identity, 'Other source'), xml.replace('content:encoded', 'preview'),
+                    xml.replace('https://www.', 'https://other.example/')):
+            with patch.object(streams, '_request', return_value=bad):
+                self.assertFalse(streams.collect_supplement(key, SINCE, UNTIL, 10)[0])
+
+    def test_oxford_programme_uses_exact_account(self):
+        url = 'https://sites.libsyn.com/450990/website/oies-podcast-market-update'
+        index = f'<a href="{url}">OIES Podcast – Market update</a>'
+        page = '<h2>OIES Podcast – Market update</h2><p>Dec 15, 2026</p>' + HTML
+        with patch.object(streams, 'fetch_official', side_effect=[index, page]):
+            rows, note, failed = streams.collect_supplement('oxford_energy', SINCE, UNTIL, 10)
+        self.assertFalse(failed, note)
+        self.assertEqual(rows[0]['url'], url)
+        self.assertTrue(streams.original_item(rows[0], rows[0]))
+        self.assertFalse(streams.verified_link('oxford_energy', url.replace('450990', '999999')))
+
+    def test_podcast_requires_collection_episode_and_author_text(self):
+        for key, (collection, name) in streams.PODCASTS.items():
+            url = f'https://podcasts.apple.com/us/podcast/oil-outlook/id{collection}?i=1000807409593'
+            show = dict(collectionId=collection, kind='podcast', collectionName=name)
+            item = dict(collectionId=collection, kind='podcast-episode', trackId=1000807409593,
+                        trackName='Oil market outlook', description=TEXT + ' […] The post OIES Podcast',
+                        trackViewUrl=url, releaseDate='2026-12-14T10:57:00Z')
+            for row in (item, dict(item, trackId=111), dict(item, collectionId=1234), dict(item, description='Short')):
+                with patch.object(streams, 'fetch_official', side_effect=HTTPError('', 403, '', {}, None)), \
+                        patch.object(streams, '_request', return_value=json.dumps({'results': [show, row]})):
+                    rows, note, failed = streams.collect_supplement(key, SINCE, UNTIL, 10)
+                self.assertEqual(bool(rows), row is item, note)
+                if rows:
+                    self.assertEqual(rows[0]['text'], TEXT)
+                    self.assertTrue(streams.original_item(rows[0], rows[0]))
+
+    def test_empty_insights_cross_checked_without_polling_unrelated_sources(self):
         now = datetime(2026, 12, 20, tzinfo=views.CHINA)
         with patch.object(views, 'report_progress'), \
                 patch.object(views, 'collect_channel', return_value=([], '旧文', False)), \
-                patch.object(views, 'collect_supplement') as other:
+                patch.object(views, 'collect_supplement', return_value=([], '旧文', False)) as other:
             self.assertEqual(views.collect_international(now, 8, 10), ([], []))
-            other.assert_not_called()
+            other.assert_called_once_with('ember_insights', SINCE, UNTIL, 10)
