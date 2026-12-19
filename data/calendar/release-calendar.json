@@ -9,7 +9,7 @@
     "domesticItems": 23,
     "internationalItems": 12,
     "autoLinkedItems": 7,
-    "activeWindowPendingItems": 7,
+    "activeWindowPendingItems": 8,
     "upcomingThisMonthItems": 11
   },
   "items": [
@@ -44,9 +44,9 @@
       "nextWindowEnd": "2026-12-10",
       "verificationMode": "auto_linked",
       "autoSyncKey": "fuel_prices_sync",
-      "latestConfirmedPeriod": "2026-11-30",
-      "windowStatus": "confirmed_current_cycle",
-      "windowStatusLabel": "本期窗口已同步入库",
+      "latestConfirmedPeriod": "2026-12-10",
+      "windowStatus": "in_window_pending",
+      "windowStatusLabel": "当前处于预计发布窗口（待核实新期次）",
       "officialUrl": "http://stats.customs.gov.cn/",
       "keyMetricsAndBasisTip": "煤及褐煤、原油、管道气与LNG当月进口吨数及到岸均价；注意进口均价含长协滞后",
       "inPlatformRoute": "#energy"
@@ -139,7 +139,7 @@
       "nextWindowEnd": "2026-12-15",
       "verificationMode": "auto_linked",
       "autoSyncKey": "fuel_prices_sync",
-      "latestConfirmedPeriod": "2026-11-30",
+      "latestConfirmedPeriod": "2026-12-10",
       "windowStatus": "upcoming_this_month",
       "windowStatusLabel": "本月内即将进入发布窗口",
       "officialUrl": "https://www.stats.gov.cn/sj/zxfb/",

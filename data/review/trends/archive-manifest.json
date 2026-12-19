@@ -2,6 +2,24 @@
   "schemaVersion": 1,
   "archivedEntries": [
     {
+      "file": "draft-2026-12-10-us_eu_adequacy_release-JPN-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 7,
+      "cardIds": [
+        "TREND-JPN-ENERGY",
+        "TREND-JPN-DEMAND",
+        "TREND-JPN-GENERATION",
+        "TREND-JPN-PLANNING",
+        "TREND-JPN-INDUSTRY",
+        "TREND-JPN-FORECAST",
+        "TREND-JPN-BUSINESS"
+      ],
+      "sizeBytes": 121516,
+      "archivedOn": "2026-12-19"
+    },
+    {
       "file": "draft-2026-12-10-us_eu_adequacy_release-IND-ALL.json",
       "date": "2026-12-10",
       "status": "auto_published",
@@ -217,6 +235,6 @@
       "archivedOn": "2026-12-10"
     }
   ],
-  "updatedAt": "2026-12-15",
-  "totalArchivedFiles": 12
+  "updatedAt": "2026-12-19",
+  "totalArchivedFiles": 13
 }
