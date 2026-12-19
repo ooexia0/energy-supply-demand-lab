@@ -1,4 +1,4 @@
-name: Verify hosted research library
+name: Check published Flash client and gateway status
 on:
   push:
     branches: [ci/assistant-pages-check-20261219]
@@ -31,21 +31,20 @@ jobs:
                   post=[]
                   page.on("request",lambda r: post.append(urlsplit(r.url).hostname) if r.method=="POST" else None)
                   for tries in range(4):
-                      res=page.goto(home+"?verify-public-briefs="+str(tries),wait_until="domcontentloaded")
+                      res=page.goto(home+"?release=8f5784d23ebc&check="+str(tries),wait_until="domcontentloaded")
                       assert res.status==200
-                      if "assistant-public.js" in res.text(): break
+                      if "assistant-online.7477d320691e.js" in res.text(): break
                       sleep(15)
+                  assert "assistant-online.7477d320691e.js" in res.text()
+                  assert "research-assistant.81961d4e9c17.js" in res.text()
                   assert "assistant-public.js" in res.text()
                   assert "lab-online-service" not in res.text()
                   page.locator("#aig-restore-pill").click()
                   panel=page.locator(".ra-dialog")
                   expect(panel.locator(".ra-shelf [data-report]")).to_have_count(4)
                   box=panel.locator("textarea")
-                  if width==1440:
-                      box.fill(question)
-                      box.press("Enter")
-                  else:
-                      panel.locator("[data-report=nuclear]").click()
+                  box.fill(question)
+                  box.press("Enter")
                   card=panel.locator(".ra-published")
                   expect(card).to_contain_text("非实时回答")
                   expect(card).to_contain_text("暂不交易")
@@ -62,7 +61,15 @@ jobs:
                   assert panel.evaluate("el=>el.scrollWidth-el.clientWidth")<=1
                   assert not post
                   assert page.evaluate("localStorage.length + sessionStorage.length") == 0
-                  print("Published site verified",width,"four reports, nuclear question, policy 622, model table, no POST")
+                  print("Current public client",width,"original question returned a published brief with source 622, no real-time POST")
+                  if width==1440:
+                      try:
+                          status=ctx.request.fetch("https://energy-lab-research-gateway.linedorchid9.chatgpt.site/api/analyze", method="OPTIONS",
+                              headers={"Origin":"https://ooexia0.github.io","Access-Control-Request-Method":"POST",
+                              "Access-Control-Request-Headers":"content-type, x-lab-request"},max_redirects=0,timeout=12000)
+                          print("Gateway preflight",status.status,"eligible",status.status==204 and status.headers.get("access-control-allow-origin")=="https://ooexia0.github.io")
+                      except Exception:
+                          print("Gateway preflight unavailable")
                   ctx.close()
               browser.close()
           PY
