@@ -177,6 +177,34 @@ class OnlineAssistantUI(unittest.TestCase):
         self.act("reference")
         ui.expect(self.dialog.locator("[data-source=S1]")).to_be_focused()
 
+    def test_scope_and_actual_citations_on_combined_question(self):
+        self.p.set_viewport_size({"width": 390, "height": 844})
+        q = "2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转规则，说明为什么不能直接用这一预测值计算广东的减排量。"
+        self.ask(q)
+        for part in ["10,859.12", "1770号", "622号", "随核电电量划转", "按月取小", "2027年1月1日"]:
+            ui.expect(self.preview).to_contain_text(part)
+        scope = self.preview.locator("[data-ra-coverage]")
+        ui.expect(scope).to_contain_text("已选 6 段")
+        self.preview.locator("input[value=S1]").uncheck()
+        ui.expect(scope).to_contain_text("已选 5 段")
+        ui.expect(scope).to_contain_text("本轮未选用电模型")
+        self.preview.locator("input[value=S1]").check()
+        self.assertEqual(self.captured, [])
+        self.result["analysis"]["findings"][0]["refs"] = ["S1", "S2"]
+        self.act("confirm")
+        ui.expect(self.ai).to_contain_text("回答引用 2 / 6 段")
+        ui.expect(self.ai).to_contain_text("回答未引用已选的政策原文 · 622号")
+        self.assertEqual(self.captured[0]["question"], q)
+        self.assertEqual(len(self.captured[0]["sources"]), 6)
+        self.assertLessEqual(self.dialog.evaluate("el=>el.scrollWidth-el.clientWidth"), 1)
+        self.ask("换成广西呢？")
+        ui.expect(self.preview.locator(".ra-question")).not_to_contain_text("广东")
+        ui.expect(self.preview).to_contain_text("广西")
+        ui.expect(self.preview).to_contain_text("1770号")
+        ui.expect(self.preview).to_contain_text("622号")
+        self.act("cancel")
+        self.assertEqual(len(self.captured), 1)
+
     def test_optional_memory_and_forecast(self):
         self.act("memory")
         m = self.p.locator(".rm-dialog")

@@ -18,24 +18,25 @@ export async function prepare(question=publicQuestion,combined=false){
     return {ok:true,json:async()=>JSON.parse(await read(path))};
   }};
   runInNewContext(await read('assistant-evidence.js'),context,{filename:'assistant-evidence.js'});
-  const query=C.queryFor(question,'2027年南方五省区分省用电量预测及同比');
-  const hits=await context.LabAssistantEvidence.search(query,{limit:6});
-  let result=C.organize(query,null,hits);
+  // 与浏览器共用真实检索路径，不再把独立政策问题的命中结果拼入组合测试。
+  const query=combined?'2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转规则，说明为什么不能直接用这一预测值计算广东的减排量。':
+    C.queryFor(question,'2027年南方五省区分省用电量预测及同比');
+  const forecast=createRequire(import.meta.url)('../assistant-forecast.js');
+  const result=await C.lookup(query,{search:context.LabAssistantEvidence.search,
+    forecast:(q,opts)=>forecast.run(q,{...opts,fetch:async url=>{
+      assert(/^\.\/data\/forecast\/(?:(?:monthly|national|industry|climate|sector|project|cities)-study\.json|monthly-updates\.csv)$/.test(url));
+      return {ok:true,json:async()=>JSON.parse(await read(url)),text:async()=>read(url)};
+    }})});
   assert.equal(result.kind,'政策');
   for(const no of ['1770','622']){
     assert(result.items.some(x=>x.verified&&x.title.includes(no)),'未匹配所需政策原文');
   }
   if(combined){
-    const forecast=createRequire(import.meta.url)('../assistant-forecast.js');
-    const model=await forecast.run('2027年广东全社会用电量预测',{fetch:async url=>{
-      assert(/^\.\/data\/forecast\/(?:(?:monthly|national|industry|climate|sector|project|cities)-study\.json|monthly-updates\.csv)$/.test(url));
-      return {ok:true,json:async()=>JSON.parse(await read(url)),text:async()=>read(url)};
-    }});
-    assert(model?.rows?.length,'站内公开预测模型没有返回结果');
-    const q='2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转和消费认定，说明这个预测值能否直接用于计算减排量。';
-    result=C.organize(q,model,{items:hits.items.filter(s=>s.kind==='政策'),label:'模型与公开依据'});
+    assert(result.model?.rows?.length,'站内公开预测模型没有返回结果');
+    assert(result.items.some(s=>s.verified&&s.text.includes('随核电电量划转')));
+    assert(result.items.some(s=>s.verified&&s.text.includes('按月取小')));
     const memory={id:'public-sample',updatedAt:'2026-12-19',kind:'研究口径',text:'请将用电需求预测值与可认定的非化石能源消费量分开说明。'};
-    const request=validateInput(C.requestFor({query:q,result,refs:[memory]},{memories:[memory]}));
+    const request=validateInput(C.requestFor({query,result,refs:[memory]},{memories:[memory]}));
     assert(request.question.includes(memory.text));
     assert(request.sources.some(x=>x.text.includes('10,859.12')||x.text.includes('10859.12')));
     assert(request.sources.some(x=>x.title.includes('1770')&&x.text.includes('原文节选')));

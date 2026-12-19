@@ -8,7 +8,7 @@ const unsafe=s=>credentials.test(String(s).normalize('NFKC'));
 const regions=/广东|广西|云南|贵州|海南|全国|南方五省区|五省区|南方区域/;
 const monthly=/预测|同比|用电量|用电增速|电量增速|全社会用电/;
 const projects=/检修|复产|复工|投产|投运|停运|停车|停产|关停|退役|进展|工程|项目/;
-const certificates=/核电(?:零碳电力)?证书|零碳电力证书|绿证(?:交易|核发|划转|认定|核销)|绿色电力证书/;
+const certificates=/(?:核电|核能发电)(?:的)?(?:零碳(?:电力|电|发电)?)?证书|零碳(?:电力|电|发电)?证书|绿证|绿色电力证书/;
 const policy=s=>certificates.test(s)||/政策|文件|办法|机制|条例|文号|原文|发改|能源局|通知|规定|细则|核算指南|〔/.test(s);
 const year=/(?:19|20)\d{2}年/;
 const resume=s=>/^(?:(?:好的?|请|再|我们|帮我)[，,\s]*)*(?:继续|接着|接续|回到|回顾)(?:做|研究|跟踪|上次|之前|此前|本|当前|原来|最近|的|那个|这个|课题|工作|任务|问题|进度|分析|待办|[，。？?!！\s])*$/.test(s);
@@ -23,6 +23,48 @@ function link(x){
   }catch{}
   return '';
 }
+// 从完整提问提取预测口径。政策文号、项目投产年不能覆盖预测期。
+const consumption=/全社会用电|用电量|用电预测|用电增速|用电同比|电量增速|用电需求|电力需求|预测.{0,16}用电/;
+const projectTopic=/项目|检修|复产|复工|投产|投运|停运|停车|停产|关停|退役|达产|上架|送电进度|(?:数据中心|智算|算力).{0,8}(?:进度|进展|开工)/;
+const policyTopic=s=>policy(s)||/审查|号文|法规|非化石能源电力消费/.test(s);
+const periodPattern=/20\d\d年|明年|今年|去年|后年/;
+const reportCutoff=/(?:截至|截止|起报日|回看|资料截止日)(?:到|至|为|：|:)?\s*20\d\d|20\d\d[年./-]\d{1,2}.{0,6}(?:以前|之前|当时|为止)/;
+const splitTopics=q=>q.split(/[，,。；;？！!?]|结合|考虑|参考|对照|　追问 /).map(x=>x.trim()).filter(Boolean);
+const forecastTask=s=>consumption.test(s)&&(/预测|预计|预估|推算|展望|多少|同比|增速|实绩|实际|规模|几亿/.test(s)||
+  periodPattern.test(s)&&!/定义|统计口径|如何核算|什么意思/.test(s));
+const nonTotal=/制造业|工业|行业|居民|分产业|[一二三]产|企业|电解铝|钢铁|水泥|化工|数据中心|算力|智算|园区|项目|充电|装置|机组|工厂/;
+function researchPlan(query){
+  const q=query.normalize('NFKC').replace(/\s*追问\s+/g,'　追问 ');
+  const parts=splitTopics(q),historical=reportCutoff.test(q);
+  const area=q.match(regions)?.[0]||'';
+  const subject=parts.find(s=>certificates.test(s))||parts.find(policyTopic)||'';
+  const project=parts.find(s=>projectTopic.test(s))||'';
+  const base=parts.find(s=>forecastTask(s)&&
+    (/全社会用电/.test(s)||!nonTotal.test(s)&&!/(?:预测方法|如何预测|怎么预测|电力消费量|核算口径)/.test(s)));
+  let model='';
+  if(base&&!historical&&!/预测方法|预测模型原理|如何预测|怎么预测|论文|回测/.test(q)){
+    // 保留分省、逐月、情景等原始限制。先去除文号，避免把〔年份〕识别为测算期。
+    const clean=base.replace(/(?:发改[\u4e00-\u9fa5]{1,7}?|国能[\u4e00-\u9fa5]{1,7}?)?(?:[〔[(]20\d\d[〕\])])?(?:第)?\d{1,5}号(?:文|令)?/g,'');
+    const scope=regions.test(clean)?'':area;
+    const period=periodPattern.test(clean)?'':parts.find(s=>/^(?:预测|看|请看|请预测)?(?:广东|广西|云南|贵州|海南|全国|南方五省区)?(?:20\d\d年|明年|今年|去年)(?:全年|逐月)?$/.test(s))?.match(periodPattern)?.[0]||'';
+    const shift=parts.find(s=>s!==base&&/(?:上调|下调|增加|降低|提高|变动).{0,10}百分点/.test(s))||'';
+    model=scope+period+clean+(shift?'，'+shift:'');
+  }
+  const byNumber=/发改|〔|\d+号文/.test(q);
+  const review=/节能审查/.test(q);
+  const mixed=!!(model&&(subject||project)||subject&&project||review&&certificates.test(subject)&&!byNumber);
+  const projectQuery=project.split(/(?:和|及|与)(?=[^，。]*(?:政策|规定|发改|办法|文件|证书|绿证))/)[0]
+    .replace(/(?:的)?(?:进行)?(?:核对|研判|分析|评估)|请查|跟进|考虑/g,'');
+  const policies=[];
+  if(byNumber&&subject)policies.push(q);
+  else if(subject){
+    if(review)policies.push('节能审查政策');
+    if(certificates.test(subject))policies.push(subject.replace(/节能审查(?:政策)?/g,''));
+    else if(!review)policies.push(subject);
+  }
+  return {mixed,historical,model,policies,project:projectQuery?
+    (regions.test(projectQuery)?'':area)+projectQuery+(/项目/.test(projectQuery)?'':'项目'):''};
+}
 function queryFor(q,previous=''){
   const value=trim(q),old=trim(previous);
   if(!old||resume(value)||overview(value)||/^(重新|换个|新问题)/.test(value))return value;
@@ -33,8 +75,48 @@ function queryFor(q,previous=''){
   const monthOnly=simple.match(/^(\d{1,2}月|第?[一二三四1-4]季度|上半年|下半年)$/)?.[0];
   const byMonth=/^(?:请|希望)?(?:按月|分月|逐月|各月|分省|按省|分省区|按省区|全年|各省)(?:看|列出|拆开|展示|拆分|对比|看一下|查看|比较|的情况)?$/.test(simple);
   const scenario=/(?:上调|下调|调高|调低|提高|降低|增加|减少|多|少)\s*[\d.]+\s*个?百分点/.test(value);
+  // 组合提问变更省份、年份或追问认定条件时，不能丢掉模型或政策，也不带入上轮答案。
+  const root=old.split('　追问 ')[0].slice(0,500),plan=researchPlan(root);
+  const changedScope=()=>{
+    const scopes=new Set(root.match(new RegExp(regions.source,'g'))||[]);
+    if(scopes.size>1)return value;
+    return area?(scopes.size?root.replace(new RegExp(regions.source,'g'),area):area+root):root;
+  };
+  const scopeOnly=area&&period&&simple.replace(area,'').replace(period,'')==='';
+  if(plan.historical&&(onlyArea||onlyPeriod||scopeOnly||monthOnly||byMonth)){
+    // 不把原有截止日换成预测年，也不能丢失历史时点后使用最新月表。
+    return trim(changedScope()+(onlyArea?'':'　追问 '+value));
+  }
+  if(plan.mixed&&(onlyArea||onlyPeriod||scopeOnly||monthOnly||byMonth||scenario)&&!plan.historical){
+    let next=changedScope();
+    if(next===value)return value;
+    const base=splitTopics(next).find(forecastTask);
+    if(!base)return area?trim(next):value;
+    let target=base;
+    if(period)target=periodPattern.test(base)?base.replace(periodPattern,period):period+base;
+    if(monthOnly){
+      target=target.replace(/逐月|分月|按月|各月|第?[一二三四1-4]季度|\d{1,2}月|上半年|下半年|全年/g,'');
+      target=periodPattern.test(target)?target.replace(periodPattern,x=>x+monthOnly):monthOnly+target;
+    }else if((byMonth||onlyArea||onlyPeriod)&&/按月|逐月|分月|各月/.test(simple)&&!/按月|逐月|分月|各月/.test(target)){
+      target=target.replace(/全社会用电|用电量|用电预测/,x=>'逐月'+x);
+    }
+    next=next.replace(base,target);
+    return trim(scenario?next+'　追问 '+value:next);
+  }
+  const refersToRule=/^(?:那|这个|这项|这类|它|这些|该|其|上述|对应|相关|省间|跨省|证书|电量|如何|怎么|可以|能否|能|是否|直接|由谁|谁|归谁|什么|按月|为什么|还需|还要|要|哪些|怎样|具体|需要|什么时候|何时|划转|核销|交易|抵扣|核算|计入|认定)/.test(simple)&&
+    /归谁|归属|划转|核发|核销|交易|按月取小|结算|抵扣|减排|考核|认定|凭证|证书|适用|生效|施行|实施|条款|核算|依据|原文|计入/.test(simple);
+  const changeTopic=year.test(value)||/(?:另外|新问题|换个|切换|发改|〔|\d+号|重新)/.test(value);
+  if(!changeTopic&&!area&&monthly.test(root)&&!policy(root)&&policyTopic(value)&&
+     /^(?:那|再|如果|请)?(?:结合|考虑|对照|再结合)|这个预测|该预测|上述预测|这[个一]数值/.test(value)){
+    return trim(root+'，'+value);
+  }
+  if(!changeTopic&&policy(root)&&!certificates.test(value)&&!monthly.test(value)&&!projects.test(value)&&
+     refersToRule&&!/分时电价|能源局|碳市场|电价|储能|光伏|水电|煤电|风电/.test(value)){
+    const scope=changedScope();
+    return scope===value?value:trim(scope+'　追问 '+value);
+  }
   // 先处理政策的省别、年度和适用性追问，避免“用电量核算”被误跳到电量预测。
-  if(policy(old)&&!/(?:用电量预测|用电预测|预测.*用电量)/.test(old)){
+  if(policy(old)&&!plan.mixed&&!/(?:用电量预测|用电预测|预测.*用电量)/.test(old)){
     const topic=old.split('　追问 ')[0].slice(0,500);
     if(onlyArea)return trim(regions.test(topic)?topic.replace(regions,area):area+' '+topic);
     if(onlyPeriod)return trim(/20\d\d年|明年|今年|去年/.test(topic)?
@@ -48,7 +130,7 @@ function queryFor(q,previous=''){
       return trim(subject+'　追问 '+value);
     }
   }
-  if(monthly.test(old)&&(onlyArea||onlyPeriod||byMonth||monthOnly||scenario)){
+  if(monthly.test(old)&&!reportCutoff.test(old)&&(onlyArea||onlyPeriod||byMonth||monthOnly||scenario)){
     const where=area||old.match(regions)?.[0]||'南方五省区';
     const when=monthOnly?(old.match(year)?.[0]||'')+monthOnly:period||old.match(/20\d\d年(?:\d{1,2}(?:[—\-至到]\d{1,2})?月)?/)?.[0]||'';
     const detail=/按月|逐月|各月|分月/.test(value)||(!byMonth&&!onlyPeriod&&!monthOnly&&/按月|逐月|各月|分月/.test(old));
@@ -72,6 +154,55 @@ function focus(query){
   if(projects.test(query))return '项目';
   if(/方法|模型选择|如何研究|研究方案/.test(query))return '方法';
   return '数据';
+}
+// 各路查询只读公开包。某一路无结果或载入失败时，仍保留其他已核对的依据。
+async function combined(query,plan,search,signal){
+  const jobs=[['项目',plan.project],...plan.policies.map(q=>['政策',q])].filter(([,subject])=>subject);
+  const groups=await Promise.all(jobs.map(async([kind,subject])=>{
+    try{
+      const hit=await search(subject,{signal,limit:6,kind,context:query});
+      const rows=hit.items.filter(row=>row.kind===kind);
+      const warnings=[...hit.warnings];
+      if(!rows.length)warnings.push('未匹配到对应的'+kind+'资料，请补充'+(kind==='项目'?'项目名称。':'文件名称或文号。'));
+      return {rows,warnings};
+    }catch(error){
+      if(signal?.aborted||error.name==='AbortError')throw error;
+      return {rows:[],warnings:[kind+'资料暂时无法载入。']};
+    }
+  }));
+  // 项目和政策交替取证，避免一个项目的时间线挤掉全部条款。
+  const items=[];
+  for(let i=0;i<6;i++)for(const group of groups)if(group.rows[i])items.push(group.rows[i]);
+  return {items,warnings:groups.flatMap(x=>x.warnings),label:'综合检索'};
+}
+async function lookup(query,{signal,forecast,search,brief}){
+  const kind=focus(query),warnings=[],plan=researchPlan(query);
+  let dataset,model=null;
+  const aborted=e=>{if(signal?.aborted||e.name==='AbortError')throw e};
+  if(kind==='动态'&&!plan.historical){
+    try{dataset=digest(await brief(),query)}
+    catch(e){aborted(e);warnings.push('近期要点未能载入，改查公开资料。')}
+  }
+  if(!dataset&&!plan.historical&&(kind==='数据'||plan.mixed&&plan.model)){
+    try{model=await forecast(plan.mixed?plan.model:query,{signal})}
+    catch(e){aborted(e);warnings.push('用电模型暂时不可用。')}
+    if(plan.mixed&&!model?.rows?.length)warnings.push('未取得该范围的预测结果，不能用项目申报规模替代用电量预测。');
+  }
+  if(plan.historical&&forecastTask(query))warnings.push('按指定日期检索已披露资料，未用当前模型回算历史预测。');
+  const past=model?.rows?.length&&/（实绩）/.test(model.summary)&&year.test(query)&&!/月|季度/.test(query);
+  if(!dataset&&(!model||past||plan.mixed||/政策|进度|依据|来源|原文/.test(query))){
+    try{
+      dataset=plan.mixed?await combined(query,plan,search,signal):await search(query,{signal,limit:model?4:6});
+      if(plan.mixed&&model?.rows?.length)dataset.label='模型与公开依据';
+      if(past&&!plan.mixed){
+        const period=query.match(year)[0];
+        dataset.items=dataset.items.filter(x=>x.kind==='数据'&&(x.title+x.text).includes(period));
+        if(dataset.items.length)warnings.push('表内同比按两期电量复算，资料原载增速可能按可比口径发布。请分开引用。');
+      }
+    }catch(e){aborted(e);warnings.push('站内检索暂未完成，请稍后再试。')}
+  }
+  if(signal?.aborted)throw Object.assign(Error(),{name:'AbortError'});
+  return organize(query,model,dataset,warnings);
 }
 function card(item){
   const x=item||{};
@@ -103,6 +234,8 @@ function digest(raw,query){
     label:items.some(x=>x.ai)?'DeepSeek 日更摘要':'站内动态筛选',warnings:period&&+period[1]>30?['要点库只覆盖近 30 天，未汇总更早资料。']:[]};
 }
 function checklist(query,kind,tool){
+  if(tool?.rows?.length&&certificates.test(query)&&/减排|碳排|降碳|认定|核算/.test(query))
+    return '先区分需求预测、实际交易和消费认定。测算减排量前，还需核实结算电量、适用的排放因子及考核边界。';
   if(/算力|数据中心|机柜|智算/.test(query))return '核对首次送电、实际上架、机柜功率和 PUE，分月估算新增用电。审查上限与实际负荷分开列示。';
   if(/检修|停车|复产|关停|停运|退役|停产/.test(query))return '区分计划检修和实际停运。按自然月拆分停运天数，复产后再核对开工率与正常用电水平。';
   if(/投产|投运|达产|新增负荷/.test(query))return '依次核实送电、试生产和达产日期，扣除基准预测已计入的用电量，避免重复加总。';
@@ -118,6 +251,7 @@ function steps(q,kind,tool){
   const steps=[];
   if(tool?.rows?.length){
     const y=q.match(year)?.[0]||'';
+    if(certificates.test(q))steps.push('哪些电量可以计入消费认定？');
     if(!/逐月|分月|按月/.test(q)&&!/全国/.test(q))steps.push(y+(/广东|广西|海南|贵州|云南/.test(q)?q.match(regions)[0]:'广东')+'逐月用电量预测');
     if(!/百分点/.test(q)&&/预测/.test(q))steps.push('如果增速上调1个百分点呢？');
   }else if(kind==='项目')steps.push('还应核对哪些信息？');
@@ -161,6 +295,8 @@ function organize(q,model,retrieved,extra=[]){
   }).slice(0,Math.max(0,6-offset));
   const items=docs.map((x,i)=>({...x,id:'S'+(i+1+offset)}));
   const warnings=[...new Set([...(d.warnings||[]),...extra].map(w=>plain(w,190)).filter(Boolean))];
+  if(d.label&&entries.length>docs.length&&new Set(entries.map(x=>x.title+x.date+x.text)).size>docs.length)
+    warnings.push('每轮最多选用六段依据，已优先保留完整模型表和不同来源的资料。可缩小时间范围或拆分问题。');
   const empty=!model&&!items.length;
   const head=empty?'未找到足以回答这个问题的站内资料。请补充具体省份、年份、项目名称或政策文号。':
     d.headline||model?.summary||'';
@@ -241,6 +377,28 @@ function validateAnalysis(raw,request){
   });
   return {summary:clean(raw.summary,160),findings,next:clean(raw.next,120)};
 }
+// 只统计当前勾选的来源和已校验的实际引用，个人记忆不分配证据编号。
+function sourceUse(result,selected,analysis){
+  const available=new Map(),groups=new Map(),ids=new Set(selected);
+  modelSections(result.model).forEach((_,i)=>available.set('S'+(i+1),result.model.rows.some(row=>/预测|试算|情景/.test(row[1]))?'用电模型':'用电月表'));
+  for(const item of result.items){
+    const code=item.title.match(/(?:〔\d{4}〕|第)\s*(\d+号)/)?.[1];
+    const label=item.kind==='政策'?(item.verified?'政策原文':'政策摘要')+(code?' · '+code:''):
+      item.kind==='项目'?'项目进展':item.kind==='数据'?'统计资料':item.kind||'公开资料';
+    available.set(item.id,label);
+  }
+  const cited=analysis?new Set(analysis.findings.flatMap(item=>item.refs)):ids;
+  let count=0;
+  for(const [id,name] of available){
+    if(!ids.has(id))continue;
+    if(!groups.has(name))groups.set(name,[]);
+    if(cited.has(id)){groups.get(name).push(id);count++}
+  }
+  const entries=[...groups].filter(([,list])=>list.length);
+  const missing=[...groups].filter(([,list])=>!list.length).map(([label])=>label);
+  const omitted=[...new Set(available.values())].filter(name=>!groups.has(name));
+  return {entries,count,total:ids.size,missing,omitted};
+}
 function exportText(turns){
   const lines=['能源电力供需实验室　研究记录','含本页提问、公开资料和分析结果。个人记忆及用其接续的问答未导出。'];
   let n=0;
@@ -263,13 +421,18 @@ function exportText(turns){
         ...analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),analysis.next);
     }
     if(t.analysis&&!t.analysisPrivate){
+      if(t.sentIds?.length){
+        const use=sourceUse(r,t.sentIds,t.analysis);
+        lines.push('已发送　'+t.sentIds.join('、'),'回答引用　'+use.entries.map(([label,ids])=>label+' '+ids.join('、')).join('　'));
+        if(use.missing.length)lines.push('本次回答未引用　'+use.missing.join('、'));
+      }
       lines.push(t.methodOnly?'DeepSeek 研究建议（无站内依据，待核实）':'DeepSeek 辅助分析（待复核）',t.analysis.summary,
         ...t.analysis.findings.map(x=>x.text+(x.refs.length?' ['+x.refs.join('、')+']':'')),t.analysis.next);
     }
   }
   return n?lines.join('\n').replace(/\n{3,}/g,'\n\n'):'';
 }
-const api=Object.freeze({trim,unsafe,link,queryFor,focus,resume,overview,digest,organize,modelLabel,requestFor,validateAnalysis,exportText});
+const api=Object.freeze({trim,unsafe,link,lookup,researchPlan,sourceUse,queryFor,focus,resume,overview,digest,organize,modelLabel,requestFor,validateAnalysis,exportText});
 if(typeof module==='object'&&module.exports)module.exports=api;
 if(typeof window==='object')g.LabAssistantCore=api;
 })(globalThis);

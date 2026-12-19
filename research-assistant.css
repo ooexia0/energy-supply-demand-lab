@@ -189,3 +189,9 @@ body:has(.ra-dialog[open]){overflow:hidden}
   .ra-dialog .ra-shelf,.ra-dialog .ra-published{padding:12px}
   .ra-shelf .ra-meta{gap:2px}
 }
+
+/* 预览按已选资料分组，回答仅统计模型实际引用的来源。 */
+.ra-dialog .ra-coverage{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;margin:10px 0;font-size:13px;line-height:1.55;color:var(--ra-dark)}
+.ra-dialog .ra-coverage span{background:#fff;border:1px solid var(--ra-line);padding:3px 9px;border-radius:6px}
+.ra-dialog .ra-ai .ra-coverage span{border-color:#d6e4ee;color:#204f70}
+.ra-dialog .ra-preview .ra-preview-warning{font-size:13px;color:#755332;margin:5px 0}

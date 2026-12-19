@@ -50,7 +50,7 @@ function clean(){
   // 使用过记忆的回答也受记忆生命周期限制。只记录引用，不另存记忆副本。
   for(const t of active.turns){
     if(t.analysisPrivate&&M.resolve(t.analysisRefs).length!==t.analysisRefs.length){
-      delete t.analysis;delete t.analysisRefs;delete t.analysisModel;delete t.maxThinking;delete t.analysisPrivate;
+      delete t.analysis;delete t.analysisRefs;delete t.analysisModel;delete t.sentIds;delete t.maxThinking;delete t.analysisPrivate;
     }
   }
 }
@@ -143,6 +143,14 @@ function evidence(r){
     (docs.length>count?'<details class="ra-more"><summary>'+(count?'更多依据':'相关公开资料')+'　'+(docs.length-count)+' 条</summary>'+
       docs.slice(count).map((x,i)=>sourceCard(x,i+count)).join('')+'</details>':'');
 }
+function sourceSummary(t,selected,analysis){
+  const use=C.sourceUse(t.result,selected,analysis);
+  const title=analysis?'回答引用 '+use.count+' / '+use.total+' 段':'已选 '+use.total+' 段';
+  return '<div class="ra-coverage"><b>'+title+'</b>'+
+    use.entries.map(([name,ids])=>'<span>'+E(name)+'　'+E(ids.join('、'))+'</span>').join('')+'</div>'+
+    (!analysis&&use.omitted.length?'<p class="ra-preview-warning">本轮未选'+E(use.omitted.join('、'))+'。如需综合判断，请勾选对应资料。</p>':'')+
+    (use.missing.length?'<p class="ra-warning">回答未引用已选的'+E(use.missing.join('、'))+'，涉及这部分的判断仍需核对。</p>':'');
+}
 function aiText(t,published=false){
   const a=published?t.publication.analysis:t.analysis;
   if(!a)return '';
@@ -151,6 +159,7 @@ function aiText(t,published=false){
     '<section class="ra-ai"><div class="ra-meta"><b>'+(t.methodOnly?'DeepSeek 研究建议 · 无站内依据':'DeepSeek 辅助分析')+'</b><span>'+E(t.analysisModel)+(t.maxThinking?' · 最高思考强度':'')+' · 待复核</span>'+
     (t.analysisPrivate?'<span>含所选记忆 · 不随记录导出</span>':'');
   return label+'</div><h4>'+E(a.summary)+'</h4>'+
+    (!published&&t.sentIds?.length?sourceSummary(t,t.sentIds,a):'')+
     a.findings.map(x=>'<p>'+E(x.text)+' '+x.refs.map(k=>button('reference',k,'','data-ref="'+k+'"','ra-cite')).join('')+'</p>').join('')+
     '<p class="ra-hint">建议核实　'+E(a.next)+'</p></section>';
 }
@@ -172,6 +181,8 @@ function previewPane(t){
     '<p class="ra-question" aria-live="polite">'+E(p.data.question)+'</p>'+
     '<div data-ra-memory-pick>'+memoryPicker(t,p)+'</div>'+
     (p.data.mode==='method'?'<p class="ra-hint">未找到可核对的公开资料。仅向模型咨询研究方法和核实步骤，不引用政策条文或给出具体数值。</p>':
+    '<div data-ra-coverage aria-live="polite">'+sourceSummary(t,p.ids)+'</div>'+
+    t.result.warnings.map(w=>'<p class="ra-preview-warning">'+E(w)+'</p>').join('')+
     '<fieldset class="ra-pick"><legend>公开依据 · 至少选一项</legend>'+
     p.data.sources.map(x=>'<label><input type="checkbox" value="'+x.id+'" data-ra-check '+(p.ids.has(x.id)?'checked':'')+'>'+
       '<span><b>'+x.id+'　'+E(x.title)+'</b>'+E(x.text)+'</span></label>').join('')+'</fieldset>')+
@@ -205,18 +216,18 @@ function round(t,i){
   const hasModel=r.model?.rows?.length;
   const ready=!t.private&&canAsk()&&!job&&!preview&&C.requestFor(t,{allowMethod:cloud()});
   const analyzeButton=ready?button('analyze',t.analysis?'重新分析':'DeepSeek 深入分析','mark','','ra-primary'):'';
-  const mode=t.publication?'已发布分析与原始依据':t.private?'本地接续':r.label||((r.model&&hasModel)?'公开模型测算':r.model?'模型范围核对':'站内资料检索');
+  const mode=t.analysis?'本轮分析与依据':t.publication?'已发布分析与原始依据':t.private?'本地接续':r.label||((r.model&&hasModel)?'公开模型测算':r.model?'模型范围核对':'站内资料检索');
   return '<section class="ra-round" data-ra-turn="'+t.id+'"><div class="ra-user">'+E(t.question)+'</div>'+
     '<div class="ra-answer"><div class="ra-byline">'+icon('mark')+'<b>'+E(mode)+'</b>'+
     (r.asOf&&r.label?'<span>截至 '+E(r.asOf)+'</span>':'')+(cloud()?analyzeButton:'')+'</div>'+prior+
-    previewPane(t)+(t.publication?aiText(t,true):linkedReport(t))+
+    previewPane(t)+aiText(t)+(t.publication?aiText(t,true):linkedReport(t))+
     (r.empty&&cloud()&&!t.analysis&&preview?.id!==t.id&&ready?'<p class="ra-hint">可先咨询研究方法，也可补充来源后再查。</p>':'')+
     (peek?'<p class="ra-hint">接续依据　'+E(peek.text)+'</p>':'')+
     (r.head&&!(r.empty&&(t.analysis||preview?.id===t.id))&&(!r.model||r.head!==r.model.summary)?'<p class="ra-lead">'+E(r.head)+'</p>':'')+
     tableOf(r.model)+evidence(r)+
     (r.next?'<p class="ra-next"><b>建议核对</b>　'+E(r.next)+'</p>':'')+
-    r.warnings.map(x=>'<p class="ra-warning">'+E(x)+'</p>').join('')+
-    notes(refs,t.showNotes)+aiText(t)+
+    (preview?.id===t.id&&preview.data.mode!=='method'?'':r.warnings.map(x=>'<p class="ra-warning">'+E(x)+'</p>').join(''))+
+    notes(refs,t.showNotes)+
     (t.error?'<p role="alert" class="ra-warning">'+E(t.error)+'</p>':'')+
     '<div class="ra-actions ra-tools">'+
       (t.publication?button('refresh','按当前资料重查','search'):'')+
@@ -313,6 +324,7 @@ function create(){
     if(box.checked)preview.ids.add(box.value);
     else preview.ids.delete(box.value);
     one('[data-ra=confirm]').disabled=!preview.ids.size;
+    one('[data-ra-coverage]').innerHTML=sourceSummary(turnOf(preview.id),preview.ids);
   });
   panel.addEventListener('close',()=>{if(!panel.open){cancel();one('[data-ra-feed]').replaceChildren();
     one('[data-ra-side]').replaceChildren();one('textarea').value='';one('[data-ra-banner]').replaceChildren();offer=null}});
@@ -365,72 +377,13 @@ async function moduleFor(api,path){
   if(!g[api])throw Error();
   return g[api];
 }
-// 组合问题分开核对模型、项目和政策，避免把政策年份当成预测年份，或将项目申报值计入基准。
-const policyTopic=/政策|文号|文件|发改|号文|办法|法规|规定|原文|审查|〔|核电证书|零碳电力证书|绿证(?:交易|核发|划转|认定|核销)|绿色电力证书/;
-async function combined(search,query,signal){
-  const area=query.match(/广东|广西|贵州|海南|云南|五省区|全国/)?.[0]||'';
-  const rowMap=new Map(),warnings=[];
-  const collect=async(q,kind,limit)=>{
-    const hit=await search.search(q,{signal,limit:6});
-    warnings.push(...hit.warnings);
-    const rows=hit.items.filter(r=>r.kind===kind);
-    if(!rows.length)warnings.push('未匹配到对应的'+kind+'资料，请补充'+(kind==='项目'?'项目名称。':'文件名称或文号。'));
-    rowMap.set(kind,rows.slice(0,limit));
-  };
-  const compute=/数据中心|算力|智算/.test(query);
-  const evidence=[];
-  if(/项目|投产|投运|检修|算力|数据中心|停运|退役/.test(query)){
-    const segment=query.split(/[，。、；？]|结合|考虑/).find(v=>/项目|投产|投运|检修|算力|数据中心|停运|退役/.test(v))||query;
-    const scope=segment.split(/(?:和|及|与)(?=[^，。]*(?:政策|规定|发改|办法|文件|证书|绿证))/)[0];
-    const target=scope.replace(/(?:的)?(?:进行)?(?:核对|研判|分析|评估)|请查|跟进|考虑/g,'');
-    await collect((target.includes(area)?'':area)+target+(/项目/.test(target)?'':'项目'),'项目',3);
-  }
-  if(policyTopic.test(query)){
-    const subject=query.split(/[，。、；？]|结合|考虑/).find(v=>policyTopic.test(v))||query;
-    const policyQ=/发改|〔|号文/.test(subject)?subject:/节能审查/.test(subject)?'节能审查政策':
-      /绿证|证书|分时电价|电力市场|电价/.test(subject)?subject:
-      compute?'数据中心政策':/近期|最近|最新/.test(subject)?'近期政策':subject;
-    await collect(policyQ,'政策',5);
-  }
-  for(let i=0;i<5;i++)for(const k of ['项目','政策']){
-    const x=rowMap.get(k)?.[i];if(x)evidence.push(x);
-  }
-  return {items:evidence,warnings,label:'模型与公开依据'};
-}
-async function lookup(query,signal){
-  const kind=C.focus(query),warnings=[];
-  let dataset,modelCard=null;
-  if(kind==='动态'){
-    try{
-      const brief=await moduleFor('LabOverviewBrief','overview-brief.js');
-      dataset=C.digest(await brief.load(),query);
-    }catch{warnings.push('近期要点未能载入，改查公开资料。')}
-  }
-  // 历史披露时点的问题不能引入用当前数据回算的结果。
-  const dated=/截至|截止|在.{1,12}之前/.test(query)&&/20\d\d[年\/-]\d{1,2}(?:月|[-/])\d{1,2}/.test(query);
-  const base=query.split(/[，。；？]|结合|考虑/).find(s=>/用电量预测|用电预测|预测.+用电量|全社会用电量/.test(s))||'';
-  const composite=!!base&&(/项目|投产|进展|检修/.test(query)||policyTopic.test(query))&&
-    /全社会用电|(?:全国|广东|广西|云南|贵州|海南|五省区|各省|分省|年)(?:的)?(?:分省|逐月)?用电/.test(base);
-  if(!dataset&&!dated&&(kind==='数据'||composite)){
-    try{
-      const tool=await moduleFor('LabAssistantForecast','assistant-forecast.js');
-      modelCard=await tool.run(composite?base:query,{signal});
-    }catch{warnings.push('用电模型暂时不可用。')}
-  }
-  const historical=modelCard?.rows?.length&&/（实绩）/.test(modelCard.summary)&&/20\d\d年/.test(query)&&!/月|季度/.test(query);
-  if(!dataset&&(!modelCard||historical||composite||/政策|进度|依据|来源|原文/.test(query))){
-    try{
-      const search=await moduleFor('LabAssistantEvidence','assistant-evidence.js');
-      dataset=composite&&modelCard?await combined(search,query,signal):
-        await search.search(query,{signal,limit:modelCard?4:6});
-      if(historical&&!composite){
-        const year=query.match(/20\d\d年/)[0];
-        dataset.items=dataset.items.filter(x=>x.kind==='数据'&&(x.title+x.text).includes(year));
-        if(dataset.items.length)warnings.push('表内同比按两期电量复算，资料原载增速可能按可比口径发布。请分开引用。');
-      }
-    }catch{warnings.push('站内检索暂未完成，请稍后再试。')}
-  }
-  return C.organize(query,modelCard,dataset,warnings);
+// 页面和自动验收共用同一套提问解析、检索与证据排序。
+function lookup(query,signal){
+  return C.lookup(query,{signal,
+    brief:async()=> (await moduleFor('LabOverviewBrief','overview-brief.js')).load(),
+    forecast:async(q,opts)=> (await moduleFor('LabAssistantForecast','assistant-forecast.js')).run(q,opts),
+    search:async(q,opts)=> (await moduleFor('LabAssistantEvidence','assistant-evidence.js')).search(q,opts)
+  });
 }
 function submit(forAnalysis=cloud()){
   if(job||preview)return;
@@ -510,7 +463,7 @@ const analysisErrors={
   quota_exhausted:'共享分析额度已用完。额度恢复前仍可查阅站内资料。',
   timeout:'本次分析超时，请稍后重试。',
   aborted:'已停止等待本次分析。',
-  invalid_response:'DeepSeek 的回复未通过格式或引用核对，本轮未采用。',
+  invalid_response:'DeepSeek 的回复未通过格式或引用核对，本轮未采用。请核实所选资料能否支持问题中的数字和判断。',
   upstream_error:'DeepSeek 服务暂时不可用，请稍后重试。',
   service_unavailable:'在线分析服务暂不可用，请稍后重试。'
 };
@@ -550,6 +503,7 @@ async function analyze(){
     catch{throw Object.assign(Error(),{code:'invalid_response'})}
     target.analysis=output;target.error='';active.recent=target.id;
     target.analysisModel=typeof modelName==='string'&&/^deepseek-[A-Za-z0-9._-]{1,60}$/.test(modelName)?modelName:'DeepSeek';
+    target.sentIds=payload.sources.map(s=>s.id);
     target.maxThinking=p.cloud;target.methodOnly=payload.mode==='method';
     target.analysisPrivate=!!p.refs.length;target.analysisRefs=p.refs;
     job=null;draw('analysis');
@@ -557,7 +511,7 @@ async function analyze(){
     if(current(t)){
       const code=error?.code;
       const reason=Object.hasOwn(analysisErrors,code)?analysisErrors[code]:'本次 DeepSeek 分析未完成。';
-      job=null;draw();message(reason+' 已保留站内结果。');
+      job=null;draw();message(reason+(target.analysis?' 仍显示上次通过核验的回答。':' 已保留站内结果。'));
     }
   }finally{clearTimeout(timer)}
 }
