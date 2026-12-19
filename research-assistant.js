@@ -172,13 +172,15 @@ function resultBody(t){
 function aiText(t,published=false){
   const a=published?t.publication.analysis:t.analysis;
   if(!a)return '';
+  // 模型有时自带引导语。仅补缺失的标签，保留回答原文和导出内容。
+  const lead=/^(?:下一步|接下来|建议|请|需核实|待核实|应先)/.test(a.next)?'':t.result.kind==='方法'?'下一步　':'建议核实　';
   const label=published?'<section class="ra-published"><div class="ra-meta"><b>DeepSeek 公开研判</b><span>'+
     E(t.publication.date)+' 生成 · '+E(t.publication.model)+' · 核对摘编，非实时回答</span>':
     '<section class="ra-ai"><div class="ra-meta"><b>'+(t.methodOnly?'DeepSeek 研究建议 · 无站内依据':'DeepSeek 辅助分析')+'</b><span>'+E(t.analysisModel)+(t.maxThinking?' · 最高思考强度':'')+' · 待复核</span>'+
     (t.analysisPrivate?'<span>含所选记忆 · 不随记录导出</span>':'');
   return label+'</div><h4>'+E(a.summary)+'</h4>'+
     a.findings.map(x=>'<p>'+E(x.text)+' '+x.refs.map(k=>button('reference',k,'','data-ref="'+k+'"','ra-cite')).join('')+'</p>').join('')+
-    '<p class="ra-hint">'+(t.result.kind==='方法'?'下一步':'建议核实')+'　'+E(a.next)+'</p></section>';
+    '<p class="ra-hint">'+lead+E(a.next)+'</p></section>';
 }
 function memoryPicker(t,p){
   const list=M.resolve(t.refs);
@@ -236,7 +238,7 @@ function round(t,i){
   if(!r)return '';
   const hasModel=r.model?.rows?.length;
   const ready=!t.private&&canAsk()&&!job&&!preview&&C.requestFor(t,{allowMethod:cloud()});
-  const analyzeButton=ready?button('analyze',t.analysis?'自选资料与记忆':'DeepSeek 深入分析','mark','',t.analysis?'':'ra-primary'):'';
+  const analyzeButton=ready?button('analyze',t.analysis?'调整本轮资料':'DeepSeek 深入分析','mark','',t.analysis?'':'ra-primary'):'';
   const mode=t.analysis?'本轮分析与依据':t.publication?'已发布分析与原始依据':t.private?'本地接续':r.label||((r.model&&hasModel)?'公开模型测算':r.model?'模型范围核对':'站内资料检索');
   return '<section class="ra-round" data-ra-turn="'+t.id+'"><div class="ra-user">'+E(t.question)+'</div>'+
     '<div class="ra-answer">'+(t.analysis?'':'<div class="ra-byline">'+icon('mark')+'<b>'+E(mode)+'</b>'+
@@ -299,7 +301,7 @@ function draw(place='keep'){
   one('[data-ra=local]').hidden=one('[data-ra=review]').hidden=!isCloud;
   field.placeholder=active.turns.length?'继续追问，或输入一个新问题…':'请输入研究问题，可注明地区、年份或政策文号…';
   const info=one('[data-ra-info]');
-  info.textContent=isCloud?'提问会将问题和站内公开资料发给 DeepSeek。请勿输入敏感内容。':canAsk()?'本地优先，确认后才调用 DeepSeek':g.LabPublicResearch?'当前提问仅查站内资料和模型，公开研判已预先生成':'仅查站内资料和模型，未调用 DeepSeek';
+  info.textContent=isCloud?'提问会将问题和公开资料发给 DeepSeek，使用共享额度。请勿输入敏感内容。':canAsk()?'本地优先，确认后才调用 DeepSeek':g.LabPublicResearch?'当前提问仅查站内资料和模型，公开研判已预先生成':'仅查站内资料和模型，未调用 DeepSeek';
   const tip=one('[data-ra-tip]');
   tip.hidden=true;tip.textContent='';
   if(!active.turns.length&&!job)feed.scrollTop=0;

@@ -104,9 +104,13 @@ class OnlineAssistantUI(unittest.TestCase):
     def test_direct_method_and_recommendations(self):
         self.p.set_viewport_size({"width": 390, "height": 812})
         question = "如何对人工智能时代下的电力需求进行预测"
+        self.result["analysis"]["next"] = "下一步核实接电进度。"
         self.box.fill(question)
         self.box.press("Enter")
         ui.expect(self.ai).to_be_visible()
+        ui.expect(self.ai.locator(".ra-hint")).to_have_text("下一步核实接电进度。")
+        ui.expect(self.dialog.get_by_role("button", name="自选资料与记忆")).to_have_count(1)
+        ui.expect(self.dialog.get_by_role("button", name="调整本轮资料")).to_be_visible()
         ui.expect(self.preview).to_have_count(0)
         ui.expect(self.dialog.locator(".ra-model")).to_have_count(0)
         self.assertEqual(len(self.captured), 1)
