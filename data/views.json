@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-20",
   "process": "全链条定向采集（宏观战略·电力需求·发电装机·电力市场·一次能源），逐条核对原文连续引语后编入",
   "themes": [
     "宏观能源电力战略",
@@ -13,6 +13,2064 @@
     "一次能源与燃料市场"
   ],
   "views": [
+    {
+      "id": "2026-12-20-070",
+      "theme": "一次能源与燃料市场",
+      "speaker": "琼·吴（June Goh）",
+      "speakerRole": "Sparta Commodities SA分析师",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "即便无关税，美国西得克萨斯轻质原油较阿布扎比穆尔班原油到岸成本仍高出5至6美元/桶，对华出口缺乏经济性。",
+      "quote": "It is purely an economic decision here against other crude alternatives",
+      "quoteZh": "这纯粹是相对于其他原油替代方案的经济性选择。",
+      "metric": {
+        "name": "WTI较穆尔班原油到岸成本差（无关税）",
+        "value": "5至6",
+        "unit": "美元/桶",
+        "period": "当前"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Wright Says China Oil Deal Would Only Involve Private Business",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-069",
+      "theme": "一次能源与燃料市场",
+      "speaker": "克里斯·赖特（Chris Wright）",
+      "speakerRole": "美国能源部长",
+      "category": "intl-org",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "美国对华原油出口构想属于企业间商业交易而非政府间协议，目前仍处早期磋商阶段，实际规模或小于市场预期。",
+      "quote": "This is business deals",
+      "quoteZh": "这是企业之间的商业交易。",
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Wright Says China Oil Deal Would Only Involve Private Business",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-068",
+      "theme": "一次能源与燃料市场",
+      "speaker": "欧佩克（OPEC）",
+      "speakerRole": "石油输出国组织高级官员",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "欧佩克不认同明年供应过剩的主流预测，预计明年被压抑的需求将逐步释放，供需展望较市场一致预期偏紧。",
+      "quote": "OPEC's top official this week rejected forecasts for oversupply, saying the producer group sees \"pent-up demand next year.\"",
+      "quoteZh": "欧佩克高级官员本周驳斥了供应过剩预测，称该组织预计明年将出现被压抑的需求。",
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Posts Biggest Weekly Gain in Two Months",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-067",
+      "theme": "一次能源与燃料市场",
+      "speaker": "阿贾伊·帕尔马（Ajay Parmar）",
+      "speakerRole": "ICIS能源业务总监",
+      "category": "intl-broker",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "地缘紧张局势趋于缓和是本轮市场预期趋稳的主要因素；若该态势延续，美伊冲突对2027年初原油市场的影响将趋于弱化。",
+      "quote": "The geopolitical front calming down is a major contributor for more sanguine markets",
+      "quoteZh": "地缘政治局势趋于缓和，是市场预期更趋平稳的主要推动因素。",
+      "metric": {
+        "name": "美伊冲突对原油市场影响",
+        "value": "趋于弱化",
+        "unit": "",
+        "period": "2027年初"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Posts Biggest Weekly Gain in Two Months",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-066",
+      "theme": "一次能源与燃料市场",
+      "speaker": "哈马德·侯赛因（Hamad Hussain）",
+      "speakerRole": "凯投宏观（Capital Economics）高级经济学家",
+      "category": "intl-broker",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "中东石油海运出口对航运袭击总体保持韧性，若陆上油气设施不再出现新的中断，短期国际油价难以突破每桶100美元。",
+      "quote": "Oil flows have generally proved to be resilient to shipping attacks in recent months",
+      "quoteZh": "近几个月来，石油运输总体对航运袭击表现出较强韧性。",
+      "metric": {
+        "name": "短期国际油价上限",
+        "value": "100",
+        "unit": "美元/桶",
+        "period": "近期"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Posts Biggest Weekly Gain in Two Months",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-034",
+      "theme": "宏观能源电力战略",
+      "speaker": "习近平",
+      "speakerRole": "国家主席",
+      "relay": "人民日报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "习近平主席在二十国集团迈阿密峰会上就能源问题提出四点主张，强调大力提高能源可及性、切实维护能源安全、稳步推进能源转型、积极开展矿产合作。",
+      "quote": "坚持多措并举，习近平主席提出4点主张：“大力提高能源可及性”“切实维护能源安全”“稳步推进能源转型”“积极开展矿产合作”。",
+      "source": {
+        "url": "http://paper.people.com.cn/rmrbhwb/pc/content/202612/19/content_30197856.html",
+        "publisher": "人民日报",
+        "title": "“一个践行人类命运共同体理念、同世界各国携手发展的中国”",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-007",
+      "theme": "电力需求与终端电气化",
+      "speaker": "国网浙江省电力有限公司",
+      "speakerRole": "国网浙江省电力有限公司",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电力供需",
+        "新能源与转型"
+      ],
+      "judgement": "浙江新增用电实现100%清洁供应，前11个月全社会用电量6875亿千瓦时、同比增加221.5亿千瓦时，省内清洁电源发电2295.7亿千瓦时。",
+      "quote": "截至11月底，浙江全社会累计用电6875亿千瓦时，同比增加221.5亿千瓦时。其中省内清洁电源累计发电2295.7亿千瓦时，同比增加221.8亿千瓦时，新增用电实现100%清洁供应。",
+      "metric": {
+        "name": "全社会用电量",
+        "value": "6875",
+        "unit": "亿千瓦时",
+        "period": "2026年前11个月"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/xny/202612/t20261218_1933994.html",
+        "publisher": "中国电力报",
+        "title": "浙江新能源装机超8000万千瓦",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-006",
+      "theme": "发电装机与电源结构",
+      "speaker": "国网浙江省电力有限公司",
+      "speakerRole": "国网浙江省电力有限公司",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "浙江新能源装机突破8000万千瓦、同比增加近千万千瓦，前11个月新能源发电量963亿千瓦时，“风、光、水、核”多元清洁供应体系加快构建。",
+      "quote": "截至11月底，浙江省新能源装机8236万千瓦，较去年同期增加近千万千瓦，前11个月新能源累计发电量达963亿千瓦时。",
+      "metric": {
+        "name": "新能源装机",
+        "value": "8236",
+        "unit": "万千瓦",
+        "period": "截至2026年11月底"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/xny/202612/t20261218_1933994.html",
+        "publisher": "中国电力报",
+        "title": "浙江新能源装机超8000万千瓦",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-005",
+      "theme": "电力需求与终端电气化",
+      "speaker": "国网浙江省电力有限公司",
+      "speakerRole": "国网浙江省电力有限公司",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "电力供需"
+      ],
+      "judgement": "浙江取暖用电需求集中释放，12月17日全社会用电负荷达1.11亿千瓦、创冬季新高；今冬最高用电负荷预计1.2亿至1.22亿千瓦，同比增长8.7%。",
+      "quote": "据国网浙江电力预测，今冬浙江全社会最高用电负荷或将达到1.2亿至1.22亿千瓦，同比增长8.7%。",
+      "metric": {
+        "name": "全社会最高用电负荷",
+        "value": "1.2—1.22",
+        "unit": "亿千瓦",
+        "period": "今冬"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261218_1933993.html",
+        "publisher": "中国电力报",
+        "title": "浙江全社会用电负荷创冬季历史新高",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-004",
+      "theme": "新能源产业链与氢储",
+      "speaker": "国网浙江省电力有限公司",
+      "speakerRole": "国网浙江省电力有限公司",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "储能与氢能",
+        "电网与电力装备"
+      ],
+      "judgement": "氢储能可消纳波动电力、支撑电网调峰调频，是新型电力系统重要支撑；并网、性能测试与安全管理缺乏统一规范，国网浙江电力牵头国际标准获批立项填补空白。",
+      "quote": "随着风电、光伏等可再生能源大规模接入，氢储能可消纳波动电力、支撑电网调峰调频，是新型电力系统建设的重要支撑。然而，氢储能电站在并网、性能测试、验收及安全管理等方面缺乏统一规范，存在无标准可依、接口不统一、安全风险等问题。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/qiye/dianwangPD2023/202612/t20261218_1933976.html",
+        "publisher": "中国电力报",
+        "title": "国网浙江电力牵头的一项ISO国际标准获批立项",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-003",
+      "theme": "电力市场与电碳机制",
+      "speaker": "上海电力交易中心",
+      "speakerRole": "上海电力交易中心",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "电力市场与价格"
+      ],
+      "judgement": "上海电力交易中心在2027年零售交易签约前明确合规底线，严禁售电公司以明显低于价格下限的超低价抢占用户，或以“阴阳合同”、不当线下返利规避监管。",
+      "quote": "明确售电公司不得以明显低于市场价格下限的超低价格抢占零售用户，不得以签订“阴阳合同”、不当线下返利等方式规避监管。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261218_1934038.html",
+        "publisher": "中国电力报",
+        "title": "严禁“超低价”抢客 上海为2027年电力零售交易划出合规红线",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-002",
+      "theme": "发电装机与电源结构",
+      "speaker": "郝枫筝",
+      "speakerRole": "山西省晋中市祁县县委副书记、县长",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "祁县加快1吉瓦风光新能源基地建设，推动5个风光电储项目并网投运，年发电量可达14亿千瓦时，探索“源网荷储+绿电直连”模式促进绿电消纳和产业升级。",
+      "quote": "1吉瓦风光新能源基地统筹配套升压站和电力送出工程，目前各项前期工作有序推进。项目投运后，年发电量可达14亿千瓦时，年税收约5000万元。",
+      "metric": {
+        "name": "年发电量",
+        "value": "14",
+        "unit": "亿千瓦时",
+        "period": "项目投运后"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261218_1933916.html",
+        "publisher": "中国电力报",
+        "title": "山西祁县加快1吉瓦风光新能源基地建设 投运后年发电量可达14亿千瓦时",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-001",
+      "theme": "宏观能源电力战略",
+      "speaker": "苑冬梅",
+      "speakerRole": "山西省朔州市平鲁区委副书记、区长",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "煤炭"
+      ],
+      "judgement": "平鲁实践表明，资源型地区转型须立足煤炭但不依赖煤炭，推动绿色智能矿山、氢能示范与低空经济协同布局，构建传统能源与新能源协同发展的现代产业体系。",
+      "quote": "平鲁一手夯实煤炭传统产业基本盘，一手培育壮大氢能、新能源、低空经济等新兴未来产业，“立足煤炭，但不依赖煤炭”。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261218_1933933.html",
+        "publisher": "中国电力报",
+        "title": "院士领衔 氢能破局 低空起飞：山西资源城一次打出“三张转型牌”",
+        "date": "2026-12-19"
+      }
+    },
+    {
+      "id": "2026-12-20-084",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Rigzone",
+      "speakerRole": "国际能源行业媒体",
+      "category": "intl-media",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "中东与俄罗斯航运及能源设施威胁犹存，为国际油价形成底部支撑，布伦特原油全年涨幅有望创2021年以来新高。",
+      "quote": "Still, Brent remains on track for its biggest annual gain since 2021, with lingering threats to shipping and energy infrastructure in the Middle East and Russia providing a floor to prices.",
+      "quoteZh": "不过，布伦特原油仍有望录得2021年以来最大年度涨幅，中东与俄罗斯航运及能源基础设施面临的持续威胁为油价形成底部支撑。",
+      "metric": {
+        "name": "布伦特原油年度涨幅",
+        "value": "2021年以来最大",
+        "unit": "定性",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_surges_as_iran_intensifies_attacks-17-dec-2026-185345-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Surges as Iran Intensifies Attacks",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-083",
+      "theme": "一次能源与燃料市场",
+      "speaker": "欧佩克（OPEC）",
+      "speakerRole": "石油输出国组织高层官员（未具名）",
+      "relay": "Rigzone",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "欧佩克高层否认明年供应过剩判断，预计明年被压抑需求将集中释放；该组织对石油供需平衡的评估一贯较其他机构偏紧。",
+      "quote": "OPEC's top official on Wednesday rejected forecasts for oversupply, saying the producer group sees \"pent-up demand next year.\"",
+      "quoteZh": "欧佩克最高级别官员周三否认了供应过剩预测，称该产油国组织预计明年将出现“被压抑的需求”。",
+      "metric": {
+        "name": "欧佩克2027年石油需求展望",
+        "value": "被压抑需求待释放",
+        "unit": "定性",
+        "period": "2027年"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_surges_as_iran_intensifies_attacks-17-dec-2026-185345-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Surges as Iran Intensifies Attacks",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-082",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Rebecca Babin",
+      "speakerRole": "CIBC Private Wealth Group高级能源交易员",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "伊朗袭击频次与范围扩大成为市场关注主线，2027年供应过剩预期暂退次席；基本面、技术面与宏观面同向发力，布伦特原油单日涨4%至约89美元/桶。",
+      "quote": "The increasing frequency and geographic dispersion of Iranian attacks are gaining market attention, while the 2027 surplus narrative is taking a back seat,\" said Rebecca Babin, senior energy trader at CIBC Private Wealth Group. \"The fundamentals, technicals and macro are finally all pulling in the same direction.",
+      "quoteZh": "伊朗袭击频次上升、地理范围扩大正引起市场关注，而2027年供应过剩的预期则暂退次席；CIBC Private Wealth Group高级能源交易员丽贝卡·巴宾表示，基本面、技术面与宏观面终于同向发力。",
+      "metric": {
+        "name": "布伦特原油期货价格",
+        "value": "约89（单日涨4%）",
+        "unit": "美元/桶",
+        "period": "2026年12月"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_surges_as_iran_intensifies_attacks-17-dec-2026-185345-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Surges as Iran Intensifies Attacks",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-081",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Rigzone",
+      "speakerRole": "国际能源行业媒体",
+      "category": "intl-media",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "霍尔木兹海峡地缘风险持续，国际原油海运通道总体保持畅通，承运方通过穿梭运输与船对船过驳维持外运，主要航线油轮运价回落至三个月低点。",
+      "quote": "The milestone provides further evidence of the oil tanker industry's resilience in the face of ongoing Iranian attacks on oil supertankers through Hormuz. Even this month, with Tehran escalating its attacks, flows have not been materially curtailed.",
+      "quoteZh": "这一纪录进一步印证，面对伊朗持续在霍尔木兹海峡袭击超大型油轮，油轮行业展现出较强韧性；即便本月德黑兰升级袭击，原油外运量也未见实质性削减。",
+      "metric": {
+        "name": "主要航线油轮运价",
+        "value": "回落至三个月低点",
+        "unit": "定性",
+        "period": "2026年12月"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/global_oil_imports_at_record_high_on_gulf_flows-18-dec-2026-185346-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Global Oil Imports at Record High on Gulf Flows",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-080",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Vortexa、Kpler",
+      "speakerRole": "国际原油贸易与油轮航运分析机构",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "全球海运原油供应总体充裕，11月原油及凝析油海运到港量超4500万桶/日、创至少十年新高，中东与南美外运高位运行，布伦特原油单月下跌23%。",
+      "quote": "Importer nations took delivery of more than 45 million barrels a day of crude and condensate by sea in November, according to figures from both Vortexa and Kpler. For both firms, it's an all-time high in data going back at least a decade, though so far in December the figures have slipped.",
+      "quoteZh": "据Vortexa与Kpler两家机构数据，11月各进口国海运到港原油及凝析油超过4500万桶/日；两家机构的数据均显示，该水平为至少十年数据回溯以来的最高水平，但12月迄今到港量已有所回落。",
+      "metric": {
+        "name": "全球海运原油及凝析油到港量",
+        "value": ">4500",
+        "unit": "万桶/日",
+        "period": "2026年11月"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/global_oil_imports_at_record_high_on_gulf_flows-18-dec-2026-185346-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Global Oil Imports at Record High on Gulf Flows",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-079",
+      "theme": "一次能源与燃料市场",
+      "speaker": "BMI",
+      "speakerRole": "惠誉集团旗下研究机构BMI分析师团队",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "BMI判断，2027年全球供应过剩预期主导国际油价，布伦特一季度均价100美元/桶、全年均价78美元/桶的预测分别面临较高和中等下行风险。",
+      "quote": "This poses high downside risk to our forecast for Brent to average $100 per barrel in Q1 2027 and moderate risk to our annual average forecast of $78 per barrel",
+      "quoteZh": "这使我们对布伦特原油2027年一季度均价达到每桶100美元的预测面临较高下行风险，对全年均价每桶78美元的预测面临中等下行风险。",
+      "metric": {
+        "name": "布伦特原油均价预测",
+        "value": "100",
+        "unit": "美元/桶",
+        "period": "2027年一季度"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/analysts_look_at_oil_gas_price_divergence-18-dec-2026-185349-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Analysts Look at Oil, Gas Price Divergence",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-078",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Art Hogan",
+      "speakerRole": "B. Riley Wealth首席市场策略师",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "原油价格主要对全球供需与地缘供应冲击作出反应，天然气价格更多跟随库存水平与气温预报波动；近两月累计下跌约20%后，油价反弹具有超跌修复特征。",
+      "quote": "Oil, both WTI and Brent, tend to react to global supply and demand issues, while natural gas tend to follow storage read outs and weather forecast",
+      "quoteZh": "WTI与布伦特原油都倾向于对全球供需问题作出反应，而天然气则倾向于跟随库存数据和天气预报波动。",
+      "metric": {
+        "name": "近两月WTI与布伦特累计跌幅",
+        "value": "20",
+        "unit": "%",
+        "period": "截至2026年12月中旬"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/analysts_look_at_oil_gas_price_divergence-18-dec-2026-185349-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Analysts Look at Oil, Gas Price Divergence",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-077",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Phil Flynn",
+      "speakerRole": "PRICE Futures Group高级市场分析师、FOX Business Network撰稿人",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "国际油气价格短期分化：中东地缘风险溢价与美国原油库存单周下降210万桶支撑油价，气温预报转暖、天然气库存较五年均值高6.2%压制气价。",
+      "quote": "crude is trading missiles while natural gas is trading the thermometer",
+      "quoteZh": "原油价格交易的是导弹，天然气价格交易的是温度计。",
+      "metric": {
+        "name": "美国原油库存单周降幅",
+        "value": "210",
+        "unit": "万桶",
+        "period": "2026年12月中旬当周"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/analysts_look_at_oil_gas_price_divergence-18-dec-2026-185349-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Analysts Look at Oil, Gas Price Divergence",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-076",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Graham Kellas",
+      "speakerRole": "伍德麦肯兹（Wood Mackenzie）全球财税研究高级副总裁",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "risk",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "伍德麦肯兹认为，委内瑞拉新油气法释放财税与合同稳定信号，但政府行政裁量、政策连续性及国际制裁风险仍制约投资意愿，投资者要求法律条款严密、财税条件合理。",
+      "quote": "The promise of fiscal and contractual stability is positive, but investors will seek watertight legal provisions and appropriate fiscal terms to ensure that past disruptions are not repeated",
+      "quoteZh": "财税与合同稳定性的承诺是积极信号，但投资者将寻求严密周全的法律条款和适当的财税条件，确保过去的中断不再重演。",
+      "source": {
+        "url": "https://www.rigzone.com/news/repsol_reliance_ongc_target_210000_bpd_at_venezuelas_carabobo-18-dec-2026-185350-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Repsol, Reliance, ONGC Target 210,000 Bpd at Venezuela's Carabobo",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-075",
+      "theme": "一次能源与燃料市场",
+      "speaker": "雷普索尔、印度石油天然气公司与信实工业",
+      "speakerRole": "委内瑞拉卡拉博博1号重油区块联合开发方",
+      "relay": "Rigzone",
+      "category": "intl-media",
+      "kind": "forecast",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "雷普索尔、印度石油天然气公司与信实工业签约开发委内瑞拉卡拉博博1号重油区块，目标产量由约7000桶/日提升至21万桶/日，投资估算75亿美元。",
+      "quote": "The Productive Participation Contract for Hydrocarbons (CPPH) they signed with state-owned Petróleos de Venezuela SA (PdVSA) aims to increase production from about 7,000 barrels per day (bpd) currently to 210,000 bpd, according to press releases by the companies.",
+      "quoteZh": "据三家公司新闻稿，三方与委内瑞拉国家石油公司（PdVSA）签署的《油气生产参与合同》（CPPH）计划将产量从目前约7000桶/日提升至21万桶/日。",
+      "metric": {
+        "name": "卡拉博博1号区块目标产量",
+        "value": "210000",
+        "unit": "桶/日",
+        "period": "合同执行后"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/repsol_reliance_ongc_target_210000_bpd_at_venezuelas_carabobo-18-dec-2026-185350-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Repsol, Reliance, ONGC Target 210,000 Bpd at Venezuela's Carabobo",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-074",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Energy Transfer、Enbridge、Kinder Morgan等六家美国大型油品与燃料管道运营商",
+      "speakerRole": "美国大型油品与燃料管道运营企业",
+      "relay": "Rigzone",
+      "category": "intl-media",
+      "kind": "advice",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "美国六家大型油品管道运营商致函国会，主张联邦能源监管委员会启动规则制定程序，允许存量管道经竞价签订长期运输合同，稳定老化管道维护改造投资预期。",
+      "quote": "The oldest petroleum pipelines in service require ever-larger outlays for pipe integrity programs, cyber defenses and reliability projects",
+      "quoteZh": "在役时间最长的石油管道，其管道完整性计划、网络安全防护和可靠性项目所需支出持续增加。",
+      "metric": {
+        "name": "联署管道运营商数量",
+        "value": "6",
+        "unit": "家",
+        "period": "2026年12月"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/wire/oil_pipeline_cos_push_to_overhaul_contracting_rules-18-dec-2026-185351-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Oil Pipeline Cos Push to Overhaul Contracting Rules",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-073",
+      "theme": "一次能源与燃料市场",
+      "speaker": "大卫·拉塞尔（David Russell）",
+      "speakerRole": "TradeStation全球市场策略主管",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "美国商业原油库存单周回落主要受进口减少与出口分流带动，但库存走势尚不具备趋势性收紧基础。",
+      "quote": "crude stockpiles dropped as imports fell and exports drew more barrels away from the United States",
+      "quoteZh": "原油库存下降是因为进口减少、出口从美国抽走了更多原油。",
+      "source": {
+        "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_drop_over_2mm_barrels_week_on_week-18-dec-2026-185355-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "USA Crude Oil Stocks Drop Over 2MM Barrels Week on Week",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-072",
+      "theme": "一次能源与燃料市场",
+      "speaker": "帕特里克·德哈恩（Patrick De Haan）",
+      "speakerRole": "GasBuddy石油分析主管",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "美国中西部与墨西哥湾炼厂开工率分别达98.5%和99.4%，维持高负荷生产柴油；东部地区馏分油库存降至2510万桶，区域供应偏紧。",
+      "quote": "still running hard - 98.5 percent and 99.4 percent, respectively - chasing diesel",
+      "quoteZh": "中西部与墨西哥湾炼厂仍维持高强度开工，开工率分别为98.5%和99.4%，全力生产柴油。",
+      "metric": {
+        "name": "中西部与墨西哥湾炼厂开工率",
+        "value": "98.5/99.4",
+        "unit": "%",
+        "period": "截至12月11日当周"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_drop_over_2mm_barrels_week_on_week-18-dec-2026-185355-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "USA Crude Oil Stocks Drop Over 2MM Barrels Week on Week",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-071",
+      "theme": "一次能源与燃料市场",
+      "speaker": "美国能源信息署（EIA）",
+      "speakerRole": "美国能源信息署",
+      "category": "intl-org",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "美国商业原油库存单周下降至4.225亿桶，环比减少210万桶、低于五年同期均值1%，炼厂开工率96.9%仍处高位。",
+      "quote": "Commercial crude oil inventories (excluding the Strategic Petroleum Reserve) decreased 2.1 million barrels to 422.5 million barrels, one percent below the five-year average",
+      "quoteZh": "商业原油库存（不含战略石油储备）减少210万桶至4.225亿桶，较五年同期均值低1%。",
+      "metric": {
+        "name": "美国商业原油库存",
+        "value": "422.5",
+        "unit": "百万桶",
+        "period": "截至12月11日当周"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_drop_over_2mm_barrels_week_on_week-18-dec-2026-185355-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "USA Crude Oil Stocks Drop Over 2MM Barrels Week on Week",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-017",
+      "theme": "电力市场与电碳机制",
+      "speaker": "市场监管总局",
+      "speakerRole": "国家市场监督管理总局",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "重点用能单位能源计量监管由计量器具配备合规审查转向计量数据质量与能效监管，引入计量能力分级机制，夯实碳核查数据质量基础。",
+      "quote": "市场监管总局发布《重点用能单位能源计量审查规范》，标志着我国对年综合能耗万吨标准煤以上用能单位的计量监管，从“计量器具配备合规”迈入“计量数据质量赋能”的新阶段。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/hg/202612/t20261218_1934032.html",
+        "publisher": "中国电力报",
+        "title": "事关能源计量审查 市场监管总局发布新规",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-016",
+      "theme": "一次能源与燃料市场",
+      "speaker": "中国石化",
+      "speakerRole": "中国石化（中国石化新闻办）",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "四川盆地首个亿吨级页岩油田正式诞生，复兴油田累计探明石油地质储量2.89亿吨，西南地区页岩油气增储上产开辟新阵地。",
+      "quote": "标志着四川盆地首个亿吨级页岩油田正式诞生，在我国西南地区成功开辟了页岩油气战略增储上产新阵地",
+      "metric": {
+        "name": "探明石油地质储量",
+        "value": "28939.21",
+        "unit": "万吨",
+        "period": "累计（截至2026年12月）"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/hy/202612/t20261218_1934103.html",
+        "publisher": "中国电力报",
+        "title": "四川盆地首个亿吨级页岩油田诞生",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-015",
+      "theme": "电力市场与电碳机制",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局（2027年全国能源工作会议）",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电力市场与价格"
+      ],
+      "judgement": "全国统一电力市场建设走深走实，2026年全国市场化交易电量突破7万亿千瓦时，电力资源市场化配置水平持续提升。",
+      "quote": "全国统一电力市场建设 走深走实 ， 全国市场化交易电量突破 7 万亿千瓦时",
+      "metric": {
+        "name": "市场化交易电量",
+        "value": "突破7",
+        "unit": "万亿千瓦时",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261218_1934104.html",
+        "publisher": "中国电力报",
+        "title": "2027年全国能源工作会议在京召开",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-014",
+      "theme": "发电装机与电源结构",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局（2027年全国能源工作会议）",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "电力供需"
+      ],
+      "judgement": "风电光伏装机超21亿千瓦、占比近50%，煤电发电量占比历史性降至50%以下，可再生能源发电量4.2万亿千瓦时，电源结构绿色低碳转型成效显著。",
+      "quote": "今年 风光装机超 21 亿千瓦、 占比近 50% ，煤电发电量占比历史性降至 50% 以下，可再生能源发电量达 4 .2 万亿千瓦时 ， 全社会每发 10 度电有 4 度是绿电",
+      "metric": {
+        "name": "风电光伏装机",
+        "value": "超21",
+        "unit": "亿千瓦",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261218_1934104.html",
+        "publisher": "中国电力报",
+        "title": "2027年全国能源工作会议在京召开",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-013",
+      "theme": "电力需求与终端电气化",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局（2027年全国能源工作会议）",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电力供需"
+      ],
+      "judgement": "2026年能源安全保障扎实有效，电力供应平稳有序，全年全社会用电量预计达10.8万亿千瓦时、再创历史新高，能源强国建设实现良好开局。",
+      "quote": "全年用电量预计达 10.8 万 亿千瓦时 ，再创历史新高",
+      "metric": {
+        "name": "全社会用电量",
+        "value": "10.8",
+        "unit": "万亿千瓦时",
+        "period": "2026年预计"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/xwtt/202612/t20261218_1934104.html",
+        "publisher": "中国电力报",
+        "title": "2027年全国能源工作会议在京召开",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-012",
+      "theme": "新能源产业链与氢储",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局综合司",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "国家能源局公布47个地热能高质量开发利用试点项目名单，强化组织协调、政策支持与动态管理，以点带面推动全国地热能开发利用提质增效。",
+      "quote": "为以点带面推动全国地热能开发利用提质增效，根据《国家能源局综合司关于组织开展地热能高质量开发利用试点工作的通知》（国能综通新能〔2026〕55号），国家能源局在各省级能源主管部门组织试点项目申报的基础上，研究确定了地热能高质量开发利用试点项目名单（见附件），现予以公布，并就有关工作要求通知如下。",
+      "metric": {
+        "name": "试点项目数量",
+        "value": "47",
+        "unit": "个",
+        "period": "2026年12月"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261218_1934123.html",
+        "publisher": "中国电力报",
+        "title": "国家能源局公布地热能高质量开发利用试点项目名单",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-011",
+      "theme": "一次能源与燃料市场",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局（煤炭司）",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "煤炭"
+      ],
+      "judgement": "国家能源局组织开展煤炭洗选提质增效试点，围绕洗选技术工艺集成升级、产品质量全链条管控、智能绿色生产等六个方面，提升煤炭清洁高效利用水平。",
+      "quote": "为深入贯彻落实党中央和国务院关于煤炭清洁高效利用决策部署，加快煤炭洗选现有设施改造升级、先进技术推广应用，提高洗选加工定制化水平，提升煤炭洗选质效，根据《关于加快推进煤炭洗选高质量发展的意见》（国能发煤炭〔2025〕86号）和《煤炭工业发展“十五五”规划》（发改能源〔2026〕979号）要求，拟组织开展煤炭洗选提质增效试点工作。",
+      "metric": {
+        "name": "试点重点方向",
+        "value": "6",
+        "unit": "个",
+        "period": "2026年12月"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261218_1934122.html",
+        "publisher": "中国电力报",
+        "title": "国家能源局：开展煤炭洗选提质增效试点工作",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-010",
+      "theme": "宏观能源电力战略",
+      "speaker": "国际能源署",
+      "speakerRole": "国际能源署",
+      "relay": "中国电力报",
+      "category": "intl-org",
+      "kind": "risk",
+      "topics": [
+        "算力与AI用电",
+        "新能源与转型"
+      ],
+      "judgement": "全球约60%的能源企业反映技术工人招聘困难，技能短缺连续第二年加剧、数据中心快速扩张进一步抬高岗位门槛，能源基础设施建设面临人才约束。",
+      "quote": "约60%的能源企业反映难以招到具备必要技能的技术工人，这一情况已连续第二年加剧，而数据中心的快速扩张进一步抬高岗位门槛。",
+      "metric": {
+        "name": "反映招工困难的能源企业占比",
+        "value": "60",
+        "unit": "%",
+        "period": "2026年（《世界能源就业2026》调查）"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261218_1934036.html",
+        "publisher": "中国电力报",
+        "title": "能源危机下，这个行业反而要涨920万个岗位",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-009",
+      "theme": "宏观能源电力战略",
+      "speaker": "国际能源署",
+      "speakerRole": "国际能源署",
+      "relay": "中国电力报",
+      "category": "intl-org",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "2025年全球能源行业就业总人数达7820万人，电力相关岗位增长近6%、为行业平均增幅3倍多，可再生能源发电新增40万个岗位、占比最高。",
+      "quote": "2025年，电力相关行业就业岗位增长近6%，是能源行业平均增幅的3倍多。低碳化转型趋势清晰：可再生能源发电行业新增40万个岗位，占电力行业新增就业最大比重；核电和燃气发电行业招聘创下10年来最高，合计新增近30万个岗位；电网和储能领域的就业同样持续增长。",
+      "metric": {
+        "name": "能源行业总就业人数",
+        "value": "7820",
+        "unit": "万人",
+        "period": "2025年"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261218_1934036.html",
+        "publisher": "中国电力报",
+        "title": "能源危机下，这个行业反而要涨920万个岗位",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-008",
+      "theme": "宏观能源电力战略",
+      "speaker": "国际能源署",
+      "speakerRole": "国际能源署",
+      "relay": "中国电力报",
+      "category": "intl-org",
+      "kind": "forecast",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "到2035年全球电力行业岗位需求在现行政策情景下增加740万个，各国加大能源危机应对力度可达920万个、较当前水平高出32%。",
+      "quote": "报告判断，若各国针对能源危机采取更多应对措施，到2035年全球将新增920万个电力行业相关岗位，较当前水平高出32%。",
+      "metric": {
+        "name": "电力行业岗位需求增量（加大应对情景）",
+        "value": "920",
+        "unit": "万个",
+        "period": "到2035年"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261218_1934036.html",
+        "publisher": "中国电力报",
+        "title": "能源危机下，这个行业反而要涨920万个岗位",
+        "date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2026-12-20-033",
+      "theme": "电力市场与电碳机制",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "新能源与转型"
+      ],
+      "judgement": "核电碳足迹因子为6.5克/千瓦时、居主要发电类型最低水平，核发零碳电力证书旨在还原核电绿色低碳价值，支撑外向型企业应对碳关税并推动国际规则衔接。",
+      "quote": "在此背景下，《通知》的制定主要基于三方面的核心需要，一是还原核电绿色低碳价值属性，完善我国能源绿色发展机制，促进核电健康可持续发展；二是支撑外向型企业产品绿色声明，应对国际碳关税等贸易壁垒；三是发挥我国核电市场和产业体系优势，积极参与全球能源治理和规则衔接。",
+      "metric": {
+        "name": "核电碳足迹因子",
+        "value": "6.5",
+        "unit": "克/千瓦时",
+        "period": "2025年发布数据"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261217_1933841.html",
+        "publisher": "中国电力报",
+        "title": "《关于核发核电零碳电力证书的通知》解读",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-032",
+      "theme": "电力市场与电碳机制",
+      "speaker": "国家发展改革委、国家能源局",
+      "speakerRole": "国家能源主管部门",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "核电零碳电力证书定位为核能发电环境属性的证明和核电生产与消费的基础凭证，与可再生能源绿证独立核发管理、分开统计，现阶段随电量划转、暂不交易。",
+      "quote": "核电零碳电力证书是体现核能发电环境属性的证明，是核电生产与消费的基础凭证，可用于非化石能源电力消费声明（认证）、各类产品碳足迹管理等。",
+      "metric": {
+        "name": "单证对应核电电量",
+        "value": "1000",
+        "unit": "千瓦时",
+        "period": "2027年1月1日起"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261217_1933840.html",
+        "publisher": "中国电力报",
+        "title": "国家发展改革委 国家能源局发布《关于核发核电零碳电力证书的通知》",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-031",
+      "theme": "电力市场与电碳机制",
+      "speaker": "中能传媒能源安全新战略研究院",
+      "speakerRole": "中能传媒能源安全新战略研究院",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "assessment",
+      "topics": [
+        "电力市场与价格",
+        "新能源与转型"
+      ],
+      "judgement": "《可再生能源法》修订草案拟取消全额保障性收购，建立全国统一电力市场和可再生能源可持续发展价格结算机制，保障由“保电量”转向“保证合理收益”。",
+      "quote": "与现行法相比，保障还在，但从“保电量”变成“保证合理收益”，价格从政府定变成市场定，消纳责任从电网一家变成用户也要担。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933683.html",
+        "publisher": "中国电力报",
+        "title": "2027年，能源规则换了打法",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-030",
+      "theme": "新能源产业链与氢储",
+      "speaker": "中能传媒能源安全新战略研究院",
+      "speakerRole": "中能传媒能源安全新战略研究院",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "forecast",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "三项光伏能耗能效强制性国标覆盖多晶硅、硅片、组件、逆变器等产业链关键环节，据机构测算实施后或将淘汰光伏总产能30%左右，落后产能出清进入倒计时。",
+      "quote": "上述三项标准覆盖了多晶硅、硅片、组件、逆变器等光伏产业链关键环节，分等级设置对应产品能耗能效指标，严格管控各环节高耗能低效产能。据机构测算，正式实施后或将淘汰光伏总产能的30%左右。",
+      "metric": {
+        "name": "光伏淘汰产能比例",
+        "value": "30",
+        "unit": "%",
+        "period": "三项国标实施后"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933683.html",
+        "publisher": "中国电力报",
+        "title": "2027年，能源规则换了打法",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-029",
+      "theme": "宏观能源电力战略",
+      "speaker": "中能传媒能源安全新战略研究院",
+      "speakerRole": "中能传媒能源安全新战略研究院",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "电力市场与价格"
+      ],
+      "judgement": "2027年起一批能源规章、强制性国标和税收政策集中生效，政策导向从“补贴”“规模”转向立规矩、定门槛、明责任，行业准入与合规要求同步提升。",
+      "quote": "2027年1月1日，一批能源规章、强制性国标和税收政策同时生效。关键词不再是“补贴”“规模”，而是立规矩、定门槛、明责任。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933683.html",
+        "publisher": "中国电力报",
+        "title": "2027年，能源规则换了打法",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-028",
+      "theme": "电力市场与电碳机制",
+      "speaker": "王明弹",
+      "speakerRole": "全国政协委员",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "risk",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "核电零碳电力证书制度实施的核心难点在于全生命周期碳排放核算界定，排放环节跨主体、跨行业，数据采集链条长，核算边界和参数差异直接影响结果。",
+      "quote": "制度最核心的难点，在于核电全生命周期碳排放核算界定。机组发电本身几乎不排二氧化碳，但碳排放分散在铀矿开采、燃料制造、电站建设、机组退役、乏燃料处置的整条长链上，上游环节多不在核电厂区内，跨主体、跨行业，数据采集链条长，核算边界和参数稍有不同，结果差异就不小。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933838.html",
+        "publisher": "中国电力报",
+        "title": "中能观察 | 核电获发国家级“零碳身份证”",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-027",
+      "theme": "电力市场与电碳机制",
+      "speaker": "叶奇蓁",
+      "speakerRole": "中国工程院院士",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "新能源与转型"
+      ],
+      "judgement": "核电全生命周期碳足迹处于主要发电类型最低水平，核发零碳电力证书是对核能发电环境属性的确认和证明，将推动核电低碳价值得到合理体现。",
+      "quote": "核发核电零碳电力证书，是对核能发电环境属性的确认和证明，是核电生产与消费的基础凭证，将推动核电低碳价值得到合理体现。",
+      "metric": {
+        "name": "核电链温室气体归一化排放量",
+        "value": "6.2",
+        "unit": "克/千瓦时",
+        "period": "全生命周期"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933838.html",
+        "publisher": "中国电力报",
+        "title": "中能观察 | 核电获发国家级“零碳身份证”",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-026",
+      "theme": "电力市场与电碳机制",
+      "speaker": "洪涛",
+      "speakerRole": "国务院发展研究中心能源政策研究室主任",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "电力市场与价格"
+      ],
+      "judgement": "随着核电参与电力市场和电价市场化改革深入推进，单纯依靠电能量价格难以完整反映其低碳价值，亟需建立体现核电低碳价值的制度安排。",
+      "quote": "随着核电参与电力市场和电价市场化改革深入推进，单纯依靠电能量价格，难以完整反映核电的低碳价值。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933838.html",
+        "publisher": "中国电力报",
+        "title": "中能观察 | 核电获发国家级“零碳身份证”",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-025",
+      "theme": "电力市场与电碳机制",
+      "speaker": "朱共山",
+      "speakerRole": "协鑫集团董事长",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "advice",
+      "topics": [
+        "电力市场与价格",
+        "新能源与转型"
+      ],
+      "judgement": "新能源长效机制宜锚定“十五五”置信出力标尺，机制电价电量比例保持在70%以上并对可调节电站实行容量补偿，确保新能源“发得出、送得稳、用得好”。",
+      "quote": "锚定 “十五五”置信出力标尺，机制电价电量比例维持在70%以上，对可调节电站实行容量补偿，确保新能源“发得出、送得稳、用得好”。",
+      "metric": {
+        "name": "机制电价电量比例（建议值）",
+        "value": "70",
+        "unit": "%",
+        "period": "“十五五”"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933854.html",
+        "publisher": "中国电力报",
+        "title": "中能观察丨“第一大电源”经历磨底之年",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-024",
+      "theme": "新能源产业链与氢储",
+      "speaker": "华泰证券",
+      "speakerRole": "华泰证券研究所",
+      "relay": "中国电力报",
+      "category": "cn-broker",
+      "kind": "forecast",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "三项光伏能耗能效强制性国家标准2027年1月起实施，预计推动约3.1亿千瓦产能出清、约占光伏总装机31%，落后产能退出加快。",
+      "quote": "新标有望推动约3.1亿千瓦产能出清、占光伏总装机约31%。",
+      "metric": {
+        "name": "光伏产能出清规模",
+        "value": "约3.1",
+        "unit": "亿千瓦",
+        "period": "2027年新标实施后"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933854.html",
+        "publisher": "中国电力报",
+        "title": "中能观察丨“第一大电源”经历磨底之年",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-023",
+      "theme": "新能源产业链与氢储",
+      "speaker": "刘译阳",
+      "speakerRole": "中国光伏行业协会执行秘书长",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "1—10月我国光伏产品出口额287.31亿美元、同比增长16.9%，组件出口量下降而出口额由降转增，出口结构加快向上游高附加值环节上移。",
+      "quote": "这一增长并非来自量的扩张，同期组件出口量同比下降 9.8%，出口额却不降反升；多晶硅、硅片、电池出口量分别增长14.3%、10%、18.7%，出口结构正向上游高附加值环节上移。",
+      "metric": {
+        "name": "光伏产品出口额",
+        "value": "287.31",
+        "unit": "亿美元",
+        "period": "2026年1—10月"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933854.html",
+        "publisher": "中国电力报",
+        "title": "中能观察丨“第一大电源”经历磨底之年",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-022",
+      "theme": "宏观能源电力战略",
+      "speaker": "徐思源、黄明伦、董楠、邢福东、王静",
+      "speakerRole": "南方电网能源发展研究院有限责任公司、海南电网有限责任公司",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "risk",
+      "topics": [
+        "电力供需",
+        "电力市场与价格"
+      ],
+      "judgement": "单纯依靠新建调峰电源和储能平抑短时尖峰与日内峰谷差，边际投资成本较高并拉低常规机组利用小时，将推高系统运行费用和终端工商业用电负担。",
+      "quote": "若单纯依赖新建常规调峰电源或储能来平抑上述短时尖峰与日内峰谷差，不仅边际投资成本高昂，也将降低传统发电机组年利用小时数，进而推高系统运行费用与终端工商业用电负担。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261217_1933678.html",
+        "publisher": "中国电力报",
+        "title": "探索车网互动的海南样板",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-021",
+      "theme": "电力需求与终端电气化",
+      "speaker": "徐思源、黄明伦、董楠、邢福东、王静",
+      "speakerRole": "南方电网能源发展研究院有限责任公司、海南电网有限责任公司",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "advice",
+      "topics": [
+        "储能与氢能",
+        "电力供需"
+      ],
+      "judgement": "车网互动具备百万千瓦级车载储能调节潜力，通过智能有序充电和双向放电实现午夜削峰、晚峰顶峰、深谷填谷，可在电网侧等效替代规模化独立储能配建需求。",
+      "quote": "充分发挥动力电池移动储能属性，通过智能有序充电引导夜间充电负荷移峰填谷，并统筹车网双向放电与算力中心、商业楼宇等多元柔性负荷协同响应，在日内跨时段优化可调节用电需求，能够有效实现“午夜削峰、晚峰顶峰、深谷填谷”，从而在电网侧等效替代规模化独立储能配建需求。",
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261217_1933678.html",
+        "publisher": "中国电力报",
+        "title": "探索车网互动的海南样板",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-020",
+      "theme": "电力需求与终端电气化",
+      "speaker": "徐思源、黄明伦、董楠、邢福东、王静",
+      "speakerRole": "南方电网能源发展研究院有限责任公司、海南电网有限责任公司",
+      "relay": "中国电力报",
+      "category": "cn-research",
+      "kind": "assessment",
+      "topics": [
+        "电力供需",
+        "南方区域",
+        "新能源与转型"
+      ],
+      "judgement": "海南新能源装机占比突破50%、新能源汽车迈向150万辆级，日内电力平衡压力集中显现于傍晚爬坡和午夜集中充电时段，亟需释放车网互动柔性调节潜力。",
+      "quote": "随着新能源装机占比突破50%，分布式光伏规模持续扩大，叠加迈向150万辆级的新能源汽车、高负荷率运行的数据中心等新兴业态集中接入，海南电网日内电力供需平衡正由传统的“规模扩张主导”向“时序波动交织”深刻演变，主要面临三方面挑战。",
+      "metric": {
+        "name": "新能源装机占比",
+        "value": "超过50",
+        "unit": "%",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/baogao2023/202612/t20261217_1933678.html",
+        "publisher": "中国电力报",
+        "title": "探索车网互动的海南样板",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-019",
+      "theme": "电网投资与电力装备",
+      "speaker": "新疆能源监管办",
+      "speakerRole": "国家能源局新疆监管办公室",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电网与电力装备",
+        "新能源与转型"
+      ],
+      "judgement": "新疆能源监管办持续加大电网公平开放监管力度，推动7项新能源接网工程于2026年底前完成回购、涉及资金超6.3亿元，促进新能源接网规范有序。",
+      "quote": "三是监管成效显著，成功推动 7 项新能源接网工程于2026年底前完成回购，涉及资金超6.3亿元。",
+      "metric": {
+        "name": "完成回购的新能源接网工程",
+        "value": "7",
+        "unit": "项",
+        "period": "2026年底前"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nyjg/202612/t20261217_1933640.html",
+        "publisher": "中国电力报",
+        "title": "新疆能源监管办持续加大电网公平开放监管力度加快推动新能源接网工程有序规范回购",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-018",
+      "theme": "电力市场与电碳机制",
+      "speaker": "张建",
+      "speakerRole": "辽宁电力交易中心技术部主任",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "电力市场与价格"
+      ],
+      "judgement": "辽宁完成首笔小时级绿电交易、成交绿电730万千瓦时，绿电消费与溯源由“按月打包”转向小时级精准匹配，为出口企业应对欧盟碳边境调节机制提供支撑。",
+      "quote": "此项工作的有效开展为市场主体提供了更为丰富的绿色电力交易品种，实现了绿色电力消费与溯源从‘按月打包’向小时级精准匹配的转变。",
+      "metric": {
+        "name": "小时级绿电交易电量",
+        "value": "730",
+        "unit": "万千瓦时",
+        "period": "2026年12月10日"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/dfny/202612/t20261217_1933680.html",
+        "publisher": "中国电力报",
+        "title": "辽宁首笔小时级绿电交易落地",
+        "date": "2026-12-17"
+      }
+    },
+    {
+      "id": "2026-12-20-065",
+      "theme": "发电装机与电源结构",
+      "speaker": "高巍",
+      "speakerRole": "国网赤峰供电公司副总经理",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能",
+        "新能源与转型"
+      ],
+      "judgement": "芝瑞抽水蓄能电站120万千瓦调节容量接入蒙东电网，将提升调峰保供与新能源消纳能力，全部并网后预计每年向东北省区输送清洁电能超20亿千瓦时。",
+      "quote": "芝瑞抽水蓄能电站全部并网发电后，预计每年可向辽宁等东北省区输送清洁电能超20亿千瓦时，可满足400万普通家庭用电量。",
+      "metric": {
+        "name": "年输送清洁电能",
+        "value": "超20",
+        "unit": "亿千瓦时",
+        "period": "全部并网后（预计）"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196955.html",
+        "publisher": "中国能源报",
+        "title": "蒙东芝瑞抽水蓄能500千伏送出工程投运",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-064",
+      "theme": "发电装机与电源结构",
+      "speaker": "国网内蒙古东部电力有限公司",
+      "speakerRole": "国网内蒙古东部电力有限公司",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "电力供需"
+      ],
+      "judgement": "蒙东电网新能源已成为第一大电源，装机占比64.83%、发电量占比37.42%、利用率93.11%，全口径外送电量连续三年居全国省级电网首位。",
+      "quote": "截至2026年10月底，蒙东电网新能源并网装机达4648万千瓦，占总装机的64.83%，新能源已成为蒙东电网第一大电源；新能源年发电量占比达到37.42%，新能源利用率达到93.11%。",
+      "metric": {
+        "name": "新能源装机占比",
+        "value": "64.83",
+        "unit": "%",
+        "period": "2026年10月底"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196955.html",
+        "publisher": "中国能源报",
+        "title": "蒙东芝瑞抽水蓄能500千伏送出工程投运",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-063",
+      "theme": "一次能源与燃料市场",
+      "speaker": "董保成",
+      "speakerRole": "中国沼气学会秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "新能源与转型",
+        "电碳与绿证"
+      ],
+      "judgement": "生物天然气应加快构建国内价格指数体系，推动与国际碳价逐步衔接、缩小绿色溢价差距；核证与定价一体推进，使绿色价值进入价格信号。",
+      "quote": "构建国内生物天然气价格指数体系，推动其与国际碳价逐步协同，缩小国内外绿色溢价差距。核证与定价不能分开处理，绿色价值只有进入价格信号，认证才不会成为合规成本，而变成可交易、可对标。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196952.html",
+        "publisher": "中国能源报",
+        "title": "第07版：行业观察 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-062",
+      "theme": "一次能源与燃料市场",
+      "speaker": "杭行平",
+      "speakerRole": "上海中国船舶燃料有限责任公司总经理",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "航运领域推广生物天然气面临产能分散与集中加注需求错配、终端比价机制缺失，综合成本偏高、缺乏统一价格基准，行业替换意愿不足。",
+      "quote": "目前航运领域推广生物天然气面临产能分散与船舶集中加注需求错配难题，叠加终端比价机制限制，航运企业燃料采购会同步对标传统LNG、重油等化石燃料价格，生物天然气综合成本偏高，缺乏统一价格基准下，行业替换意愿不足。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196952.html",
+        "publisher": "中国能源报",
+        "title": "第07版：行业观察 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-061",
+      "theme": "一次能源与燃料市场",
+      "speaker": "张大勇",
+      "speakerRole": "中国产业发展促进会副秘书长兼生物质能产业分会秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "生物天然气产能利用率偏低，2025年全国已建成规模化项目146个、产能约10亿立方米/年，实际产量仅5.3亿立方米/年，原料收集成本偏高是长期瓶颈。",
+      "quote": "2025年全国已建成规模化生物天然气项目146个，产能约10亿立方米/年，实际产量只有5.3亿立方米/年，产能释放并不充分，原料收集成本高是长期瓶颈。",
+      "metric": {
+        "name": "生物天然气实际产量",
+        "value": "5.3",
+        "unit": "亿立方米/年",
+        "period": "2025年"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196952.html",
+        "publisher": "中国能源报",
+        "title": "第07版：行业观察 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-060",
+      "theme": "新能源产业链与氢储",
+      "speaker": "国家发展改革委、国家能源局",
+      "speakerRole": "国家发展改革委、国家能源局",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能",
+        "电力市场与价格"
+      ],
+      "judgement": "“十五五”时期新型储能由规模化发展阶段进入市场化发展阶段，全国装机规模达到3亿千瓦，五年增长空间超1亿千瓦。",
+      "quote": "明确“十五五”推动新型储能由规模化发展阶段进入市场化发展阶段，全国新型储能装机规模达到3亿千瓦。",
+      "metric": {
+        "name": "全国新型储能装机规模",
+        "value": "3",
+        "unit": "亿千瓦",
+        "period": "“十五五”末"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196950.html",
+        "publisher": "中国能源报",
+        "title": "第06版：行业观察 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-059",
+      "theme": "算力电力与数字基建",
+      "speaker": "胡荣",
+      "speakerRole": "南网数字集团党委委员，南网数研院董事、总经理、党委副书记",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电",
+        "电网与电力装备"
+      ],
+      "judgement": "南方电网以电鸿物联操作系统和人工智能中间件推动底座电鸿化、终端智能化，电力工控向主动防御转变，为“六网”协同探索底座型、枢纽型、生态型路径。",
+      "quote": "南方电网基于“电鸿+AI”中间件框架，通过底座电鸿化、终端智能化，推动电力工控模式从事后响应向主动防御跃升。“电鸿+AI”不止于技术产品，更在探索底座型、枢纽型、生态型的实践路径。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196944.html",
+        "publisher": "中国能源报",
+        "title": "第04版：要闻·企业 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-058",
+      "theme": "算力电力与数字基建",
+      "speaker": "孙正运",
+      "speakerRole": "中国能源研究会副理事长兼秘书长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电",
+        "电网与电力装备"
+      ],
+      "judgement": "能源电力数智化须底座先行，底座不牢则叠加越多、浪费越大、系统越不稳定；电鸿实现云管边端协同与大模型、专业模型结合，为新型电力系统提供务实底座。",
+      "quote": "数字底座是数智化建设的基础，底座不牢，后续叠加越多浪费越大、系统越不稳定，电鸿是一个科学、高效、实用、接地气的底座，实现云管边端协同、大模型与专业模型结合，设计科学务实。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196944.html",
+        "publisher": "中国能源报",
+        "title": "第04版：要闻·企业 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-057",
+      "theme": "新能源产业链与氢储",
+      "speaker": "李泓",
+      "speakerRole": "中国科学院物理研究所研究员",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "储能与氢能"
+      ],
+      "judgement": "动力与储能电池正加快向混合固液、全固态体系发展；成本核算标准将成为行业成本管理通用语言，为规范市场秩序、推动技术进步与有序竞争提供基础支撑。",
+      "quote": "此外，动力电池和储能电池也正在向混合固液和全固态电池体系发展，新一代电池技术不断进步，而成本核算也是推动新技术进步和有序竞争发展的关键。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196943.html",
+        "publisher": "中国能源报",
+        "title": "统一标尺引导电池产业有序竞争",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-056",
+      "theme": "新能源产业链与氢储",
+      "speaker": "刘勇",
+      "speakerRole": "中国化学与物理电源行业协会储能应用分会副主任委员",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "储能与氢能",
+        "新能源与转型"
+      ],
+      "judgement": "储能电池成本核算标准覆盖单体、模块、系统全链条，统一全口径成本核算方法，可识别真实生产成本与安全冗余投入，从源头防范低价中标、质量缩水与安全隐患。",
+      "quote": "成本核算标准为储能锂电池产业提供覆盖电池单体、模块、系统的全链条量化标尺，统一主材、辅材、制造、能耗、折旧、质保等全口径成本核算方法，使市场清晰识别企业真实生产成本与安全冗余投入，有效挤压以牺牲循环寿命、BMS精度、热安全设计、长期质保为代价的非理性低价空间，从源头防范“低价中标—质量缩水—安全隐患”的劣币驱逐良币现象。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196943.html",
+        "publisher": "中国能源报",
+        "title": "统一标尺引导电池产业有序竞争",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-055",
+      "theme": "新能源产业链与氢储",
+      "speaker": "董扬",
+      "speakerRole": "中关村联创动力电池产业创新联盟理事长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "advice",
+      "topics": [
+        "新能源与转型",
+        "储能与氢能"
+      ],
+      "judgement": "电池成本核算口径长期不一，是低价无序竞争难以甄别的重要症结；统一核算标准落地，将规范竞争秩序、倒逼产业升级，引导企业转向成本管控与产品价值竞争。",
+      "quote": "统一的成本核算口径，为有序竞争提供了依据。企业在统一规则下比拼成本管控和产品价值，而不是靠压价、靠牺牲质量抢市场。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196943.html",
+        "publisher": "中国能源报",
+        "title": "统一标尺引导电池产业有序竞争",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-054",
+      "theme": "发电装机与电源结构",
+      "speaker": "刘译阳",
+      "speakerRole": "中国光伏行业协会执行秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "电力供需"
+      ],
+      "judgement": "光伏装机已占我国各类能源装机总规模的三分之一，发电量贡献仅约七分之一，行业发展需从装机规模导向转向运营效率导向。",
+      "quote": "目前光伏装机规模已占我国各类能源装机总规模的1/3，但贡献的电量仅为1/7，装机规模与发电量之间的差距日益明显。",
+      "metric": {
+        "name": "光伏装机占各类能源装机比重",
+        "value": "1/3",
+        "unit": "—",
+        "period": "当前"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196942.html",
+        "publisher": "中国能源报",
+        "title": "光伏行业深度调整中寻找新坐标",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-053",
+      "theme": "新能源产业链与氢储",
+      "speaker": "姚遥",
+      "speakerRole": "国金证券股份有限公司新能源与电力设备首席分析师",
+      "relay": "中国能源报",
+      "category": "cn-broker",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "光伏企业正转向以销定产、主动压缩无效产出，部分头部企业10%至30%的产能处于主动淘汰状态，行业供给出清未必以大型企业破产为前提。",
+      "quote": "部分头部企业已有10%至30%的产能处于主动淘汰状态，相关产能不再投入资金改造或提效，正在陆续退出市场。行业供给出清并不会必然以大型企业破产为前提。",
+      "metric": {
+        "name": "头部企业主动淘汰产能比例",
+        "value": "10—30",
+        "unit": "%",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196942.html",
+        "publisher": "中国能源报",
+        "title": "光伏行业深度调整中寻找新坐标",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-052",
+      "theme": "新能源产业链与氢储",
+      "speaker": "刘译阳",
+      "speakerRole": "中国光伏行业协会执行秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "光伏产业链产量与新增装机均呈回落态势，产品价格虽回到现金成本上方但多数仍贴线运行，行业整体盈利尚未修复，深度调整仍在持续。",
+      "quote": "目前，价格回到现金成本上方，但亏损仍未修复；很多产品价格基本贴着现金成本线，甚至略低于现金成本线，行业整体盈利空间被大幅压缩。",
+      "metric": {
+        "name": "多晶硅价格较年初降幅",
+        "value": "44",
+        "unit": "%",
+        "period": "截至2026年11月底"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196942.html",
+        "publisher": "中国能源报",
+        "title": "光伏行业深度调整中寻找新坐标",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-051",
+      "theme": "电力市场与电碳机制",
+      "speaker": "李志青",
+      "speakerRole": "复旦大学绿色金融研究中心执行主任",
+      "relay": "中国能源报",
+      "category": "cn-research",
+      "kind": "advice",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "自愿减排市场供给扩容应统筹抵销需求边界，明确抵销比例、适用范围和跨期结转规则，保持放量节奏可预期，防止集中供给冲击价格。",
+      "quote": "供给释放始终不能脱离需求边界，需要需求侧、抵销规则协同配套，清晰划定抵销比例、适用范围、跨期结转和扩围节奏，保障价格运行在合理区间。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196941.html",
+        "publisher": "中国能源报",
+        "title": "第03版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-050",
+      "theme": "电力市场与电碳机制",
+      "speaker": "宋雨彤",
+      "speakerRole": "伦交所集团碳分析师",
+      "relay": "中国能源报",
+      "category": "intl-broker",
+      "kind": "forecast",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "预计自愿减排大宗成交价与挂牌价将呈窄幅动态收敛，不会出现配额市场长期深度折价；供需主体相对独立、博弈充分，手续费门槛可抑制虚假对倒和刻意压价。",
+      "quote": "预计未来，CCER大宗与挂牌之间不会出现CEA那样长期、深度的折价，而是围绕挂牌价格呈窄幅动态收敛的态势。",
+      "metric": {
+        "name": "CCER大宗交易双向手续费",
+        "value": "6",
+        "unit": "‰",
+        "period": "现行规则"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196941.html",
+        "publisher": "中国能源报",
+        "title": "第03版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-049",
+      "theme": "电力市场与电碳机制",
+      "speaker": "李志青",
+      "speakerRole": "复旦大学绿色金融研究中心执行主任",
+      "relay": "中国能源报",
+      "category": "cn-research",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "全国温室气体自愿减排交易市场启用大宗协议交易，交易方式由小额挂牌撮合拓展至批量协商定价，有利于完善强制配额与自愿减排双层定价体系。",
+      "quote": "CCER大宗协议交易落地，不只是新增一条成交渠道，更是全国碳市场一体化框架下，配套完善强制配额、自愿减排双层定价体系的制度安排，对市场定价体系、碳资产长期预期有着深远影响。",
+      "metric": {
+        "name": "CCER累计成交量",
+        "value": "3781.88",
+        "unit": "万吨",
+        "period": "截至2026年12月10日"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196941.html",
+        "publisher": "中国能源报",
+        "title": "第03版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-048",
+      "theme": "新能源产业链与氢储",
+      "speaker": "《中国能源报》评论员",
+      "speakerRole": "《中国能源报》评论专栏",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "我国海上风电累计装机占全球一半以上，已建成全球最完整产业链、形成万亿元级产业集群，其战略价值已由电量供给延伸至高端装备制造和海洋经济。",
+      "quote": "我国已建成全球最完整的海上风电产业链，叶片产能占全球64%，齿轮箱占80%，发电机占73%；沿海省份已有近20个大型海上风电产业集群，总产值达万亿元。",
+      "metric": {
+        "name": "海上风电叶片产能占全球比重",
+        "value": "64",
+        "unit": "%",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196940.html",
+        "publisher": "中国能源报",
+        "title": "海风的价值不止于电（能聊能说）",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-047",
+      "theme": "发电装机与电源结构",
+      "speaker": "国家能源局",
+      "speakerRole": "国家能源局",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型"
+      ],
+      "judgement": "截至10月底，我国海上风电累计装机容量达5127万千瓦，年发电量突破1000亿千瓦时，规模化开发与并网消纳取得阶段性成效。",
+      "quote": "截至10月底，我国海上风电累计装机容量达5127万千瓦，年发电量突破1000亿千瓦时，相当于天津市全社会用电量，可满足3000多万户家庭全年用电需求。",
+      "metric": {
+        "name": "海上风电累计装机容量",
+        "value": "5127",
+        "unit": "万千瓦",
+        "period": "截至2026年10月底"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196940.html",
+        "publisher": "中国能源报",
+        "title": "海风的价值不止于电（能聊能说）",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-046",
+      "theme": "新能源产业链与氢储",
+      "speaker": "刘勇",
+      "speakerRole": "中国化学与物理电源行业协会储能应用分会常务副主任",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "risk",
+      "topics": [
+        "储能与氢能",
+        "新能源与转型"
+      ],
+      "judgement": "电池出口面临贸易壁垒增多、合规审查趋严与碳酸锂价格波动等多重制约，部分已签海外储能订单存在重新谈判或延期落地风险。",
+      "quote": "韩日、欧美企业加快磷酸铁锂、钠离子电池产能布局，数字电池护照落地、合规审查、贸易壁垒、专利诉讼等约束持续增多；碳酸锂价格波动也给产品定价带来不确定性，部分已敲定订单存在重新谈判、延期落地的可能。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196939.html",
+        "publisher": "中国能源报",
+        "title": "出口退税即将取消 电池“出海”逻辑生变",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-045",
+      "theme": "新能源产业链与氢储",
+      "speaker": "刘勇",
+      "speakerRole": "中国化学与物理电源行业协会储能应用分会常务副主任",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能"
+      ],
+      "judgement": "海外储能需求持续扩张，行业预计2027年我国储能电池海外出货量有望突破400吉瓦时，仍将在全球储能供给体系中占据主导地位。",
+      "quote": "行业预测，2027年我国储能电池海外出货量有望突破400GWh，仍将在全球储能供给体系中占据主导地位。",
+      "metric": {
+        "name": "2027年储能电池海外出货量预测",
+        "value": "400",
+        "unit": "GWh",
+        "period": "2027年"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196939.html",
+        "publisher": "中国能源报",
+        "title": "出口退税即将取消 电池“出海”逻辑生变",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-044",
+      "theme": "新能源产业链与氢储",
+      "speaker": "李臻",
+      "speakerRole": "中关村储能产业技术联盟副秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能"
+      ],
+      "judgement": "电池产品出口退税取消临近，政策过渡期将带来年末集中抢单、集中报关，预计2027年一季度储能电池出口量环比回落。",
+      "quote": "现阶段6%的出口退税率对于企业的出口成本和盈利水平仍具有显著影响，叠加海外储能订单需求旺盛，企业具备较强动力赶在节点前完成报关出口。当部分出口需求提前释放后，预计2027年一季度的出口量将环比下降。",
+      "metric": {
+        "name": "电池产品出口退税率",
+        "value": "6",
+        "unit": "%",
+        "period": "2026年过渡期"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196939.html",
+        "publisher": "中国能源报",
+        "title": "出口退税即将取消 电池“出海”逻辑生变",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-043",
+      "theme": "一次能源与燃料市场",
+      "speaker": "自然资源部",
+      "speakerRole": "自然资源部",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "油气矿业权管理由准入审查转向全过程履约监管，通过交易保证金、竞争价格熔断和不予续期等措施，督促竞得人落实勘查实物工作量。",
+      "quote": "推广交易保证金或保函，实行竞争价格熔断并追加保证金；对探矿权人在权利期限内未开展勘查实物工作的，探矿权不予续期。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196938.html",
+        "publisher": "中国能源报",
+        "title": "第02版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-042",
+      "theme": "一次能源与燃料市场",
+      "speaker": "郑少华",
+      "speakerRole": "上海财经大学法学院教授",
+      "relay": "中国能源报",
+      "category": "cn-research",
+      "kind": "advice",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "油气探矿权出让应超越净资产等传统指标，构建涵盖勘查队伍、技术方案、开采能力与安全环保资质的综合评价体系，引导竞争由价格比拼转向综合能力竞争。",
+      "quote": "出让标准应超越净资产、信用等级等传统指标，构建涵盖队伍建设、技术规划、开采能力、环安资质等的综合评价体系，引导竞争主体从价格比拼转向综合能力竞争。",
+      "metric": {
+        "name": "油气探矿权竞买人净资产门槛",
+        "value": "3",
+        "unit": "亿元",
+        "period": "现行政策"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196938.html",
+        "publisher": "中国能源报",
+        "title": "第02版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-041",
+      "theme": "电力市场与电碳机制",
+      "speaker": "刘金海",
+      "speakerRole": "潮流能源董事长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电力市场与价格"
+      ],
+      "judgement": "售电公司核心竞争力由代理电量规模转向价格风险测算、高电价周期下资金与授信承压、向客户展示降本与风险管控成果的服务能力。",
+      "quote": "未来头部售电公司的考核标尺不再只是代理电量规模，而是三项硬核能力：价格敞口测算能力、高电价周期资金与授信抗压能力、向客户清晰展示降本与风险管控成果的服务能力。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196998.html",
+        "publisher": "中国能源报",
+        "title": "新规重塑电力零售市场格局",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-040",
+      "theme": "电力市场与电碳机制",
+      "speaker": "张龙",
+      "speakerRole": "中国华能市场营销部处长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "forecast",
+      "topics": [
+        "电力市场与价格"
+      ],
+      "judgement": "售电行业高利润阶段基本结束，市场终将向发电背景、平台型和具备特殊竞争力的三类售电主体集中，大量小型售电公司并存的格局难以长期维持。",
+      "quote": "参照国外售电行业的发展历程，市场终将向发电背景的售电公司、平台型售电公司、特殊竞争力的售电公司三类主体集中。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196998.html",
+        "publisher": "中国能源报",
+        "title": "新规重塑电力零售市场格局",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-039",
+      "theme": "算力电力与数字基建",
+      "speaker": "时璟丽",
+      "speakerRole": "中国宏观经济研究院能源研究所研究员",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电",
+        "新能源与转型"
+      ],
+      "judgement": "依托新能源资源富集、新型储能调节和煤电容量支撑，内蒙古可稳定保障算力负荷用能，推动绿电向高附加值数字产品跃升，形成源算协同良性循环。",
+      "quote": "依托富集的新能源电量，叠加新型储能调节与煤电容量支撑，内蒙古可为算力负荷提供稳定可靠的用能保障，把每一度绿电加工为高附加值的算力服务，推动电力从单纯外送、卖电，向附加值更高的数字产品跃升",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196996.html",
+        "publisher": "中国能源报",
+        "title": "第01版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-038",
+      "theme": "电网投资与电力装备",
+      "speaker": "邢翼腾",
+      "speakerRole": "国家能源局发展规划司副司长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电网与电力装备",
+        "储能与氢能"
+      ],
+      "judgement": "前三季度全国能源重点项目投资总体平稳，电网、新型储能、充换电基础设施等领域投资合计同比增长15.3%，氢能领域投资完成额同比翻番。",
+      "quote": "前三季度，全国能源重点项目投资总体平稳，电网、新型储能、充换电基础设施等领域投资持续增长，合计投资同比增长15.3%。氢能领域投资仍保持高速增长态势，投资完成额较去年同期翻一番。",
+      "metric": {
+        "name": "能源重点项目合计投资增速",
+        "value": "15.3",
+        "unit": "%",
+        "period": "2026年前三季度"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196996.html",
+        "publisher": "中国能源报",
+        "title": "第01版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-037",
+      "theme": "发电装机与电源结构",
+      "speaker": "《中国能源报》评论员",
+      "speakerRole": "《中国能源报》评论员",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "新能源与转型",
+        "电网与电力装备"
+      ],
+      "judgement": "可再生能源装机突破25亿千瓦，光伏成为装机规模最大的电源品种，能源结构深刻调整；特高压、抽水蓄能、新型储能等系统配套建设同步加强。",
+      "quote": "可再生能源装机突破25亿千瓦，光伏跃升为装机规模最大的电源品种，是能源结构的深刻变革；特高压、抽水蓄能、新型储能加速建设是系统配套的有力支撑。",
+      "metric": {
+        "name": "可再生能源装机",
+        "value": "25",
+        "unit": "亿千瓦",
+        "period": "2026年"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196997.html",
+        "publisher": "中国能源报",
+        "title": "以能源之稳托举经济上扬曲线（社评）",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-036",
+      "theme": "电力需求与终端电气化",
+      "speaker": "《中国能源报》评论员",
+      "speakerRole": "《中国能源报》评论员",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电力供需",
+        "算力与AI用电"
+      ],
+      "judgement": "电力消费平稳增长，前10个月全社会用电量同比增长3.7%，充换电服务业、互联网数据服务分别增长55.9%、40.8%，新业态拉动作用突出。",
+      "quote": "今年前10个月全社会用电量89442亿千瓦时，同比增长3.7%。其中高技术及装备制造业用电量超过1万亿千瓦时、增长8.5%，充换电服务业、互联网数据服务增速分别达55.9%、40.8%，新能源汽车、算力与人工智能等新业态用电量快速攀升。",
+      "metric": {
+        "name": "全社会用电量",
+        "value": "89442",
+        "unit": "亿千瓦时",
+        "period": "2026年前10个月"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196997.html",
+        "publisher": "中国能源报",
+        "title": "以能源之稳托举经济上扬曲线（社评）",
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "2026-12-20-035",
+      "theme": "电力需求与终端电气化",
+      "speaker": "葛炬",
+      "speakerRole": "国家能源局发展规划司副司长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "forecast",
+      "topics": [
+        "电力供需",
+        "算力与AI用电"
+      ],
+      "judgement": "算力等新兴产业成为用电增长重要拉动力量，预计“十五五”时期年均新增用电量约6000亿千瓦时，相当于每年新增3个上海市的用电量。",
+      "quote": "“十五五”时期，在算力等新兴产业带动下，我国用电需求仍将刚性增长，预计年均增量将达到6000亿千瓦时左右，相当于每年新增3个上海市的用电量。",
+      "metric": {
+        "name": "年均新增用电量",
+        "value": "6000",
+        "unit": "亿千瓦时",
+        "period": "“十五五”时期"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196996.html",
+        "publisher": "中国能源报",
+        "title": "第01版：要闻 PDF下载",
+        "date": "2026-12-14"
+      }
+    },
     {
       "id": "2026-12-12-071",
       "theme": "一次能源与燃料市场",

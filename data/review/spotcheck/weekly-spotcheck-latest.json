@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W51",
-  "windowStart": "2026-12-13",
-  "windowEnd": "2026-12-19",
+  "windowStart": "2026-12-14",
+  "windowEnd": "2026-12-20",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -18,7 +18,7 @@
   },
   "recentPublishedCounts": {
     "digest7d": 20,
-    "views7d": 0,
+    "views7d": 84,
     "policies7d": 14
   },
   "sampledDigest": [
@@ -149,7 +149,176 @@
       "publisher": "中国能源新闻网"
     }
   ],
-  "sampledViews": [],
+  "sampledViews": [
+    {
+      "id": "2026-12-20-032",
+      "theme": "电力市场与电碳机制",
+      "speaker": "国家发展改革委、国家能源局",
+      "speakerRole": "国家能源主管部门",
+      "relay": "中国电力报",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证"
+      ],
+      "judgement": "核电零碳电力证书定位为核能发电环境属性的证明和核电生产与消费的基础凭证，与可再生能源绿证独立核发管理、分开统计，现阶段随电量划转、暂不交易。",
+      "quote": "核电零碳电力证书是体现核能发电环境属性的证明，是核电生产与消费的基础凭证，可用于非化石能源电力消费声明（认证）、各类产品碳足迹管理等。",
+      "metric": {
+        "name": "单证对应核电电量",
+        "value": "1000",
+        "unit": "千瓦时",
+        "period": "2027年1月1日起"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261217_1933840.html",
+        "publisher": "中国电力报",
+        "title": "国家发展改革委 国家能源局发布《关于核发核电零碳电力证书的通知》",
+        "date": "2026-12-17"
+      },
+      "publishedAt": "2026-12-20T00:58:39+08:00",
+      "sha256": "511fe8195be1794e402bf2ec23abe792c2f97df006c9d9a4b25e7ec28aa466af",
+      "origin": "views/2026-12-20.json#31",
+      "basis": "autoPublication",
+      "sourceId": "a23",
+      "url": "https://www.cpnn.com.cn/news/nytt/202612/t20261217_1933840.html",
+      "publisher": "中国电力报"
+    },
+    {
+      "id": "2026-12-20-044",
+      "theme": "新能源产业链与氢储",
+      "speaker": "李臻",
+      "speakerRole": "中关村储能产业技术联盟副秘书长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "forecast",
+      "topics": [
+        "储能与氢能"
+      ],
+      "judgement": "电池产品出口退税取消临近，政策过渡期将带来年末集中抢单、集中报关，预计2027年一季度储能电池出口量环比回落。",
+      "quote": "现阶段6%的出口退税率对于企业的出口成本和盈利水平仍具有显著影响，叠加海外储能订单需求旺盛，企业具备较强动力赶在节点前完成报关出口。当部分出口需求提前释放后，预计2027年一季度的出口量将环比下降。",
+      "metric": {
+        "name": "电池产品出口退税率",
+        "value": "6",
+        "unit": "%",
+        "period": "2026年过渡期"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196939.html",
+        "publisher": "中国能源报",
+        "title": "出口退税即将取消 电池“出海”逻辑生变",
+        "date": "2026-12-14"
+      },
+      "publishedAt": "2026-12-20T00:58:39+08:00",
+      "sha256": "d67002f13584cb9f6eada6177eb7141dde6abea618235d015c377f5d9147bc84",
+      "origin": "views/2026-12-20.json#43",
+      "basis": "autoPublication",
+      "sourceId": "a35",
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196939.html",
+      "publisher": "中国能源报"
+    },
+    {
+      "id": "2026-12-20-027",
+      "theme": "电力市场与电碳机制",
+      "speaker": "叶奇蓁",
+      "speakerRole": "中国工程院院士",
+      "relay": "中国电力报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电碳与绿证",
+        "新能源与转型"
+      ],
+      "judgement": "核电全生命周期碳足迹处于主要发电类型最低水平，核发零碳电力证书是对核能发电环境属性的确认和证明，将推动核电低碳价值得到合理体现。",
+      "quote": "核发核电零碳电力证书，是对核能发电环境属性的确认和证明，是核电生产与消费的基础凭证，将推动核电低碳价值得到合理体现。",
+      "metric": {
+        "name": "核电链温室气体归一化排放量",
+        "value": "6.2",
+        "unit": "克/千瓦时",
+        "period": "全生命周期"
+      },
+      "source": {
+        "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933838.html",
+        "publisher": "中国电力报",
+        "title": "中能观察 | 核电获发国家级“零碳身份证”",
+        "date": "2026-12-17"
+      },
+      "publishedAt": "2026-12-20T00:58:39+08:00",
+      "sha256": "b82116ffa335b47912b983a239d424937c8e87d76fd993d6a8c3e1f11692636b",
+      "origin": "views/2026-12-20.json#26",
+      "basis": "autoPublication",
+      "sourceId": "a21",
+      "url": "https://www.cpnn.com.cn/news/zngc/202612/t20261217_1933838.html",
+      "publisher": "中国电力报"
+    },
+    {
+      "id": "2026-12-20-078",
+      "theme": "一次能源与燃料市场",
+      "speaker": "Art Hogan",
+      "speakerRole": "B. Riley Wealth首席市场策略师",
+      "relay": "Rigzone",
+      "category": "intl-broker",
+      "kind": "assessment",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "原油价格主要对全球供需与地缘供应冲击作出反应，天然气价格更多跟随库存水平与气温预报波动；近两月累计下跌约20%后，油价反弹具有超跌修复特征。",
+      "quote": "Oil, both WTI and Brent, tend to react to global supply and demand issues, while natural gas tend to follow storage read outs and weather forecast",
+      "quoteZh": "WTI与布伦特原油都倾向于对全球供需问题作出反应，而天然气则倾向于跟随库存数据和天气预报波动。",
+      "metric": {
+        "name": "近两月WTI与布伦特累计跌幅",
+        "value": "20",
+        "unit": "%",
+        "period": "截至2026年12月中旬"
+      },
+      "source": {
+        "url": "https://www.rigzone.com/news/analysts_look_at_oil_gas_price_divergence-18-dec-2026-185349-article/?rss=true",
+        "publisher": "Rigzone",
+        "title": "Analysts Look at Oil, Gas Price Divergence",
+        "date": "2026-12-18"
+      },
+      "publishedAt": "2026-12-20T00:58:39+08:00",
+      "sha256": "15c803696a7711ea7516a3b9c8d53241e7bd3572c189cccff8c456987a55ada9",
+      "origin": "views/2026-12-20.json#77",
+      "basis": "autoPublication",
+      "sourceId": "a79",
+      "url": "https://www.rigzone.com/news/analysts_look_at_oil_gas_price_divergence-18-dec-2026-185349-article/?rss=true",
+      "publisher": "Rigzone"
+    },
+    {
+      "id": "2026-12-20-038",
+      "theme": "电网投资与电力装备",
+      "speaker": "邢翼腾",
+      "speakerRole": "国家能源局发展规划司副司长",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "电网与电力装备",
+        "储能与氢能"
+      ],
+      "judgement": "前三季度全国能源重点项目投资总体平稳，电网、新型储能、充换电基础设施等领域投资合计同比增长15.3%，氢能领域投资完成额同比翻番。",
+      "quote": "前三季度，全国能源重点项目投资总体平稳，电网、新型储能、充换电基础设施等领域投资持续增长，合计投资同比增长15.3%。氢能领域投资仍保持高速增长态势，投资完成额较去年同期翻一番。",
+      "metric": {
+        "name": "能源重点项目合计投资增速",
+        "value": "15.3",
+        "unit": "%",
+        "period": "2026年前三季度"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196996.html",
+        "publisher": "中国能源报",
+        "title": "第01版：要闻 PDF下载",
+        "date": "2026-12-14"
+      },
+      "publishedAt": "2026-12-20T00:58:39+08:00",
+      "sha256": "51e59c61e626b7d990ff52fda3abcee0bf8bf9e5ce21d295606c7f4d7377b02c",
+      "origin": "views/2026-12-20.json#37",
+      "basis": "autoPublication",
+      "sourceId": "a31",
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/14/content_30196996.html",
+      "publisher": "中国能源报"
+    }
+  ],
   "sampledPolicies": [
     {
       "id": "auto-f205280d31afc38c",
@@ -639,7 +808,596 @@
         "basis": "autoPublication"
       }
     ],
-    "views": [],
+    "views": [
+      {
+        "id": "2026-12-20-001",
+        "sha256": "e6c670d782e771218ceaa1d947e89719047d191b5c232246f10ede0a4178b97a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-002",
+        "sha256": "9c0969455241e1605c92e3fda9659b71d74ae7b64d99b334f1ffc02a260cd1ab",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-003",
+        "sha256": "3f5d6e17a9349021977de0d2eaf1606572552631222e0300b200eaa004d5168e",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-004",
+        "sha256": "7dceb16a3f5b6fe06ed3f4236156c820fc1ba9c6bbb0514cd587df3cc30de34b",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-005",
+        "sha256": "be26a42ca21e9a4c2f4d22e03200888e9e24f58f12e9912101e5fd73f3f949cc",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-006",
+        "sha256": "704297efd89a30be3b3e0a1cb74a61f0d6a5dd8d6813aa0789496e5938356ab7",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-007",
+        "sha256": "f80c9868aef370dc3198903abc57153a2730ccba3b557acfa34c7dd10a16567a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-008",
+        "sha256": "56de4cce6430f34b5a8302f1f2886323e4f0e153276b142666a54e07dccb65a3",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-009",
+        "sha256": "2fa520ecf7ade26140b9239e326c636602b0e89da8dc71c29159ecccc289b1ea",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-010",
+        "sha256": "f65988162b894530b9da31c7d24c823d637576cbe194fa465c677f42e06ad06f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#9",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-011",
+        "sha256": "55bc73cfdfd4ca3a8f9473c65a27828b4c0e561c0e7aaca2449da471a030e241",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#10",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-012",
+        "sha256": "530ec57ebe0f13652c0f39cff374c7f2bff8ccad7e2747ec93970ab30ee836b2",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#11",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-013",
+        "sha256": "1a8b9ddd345e1bcb01b3415981de3f5e15a98dc5f3e0840a623de14fc2de10a8",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#12",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-014",
+        "sha256": "71633fd9c444756952372ecba7111a61ca59190f6540a7950d77ab92b0e44dd3",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#13",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-015",
+        "sha256": "4a5e42f37ad5d20f8cfe1ae75957c8f6abde075ac83372fe4ac03a44b656c15c",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#14",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-016",
+        "sha256": "f6f935f5bf8f462fad1c4057f52c90b3d1b8d2f18ba858f3d1485dac270f4af4",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#15",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-017",
+        "sha256": "abf182dbc8e0f8759f5227a9a7fe97a88c65eac8c8b58200c689395748ec19c8",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#16",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-018",
+        "sha256": "94c277fbf934f7039dce9e7b9b6cb4bc90e62e64b74242e5d040c510e533b6f5",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#17",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-019",
+        "sha256": "6fd874a3923f55c397bcf67bb6291e4d8f7cb7650889b8a2ca14d7f3eff4315e",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#18",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-020",
+        "sha256": "af998030621dde948f6c3c1fa1e37c8bcf1b0316d11a12eb4a4cdfbbe11b08dc",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#19",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-021",
+        "sha256": "353b8565211b8329fc9ce5763a2f6bce15d0d1d5d893b1751bb0bfaad6f8fa34",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#20",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-022",
+        "sha256": "c8b80f97b1b389e45f2eec86d91b68a8ef54e1f10c0e4fd3c4f4bb72b2b7190f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#21",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-023",
+        "sha256": "caf10b58661917d1a5699aae8991590d502d237e93da30a0faba516aefc2e765",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#22",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-024",
+        "sha256": "9d330c07db68aa4614850495efaa054b5718a66b6497fcd0ade32d0cdb003809",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#23",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-025",
+        "sha256": "ffae7aafadc2cbe756a123530f14ad9bc3c66bfc0d87de1142ec453611399ef3",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#24",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-026",
+        "sha256": "e520787c969c0354c6f63b5731edfe2c61eced99d3fc7406c4c4202f28e6c01b",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#25",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-027",
+        "sha256": "b82116ffa335b47912b983a239d424937c8e87d76fd993d6a8c3e1f11692636b",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#26",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-028",
+        "sha256": "813c8b25e32d3a95cbed47e4de239b93d8a9b5fe4fadd806569dfb761dde23ff",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#27",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-029",
+        "sha256": "ca27081e4e3ac6d2c1a1135798053bd253d3d7f40b7be96d614f4ef07f0bed0a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#28",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-030",
+        "sha256": "acee835f4a23bd6435495c7e412d59fec91a47d0e786ed0dec87b0ac536dc5f6",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#29",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-031",
+        "sha256": "1abe30c58907cf9779e22b9308ae31802d27fc2cdc994307ff11c728f83cdd8f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#30",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-032",
+        "sha256": "511fe8195be1794e402bf2ec23abe792c2f97df006c9d9a4b25e7ec28aa466af",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#31",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-033",
+        "sha256": "b523aa9fb08429ce6576d1b22968eb0e725146a3f03faee9ca78886fc7658c05",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#32",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-034",
+        "sha256": "b82cf0af7ff34e9e019042d06d7329c92f8478fe9094b3334fe005b7a2231a7a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#33",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-035",
+        "sha256": "817ff0481472df7a6ae63c2b0b9dde9a1a6603d412b74340c578463ad02390d5",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#34",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-036",
+        "sha256": "e82b6f86cd59bf663c2db5cc5f927ad23758a4e08ff376c84f48bab8119ca299",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#35",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-037",
+        "sha256": "c188b52851bd14f9735a9c47ee0765515f8a87f86e70f69b81268214c8f9ad0d",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#36",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-038",
+        "sha256": "51e59c61e626b7d990ff52fda3abcee0bf8bf9e5ce21d295606c7f4d7377b02c",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#37",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-039",
+        "sha256": "e14388510fdb092b6ec0c83a904f040e6b80dd1585720de7849bcf5d352bc51f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#38",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-040",
+        "sha256": "de257549898ac4d4e1b02aa2fa7876f80d4a7f8b754c6ddb4488251ef7c3c999",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#39",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-041",
+        "sha256": "9ec078b192b73b7bfbcad7934686ff01ca63a55b8e61088b79b9814afdcc1a63",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#40",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-042",
+        "sha256": "d27a07bf1fe6ac4dc4ebc7d70f2fa012a0b9bfb359416e54a65187704f580b0a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#41",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-043",
+        "sha256": "d17d6051861050a999051f2be54feb37a825ff66d9af9535d3c1272a837f8e29",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#42",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-044",
+        "sha256": "d67002f13584cb9f6eada6177eb7141dde6abea618235d015c377f5d9147bc84",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#43",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-045",
+        "sha256": "b2cf05a3a4b8296f3f09c00e2016f2c8a56ba9fcd728e1d65d8b083ee389c309",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#44",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-046",
+        "sha256": "855edb14daba015c074f78ebe68bff7f6a314d5a5ee18c6e8fc057157481c2f5",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#45",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-047",
+        "sha256": "84f1b90b375840777b6fb75777d5831058b03c5a7eaa513decadf1b07f675255",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#46",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-048",
+        "sha256": "e0f4905c3393fc86608416e297c46e9cf9227653c9785b1abe9b19d636ac8477",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#47",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-049",
+        "sha256": "ad72d392bdc3c61c6cd9ef5d9933dc70b07b025571d9e2fdb468258c1d5ac2fc",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#48",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-050",
+        "sha256": "f623e7d95ac0549696ee4335a257bff1860589fb56af76801bfe94911569007a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#49",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-051",
+        "sha256": "48a196648e5e3022c7a557eaa49fcb93614e0c867bb5a7f2e6e7983def71c443",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#50",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-052",
+        "sha256": "25070c947c43cded0d8688137ad99f35e342bafff79f1f6471c5113d7b32d1a2",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#51",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-053",
+        "sha256": "586b6b6424e473c25fac9fa53afe604aa83ada25066f46474b7f8d52bd4a4b2c",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#52",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-054",
+        "sha256": "f370d9c078bf7c75044bdbc00454fbe156fd85344196aa3e5e8c1326e6734079",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#53",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-055",
+        "sha256": "f08b76e4c23bf39e6d8891b812887077d7832d1bb158c2f9d8894edd6e6bba61",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#54",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-056",
+        "sha256": "133ec1537e278542892c645afd65d70d6af1d058b355039477ecfb97890764cc",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#55",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-057",
+        "sha256": "108cd65aaed1a06486a5cc51a7d9902b049cfdbf8d262223501de0f3e9d1282f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#56",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-058",
+        "sha256": "36cf0dbe2d20c14fc02c34acbb3367ce3424ec8a8d4296b8bad3ba776d64460c",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#57",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-059",
+        "sha256": "9663ab6ef97c3809cdbb5489881487c47f95c7be1d63137dd77cbc94a46a9b2e",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#58",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-060",
+        "sha256": "64697a301b09ae5359c06db30c731f5f4dbfd0888ec61d0e9f6acda9b45e5de5",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#59",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-061",
+        "sha256": "0d1eac616fccec360291afe013222cd31b95d5dd14cf385932736c7772c3964d",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#60",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-062",
+        "sha256": "94db1bc0d04d344d2e6d37ced9ef68b91c52b969d74802a7314ec2f98c84c01d",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#61",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-063",
+        "sha256": "e2ab29a839e82601acc208da178cac5f4793b62e97864ca99d269c92f3c3e270",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#62",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-064",
+        "sha256": "77c1116920864fe556ca65457da830d457d3fadcc1f7c9df56af84ae9a69b739",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#63",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-065",
+        "sha256": "35df743b927b8f22f2757e71c2471b87e84f0859dcb37c0903594f7884b3033b",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#64",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-066",
+        "sha256": "4f3a34391f9b7079e0add79072c82110582d097bee469382617915d68bd2e840",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#65",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-067",
+        "sha256": "9a0b71611aa7370c1d2e58fff89d5bbbb4f7d60729e057528c557f1236646acc",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#66",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-068",
+        "sha256": "dada2d66ac7367a0011e0f6a4c22521dc83f5ee2b73c4deb74effda73fdf7bed",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#67",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-069",
+        "sha256": "c67bbd36112dcc6ac75ee022beef8deb4b78c94313cb6e21a1007fea05c2f41b",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#68",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-070",
+        "sha256": "e2ac65aba98707588847642b07d592f4fe6569eaff1d1c75b7dff2d28a86f042",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#69",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-071",
+        "sha256": "5eb5bf68679e0052bc4504940e9500ba3dfd022964edc55f3f050061c14512ae",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#70",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-072",
+        "sha256": "cbf158de52083383c1454ada11d25c85b990d9c9fed8b6ee50d438e26bd2004f",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#71",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-073",
+        "sha256": "fc078f8e4eddb47fae91de26cbe140da7c51cfda1f4325bfda0699504b34e221",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#72",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-074",
+        "sha256": "4fbb924039e77daf317d2da88ff0cab096e1f30afdc52d18b16894829f8a9401",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#73",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-075",
+        "sha256": "38b9a70fca33269bc9ce00afa8a84c9ff181e68b3dc763d626be4c59e37c55f6",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#74",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-076",
+        "sha256": "2d90273cedd1ea534f7cfcd0c620efb2fb6d476d400a0ed583b3453de7259873",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#75",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-077",
+        "sha256": "361757317d40a7c802a07ae22b12de0a970ec991593f9ec1a779a5d41b4a8d8a",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#76",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-078",
+        "sha256": "15c803696a7711ea7516a3b9c8d53241e7bd3572c189cccff8c456987a55ada9",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#77",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-079",
+        "sha256": "168d11450c95f587eaba1e200285f272f4b1a93447a7c501632b507410a12afd",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#78",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-080",
+        "sha256": "f8df1c63a884c9b6bbf55a38d42a9e5511a5ad2aa957d3e53afb20b1686aa941",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#79",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-081",
+        "sha256": "30160f977af643383763ceaf424bb77d1e9c92536907d60fd329f618022e27be",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#80",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-082",
+        "sha256": "59308bfd19c97757d8193b44a196cc825efc8e6a45883e5cc19365a633230b53",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#81",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-083",
+        "sha256": "15f737b67be637055da877f8b077a2320bc34c5042c8c19ddc80df6c3ec2023d",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#82",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-20-084",
+        "sha256": "09e9273550f0114e45da6875d1cb6fb7bdb32cfa8f78081239b5074c0838df48",
+        "publishedAt": "2026-12-20T00:58:39+08:00",
+        "origin": "views/2026-12-20.json#83",
+        "basis": "autoPublication"
+      }
+    ],
     "policies": [
       {
         "id": "auto-1a8274174c4060a1",
@@ -761,8 +1519,8 @@
       "denominator": 20
     },
     "views": {
-      "sampled": 0,
-      "denominator": 0
+      "sampled": 5,
+      "denominator": 84
     },
     "policies": {
       "sampled": 4,
