@@ -119,10 +119,11 @@ class Replay(ui.OnlineAssistantUI):
         route.fulfill(status=got["status"], headers=got["headers"], body=got["body"])
 
     def test_replay(self):
-        self.ask(ui.QUESTION)
         self.assertEqual(self.captured, [])
-        self.act("confirm")
+        self.box.fill(ui.QUESTION)
+        self.box.press("Enter")
         expect(self.ai).to_be_visible(timeout=175000 if LIVE else 20000)
+        expect(self.preview).to_have_count(0)
         analysis = self.live if LIVE else example
         expect(self.ai).to_contain_text(analysis["summary"])
         expect(self.ai).to_contain_text("最高思考强度")
@@ -130,7 +131,7 @@ class Replay(ui.OnlineAssistantUI):
             self.assertIn("核电", self.ai.inner_text())
             self.assertIn("证书", self.ai.inner_text())
             self.assertTrue(any(x in self.ai.inner_text() for x in ["暂不交易", "暂不可交易", "暂不允许交易", "不单独交易", "不能单独购买"]))
-            self.assertTrue(any("1770" in row.inner_text() for row in self.dialog.locator(".ra-source").all()))
+            self.assertTrue(any("1770" in row.text_content() for row in self.dialog.locator(".ra-source").all()))
         self.assertEqual(self.captured, [True])
         buttons = self.ai.locator("[data-ra=reference]")
         cited = {k for line in analysis["findings"] for k in line["refs"]}

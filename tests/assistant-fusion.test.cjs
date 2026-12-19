@@ -13,6 +13,52 @@ vm.runInNewContext(read('assistant-evidence.js'),context);
 const {search}=context.LabAssistantEvidence;
 const forecast=(q,opts)=>F.run(q,{...opts,fetch});
 const lookup=(q,options={})=>C.lookup(q,{forecast,search,...options});
+const aiQuestion='如何对人工智能时代下的电力需求进行预测';
+test('研究方法问法匹配实际方法库与站内工具，不触发默认五省区预测',async()=>{
+  const corpus=JSON.parse(read('./assets/public-data/rag-corpus.json')).chunks;
+  let modelCalls=0;
+  for(const query of [aiQuestion,'AI时代下如何预测电力需求？','如何估算智算中心用电量？',
+    '广东数据中心用电需求预测要考虑哪些因素？','人工智能发展会怎样影响电力需求？']){
+    assert.equal(C.focus(query),'方法');
+    assert.equal(C.researchPlan(query).model,'');
+    const result=await lookup(query,{forecast(){modelCalls++}});
+    assert.equal(result.model,null);
+    const data=C.requestFor({query,result},{allowMethod:true});
+    assert.equal(data.question,query);
+    assert.ok(data.sources.every(x=>/站内研究方法库|站内项目台账说明/.test(x.title)));
+    const snippets=data.sources.map(x=>x.text).join(' ');
+    for(const topic of ['训练','推理','基期','上游','行业比重','PUE'])assert.ok(snippets.includes(topic),topic);
+    assert.doesNotMatch(snippets,/五省区合计|20,044\.86|10,859\.12/);
+    const links=C.recommendations(query,result,{findings:[{refs:['S1','S2']}]});
+    assert.deepEqual(links.map(x=>x.href),['#tools/aidc-forecast','#tools/midlong-forecast','#hotspot/projects']);
+    assert.deepEqual(links.map(x=>x.cited),[true,true,false]);
+    assert.ok(links.every(x=>corpus.some(entry=>entry.r===x.href)));
+  }
+  assert.equal(modelCalls,0);
+});
+test('方法追问延续研究对象，区分用 AI 预测和预测 AI 用电，数值问题独立测算',async()=>{
+  for(const q of ['换成广西呢？','需要哪些数据？','如何避免重复计算？','有哪些工具？']){
+    const full=C.queryFor(q,aiQuestion);
+    assert.ok(full.includes('人工智能')&&C.focus(full)==='方法');
+    assert.match((await lookup(full)).items[0].title,/算力/);
+  }
+  for(const [q,expected] of [
+    ['如何用人工智能预测电力需求？','#load/monthly'],
+    ['如何对春节错期下的用电量进行预测？','#tools/weather-norm'],
+    ['如何分解用电和GDP增速差？','#tools/pe-gap-elasticity'],
+    ['如何估算新增项目投产后的电量？','#hotspot/projects'],
+    ['如何分析迎峰度夏的保供风险？','#tools/security']]){
+    const res=await lookup(q);
+    assert.equal(res.kind,'方法');assert.ok(!res.model&&res.items.length);
+    assert.equal(C.recommendations(q,res)[0].href,expected);
+    assert.ok(!res.items.some(x=>/暂缓正式引用/.test(x.text)));
+  }
+  const q='2027年广东全社会用电量预测是多少？';
+  assert.equal(C.queryFor(q,aiQuestion),q);
+  assert.match((await lookup(q)).model.summary,/10,859\.12/);
+  const ctl=new AbortController();ctl.abort();
+  await assert.rejects(lookup(aiQuestion,{signal:ctl.signal}),{name:'AbortError'});
+});
 const failed='2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转规则，说明为什么不能直接用这一预测值计算广东的减排量。';
 const before='2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转和消费认定，说明这个预测值能否直接用于计算减排量。';
 const phrases=[/随核电电量划转.*暂不交易/,/核电电力消费量.*电能量交易进行认定/,/分开统计/,/按月取小/,/2027年1月1日起施行/];

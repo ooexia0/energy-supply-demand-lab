@@ -33,6 +33,83 @@ const splitTopics=q=>q.split(/[，,。；;？！!?]|结合|考虑|参考|对照|
 const forecastTask=s=>consumption.test(s)&&(/预测|预计|预估|推算|展望|多少|同比|增速|实绩|实际|规模|几亿/.test(s)||
   periodPattern.test(s)&&!/定义|统计口径|如何核算|什么意思/.test(s));
 const nonTotal=/制造业|工业|行业|居民|分产业|[一二三]产|企业|电解铝|钢铁|水泥|化工|数据中心|算力|智算|园区|项目|充电|装置|机组|工厂/;
+// 区分“对什么进行预测”和“预测结果是多少”。数值、原文、项目进度等明确任务优先。
+const computing=/(?:人工智能|(?:^|[^a-z])ai(?:dc)?(?![a-z])|数据中心|算力|智算|机柜|上架率|pue|大模型训练)/i;
+const aiAsTool=q=>/(?:用|借助|引入|基于|通过|采用|运用|使用)(?:生成式)?(?:人工智能|ai|机器学习|大模型)|(?:人工智能|ai)(?:技术)?(?:辅助|赋能|模型|算法)/i.test(q)&&
+  !/数据中心|算力|智算|上架率|机柜|训练负荷|推理负荷/.test(q);
+const computingLoad=q=>computing.test(q)&&!aiAsTool(q);
+function guidance(query){
+  const q=query.normalize('NFKC').replace(/\s+/g,'');
+  if(reportCutoff.test(q)||certificates.test(q)||/原文|文号|发改|〔|\d+号|多少|几亿|预测结果|具体数值|哪天|何时|什么时候|最新进展|投产进度如何|检修进展/.test(q))return false;
+  if(/政策|规定|文件|通知|措施/.test(q)&&!/研究方法|分析框架|怎么研究|如何研究/.test(q))return false;
+  if(/预测方法|建模|预测思路|研究思路|研究方法|分析框架|方法选择|模型选择|预测模型原理|有哪些方法|用什么方法|怎么选模型|推荐.{0,8}(?:模型|工具|模块)|(?:哪些|什么|哪个)(?:站内)?(?:工具|模块|模型)|(?:预测|估算).{0,10}(?:要考虑|需要哪些|需要什么|怎么做)/.test(q))return true;
+  if(/(?:如何|怎么|怎样|用什么|从哪些|哪种).{0,55}(?:预测|估算|测算|推演|建模|构建|去重|分解|校正|分析|评估|设计|回测|验证|核算|研究|测算|考虑|避免重复)/.test(q))return true;
+  return computingLoad(q)&&/电力需求|用电需求|电力负荷|用电量|电力消费/.test(q)&&/影响|趋势|变化|带来|作用|挑战|时代/.test(q);
+}
+// 只用公开目录的固定路由。方法正文由资料索引按编号读取，模型不生成链接。
+const modules={
+  'aidc-forecast':['数据中心与算力用电需求推演','比较训练、推理负荷和机房能效对用电的影响'],
+  'midlong-forecast':['中长期电力电量需求情景预测','扣除基期已含用电，比较不同增长情景'],
+  projects:['重大用电项目跟踪','核对项目接电、投产及检修进展','#hotspot/projects'],
+  'pe-ramp':['新建重大项目投产爬坡电量测算','按投产节奏和负载率逐月估算新增电量'],
+  'econ-coupling':['投入产出与电力经济耦合预测','区分新增业务与上游配套产业用电'],
+  'lmdi-econ':['用电增量分解（LMDI）','区分经济规模、产业结构和单位产出电耗的影响'],
+  'pe-gap-elasticity':['电力经济增速差异分解','分行业核对用电与经济增速的差异'],
+  'weather-norm':['气象校正与春节日历调整','分离冷暖变化和春节错期对用电的影响'],
+  monthly:['五省区月度用电与预测','查看各省区月表、预测值和同比口径','#load/monthly'],
+  'pe-reconcile':['分层预测协调','核对区域总量与分省预测的一致性'],
+  'green-power-carbon':['绿电消纳与用电碳排放因子核算','比较购电情景和排放因子，仅供试算'],
+  'flex-demand':['需求侧响应与虚拟电厂削峰测算','组合可调负荷，比较削峰效果'],
+  'load-balance':['全年逐时持续负荷曲线分析','查看尖峰时段、爬坡和负荷持续时间'],
+  security:['迎峰期间电力电量平衡校核','核对供需缺口和顶峰条件'],
+  'leap-forecast':['终端部门能源需求预测','按活动水平和电能替代情景推算需求'],
+  econ:['分行业用电增长拉动贡献核算','比较各行业对用电增长的贡献'],
+  fuel:['燃料成本与气电顶峰能力','对照煤价、气价和保供条件'],
+  policy:['政策库','查阅文件、发文机构及适用范围','#policy'],
+  daily:['动态跟踪','回查近期政策及产业动态','#hotspot/daily'],
+  methods:['课题选法与方案助手','比较研究方法和适用条件','#methods/chat']
+};
+function relatedIds(q){
+  const ids=new Set(),add=(...keys)=>keys.forEach(k=>ids.add(k));
+  const compute=computingLoad(q),how=guidance(q);
+  const demand=consumption.test(q)||/用电|预测|负荷|电量/.test(q);
+  if(overview(q))add('daily');
+  if(policy(q))add('policy');
+  if(/碳排|减排|降碳|绿证|绿电|零碳|排放因子/.test(q))add('green-power-carbon');
+  if(/气象|气温|天气|春节|日历|度日/.test(q)&&demand)add('weather-norm','monthly');
+  if(/经济增速|电力看经济|GDP|增速差|弹性系数/i.test(q))add('pe-gap-elasticity','econ','lmdi-econ');
+  if(/需求响应|需求侧响应|虚拟电厂|可调负荷|削峰/.test(q))add('flex-demand','load-balance');
+  if(/保供|供需平衡|电力缺口|顶峰/.test(q))add('security','load-balance');
+  if(/峰谷|负荷曲线|负荷特性|调峰/.test(q))add('load-balance','flex-demand');
+  if(/燃料|煤价|气价/.test(q))add('fuel');
+  if(projectTopic.test(q)){
+    add('projects');
+    if(/投产|达产|爬坡|投运|上架|新增/.test(q))add('pe-ramp');
+  }
+  if(/产业链|上游|间接用电|间接影响|投入产出/.test(q))add('econ-coupling','lmdi-econ');
+  if(compute&&(demand||how||projectTopic.test(q))){
+    add('aidc-forecast','midlong-forecast','projects','pe-ramp','econ-coupling','lmdi-econ');
+  }
+  if(/电气化|电能替代|电动汽车|新能源重卡/.test(q))add('leap-forecast','midlong-forecast');
+  if(/行业|分产业|产业结构|用电贡献/.test(q)&&demand)add('econ','lmdi-econ','econ-coupling');
+  if(demand&&/中长期|十五五|203[05]|远期|情景预测/.test(q))add('midlong-forecast','leap-forecast');
+  if((consumption.test(q)||/月度预测|月度用电|用电增长/.test(q))&&!nonTotal.test(q)&&!compute){
+    add('monthly','weather-norm','pe-reconcile');
+    if(how)add('midlong-forecast','econ-coupling');
+  }
+  if(how)add('methods');
+  return [...ids];
+}
+function recommendations(q,result,analysis){
+  const ids=relatedIds(q),cited=new Set(analysis?.findings.flatMap(x=>x.refs)||[]);
+  // 来自模型的只有已核实的引文编号。工具地址和用途均取自站内目录。
+  const links=new Set(result.items.filter(x=>cited.has(x.id)).map(x=>x.href));
+  const list=ids.map(key=>{
+    const [name,why,href='#tools/'+key]=modules[key];
+    return {name,why,href,cited:links.has('#methods/read/'+key)||links.has(href)};
+  });
+  return list.slice(0,3);
+}
 function researchPlan(query){
   const q=query.normalize('NFKC').replace(/\s*追问\s+/g,'　追问 ');
   const parts=splitTopics(q),historical=reportCutoff.test(q);
@@ -42,7 +119,7 @@ function researchPlan(query){
   const base=parts.find(s=>forecastTask(s)&&
     (/全社会用电/.test(s)||!nonTotal.test(s)&&!/(?:预测方法|如何预测|怎么预测|电力消费量|核算口径)/.test(s)));
   let model='';
-  if(base&&!historical&&!/预测方法|预测模型原理|如何预测|怎么预测|论文|回测/.test(q)){
+  if(base&&!historical&&!guidance(q)&&!/预测方法|预测模型原理|如何预测|怎么预测|论文|回测/.test(q)){
     // 保留分省、逐月、情景等原始限制。先去除文号，避免把〔年份〕识别为测算期。
     const clean=base.replace(/(?:发改[\u4e00-\u9fa5]{1,7}?|国能[\u4e00-\u9fa5]{1,7}?)?(?:[〔[(]20\d\d[〕\])])?(?:第)?\d{1,5}号(?:文|令)?/g,'');
     const scope=regions.test(clean)?'':area;
@@ -83,6 +160,14 @@ function queryFor(q,previous=''){
     return area?(scopes.size?root.replace(new RegExp(regions.source,'g'),area):area+root):root;
   };
   const scopeOnly=area&&period&&simple.replace(area,'').replace(period,'')==='';
+  if(guidance(root)&&!plan.historical){
+    if(onlyArea)return trim(changedScope());
+    if(onlyPeriod||byMonth||/^(?:还|再|具体|那|要|需|需要|用|有哪些|哪些|有何|推荐|怎么|如何|怎样|应该|可以|这个|能否|给出|请给|第一步|第二步|第三步|间接|直接|数据|模型|工具|参数|从哪|上架率|PUE)/i.test(simple)&&
+        /哪些数据|什么数据|哪些资料|参数|工具|模块|落地|去重|避免重复|回测|验证|怎么做|下一步|具体步骤|举例|间接影响|间接用电|直接用电|上架率|PUE/i.test(simple)&&
+        !/政策|发改|原文|文号|另外|换个|20\d\d年|多少|实际用电量/.test(value)){
+      return trim(changedScope()+'　追问 '+value);
+    }
+  }
   if(plan.historical&&(onlyArea||onlyPeriod||scopeOnly||monthOnly||byMonth)){
     // 不把原有截止日换成预测年，也不能丢失历史时点后使用最新月表。
     return trim(changedScope()+(onlyArea?'':'　追问 '+value));
@@ -150,6 +235,7 @@ function queryFor(q,previous=''){
 }
 function focus(query){
   if(overview(query))return '动态';
+  if(guidance(query))return '方法';
   if(policy(query))return '政策';
   if(projects.test(query))return '项目';
   if(/方法|模型选择|如何研究|研究方案/.test(query))return '方法';
@@ -182,6 +268,13 @@ async function lookup(query,{signal,forecast,search,brief}){
   if(kind==='动态'&&!plan.historical){
     try{dataset=digest(await brief(),query)}
     catch(e){aborted(e);warnings.push('近期要点未能载入，改查公开资料。')}
+  }
+  if(kind==='方法'&&!plan.historical&&guidance(query)){
+    const guides=relatedIds(query).filter(k=>!modules[k][2]||k==='projects');
+    try{dataset=await search(query,{signal,limit:6,kind:'方法',guides})}
+    catch(e){aborted(e);warnings.push('站内方法资料暂不可用。')}
+    if(signal?.aborted)throw Object.assign(Error(),{name:'AbortError'});
+    return organize(query,null,dataset,warnings);
   }
   if(!dataset&&!plan.historical&&(kind==='数据'||plan.mixed&&plan.model)){
     try{model=await forecast(plan.mixed?plan.model:query,{signal})}
@@ -249,6 +342,7 @@ function checklist(query,kind,tool){
 }
 function steps(q,kind,tool){
   const steps=[];
+  if(kind==='方法')return ['需要哪些数据？',computingLoad(q)?'如何避免重复计算？':'如何验证？'].filter(x=>!q.includes(x));
   if(tool?.rows?.length){
     const y=q.match(year)?.[0]||'';
     if(certificates.test(q))steps.push('哪些电量可以计入消费认定？');
@@ -432,7 +526,7 @@ function exportText(turns){
   }
   return n?lines.join('\n').replace(/\n{3,}/g,'\n\n'):'';
 }
-const api=Object.freeze({trim,unsafe,link,lookup,researchPlan,sourceUse,queryFor,focus,resume,overview,digest,organize,modelLabel,requestFor,validateAnalysis,exportText});
+const api=Object.freeze({trim,unsafe,link,lookup,researchPlan,recommendations,sourceUse,queryFor,focus,resume,overview,digest,organize,modelLabel,requestFor,validateAnalysis,exportText});
 if(typeof module==='object'&&module.exports)module.exports=api;
 if(typeof window==='object')g.LabAssistantCore=api;
 })(globalThis);

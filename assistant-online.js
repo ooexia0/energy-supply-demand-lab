@@ -1,4 +1,4 @@
-/* 专用在线分析的单轮请求。仅提交确认过的问题和依据，不保留凭据或会话。 */
+/* 专用在线分析的单轮请求。仅提交问题与本轮依据，不保留凭据或会话。 */
 (function(g){
 'use strict';
 const origin='https://ooexia0.github.io',base='/energy-supply-demand-lab/';

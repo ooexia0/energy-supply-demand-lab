@@ -96,10 +96,85 @@ class OnlineAssistantUI(unittest.TestCase):
     def act(self, name):
         self.dialog.locator("[data-ra=" + name + "]:visible").last.click()
 
-    def ask(self, question):
+    def review(self, question):
+        self.box.fill(question)
+        self.act("review")
+        ui.expect(self.preview).to_be_visible()
+
+    def test_direct_method_and_recommendations(self):
+        self.p.set_viewport_size({"width": 390, "height": 812})
+        question = "如何对人工智能时代下的电力需求进行预测"
         self.box.fill(question)
         self.box.press("Enter")
-        ui.expect(self.preview).to_be_visible()
+        ui.expect(self.ai).to_be_visible()
+        ui.expect(self.preview).to_have_count(0)
+        ui.expect(self.dialog.locator(".ra-model")).to_have_count(0)
+        self.assertEqual(len(self.captured), 1)
+        self.assertEqual(self.captured[0]["question"], question)
+        titles = [s["title"] for s in self.captured[0]["sources"]]
+        self.assertIn("算力用电", titles[0])
+        self.assertIn("中长期", titles[1])
+        self.assertNotIn("五省区合计用电量", str(titles))
+        nav = self.dialog.get_by_role("navigation", name="相关模块与工具")
+        ui.expect(nav).to_be_visible()
+        self.assertEqual([a.get_attribute("href") for a in nav.locator("a").all()],
+                         ["#tools/aidc-forecast", "#tools/midlong-forecast", "#hotspot/projects"])
+        ui.expect(nav.locator("small")).to_have_count(1)
+        ui.expect(self.dialog.locator(".ra-sources[open]")).to_have_count(0)
+        self.act("reference")
+        ui.expect(self.dialog.locator(".ra-sources[open] [data-source=S1]")).to_be_focused()
+        self.assertLessEqual(self.dialog.evaluate("el=>el.scrollWidth-el.clientWidth"), 1)
+        self.box.fill("需要哪些数据？")
+        self.dialog.locator("[data-ra-send]").click()
+        ui.expect(self.ai).to_have_count(2)
+        self.assertEqual(len(self.captured), 2)
+        self.assertIn(question, self.captured[-1]["question"])
+        self.assertIn("需要哪些数据", self.captured[-1]["question"])
+        self.assertNotIn("模型返回的测试分析", str(self.captured[-1]))
+        nav.last.locator("a").first.click()
+        ui.expect(self.dialog).not_to_be_visible()
+        self.assertTrue(self.p.url.endswith("#tools/aidc-forecast"))
+
+    def test_direct_excludes_notes_and_local_search_history(self):
+        self.act("memory")
+        m = self.p.locator(".rm-dialog")
+        m.locator("[data-rm=add]").click()
+        note = "广东用电量预测应按课题私有假设核对"
+        m.locator("[name=text]").fill(note)
+        m.locator("[data-rm-submit]").click()
+        m.locator("[data-rm=close]").click()
+        self.box.fill("广东2027年用电量预测，内部假设乙")
+        self.act("local")
+        ui.expect(self.dialog.locator(".ra-model")).to_be_visible()
+        self.assertFalse(self.captured)
+        self.box.fill("需要核对什么用电依据？")
+        self.box.press("Enter")
+        ui.expect(self.dialog.locator(".ra-round")).to_have_count(2)
+        ui.expect(self.dialog.locator(".ra-pending")).to_have_count(0)
+        self.box.fill("广东2027年全社会用电量预测")
+        self.box.press("Enter")
+        ui.expect(self.dialog.locator(".ra-round").last.locator(".ra-ai")).to_be_visible()
+        self.assertNotIn("内部假设乙", str(self.captured))
+        self.assertNotIn(note, str(self.captured))
+        self.assertIn("10,859.12", str(self.captured[-1]))
+        ui.expect(self.preview).to_have_count(0)
+
+    def test_direct_ungrounded_method_and_quota(self):
+        self.p.evaluate("window.LabAssistantEvidence={search:async()=>({items:[]})}")
+        self.result["analysis"]["findings"][0]["refs"] = []
+        self.box.fill("电力需求访谈应该如何设计？")
+        self.box.press("Enter")
+        ui.expect(self.ai).to_contain_text("研究建议 · 无站内依据")
+        self.assertEqual(len(self.captured), 1)
+        self.assertEqual(self.captured[0]["mode"], "method")
+        self.assertEqual(self.captured[0]["sources"], [])
+        self.status = 429
+        self.result = {"code": "quota_exhausted"}
+        self.box.fill("2027年广东全社会用电量预测")
+        self.box.press("Enter")
+        ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("额度已用完")
+        ui.expect(self.dialog.locator(".ra-model")).to_contain_text("10,859.12")
+        self.assertEqual(len(self.captured), 2)
 
     def test_official_release_before_activation(self):
         self.box.fill("发改价格〔2025〕136号对新能源上网电价如何规定？")
@@ -155,7 +230,7 @@ class OnlineAssistantUI(unittest.TestCase):
         self.assertEqual(self.captured, [])
 
     def test_policy_preview_choice_and_citations(self):
-        self.ask(QUESTION)
+        self.review(QUESTION)
         ui.expect(self.preview).to_contain_text("1770")
         self.assertEqual(self.captured, [])
         self.act("cancel")
@@ -180,7 +255,7 @@ class OnlineAssistantUI(unittest.TestCase):
     def test_scope_and_actual_citations_on_combined_question(self):
         self.p.set_viewport_size({"width": 390, "height": 844})
         q = "2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转规则，说明为什么不能直接用这一预测值计算广东的减排量。"
-        self.ask(q)
+        self.review(q)
         for part in ["10,859.12", "1770号", "622号", "随核电电量划转", "按月取小", "2027年1月1日"]:
             ui.expect(self.preview).to_contain_text(part)
         scope = self.preview.locator("[data-ra-coverage]")
@@ -192,12 +267,14 @@ class OnlineAssistantUI(unittest.TestCase):
         self.assertEqual(self.captured, [])
         self.result["analysis"]["findings"][0]["refs"] = ["S1", "S2"]
         self.act("confirm")
-        ui.expect(self.ai).to_contain_text("回答引用 2 / 6 段")
-        ui.expect(self.ai).to_contain_text("回答未引用已选的政策原文 · 622号")
+        ui.expect(self.ai).to_be_visible()
+        self.dialog.locator(".ra-sources > summary").click()
+        ui.expect(self.dialog.locator(".ra-sources")).to_contain_text("回答引用 2 / 6 段")
+        ui.expect(self.dialog.locator(".ra-sources")).to_contain_text("回答未引用已选的政策原文 · 622号")
         self.assertEqual(self.captured[0]["question"], q)
         self.assertEqual(len(self.captured[0]["sources"]), 6)
         self.assertLessEqual(self.dialog.evaluate("el=>el.scrollWidth-el.clientWidth"), 1)
-        self.ask("换成广西呢？")
+        self.review("换成广西呢？")
         ui.expect(self.preview.locator(".ra-question")).not_to_contain_text("广东")
         ui.expect(self.preview).to_contain_text("广西")
         ui.expect(self.preview).to_contain_text("1770号")
@@ -213,7 +290,7 @@ class OnlineAssistantUI(unittest.TestCase):
         m.locator("[name=text]").fill(note)
         m.locator("[data-rm-submit]").click()
         m.locator("[data-rm=close]").click()
-        self.ask("2027年广东全社会用电量预测，结合核电零碳电力证书核对")
+        self.review("2027年广东全社会用电量预测，结合核电零碳电力证书核对")
         ui.expect(self.preview).to_contain_text("1770")
         self.assertNotIn(note, self.preview.inner_text())
         self.act("choose-memory")
@@ -264,7 +341,7 @@ class OnlineAssistantUI(unittest.TestCase):
         ui.expect(self.dialog.locator("[data-ra-send]")).to_have_text("提问")
 
     def test_changed_gateway_or_withdrawn_question(self):
-        self.ask(QUESTION)
+        self.review(QUESTION)
         self.p.evaluate("""() => {
             document.querySelector('meta[name="lab-online-service"]').content='https://wrong.invalid';
         }""")
@@ -289,7 +366,7 @@ class OnlineAssistantUI(unittest.TestCase):
     def test_open_research_method_with_no_local_document(self):
         self.p.evaluate("""window.LabAssistantEvidence={search: async()=>({items:[]})}""")
         self.result["analysis"]["findings"][0]["refs"] = []
-        self.ask("电网规划如何设计企业用电访谈提纲？")
+        self.review("电网规划如何设计企业用电访谈提纲？")
         ui.expect(self.preview).to_contain_text("咨询研究方法")
         self.assertEqual(self.captured, [])
         self.act("confirm")
@@ -298,14 +375,14 @@ class OnlineAssistantUI(unittest.TestCase):
         self.assertEqual(self.captured, [{"mode":"method","question":"电网规划如何设计企业用电访谈提纲？","sources":[]}])
 
     def test_unexpected_reasoning_setting(self):
-        self.ask(QUESTION)
+        self.review(QUESTION)
         self.result["reasoning_effort"] = "low"
         self.act("confirm")
         ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("未通过格式或引用核对")
         ui.expect(self.ai).to_have_count(0)
 
     def test_reject_unselected_reference(self):
-        self.ask(QUESTION)
+        self.review(QUESTION)
         self.result["analysis"]["findings"][0]["refs"] = ["S99"]
         self.act("confirm")
         ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("未通过格式或引用核对")

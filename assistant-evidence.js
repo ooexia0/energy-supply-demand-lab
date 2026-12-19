@@ -452,6 +452,29 @@ function provincialGeneration(corpus,a){
   }
   return null;
 }
+// 方法咨询从公开索引取方法原理及使用边界，避免把案例中的具体年份和数值当成用户指定的预测。
+function guidesFor(corpus,ids,a,warnings){
+  const date=stamp(str(corpus?.updatedAt).slice(0,10));
+  if(!date||date>a.until)return [];
+  const wanted=new Set(ids.map(id=>id==='projects'?'tracking:index':'method:'+id));
+  const byId=new Map(arr(corpus.chunks).filter(x=>wanted.has(x?.i)).map(x=>[x.i,x]));
+  const items=[];
+  for(const id of wanted){
+    const row=byId.get(id);
+    if(!row||!internal(row.r)||!str(row.t)||!str(row.b)||/^【暂缓/.test(row.b))continue;
+    const project=id==='tracking:index';
+    if(row.r!==(project?'#hotspot/projects':'#methods/read/'+id.slice(7)))continue;
+    const text=row.b.split(/应用举例[：:]/)[0].trim();
+    if(!text||text.length>340)continue;
+    items.push({kind:'方法',title:row.t,source:project?'站内项目台账说明':'站内研究方法库',date,
+      text,href:row.r,verified:false});
+    if(items.length===6)break;
+  }
+  if(items.length)return items;
+  // 其他课题仍可检索目录中的理论方法，未命中时由服务仅讨论研究方法。
+  return library(corpus,{...a,method:true},warnings).map(x=>x.item)
+    .filter(x=>x.kind==='方法'&&x.href.startsWith('#methods/read/')&&!/^【暂缓/.test(x.text));
+}
 async function search(query,options={}){
   const {signal}=options;
   if(signal?.aborted)throw aborted();
@@ -482,6 +505,12 @@ async function search(query,options={}){
       warnings.push(label+'暂不可用。');
     }
   };
+  if(options.kind==='方法'){
+    const source=await get('corpus','站内研究方法库');
+    if(signal?.aborted)throw aborted();
+    const items=guidesFor(source,options.guides||[],a,warnings).slice(0,options.limit??6);
+    return {items,asOf:dates[0]||'',warnings,label:'研究方法与应用'};
+  }
   const groups=[];
   if(!policyOnly&&!a.refs.length){
     const source=await get('projects','重大用电项目台账');

@@ -57,11 +57,11 @@ function interpret(query,opts){
   if(typeof query!=='string')return null;
   const q=normalize(query),p=normalize(opts.previousQuery);
   const now=new Date(Date.now()+8*3600*1000).toISOString().slice(0,7);
-  if(!q||irrelevant.test(q))return null;
+  if(!q||irrelevant.test(q)||/(?:如何|怎样|怎么).{0,55}(?:预测|建模|推演)/.test(q)&&!/多少|几亿/.test(q))return null;
   if(/最大电力需求|最大负荷|负荷峰值|电力缺口|供电能力/.test(q)&&!/用电量/.test(q))return null;
   const related=demand.test(p)&&follow.test(q)&&!/(?:政策|法规|新闻|项目进展|原文|来源链接|发电量|电价)/.test(q);
   if(!demand.test(q)&&!related)return null;
-  if(/分行业|分产业|工业|居民|产业|制造业|电解铝|算力|数据中心|智算|园区|企业|项目|钢铁|水泥|化工|新能源汽车|充电桩|[一二三]产|统调用电|网供电量/.test(q)&&!/全社会/.test(q))return null;
+  if(/分行业|分产业|工业|居民|产业|制造业|电解铝|人工智能|(?:^|[^a-z])ai(?:dc)?(?![a-z])|算力|数据中心|智算|园区|企业|项目|钢铁|水泥|化工|新能源汽车|充电桩|[一二三]产|统调用电|网供电量/i.test(q)&&!/全社会/.test(q))return null;
   const topic=geo.test(q)?q:related?p:q;
   const ids=south.filter(id=>topic.includes(names[id]));
   if(/北京|上海|天津|重庆|湖南|湖北|福建|江西|山东|江苏|浙江|安徽|西藏|四川|河南|河北|辽宁|吉林|黑龙江|内蒙古|山西|陕西|甘肃|宁夏|新疆|青海|港澳|香港|澳门|台湾/.test(q))return null;
