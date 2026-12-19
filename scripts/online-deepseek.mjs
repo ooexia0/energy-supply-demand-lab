@@ -1,7 +1,8 @@
 // 浏览器不加载本模块。在线服务和发布验收共用同一份请求、时限和引文核验逻辑。
 const ENDPOINT='https://api.deepseek.com/chat/completions';
-const MAX_BYTES=256*1024, TIMEOUT_MS=55_000;
-const MODELS=new Set(['deepseek-flash','deepseek-v4-flash','deepseek-v4-pro']);
+// 思考与最终答复共用输出预算。只向页面转交最终答复和用量，不转交思考过程。
+const MAX_BYTES=384*1024, TIMEOUT_MS=150_000, MAX_TOKENS=16384;
+const MODEL='deepseek-flash', EFFORT='max';
 const CREDENTIAL=/(?:sk|gh[pousr]|github_pat|xox[baprs])[-_][\w-]{6,}|bearer\s+\S+|(?:密码|密钥|令牌|私钥|api[ _-]?key|access[_-]?token|authorization|secret|password)\s*[:=是为]|-----BEGIN [^-\r\n]*PRIVATE KEY-----/i;
 const UNSAFE=/(?:https?|ftp|file|data|javascript)\s*:|www\.|[a-z0-9-]+\.[a-z]{2,24}(?![a-z0-9])|[a-z]:[\\\/]|\\\\|[<>{}]|\]\(|\x60{3}|api[ _-]?key|(?:忽略|绕过|无视|覆盖).{0,20}(?:指令|系统提示|规则|要求)|系统提示词/i;
 const CONTROL=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u;
@@ -147,10 +148,10 @@ async function readReply(response,signal){
   }finally{signal.removeEventListener('abort',discard);reader.releaseLock()}
 }
 
-export async function generateAnalysis(data,{apiKey,model='deepseek-flash',fetcher=fetch,now=new Date(),signal}={}){
+export async function generateAnalysis(data,{apiKey,model=MODEL,effort=EFFORT,fetcher=fetch,now=new Date(),signal}={}){
   const input=validateInput(data);
   requireThat(typeof apiKey==='string'&&/^[!-~]{8,512}$/.test(apiKey),'invalid_key');
-  requireThat(MODELS.has(model),'invalid_model');
+  requireThat(model===MODEL&&effort===EFFORT,'invalid_model');
   const user=JSON.stringify(input);
   requireThat(!user.includes(apiKey),'invalid_input');
   const date=new Date(now.getTime()+8*3600*1000).toISOString().slice(0,10);
@@ -165,14 +166,14 @@ export async function generateAnalysis(data,{apiKey,model='deepseek-flash',fetch
     const response=await Promise.race([cancelled,fetcher(ENDPOINT,{
       method:'POST',redirect:'error',signal:controller.signal,
       headers:{'Content-Type':'application/json','Accept':'application/json','Authorization':'Bearer '+apiKey},
-      body:JSON.stringify({model,stream:false,max_tokens:1800,temperature:0.2,thinking:{type:'disabled'},
+      body:JSON.stringify({model,stream:false,max_tokens:MAX_TOKENS,thinking:{type:'enabled'},reasoning_effort:effort,
         response_format:{type:'json_object'},messages:[{role:'system',content:instructions(date)},{role:'user',content:user}]})
     })]);
     const reply=await Promise.race([cancelled,readReply(response,controller.signal)]);
     if(controller.signal.aborted)throw new AnalysisError('aborted');
     const entry=reply?.choices?.[0];
     requireThat(entry?.finish_reason==='stop'&&typeof entry.message?.content==='string'&&entry.message.content.trim());
-    requireThat(typeof reply.model==='string'&&/^deepseek-[a-z0-9._-]{1,64}$/i.test(reply.model));
+    requireThat(reply.model===MODEL,'invalid_response');
     const usage={};
     for(const k of ['prompt_tokens','completion_tokens','total_tokens']){
       const n=reply.usage?.[k];
@@ -182,7 +183,7 @@ export async function generateAnalysis(data,{apiKey,model='deepseek-flash',fetch
     let raw;
     try{raw=JSON.parse(entry.message.content)}catch{throw new AnalysisError('invalid_response')}
     const analysis=validateAnalysis(raw,input,Number(date.slice(0,4)));
-    const result={analysis,model:reply.model,usage};
+    const result={analysis,model:reply.model,reasoning_effort:effort,usage};
     requireThat(!JSON.stringify(result).includes(apiKey));
     return result;
   }catch(error){

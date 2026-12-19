@@ -16,7 +16,7 @@ jobs:
   public-case:
     if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner && (github.ref == 'refs/heads/ci/assistant-integration-20261219' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
         with:
@@ -26,7 +26,7 @@ jobs:
           node-version: '22'
       - name: Check offline evidence, request validation and public model
         run: node --test tests/assistant-evidence.test.cjs tests/assistant-core.test.cjs tests/assistant-forecast.test.cjs tests/online-deepseek.test.cjs
-      - name: Check public policy and forecast with the updated scope safeguards
+      - name: Verify maximum thinking for the public policy and forecast examples
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |

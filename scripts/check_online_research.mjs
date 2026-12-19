@@ -56,18 +56,28 @@ export async function smoke(){
   const apiKey=process.env.DEEPSEEK_API_KEY;
   if(!apiKey){console.error('当前运行环境未配置 DeepSeek 凭据');process.exitCode=1;return}
   try{
+    let thinkingConfirmed=false;
     const fetcher=async(url,options)=>{
+      const requestBody=JSON.parse(options.body);
+      assert.equal(requestBody.model,'deepseek-flash');
+      assert.equal(requestBody.thinking?.type,'enabled');
+      assert.equal(requestBody.reasoning_effort,'max');
       const res=await fetch(url,options);
       console.log('HTTP',res.status);
       if(res.status===200){
         const envelope=await res.clone().json();
         const item=envelope?.choices?.[0], text=item?.message?.content;
+        const n=envelope?.usage?.completion_tokens_details?.reasoning_tokens;
+        thinkingConfirmed=(Number.isSafeInteger(n)&&n>0)||Boolean(item?.message?.reasoning_content?.trim());
+        console.log('THINKING_CHECK',JSON.stringify({model:requestBody.model,effort:requestBody.reasoning_effort,thinkingConfirmed,
+          reasoningTokens:Number.isSafeInteger(n)?n:undefined}));
         console.log('JSON response',JSON.stringify({stop:item?.finish_reason==='stop',length:typeof text==='string'?text.length:0,
           usageReported:Number.isSafeInteger(envelope?.usage?.total_tokens),modelNameRecognized:/^deepseek-[a-z0-9._-]{1,64}$/i.test(envelope?.model||'')}));
       }
       return res;
     };
     const {analysis,model,usage}=await generateAnalysis(request,{apiKey,fetcher});
+    assert(thinkingConfirmed,'未确认模型实际开启思考');
     C.validateAnalysis(analysis,request);
     const refs=new Set(analysis.findings.flatMap(x=>x.refs));
     const cited=request.sources.filter(x=>refs.has(x.id));
