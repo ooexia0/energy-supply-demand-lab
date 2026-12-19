@@ -31,7 +31,7 @@ FORBIDDEN_AUTO_PUBLISH_SCOPES = frozenset({"knowledge", "mechanisms", "benchmark
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import editorial_gate as gate  # noqa: E402
-from views_collect import CATEGORIES, KINDS, THEMES, TOPICS, infer_theme, squash  # noqa: E402
+from views_collect import CATEGORIES, KINDS, THEMES, TOPICS, infer_theme, report_progress, squash  # noqa: E402
 from policy_notes import issuer_label  # noqa: E402
 from publish_digest import (  # noqa: E402
     AGGREGATORS, SECONDARY_REPOST_PORTALS, as_date, build_overview_brief,
@@ -504,6 +504,9 @@ def main() -> None:
     enforce_scope_guard()
     d_add, d_tot, d_quar = auto_publish_digests()
     v_add, v_tot, v_quar = auto_publish_views()
+    if os.environ.get('GITHUB_WORKFLOW') == 'Views collection':
+        report_progress(f'观点库实际新增 {v_add} 条，累计 {v_tot} 条，隔离二次转载 {v_quar} 条。',
+                        warning=v_add == 0)
     p_add, p_tot = auto_publish_policies()
     spot_md = generate_weekly_spotcheck_ledger(d_quar, v_quar)
     print(

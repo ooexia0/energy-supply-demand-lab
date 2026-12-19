@@ -350,7 +350,9 @@ def collect(now, days, per_feed):
         url = feed_url(query, english, days)
         for attempt in range(2):
             try:
-                items = parse_feed(label, fetch(url), since)[:per_feed]
+                # fetch 同时返回正文和 HTTP 编码。XML 解析器需要原始字节，按文档声明解码。
+                raw, _ = fetch(url)
+                items = parse_feed(label, raw, since)[:per_feed]
                 for item in items:
                     item['category'] = category
                     item['english'] = english
@@ -672,6 +674,16 @@ def run_batches(readable, key, model, base, size, workers, rounds=3):
     return views, skipped, failures, usage
 
 
+def report_progress(message, *, warning=False):
+    """Only local status text and counts go into the Actions summary, never article text."""
+    print(('::warning::' if warning and os.environ.get('GITHUB_ACTIONS') == 'true' else '') + message,
+          flush=True)
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        with open(summary, 'a', encoding='utf-8') as log:
+            log.write(f"- {message}\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--days', type=int, default=8, help='look-back window in days (8 days for weekly cadence; 365 for full-year backfill)')
@@ -693,10 +705,12 @@ def main():
         return
     key = os.environ.get('DEEPSEEK_API_KEY', '').strip()
     if not key and not args.dry_run:
-        print('DEEPSEEK_API_KEY is not set; skipping the views draft.')
-        return
+        raise RuntimeError('未配置 DEEPSEEK_API_KEY，观点采集未启动。')
 
     collected, errors = collect(now, args.days, args.per_feed)
+    report_progress(f'观点采集回看 {args.days} 天，去重后 {len(collected)} 篇，来源告警 {len(errors)} 条。')
+    if not collected and errors:
+        raise RuntimeError('未获取文章且存在采集错误，请检查来源连接和解析规则。')
     titles, urls = seen_keys(name)
     candidates = select_candidates(collected, titles, urls, args.limit)
     resolve_all(candidates)
@@ -716,6 +730,7 @@ def main():
     for c in readable:
         by_category[c['category']] = by_category.get(c['category'], 0) + 1
     press_count = sum(1 for c in readable if c.get('publisher') in ('中国电力报', '中国能源报'))
+    report_progress(f'新候选 {len(candidates)} 篇，可供提炼 {len(readable)} 篇，其中行业两报 {press_count} 篇。')
     print(f'{len(collected)} items collected, {len(candidates)} new, {len(readable)} with readable text '
           f'({press_count} from 中国电力报/中国能源报); by category {by_category}.')
     for error in errors:
@@ -726,15 +741,17 @@ def main():
         print(json.dumps(sample, ensure_ascii=False, indent=1))
         return
     if not readable:
-        print('No readable new articles; no draft written.')
+        if candidates and all(c.get('enrichError') for c in candidates):
+            raise RuntimeError('全部新候选的正文读取失败，未生成本次观点草稿。')
+        report_progress('本轮没有符合条件的新文章，未调用模型。', warning=bool(candidates))
         return
 
     model, rounds, _ = get_scenario_settings('views_collect', args.model, args.loop_rounds)
     base = os.environ.get('DEEPSEEK_BASE_URL', '').strip() or 'https://api.deepseek.com'
     views, skipped, failures, usage = run_batches(readable, key, model, base, args.batch, args.workers, rounds=rounds)
-    if not views and failures:
-        print('No views extracted (all batches failed or deferred by off-peak guard):', failures[0])
-        return
+    if failures and not usage['batches']:
+        raise RuntimeError(f'观点提炼失败，{len(failures)} 个批次均未完成。')
+    report_progress(f"模型完成 {usage['batches']} 批，失败 {len(failures)} 批。", warning=bool(failures))
     for n, view in enumerate(views, 1):
         view['id'] = f'{name}-{n:03d}'
     REVIEW.mkdir(parents=True, exist_ok=True)
@@ -754,6 +771,7 @@ def main():
     }
     target.write_text(json.dumps(draft, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     exact = sum(v['quoteCheck'] == 'exact' for v in views)
+    report_progress(f'提炼观点 {len(views)} 条，其中 {exact} 条引语可在原文连续匹配，仍须核验来源。')
     print(f'Draft with {len(views)} views ({exact} quotes found verbatim, model={model}, rounds={rounds}) written to {target.relative_to(ROOT)}.')
 
 
@@ -762,3 +780,4 @@ if __name__ == '__main__':
         main()
     except Exception as error:
         print('Views draft failed:', error, file=sys.stderr)
+        raise SystemExit(1) from error
