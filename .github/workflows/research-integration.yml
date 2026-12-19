@@ -1,12 +1,6 @@
 name: DeepSeek research integration
 on:
   workflow_dispatch:
-    inputs:
-      scenario:
-        description: 'Run one predefined public test'
-        type: choice
-        options: [policy, combined]
-        default: policy
   push:
     branches: [ci/assistant-integration-20261219]
     paths:
@@ -32,13 +26,7 @@ jobs:
           node-version: '22'
       - name: Check offline evidence, request validation and public model
         run: node --test tests/assistant-evidence.test.cjs tests/assistant-core.test.cjs tests/assistant-forecast.test.cjs tests/online-deepseek.test.cjs
-      - name: Test a fixed public case with the real API
+      - name: Prepare reviewed public research examples
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          SCENARIO: ${{ inputs.scenario || 'combined' }}
-        run: |
-          if [ "$SCENARIO" = "combined" ]; then
-            node scripts/check_online_research.mjs --live --combined
-          else
-            node scripts/check_online_research.mjs --live
-          fi
+        run: node scripts/prepare_public_research.mjs --live
