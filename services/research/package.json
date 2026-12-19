@@ -1,0 +1,12 @@
+{
+  "name": "energy-lab-research-service",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/service.test.mjs"
+  }
+}

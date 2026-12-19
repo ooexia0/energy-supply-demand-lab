@@ -1,4 +1,4 @@
-"""在隔离浏览器中演练 Pages 与登录窗口。全部请求由本地文件和测试替身响应。"""
+"""在隔离浏览器中演练免登录的 Pages 在线问答。全部请求由本地文件和测试替身响应。"""
 import json
 from pathlib import Path
 import re
@@ -13,21 +13,10 @@ QUESTION = "广东如果想要完成明年的碳减排目标，其在核电零�
 BRIDGE = (ROOT / "assistant-online.js").read_text(encoding="utf-8")
 SERVICE = re.search(r"const service='(https://[^'/]+)'", BRIDGE)[1]
 
-# 测试替身只实现受保护窗口的协议，不跳转登录页，也不访问模型。
-PORTAL = """<!doctype html><meta charset="utf-8">
-<script>
-const parentOrigin="https://ooexia0.github.io";
-addEventListener("message", async e=>{
-  if(e.origin!==parentOrigin||e.source!==opener)return;
-  const {version,id,type,payload}=e.data;
-  const reply=(msg)=>opener.postMessage({version,id,...msg},parentOrigin);
-  if(type==="hello")reply({type:"ready"});
-  if(type==="analyze"){
-    const res=await fetch("/capture",{method:"POST",body:JSON.stringify(payload)});
-    reply(await res.json());
-  }
-});
-</script>"""
+ORIGIN = "https://ooexia0.github.io"
+ENDPOINT = SERVICE + "/api/analyze"
+CORS = {"Access-Control-Allow-Origin": ORIGIN, "Access-Control-Allow-Methods": "POST",
+        "Access-Control-Allow-Headers": "content-type,x-lab-request"}
 
 
 @unittest.skipUnless(ui.sync_playwright, "Requires Playwright")
@@ -41,15 +30,20 @@ class OnlineAssistantUI(unittest.TestCase):
         self.captured = []
         self.opened = []
         self.issues = []
-        self.result = {"type": "result", "output": {
+        self.status = 200
+        self.headers = []
+        self.result = {
             "analysis": {"summary": "模型返回的测试分析。", "findings": [
                 {"text": "核对本轮引用的依据。", "refs": ["S1"]}], "next": "核查统计口径。"},
-            "model": "deepseek-flash"}}
+            "model": "deepseek-flash", "usage": {"prompt_tokens": 90, "completion_tokens": 35, "total_tokens": 125}}
         context = self.browser.new_context(locale="zh-CN", timezone_id="Asia/Shanghai",
                                            service_workers="block", accept_downloads=True)
         self.addCleanup(context.close)
         context.route("**/*", self.serve)
         self.p = context.new_page()
+        context.on("page", lambda page: self.opened.append(page))
+        context.add_cookies([{"url": SERVICE, "name": "private", "value": "synthetic",
+                              "sameSite": "None", "secure": True}])
         self.p.set_default_timeout(15000)
         self.p.on("pageerror", lambda e: self.issues.append(str(e)))
         self.p.goto(BASE, wait_until="domcontentloaded")
@@ -58,7 +52,7 @@ class OnlineAssistantUI(unittest.TestCase):
         self.box = self.dialog.locator("textarea")
         self.preview = self.dialog.locator("[data-ra-preview]")
         self.ai = self.dialog.locator(".ra-ai")
-        if self._testMethodName != "test_official_release_before_activation":
+        if not self._testMethodName.startswith("test_official_release_"):
             ui.expect(self.dialog.locator("[data-ra-send]")).to_have_text("DeepSeek 提问")
 
     def serve(self, route):
@@ -67,20 +61,24 @@ class OnlineAssistantUI(unittest.TestCase):
             relative = unquote(urlsplit(req.url[len(BASE):]).path) or "index.html"
             path = (self.site / relative).resolve()
             if path.is_file() and path.is_relative_to(self.site):
-                if relative == "index.html" and self._testMethodName != "test_official_release_before_activation":
+                if relative == "index.html":
                     html = path.read_text(encoding="utf-8")
-                    tag = '<meta name="lab-online-service" content="' + SERVICE + '">'
-                    route.fulfill(content_type="text/html", body=html.replace("<head>", "<head>" + tag, 1))
+                    # 分别构造正式启用和未启用的静态包。开关缺失时不能发出任何请求。
+                    html = re.sub(r'<meta\b[^>]*\bname="lab-online-service"[^>]*>', '', html)
+                    if not self._testMethodName.startswith("test_official_release_"):
+                        tag = '<meta name="lab-online-service" content="' + SERVICE + '">'
+                        html = html.replace("<head>", "<head>" + tag, 1)
+                    route.fulfill(content_type="text/html", body=html)
                     return
                 route.fulfill(path=path)
                 return
-        if req.url == SERVICE + "/" and req.method == "GET":
-            self.opened.append(req.url)
-            route.fulfill(content_type="text/html", body=PORTAL)
+        if req.url == ENDPOINT and req.method == "OPTIONS":
+            route.fulfill(status=204, headers=CORS)
             return
-        if req.url == SERVICE + "/capture" and req.method == "POST":
+        if req.url == ENDPOINT and req.method == "POST":
             self.captured.append(json.loads(req.post_data))
-            route.fulfill(json=self.result)
+            self.headers.append(req.all_headers())
+            route.fulfill(status=self.status, headers=CORS, json=self.result)
             return
         self.issues.append("非预期请求 " + req.method + " " + req.url)
         route.abort()
@@ -88,6 +86,12 @@ class OnlineAssistantUI(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.p.evaluate("localStorage.length + sessionStorage.length"), 0)
         self.assertEqual(self.issues, [])
+        self.assertEqual(self.opened, [])
+        for request in self.headers:
+            self.assertEqual(request["origin"], ORIGIN)
+            self.assertEqual(request["content-type"], "application/json")
+            self.assertRegex(request["x-lab-request"], r"^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$")
+            self.assertFalse({"cookie", "referer", "authorization"}.intersection(request))
 
     def act(self, name):
         self.dialog.locator("[data-ra=" + name + "]:visible").last.click()
@@ -98,23 +102,64 @@ class OnlineAssistantUI(unittest.TestCase):
         ui.expect(self.preview).to_be_visible()
 
     def test_official_release_before_activation(self):
-        ui.expect(self.dialog.locator("[data-ra-info]")).to_contain_text("未调用 DeepSeek")
-        self.box.fill(QUESTION)
+        self.box.fill("发改价格〔2025〕136号对新能源上网电价如何规定？")
         self.box.press("Enter")
-        ui.expect(self.dialog.locator(".ra-source").first).to_contain_text("1770")
-        ui.expect(self.dialog.locator(".ra-source")).to_have_count(6)
-        self.assertIn("622", self.dialog.text_content())
+        ui.expect(self.dialog.locator(".ra-source").first).to_contain_text("136")
+        ui.expect(self.dialog.locator(".ra-published")).to_have_count(0)
+        ui.expect(self.ai).to_have_count(0)
         self.assertNotIn("未找到足以回答", self.dialog.inner_text())
         ui.expect(self.dialog.locator("[data-ra=analyze]")).to_have_count(0)
         self.assertEqual(self.opened, [])
         self.assertEqual(self.captured, [])
 
+    def test_official_release_public_analysis_and_refresh(self):
+        ui.expect(self.dialog.locator(".ra-shelf [data-ra=publication]")).to_have_count(4)
+        self.box.fill(QUESTION)
+        self.box.press("Enter")
+        published = self.dialog.locator(".ra-published")
+        ui.expect(published).to_contain_text("非实时回答")
+        ui.expect(published).to_contain_text("2026-12-19")
+        ui.expect(published).to_contain_text("暂不交易")
+        ui.expect(published).to_contain_text("按月取小")
+        ui.expect(self.ai).to_have_count(0)
+        published.locator("[data-ref=S4]").first.click()
+        source = self.dialog.locator("[data-source=S4]")
+        ui.expect(source).to_be_focused()
+        ui.expect(source).to_contain_text("622")
+        ui.expect(source.locator('a[href^="https://www.ndrc.gov.cn/"]')).to_have_count(1)
+        self.act("refresh")
+        ui.expect(self.dialog.locator(".ra-round")).to_have_count(2)
+        ui.expect(self.dialog.locator(".ra-round").last.locator(".ra-published")).to_have_count(0)
+        ui.expect(self.dialog.locator(".ra-round").last.locator(".ra-related")).to_contain_text("广东核电")
+        self.assertEqual(self.captured, [])
+
+    def test_official_release_mobile_library(self):
+        self.p.set_viewport_size({"width": 390, "height": 810})
+        for i, (name, expected) in enumerate([("south", "20,044.86"), ("compute", "7629.33"), ("maintenance", "11月14日")]):
+            if i:
+                self.dialog.locator(".ra-catalog > summary").click()
+            self.dialog.locator("[data-report=" + name + "]:visible").first.click()
+            ui.expect(self.dialog.locator(".ra-published")).to_have_count(i + 1)
+            ui.expect(self.dialog.locator(".ra-published").last).to_contain_text(expected)
+            self.assertLessEqual(self.dialog.evaluate("el => el.scrollWidth - el.clientWidth"), 1)
+        self.assertEqual(self.captured, [])
+
+    def test_public_reading_does_not_consume_live_quota(self):
+        self.dialog.locator("[data-report=nuclear]").click()
+        ui.expect(self.dialog.locator(".ra-published")).to_be_visible()
+        ui.expect(self.ai).to_have_count(0)
+        ui.expect(self.preview).to_have_count(0)
+        self.assertEqual(self.captured, [])
+        self.act("analyze")
+        ui.expect(self.preview).to_contain_text("无需登录")
+        self.assertEqual(self.captured, [])
+
     def test_policy_preview_choice_and_citations(self):
         self.ask(QUESTION)
         ui.expect(self.preview).to_contain_text("1770")
-        self.assertEqual(self.opened, [])
+        self.assertEqual(self.captured, [])
         self.act("cancel")
-        self.assertEqual(self.opened, [])
+        self.assertEqual(self.captured, [])
         self.act("analyze")
         for source in self.preview.locator("[data-ra-check]").all():
             source.uncheck()
@@ -123,7 +168,6 @@ class OnlineAssistantUI(unittest.TestCase):
         self.act("confirm")
         ui.expect(self.ai).to_contain_text("模型返回的测试分析")
         ui.expect(self.ai).to_contain_text("deepseek-flash")
-        self.assertEqual(len(self.opened), 1)
         self.assertEqual(len(self.captured), 1)
         body = self.captured[0]
         self.assertEqual(body["question"], QUESTION)
@@ -152,7 +196,7 @@ class OnlineAssistantUI(unittest.TestCase):
         self.assertNotIn(note, self.preview.locator(".ra-question").inner_text())
         select.check()
         ui.expect(self.preview).to_contain_text("10,859.12")
-        self.assertEqual(self.opened, [])
+        self.assertEqual(self.captured, [])
         self.act("confirm")
         ui.expect(self.ai).to_contain_text("含所选记忆")
         self.assertIn(note, self.captured[0]["question"])
@@ -174,23 +218,48 @@ class OnlineAssistantUI(unittest.TestCase):
         self.box.fill(QUESTION)
         self.act("local")
         ui.expect(self.dialog.locator(".ra-source").first).to_contain_text("1770")
-        self.assertEqual(self.opened, [])
+        self.assertEqual(self.captured, [])
         self.act("analyze")
         self.assertLessEqual(self.dialog.evaluate("n=>n.scrollWidth - n.clientWidth"), 1)
-        self.result = {"type": "error", "code": "sign_in"}
+        self.status = 429
+        self.result = {"code": "rate_limited", "extra": "不可显示的远端诊断"}
         self.act("confirm")
-        ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("登录")
+        ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("调用上限")
+        self.assertNotIn("不可显示的远端诊断", self.dialog.inner_text())
+        self.assertEqual(len(self.captured), 1)
         ui.expect(self.ai).to_have_count(0)
         self.act("analyze")
         self.p.evaluate("window.dispatchEvent(new CustomEvent('lab:local-only'))")
         ui.expect(self.preview).to_have_count(0)
         ui.expect(self.dialog.locator("[data-ra=analyze]")).to_have_count(0)
         ui.expect(self.dialog.locator("[data-ra-send]")).to_have_text("提问")
-        self.assertEqual(len(self.opened), 1)
+
+    def test_changed_gateway_or_withdrawn_question(self):
+        self.ask(QUESTION)
+        self.p.evaluate("""() => {
+            document.querySelector('meta[name="lab-online-service"]').content='https://wrong.invalid';
+        }""")
+        self.assertFalse(self.p.evaluate("window.LabOnlineAssistant.available()"))
+        self.act("confirm")
+        self.assertEqual(self.captured, [])
+        self.p.evaluate("""service => {
+            document.querySelector('meta[name="lab-online-service"]').content=service;
+        }""", SERVICE)
+        self.assertTrue(self.p.evaluate("window.LabOnlineAssistant.available()"))
+        code = self.p.evaluate("""async () => {
+            const ctl = new AbortController(); ctl.abort();
+            try {
+                await window.LabOnlineAssistant.analyze(
+                    {question:'政策试问', sources:[{id:'S1',title:'公开政策',text:'条款摘录'}]},
+                    {signal:ctl.signal});
+            } catch (e) { return e.code; }
+        }""")
+        self.assertEqual(code, "aborted")
+        self.assertEqual(self.captured, [])
 
     def test_reject_unselected_reference(self):
         self.ask(QUESTION)
-        self.result["output"]["analysis"]["findings"][0]["refs"] = ["S99"]
+        self.result["analysis"]["findings"][0]["refs"] = ["S99"]
         self.act("confirm")
         ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("未通过格式或引用核对")
         ui.expect(self.ai).to_have_count(0)

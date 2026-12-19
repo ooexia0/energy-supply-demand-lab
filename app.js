@@ -15,7 +15,7 @@ window.LabOpenAssistant=async offer=>{
     const online=location.origin==='https://ooexia0.github.io'&&location.pathname.startsWith('/energy-supply-demand-lab/');
     await Promise.all([
       ...[...memoryScripts,'assistant-core.js','research-assistant.js'].map(loadSingleScript),
-      ...(online?[loadSingleScript('assistant-online.js').catch(()=>{})]:[])
+      ...(online?['assistant-online.js','assistant-public.js'].map(path=>loadSingleScript(path).catch(()=>{})):[])
     ]);
     await window.LabAssistant.open(offer);
   }catch{window.alert('研究助手暂时无法打开，请检查本地服务或刷新页面。')}

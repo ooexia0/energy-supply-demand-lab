@@ -1,71 +1,77 @@
-/* 公开站点与本人专用研究服务的单轮通讯。不在地址、存储或页面中保存密钥。 */
+/* 专用在线分析的单轮请求。仅提交确认过的问题和依据，不保留凭据或会话。 */
 (function(g){
 'use strict';
 const origin='https://ooexia0.github.io',base='/energy-supply-demand-lab/';
 const service='https://energy-lab-research-gateway.linedorchid9.chatgpt.site';
-const version='lab-question-v1';
 const fail=code=>Object.assign(new Error('在线分析未完成'),{code});
+const blocked=()=>!!g.document.querySelector('#aig-restore-pill[data-local]');
 function available(){
-  // 只有完成专用服务部署并启用本站配置后才展示联网入口。地址固定，配置不能重定向。
+  // 仅允许部署完成后明确启用的固定地址，页面配置不得重定向到其他服务。
   return g.document.querySelector('meta[name="lab-online-service"]')?.content===service&&
     g.location?.origin===origin&&g.location.pathname.startsWith(base)&&g.top===g.self&&
-    g.isSecureContext===true&&typeof g.crypto?.randomUUID==='function'&&typeof g.open==='function';
+    g.isSecureContext===true&&typeof g.crypto?.randomUUID==='function'&&typeof g.fetch==='function'&&!blocked();
 }
-function analyze(data,{signal,onStatus}={}){
-  if(!available())return Promise.reject(fail('service_unavailable'));
-  if(signal?.aborted)return Promise.reject(fail('aborted'));
-  if(!data||typeof data.question!=='string'||!Array.isArray(data.sources)||!data.sources.length||
-      data.sources.length>6||g.document.querySelector('#aig-restore-pill[data-local]'))return Promise.reject(fail('invalid_input'));
-  // 同步打开，保留浏览器的用户手势。地址不携带问题、记忆、用户标识或授权信息。
-  const id=g.crypto.randomUUID();
-  const payload={question:data.question,sources:data.sources.map(({id,title,text})=>({id,title,text}))};
-  const child=g.open(service+'/','_blank','popup,width=520,height=620,resizable=yes,scrollbars=yes');
-  if(!child)return Promise.reject(fail('popup_blocked'));
-  return new Promise((resolve,reject)=>{
-    let sent=false,ended=false;
-    const post=(type,extra)=>child.postMessage({version,id,type,...extra},service);
-    function end(error,answer){
-      if(ended)return;
-      ended=true;
-      g.clearInterval(ping);g.clearTimeout(limit);
-      g.removeEventListener('message',receive);
-      g.removeEventListener('pagehide',abort);
-      g.removeEventListener('lab:local-only',abort);
-      signal?.removeEventListener('abort',abort);
-      try{
-        if(error&&sent)post('cancel');
-        if(!error||sent||error.code==='aborted')child.close();
-      }catch{}
-      if(error)reject(error);else resolve(answer);
-    }
-    function abort(){end(fail('aborted'))}
-    function receive(e){
-      if(ended||e.origin!==service||e.source!==child||e.data?.version!==version||e.data.id!==id)return;
-      if(signal?.aborted||g.document.querySelector('#aig-restore-pill[data-local]'))return abort();
-      const msg=e.data;
-      if(msg.type==='error'){
-        const code=/^(?:invalid_input|invalid_key|invalid_model|rate_limited|insufficient_balance|timeout|aborted|upstream_error|invalid_response|sign_in|service_unavailable)$/.test(msg.code)?msg.code:'service_unavailable';
-        end(fail(code));return;
-      }
-      if(msg.type==='ready'&&!sent){
-        sent=true;g.clearTimeout(limit);
-        limit=g.setTimeout(()=>end(fail('timeout')),95000);
-        try{post('analyze',{payload});onStatus?.('submitted')}catch{end(fail('disconnected'))}
-      }else if(msg.type==='result'&&sent){
-        if(!msg.output?.analysis||!/^deepseek-[A-Za-z0-9._-]+$/.test(msg.output.model))return end(fail('invalid_response'));
-        end(null,msg.output);
-      }
-    }
-    const ping=g.setInterval(()=>{
-      if(child.closed)return end(fail(sent?'disconnected':'sign_in'));
-      if(!sent)try{post('hello')}catch{}
-    },500);
-    let limit=g.setTimeout(()=>end(fail('sign_in')),180000);
-    signal?.addEventListener('abort',abort,{once:true});
-    g.addEventListener('message',receive);
-    g.addEventListener('pagehide',abort,{once:true});
-    g.addEventListener('lab:local-only',abort,{once:true});
+function requestBody(data){
+  const check=(s,limit)=>typeof s==='string'&&s.trim()&&Array.from(s).length<=limit&&!g.LabAssistantCore.unsafe(s);
+  if(data?.private||data?.origin||!check(data?.question,800)||!Array.isArray(data.sources)||
+    data.sources.length<1||data.sources.length>6)throw fail('invalid_input');
+  const ids=new Set();
+  const sources=data.sources.map(row=>{
+    if(!row||typeof row.id!=='string'||!/^S[1-6]$/.test(row.id)||ids.has(row.id)||
+      !check(row.title,160)||!check(row.text,360))throw fail('invalid_input');
+    ids.add(row.id);
+    return {id:row.id,title:row.title,text:row.text};
   });
+  return {question:data.question,sources};
+}
+const errors=new Set(['invalid_input','invalid_key','invalid_model','rate_limited','quota_exhausted',
+  'insufficient_balance','timeout','upstream_error','invalid_response','service_unavailable']);
+async function analyze(data,{signal}={}){
+  if(!available())throw fail('service_unavailable');
+  if(signal?.aborted)throw fail('aborted');
+  const payload=requestBody(data),controller=new AbortController();
+  const abort=()=>controller.abort();
+  let timeout=false;
+  const timer=g.setTimeout(()=>{timeout=true;abort()},95000);
+  g.addEventListener('pagehide',abort);
+  g.addEventListener('lab:local-only',abort);
+  signal?.addEventListener('abort',abort,{once:true});
+  try{
+    let reply;
+    try{
+      reply=await g.fetch(service+'/api/analyze',{
+        method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json','X-Lab-Request':g.crypto.randomUUID()},
+        signal:controller.signal,body:JSON.stringify(payload)
+      });
+    }catch{throw fail('disconnected')}
+    const json=/^application\/json(?:;|$)/i.test(reply.headers.get('Content-Type')||'');
+    if(Number(reply.headers.get('Content-Length'))>65536)throw fail('invalid_response');
+    const body=json?await reply.json().catch(()=>null):null;
+    if(controller.signal.aborted||!available())throw fail('aborted');
+    if(!reply.ok){
+      if(errors.has(body?.code))throw fail(body.code);
+      throw fail(reply.status===429?'rate_limited':reply.status===413?'invalid_input':'service_unavailable');
+    }
+    if(!body?.analysis||typeof body.model!=='string'||!/^deepseek-[A-Za-z0-9._-]{1,60}$/.test(body.model))
+      throw fail('invalid_response');
+    let analysis;
+    try{analysis=g.LabAssistantCore.validateAnalysis(body.analysis,payload)}catch{throw fail('invalid_response')}
+    const usage={};
+    for(const key of ['prompt_tokens','completion_tokens','total_tokens']){
+      const count=body.usage?.[key];
+      if(Number.isSafeInteger(count)&&count>=0)usage[key]=count;
+    }
+    return {analysis,model:body.model,usage};
+  }catch(error){
+    if(controller.signal.aborted)throw fail(timeout?'timeout':'aborted');
+    throw error;
+  }finally{
+    g.clearTimeout(timer);
+    g.removeEventListener('pagehide',abort);
+    g.removeEventListener('lab:local-only',abort);
+    signal?.removeEventListener('abort',abort);
+  }
 }
 g.LabOnlineAssistant=Object.freeze({available,analyze});
 })(globalThis);

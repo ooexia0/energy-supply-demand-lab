@@ -78,14 +78,39 @@ function notes(items,expanded=false){
   return '<details class="ra-notes"'+(expanded?' open':'')+'><summary>'+icon('book')+'本课题相关记忆 · '+items.length+' 条<small>默认不发送</small></summary>'+
     items.map(memoryEntry).join('')+'</details>';
 }
+function shelf(){
+  const list=g.LabPublicResearch?.entries;
+  if(!list?.length)return '';
+  return '<section class="ra-shelf" aria-label="DeepSeek 公开研判"><div class="ra-meta"><b>'+icon('book')+
+    'DeepSeek 公开研判</b><span>已发布的分析摘编 · 阅读不占用额度</span></div><div class="ra-library">'+
+    list.map(x=>button('publication',x.title,'arrow','data-report="'+E(x.id)+'"')).join('')+'</div></section>';
+}
+function openReport(id,raw=''){
+  // 不把过往分析拼入当前提问或个人研究记忆。每篇只引用它生成时的那份资料。
+  let item;
+  try{item=g.LabPublicResearch?.read(id,C)}catch{return false}
+  if(!item)return false;
+  if(raw&&active.text.trim()===raw)active.text='';
+  active.anchor=null;offer=null;
+  active.turns.push({...item,id:++serial,question:raw||item.question,refs:[],private:false});
+  if(active.turns.length>30)active.turns.shift();
+  draw('turn');
+  return true;
+}
+function linkedReport(t){
+  if(t.publication||t.private||!g.LabPublicResearch)return '';
+  const lib=g.LabPublicResearch,id=lib.related(t.query);
+  const x=id&&lib.entries.find(row=>row.id===id);
+  return x?'<div class="ra-actions ra-related">'+button('publication','查看相关公开研判 · '+x.title,'book','data-report="'+E(x.id)+'"','ra-link')+'</div>':'';
+}
 function welcome(){
   const last=M.context('接着上次的课题做').find(x=>x.kind==='待办');
   return '<section class="ra-welcome">'+
     '<h3>今天要研究什么？</h3><p>'+(cloud()?
-      '访客可查政策、项目和模型结果。站点所有者可在新窗口登录，用 DeepSeek 分析勾选的资料。':
+      '无需登录。提问后可预览并勾选依据，确认后再发给 DeepSeek。':
       '查政策原文、跟踪项目进度，或用站内模型测算用电需求。')+'</p>'+
     (last?'<button class="ra-resume" type="button" data-ra="resume">'+icon('book')+'<span><b>继续上次研究</b>'+E(C.trim(last.text,76))+'</span>'+icon('arrow')+'</button>':'')+
-    '<div class="ra-choices">'+actions.map(([k,label,text],i)=>
+    shelf()+'<div class="ra-choices">'+actions.map(([k,label,text],i)=>
       '<button type="button" data-ra="sample" data-index="'+i+'"><span>'+icon(k)+E(label)+icon('arrow')+'</span>'+E(text)+'</button>').join('')+
     '</div><button type="button" class="ra-case" data-ra="case"><b>综合研判</b><span>'+E(caseQuestion)+'</span>'+icon('arrow')+'</button></section>';
 }
@@ -118,11 +143,14 @@ function evidence(r){
     (docs.length>count?'<details class="ra-more"><summary>'+(count?'更多依据':'相关公开资料')+'　'+(docs.length-count)+' 条</summary>'+
       docs.slice(count).map((x,i)=>sourceCard(x,i+count)).join('')+'</details>':'');
 }
-function aiText(t){
-  const a=t.analysis;
+function aiText(t,published=false){
+  const a=published?t.publication.analysis:t.analysis;
   if(!a)return '';
-  return '<section class="ra-ai"><div class="ra-meta"><b>DeepSeek 辅助分析</b><span>'+E(t.analysisModel)+' · 待复核</span>'+
-    (t.analysisPrivate?'<span>含所选记忆 · 不随记录导出</span>':'')+'</div><h4>'+E(a.summary)+'</h4>'+
+  const label=published?'<section class="ra-published"><div class="ra-meta"><b>DeepSeek 公开研判</b><span>'+
+    E(t.publication.date)+' 生成 · '+E(t.publication.model)+' · 核对摘编，非实时回答</span>':
+    '<section class="ra-ai"><div class="ra-meta"><b>DeepSeek 辅助分析</b><span>'+E(t.analysisModel)+' · 待复核</span>'+
+    (t.analysisPrivate?'<span>含所选记忆 · 不随记录导出</span>':'');
+  return label+'</div><h4>'+E(a.summary)+'</h4>'+
     a.findings.map(x=>'<p>'+E(x.text)+' '+x.refs.map(k=>button('reference',k,'','data-ref="'+k+'"','ra-cite')).join('')+'</p>').join('')+
     '<p class="ra-hint">建议核实　'+E(a.next)+'</p></section>';
 }
@@ -139,7 +167,8 @@ function previewPane(t){
   const p=preview;
   if(!p||p.id!==t.id)return '';
   return '<section class="ra-preview" data-ra-preview><h4 tabindex="-1">提交前核对</h4>'+
-    '<p>'+(p.cloud?'确认后将在新窗口验证站点所有者身份。':'')+'仅发送下方问题和勾选的资料至 DeepSeek。请去除敏感内容，调用可能产生费用。</p>'+
+    '<p>'+(p.cloud?'所有访客共用分析额度，无需登录。确认后，平台将下方问题和勾选的资料转给 DeepSeek，请勿提交敏感内容。':
+      '仅发送下方问题和勾选的资料至 DeepSeek。请去除敏感内容，调用可能产生费用。')+'</p>'+
     '<p class="ra-question" aria-live="polite">'+E(p.data.question)+'</p>'+
     '<div data-ra-memory-pick>'+memoryPicker(t,p)+'</div>'+
     '<fieldset class="ra-pick"><legend>公开依据 · 至少选一项</legend>'+
@@ -175,11 +204,11 @@ function round(t,i){
   const hasModel=r.model?.rows?.length;
   const ready=!t.private&&canAsk()&&!job&&!preview&&C.requestFor(t);
   const analyzeButton=ready?button('analyze',t.analysis?'重新分析':'DeepSeek 深入分析','mark','','ra-primary'):'';
-  const mode=t.private?'本地接续':r.label||((r.model&&hasModel)?'公开模型测算':r.model?'模型范围核对':'站内资料检索');
+  const mode=t.publication?'已发布分析与原始依据':t.private?'本地接续':r.label||((r.model&&hasModel)?'公开模型测算':r.model?'模型范围核对':'站内资料检索');
   return '<section class="ra-round" data-ra-turn="'+t.id+'"><div class="ra-user">'+E(t.question)+'</div>'+
     '<div class="ra-answer"><div class="ra-byline">'+icon('mark')+'<b>'+E(mode)+'</b>'+
     (r.asOf&&r.label?'<span>截至 '+E(r.asOf)+'</span>':'')+(cloud()?analyzeButton:'')+'</div>'+prior+
-    previewPane(t)+
+    previewPane(t)+(t.publication?aiText(t,true):linkedReport(t))+
     (r.empty&&cloud()?'<p class="ra-warning">未找到可核对的依据，本轮没有调用 DeepSeek。可改用政策文号、项目全称或具体统计指标提问。</p>':'')+
     (peek?'<p class="ra-hint">接续依据　'+E(peek.text)+'</p>':'')+
     (r.head&&(!r.model||r.head!==r.model.summary)?'<p class="ra-lead">'+E(r.head)+'</p>':'')+
@@ -189,6 +218,7 @@ function round(t,i){
     notes(refs,t.showNotes)+aiText(t)+
     (t.error?'<p role="alert" class="ra-warning">'+E(t.error)+'</p>':'')+
     '<div class="ra-actions ra-tools">'+
+      (t.publication?button('refresh','按当前资料重查','search'):'')+
       (cloud()?'':analyzeButton)+
       (!t.private&&!st.paused&&st.ready?button('remember','记住本轮','save'):'')+
       (!t.private&&g.location.protocol!=='file:'?button('method','带入课题选法','arrow'):'')+
@@ -212,7 +242,8 @@ function side(){
 }
 function conversation(){
   return (!active.turns.length&&!job?welcome():active.turns.map(round).join(''))+
-    (job?'<div class="ra-pending" role="status"><span>'+(job.type==='auth'?'正在验证登录，请查看新窗口…':job.type==='ask'?'DeepSeek 正在分析所选资料…':'正在查找公开依据并核对模型适用范围…')+'</span>'+button('cancel','停止等待')+'</div>':'');
+    (active.turns.length&&!job&&!preview&&g.LabPublicResearch?'<details class="ra-catalog"><summary>浏览其他公开研判</summary>'+shelf()+'</details>':'')+
+    (job?'<div class="ra-pending" role="status"><span>'+(job.type==='ask'?'正在请求 DeepSeek 分析所选资料…':'正在查找公开依据并核对模型适用范围…')+'</span>'+button('cancel','停止等待')+'</div>':'');
 }
 function draw(place='keep'){
   if(!panel?.open)return;
@@ -220,7 +251,7 @@ function draw(place='keep'){
   const old=feed?.scrollTop||0;
   const header=one('[data-ra-status]');
   const isCloud=cloud();
-  header.textContent=isCloud?'DeepSeek 在线分析 · 限站点所有者':canAsk()?'DeepSeek 可用 · 逐次确认':locked?'仅限本地':'站内检索与测算';
+  header.textContent=isCloud?'DeepSeek 在线分析 · 免登录':canAsk()?'DeepSeek 可用 · 逐次确认':locked?'仅限本地':'站内检索与测算';
   one('[data-ra-side]').innerHTML=side();
   one('[data-ra-mobile]').textContent=project+(M.status().paused?' · 记忆已暂停':' · 研究记忆');
   one('[data-ra-export]').hidden=!active.turns.some(t=>!t.private);
@@ -236,7 +267,7 @@ function draw(place='keep'){
   one('[data-ra=local]').hidden=!isCloud;
   field.placeholder=active.turns.length?'继续追问，或输入一个新问题…':'请输入研究问题，可注明地区、年份或政策文号…';
   const info=one('[data-ra-info]');
-  info.textContent=isCloud?'DeepSeek 需本人登录并逐次确认，站内检索无需登录':canAsk()?'本地优先，确认后才调用 DeepSeek':'仅查站内资料和模型，未调用 DeepSeek';
+  info.textContent=isCloud?'确认后才调用 DeepSeek，站内检索不占用共享额度':canAsk()?'本地优先，确认后才调用 DeepSeek':g.LabPublicResearch?'当前提问仅查站内资料和模型，公开研判已预先生成':'仅查站内资料和模型，未调用 DeepSeek';
   const tip=one('[data-ra-tip]');
   tip.hidden=true;tip.textContent='';
   if(!active.turns.length&&!job)feed.scrollTop=0;
@@ -406,10 +437,14 @@ function submit(forAnalysis=cloud()){
   if(!text){one('textarea').focus();return}
   send(text,null,forAnalysis);
 }
-async function send(raw,origin=null,forAnalysis=false){
+async function send(raw,origin=null,forAnalysis=false,allowReport=true){
   if(job||preview||selected()!==project)return;
   const question=C.trim(raw);
   if(!question||C.unsafe(question)){message('请去除问题中的密钥或口令。');return}
+  if(!origin&&!canAsk()&&allowReport&&g.LabPublicResearch){
+    const id=g.LabPublicResearch.exact(question,g.LabMemory.today());
+    if(id&&openReport(id,question))return;
+  }
   const previous=selectedTurn(),isResume=C.resume(question);
   const saved=M.context(isResume?'接着上次的课题做':question);
   if(isResume&&!origin){
@@ -465,22 +500,22 @@ async function send(raw,origin=null,forAnalysis=false){
   }finally{clearTimeout(timer)}
 }
 const analysisErrors={
-  popup_blocked:'请允许本站打开登录窗口，再选择“DeepSeek 深入分析”。',
-  sign_in:'请在新窗口完成站点所有者登录，再回到本页重新确认。访客可直接查站内资料。',
-  disconnected:'登录窗口已断开。首次登录请先在新窗口完成登录，再回本页重新确认。',
+  disconnected:'在线分析连接中断，请检查网络后重试。',
   invalid_input:'请精简问题，检查资料中是否含链接、密钥或其他敏感内容。',
-  invalid_key:'服务端 DeepSeek 凭据不可用，请联系站点所有者。',
-  invalid_model:'服务端模型配置不可用，请联系站点所有者。',
-  insufficient_balance:'DeepSeek 服务余额不足，请联系站点所有者。',
-  rate_limited:'请求次数已达限制，请稍后重试。',
-  timeout:'本次等待超时。如登录已完成，请回到本页重新确认。',
+  invalid_key:'在线分析服务配置异常，请联系平台管理员。',
+  invalid_model:'当前模型不可用，请联系平台管理员。',
+  insufficient_balance:'DeepSeek 服务余额不足，请联系平台管理员。',
+  rate_limited:'在线分析已达调用上限，请稍后重试或继续查站内资料。',
+  quota_exhausted:'共享分析额度已用完。额度恢复前仍可查阅站内资料。',
+  timeout:'本次分析超时，请稍后重试。',
   aborted:'已停止等待本次分析。',
   invalid_response:'DeepSeek 的回复未通过格式或引用核对，本轮未采用。',
   upstream_error:'DeepSeek 服务暂时不可用，请稍后重试。',
   service_unavailable:'在线分析服务暂不可用，请稍后重试。'
 };
 async function analyze(){
-  if(!preview||job||!canAsk()||!preview.ids.size)return;
+  if(!preview||job||!preview.ids.size)return;
+  if(!canAsk()){cancel();draw();message('在线分析状态已变更，未发送本轮内容。');return}
   const p=preview,target=turnOf(p.id);
   if(!target||target.private||project!==selected())return;
   // 当前使用的记忆须与用户看到的版本完全相同。变更后不降级为静默发送。
@@ -491,26 +526,15 @@ async function analyze(){
   }
   const payload={question:data.question,sources:data.sources.filter(x=>p.ids.has(x.id))};
   if(!payload.sources.length)return;
-  const t=start(p.cloud?'auth':'ask'),signal=t.controller.signal;
-  let timer;
-  function arm(ms){
-    clearTimeout(timer);
-    timer=setTimeout(()=>{
-      if(!current(t))return;
-      const login=t.type==='auth';
-      cancel();draw();message(login?analysisErrors.timeout:'本次分析超时，已保留站内结果。');
-    },ms);
-  }
-  arm(p.cloud?180000:95000);
-  const onStatus=status=>{
-    if(status!=='submitted'||!current(t)||t.type!=='auth')return;
-    t.type='ask';arm(95000);draw('last');
-  };
+  const t=start('ask'),signal=t.controller.signal;
+  const timer=setTimeout(()=>{
+    if(!current(t))return;
+    cancel();draw();message('本次分析超时，已保留站内结果。');
+  },95000);
   try{
     let raw,modelName=model;
     if(p.cloud){
-      // 直接在点击事件内启动登录窗口，避免异步准备导致浏览器拦截。
-      const reply=await g.LabOnlineAssistant.analyze(payload,{signal,onStatus});
+      const reply=await g.LabOnlineAssistant.analyze(payload,{signal});
       raw=reply?.analysis;modelName=reply?.model;
     }else{
       const response=await g.fetch('/__lab_assistant',{method:'POST',mode:'same-origin',credentials:'omit',cache:'no-store',redirect:'error',
@@ -584,6 +608,11 @@ function handle(b){
   }
   if(action==='confirm'&&t&&preview?.id===t.id)return analyze();
   if(job||preview){message('请先完成或取消当前操作。');return}
+  if(action==='publication'){
+    if(!openReport(b.dataset.report))message('已发布的分析暂时无法读取，可直接检索站内资料。');
+    return;
+  }
+  if(action==='refresh'&&t?.publication)return send(t.query,null,false,false);
   if(action==='sample')return send(actions[index][2]);
   if(action==='case')return send(caseQuestion);
   if(action==='resume')return send('接着上次的课题做');

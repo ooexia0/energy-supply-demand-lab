@@ -157,3 +157,12 @@ test('无正文、截断、无用量、错引和超限均不会显示为已获�
   for(const result of malformed)await assert.rejects(call(mock(result)),code('invalid_response'));
   await assert.rejects(call(async()=>new Response(' '.repeat(270000)+JSON.stringify(reply()))),code('invalid_response'));
 });
+
+test('发用电统计差额不能改称跨省净受入，保留明确的否定说明',async()=>{
+  const data={question,sources:[{id:'S1',title:'广东发用电台账',text:'发用电统计差额（全社会用电减规上发电）2118.73亿千瓦时，非跨省净受入实绩。'}]};
+  const evaluate=text=>call(mock(reply({...answer,findings:[{text,refs:['S1']}]})),{},data);
+  for(const s of ['广东发用电统计差额2118.73亿千瓦时，属净受入。','广东跨省净受入电量为2,118.73亿千瓦时。']){
+    await assert.rejects(evaluate(s),code('invalid_response'));
+  }
+  await evaluate('广东发用电统计差额2118.73亿千瓦时，不能作为跨省净受入实绩。');
+});

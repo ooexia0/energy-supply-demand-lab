@@ -169,3 +169,23 @@ body:has(.ra-dialog[open]){overflow:hidden}
  .top-inner #aig-restore-pill[aria-label="AI 研究助手"]::after{content:'AI 助手';font-size:12px}
 }
 @media print{.ra-dialog,.ra-dialog::backdrop,.ra-offline{display:none!important}}
+
+/* 公开研判保留当期依据，在每轮实时提问之前独立阅读。 */
+.ra-dialog .ra-shelf,.ra-dialog .ra-published{background:#f2f8f6;border:1px solid #d3e8df;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.ra-shelf b{display:inline-flex;align-items:center;gap:7px;font-size:15px}
+.ra-shelf .ra-meta{justify-content:space-between}
+.ra-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin-top:10px}
+.ra-dialog .ra-library button{justify-content:space-between;flex-direction:row-reverse;font-weight:600;text-align:left;min-height:40px;color:var(--ra-ink)}
+.ra-library svg{color:var(--ra-teal);flex:none}
+.ra-dialog .ra-published h4{font-size:16px;line-height:1.75;margin:8px 0}
+.ra-dialog .ra-published p{margin:8px 0}
+.ra-dialog .ra-published .ra-hint{background:#fff;margin:12px 0 0}
+.ra-dialog .ra-related{margin-bottom:10px}
+.ra-dialog .ra-related button{padding:6px 8px;background:var(--ra-tint);text-align:left}
+.ra-catalog{max-width:820px;margin:0 auto 18px}
+.ra-catalog summary{font-size:14px;color:var(--ra-teal);cursor:pointer;margin-bottom:10px}
+@media (max-width:640px){
+  .ra-library{grid-template-columns:minmax(0,1fr);gap:6px}
+  .ra-dialog .ra-shelf,.ra-dialog .ra-published{padding:12px}
+  .ra-shelf .ra-meta{gap:2px}
+}

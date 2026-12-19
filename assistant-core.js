@@ -252,6 +252,11 @@ function exportText(turns){
       s.text,s.action||'',s.url||'',s.href||'');
     if(r.next)lines.push('建议核对　'+r.next);
     if(r.warnings.length)lines.push(...r.warnings);
+    if(t.publication){
+      const {date,model,analysis}=t.publication;
+      lines.push('DeepSeek 公开研判　'+date+' 生成　'+model+'　核对摘编，非实时回答',analysis.summary,
+        ...analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),analysis.next);
+    }
     if(t.analysis&&!t.analysisPrivate){
       lines.push('DeepSeek 辅助分析（待复核）',t.analysis.summary,
         ...t.analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),t.analysis.next);
