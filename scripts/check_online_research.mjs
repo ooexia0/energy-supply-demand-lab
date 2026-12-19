@@ -12,7 +12,7 @@ const files=new Set(['./data/chunks/policies.json','./data/policy-text/index.jso
   './assets/public-data/overview-brief.json','./data/tracking/projects.json']);
 export const publicQuestion='广东如果想要完成明年的碳减排目标，其在核电零碳电力证书方面可以做什么吗？';
 
-export async function prepare(question=publicQuestion){
+export async function prepare(question=publicQuestion,combined=false){
   const context={URL,fetch:async(path,opts)=>{
     assert(files.has(path)&&!opts.body);
     return {ok:true,json:async()=>JSON.parse(await read(path))};
@@ -20,10 +20,26 @@ export async function prepare(question=publicQuestion){
   runInNewContext(await read('assistant-evidence.js'),context,{filename:'assistant-evidence.js'});
   const query=C.queryFor(question,'2027年南方五省区分省用电量预测及同比');
   const hits=await context.LabAssistantEvidence.search(query,{limit:6});
-  const result=C.organize(query,null,hits);
+  let result=C.organize(query,null,hits);
   assert.equal(result.kind,'政策');
   for(const no of ['1770','622']){
     assert(result.items.some(x=>x.verified&&x.title.includes(no)),'未匹配所需政策原文');
+  }
+  if(combined){
+    const forecast=createRequire(import.meta.url)('../assistant-forecast.js');
+    const model=await forecast.run('2027年广东全社会用电量预测',{fetch:async url=>{
+      assert(/^\.\/data\/forecast\/(?:(?:monthly|national|industry|climate|sector|project|cities)-study\.json|monthly-updates\.csv)$/.test(url));
+      return {ok:true,json:async()=>JSON.parse(await read(url)),text:async()=>read(url)};
+    }});
+    assert(model?.rows?.length,'站内公开预测模型没有返回结果');
+    const q='2027年广东全社会用电量预测是多少？结合核电零碳电力证书的划转和消费认定，说明这个预测值能否直接用于计算减排量。';
+    result=C.organize(q,model,{items:hits.items.filter(s=>s.kind==='政策'),label:'模型与公开依据'});
+    const memory={id:'public-sample',updatedAt:'2026-12-19',kind:'研究口径',text:'请将用电需求预测值与可认定的非化石能源消费量分开说明。'};
+    const request=validateInput(C.requestFor({query:q,result,refs:[memory]},{memories:[memory]}));
+    assert(request.question.includes(memory.text));
+    assert(request.sources.some(x=>x.text.includes('10,859.12')||x.text.includes('10859.12')));
+    assert(request.sources.some(x=>x.title.includes('1770')&&x.text.includes('原文节选')));
+    return request;
   }
   const request=validateInput(C.requestFor({query,result}));
   assert.equal(request.question,question);
@@ -32,7 +48,8 @@ export async function prepare(question=publicQuestion){
   return request;
 }
 export async function smoke(){
-  const request=await prepare();
+  const combined=process.argv.includes('--combined');
+  const request=await prepare(publicQuestion,combined);
   console.log('已核对原文和资料来源',request.sources.map(s=>s.id+' '+s.title));
   if(!process.argv.includes('--live'))return;
   // 集成验收仅接受固定的公开案例。远端无密钥时立即失败，不回退到检索结果。
@@ -55,6 +72,10 @@ export async function smoke(){
     const refs=new Set(analysis.findings.flatMap(x=>x.refs));
     const cited=request.sources.filter(x=>refs.has(x.id));
     assert(cited.some(s=>s.title.includes('1770')));
+    if(combined){
+      assert(refs.has('S1'),'模型测算未被引用');
+      assert(/10,?859\.12/.test(JSON.stringify(analysis)),'未核对用电预测数值');
+    }
     assert(/核电/.test(JSON.stringify(analysis)));
     // 只报告公开案例的校验结果，不输出请求、原始响应、密钥或推理过程。
     const report={model,usage,citations:cited.map(x=>x.id),summary:analysis.summary,findings:analysis.findings,next:analysis.next};
