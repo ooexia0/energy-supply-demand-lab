@@ -204,9 +204,13 @@ function sourceFor(x){
   return {id:x.id,title:title+suffix,text:full?body:x.text};
 }
 function requestFor(turn,options={}){
-  if(!turn||turn.private||turn.origin||!turn.result||turn.result.empty)return null;
+  if(!turn||turn.private||turn.origin||!turn.result)return null;
   const r=turn.result,m=r.model,question=researchQuestion(turn,options?.memories??[]);
   if(!question)return null;
+  if(r.empty){
+    const energy=/电力|电量|用电|电源|电网|供电|发电|电气化|能源|风电|煤电|水电|核电|绿电|电价|储能|光伏|碳排|减碳|绿证|负荷|保供|调峰|装机|算力|数据中心|智算|充电|电动汽车|需求侧|供需|煤炭|天然气|电解铝|气温|能效|能耗/;
+    return options?.allowMethod&&energy.test(turn.query.split('\n')[0])?{mode:'method',question,sources:[]}:null;
+  }
   const sources=[];
   const blocks=modelSections(m);
   if(blocks.length>6||blocks.some(t=>!allowed(t)||Array.from(t).length>360)||blocks.length&&!allowed(m.title))return null;
@@ -231,7 +235,8 @@ function validateAnalysis(raw,request){
   };
   if(!raw||!Array.isArray(raw.findings)||!raw.findings.length||raw.findings.length>4)throw Error('缺少分析依据。');
   const findings=raw.findings.map(x=>{
-    if(!Array.isArray(x?.refs)||!x.refs.length||!x.refs.every(id=>valid.has(id)))throw Error('引用编号无效。');
+    if(!Array.isArray(x?.refs)||(request.mode==='method'?x.refs.length!==0||valid.size!==0:
+      !x.refs.length||!x.refs.every(id=>valid.has(id))))throw Error('引用编号无效。');
     return {text:clean(x.text,180),refs:[...new Set(x.refs)]};
   });
   return {summary:clean(raw.summary,160),findings,next:clean(raw.next,120)};
@@ -258,8 +263,8 @@ function exportText(turns){
         ...analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),analysis.next);
     }
     if(t.analysis&&!t.analysisPrivate){
-      lines.push('DeepSeek 辅助分析（待复核）',t.analysis.summary,
-        ...t.analysis.findings.map(x=>x.text+' ['+x.refs.join('、')+']'),t.analysis.next);
+      lines.push(t.methodOnly?'DeepSeek 研究建议（无站内依据，待核实）':'DeepSeek 辅助分析（待复核）',t.analysis.summary,
+        ...t.analysis.findings.map(x=>x.text+(x.refs.length?' ['+x.refs.join('、')+']':'')),t.analysis.next);
     }
   }
   return n?lines.join('\n').replace(/\n{3,}/g,'\n\n'):'';

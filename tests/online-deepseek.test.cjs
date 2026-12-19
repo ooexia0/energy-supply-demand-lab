@@ -44,15 +44,17 @@ test('单次官方请求，按北京时间解释明年，返回可供页面引�
   assert.ok(!wire.body.includes(apiKey));
   const sent=JSON.parse(wire.body);
   assert.equal(sent.model,'deepseek-flash');
-  assert.equal(sent.thinking.type,'disabled');
+  assert.deepEqual(sent.thinking,{type:'enabled'});
+  assert.equal(sent.reasoning_effort,'max');
+  assert.ok(!('temperature' in sent));
   assert.equal(sent.response_format.type,'json_object');
   assert.equal(sent.stream,false);
-  assert.ok(sent.max_tokens>0&&sent.max_tokens<=2048);
+  assert.equal(sent.max_tokens,16384);
   assert.deepEqual(sent.messages.map(m=>m.role),['system','user']);
   assert.match(sent.messages[0].content,/2026-12-31/);
   assert.match(sent.messages[0].content,/JSON/);
   assert.deepEqual(JSON.parse(sent.messages[1].content),request);
-  assert.deepEqual(result,{analysis:answer,model:'deepseek-flash',usage});
+  assert.deepEqual(result,{analysis:answer,model:'deepseek-flash',reasoning_effort:'max',usage});
   assert.deepEqual(C.validateAnalysis(result.analysis,request),answer);
   assert.ok(!JSON.stringify(result).includes('不应回传'));
 });
@@ -75,6 +77,8 @@ test('输入为白名单且可跨运行时传递，不泄漏链接、凭据、�
   ])await assert.rejects(call(never,{},data),code('invalid_input'));
   for(const key of ['',undefined,'bad\nstring','short'])await assert.rejects(call(never,{apiKey:key}),code('invalid_key'));
   await assert.rejects(call(never,{model:'my-model'}),code('invalid_model'));
+  await assert.rejects(call(never,{model:'deepseek-v4-pro'}),code('invalid_model'));
+  await assert.rejects(call(never,{effort:'high'}),code('invalid_model'));
   assert.equal(called,0);
 });
 
@@ -147,7 +151,7 @@ test('宿主未能中断在途请求或挂起的正文流时仍可停止等待�
 });
 
 test('无正文、截断、无用量、错引和超限均不会显示为已获得有效模型回答',async()=>{
-  const malformed=[{},null,{...reply(),usage:null},{...reply(),model:'invalid'},{...reply(),choices:[]},
+  const malformed=[{},null,{...reply(),usage:null},{...reply(),model:'invalid'},{...reply(),model:'deepseek-v4-pro'},{...reply(),choices:[]},
     {...reply(),choices:[{...reply().choices[0],finish_reason:'length'}]},
     ...['   ','not JSON','{}'].map(content=>({...reply(),choices:[{finish_reason:'stop',message:{content}}]})),
     ...[{summary:apiKey},{next:'https://example.org'},{next:'查'.repeat(121)},{next:'未经核实\u0000的内容'},
@@ -155,7 +159,7 @@ test('无正文、截断、无用量、错引和超限均不会显示为已获�
         {findings:[{text:'核查购电',refs:['S1','S3','S6']}]},{summary:'广西可直接抵扣。'},{leak:'不应回传'}]
       .map(changes=>reply({...answer,...changes}))];
   for(const result of malformed)await assert.rejects(call(mock(result)),code('invalid_response'));
-  await assert.rejects(call(async()=>new Response(' '.repeat(270000)+JSON.stringify(reply()))),code('invalid_response'));
+  await assert.rejects(call(async()=>new Response(' '.repeat(400000)+JSON.stringify(reply()))),code('invalid_response'));
 });
 
 test('发用电统计差额不能改称跨省净受入，保留明确的否定说明',async()=>{
@@ -165,4 +169,22 @@ test('发用电统计差额不能改称跨省净受入，保留明确的否定�
     await assert.rejects(evaluate(s),code('invalid_response'));
   }
   await evaluate('广东发用电统计差额2118.73亿千瓦时，不能作为跨省净受入实绩。');
+});
+
+test('没有站内证据时仅在显式咨询研究方法时允许无引用，不提供无来源的数量结论',async()=>{
+  const q='电网规划如何设计企业用电访谈提纲？';
+  const turn={query:q,result:C.organize(q,null,{items:[]})};
+  assert.equal(C.requestFor(turn),null);
+  assert.equal(C.requestFor({...turn,private:true},{allowMethod:true}),null);
+  assert.equal(C.requestFor({...turn,query:'帮忙写一份菜谱'},{allowMethod:true}),null);
+  const data=C.requestFor(turn,{allowMethod:true});
+  assert.deepEqual(data,{mode:'method',question:q,sources:[]});
+  const method={summary:'可按生产环节组织调研。',findings:[{text:'核实生产节奏和用电负荷。',refs:[]}],next:'访谈后核对电费账单。'};
+  const result=await call(mock(reply(method)),{},data);
+  assert.deepEqual(C.validateAnalysis(result.analysis,data),method);
+  assert.throws(()=>C.validateAnalysis(answer,data));
+  await assert.rejects(call(mock(reply(answer)),{},data),code('invalid_response'));
+  await assert.rejects(call(mock(reply({...method,summary:'电量增加33亿千瓦时。'})),{},data),code('invalid_response'));
+  await assert.rejects(call(mock(reply(method)),{},{...request,mode:'method'}),code('invalid_input'));
+  await assert.rejects(call(mock(reply(method)),{},request),code('invalid_response'));
 });

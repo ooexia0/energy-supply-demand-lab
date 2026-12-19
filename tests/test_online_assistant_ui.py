@@ -35,7 +35,7 @@ class OnlineAssistantUI(unittest.TestCase):
         self.result = {
             "analysis": {"summary": "模型返回的测试分析。", "findings": [
                 {"text": "核对本轮引用的依据。", "refs": ["S1"]}], "next": "核查统计口径。"},
-            "model": "deepseek-flash", "usage": {"prompt_tokens": 90, "completion_tokens": 35, "total_tokens": 125}}
+            "model": "deepseek-flash", "reasoning_effort": "max", "usage": {"prompt_tokens": 90, "completion_tokens": 35, "total_tokens": 125}}
         context = self.browser.new_context(locale="zh-CN", timezone_id="Asia/Shanghai",
                                            service_workers="block", accept_downloads=True)
         self.addCleanup(context.close)
@@ -168,6 +168,7 @@ class OnlineAssistantUI(unittest.TestCase):
         self.act("confirm")
         ui.expect(self.ai).to_contain_text("模型返回的测试分析")
         ui.expect(self.ai).to_contain_text("deepseek-flash")
+        ui.expect(self.ai).to_contain_text("最高思考强度")
         self.assertEqual(len(self.captured), 1)
         body = self.captured[0]
         self.assertEqual(body["question"], QUESTION)
@@ -256,6 +257,24 @@ class OnlineAssistantUI(unittest.TestCase):
         }""")
         self.assertEqual(code, "aborted")
         self.assertEqual(self.captured, [])
+
+    def test_open_research_method_with_no_local_document(self):
+        self.p.evaluate("""window.LabAssistantEvidence={search: async()=>({items:[]})}""")
+        self.result["analysis"]["findings"][0]["refs"] = []
+        self.ask("电网规划如何设计企业用电访谈提纲？")
+        ui.expect(self.preview).to_contain_text("咨询研究方法")
+        self.assertEqual(self.captured, [])
+        self.act("confirm")
+        ui.expect(self.ai).to_contain_text("研究建议 · 无站内依据")
+        ui.expect(self.ai.locator("[data-ra=reference]")).to_have_count(0)
+        self.assertEqual(self.captured, [{"mode":"method","question":"电网规划如何设计企业用电访谈提纲？","sources":[]}])
+
+    def test_unexpected_reasoning_setting(self):
+        self.ask(QUESTION)
+        self.result["reasoning_effort"] = "low"
+        self.act("confirm")
+        ui.expect(self.dialog.locator("[data-ra-tip]")).to_contain_text("未通过格式或引用核对")
+        ui.expect(self.ai).to_have_count(0)
 
     def test_reject_unselected_reference(self):
         self.ask(QUESTION)

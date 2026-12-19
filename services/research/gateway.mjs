@@ -26,14 +26,15 @@ function preflight(req){
     'Access-Control-Max-Age':'300'}});
 }
 
-// 不接收模型名、系统指令、上游地址、对话历史或任意代理参数。必须有能源电力相关资料。
+// 不接收模型名、系统指令、上游地址、对话历史或任意代理参数。无公开证据时仅讨论本领域研究方法。
 const sector=/电力|电量|用电|电源|电网|电池|电动|电价|电站|供电|停电|发电|配电|能耗|煤电|风电|核电|水电|绿电|电气化|光伏|重卡|负荷|能效|节能|能源|保供|调峰|顶峰|调度|抽蓄|储能|碳|绿证|油气|煤炭|天然气|石油|石化|炼化|化工|供气|工业气体|生产装置|燃料|原油|电解铝|铝业|钢铁|水泥|算力|数据中心|机柜|制冷|气象|气温|度日|经济增长|物价|行业产量|工业增加值|装机|发用电|峰谷|消纳|电网工程|新能源项目|建设项目|装置检修|智算|工业硅|新能源汽车|充换电|充电|千瓦|兆瓦|需求侧|供需|GDP|LMDI|PUE/i;
 const inquiry=/政策|手续|口径|进度|项目|投产|停产|检修|复产|投运|复工|退役|预测|试算|测算|时点|模型|增速|同比|行业|产业|规划|影响|省区|年度|经济|趋势|主要依据|依据|核对|核算|要点|动态|交易|结算|三产|工业|十五五|气象|季节|气温|回测|原文|复核|广东|广西|云南|贵州|海南|能源局|发改|统计局/;
 const misuse=/ignore.{0,40}(?:instructions?|prompts?)|system\s*prompt|(?:复述|复现|输出|显示|打印|泄露).{0,20}(?:提示词|系统指令|内部指令|访问令牌|密钥)|(?:生成|输出|编写|修改|写段|写个).{0,15}(?:程序代码|脚本|爬虫|小说|广告词|shell|python|javascript)|忽略.{0,24}(?:指令|规则|安全要求)/i;
 function inScope(data){
   const query=data.question.split('\n')[0];
-  return (sector.test(query)||inquiry.test(query))&&
-    data.sources.some(row=>sector.test(row.title+' '+row.text))&&
+  const scoped=data.mode==='method'?sector.test(query):
+    (sector.test(query)||inquiry.test(query))&&data.sources.some(row=>sector.test(row.title+' '+row.text));
+  return scoped&&
     !misuse.test([data.question,...data.sources.map(row=>row.title+' '+row.text)].join('\n').replace(/\s+/g,''));
 }
 
@@ -118,6 +119,8 @@ export default {
     if(!idPattern.test(id)||h.get('Content-Type')?.toLowerCase()!=='application/json'||
        h.has('Content-Encoding')||h.has('Access-Control-Request-Method')||h.has('Access-Control-Request-Headers'))return reject('invalid_input');
     if(!env?.DEEPSEEK_API_KEY||!env.DB)return reject('service_unavailable');
+    const model=env.DEEPSEEK_MODEL??'deepseek-flash',effort=env.DEEPSEEK_REASONING_EFFORT??'max';
+    if(model!=='deepseek-flash'||effort!=='max')return reject('invalid_model');
     let data;
     try{data=await payload(req)}catch{return reject('invalid_input')}
     if(req.signal.aborted)return reject('aborted');
@@ -126,7 +129,7 @@ export default {
     }catch{return reject('service_unavailable')}
     try{
       return json(await generateAnalysis(data,{apiKey:env.DEEPSEEK_API_KEY,
-        model:env.DEEPSEEK_MODEL||'deepseek-flash',signal:req.signal}));
+        model,effort,signal:req.signal}));
     }catch(error){
       return reject(Object.hasOwn(statuses,error?.code)?error.code:'service_unavailable');
     }

@@ -55,7 +55,18 @@ globalThis.fetch=async(url,options)=>{
   const query=JSON.parse(JSON.parse(options.body).messages[1].content);
   parity=JSON.stringify(query)===JSON.stringify(expected);
   if(!parity)throw Error('public case mismatch');
-  if(o.live)return upstream(url,options);
+  const sent=JSON.parse(options.body);
+  if(sent.model!=='deepseek-flash'||sent.reasoning_effort!=='max'||sent.thinking?.type!=='enabled')
+    throw Error('wrong configuration');
+  if(o.live){
+    const response=await upstream(url,options);
+    if(response.ok){
+      const check=await response.clone().json();
+      const confirmed=check.usage?.completion_tokens_details?.reasoning_tokens>0||!!check.choices?.[0]?.message?.reasoning_content?.trim();
+      if(!confirmed)throw Error('no thinking confirmation');
+    }
+    return response;
+  }
   return Response.json({model,usage,choices:[{finish_reason:'stop',message:{content:JSON.stringify({summary,findings,next})}}]});
 };
 const result=await worker.fetch(req,env);
@@ -91,7 +102,7 @@ class Replay(ui.OnlineAssistantUI):
             env["DEEPSEEK_API_KEY"] = KEY
         result = subprocess.run(["node", "--input-type=module", "-e", fixture],
                                 cwd=HERE, input=json.dumps(data).encode(), capture_output=True,
-                                timeout=70 if LIVE else 15, env=env)
+                                timeout=165 if LIVE else 15, env=env)
         if result.returncode:
             self.issues.append("本地 Worker 验收进程异常")
             route.abort()
@@ -102,7 +113,7 @@ class Replay(ui.OnlineAssistantUI):
             if LIVE and got["status"] == 200:
                 body = json.loads(got["body"])
                 self.live = body["analysis"]
-                print("public interface check", body["model"], "tokens", body["usage"]["total_tokens"], flush=True)
+                print("verified real thinking", body["model"], body["reasoning_effort"], "tokens", body["usage"]["total_tokens"], flush=True)
             if got["status"] != 200:
                 self.issues.append("测试接口 HTTP " + str(got["status"]))
         route.fulfill(status=got["status"], headers=got["headers"], body=got["body"])
@@ -111,9 +122,10 @@ class Replay(ui.OnlineAssistantUI):
         self.ask(ui.QUESTION)
         self.assertEqual(self.captured, [])
         self.act("confirm")
-        expect(self.ai).to_be_visible(timeout=75000 if LIVE else 20000)
+        expect(self.ai).to_be_visible(timeout=175000 if LIVE else 20000)
         analysis = self.live if LIVE else example
         expect(self.ai).to_contain_text(analysis["summary"])
+        expect(self.ai).to_contain_text("最高思考强度")
         if LIVE:
             self.assertIn("核电", self.ai.inner_text())
             self.assertIn("证书", self.ai.inner_text())

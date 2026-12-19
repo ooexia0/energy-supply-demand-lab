@@ -101,7 +101,11 @@ test('匿名跨域请求只传已确认字段。密钥、IP、记忆、正文及
   assert.equal(res.headers.get('Access-Control-Allow-Origin'),origin);
   assert.equal(res.headers.get('Access-Control-Allow-Credentials'),null);
   assert.match(res.headers.get('Cache-Control'),/no-store/);
-  assert.deepEqual(await res.json(),{analysis:answer,model:'deepseek-flash',usage});
+  assert.deepEqual(await res.json(),{analysis:answer,model:'deepseek-flash',reasoning_effort:'max',usage});
+  assert.deepEqual(out[0].thinking,{type:'enabled'});
+  assert.equal(out[0].reasoning_effort,'max');
+  assert.equal(out[0].model,'deepseek-flash');
+  assert.ok(!('temperature' in out[0]));
   assert.deepEqual(JSON.parse(out[0].messages[1].content),data);
   const [row]=env.DB.rows();
   assert.deepEqual(Object.keys(row),['id','day','called','network']);
@@ -230,4 +234,27 @@ test('用真实公开资料构造的证书问题及含预测与已选记忆的�
     assert.equal(res.status,200);
     assert.deepEqual(JSON.parse(out.at(-1).messages[1].content),data);
   }
+});
+
+test('模型配置错误不降级、不占用名额，访客无法覆盖模型或思考等级',async t=>{
+  const {env,out}=init(t);
+  for(const cfg of [{DEEPSEEK_MODEL:'deepseek-v4-pro'},{DEEPSEEK_REASONING_EFFORT:'high'}]){
+    await rejected(await submit({...env,...cfg}),503,'invalid_model');
+  }
+  await rejected(await worker.fetch(message({...payload,reasoning_effort:'low'}),env),400,'invalid_input');
+  assert.deepEqual(env.DB.rows(),[]);
+  assert.equal(out.length,0);
+  assert.equal((await submit({...env,DEEPSEEK_MODEL:'deepseek-flash',DEEPSEEK_REASONING_EFFORT:'max'})).status,200);
+});
+
+test('无资料的研究问题只返回建议。无法把普通请求改成无依据的问答或绕过限流',async t=>{
+  const {env,out}=init(t);
+  const inquiry={mode:'method',question:'电网规划如何设计企业访谈？',sources:[]};
+  await rejected(await worker.fetch(message({...inquiry,question:'帮我写一份菜谱'}),env),400,'invalid_input');
+  await rejected(await worker.fetch(message({...inquiry,sources:payload.sources}),env),400,'invalid_input');
+  assert.equal(out.length,0);
+  // 此替身固定引用 S1，缺少证据时必须被拒绝。
+  await rejected(await worker.fetch(message(inquiry),env),502,'invalid_response');
+  assert.equal(out[0].reasoning_effort,'max');
+  assert.equal(env.DB.rows().length,1);
 });
