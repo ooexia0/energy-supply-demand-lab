@@ -27,6 +27,53 @@
       "brief": "云南雄业水泥熟料生产线产能置换方案进入公示期，拟补充产能。需核实退出和承接进度。"
     },
     {
+      "id": "lead-06f14a6a7729d0f812dd",
+      "projectId": null,
+      "region": "gd",
+      "title": "广东省三家钢厂产能置换方案公告",
+      "type": "置换",
+      "signals": [
+        "置换"
+      ],
+      "source": "兰格钢铁网",
+      "url": "https://info.lgmi.com/html/202612/16/7296.htm",
+      "published": "2026-12-16",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "兰格钢铁网",
+          "url": "https://info.lgmi.com/html/202612/16/7296.htm",
+          "published": "2026-12-16",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及置换。分别核实旧线退出和新线投产。"
+    },
+    {
+      "id": "lead-03ae2c2a581a4633f55e",
+      "projectId": null,
+      "region": "gd",
+      "title": "400万元！广东东莞市寮步镇永盈大厦停车场电动汽车充电站项目备案通过",
+      "type": "计划",
+      "signals": [
+        "停运",
+        "计划"
+      ],
+      "source": "国际充换电网",
+      "url": "https://chd.in-en.com/html/chd-2463729.shtml",
+      "published": "2026-12-16",
+      "firstSeen": "2026-12-19",
+      "evidence": [
+        {
+          "source": "国际充换电网",
+          "url": "https://chd.in-en.com/html/chd-2463729.shtml",
+          "published": "2026-12-16",
+          "firstSeen": "2026-12-19"
+        }
+      ],
+      "summary": "涉及停运、计划。核实后续进展，不按计划日期自动认定投产。"
+    },
+    {
       "id": "lead-4bf0160c95e8887206e2",
       "projectId": null,
       "region": "gz",
