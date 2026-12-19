@@ -6,23 +6,22 @@ Sources strictly verified, non-aggregator primary items across Jan–Dec 2026 fr
 2. Verified 2026 hotspot timeline events (`data/hotspots.json`, e.g., AIDC power milestones & Hormuz LNG/oil events).
 3. Authoritative 2026 dated reports, NEA/CEC/NBS statistical releases, Southern Grid market runs, and international
    IEA/EIA/NERC/Ember releases archived with exact verbatim quotes & original publisher URLs in `data/views.json`.
-4. Live `EIA Today in Energy` XML RSS feed (`https://www.eia.gov/rss/todayinenergy.xml`).
+4. Dated, readable first-party articles from EIA Today in Energy.
 """
 from __future__ import annotations
 
 import html
 import json
 import re
-import urllib.request
 from collections import defaultdict
-from email.utils import parsedate_to_datetime
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
-from xml.etree import ElementTree as ET
+
+from international_sources import collect_channel
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 AGGREGATORS = {"news.google.com", "news.yahoo.com", "www.msn.com", "finance.yahoo.com"}
 DATE_RE = re.compile(r"^2026-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$")
 
@@ -193,30 +192,18 @@ def main() -> None:
             per_month_count[ym] += 1
             added_vw += 1
 
-    # 4. Pull live EIA Today in Energy RSS feed if reachable
+    # 4. Pull only readable, dated EIA Today in Energy articles.
     added_eia = 0
-    try:
-        req = urllib.request.Request("https://www.eia.gov/rss/todayinenergy.xml", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            xml_bytes = resp.read()
-        root = ET.fromstring(xml_bytes)
-        for node in list(root.iter("item"))[:12]:
-            etitle = clean_str(node.findtext("title") or "", 110)
-            elink = (node.findtext("link") or "").strip()
-            edesc = clean_str(node.findtext("description") or "", 300)
-            try:
-                dt_pub = parsedate_to_datetime(node.findtext("pubDate") or "")
-                edate = dt_pub.strftime("%Y-%m-%d")
-            except Exception:
-                continue
-            if not (etitle and elink and edesc and edate.startswith("2026-")):
-                continue
-            zh_head = f"EIA《今日能源》专题：{etitle[:38]}"
-            zh_sum = f"美国能源信息署（EIA）发布《Today in Energy》数据分析简报《{etitle}》：{edesc}"
-            if add_item(edate, zh_head, zh_sum, ["国际", "电力供需"], [{"title": etitle, "publisher": "U.S. EIA", "date": edate, "url": elink}], region="国际"):
-                added_eia += 1
-    except Exception as exc:
-        print("EIA RSS optional fetch note:", exc)
+    rows, note, failed = collect_channel("eia_today", "2026-01-01", min(date.today().isoformat(), "2026-12-31"), 12)
+    if failed:
+        print("EIA optional fetch note:", note)
+    for row in rows:
+        etitle, edate = clean_str(row["title"], 110), row["date"]
+        zh_head = f"EIA《今日能源》专题：{etitle[:38]}"
+        zh_sum = f"美国能源信息署（EIA）发布《Today in Energy》数据分析简报《{etitle}》：{clean_str(row['text'], 300)}"
+        source = dict(title=etitle, publisher=row["publisher"], date=edate, url=row["url"])
+        if add_item(edate, zh_head, zh_sum, ["国际", "电力供需"], [source], region="国际"):
+            added_eia += 1
 
     digest["days"] = sorted(by_date.values(), key=lambda d: d["date"], reverse=True)[:400]
     digest_path.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -224,7 +211,7 @@ def main() -> None:
     tot_items = sum(len(d["items"]) for d in digest["days"])
     months_cov = sorted({d["date"][:7] for d in digest["days"]})
     print(
-        f"[BACKFILL-DIGEST] +{added_pol} policies, +{added_hs} hotspot milestones, +{added_vw} monthly archive reports, +{added_eia} live EIA RSS "
+        f"[BACKFILL-DIGEST] +{added_pol} policies, +{added_hs} hotspot milestones, +{added_vw} monthly archive reports, +{added_eia} EIA articles "
         f"=> total {tot_days} days / {tot_items} items across {len(months_cov)} months ({months_cov[0]}..{months_cov[-1]})"
     )
 

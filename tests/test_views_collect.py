@@ -31,6 +31,7 @@ class ViewsCollection(unittest.TestCase):
         with patch.object(daily_digest, 'urlopen', return_value=response), \
              patch.object(views, 'FEEDS', views.FEEDS[:1]), patch.object(views, 'LISTS', []), \
              patch.object(views, 'collect_zgnyb_epaper', return_value=([], [])), \
+             patch.object(views, 'collect_international', return_value=([], [])), \
              patch.object(views.time, 'sleep'):
             rows, errors = views.collect(now, 8, 20)
         self.assertEqual(errors, [])

@@ -33,6 +33,7 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from daily_digest import (BROWSER, CHINA, STYLE, clean, fetch, gnews,  # noqa: E402
                           normal, parse_feed, resolve_all)
+from international_sources import CHANNELS, collect_channel  # noqa: E402
 from deepseek_engine import (  # noqa: E402
     EXECUTIVE_BRIEFING_CHARTER,
     PIPELINE_SCENARIO_FRAMEWORKS,
@@ -113,8 +114,6 @@ FEEDS = [
     ('intl-org', 'IEA电力与AI能耗展望', 'IEA "World Energy Outlook" OR "Electricity" OR "data centre" demand OR capacity China', True),
     ('intl-org', 'IEA/OPEC/EIA油气月报', 'IEA OR OPEC OR EIA forecast oil OR LNG OR electricity demand 2027', True),
     ('intl-org', 'IRENA/Ember/World Bank', 'IRENA OR Ember OR "World Bank" OR GWEC electricity OR renewable capacity outlook report', True),
-    ('intl-org', 'EIA press', 'https://www.eia.gov/rss/press_rss.xml', True),
-    ('intl-org', 'EIA Today in Energy', 'https://www.eia.gov/rss/todayinenergy.xml', True),
     # 国际投行与市场咨询机构
     ('intl-broker', '国际投行AI电力与电网', '"Goldman Sachs" OR "Morgan Stanley" OR "J.P. Morgan" OR UBS OR Citi "data center" power OR electricity OR grid 2030', True),
     ('intl-broker', 'Gartner/WoodMac/Rystad算力与装备', 'Gartner OR "Wood Mackenzie" OR "Rystad Energy" OR McKinsey "data center" OR "gas turbine" OR transformer power', True),
@@ -125,9 +124,7 @@ FEEDS = [
     ('intl-media', 'Oxford/IEEFA/RMI', '"Oxford Institute for Energy Studies" OR IEEFA OR RMI power OR grid OR LNG OR renewable forecast', True),
     ('intl-media', 'Carbon Brief', 'https://www.carbonbrief.org/feed/', True),
     ('intl-media', 'Rigzone', 'https://www.rigzone.com/news/rss/rigzone_latest.aspx', True),
-    ('intl-media', '牛津能源研究所', 'https://www.oxfordenergy.org/publications/feed/', True),
     ('intl-org', '前沿AI实验室算力能耗实测', '(OpenAI OR Google OR "Microsoft Research" OR Anthropic OR Meta OR LBNL OR EPRI) ("watt-hours" OR "Inference Water and Energy" OR "data center energy" OR "electricity use")', True),
-    ('intl-org', 'Ember Electricity Insights', 'https://ember-energy.org/feed/', True),
 ]
 
 # Publisher pages without a usable feed: (category, label, list page, article link pattern, English?)
@@ -142,8 +139,6 @@ LISTS = [
     ('cn-media', '中国电力网', 'http://www.chinapower.com.cn/', r'/(?:xw|zx|dl|gd|sj)[\w/]*/(20\d{6})/\d+\.html', False),
     ('cn-media', '新华网能源', 'http://www.news.cn/energy/', r'/(20\d{6})/[0-9a-f]{32}/c\.html$', False),
     ('cn-media', '中国经济网能源', 'http://www.ce.cn/cysc/ny/', r'/t(20\d{6})_\d+\.shtml$', False),
-    ('intl-org', 'IEA', 'https://www.iea.org/news', r'^/(?:news|commentaries)/[a-z0-9-]{12,}$', True),
-    ('intl-org', 'Ember', 'https://ember-energy.org/latest-insights/', r'/latest-insights/[a-z0-9-]{12,}/?$', True),
 ]
 
 CPNN_PAGINATED_COLS = {
@@ -343,6 +338,19 @@ def collect_list_pages(category, label, base_url, pattern, english, cutoff, per_
     return out, errors
 
 
+def collect_international(now, days, per_feed, *, check=False):
+    since = (now - timedelta(days=days)).date().isoformat()
+    until = now.date().isoformat()
+    items, errors = [], []
+    for key, channel in CHANNELS.items():
+        rows, status, failed = collect_channel(key, since, until, per_feed, check=check)
+        report_progress(f'[INTL-CHECK] {channel.label}　{status}', warning=failed)
+        if failed:
+            errors.append(f'{channel.label} {status}')
+        items.extend(rows)
+    return items, errors
+
+
 def collect(now, days, per_feed):
     since = now - timedelta(days=days)
     found, errors = [], []
@@ -376,15 +384,20 @@ def collect(now, days, per_feed):
     epaper_items, epaper_errors = collect_zgnyb_epaper(now, days, per_feed)
     found += epaper_items
     errors += epaper_errors
+    direct, warnings = collect_international(now, days, per_feed)
+    errors += warnings
 
     # Normalise date key to YYYY-MM-DD so same-day RSS items ('YYYY-MM-DD HH:MM') do not crowd out direct scrapes ('YYYY-MM-DD')
-    unique, keys = [], set()
-    for item in sorted(found, key=lambda i: ((i['date'] or '')[:10] or '0000-00-00', 1 if i.get('pressPriority') else 0, i['date'] or ''), reverse=True):
+    # A dated publisher article takes precedence over the same headline from a search feed.
+    unique, keys, urls = [], set(), set()
+    order = lambda i: ((i['date'] or '')[:10], bool(i.get('pressPriority')), i['date'] or '')
+    for item in direct + sorted(found, key=order, reverse=True):
         key = normal(item['title'])
-        if key and key not in keys:
+        if key and key not in keys and item['url'] not in urls:
             keys.add(key)
+            urls.add(item['url'])
             unique.append(item)
-    return unique, errors
+    return sorted(unique, key=order, reverse=True), errors
 
 
 def select_candidates(collected, titles, urls, limit):
@@ -398,7 +411,12 @@ def select_candidates(collected, titles, urls, limit):
     q_zgnyb = min(len(zgnyb), press_total - q_cpnn)
     chosen = cpnn[:q_cpnn] + zgnyb[:q_zgnyb]
     rem = max(0, limit - len(chosen))
-    chosen += other[:rem]
+    # Reserve up to two dated articles per channel within the existing budget.
+    official = {key: [c for c in other if c.get('officialChannel') == key][:2] for key in CHANNELS}
+    priority = [rows[i] for i in range(2) for rows in official.values() if i < len(rows)][:rem]
+    chosen += priority
+    reserved = {c['url'] for c in priority}
+    chosen += [c for c in other if c['url'] not in reserved][:rem - len(priority)]
     if len(chosen) < limit:
         leftover_press = cpnn[q_cpnn:] + zgnyb[q_zgnyb:]
         chosen += leftover_press[:limit - len(chosen)]
@@ -518,9 +536,10 @@ def read_article(candidate):
         candidate.setdefault('enrichError', 'link not resolved')
         return candidate
     try:
-        candidate['text'], published = page_text(candidate['url'])
-        if published and not candidate.get('date'):
-            candidate['date'] = published
+        if not (candidate.get('officialChannel') and candidate.get('text')):
+            candidate['text'], published = page_text(candidate['url'])
+            if published and not candidate.get('date'):
+                candidate['date'] = published
         normalize_press_publisher(candidate)
     except Exception as error:  # noqa: BLE001
         candidate['enrichError'] = str(error)[:120]
@@ -695,13 +714,19 @@ def main():
     parser.add_argument('--loop-rounds', type=int, default=0, help='number of self-refinement rounds (3-5)')
     parser.add_argument('--name', default='', help='draft file name, defaults to today')
     parser.add_argument('--dry-run', action='store_true', help='collect and read articles without calling the model')
+    parser.add_argument('--check-sources', action='store_true', help='sample the six official channels without drafting or publishing')
     args = parser.parse_args()
 
     now = datetime.now(CHINA)
+    if args.check_sources:
+        collect_international(now, args.days, args.per_feed, check=True)
+        return
     name = args.name or now.strftime('%Y-%m-%d')
     target = REVIEW / f'{name}.json'
     if target.exists() and json.loads(target.read_text(encoding='utf-8')).get('status') != 'pending':
         print(f'{target.name} has already been reviewed; leaving it unchanged.')
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            collect_international(now, args.days, args.per_feed, check=True)
         return
     key = os.environ.get('DEEPSEEK_API_KEY', '').strip()
     if not key and not args.dry_run:
@@ -724,7 +749,7 @@ def main():
         c for c in candidates
         if len(c.get('text', '')) >= 200
         and c.get('relevant')
-        and c.get('date', '')[:10] >= (c.get('minCutoff') or cutoff)
+        and (c.get('minCutoff') or cutoff) <= c.get('date', '')[:10] <= now.date().isoformat()
     ]
     by_category = {}
     for c in readable:

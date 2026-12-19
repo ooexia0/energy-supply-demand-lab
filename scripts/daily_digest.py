@@ -42,6 +42,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import digest_drafts as drafts
+from international_sources import AGENT, collect_channel
 from deepseek_engine import (  # noqa: E402
     EXECUTIVE_BRIEFING_CHARTER,
     PIPELINE_SCENARIO_FRAMEWORKS,
@@ -56,7 +57,6 @@ DATA = ROOT / "data"
 REVIEW = DATA / "review" / "digest"
 STYLE = ROOT / "docs" / "writing-style.md"
 CHINA = timezone(timedelta(hours=8))
-AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 BROWSER = AGENT
 TOPICS = ["电力工程", "电力供需", "电力市场", "新能源", "水电", "政策", "南方区域", "煤炭", "天然气", "原油", "航运", "霍尔木兹海峡", "国际"]
 
@@ -143,7 +143,6 @@ def gnews(query, english=False):
 
 
 FEEDS = [
-    ("EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml"),
     ("中东局势与油气", gnews("霍尔木兹 OR 中东 原油 OR LNG OR 天然气 when:2d")),
     ("电力供需", gnews("电力供需 OR 用电量 OR 迎峰度冬 OR 电力保供 OR 最高负荷 when:2d")),
     ("电力市场", gnews("电力现货 OR 电力交易 OR 上网电价 OR 容量电价 when:2d")),
@@ -236,6 +235,10 @@ def collect_direct_portals(now: datetime, since: datetime) -> tuple[list[dict], 
     errors: list[str] = []
     since_day = since.date()
     today_day = now.date()
+    rows, note, failed = collect_channel("eia_today", since_day.isoformat(), today_day.isoformat(), 14)
+    items.extend(rows)
+    if failed:
+        errors.append(f"EIA Today in Energy {note}")
 
     for portal in DIRECT_HTML_PORTALS:
         base_url = portal["url"]
@@ -318,6 +321,8 @@ def article_text(url, limit=1200):
 
 def enrich(candidate):
     """Attach an article excerpt and refine publication timestamp when available."""
+    if candidate.get("officialChannel") and candidate.get("text"):
+        return candidate
     try:
         if urlsplit(candidate["url"]).hostname != "news.google.com":
             txt, exact_ts = article_text(candidate["url"])

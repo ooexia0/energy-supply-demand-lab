@@ -33,12 +33,13 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
+from international_sources import AGENT as UA, collect_channel
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 REVIEW_DIGEST = DATA / "review" / "digest"
 REVIEW_FRONTIER = DATA / "review" / "frontier-ai-energy"
 CHINA = timezone(timedelta(hours=8))
-UA = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 
 FRONTIER_FEEDS = [
     {
@@ -80,8 +81,7 @@ FRONTIER_FEEDS = [
     {
         "id": "ember_energy",
         "publisher": "Ember",
-        "url": "https://ember-energy.org/feed/",
-        "kind": "rss",
+        "kind": "official",
         "requireEnergyFilter": False,
         "defaultHotspot": "",
         "defaultTopics": ["电力供需", "新能源", "国际"],
@@ -98,8 +98,7 @@ FRONTIER_FEEDS = [
     {
         "id": "eia_today",
         "publisher": "U.S. EIA",
-        "url": "https://www.eia.gov/rss/todayinenergy.xml",
-        "kind": "rss",
+        "kind": "official",
         "requireEnergyFilter": False,
         "defaultHotspot": "",
         "defaultTopics": ["电力供需", "天然气", "国际"],
@@ -107,8 +106,7 @@ FRONTIER_FEEDS = [
     {
         "id": "oxford_energy",
         "publisher": "Oxford Institute for Energy Studies",
-        "url": "https://www.oxfordenergy.org/publications/feed/",
-        "kind": "rss",
+        "kind": "official",
         "requireEnergyFilter": False,
         "defaultHotspot": "",
         "defaultTopics": ["天然气", "电力市场", "国际"],
@@ -260,6 +258,21 @@ def extract_quantitative_metrics(text: str) -> dict[str, Any]:
 
 
 def parse_feed_entries(feed_cfg: dict[str, Any], since_dt: datetime) -> list[dict[str, Any]]:
+    if feed_cfg["kind"] == "official":
+        keys = [feed_cfg["id"]]
+        if feed_cfg["id"] == "ember_energy":
+            keys.append("ember_insights")
+        rows = []
+        for key in keys:
+            items, status, failed = collect_channel(key, since_dt.date().isoformat(), datetime.now(CHINA).date().isoformat())
+            if failed:
+                print(f"[FRONTIER] {key} {status}")
+            for item in items:
+                row = {field: item[field] for field in ("title", "publisher", "url", "date", "snippet")}
+                row.update(feedId=feed_cfg["id"], defaultHotspot=feed_cfg["defaultHotspot"],
+                           defaultTopics=feed_cfg["defaultTopics"])
+                rows.append(row)
+        return rows
     raw = http_fetch(feed_cfg["url"])
     if not raw:
         return []
