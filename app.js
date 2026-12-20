@@ -157,6 +157,19 @@ if(b8Map[t.id]){window.LabBatch8PowerEcon[b8Map[t.id]](work);return}if(t.id==="e
  ["产业与能耗",["pe-ramp","aidc-forecast","econ-coupling","leap-forecast","green-power-carbon"]],
  ["负荷与保供",["load-balance","flex-demand","fuel","security","params"]]
 ]};subbar.addEventListener('click',event=>{
+  // 同页直达与页内按钮走同一套校验，切换分析步骤时保留试算边界和所选措施。
+  if(document.body.dataset.route==='load/risk'&&!event.defaultPrevented&&!event.button&&
+     !event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+    const path=event.target.closest('a')?.getAttribute('href');
+    const step=path?.match(/^#load\/risk(?:\/([a-z]+))?$/);
+    const target=step?main.querySelector('.pr-tabs [data-pr-tab="'+(step[1]||'inspect')+'"]'):
+      path==='#load/tracking/execution'?main.querySelector('[data-pr-context] a[href="#load/tracking/execution"]'):null;
+    if(target){
+      event.preventDefault();
+      target.click();
+      return;
+    }
+  }
   const toggle=event.target.closest('[data-bn-toggle]');
   if(!toggle)return;
   const open=toggle.getAttribute('aria-expanded')!=='true';
@@ -217,7 +230,7 @@ window.LabSyncRiskRoute=()=>{
   renderSubbar('balance','load/risk');
 };
 // 只允许已登记的模型子页面作为返回地址。研究参数、查询词及外站地址不进入链接。
-const modelSubpage=/^#tools\/(?:forecast\/(?:gd|gx|yn|gz|hi|hn|cn)|midlong-forecast\/CSG|fuel\/peak|(?:flex-demand|pe-prosperity|pe-did|pe-midas-reconcile|green-power-carbon)\/compare)$/;
+const modelSubpage=/^#tools\/(?:forecast\/(?:gd|gx|yn|gz|hi|hn|cn)|midlong-forecast\/CSG|security\/gd-gas|fuel\/peak|(?:flex-demand|pe-prosperity|pe-did|pe-midas-reconcile|green-power-carbon)\/compare)$/;
 let returnModel='';
 window.LabReturnToModel=id=>returnModel.startsWith('#tools/'+id+'/')?returnModel:'';
 function modelPath(id,related){

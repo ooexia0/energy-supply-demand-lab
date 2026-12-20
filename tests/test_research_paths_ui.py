@@ -146,7 +146,7 @@ class ResearchPathsUI(LabBrowser):
 
     def test_model_help_returns_to_the_current_subpage(self):
         p = self.page
-        for key in ("forecast/gd", "pe-did/compare", "midlong-forecast/CSG", "fuel/peak", "flex-demand/compare",
+        for key in ("security/gd-gas", "forecast/gd", "pe-did/compare", "midlong-forecast/CSG", "fuel/peak", "flex-demand/compare",
                     "pe-prosperity/compare", "pe-midas-reconcile/compare", "green-power-carbon/compare"):
             with self.subTest(view=key):
                 model = key.split("/")[0]
