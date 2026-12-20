@@ -110,6 +110,97 @@ class RiskContextUI(LabBrowser):
         self.tab("inspect")
         self.assertNotEqual(self.field("id").input_value(), "yn")
 
+    def test_explicit_return_from_gas_and_execution_keeps_the_active_day(self):
+        self.start(390)
+        page = self.page
+        self.tab("endurance")
+        self.field("enDay").select_option("3")
+        context = page.locator("[data-pr-context]")
+        for address, selector, source in (("#tools/fuel/peak", ".fuel-security", "[data-model-path]"),
+                                          ("#load/tracking/execution", ".ex-panel", "[data-ex-origin]")):
+            context.locator(f'a[href="{address}"]').click()
+            self.ready(address, selector)
+            origin = page.locator(source)
+            if source == "[data-ex-origin]":
+                for label in ("云南", self.ym, "暂无匹配", "独立"):
+                    expect(origin).to_contain_text(label)
+                expect(page.locator('[data-ex="version"]')).to_have_value("none")
+            back = origin.locator('a[href="#load/risk/endurance"]')
+            expect(back).to_be_visible()
+            back.click()
+            self.ready("#load/risk/endurance", ".en-panel")
+            self.assertEqual(self.field("enArea").input_value(), "yn")
+            self.assertEqual(self.field("enDay").input_value(), "3")
+            expect(context).to_contain_text(self.ym)
+        self.goto("#load/tracking/execution", ".ex-panel")
+        self.assertFalse(page.locator("[data-ex-origin]").count())
+
+    def test_execution_preselects_only_the_matching_archived_month_and_plan(self):
+        page = self.page
+        self.goto("#load/tracking/execution", ".ex-panel")
+        # 本地生成已验证的测试台账。较新的同名异参版本和另一方案都不应挤掉匹配版本。
+        info = page.evaluate("""async () => {
+          const L=LabRolling, UI=LabScenarioUI, r=L.current(), o=L.book.options;
+          const [bench,data]=await Promise.all([LabBatch6Forecast.loadBenchmarks(),PeakRisk.load()]);
+          const ym=MonthlyRegister.shift(r.common,1);
+          const plan=Interchange.replace(PeakRisk.settings(),[{
+            ym,from:'yn',to:'gd',energy:100,power:2000,lossE:5,lossP:5,limit:2500,mode:'full',
+            date:r.common+'-28',checkE:null,checkP:null,source:'离线测试计划'
+          }]);
+          UI.risk.set(plan);
+          const study=UI.workspace.study, name=L.book.title;
+          const archive=async(scheme,settings,delay,type='formal')=>{
+            const supply=await SupplyReview.freeze(r,settings,plan,bench,LabBatch6Forecast,data,LabScriptManifest);
+            return ForecastLog.capture(r,settings,{supply,study:study.name,version:study.version,
+              scheme,note:'离线模拟',type},LabScriptManifest,()=>new Date(Date.now()-delay));
+          };
+          const match=await archive(name,o,15000);
+          const different=await archive(name,{...o,summer:o.summer+5},10000);
+          const trial=await archive(name,o,5000,'trial');
+          const other=await archive('另一方案',o,0);
+          L.addForecasts([match,different,trial,other]);
+          if(ym<=IndicatorRegister.closed()){
+            const row={ym,from:'云南',to:'广东',sentE:'90',receivedE:'85',
+              published:MonthlyRegister.shift(ym,1)+'-01',source:'离线测试双端记录'};
+            L.updateDeliveries(ExchangeReview.parse([ExchangeReview.codes.map(k=>row[k]??'')]));
+          }
+          return {ym,match:match.id,other:other.id,closed:ym<=IndicatorRegister.closed()};
+        }""")
+        self.start(320)
+        link = page.locator('[data-pr-context] a[href="#load/tracking/execution"]')
+        origin = page.locator("[data-ex-origin]")
+        version = page.locator('[data-ex="version"]')
+        link.click()
+        self.ready("#load/tracking/execution", ".ex-panel")
+        expect(version).to_have_value("none")
+        expect(origin).to_contain_text("暂无匹配")
+        origin.locator('a[href="#load/risk"]').click()
+        self.ready("#load/risk", ".pr-tabs")
+        self.field("ym").select_option(info["ym"])
+        self.tab("exchange")
+        link.click()
+        self.ready("#load/tracking/execution", ".ex-panel")
+        expect(version).to_have_value(info["match"])
+        expect(page.locator('[data-ex="ym"]')).to_have_value(info["ym"])
+        if info["closed"]:
+            expect(page.locator('[data-ex="area"]')).to_have_value("yn")
+        else:
+            expect(origin).to_contain_text("未结束")
+        origin.locator('a[href="#load/risk/exchange"]').click()
+        self.ready("#load/risk/exchange", ".px-tiles")
+        self.tab("relief")
+        self.field("rvWeather").select_option("hot")
+        self.tab("endurance")
+        link.click()
+        self.ready("#load/tracking/execution", ".ex-panel")
+        expect(version).to_have_value("none")
+        expect(origin).to_contain_text("试算")
+        origin.locator('a[href="#load/risk/endurance"]').click()
+        self.ready("#load/risk/endurance", ".en-panel")
+        self.goto("#load/tracking/execution", ".ex-panel")
+        expect(version).to_have_value(info["other"])
+        self.assertFalse(origin.count())
+
     def test_monthly_units_and_preview_boundaries_on_small_screen(self):
         self.start(320)
         page = self.page
@@ -144,13 +235,19 @@ class RiskContextUI(LabBrowser):
         self.tab("cost")
         self.assertEqual(self.field("costRow").input_value(), "gas")
         self.field("costRow").select_option("response")
+        expect(page.locator(".pr-focus")).to_contain_text("广东需求响应")
         self.tab("robust")
         self.assertEqual(self.field("rbChoice").input_value(), "response")
         self.field("rbChoice").select_option("coal")
+        expect(page.locator(".pr-focus")).to_contain_text("广东提高煤电可用率")
         self.tab("repair")
         form = page.locator('[data-pr-form="repair"]')
         self.assertEqual(form.locator('[name="plan"]').input_value(), "coal")
         self.assertEqual(form.locator('[name="area"]').input_value(), "yn")
+        expect(page.locator(".pr-focus")).to_contain_text("广东提高煤电可用率")
+        expect(page.locator(".pr-focus")).not_to_contain_text("广东增加气源")
+        expect(page.locator("[data-pr-origin]")).to_contain_text("高温")
+        expect(page.locator("[data-pr-origin]")).to_contain_text("广东增加气源")
         self.assertFalse(page.locator('[data-pr-act="spSave"]').count())
         self.tab("relief")
         page.locator('[data-pr-act="rvDemo"]').click()
@@ -159,6 +256,27 @@ class RiskContextUI(LabBrowser):
         self.assertEqual(self.field("id").input_value(), "yn")
         self.assertEqual(self.field("ym").input_value(), self.ym)
         self.assertEqual(page.evaluate("LabScenarioUI.workspace.stamp()"), stamp)
+
+    def test_exit_demo_restores_the_original_weather_and_measures(self):
+        self.start()
+        page = self.page
+        self.tab("relief")
+        self.field("rvWeather").select_option("hot")
+        self.field("rvChoice").select_option("gas")
+        form = page.locator('[data-pr-form="relief"]')
+        form.locator("..").locator("summary").first.click()
+        form.locator('[name="gasHours"]').fill("268")
+        form.locator('[type="submit"]').click()
+        demo = page.locator('[data-pr-act="rvDemo"]')
+        demo.click()
+        expect(page.locator("[data-pr-context]")).to_contain_text("教学")
+        self.field("rvChoice").select_option("coal")
+        demo.click()
+        self.assertEqual(self.field("rvWeather").input_value(), "hot")
+        self.assertEqual(self.field("rvChoice").input_value(), "gas")
+        self.assertEqual(self.field("ym").input_value(), self.ym)
+        self.assertEqual(form.locator('[name="gasHours"]').input_value(), "268")
+        expect(page.locator("[data-pr-context]")).to_contain_text("云南")
 
     def test_expanded_mobile_forms_have_no_overlapping_inputs(self):
         self.start(320)

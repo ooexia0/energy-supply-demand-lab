@@ -364,11 +364,20 @@ function balancePanel(snap){
 // 逐月送受电复盘。补录保存在会话，预览和教学数据不进入预测台账。
 const D=root.ExchangeReview,X=root.Interchange;
 const executionStart=()=>({version:'',ym:'',basis:'latest',kind:'E',area:'gd',demo:false});
-function executionData(ctx,r,view){
+function executionData(ctx,r,view,origin){
   const options=new Map();
   for(const entry of [...ctx.forecasts].reverse()){
     const plans=D.schedule(entry);
     if(plans.size)options.set(entry.id,{entry,plans});
+  }
+  // 只在从保供页首次进入时定位。不以最新留档替代缺失或未生效的同月计划。
+  const target=origin&&options.get(origin.entry);
+  const match=target?.plans.has(origin.ym)&&target.entry.body.type==='formal'&&
+    J.day(target.entry.body.created)<=I.today()&&D.status(target.entry,origin.ym)!=='含教学计划';
+  if(origin&&!view.version){
+    view.area=origin.area;
+    view.version=match?origin.entry:'none';
+    if(match)view.ym=origin.ym;
   }
   if(view.version!=='none'&&!options.has(view.version))view.version=options.keys().next().value||'none';
   const current=options.get(view.version),plans=current?.plans||new Map(),items=ctx.deliveries||[];
@@ -376,7 +385,20 @@ function executionData(ctx,r,view){
   const focus=months.filter(m=>m.records.length).at(-1)||months.filter(m=>m.closed).at(-1)||months[0];
   if(!months.some(x=>x.ym===view.ym))view.ym=focus?.ym||I.closed();
   const month=months.find(m=>m.ym===view.ym);
-  return {months,month,plans,items,options,entry:current?.entry,edition:r.edition,view};
+  return {months,month,plans,items,options,entry:current?.entry,edition:r.edition,view,origin,match};
+}
+function executionOriginNote({origin,match,view}){
+  if(!origin)return '';
+  const source=title(origin.area)+' · '+origin.ym;
+  let message;
+  if(view.demo)message='当前为教学复盘，不计入实绩。';
+  else if(!match)message=(origin.trial?'保供试算不作实绩依据。':origin.ym>I.closed()?'该月尚未结束。':'')+
+    '暂无匹配的同月正式全量计划留档。下方按独立口径核对协议和双端实绩。';
+  else if(view.version!==origin.entry||view.ym!==origin.ym)message='已另选留档或核对月份，下方按本页选择复盘。';
+  else message='已选同一研究方案的当月全量计划。'+
+    (origin.ym>I.closed()?'该月尚未结束，仅展示留档计划。':'实绩以双端记录为准，未填部分保留为空。');
+  return '<div class="sr-sentence" data-ex-origin><strong>保供核对 · '+esc(source)+'</strong><br>'+
+    message+'<br>'+link(esc(origin.route),'返回'+esc(origin.label))+'</div>';
 }
 function executionForm(ym){
   const locations=X.places.map(id=>X.names[id]);
@@ -484,7 +506,7 @@ function executionPanel(snap,pending){
       note('一对地区每月一行，按实绩方向填月电量和同一时点电力，至少一组双端值。未执行的方向两端均填 0。协议送出及协议内确认执行量须有依据，未知留空。修订采用更晚的资料日期，整行更新。')+
       note('填报的来水变化、通道受限和临时互济以协议为基准，增送填正数、减送填负数，不重复分摊。填影响量须填协议和依据。台账使用实际月，1 月、2 月分别记录。')+
       note('本页按实绩减留档列增减量。供需实绩回测页按留档减实绩列预测误差，方向相反。电力只核所填时点，不代替各省最高负荷时刻。下载实绩或保存完整研究包后再刷新。'));
-  return '<div class="sr-panel ex-panel"><h3>跨省送受电协议执行与实绩偏差复盘</h3>'+header+tools+input+executionDetail(snap)+'</div>';
+  return '<div class="sr-panel ex-panel"><h3>跨省送受电协议执行与实绩偏差复盘</h3>'+executionOriginNote(snap)+header+tools+input+executionDetail(snap)+'</div>';
 }
 function dashboard(entries,r,events){
   const controls=versionChooser(entries);
@@ -501,6 +523,7 @@ async function mount(host){
     await L.initialise();
     if(!host.isConnected)return;
     const requested=root.location?.hash?.split('/')[2];
+    const origin=requested==='execution'?root.PeakRiskUI?.takeExecutionOrigin?.():null;
     if(J.ids.includes(requested)){state.id=requested;state.tab='check';state.ym=''}
     const exView=executionStart();
     let includeSupply=true,cache=null,supplyPreview=null,incoming=null;
@@ -542,7 +565,7 @@ async function mount(host){
       if(!host.isConnected)return;
       const r=L.current(),ctx=L.packageContext(),entries=ctx.forecasts,events=ctx.publicRows.concat(ctx.local);
       const snap=state.tab==='balance'?supplyData(entries,r,ctx,events):null;
-      const ex=state.tab==='execution'?executionData(ctx,r,exView):null;
+      const ex=state.tab==='execution'?executionData(ctx,r,exView,origin):null;
       const panel=ex?'<section class="rr-section">'+group(button('back','返回用电预测台账')+button('balance','供需实绩回测'))+executionPanel(ex,incoming)+'</section>':snap?'<section class="rr-section">'+group(button('back','返回用电预测台账'))+balancePanel(snap)+'</section>':
         entries.length?dashboard(entries,r,events):preview(r);
       host.innerHTML='<div class="rr fl">'+UI.bar('tracking')+header(r,entries,ctx.pending)+

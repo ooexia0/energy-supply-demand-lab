@@ -25,8 +25,15 @@ const table=(head,rows)=>'<div class="rr-scroll" tabindex="0"><table><thead><tr>
 const tabs={inspect:'逐月核对',calibration:'数据校准',hydro:'水电预测',exchange:'跨省送受电',weather:'气象与来水',boundary:'分月参数',
   actions:'电源与需求侧措施',relief:'保供方案比较',endurance:'连续多日保供',cost:'保供成本与优选',robust:'方案稳健性',repair:'分省缺口与补强'};
 const windowTab=k=>['endurance','cost','robust','repair'].includes(k);
+const riskRoute=tab=>'load/risk'+(tab==='inspect'?'':'/'+tab);
 // 只在当前标签页保留核对位置。地址栏只记录栏目，不带方案、地区、月份或试算参数。
-let reading=null;
+let reading=null,executionOrigin=null;
+function takeExecutionOrigin(){
+  const source=executionOrigin;executionOrigin=null;return source;
+}
+root.addEventListener?.('hashchange',()=>{
+  if(root.location.hash!=='#load/tracking/execution')executionOrigin=null;
+});
 const kind=a=>a.deficit>1e-7?'short':a.short>1e-7?'reserve':a.pending>1e-7?'energy':'ok';
 const formats={shift:'移峰并等量回补',cut:'可中断负荷'};
 function download(text,name){
@@ -859,7 +866,7 @@ function costPanel(view,menu,saved){
     group((preview?btn('costLive','回到当前研究方案'):pick('costMonth','目标月份',menu,w.ym,true)+btn('costDemo','试看 13 套教学方案',true))+
       btn('rbFrom','检验方案稳健性')+btn('costCsv','导出成本与实物量明细')+(preview?btn('costBack','返回连续多日保供'):btn('costSave','纳入当前研究包',true)+
       (saved?btn('costClear','移除已存计价假设'):'')+link('load/scenarios','保存与核对研究包')))+
-    '<p class="en-meta"><b>'+esc(data.label)+'</b>　样本第 '+w.start+' 至 '+(w.start+w.days-1)+' 天，'+esc(S.water[data.water])+'，制冷 '+data.summer+'、采暖 '+data.winter+' ℃·日。对照为“'+esc(base.label)+'”。'+status+'</p>'+
+    '<p class="en-meta"><b>'+(preview?'试算来源 · ':'')+esc(data.label)+'</b>　样本第 '+w.start+' 至 '+(w.start+w.days-1)+' 天，'+esc(S.water[data.water])+'，制冷 '+data.summer+'、采暖 '+data.winter+' ℃·日。对照为“'+esc(base.label)+'”。'+status+'</p>'+
     '<p class="pr-alert">'+(data.example?'含教学送受电计划。':'')+esc(p.source)+'。本页只比较给定措施的变动成本，结果不代表实际报价或调度安排。</p>'+
     (!base.full?note('当前缺少全量送受电表。只有各省交换曲线不变的方案可暂算增量，未核实的跨省电费不计。'):'')+
     '<div class="rv-tiles"><div><span>达标 / 可比方案</span><strong>'+qualified.length+' / '+count+'</strong> 套<small>另有 '+blocked.length+' 套未参评</small></div>'+
@@ -997,7 +1004,7 @@ function robustPanel(view,costing,menu,saved){
     group((costing.preview?btn('rbLive','回到当前研究方案'):pick('rbMonth','目标月份',menu,w.ym,true)+btn('rbDemo','试看 13 套教学方案',true))+
       btn('rbCsv','导出稳健性与临界价格表')+btn('rbCost','返回保供成本与优选')+
       (costing.preview?'':btn('rbSave','纳入当前研究包',true)+(saved?btn('rbClear','移除稳健性设置'):'')+link('load/scenarios','保存与核对研究包')))+
-    '<p class="en-meta"><b>'+esc(data.label)+'</b>　样本第 '+w.start+' 至 '+(w.start+w.days-1)+' 天，'+esc(S.water[data.water])+'。对照为“'+esc(initial.base.label)+'”。'+
+    '<p class="en-meta"><b>'+(costing.preview?'试算来源 · ':'')+esc(data.label)+'</b>　样本第 '+w.start+' 至 '+(w.start+w.days-1)+' 天，'+esc(S.water[data.water])+'。对照为“'+esc(initial.base.label)+'”。'+
       (costing.preview?'独立预览，不写入原方案。':saved?'研究包已含压力情景，重算后需重新纳入。':'当前压力情景尚未纳入研究包。')+'</p>'+
     '<p class="pr-alert">'+(data.example?'含教学送受电计划。':'')+esc(s.source)+'。'+esc(p.source)+'。情景次数不代表发生概率。</p>'+
     (skipped.length?'<p class="pr-alert">'+esc(rbLabels(skipped))+'未计算。'+esc([...new Set(skipped.map(x=>x.disabled))].join('。'))+'。待核实各项情景后再评选。'+link('load/risk/exchange','核对全量计划与上限')+'</p>':'')+
@@ -1130,13 +1137,13 @@ async function mount(host){
     let ym=same?.ym||(windowTab(tab)?UI.risk.conditions()?.ym:'')||'',report=null,s,preview=null,draft=null,editing=false;
     const currentWeather=()=>({...V.defaults(),situation:'current'});
     let rvParams=resume?.rvParams||(tab==='relief'&&same?currentWeather():null);
-    let rvKey=resume?.rvKey||'joint',rvDemo=!!resume?.rvDemo,rvCache=null;
-    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=demo?(rvCache?.month||resume?.rvMonth||ym):ym){
+    let rvKey=resume?.rvKey||'joint',rvDemo=!!resume?.rvDemo,rvCache=null,rvPrior=resume?.rvPrior||null;
+    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=demo?(rvCache?.month||resume?.rvMonth||ym):ym,choice=rvKey){
       const env={r,o,bench,api:B,data,s};
       const out=demo?V.demo(env,month,fields):V.compare(env,month,fields);
       rvCache={source:report,month,out};rvParams={...fields};rvDemo=demo;
       if(!demo)ym=month;
-      if(!out.list.some(x=>x.key===rvKey&&!x.disabled))rvKey='local';
+      rvKey=out.list.some(x=>x.key===choice&&!x.disabled)?choice:'local';
       return out;
     }
     function reliefView(menu){
@@ -1341,10 +1348,36 @@ async function mount(host){
       }
       if(warn)host.querySelector('[data-pr-body] [data-pr-message]')?.scrollIntoView?.({block:'center'});
     }
+    function currentCandidate(){
+      if(tab==='repair')return supplement?.q;
+      if(tab==='robust')return stress?.out.ranked.find(x=>x.key===stress.chosen);
+      if(tab==='cost'&&costing){
+        const {rows,best,base}=costing.result;
+        return rows.find(x=>!x.disabled&&String(x.key)===String(costing.chosen))||best[0]||base;
+      }
+      return null;
+    }
+    function executionSource(){
+      const choice=currentCandidate();
+      const trial=tab==='relief'||!!enPreview||!!choice&&String(choice.key)!==String(L.book.active);
+      // 在本页核对方案身份。复盘只接收栏目、核对位置和相符的留档编号。
+      const source={route:riskRoute(tab),label:tabs[tab],area:id,ym,trial,entry:''};
+      if(trial||!s.exchange?.some(x=>x.ym===ym&&x.mode==='full'))return source;
+      const study=UI.workspace.study,settings=JSON.stringify(o),plan=JSON.stringify(s);
+      for(const {id:key,body:b} of [...L.packageContext().forecasts].reverse()){
+        if(b.type!=='formal'||b.study!==study.name||b.version!==study.version||b.scheme!==L.book.title||
+          b.edition!==r.edition||b.regions.sum.cut!==r.common||!b.supply)continue;
+        if(JSON.stringify(b.options)===settings&&JSON.stringify(b.supply.plan)===plan){
+          source.entry=key;break;
+        }
+      }
+      return source;
+    }
     function context(z,menu){
       const win=windowTab(tab),trial=tab==='relief'?rvCache?.out:null;
       const month=win?enParams?.ym:trial?.ym;
-      const label=win&&enPreview?'独立预览 · '+enPreview.label:trial?.demo?'教学预览':L.book.title;
+      const choice=currentCandidate();
+      const label=choice?'当前核对 · '+choice.label:win&&enPreview?'独立预览 · '+enPreview.label:trial?.demo?'教学预览':L.book.title;
       const title=names[id]+' · '+ym+'　'+esc(label);
       const v=z.after;
       let detail='';
@@ -1367,8 +1400,6 @@ async function mount(host){
           (saved&&!costing.preview&&(saved.area!==id||UI.risk.conditions()?.ym!==ym)?'已存补强条件与本次省区或月份不符，未套用。':'');
       }else if((tab==='robust'||tab==='cost')&&costing){
         detail='按五省区逐时缺口合计核对保供目标，费用按'+W.scopes[costing.result.p.scope]+'计列。';
-        const choice=costing.result.rows.find(x=>String(x.key)===String(costing.chosen));
-        if(choice)detail+='当前核对“'+esc(choice.label)+'”。';
       }else if(tab==='hydro'){
         detail='水电量按全期汇总，图中标出所选月份。'+H.cases[hydroOptions.scenario]+'情景须确认采用后才计入方案。';
       }else if(tab==='calibration'){
@@ -1382,17 +1413,19 @@ async function mount(host){
       return '<div data-pr-context><div class="pr-focus"><b>'+title+'</b>'+
         (month&&month!==ym?'<b>本次试算月份 '+month+'</b>':'')+
         (!win&&tab!=='relief'?pick('id','省区',regions,id,true)+pick('ym','核对月份',menu,ym,true)+btn('worst','定位最紧月'):'')+'</div>'+
+        (choice?'<p data-pr-origin>'+(enPreview?'独立预览来源 · '+esc(enPreview.label):'研究方案 · '+esc(L.book.title))+'</p>':'')+
         (tab==='inspect'?detail:detail?'<p>'+detail+'</p>':'')+
         '<nav aria-label="供气与执行核对">'+link('tools/fuel/peak','广东晚峰供气（独立试算）')+
         link('load/tracking/execution','送受电执行复盘（实绩月）')+'<span>两页均不带入本次试算参数，返回后可继续核对。</span></nav></div>';
     }
     function remember(){
       if(shown!==tab){
-        root.history?.pushState(null,'','#load/risk'+(tab==='inspect'?'':'/'+tab));
+        root.history?.pushState(null,'','#'+riskRoute(tab));
+        root.LabSyncRiskRoute?.();
         shown=tab;
       }
       reading={active:L.book.active,cut:r.common,stamp:UI.workspace?.stamp(),tab,id,ym,hydroOptions,
-        ...(tab==='relief'?{rvParams,rvKey,rvDemo,rvMonth:rvCache?.month}:{}),
+        ...(tab==='relief'||enPreview?{rvParams,rvKey,rvDemo,rvPrior,rvMonth:rvCache?.month}:{}),
         ...(windowTab(tab)?{enPreview,enParams,enArea,enDay,prices:costing?.result.p,costRow:costing?.chosen,
           pressure:stress?.out.s,rbChoice:stress?.chosen,rbScene:stress?.scene,rbRate:stress?.lever,
           repair:supplement?.q.s,spScene:supplement?.scene,spHour:supplement?.focus}:{})};
@@ -1447,7 +1480,7 @@ async function mount(host){
       UI.bind(wrap,()=>{
         draft=null;preview=null;costing=null;stress=null;supplement=null;resetWindow();
         if(active!==L.book.active){
-          active=L.book.active;rvDemo=false;rvParams=tab==='relief'?currentWeather():null;rvKey='joint';rvCache=null;
+          active=L.book.active;rvDemo=false;rvParams=tab==='relief'?currentWeather():null;rvKey='joint';rvCache=null;rvPrior=null;
           Object.assign(hydroOptions,{method:'short',scenario:'central'});
         }
         reference=null;draw('',true);
@@ -1517,7 +1550,7 @@ async function mount(host){
             if(!enPreview)ym=month;
             draw(enPreview?'已更新本次预览。':'已重算。点击“纳入当前方案”后再保存研究包。');focusBody();return;
           }
-          if(k==='relief'){reliefRun(fields);draw('已按新参数试算，当前研究方案未变。');focusBody();return}
+          if(k==='relief'){reliefRun({situation:rvParams.situation,...fields});draw('已按新参数试算，当前研究方案未变。');focusBody();return}
           if(k==='xMonth'){stageExchange([fields]);return}
           if(k==='xSeason'){stageExchange(X.seasonal(fields,report));return}
           if(k==='waterYear'){stageCalibration(C.waterRows(data,a,K.codes[id],report,fields.year,'year'));return}
@@ -1609,8 +1642,14 @@ async function mount(host){
         }catch(err){if(k)field.value=k==='spScene'?supplement.scene:k==='rbMonth'?stress.out.data.window.ym:k==='rbScene'?stress.scene:k==='rbChoice'?String(stress.chosen):k==='rbRate'?stress.lever:k==='costMonth'?costing.result.data.window.ym:k==='costRow'?String(costing.chosen??costing.result.rows[0].key):k==='enArea'?enArea:k==='enDay'?enDay:k==='rvWeather'?rvParams?.situation:k==='rvChoice'?rvKey:k==='id'?id:ym;say(err.message,true)}
       };
       wrap.onclick=e=>{
-        if(e.target.closest?.('a[href^="#"]')?.getAttribute?.('href')){
-          try{if(!guard())e.preventDefault()}catch(err){e.preventDefault();say(err.message,true)}
+        const destination=e.target.closest?.('a[href^="#"]')?.getAttribute?.('href');
+        if(destination){
+          try{
+            if(!guard()){e.preventDefault();return}
+            if(destination==='#load/tracking/execution'&&!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+              executionOrigin=executionSource();
+            }
+          }catch(err){e.preventDefault();say(err.message,true)}
           return;
         }
         const el=e.target.closest?.('button'),key=el?.dataset.prAct,page=el?.dataset.prTab,cell=el?.dataset.prCell;
@@ -1636,7 +1675,7 @@ async function mount(host){
             if(page!=='cost'&&page!=='robust'&&page!=='repair'){costing=null;stress=null;supplement=null}
             if(!windowTab(page)||!windowTab(tab))resetWindow();
             if(page==='relief'&&tab!=='relief'&&!rvCache){
-              rvDemo=false;rvParams=currentWeather();rvKey='joint';
+              rvDemo=false;rvParams=currentWeather();rvKey='joint';rvPrior=null;
             }
             if(page!=='relief'&&!windowTab(page))rvCache=null;
             tab=page;
@@ -1787,9 +1826,16 @@ async function mount(host){
             reliefRun({...V.defaults(),situation:'current'},false);draw();focusBody();return;
           }
           if(action==='rvDemo'){
-            const target=rvDemo?ym:Object.keys(menu).find(t=>t.endsWith('-07'))||ym;
-            const restore=rvDemo;
-            rvKey='joint';reliefRun(V.defaults(),!restore,target);draw();focusBody();return;
+            if(rvDemo){
+              reliefRun(rvPrior?.params||currentWeather(),false,ym,rvPrior?.key||'joint');
+              rvPrior=null;
+            }else{
+              const prior={params:rvParams,key:rvKey};
+              const target=Object.keys(menu).find(t=>t.endsWith('-07'))||ym;
+              reliefRun(V.defaults(),true,target,'joint');
+              rvPrior=prior;
+            }
+            draw();focusBody();return;
           }
           if(action==='rvPick'){V.pick(rvCache.out,j);rvKey=j;draw();focusBody();return}
           if(action==='rvCsv'){
@@ -1881,5 +1927,5 @@ async function mount(host){
     if(host.isConnected)host.innerHTML='<div class="rr" role="alert">'+esc(e.message)+'。'+link('load/scenarios','核对研究方案')+'</div>';
   }
 }
-root.PeakRiskUI={mount};
+root.PeakRiskUI={mount,takeExecutionOrigin};
 })(globalThis);
