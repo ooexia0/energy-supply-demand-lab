@@ -18,9 +18,16 @@ const taxonomy={
   '政策与规划':["政策"]
 };
 const themes=Object.keys(taxonomy);
+const provinces=new Set('河北 山西 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 海南 四川 贵州 云南 陕西 甘肃 青海 台湾'.split(' '));
+const localNames=new Map([
+  ['北京市','北京'],['天津市','天津'],['上海市','上海'],['重庆市','重庆'],
+  ['内蒙古自治区','内蒙古'],['新疆维吾尔自治区','新疆'],['西藏自治区','西藏'],
+  ['广西壮族自治区','广西'],['宁夏回族自治区','宁夏'],
+  ...Array.from(provinces,name=>[name+'省',name])
+]);
 function regions(raw){
   const labels=String(raw||'').split(/[、·，,；;]/).map(x=>x.trim()).filter(Boolean);
-  return labels.length?unique(labels.map(x=>x.replace(/(维吾尔自治区|壮族自治区|回族自治区|自治区|省|市)$/,''))):['未标明'];
+  return labels.length?unique(labels.map(x=>localNames.get(x)||x)):['未标明'];
 }
 function select(days,filters){
   const q=String(filters.q||'').trim().normalize('NFKC').toLowerCase();

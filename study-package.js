@@ -498,8 +498,9 @@ const previousIndex=Object.freeze({...publishedWorkbench,
   'rolling-study.js':'./rolling-study.a42c1c66835b.js',
   'site-check.js':'./site-check.958d5611c47f.js'
 });
-// 本次只更新第 48 轮入口和检索词，保留前一版完整清单用于逐文件核对。
+// 第 48 轮索引与第 70 轮样式清单均有更新。按实际使用的文件逐项核对两版清单。
 const currentWorkbench=Object.freeze({...previousIndex,
+  'site-check.js':'./site-check.b885c45124ef.js',
   'stage-governance.js':'./stage-governance.f73b1b93017c.js'
 });
 const projectCode='eaf2ebd5ec97b46b945a8a787d3026c2bf3aa37eaeca815e5fe197e34ef99eed';

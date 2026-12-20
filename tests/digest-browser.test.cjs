@@ -46,6 +46,11 @@ test('原词不变，多主题取并集，与地区及收录区间取交集',()=
   }
   assert.equal(example[0].items[0].region,'广东省');
 });
+test('地域检索只缩写实际省区市名称，保留东北三省等集合称谓',()=>{
+  const sample=[{date:'2026-12-20',items:['东北三省','内蒙古自治区','北京市','广西壮族自治区','广东省','南方五省区'].map(region=>({region}))}];
+  for(const region of ['东北三省','内蒙古','北京','广西','广东','南方五省区'])assert.equal(count({region},sample),1,region);
+  assert.equal(count({region:'东北三'},sample),0);
+});
 test('按照上次起报日之后的披露统计，新事件与补充来源分列',()=>{
   const data=require('../data/tracking/projects.json');
   const rows=changes(data,'2026-11-20','2026-12-20');

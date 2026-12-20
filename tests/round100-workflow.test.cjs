@@ -114,6 +114,27 @@ test('变更索引后仅接受已核验的上一版工作台脚本，模型和�
   assert.equal((await P.verify(pkg,{...env,manifest:other})).migration,false);
 });
 
+test('前一版含第70轮验收记录的研究包可核实并重存，清单混搭不能迁移',async()=>{
+  const {L,P,api}=await makeDock();
+  const {source,publicRows}=L.packageContext();
+  const env={manifest,source,publicRows,api,bench:json('data/forecast/dual-scale-forecast-benchmarks.json')};
+  const session=(await P.read(read('docs/branch1-round100-standard.json'))).session;
+  session.lab.inputs[70]={};
+  const previous={...manifest,
+    'stage-governance.js':'./stage-governance.08584ef0ec37.js',
+    'site-check.js':'./site-check.958d5611c47f.js'};
+  const body=await P.read(await P.save(session,{...env,manifest:previous}));
+  const res=await P.verify(body,env);
+  assert.equal(res.migration,true);
+  assert.equal(res.labVersion,100);
+  assert.equal(res.failed.length,1);
+  await assertReexport(P,body,env);
+  const mixed={...previous,'site-check.js':manifest['site-check.js']};
+  const other=await P.read(await P.save(session,{...env,manifest:mixed}));
+  assert.equal((await P.verify(other,env)).migration,false);
+  assert.equal((await P.verify(body,{...env,manifest:mixed})).migration,false);
+});
+
 test('试用版检索轮次与原页面一致，目录仍含91项',()=>{
   const records=require('../lab-records'),G=require('../stage-governance');
   const table=f=>read('docs/'+f+'.csv').trim().split(/\r?\n/).slice(1).map(l=>l.slice(1,-1).split('","'));
