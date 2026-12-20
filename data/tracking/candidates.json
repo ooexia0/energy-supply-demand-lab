@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "candidates": [
     {
       "id": "lead-6c6c6febaa48515ad099",
@@ -251,35 +251,35 @@
       "projectId": "gd-basf",
       "region": "gd",
       "reviewOn": "2026-12-21",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "gx-zhongsilu",
       "region": "gx",
       "reviewOn": "2026-12-21",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "gz-telecom",
       "region": "gz",
       "reviewOn": "2026-12-21",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "hn-kaimeite",
       "region": "hn",
       "reviewOn": "2026-12-21",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "yn-honghe",
       "region": "yn",
       "reviewOn": "2026-12-21",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
