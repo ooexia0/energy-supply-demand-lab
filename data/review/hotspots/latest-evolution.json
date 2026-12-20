@@ -1,6 +1,6 @@
 {
-  "executedAt": "2026-12-19T15:57:46Z",
-  "latestDigestDate": "2026-12-19",
+  "executedAt": "2026-12-20T00:06:11Z",
+  "latestDigestDate": "2026-12-20",
   "windowDays": 32,
   "totalTopics": 4,
   "evolvedExistingTopics": 0,
@@ -10,18 +10,18 @@
     {
       "id": "aidc-power-2026",
       "title": "算力中心建设与“算电协同”对电力供需的影响",
-      "updated": "2026-12-19",
-      "latestLinkedDate": "2026-12-19",
-      "timelineCount": 25,
-      "sourcesCount": 31
+      "updated": "2026-12-20",
+      "latestLinkedDate": "2026-12-20",
+      "timelineCount": 27,
+      "sourcesCount": 33
     },
     {
       "id": "hormuz-2026",
       "title": "霍尔木兹海峡局势对能源电力供需的影响",
-      "updated": "2026-12-19",
-      "latestLinkedDate": "2026-12-19",
-      "timelineCount": 39,
-      "sourcesCount": 70
+      "updated": "2026-12-20",
+      "latestLinkedDate": "2026-12-20",
+      "timelineCount": 40,
+      "sourcesCount": 71
     },
     {
       "id": "winter-supply-2026",
