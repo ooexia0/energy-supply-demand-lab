@@ -29,6 +29,7 @@ window.LabLookupMethods=async q=>{
 function scriptsForRoute(page,focus){if(page==='methods')return [...rtScripts,'rt-methods.js','rt-model-notes.js','rt-gallery.js','rt-dialogue.js',...(focus==='chat'?['rt-match.js',...memoryScripts]:[]),'rt-topic.js',...(focus==='compare'?['rt-compare.js']:[]),...(focus==='theory'?['rt-experiments.js']:[]),'rt-library.js'];if(page==="directory")return["page-directory.js"];if(page==="overview"||page==="atlas")return[];if(page==="views")return focus==="compare"?["batch3-planning.js"]:[];
 if(page==="hotspot"){
   if(!focus||['supply','market','review'].includes(focus))return ['dynamic-tracking.js'];
+  if(focus==='daily')return ['digest-browser.js'];
   if(focus==='projects')return ['dynamic-tracking.js','tracking-projects.js','tracking-impact.js','project-revisions.js','tracking-worksheet.js'];
   if(focus==='planning')return ['overview-brief.js','planning-desk.js'];
   if(focus==='assessment')return ['batch6-forecast.js','tracking-worksheet.js','project-review.js'];
@@ -89,7 +90,7 @@ function setText(selector,value){const el=main.querySelector(selector);if(el)el.
      if(page==="hotspot")return window.LabHotspot.title(focus);
      return views[page](focus).title
    })}},
- data(focus){if(focus==="updates")return{kicker:"数据管理",title:"统一数据更新中心",lead:"检查资料期、来源与缺项，补录数据后核对预测变化。",run:m=>window.LabUpdates.mount(m)};if(focus==="sources-nav"){const sCnt=String(data().metaStats?.primarySourceSites||84);return{kicker:"数据体系 · 官方一手数据源导航",title:"国内外 "+sCnt+" 个权威一手数据源网站分类导航",badge:"real",lead:"按日常取数场景分类梳理国家统计局、国家能源局、发改委、海关、水文气象部门、中电联、规划总院、各大电力交易中心与绿证平台，以及 IEA、Ember、Energy Institute、北美八大电网、欧洲 ENTSO-E 与各国输电运营商、日韩印澳东南亚官方统计门户共 "+sCnt+" 个一手官方网站（100% 排除二次转载门户），逐站附核心数据清单与统计口径提示。",facts:[["官方一手源",sCnt,"个"],["国内 / 国际","42·42","个"],["业务分类","8","大类"]],run:m=>window.LabBatch1Hub.renderPrimarySourcesNav(m)}}if(focus)return{kicker:"数据体系",title:"统计数据表",lead:"按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。",run:m=>window.LabResources.dataset(m,focus)};return{kicker:"数据体系",title:"全站数据目录与统一检索",lead:"查找用电、能源量价、分省发电、负荷曲线、历史序列及研究资料。更新进度、缺项和修订记录见统一数据更新中心。",facts:[["数据板块","15","类"],["全球/分省","35国·31省"]],run:m=>window.LabDataHub.render(m)}},econ(focus){
+ data(focus){if(focus==="updates")return{kicker:"数据管理",title:"统一数据更新中心",lead:"检查资料期、来源与缺项，补录数据后核对预测变化。",run:m=>window.LabUpdates.mount(m)};if(focus==="sources-nav")return{kicker:"资料检索",title:"一手数据源导航",lead:"按机构、地区或指标查找发布网站，核对统计范围和更新频率。",run:m=>window.LabBatch1Hub.renderPrimarySourcesNav(m)};if(focus)return{kicker:"数据体系",title:"统计数据表",lead:"按指标和时期查阅站内整理的统计序列，保留每期原表链接，可下载原始 CSV。",run:m=>window.LabResources.dataset(m,focus)};return{kicker:"数据体系",title:"全站数据目录与统一检索",lead:"查找用电、能源量价、分省发电、负荷曲线、历史序列及研究资料。更新进度、缺项和修订记录见统一数据更新中心。",facts:[["数据板块","15","类"],["全球/分省","35国·31省"]],run:m=>window.LabDataHub.render(m)}},econ(focus){
   if(focus==='south')return {kicker:'电力看经济 · 区域研究',title:'南方五省区用电与经济运行',badge:'real',
     lead:'分别核对当月和累计数据。经营区发布值与分省加总分列，累计差分不替代单月直接观测。',facts:[],
     run:m=>window.LabBatch4Econ.renderSouthernStudy(m)};
@@ -161,7 +162,7 @@ renderSubbar(group,page==='methods'?(focus==='links'?'methods':route):subCurrent
 const scenarioPage=route==='load/scenarios',logPage=route==='load/tracking',riskPage=route==='load/risk';
 const shared=['project-core.js','tracking-impact.js','project-revisions.js','monthly-register.js','indicator-register.js','rolling-forecast.js','adaptive-forecast.js','research-scenarios.js','forecast-review.js','rolling-study.js','scenario-workbench.js'];
 const study=scenarioPage||riskPage||logPage;
-const needed=labPage?['lab-records.js','page-directory.js','lab-workbench.js']:study?['batch6-forecast.js']:cycle&&focus==='updates'?[]:scriptsForRoute(page,focus);
+const needed=labPage?['lab-records.js','page-directory.js','lab-workbench.js']:study?['batch6-forecast.js']:cycle&&focus==='updates'?['release-window.js']:scriptsForRoute(page,focus);
 if(study||page==='directory')needed.push('lab-records.js');
 if(route==='tools/security')needed.push('solar-example.js');
 if((labPage&&hash.split('?')[0].split('/')[2]!=='48')||cycle||study||route==='hotspot/assessment'||page==='tools'&&['forecast','security','midlong-forecast'].includes(focus))needed.push(...shared);
@@ -213,7 +214,10 @@ if(window.LabPublicMonthUpdates){
 }else if(page==="hotspot"||isKnowledgeCases){main.innerHTML='<div class="bodywrap page-section"><div id="model-mount"></div></div>';const mount=main.querySelector("#model-mount");if(page==="hotspot"){title=window.LabHotspot.title(focus);if(allReady)window.LabHotspot.render(mount,focus,hash.split("/")[2]);else{mount.innerHTML='<p class="b1-loading" role="status">正在按需加载模块…</p>';loadRoute(mount,()=>window.LabHotspot.render(mount,focus,hash.split("/")[2]))}}else{title="公众号供需实证案例库";const subRoute=focus==="cases"?"":focus;if(allReady)window.LabKnowledge.render(mount,subRoute);else{mount.innerHTML='<p class="b1-loading" role="status">正在按需加载 250 篇公众号供需实证案例库…</p>';loadRoute(mount,()=>window.LabKnowledge.render(mount,subRoute))}} }else{const view=labPage?{title:window.LabWorkbench?.parse?.(hash)?.current?.title||'供需研究工作台',lead:'',run:m=>window.LabWorkbench.mount(m,hash,key=>{const [p,f]=key.split('/');return p==='overview'?'总览':p==='hotspot'?window.LabHotspot.title(f):views[p](f).title})}:views[page](focus);
 if(cycle){
   const original=view.run;
-  view.run=host=>window.LabRolling.mount(host,focus,original);
+  view.run=async host=>{
+    await window.LabRolling.mount(host,focus,original);
+    if(focus==='updates')window.LabReleaseWindow.mount(host);
+  };
   view.facts=[['月度资料','核对中','']];
 }
 const switchHtml=labPage||topic?"":contextSwitchBar(page,focus);

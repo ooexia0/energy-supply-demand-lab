@@ -136,7 +136,8 @@ function projectDetail(p,view,review,limited){
     '<div class="tp-line"><span>'+esc(place(p))+' · '+esc(p.industry)+'</span>'+
     (view.historical?'':'<a href="#hotspot/projects/'+encodeURIComponent(p.id)+'">项目链接</a>')+'</div>'+
     '<h3>'+esc(p.name)+'</h3>'+(p.scope?'<p class="tp-scope">'+esc(p.scope)+'</p>':'')+tip+
-    (view.historical?'':'<button type="button" class="tp-study" aria-haspopup="dialog" data-tp-study="'+esc(p.id)+'">分月试算与规划复核 →</button>')+
+    (view.historical?'':'<div class="tp-actions tp-review"><a href="#hotspot/assessment/'+encodeURIComponent(p.id)+'">核对本项目</a>'+
+      '<button type="button" aria-haspopup="dialog" data-tp-study="'+esc(p.id)+'">分月试算</button></div>')+
     '<h4>公开进展 <span>'+p.events.length+' 条'+(limited?' · 匹配 '+p.matches.length+' 条':'')+'</span></h4>'+
     '<ol class="tp-events">'+events+'</ol>'+
     (view.historical?'':pending(review,p,view.asOf)+'<div class="tp-advice">'+
@@ -249,8 +250,8 @@ function render(host,{data,review,projectId='',filter=''}={}){
       detail.focus({preventScroll:true});
       if(find('.tp-back').offsetWidth||detail.getBoundingClientRect().top<0)detail.scrollIntoView({block:'start'});
     }else if(el.dataset.tpStudy&&!view.historical){
-      const p=rows.find(item=>item.id===el.dataset.tpStudy);
-      if(p)root.LabTrackingWorksheet.open(detail,p,view.asOf);
+      const p=data.projects.find(item=>item.id===el.dataset.tpStudy);
+      if(p)root.LabTrackingWorksheet.open(detail,p,data.asOf);
     }else if(el.hasAttribute('data-tp-back')){
       layout.classList.remove('tp-expanded');
       (list.querySelector('.tp-active button')||list.querySelector('button')||date).focus();

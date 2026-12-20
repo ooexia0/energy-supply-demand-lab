@@ -494,10 +494,15 @@ const publishedWorkbench=Object.freeze({...workbench90,
   'rolling-study.js':'./rolling-study.6a631b27e7b1.js',
   'site-check.js':'./site-check.30585ae8e757.js'
 });
-const currentWorkbench=Object.freeze({...publishedWorkbench,
+const previousIndex=Object.freeze({...publishedWorkbench,
   'rolling-study.js':'./rolling-study.a42c1c66835b.js',
   'site-check.js':'./site-check.958d5611c47f.js'
 });
+// 本次只更新第 48 轮入口和检索词，保留前一版完整清单用于逐文件核对。
+const currentWorkbench=Object.freeze({...previousIndex,
+  'stage-governance.js':'./stage-governance.f73b1b93017c.js'
+});
+const projectCode='eaf2ebd5ec97b46b945a8a787d3026c2bf3aa37eaeca815e5fe197e34ef99eed';
 const publishedCode='896feb5b9f3e0c30100425a042a460fe8e6ac7719207ac0375ba579ac2700ed2';
 const currentCode='0c3ae019c1087a374610e4b1457c9393c41067dcc7f3e234942e8bd922958adb';
 function workbenchFiles(records,select){
@@ -512,11 +517,12 @@ function workbenchDigest(records,files,manifest){
 async function workbenchOrigin(body,manifest,changed,target){
   const records=body.session.lab;
   if(!records)return changed?null:0;
-  const destination=target===currentCode?currentWorkbench:publishedWorkbench;
+  const destination=target===publishedCode?publishedWorkbench:currentWorkbench;
   const active=workbenchFiles(records,currentFiles);
   if(!active.every(f=>own(destination,f)&&manifest?.[f]===destination[f]))return null;
   const used=lab().rounds.filter(x=>own(records.inputs,x.round)||own(records.results,x.round));
-  const versions=[
+  const versions=body.snapshot.fingerprints.code===target&&target!==publishedCode?
+    [[100,previousIndex,currentFiles]]:[
     [100,publishedWorkbench,currentFiles],
     [90,workbench90,workbench90Files],
     [70,workbench70,workbench70Files],
@@ -584,7 +590,11 @@ async function migrationPlan(body,session,env,snapshot,failed){
     if(!other.every(x=>codeRow(x)||labRow(x)))return null;
     if(programChanged){
       if(!supportedProgram(fp,next,session))return null;
-    }else if(fp.model!==model||fp.code!==publishedCode||next.code!==publishedCode)return null;
+    }else{
+      if(fp.model!==model||next.model!==model||fp.code!==next.code)return null;
+      // 仅允许已发布版本，或当前模型与原目录组合的单一界面差异。
+      if(fp.code!==publishedCode&&(!labChanged||met.length||![currentCode,projectCode].includes(fp.code)))return null;
+    }
     labVersion=await workbenchOrigin(body,env.manifest,labChanged,next.code);
     if(labVersion===null)return null;
   }

@@ -75,8 +75,8 @@ function overview(host,ctx){
   const recent=list(root.LabIntelData?.digest?.days).slice(0,3);
   const pulse=root.LabIntelData?.hotspots?.dailyOverview;
   const last=shift(asOf,-1);
-  const links=anchor('hotspot/projects','重大用电项目 →','dt-action')+anchor('hotspot/planning','AI＋规划工作台')+anchor('hotspot/assessment','项目复核')+
-    (data.projects.some(p=>p.id==='gd-turing')?anchor('hotspot/projects/gd-turing','广州试算示例'):'')+
+  const links=anchor('hotspot/projects','重大用电项目 →','dt-action')+anchor('hotspot/planning','AI＋规划工作台')+anchor('hotspot/assessment','查看方案已采纳项')+
+    (data.projects.some(p=>p.id==='gd-turing')?anchor('hotspot/assessment/gd-turing/example','广州试算示例'):'')+
     anchor('hotspot/daily','精选动态归档');
   host.innerHTML='<section class="dt-page">'+head('本期变化','按披露日期查看上次起报后新掌握的项目进度，核对计划与实际差异。',links)+
     '<div class="dt-period"><label>上次起报日 <input type="date" data-dt-start min="2000-01-01" max="'+last+'" value="'+shift(asOf,-30)+'"></label>'+
@@ -267,7 +267,7 @@ async function render(host,focus,detail,{digestItems}){
       const title='公开资料截至 '+data.asOf+'，可按披露日回看项目进度。仅用于核查，不自动调整预测。';
       mount.innerHTML='<section class="dt-page">'+head('重大用电项目',title,
         anchor('hotspot/review','待核线索'+(review.unavailable?'':' '+ctx.candidates.length),'dt-action')+
-        anchor('hotspot/assessment','项目复核与采纳 →'))+'<div data-dt-projects></div></section>';
+        anchor('hotspot/assessment','查看方案已采纳项 →'))+'<div data-dt-projects></div></section>';
       root.LabTrackingProjects.render(mount.querySelector('[data-dt-projects]'),{
         data,review,projectId:detail==='due'?'':detail,filter:detail==='due'?'due':''
       });

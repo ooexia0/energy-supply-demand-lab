@@ -264,7 +264,7 @@
       } catch {}
       try {
         const lit = await (await fetch('./data/literature/catalog.json')).json();
-        for (const p of (lit.papers || []).slice(0, 60)) {
+        for (const p of lit.papers || []) {
           rows.push({
             kind:'学术文献跟踪',
             name:p.title,
@@ -482,7 +482,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/updates">统一数据更新中心</a><a href="#data/sources-nav">国内外 84 个权威一手数据源官网导航与口径提示 →</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">35 项权威数据发布日历 ↗</a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/updates">统一数据更新中心</a><a href="#data/sources-nav">一手数据源<span data-dh-total="一手数据源官网"></span></a><a href="#literature">文献题录<span data-dh-total="学术文献跟踪"></span> ↗</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">数据发布日历<span data-dh-total="权威数据发布日历"></span></a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));
@@ -490,8 +490,14 @@
     let kind = '', shown = PAGE;
     const rows = await build();
     if (!mount.isConnected) return;
-    const kinds = [...new Set(rows.map(r => r.kind))];
-    kindsBox.innerHTML = ['', ...kinds].map(k => '<button type="button" data-kind="' + esc(k) + '" aria-pressed="' + (k === kind) + '">' + (k || '全部类别') + ' <small>' + (k ? rows.filter(r => r.kind === k).length : rows.length) + '</small></button>').join('');
+    const totals = new Map();
+    for (const r of rows) totals.set(r.kind, (totals.get(r.kind) || 0) + 1);
+    for (const el of mount.querySelectorAll('[data-dh-total]')) {
+      const n = totals.get(el.dataset.dhTotal);
+      el.textContent = n == null ? '（索引未载入）' : '（' + n + '）';
+    }
+    const kinds = [...totals.keys()];
+    kindsBox.innerHTML = ['', ...kinds].map(k => '<button type="button" data-kind="' + esc(k) + '" aria-pressed="' + (k === kind) + '">' + (k || '全部类别') + ' <small>' + (k ? totals.get(k) : rows.length) + '</small></button>').join('');
     function show() {
       const terms = clean(input.value).trim().split(/\s+/).filter(Boolean);
       const hits = rows.filter(r => (!kind || r.kind === kind) && terms.every(t => r.search.includes(t)));

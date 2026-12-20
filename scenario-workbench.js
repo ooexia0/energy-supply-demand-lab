@@ -179,7 +179,39 @@ function installed(){
     ...(root.LabRoundRecords?.has()?{lab:root.LabRoundRecords.snapshot()}:{}),
     book:selection(),reference:compare.id};
 }
+// 隆林记录覆盖多家企业的县域存量。旧研究包可复算，不能据此新增单项负荷。
+const isAggregate=p=>p?.id==='gx-longlin';
+function scopeIssue(items){
+  return items?.some(x=>Array.isArray(x?.settings?.projectRevisions)&&x.settings.projectRevisions.some(isAggregate))
+    ?'隆林县域合计涉及多家企业，不能作为单个项目修正。请按企业和装置核实后重新试算。':'';
+}
+// 参数文件与研究包均可能早于本版台账。按正式编号逐项交叉核对，不能依靠名称猜测。
+async function importIssue(items){
+  const known=scopeIssue(items);
+  if(known)return known;
+  const revisions=items.flatMap(x=>Array.isArray(x?.settings?.projectRevisions)?x.settings.projectRevisions:[]);
+  if(!revisions.length)return '';
+  try{
+    const resp=await root.fetch('./data/tracking/projects.json',{cache:'no-store'});
+    if(!resp.ok)throw Error();
+    const projects=(await resp.json()).projects;
+    const plans=root.ProjectCore.preset(get().current().source.project,'plan');
+    for(const e of revisions){
+      const p=projects.find(x=>x.id===e?.id);
+      if(!p||p.region!==e.region||p.name!==e.name||!p.events.some(x=>x.id===e.event))
+        return '项目、地区或进展与正式台账不一致，请核对对象和依据后再导入。';
+      if((p.legacyId||'')!==e.legacy||e.legacy&&plans.filter(x=>x.id===e.legacy&&x.region===p.region&&x.name===p.name).length!==1)
+        return '项目与公开计划编号不对应，请核实装置范围和预测已含量。';
+    }
+    return '';
+  }catch{return '项目台账暂不可用，尚未核实项目与计划编号。请稍后重试。'}
+}
+function checkProjectScope(items){
+  const issue=scopeIssue(items);
+  if(issue)throw Error(issue);
+}
 function restore(session,items,draft){
+  checkProjectScope(session.book?.items);
   if(session.risks)root.PeakRisk.validateBook(session.risks,session.book);
   if(session.endurance)root.Endurance.validateBook(session.endurance,session.risks);
   const savedCost=session.cost?duplicate(root.CostStudy.validate(session.cost)):null;
@@ -197,7 +229,7 @@ function restore(session,items,draft){
   compare.id=session.reference;Object.assign(study,session.study);
   linkPower();invalidateLong();editing=false;
 }
-const workspace={study,capture,installed,stamp,refresh,dirty,saved,downloaded,unverified,migrated,restore,setLabEditing,label};
+const workspace={study,importIssue,capture,installed,stamp,refresh,dirty,saved,downloaded,unverified,migrated,restore,setLabEditing,label};
 // 数字框失焦前也保护尚未提交的编辑。按需挂载浏览器的离开提示。
 const editSelector='[data-sc-field],[data-rfield],[data-msl],[data-limit],[data-sl]';
 root.document?.addEventListener?.('input',e=>{
@@ -250,7 +282,7 @@ function climate(r,o){
 function projectTrace(r,o,id='sum'){
   const entries=(o.projectRevisions||[]).filter(e=>id==='sum'||id===e.region);
   const active=entries.filter(e=>root.ProjectRevisions.allowed(e,r.edition));
-  const action=link('hotspot/assessment','AI＋规划 · 项目复核');
+  const action=link('hotspot/assessment','项目复核与已采纳项');
   if(!entries.length)return '<div class="sc sc-readout">'+action+'　按项目比较上版和本次安排，核实后另存方案。</div>';
   const details=active.map(e=>{
     const q=S.calculate(r,o,e.region,id==='sum'?r.common:r.areas[e.region].asOf);
@@ -429,6 +461,9 @@ function bind(host,redraw,b){
         const txt=await file.text();
         if(!host.isConnected)return;
         const record=JSON.parse(txt.replace(/^\uFEFF/,''));
+        const conflict=await importIssue([record]);
+        if(!host.isConnected)return;
+        if(conflict)throw Error(conflict);
         if(record.version!==edition(get().current())&&!root.confirm('资料版本不同。是否只导入参数，使用当前资料重算？')){input.value='';return}
         if(Object.hasOwn(record,'endurance')){
           if(!record.peakRisk)throw Error('连续保供参数缺少对应迎峰方案');
@@ -617,6 +652,7 @@ function security(host){
   root.LabBatch6Forecast.renderPeakSecurityCheck(host);
 }
 function forkProject(settings){
+  checkProjectScope([{settings}]);
   const reg=get().current(),choice=book(),from=choice.active;
   if(get().packageContext().pending||reg.edition!=='latest')throw Error('请先核对补录并使用最新资料。');
   S.validate(settings);
@@ -629,7 +665,7 @@ function forkProject(settings){
   if(conditions)risk.saveConditions(conditions);
   compare.id=from;linkPower();invalidateLong();refresh();
 }
-root.LabScenarioUI={mount,risk,forkProject,projectTrace,security,dirty,refresh,workspace,bar,bind,climate,projects,breakdown,linkPower,numericUpdate,invalidateLong,ready:()=>get().initialise(),
+root.LabScenarioUI={mount,risk,isAggregate,forkProject,projectTrace,security,dirty,refresh,workspace,bar,bind,climate,projects,breakdown,linkPower,numericUpdate,invalidateLong,ready:()=>get().initialise(),
   isLinked:()=>powerLinked,settings:()=>book().options,setPower,keepPower,powerPanel,afterPower,
   prepareLong,longChange,setPath,longPanel,exportMeta};
 })(globalThis);

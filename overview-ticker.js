@@ -20,9 +20,9 @@ function mount(el,items){
   const control=(key,text,path)=>'<button type="button" data-ot="'+key+'" aria-label="'+text+'" title="'+text+'">'+svg(path)+'</button>';
   panel.innerHTML='<strong>'+svg('M5 11a7 7 0 1 1 14 0c0 4 2 4 2 6H3c0-2 2-2 2-6M10 20q2 2 4 0')+'动态提醒</strong>'+
     '<button class="ovt-item" type="button" data-ot="detail" aria-live="off" aria-atomic="true"></button>'+
-    '<div class="ovt-controls">'+(n>1?'<span class="ovt-count"></span>'+control('prev','上一条动态','M6 15l6-6 6 6')+
-    control('play','暂停滚动','M8 5v14M16 5v14')+control('next','下一条动态','M6 9l6 6 6-6'):'')+
-    '<button class="ovt-all" type="button" data-ot="all">全部动态'+svg('M9 6l6 6-6 6')+'</button></div>';
+    '<div class="ovt-controls">'+(n>1?'<span class="ovt-count"></span>'+control('prev','上一条提醒','M6 15l6-6 6 6')+
+    control('play','暂停滚动','M8 5v14M16 5v14')+control('next','下一条提醒','M6 9l6 6 6-6'):'')+
+    '<button class="ovt-all" type="button" data-ot="all">全部提醒'+svg('M9 6l6 6-6 6')+'</button></div>';
   el.replaceChildren(panel);
   const item=panel.querySelector('.ovt-item'),play=panel.querySelector('[data-ot="play"]'),count=panel.querySelector('.ovt-count');
   function draw(step=0){

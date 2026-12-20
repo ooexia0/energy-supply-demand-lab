@@ -85,6 +85,8 @@ function renderReport(item,stale){
     (stage&&!stale?'<div class="sp-actions">'+button('apply','确认迁移旧版方案',true)+button('cancel','取消')+'</div>':'');
   else if(!result.ok)actions='<p class="sp-warning">'+(stage?'未恢复，原会话保留。请检查原平台版本、底表和模型参数。':'原会话未改动。请核对资料版本、补录及方案设置。')+
     (result.failed.length>8?' 已显示前 8 项，完整差异见核对报告。':'')+'</p>';
+  if(item.scopeIssue)actions='<p class="sp-warning">'+esc(item.scopeIssue)+' 仅提供历史复算与报告导出，当前方案保持不变。</p>'+
+    (stage?button('cancel','关闭核对'):'');
   return '<div class="sp-review'+(!result.ok?' sp-problem':'')+'"><div class="sp-top"><strong>'+mode+'　'+result.rows.length+' 项，'+status+'</strong>'+
     button('report','导出核对报告')+'</div>'+
     '<p>'+esc(t.name)+'　'+esc(t.version)+'　'+esc(created)+' 保存</p><p>'+esc(info(s))+'</p>'+
@@ -156,9 +158,12 @@ function mount(host,ws,b,draw){
       unchanged(key);
       const result=stage||!replay.ok?replay:await P.verify(body,env(b),current);
       unchanged(key);
+      const scopeIssue=await ws.importIssue(body.session.book.items);
+      unchanged(key);
       result.time=new Date().toISOString();
-      last={body,result,stage,mode:stage?'恢复前核对':replay.ok?'当前会话核对':'文件复算核对',
+      last={body,result,scopeIssue,stage,mode:stage?'恢复前核对':replay.ok?'当前会话核对':'文件复算核对',
         periods:edition(body.session,replay.local),stamp:key,revision:roll.packageContext().revision};
+      if(last.scopeIssue){say(last.scopeIssue,true);return}
       if(!stage&&result.ok&&other){
         say('所选文件与当前已纳入的内容一致，但并非最近生成的研究包。请选回“'+pending.name+'”核对。',true);
         return;
@@ -191,7 +196,7 @@ function mount(host,ws,b,draw){
           filename(last.body.session.study,'研究包核对报告','csv'),'text/csv');
       }else if(a==='cancel'){
         last=null;say('已取消恢复，原会话保留。');
-      }else if(a==='apply'&&last?.stage&&(last.result.ok||last.result.migration)){
+      }else if(a==='apply'&&last?.stage&&!last.scopeIssue&&(last.result.ok||last.result.migration)){
         unchanged(last.stamp);
         // 预检结果只对应已读取的那个文件。此后重新选择文件或改参数都需重新预检。
         const old=ws.capture(),items=roll.packageContext().local;

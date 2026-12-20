@@ -86,8 +86,8 @@ function headHTML(c){
   const old=c.asOf<offset(chinaDay(),-2)||c.latest&&c.latest<offset(c.asOf,-6);
   return '<section class="ob-section" aria-label="近期要点"><div class="ob-top"><div class="ob-brand">'+
     '<h2>'+icon+'近期要点</h2><small class="ob-origin">'+source+'</small><span>截至 '+esc(c.asOf)+'</span></div>'+
-    '<div class="ob-tools">'+review+'<button type="button" data-ob-open="all">全部要点 →</button>'+
-    '<button type="button" data-ob-memory>研究记忆</button><a href="#hotspot/planning">AI＋规划工作台 →</a></div></div>'+
+    '<div class="ob-tools">'+review+'<button type="button" data-ob-open="all">全部提醒 →</button>'+
+    '<a href="#hotspot/daily">全部收录动态 →</a><button type="button" data-ob-memory>研究记忆</button><a href="#hotspot/planning">AI＋规划工作台 →</a></div></div>'+
     (old?'<p class="ob-stale">当前显示已归档资料。'+(c.latest?'最近披露日为 '+esc(c.latest)+'。':'')+'</p>':'')+
     (c.headline?'<p class="ob-lead">'+esc(c.headline)+'</p>':'')+
     (c.focus.length?'<div class="ob-grid">'+c.focus.map(card).join('')+'</div>':
@@ -118,7 +118,7 @@ function dialog(host,c){
   d.className='ob-dialog';d.setAttribute('aria-label','动态详情与复核提醒');
   const scopes=[['all','全部'],['focus','重点'],['seven','近7日'],['review','复核安排'],
     ...[...new Set(c.pool.map(channel))].map(k=>[k,k])];
-  d.innerHTML='<div class="ob-title"><div><h2>动态与关注事项</h2><p>近30日公开资料及复核安排　·　截至 '+esc(c.asOf)+'</p></div>'+
+  d.innerHTML='<div class="ob-title"><div><h2>全部提醒</h2><p>近30日公开资料及复核安排　·　截至 '+esc(c.asOf)+'</p></div>'+
     '<button type="button" data-ob-close>关闭</button></div>'+
     '<div class="ob-filter"><div><select aria-label="筛选动态" data-ob-scope>'+scopes.map(([k,t])=>
       '<option value="'+esc(k)+'">'+esc(t)+'（'+filter(c,k).length+'）</option>').join('')+
@@ -181,7 +181,7 @@ async function mount(banner,host){
     if(c.ticker.length){
       cleanup=root.LabOverviewTicker.mount(banner,c.ticker);
       if(stopped)banner.querySelector('[data-ot="play"][aria-label="暂停滚动"]')?.click();
-    }else banner.innerHTML='<a href="#hotspot">动态跟踪　查看项目进展与数据日历 →</a>';
+    }else banner.innerHTML='<a href="#hotspot">动态跟踪　查看供需动态与项目进展 →</a>';
     if(updated){
       const label=host.querySelector('.ob-brand');
       if(label)label.insertAdjacentHTML('beforeend','<span role="status" class="ob-updated">要点已更新</span>');

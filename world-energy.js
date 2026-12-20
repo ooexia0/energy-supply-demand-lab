@@ -397,19 +397,15 @@
     return (
       '<div class="we-suff-list">' +
       items.map(([fuel, prod, cons, suff]) => {
-        const hasCons = Number.isFinite(cons) && cons > 0.5;
-        const barPct = Number.isFinite(suff) ? Math.min(100, Math.max(0, suff)) : 0;
-        const tag = !hasCons
-          ? '消费极少或未单列'
-          : suff >= 105
-            ? '净出口资源国（自给率 ' + suff.toFixed(0) + '%）'
-            : suff >= 85
-              ? '基本自给（' + suff.toFixed(0) + '%）'
-              : '对外净进口依赖（自给率 ' + suff.toFixed(0) + '%）';
+        const missing = ![prod, cons, suff].every(Number.isFinite);
+        const valid = !missing && prod >= 0 && cons > 0 && suff >= 0;
+        const tag = missing ? '自给率缺测' : !valid ? '自给率不适用' : '自给率 ' + fmtPct(suff);
+        const bar = valid ? '<div class="we-suff-track"><i style="width:' + Math.min(100, suff).toFixed(1) +
+          '%" class="' + (suff >= 100 ? 'is-export' : '') + '"></i></div>' : '';
         return (
           '<div class="we-suff-item">' +
             '<div class="we-suff-head"><strong>' + fuel + '</strong><span>产量 ' + fmt(prod, 1) + ' TWh / 消费 ' + fmt(cons, 1) + ' TWh · <b>' + tag + '</b></span></div>' +
-            '<div class="we-suff-track"><i style="width:' + barPct.toFixed(1) + '%" class="' + (suff >= 100 ? 'is-export' : '') + '"></i></div>' +
+            bar +
           '</div>'
         );
       }).join('') +
@@ -967,7 +963,7 @@
         '<div class="pl-bottom">' +
           '<section>' +
             '<h3>' + esc(econ.name) + ' 一次化石能源生产与自给率（' + (s.primaryYear || 2025) + ' 年）</h3>' +
-            '<p>按热值统一折算为太瓦时（TWh），对比本国上游煤炭、原油与天然气一次产量及国内一次消费量；自给率高于 100% 表示净出口资源国，低于 100% 反映对外进口依赖程度。</p>' +
+            '<p>产量和消费量按热值折为太瓦时（TWh）。自给率按产量与消费量之比列示，进度条以 100% 为上限。缺测值不作推算，判断净进出口还需核对贸易和库存数据。</p>' +
             renderSelfSufficiency(s) +
             '<p class="pl-origin">' +
               (world.sources || []).slice(0, 4).map(src => link(src.url, src.name)).join(' · ') +

@@ -301,12 +301,13 @@ function filterCatalog(list,g,words){
     if(g&&x.group!==g)return false;
     if(!tokens.length)return true;
     const tag=x.round?'第'+x.round+'轮':'';
-    const data=[groups[x.group-1],x.href,x.title,x.page,x.note,x.stage,hints[x.round],subjectTerms[x.round],tag,registry?.updateTerms?.(x.href)].join(' ').normalize('NFKC').toLowerCase();
+    const data=[groups[x.group-1],x.href,x.title,x.page,x.note,x.stage,x.aliases,hints[x.round],subjectTerms[x.round],tag,registry?.updateTerms?.(x.href)].join(' ').normalize('NFKC').toLowerCase();
     return tokens.every(names=>names.some(word=>data.includes(word)));
   });
 }
 function renderDirectory(host,ctx){
-  const usable=catalog(ctx.pages,ctx.rounds).filter(x=>x.title&&localHref(x.href));
+  // 业务检索与全站索引使用相同地址。旧版验收与自检仍按原始登记复验。
+  const usable=(root.LabDirectory?.taskEntries?.()||catalog(ctx.pages,ctx.rounds)).filter(x=>x.title&&localHref(x.href));
   const changes=(title,list)=>more(title,table(['轮次','改进','操作','对应页面'],
     (list||[]).map(([n,name,paths,op])=>[n,name,op,paths]),
     (v,i)=>i===3?v.map(path=>{const item=usable.find(x=>x.href===path);return item?href(path,item.title):''}).filter(Boolean).join('、'):e(v)));

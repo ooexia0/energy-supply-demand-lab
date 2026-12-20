@@ -748,7 +748,7 @@
     });
   }
 
-  // 6. 【数据】→ 国内外 84 个权威一手数据源网站分类导航
+  // 6. 【数据】→ 国内外一手数据源网站分类导航
   function renderPrimarySourcesNav(mount) {
     mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在读取国内外权威一手数据源网站导航…</p></div>';
     fetchJson('./data/sources/primary-sources-directory.json').then(dir => {
@@ -756,7 +756,8 @@
       const cats = dir.categories || [];
       const catMap = new Map(cats.map(c => [c.id, c.name]));
       const sites = dir.sites || [];
-      const counts = dir.stats?.byCategory || {};
+      const counts = new Map();
+      for (const site of sites) counts.set(site.categoryId,(counts.get(site.categoryId) || 0) + 1);
 
       let activeCat = '';
       let activeScope = '';
@@ -767,13 +768,13 @@
           '<div class="b1-toolbar">' +
             '<div class="b1-pills" role="group" aria-label="国内外范围筛选">' +
               '<button type="button" data-src-scope="" aria-pressed="true">全部一手源 (' + sites.length + ')</button>' +
-              '<button type="button" data-src-scope="domestic" aria-pressed="false">国内官方与行业源 (' + (dir.stats?.domesticSites || 42) + ')</button>' +
-              '<button type="button" data-src-scope="international" aria-pressed="false">国际组织与各国电网 (' + (dir.stats?.internationalSites || 42) + ')</button>' +
+              '<button type="button" data-src-scope="domestic" aria-pressed="false">国内官方与行业源 (' + sites.filter(s=>s.scope==='domestic').length + ')</button>' +
+              '<button type="button" data-src-scope="international" aria-pressed="false">国际组织与各国电网 (' + sites.filter(s=>s.scope==='international').length + ')</button>' +
             '</div>' +
-            '<div class="b1-pills" role="group" aria-label="八大机构类别筛选">' +
+            '<div class="b1-pills" role="group" aria-label="机构类别筛选">' +
               '<button type="button" data-src-cat="" aria-pressed="true">全部 ' + cats.length + ' 大类别</button>' +
               cats.map(c =>
-                '<button type="button" data-src-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) + ' (' + (counts[c.id] || 0) + ')</button>'
+                '<button type="button" data-src-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) + ' (' + (counts.get(c.id) || 0) + ')</button>'
               ).join('') +
             '</div>' +
             '<label class="b1-search"><span>按省区、国家、电网或指标检索官网</span>' +
@@ -798,7 +799,7 @@
           return words.every(w => hay.includes(w));
         });
 
-        statusEl.textContent = '共匹配 ' + filtered.length + ' / ' + sites.length + ' 个官方一手数据源门户（100% 排除二次转载门户）';
+        statusEl.textContent = '共匹配 ' + filtered.length + ' / ' + sites.length + ' 个一手数据源网站';
         gridEl.innerHTML = filtered.length ? filtered.map(s =>
           '<article class="b1-site-card">' +
             '<div class="b1-site-top">' +

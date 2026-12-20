@@ -30,7 +30,8 @@ function publishedManifest(){
     const hash=createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex').slice(0,12);
     return [f,'./'+f.slice(0,-3)+'.'+hash+'.js'];
   }));
-  return {...known,'research-scenarios.js':'./research-scenarios.71e6bb072908.js',
+  return {...known,'stage-governance.js':'./stage-governance.08584ef0ec37.js',
+    'research-scenarios.js':'./research-scenarios.71e6bb072908.js',
     'rolling-study.js':'./rolling-study.6a631b27e7b1.js','site-check.js':'./site-check.30585ae8e757.js'};
 }
 module.exports={assertArchive,assertReexport,publishedManifest};

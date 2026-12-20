@@ -47,7 +47,7 @@ function studyText(p,record,asOf,form,result){
   }
   material.push('','二、单项目试算假设（未经采纳）');
   if(result){
-    if(!form.elements.oldStart.value)material.push('上版未单列该事件，行业趋势已含量仍需复核。');
+    if(!form.elements.oldStart.value)material.push('上版起始日未填，试算按零对照。原预测已含量仍需复核。');
     for(const field of form.querySelectorAll('input,select')){
       const v=field.tagName==='SELECT'?field.selectedOptions[0].textContent:field.value;
       if(v)material.push(field.parentNode.firstChild.textContent+'　'+v);
@@ -62,7 +62,14 @@ function studyText(p,record,asOf,form,result){
   return material.join('\n');
 }
 let draft=null;
-async function open(host,p,asOf){
+function publishedEvents(p,asOf){
+  // 两个试算入口都从正式台账读取。披露日期相同时，优先采用台账中较后的进展。
+  return [...p.events].reverse().filter(t=>t.published&&t.published<=asOf&&(!t.date||t.date<=asOf))
+    .map(t=>({...t,sources:t.sources.filter(s=>s.published&&s.published<=asOf&&s.url)}))
+    .filter(t=>t.sources.length).sort((a,b)=>b.published.localeCompare(a.published));
+}
+async function open(host,p,asOf,onReview){
+  p={...p,events:publishedEvents(p,asOf)};
   const box=document.createElement('dialog');
   box.className='tw-panel';
   box.setAttribute('aria-label','单项目分月试算与规划复核');
@@ -79,10 +86,9 @@ async function open(host,p,asOf){
   const preset=study?.plan?.find(x=>x.id===p.legacyId&&p.events.some(e=>e.planned===x.start));
   const initial=preset?'launch':p.events.some(e=>/检修|复产/.test(e.type))?'outage':
     p.events.some(e=>/关停|拆除|退出|退役/.test(e.type))?'exit':'launch';
-  const sample=preset&&p.id==='gd-turing';
   const body=box.querySelector('.tw-body');
   body.innerHTML='<div class="tw-split"><section><h4>单项目情景</h4>'+
-    '<p>比较两版假设。点击“带入预测复核”才会暂存本次试算，直接关闭即清空。</p>'+
+    '<p>台账资料截至 '+esc(asOf)+'。点击“带入预测复核”才会暂存本次试算，直接关闭即清空。</p>'+
     '<form autocomplete="off"><div class="tw-fields"><label>项目变化<select name="mode">'+options(initial)+'</select></label>'+
     input('year','试算年份','number',preset?.start.slice(0,4)||String(+asOf.slice(0,4)+1),'max="2100"')+
     '</div><div data-tw-fields></div></form>'+
@@ -103,20 +109,20 @@ async function open(host,p,asOf){
       if(draft&&draft.id!==p.id&&!root.confirm('将替换上一条待复核试算，已保存的方案不受影响。'))return;
       draft=newDraft;
       box.close();
-      root.location.hash='hotspot/assessment';
+      if(onReview)onReview();
+      else root.location.hash='hotspot/assessment/'+encodeURIComponent(p.id);
     }catch(e){body.querySelector('[data-tw-status]').textContent=e.message}
   };
   function draw(){
     const launch=mode.value==='launch',outage=mode.value==='outage',base=launch&&preset;
-    const first=base?preset.start+'-01':'';
     const pct='max="100"';
-    fields.innerHTML='<p class="tw-note">'+(base?'年用电上限和计划月来自公开审查。月初投产、70%利用水平、6个月线性爬坡'+(sample?'及推迟至5月':'')+'均为示例假设。':
+    fields.innerHTML='<p class="tw-note">'+(base?'公开审查列出年用电上限和计划月（'+esc(preset.start)+'）。具体投产日、利用水平和爬坡期需另行核实。':
       launch?'按年用电基准、利用水平和各月运行天数计算，投产月起线性爬坡。':
       '按停产前后负荷差与各月停运天数计算。'+(outage?'恢复日按恢复正常生产计算。':'仅计算所选退出装置。'))+'</p>'+
-      '<div class="tw-fields">'+input('oldStart','上版起始日','date',first)+input('newStart','本次起始日','date',sample&&launch?'2027-05-01':first)+
+      '<div class="tw-fields">'+input('oldStart','上版起始日','date')+input('newStart','本次起始日','date')+
       (outage?input('oldEnd','上版恢复日','date')+input('newEnd','本次恢复日','date'):'')+
       (launch?input('annual','年用电基准（万千瓦时）','number',base?preset.cap:'')+
-        input('utilization','稳定利用水平（%）','number',base?70:'',pct)+input('ramp','线性爬坡（月）','number',base?6:'','max="120"'):
+        input('utilization','稳定利用水平（%）','number','',pct)+input('ramp','线性爬坡（月）','number','','max="120"'):
         input('runningMW','运行平均负荷（MW）')+input('residualMW','停运保留负荷（MW）'))+
       '</div><p>上版未计入该事件时，留空上版日期。需另核实模型趋势是否已包含相应用电。</p>'+
       (launch?'<details><summary>指定峰日网供同时负荷（可选）</summary><div class="tw-fields">'+input('peakDate','指定峰日','date')+
@@ -151,7 +157,13 @@ async function open(host,p,asOf){
     brief.hidden=false;brief.focus();brief.select();
     brief.scrollIntoView({block:'nearest'});
   };
-  draw();update();
+  const previous=onReview&&draft?.id===p.id?draft.params:null;
+  if(previous)mode.value=previous.mode;
+  draw();
+  if(previous)for(const field of form.querySelectorAll('input')){
+    field.value=field.name==='ramp'?previous.ramp.length:previous[field.name]??'';
+  }
+  update();
 }
-root.LabTrackingWorksheet={open,get:()=>draft,clear:()=>{draft=null}};
+root.LabTrackingWorksheet={open,publishedEvents,get:()=>draft,clear:()=>{draft=null}};
 })(window);

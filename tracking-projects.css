@@ -80,6 +80,8 @@
 .tp-actions{gap:8px 20px;margin-top:14px}
 .tp-actions a,.tp-line a{text-decoration:none;font-weight:600;font-size:13px}
 .tp-actions a:hover,.tp-line a:hover{text-decoration:underline}
+.tp-review a,.tp-review button{font-size:13.5px;padding:7px 14px}
+.tp-review a{background:var(--tp-teal);color:#fff;border-radius:7px}
 .tp-wrap button.tp-study{margin-top:12px;color:#fff;background:#006c61;border:1px solid #006c61;font-size:13.5px}
 .tp-wrap button.tp-study:hover:not(:disabled){background:#07544b}
 .tp-wrap .tw-panel{position:fixed;inset:0;width:min(985px,94vw);max-width:none;max-height:91vh;max-height:91dvh;overflow:auto;padding:0;margin:auto;background:white;color:var(--tp-text);border:1px solid #becfce;border-radius:14px;box-shadow:0 18px 55px #06262135;text-align:left;overscroll-behavior:contain;scrollbar-width:thin}

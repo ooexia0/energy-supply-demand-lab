@@ -132,3 +132,8 @@
 @media (max-width:900px){.hs-mast,.hs-tool-grid,.hs-two,.hs-judgments,.hs-charts{grid-template-columns:1fr}.hs-sources ol{columns:1}.hs-kpis{grid-template-columns:1fr 1fr 1fr}}
 .hs-presets{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 @media (max-width:600px){.hs-chain{grid-template-columns:1fr}.hs-chain li{margin-right:0}.hs-chain li::after{display:none}.hs-kpis{grid-template-columns:1fr}.hs-presets{grid-template-columns:1fr}.hs-bar{grid-template-columns:1fr 46px}.hs-bar>span{grid-column:1/-1}}
+
+.dg-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.dg-fields label{display:grid;min-width:0;gap:5px;color:#36546a;font-size:13px;font-weight:600}
+.dg-fields select,.dg-fields input{min-width:0;width:100%;font:inherit;color:#183c4a;background:white;border:1px solid #c5d6da;border-radius:6px;padding:8px}
+.gov-digest-stats [data-dg-clear]{margin-left:auto}

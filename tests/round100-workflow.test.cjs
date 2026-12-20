@@ -97,6 +97,23 @@ test('旧程序只迁移已核实的历史包，当前包逐项回读，未知�
   }
 });
 
+test('变更索引后仅接受已核验的上一版工作台脚本，模型和参数仍逐项核对',async()=>{
+  const {L,P,api}=await makeDock();
+  const {source,publicRows}=L.packageContext();
+  const env={manifest,source,publicRows,api,bench:json('data/forecast/dual-scale-forecast-benchmarks.json')};
+  const session=(await P.read(read('docs/branch1-round100-standard.json'))).session;
+  const previous={...manifest,'stage-governance.js':'./stage-governance.08584ef0ec37.js'};
+  const pkg=await P.read(await P.save(session,{...env,manifest:previous}));
+  const check=await P.verify(pkg,env);
+  assert.equal(check.migration,true);
+  assert.equal(check.failed.length,1);
+  assert.equal(check.labVersion,100);
+  const other={...manifest,'stage-governance.js':'./stage-governance.unknown.js'};
+  const alien=await P.read(await P.save(session,{...env,manifest:other}));
+  assert.equal((await P.verify(alien,env)).migration,false);
+  assert.equal((await P.verify(pkg,{...env,manifest:other})).migration,false);
+});
+
 test('试用版检索轮次与原页面一致，目录仍含91项',()=>{
   const records=require('../lab-records'),G=require('../stage-governance');
   const table=f=>read('docs/'+f+'.csv').trim().split(/\r?\n/).slice(1).map(l=>l.slice(1,-1).split('","'));

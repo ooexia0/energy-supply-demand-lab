@@ -97,7 +97,10 @@ test('原功能与页面索引仍可多词筛选、重置及跳转业务索引',
   shell.LabDirectory.render(mount,shell.LabTopics.sections,k=>k);
   const field=mount.querySelector('input[type="search"]'),results=mount.querySelector('#page-results');
   const all=new Set(routes(results.innerHTML));
-  assert.equal(all.size,pages.length+records.rounds.length);
+  for(const page of pages)assert.ok(all.has(page.href),page.href);
+  for(const item of records.rounds)assert.ok(all.has('#load/lab/'+item.round));
+  assert.ok(all.has('#hotspot/daily')&&all.has('#hotspot/review')&&all.has('#data/sources-nav'));
+  assert.equal(all.size,shell.LabDirectory.registry().length);
   field.value='第 63 轮 归因';field.input();
   assert.deepEqual([...new Set(routes(results.innerHTML))],['#load/lab/63']);
   assert.equal(mount.querySelector('[data-business]').href,'#load/lab/48/0?q='+encodeURIComponent(field.value));

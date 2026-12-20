@@ -7,58 +7,17 @@ import csv
 from datetime import date, timedelta
 import io
 import json
-import os
 from pathlib import Path
-import sys
 import tempfile
 import unittest
-from urllib.parse import unquote, urlsplit
+from browser_case import ROOT, LabBrowser, expect
 
-try:
-    from playwright.sync_api import Error, expect, sync_playwright
-except ImportError:
-    sync_playwright = None
-
-
-ROOT = Path(__file__).resolve().parents[1]
-# No server is started. Resolve every request from the staged bundle and test
-# relative paths under a subdirectory, as on the public site.
-BASE = "http://127.0.0.1/energy-supply-demand-lab/"
 PROJECT = '[data-tp-project="hn-kaimeite"]'
 AREA = '[data-tp-region="hn"]'
 FORECAST = '[data-sc-field="includeProjects"]'
 
 
-@unittest.skipUnless(sync_playwright, "Requires the optional playwright package")
-class TrackingUI(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        runner = sync_playwright().start()
-        cls.addClassCleanup(runner.stop)
-        chromium = runner.chromium
-        if Path(chromium.executable_path).is_file():
-            cls.browser = chromium.launch(headless=True, executable_path=chromium.executable_path)
-        else:
-            try:
-                cls.browser = chromium.launch(headless=True, channel="chrome")
-            except Error as exc:
-                if "not found" in str(exc) or "doesn't exist" in str(exc):
-                    raise unittest.SkipTest("Install Chromium or Chrome for offline UI tests") from exc
-                raise
-        cls.addClassCleanup(cls.browser.close)
-        if "TRACKING_SITE_DIR" in os.environ:
-            cls.site = Path(os.environ["TRACKING_SITE_DIR"]).resolve()
-        else:
-            sys.path.insert(0, str(ROOT / "scripts"))
-            try:
-                from package_site import _stage
-            finally:
-                sys.path.pop(0)
-            staging = tempfile.TemporaryDirectory(prefix="tracking-ui-")
-            cls.addClassCleanup(staging.cleanup)
-            cls.site = Path(staging.name).resolve()
-            _stage(ROOT, cls.site)
-
+class TrackingUI(LabBrowser):
     def test_packaged_public_files(self):
         folder = self.site / "data" / "tracking"
         self.assertEqual({f.name for f in folder.iterdir()}, {"projects.json", "candidates.json", "planning.json"})
@@ -68,73 +27,6 @@ class TrackingUI(unittest.TestCase):
         self.assertIsInstance(review["candidates"], list)
         self.assertNotIn("archive", review)
         self.assertNotIn("decisions", review)
-
-    def setUp(self):
-        context = self.browser.new_context(
-            viewport={"width": 1380, "height": 900}, locale="zh-CN",
-            timezone_id="Asia/Shanghai", service_workers="block", accept_downloads=True,
-        )
-        self.addCleanup(context.close)
-        self.issues = []
-        self.responses = {}
-        context.route("**/*", self.serve)
-        self.page = context.new_page()
-        self.page.set_default_timeout(10_000)
-        self.page.on("pageerror", lambda error: self.issues.append(str(error)))
-        self.page.add_init_script("""
-          window.__trackingStorageWrites = [];
-          for (const [obj, method] of [[Storage.prototype, 'setItem'], [indexedDB, 'open']]) {
-            const fn = obj[method];
-            obj[method] = function (...args) {
-              window.__trackingStorageWrites.push(method + ' ' + args[0]);
-              return fn.apply(this, args);
-            };
-          }
-        """)
-
-    def serve(self, route):
-        req = route.request
-        if req.method != "GET" or not req.url.startswith(BASE):
-            self.issues.append(f"unexpected request: {req.method} {req.url}")
-            route.abort()
-            return
-        name = unquote(urlsplit(req.url[len(BASE):]).path) or "index.html"
-        if name in self.responses:
-            route.fulfill(**self.responses[name])
-            return
-        path = (self.site / name).resolve()
-        if not path.is_relative_to(self.site) or not path.is_file():
-            self.issues.append("missing local file: " + name)
-            route.fulfill(status=404, body="")
-            return
-        route.fulfill(path=path)
-
-    def tearDown(self):
-        if self.page.url.startswith(BASE):
-            self.assertEqual(self.page.evaluate(
-                "() => [localStorage.length, sessionStorage.length, ...window.__trackingStorageWrites]"
-            ), [0, 0])
-        self.assertEqual(self.issues, [])
-
-    def goto(self, address, selector):
-        page = self.page
-        if page.url == "about:blank":
-            page.goto(BASE + address)
-        else:
-            page.evaluate("(dest) => {location.hash = dest}", address)
-        self.ready(address, selector)
-
-    def ready(self, address, selector):
-        page = self.page
-        expect(page.locator("#main-content " + selector).first).to_be_visible(timeout=15_000)
-        self.assertEqual(urlsplit(page.url).fragment, address[1:])
-        if address.startswith("#hotspot"):
-            expect(page.locator('[data-nav="hotspot"][aria-current="page"]')).to_have_text("动态跟踪")
-            expect(page.locator('#subbar [aria-current="page"]')).to_have_count(1)
-        self.assertEqual(page.locator("[data-module-retry]").count(), 0)
-        self.assertLessEqual(page.evaluate(
-            "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
-        ), 1, address)
 
     def test_confirm_legacy_study_and_reopen_download(self):
         self.goto("#load/scenarios", "[data-study-action=save]")
@@ -366,7 +258,7 @@ class TrackingUI(unittest.TestCase):
         self.assertNotIn("74693", m.locator("[name=text]").input_value())
         expect(m.locator("[name=kind]")).to_have_value("待办")
         m.locator("[data-rm=close]").click()
-        self.goto("#hotspot/assessment", "[data-pr-cover]")
+        self.open_launch_review()
         p.locator("[data-pr-reason]").fill("私有说明不得写入")
         p.locator("[data-pr-remember]").click()
         self.assertNotIn("私有说明", m.locator("[name=text]").input_value())
@@ -475,6 +367,209 @@ class TrackingUI(unittest.TestCase):
         expect(page.locator('[role="alert"]').first).to_contain_text("待核线索")
         expect(page.locator('.dt-figures a[href="#hotspot/review"] strong')).to_have_text("—")
 
+    def test_project_review_keeps_selected_site_without_a_draft(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 843})
+        self.goto("#hotspot/projects/yn-honghe", ".tp-detail")
+        link = page.locator('.tp-detail a[href="#hotspot/assessment/yn-honghe"]')
+        expect(link).to_have_text("核对本项目")
+        link.click()
+        self.ready("#hotspot/assessment/yn-honghe", "[data-pr-edit]")
+        review = page.locator("[data-pr-content]")
+        expect(review).to_contain_text("云南宏合低碳铝项目")
+        expect(review).to_contain_text("同名")
+        expect(review).to_contain_text("不含云南宏桥其他厂区")
+        expect(review).not_to_contain_text("图灵新智运")
+        expect(review.locator("[data-pr-apply]")).to_have_count(0)
+        review.locator("[data-pr-edit]").click()
+        expect(page.locator('.tw-panel [name="newStart"]')).to_have_value("")
+        expect(page.locator("[data-tw-next]")).to_be_disabled()
+        page.locator("[data-tw-close]").click()
+        page.locator('.pr-page a[href="#hotspot/projects/yn-honghe"]').first.click()
+        self.ready("#hotspot/projects/yn-honghe", ".tp-detail")
+        expect(page.locator(".tp-detail h3")).to_have_text("云南宏合低碳铝项目")
+
+    def test_review_chooser_requires_explicit_example_and_preserves_unrelated_draft(self):
+        page = self.page
+        self.goto("#hotspot/assessment", ".pr-page")
+        expect(page.locator("[data-pr-cover]")).to_have_count(0)
+        expect(page.locator("[data-pr-project]")).to_have_value("")
+        expect(page.locator(".pr-ledger")).to_contain_text("尚未采纳")
+        page.locator('[href="#hotspot/assessment/gd-turing/example"]').click()
+        self.ready("#hotspot/assessment/gd-turing/example", ".pr-sensitivity")
+        expect(page.locator(".pr-sensitivity")).to_contain_text("-1,336.35")
+        expect(page.locator(".pr-sensitivity")).to_contain_text("+2,462.98")
+        page.locator("[data-pr-cover]").select_option("none")
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        self.goto("#hotspot/assessment", "[data-pr-project]")
+        page.locator("[data-pr-project]").select_option("yn-honghe")
+        page.locator("[data-pr-open]").click()
+        self.ready("#hotspot/assessment/yn-honghe", "[data-pr-edit]")
+        page.locator("[data-pr-edit]").click()
+        self.fill_launch_trial()
+        page.locator("[data-tw-next]").click()
+        self.ready("#hotspot/assessment/yn-honghe", "[data-pr-cover]")
+        expect(page.locator("[data-pr-cover]")).to_have_value("")
+        expect(page.locator("[data-pr-content]")).to_contain_text("同名")
+        self.goto("#hotspot/assessment", "[data-pr-project]")
+        expect(page.locator("[data-pr-cover]")).to_have_count(0)
+        expect(page.locator('[href="#hotspot/assessment/yn-honghe"]')).to_contain_text("继续")
+        self.goto("#hotspot/assessment/hn-kaimeite", "[data-pr-edit]")
+        expect(page.locator("[data-pr-content]")).to_contain_text("海南凯美特")
+        expect(page.locator("[data-pr-content]")).not_to_contain_text("云南宏合")
+        self.goto("#hotspot/assessment/yn-honghe", "[data-pr-cover]")
+        page.locator("[data-pr-discard]").click()
+        expect(page.locator("[data-pr-content]")).to_contain_text("云南宏合")
+        expect(page.locator("[data-pr-cover]")).to_have_count(0)
+
+    def fill_launch_trial(self):
+        review = self.page.locator("dialog.tw-panel")
+        for key, value in dict(year="2027", oldStart="2027-02-01", newStart="2027-05-01",
+                               annual="7629.33", utilization="70", ramp="6").items():
+            review.locator(f'[name="{key}"]').fill(value)
+
+    def open_launch_review(self):
+        self.goto("#hotspot/projects/gd-turing", "[data-tp-study]")
+        self.page.locator("[data-tp-study]").click()
+        self.fill_launch_trial()
+        self.page.locator("[data-tw-next]").click()
+        self.ready("#hotspot/assessment/gd-turing", "[data-pr-cover]")
+
+    def adopt_launch_review(self, reason):
+        page = self.page
+        page.locator("[data-pr-reason]").fill(reason)
+        for key in ("scope", "date", "confirm"):
+            page.locator(f"[data-pr-{key}]").check()
+        page.locator("[data-pr-apply]").click()
+        self.ready("#hotspot/assessment/gd-turing/2027", "[data-pr-remove]")
+
+    def test_example_keeps_teaching_numbers_after_same_year_revision(self):
+        page = self.page
+        self.open_launch_review()
+        page.locator("[data-pr-cover]").select_option("prior")
+        self.adopt_launch_review("已按二月上版核实，改用五月情景")
+        self.goto("#hotspot/assessment/gd-turing/example", "[data-pr-cover]")
+        teaching = page.locator(".pr-sensitivity")
+        expect(teaching).to_contain_text("-1,336.35")
+        expect(teaching).to_contain_text("+2,462.98")
+        expect(page.locator("[data-pr-result]")).to_contain_text("+3,799.34")
+        page.locator("[data-pr-cover]").select_option("prior")
+        expect(page.locator(".pr-metrics strong").first).to_have_text("0.00")
+        page.locator("[data-pr-cover]").select_option("none")
+        expect(page.locator(".pr-metrics strong").first).to_have_text("+3,799.34")
+        expect(teaching).to_contain_text("-1,336.35")
+        expect(teaching).to_contain_text("+2,462.98")
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+
+    def test_example_uses_active_plan_for_adoption_only(self):
+        page = self.page
+        self.goto("#load/projects", FORECAST)
+        page.locator(FORECAST).check()
+        for key, value in (("delay", "2"), ("util", "55")):
+            control = page.locator(f"[data-sc-field={key}]")
+            control.fill(value)
+            control.blur()
+            expect(control).to_have_value(value)
+        self.goto("#hotspot/assessment/gd-turing/example", "[data-pr-cover]")
+        expect(page.locator("[data-pr-cover]")).to_have_value("catalog")
+        expect(page.locator(".pr-metrics strong").first).to_have_text("+177.15")
+        expect(page.locator(".pr-sensitivity")).to_contain_text("-1,336.35")
+        expect(page.locator(".pr-sensitivity")).to_contain_text("+2,462.98")
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        self.adopt_launch_review("已核对统一计划和项目进度，按当前方案变化另存")
+        expect(page.locator(".pr-metrics strong").first).to_have_text("+177.15")
+        expect(page.locator(".pr-sensitivity")).to_have_count(0)
+        self.goto("#load/monthly", "[data-project-trace]")
+        expect(page.locator("[data-project-trace]")).to_contain_text("+177.15")
+
+    def test_same_day_events_and_cutoff_agree_from_project_and_review(self):
+        tracking = json.loads((self.site / "data/tracking/projects.json").read_text(encoding="utf-8"))
+        cutoff = tracking["asOf"]
+        later = date.fromisoformat(cutoff) + timedelta(days=1)
+        self.responses["data/tracking/candidates.json"] = {"json": dict(asOf=later.isoformat(), candidates=[], reviews=[])}
+        page = self.page
+        drafts = []
+        for selector in ("[data-tp-study]", "[data-pr-edit]"):
+            self.goto("#hotspot/projects/yn-muguang", "[data-tp-study]")
+            if selector == "[data-pr-edit]":
+                page.locator('.tp-detail a[href="#hotspot/assessment/yn-muguang"]').click()
+            page.locator(selector).click()
+            sheet = page.locator("dialog.tw-panel")
+            expect(sheet.locator("[name=mode]")).to_have_value("exit")
+            for key, value in dict(year="2027", newStart="2027-02-15", runningMW="11", residualMW="1").items():
+                sheet.locator(f'[name="{key}"]').fill(value)
+            sheet.locator("[data-tw-next]").click()
+            self.ready("#hotspot/assessment/yn-muguang", "[data-pr-cover]")
+            drafts.append(page.evaluate("LabTrackingWorksheet.get()"))
+            page.locator("[data-pr-discard]").click()
+        self.assertEqual([d["event"] for d in drafts], ["yn-muguang-retire"] * 2)
+        self.assertEqual([d["asOf"] for d in drafts], [cutoff] * 2)
+        self.assertEqual(drafts[0], drafts[1])
+
+    def test_county_aggregate_is_never_adopted_as_a_project(self):
+        page = self.page
+        self.goto("#hotspot/assessment/gx-longlin", ".pr-page")
+        expect(page.locator("[data-pr-content]")).to_contain_text("县域")
+        page.locator("[data-pr-edit]").click()
+        self.fill_launch_trial()
+        page.locator("[data-tw-next]").click()
+        self.ready("#hotspot/assessment/gx-longlin", ".pr-sensitivity")
+        page.locator("[data-pr-cover]").select_option("none")
+        expect(page.locator(".pr-metrics")).to_be_visible()
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        expect(page.locator(".pr-badge")).to_contain_text("仅供试算")
+        expect(page.locator('[data-pr-content] a[href="#hotspot/assessment/gx-longlin"]')).to_have_count(0)
+        page.locator('[data-pr-content] a[href="#hotspot/projects/gx-longlin"]').click()
+        self.ready("#hotspot/projects/gx-longlin", ".tp-detail")
+        expect(page.locator(".tp-detail")).to_contain_text("隆林县电解铝存量")
+
+    def test_edit_trial_restores_only_local_parameters_and_clears_confirmations(self):
+        page = self.page
+        self.open_launch_review()
+        page.locator("[data-pr-cover]").select_option("none")
+        page.locator("[data-pr-scope]").check()
+        page.locator("[data-pr-edit]").click()
+        sheet = page.locator("dialog.tw-panel")
+        expect(sheet.locator("[name=newStart]")).to_have_value("2027-05-01")
+        expect(sheet.locator("[name=ramp]")).to_have_value("6")
+        sheet.locator("[name=newStart]").fill("2027-07-19")
+        sheet.locator("[data-tw-next]").click()
+        expect(page.locator("[data-pr-facts]")).to_contain_text("2027-07-19")
+        expect(page.locator("[data-pr-cover]")).to_have_value("")
+        expect(page.locator("[data-pr-scope]")).not_to_be_checked()
+        page.reload()
+        self.ready("#hotspot/assessment/gd-turing", "[data-pr-edit]")
+        expect(page.locator("[data-pr-facts]")).to_have_count(0)
+        page.locator("[data-pr-edit]").click()
+        expect(sheet.locator("[name=newStart]")).to_have_value("")
+
+    def test_active_plan_replaces_included_amount_once_and_keeps_previous_version(self):
+        page = self.page
+        self.goto("#load/projects", FORECAST)
+        page.locator(FORECAST).check()
+        self.open_launch_review()
+        expect(page.locator("[data-pr-cover]")).to_have_value("catalog")
+        expect(page.locator("[data-pr-cover]")).to_be_disabled()
+        expect(page.locator("[data-pr-net]")).to_contain_text("3,799.34")
+        expect(page.locator("[data-pr-net]")).to_contain_text("2,462.98")
+        expect(page.locator(".pr-metrics")).to_contain_text("-1,336.35")
+
+        self.adopt_launch_review("同编号计划，仅替换本年进度")
+        self.open_launch_review()
+        expect(page.locator("[data-pr-net]")).to_contain_text("上次净修正")
+        expect(page.locator(".pr-metrics strong").first).to_have_text("0.00")
+        page.locator("[data-pr-edit]").click()
+        page.locator("dialog [name=newStart]").fill("2027-06-01")
+        page.locator("[data-tw-next]").click()
+        self.adopt_launch_review("重新核实六月进度")
+        versions = page.evaluate("LabRolling.book.list().map(t => t.settings.projectRevisions || [])")
+        self.assertEqual([len(v) for v in versions], [0, 1, 1])
+        self.assertEqual(versions[1][0]["reason"], "同编号计划，仅替换本年进度")
+        self.assertEqual(versions[1][0]["params"]["newStart"], "2027-05-01")
+        self.assertEqual(versions[2][0]["reason"], "重新核实六月进度")
+        self.assertEqual(versions[2][0]["params"]["newStart"], "2027-06-01")
+        self.assertEqual(versions[2][0]["planning"], "pending")
+
     def test_trial_review_is_local_and_respects_cutoff(self):
         page = self.page
         self.goto("#hotspot/projects/gd-turing", "[data-tp-study]")
@@ -484,6 +579,10 @@ class TrackingUI(unittest.TestCase):
         for year in ("2027", "2030", "2035"):
             expect(review.locator("dt", has_text=year)).to_be_visible()
         result = review.locator("[data-tw-result]")
+        expect(review.locator('[name="oldStart"]')).to_have_value("")
+        expect(review.locator('[name="newStart"]')).to_have_value("")
+        expect(review.locator("[data-tw-next]")).to_be_disabled()
+        self.fill_launch_trial()
         expect(result).to_contain_text("-1,336.35")
         expect(result).to_contain_text("-597.46")
         expect(result).to_contain_text("网供同时负荷待核")
@@ -499,7 +598,8 @@ class TrackingUI(unittest.TestCase):
         expect(result).to_contain_text("电量待核")
         review.locator("[data-tw-close]").click()
         page.locator("[data-tp-study]").click()
-        expect(result).to_contain_text("-1,336.35")
+        expect(review.locator('[name="newStart"]')).to_have_value("")
+        expect(result).to_contain_text("电量待核")
         page.keyboard.press("Escape")
         page.locator("[data-tp-cutoff]").fill("2026-11-01")
         expect(page.locator("[data-tp-study]")).to_have_count(0)
@@ -524,10 +624,7 @@ class TrackingUI(unittest.TestCase):
 
     def test_adopt_separate_scenario_and_follow_revisions(self):
         page = self.page
-        self.goto("#hotspot/projects/gd-turing", "[data-tp-study]")
-        page.locator("[data-tp-study]").click()
-        page.locator("[data-tw-next]").click()
-        self.ready("#hotspot/assessment", "[data-pr-cover]")
+        self.open_launch_review()
         expect(page.locator(".pr-sensitivity")).to_contain_text("2,462.98")
         expect(page.locator(".pr-sensitivity")).to_contain_text("-1,336.35")
         expect(page.locator("[data-pr-apply]")).to_be_disabled()
@@ -538,7 +635,19 @@ class TrackingUI(unittest.TestCase):
         page.locator("[data-pr-reason]").fill("研究情景，按上版核对供区时序")
         expect(page.locator("[data-pr-apply]")).to_be_disabled()
         page.locator("[data-pr-confirm]").check()
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        page.locator("[data-pr-scope]").check()
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        page.locator("[data-pr-date]").check()
+        expect(page.locator("[data-pr-apply]")).to_be_enabled()
+        page.locator("[data-pr-cover]").select_option("none")
+        expect(page.locator("[data-pr-apply]")).to_be_disabled()
+        page.locator("[data-pr-cover]").select_option("prior")
+        page.locator("[data-pr-confirm]").check()
+        page.locator("[data-pr-scope]").check()
+        page.locator("[data-pr-date]").check()
         page.locator("[data-pr-apply]").click()
+        self.ready("#hotspot/assessment/gd-turing/2027", "[data-pr-remove]")
         expect(page.locator(".pr-success")).to_be_visible()
         expect(page.locator("[data-pr-book] option")).to_have_count(2)
         with page.expect_download() as downloaded:
@@ -552,7 +661,10 @@ class TrackingUI(unittest.TestCase):
         self.goto("#load/scenarios", "[data-project-trace]")
         expect(page.locator("[data-project-trace]")).to_contain_text("图灵新智运")
         self.goto("#load/tracking", "[data-project-trace]")
-        self.goto("#hotspot/assessment", "[data-pr-remove]")
+        self.goto("#hotspot/assessment", "[data-pr-project]")
+        expect(page.locator("[data-pr-remove]")).to_have_count(0)
+        page.locator('.pr-ledger a[href="#hotspot/assessment/gd-turing/2027"]').click()
+        self.ready("#hotspot/assessment/gd-turing/2027", "[data-pr-remove]")
         page.locator("[data-pr-book]").select_option("1")
         expect(page.locator("[data-pr-book]")).to_have_value("1")
         self.goto("#load/monthly", "[data-rfield=region]")
@@ -563,7 +675,7 @@ class TrackingUI(unittest.TestCase):
     def test_workbench_public_question_and_mobile(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 844})
-        self.goto("#hotspot/assessment", "[data-pr-cover]")
+        self.open_launch_review()
         page.locator("[data-pr-cover]").select_option("manual")
         expect(page.locator("[data-pr-apply]")).to_be_disabled()
         for field in page.locator("[data-pr-manual] input").all():
