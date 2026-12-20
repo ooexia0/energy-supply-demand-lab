@@ -1138,17 +1138,19 @@ async function mount(host){
     const currentWeather=()=>({...V.defaults(),situation:'current'});
     let rvParams=resume?.rvParams||(tab==='relief'&&same?currentWeather():null);
     let rvKey=resume?.rvKey||'joint',rvDemo=!!resume?.rvDemo,rvCache=null,rvPrior=resume?.rvPrior||null;
-    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=demo?(rvCache?.month||resume?.rvMonth||ym):ym,choice=rvKey){
+    // 跨页返回只恢复选择，比较结果按需重算。教学月份可能与研究方案的核对月份不同。
+    let rvMonth=resume?.rvMonth||ym;
+    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=demo?rvMonth:ym,choice=rvKey){
       const env={r,o,bench,api:B,data,s};
       const out=demo?V.demo(env,month,fields):V.compare(env,month,fields);
-      rvCache={source:report,month,out};rvParams={...fields};rvDemo=demo;
+      rvCache={source:report,out};rvParams={...fields};rvDemo=demo;rvMonth=month;
       if(!demo)ym=month;
       rvKey=out.list.some(x=>x.key===choice&&!x.disabled)?choice:'local';
       return out;
     }
     function reliefView(menu){
       try{
-        const v=rvCache?.source===report&&(rvDemo||rvCache.month===ym)?rvCache.out:reliefRun();
+        const v=rvCache?.source===report&&(rvDemo||rvMonth===ym)?rvCache.out:reliefRun();
         return reliefPanel(v,rvKey,menu);
       }catch(e){
         rvCache=null;
@@ -1425,7 +1427,7 @@ async function mount(host){
         shown=tab;
       }
       reading={active:L.book.active,cut:r.common,stamp:UI.workspace?.stamp(),tab,id,ym,hydroOptions,
-        ...(tab==='relief'||enPreview?{rvParams,rvKey,rvDemo,rvPrior,rvMonth:rvCache?.month}:{}),
+        ...(tab==='relief'||enPreview?{rvParams,rvKey,rvDemo,rvPrior,rvMonth}:{}),
         ...(windowTab(tab)?{enPreview,enParams,enArea,enDay,prices:costing?.result.p,costRow:costing?.chosen,
           pressure:stress?.out.s,rbChoice:stress?.chosen,rbScene:stress?.scene,rbRate:stress?.lever,
           repair:supplement?.q.s,spScene:supplement?.scene,spHour:supplement?.focus}:{})};
@@ -1652,7 +1654,8 @@ async function mount(host){
           }catch(err){e.preventDefault();say(err.message,true)}
           return;
         }
-        const el=e.target.closest?.('button'),key=el?.dataset.prAct,page=el?.dataset.prTab,cell=el?.dataset.prCell;
+        const el=e.target.closest?.('button'),key=el?.dataset.prAct,cell=el?.dataset.prCell;
+        const page=key==='enReturn'?'relief':el?.dataset.prTab;
         if(!key&&!page&&!cell)return;
         try{
           if(key==='xCancel'){draft=null;draw('已取消送受电预览，当前方案未改变。');focusBody();return}
@@ -1673,10 +1676,10 @@ async function mount(host){
             if(windowTab(page)&&tab==='relief'&&rvCache)showWindow(rvCache.out,rvKey);
             if(page==='cost'&&tab==='endurance'){openCost();draw();focusBody();return}
             if(page!=='cost'&&page!=='robust'&&page!=='repair'){costing=null;stress=null;supplement=null}
-            if(!windowTab(page)||!windowTab(tab))resetWindow();
-            if(page==='relief'&&tab!=='relief'&&!rvCache){
+            if(page==='relief'&&tab!=='relief'&&!rvCache&&!(enPreview&&rvParams)){
               rvDemo=false;rvParams=currentWeather();rvKey='joint';rvPrior=null;
             }
+            if(!windowTab(page)||!windowTab(tab))resetWindow();
             if(page!=='relief'&&!windowTab(page))rvCache=null;
             tab=page;
             draw();focusBody();return;
@@ -1793,9 +1796,6 @@ async function mount(host){
             }
             draw();focusBody();return;
           }
-          if(action==='enReturn'){
-            resetWindow();tab='relief';draw();focusBody();return;
-          }
           if(action==='enReset'){resetWindow();calculateWindow(U.defaults(ym));draw();focusBody();return}
           if(action==='enGo'){
             enArea=j;enDay=+k;
@@ -1839,7 +1839,7 @@ async function mount(host){
           }
           if(action==='rvPick'){V.pick(rvCache.out,j);rvKey=j;draw();focusBody();return}
           if(action==='rvCsv'){
-            download(V.csv(rvCache.out,rvKey,L.book.title),(rvCache.out.examples?'教学算例_':'')+'跨省保供方案比较_'+rvCache.month);return;
+            download(V.csv(rvCache.out,rvKey,L.book.title),(rvCache.out.examples?'教学算例_':'')+'跨省保供方案比较_'+rvMonth);return;
           }
           if(action==='rvSave'){
             const v=rvCache.out,chosen=V.pick(v,rvKey);

@@ -257,6 +257,26 @@ class RiskContextUI(LabBrowser):
         self.assertEqual(self.field("ym").input_value(), self.ym)
         self.assertEqual(page.evaluate("LabScenarioUI.workspace.stamp()"), stamp)
 
+    def test_submenu_keeps_trial_and_uses_the_same_execution_handoff(self):
+        self.start()
+        page = self.page
+        self.tab("relief")
+        self.field("rvWeather").select_option("hot")
+        self.field("rvChoice").select_option("gas")
+        page.locator('#subbar a[href="#load/risk/endurance"]').click()
+        self.ready("#load/risk/endurance", ".en-panel")
+        expect(page.locator("[data-pr-context]")).to_contain_text("广东增加气源", timeout=1600)
+        page.locator('#subbar a[href="#load/risk/repair"]').click()
+        self.ready("#load/risk/repair", '[data-pr-form="repair"]')
+        expect(page.locator("[data-pr-origin]")).to_contain_text("高温")
+        expect(page.locator("[data-pr-origin]")).to_contain_text("广东增加气源")
+        self.assertFalse(page.locator('[data-pr-act="spSave"]').count())
+        page.locator('#subbar a[href="#load/tracking/execution"]').click()
+        self.ready("#load/tracking/execution", "[data-ex-origin]")
+        expect(page.locator("[data-ex-origin]")).to_contain_text("云南")
+        expect(page.locator("[data-ex-origin]")).to_contain_text(self.ym)
+        expect(page.locator("[data-ex-origin]")).to_contain_text("试算不作实绩依据")
+
     def test_exit_demo_restores_the_original_weather_and_measures(self):
         self.start()
         page = self.page
@@ -277,6 +297,48 @@ class RiskContextUI(LabBrowser):
         self.assertEqual(self.field("ym").input_value(), self.ym)
         self.assertEqual(form.locator('[name="gasHours"]').input_value(), "268")
         expect(page.locator("[data-pr-context]")).to_contain_text("云南")
+
+    def check_demo_return(self, via_tab):
+        months = self.start(390)
+        page = self.page
+        stamp = page.evaluate("LabScenarioUI.workspace.stamp()")
+        self.tab("relief")
+        self.field("rvWeather").select_option("hot")
+        self.field("rvChoice").select_option("gas")
+        demo = page.locator('[data-pr-act="rvDemo"]')
+        demo.click()
+        june = next(ym for ym in months if ym.endswith("-06"))
+        self.field("ym").select_option(june)
+        self.field("rvChoice").select_option("coal")
+        self.tab("endurance")
+        self.field("enDay").select_option("5")
+        for address, source in (("#tools/fuel/peak", "[data-model-path]"),
+                                ("#load/tracking/execution", "[data-ex-origin]")):
+            page.locator(f'[data-pr-context] a[href="{address}"]').click()
+            self.ready(address, source)
+            page.locator(source + ' a[href="#load/risk/endurance"]').click()
+            self.ready("#load/risk/endurance", ".en-panel")
+            self.assertEqual(self.field("enDay").input_value(), "5")
+            expect(page.locator(".en-panel h3").first).to_contain_text(june)
+        if via_tab:
+            self.tab("relief")
+        else:
+            page.locator('[data-pr-act="enReturn"]').click()
+        self.assertEqual(self.field("ym").input_value(), june)
+        self.assertEqual(self.field("rvChoice").input_value(), "coal")
+        expect(demo).to_have_text("退出算例")
+        demo.click()
+        self.assertEqual(self.field("ym").input_value(), self.ym)
+        self.assertEqual(self.field("rvChoice").input_value(), "gas")
+        self.assertEqual(self.field("rvWeather").input_value(), "hot")
+        expect(page.locator("[data-pr-context]")).to_contain_text("云南")
+        self.assertEqual(page.evaluate("LabScenarioUI.workspace.stamp()"), stamp)
+
+    def test_demo_month_survives_two_round_trips_and_return_button(self):
+        self.check_demo_return(False)
+
+    def test_demo_month_survives_two_round_trips_and_relief_tab(self):
+        self.check_demo_return(True)
 
     def test_expanded_mobile_forms_have_no_overlapping_inputs(self):
         self.start(320)
