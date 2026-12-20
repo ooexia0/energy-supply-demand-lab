@@ -225,6 +225,26 @@ class BusinessUI(LabBrowser):
         expect(p.locator("[data-dg-tag]")).to_have_value("算力与AI用电")
         expect(p.locator("[data-dg-count]")).to_have_text(str(sum(i.get("hotspot")=="aidc-power-2026" and "算力与AI用电" in i["topics"] for i in rows)))
 
+    def test_mobile_digest_shows_matches_and_preserves_folded_filters(self):
+        p = self.page
+        p.set_viewport_size({"width": 390, "height": 844})
+        self.goto("#hotspot/daily/aidc-power-2026", "[data-dg-count]")
+        day = p.locator("[data-dg-results] .hs-day").first
+        expect(day).to_be_visible()
+        self.assertLess(day.bounding_box()["y"], 700)
+        toggle = p.locator("[data-dg-toggle]")
+        expect(toggle).to_contain_text("算力")
+        toggle.click()
+        p.locator("[data-dg-tag]").select_option("算力与AI用电")
+        n = p.locator("[data-dg-count]").inner_text()
+        toggle.click()
+        expect(toggle).to_contain_text("算力与AI用电")
+        expect(p.locator("[data-dg-count]")).to_have_text(n)
+        expect(p.locator("[data-dg-tag]")).to_be_hidden()
+        expect(p.locator("[data-dg-q]")).to_be_visible()
+        p.locator("[data-dg-clear]").click()
+        expect(toggle).not_to_contain_text("算力与AI用电")
+
     def test_calendar_is_still_reachable_if_project_list_fails(self):
         self.responses["data/tracking/projects.json"]={"status":503,"body":""}
         self.goto("#hotspot/calendar","[data-dt-retry]")

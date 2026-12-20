@@ -204,9 +204,22 @@ function markHistoryPosition(){
 let researchOrigin='';
 function trackResearchOrigin(page,hash){
   if(['tools','methods','directory'].includes(page))return;
-  researchOrigin=/^load\/(?:monthly|national|industry|sector|climate|cities|projects|match|compare|scenarios|risk(?:\/(?:hydro|exchange|relief|repair|calibration|robust|cost|endurance))?|tracking(?:\/(?:execution|balance))?|lab\/(?:[3-6]\d|70))$/.test(hash)
+  researchOrigin=/^load\/(?:monthly|national|industry|sector|climate|cities|projects|match|compare|scenarios|risk(?:\/(?:inspect|calibration|hydro|exchange|weather|boundary|actions|relief|endurance|cost|robust|repair))?|tracking(?:\/(?:execution|balance))?|lab\/(?:[3-6]\d|70))$/.test(hash)
     ?hash:'';
 }
+// 保供子页由工作台原位切换，pushState 不触发 hashchange。只同步导航，不重建试算。
+window.LabSyncRiskRoute=()=>{
+  if(document.body.dataset.route!=='load/risk')return;
+  const hash=location.hash.slice(1);
+  if(hash!=='load/risk'&&!hash.startsWith('load/risk/'))return;
+  markHistoryPosition();
+  trackResearchOrigin('load',hash);
+  renderSubbar('balance','load/risk');
+};
+// 只允许已登记的模型子页面作为返回地址。研究参数、查询词及外站地址不进入链接。
+const modelSubpage=/^#tools\/(?:forecast\/(?:gd|gx|yn|gz|hi|hn|cn)|midlong-forecast\/CSG|fuel\/peak|(?:flex-demand|pe-prosperity|pe-did|pe-midas-reconcile|green-power-carbon)\/compare)$/;
+let returnModel='';
+window.LabReturnToModel=id=>returnModel.startsWith('#tools/'+id+'/')?returnModel:'';
 function modelPath(id,related){
   const book=window.LabRolling?.book;
   const label=book?.title?'研究情景 · '+book.title:'研究情景与研究包';
@@ -249,13 +262,16 @@ function reportPath(){
     '<a href="#load/lab/49">整理简报草稿</a><a href="#load/lab/69">编制情景专报草稿</a>'+
     '<a href="#load/lab/70">核对版本与复核记录</a></nav>';
 }
-render._seq=0;function render(){let hash=(location.hash||"#overview").slice(1);
+render._seq=0;function render(event){let hash=(location.hash||"#overview").slice(1);
 if(hash==="workbench")hash="load/lab/48";
 if(hash==="verify")hash="load/lab/70";
 if(hash==="main-content"){main.focus();return}if(window.LabPlanningDesk?.allowNavigation?.()===false||window.LabWorkbench?.allowNavigation?.()===false)return;
 markHistoryPosition();
 document.body?.classList?.remove("report-mode");let[page,focus]=hash.split("/");const target=moved(page,focus);if(target){history.replaceState(history.state,"","#"+target);hash=target;[page,focus]=target.split("/")}if(!pageGroup[page])page="overview";if(page==="tools"&&!toolIds.includes(focus))focus=undefined;
  const route=hash==="tools/midlong-forecast/CSG"?hash:focus?page+"/"+focus:page;
+ const previousHash=event?.oldURL?.includes('#')?'#'+event.oldURL.split('#')[1]:'';
+ returnModel=route==='methods/read'&&modelSubpage.test(previousHash)&&previousHash.split('/')[1]===hash.split('/')[2]
+   ?previousHash:'';
  trackResearchOrigin(page,hash);
  const topic=window.LabTopics.byRoute.get(route);
  const labPage=route==='load/lab',group=labPage||route==='hotspot/planning'?'study':topic?.group||pageGroup[page];

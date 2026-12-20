@@ -59,7 +59,8 @@ function render(mount, data, id, digestDays){
     '<div class="gov-digest-toolbar"><div class="gov-digest-stats"><span>共收录 <strong>'+items.length+'</strong> 条</span>'+
     '<span>匹配 <strong data-dg-count aria-live="polite"></strong> 条</span>'+
     '<button type="button" class="gov-filter-pill" data-dg-clear>清空全部条件</button></div>'+
-    '<div class="gov-digest-pills dg-themes" aria-label="主题可多选"><span>主题 · 任一匹配</span>'+
+    '<button type="button" data-dg-toggle aria-expanded="false" aria-controls="dg-filters">筛选动态</button>'+
+    '<div id="dg-filters"><div class="gov-digest-pills dg-themes" aria-label="主题可多选"><span>主题 · 任一匹配</span>'+
     themes.map(t=>'<button type="button" class="gov-filter-pill" data-dg-theme="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>').join('')+'</div>'+
     '<div class="dg-fields"><label>关联专题<select data-dg-topic>'+options([],'全部专题')+
     topics.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.short||t.title)+'</option>').join('')+'</select></label>'+
@@ -69,7 +70,7 @@ function render(mount, data, id, digestDays){
     unique(items.map(it=>it.projectStage)).map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></label>'+
     '</div><div class="dg-fields dg-time"><label>收录年份<select data-dg-year>'+options(years,'全部年份')+'</select></label>'+
     '<label>收录月份<select data-dg-month>'+options(months,'全部月份')+'</select></label>'+
-    '<label>起始日<input data-dg-from type="date"></label><label>截止日<input data-dg-to type="date"></label></div>'+
+    '<label>起始日<input data-dg-from type="date"></label><label>截止日<input data-dg-to type="date"></label></div></div>'+
     '<input type="search" class="gov-digest-input" data-dg-q placeholder="标题、摘要、地区、机构或原标签" aria-label="检索收录动态"></div>'+
     '<div data-dg-results></div></section>';
   const field=k=>mount.querySelector('[data-dg-'+k+']');
@@ -82,6 +83,12 @@ function render(mount, data, id, digestDays){
     const filters=Object.fromEntries(['q','tag','month','year','topic','stage','region','from','to'].map(k=>[k,field(k).value]));
     filters.themes=[...chosen];
     const related=topics.find(t=>t.id===filters.topic);
+    const summary=[related?.short||related?.title,...filters.themes,filters.tag,filters.region,
+      filters.stage==='ALL_ENG'?'已标阶段':filters.stage,filters.month||filters.year,
+      filters.from&&'自 '+filters.from,filters.to&&'至 '+filters.to].filter(Boolean);
+    const toggle=field('toggle');
+    toggle.textContent=toggle.getAttribute('aria-expanded')==='true'?'收起筛选条件':
+      summary.length?'筛选 · '+summary.join(' / '):'筛选主题、专题、地区与日期';
     field('return').hidden=!related;
     if(related){
       field('return').href='#hotspot/'+related.id;
@@ -99,6 +106,11 @@ function render(mount, data, id, digestDays){
       (filtered.length>limit?'<div class="gov-digest-more"><button type="button" class="s2-btn" data-dg-more>展开其余 '+(filtered.length-limit)+' 个收录日</button></div>':''):
       '<p class="hs-sub">没有符合条件的动态，请调整筛选条件。</p>';
   }
+  field('toggle').onclick=()=>{
+    const button=field('toggle');
+    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+    draw();
+  };
   const reset=()=>{limit=25;draw()};
   const updateMonths=()=>{month.innerHTML=options(months.filter(m=>m.startsWith(year.value)),'全部月份')};
   for(const control of [field('stage'),field('tag'),field('region')])control.onchange=reset;

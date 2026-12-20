@@ -390,7 +390,7 @@
   }
 
   // 站内综述、机构门户和专项资料的证据效力不同。对比页本身不能作为出处。
-  function comparisonSource(raw) {
+  function comparisonSource(raw, title = '') {
     const value = String(raw || '');
     const missing = '<span class="bn-pending">原始出处待核</span>';
     if (!value || value.startsWith('#views/compare')) return missing;
@@ -401,6 +401,12 @@
       const url = new URL(value);
       if (!/^https?:$/.test(url.protocol)) return missing;
       const home = url.pathname === '/';
+      const issue = title.match(/Electricity (20\d\d)/i)?.[1];
+      const edition = url.pathname.match(/\/electricity-(20\d\d)\/?$/i)?.[1];
+      if (issue && edition && issue !== edition) {
+        return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">现有链接为 ' + edition +
+          ' 版 ↗</a> <span class="bn-pending">与 ' + issue + ' 年摘录不符，版本待核</span>';
+      }
       return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' +
         (home ? '机构入口' : '核对来源与版本') + ' ↗</a>' +
         (home ? ' <span class="bn-pending">原文待核</span>' : '');
@@ -431,7 +437,7 @@
           '<td class="b3-td-hi">' + esc(r.wholeSocietyPeakLoad) + '</td>' +
           '<td class="b3-td-hi">' + esc(r.dispatchPeakLoad) + '</td>' +
           '<td>' + esc(r.electrificationRate) + '</td><td>' + esc(r.capacityAndEmergingLoad) + '</td>' +
-          '<td>' + esc(r.scenarioAssumption) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl) + '</div></td></tr>'
+          '<td>' + esc(r.scenarioAssumption) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl, r.institution) + '</div></td></tr>'
         ).join('') + '</tbody></table></div></section>';
     }).join('');
   }
@@ -484,7 +490,7 @@
                   '<td>' + esc(r.peakLoadOutlook) + '</td>' +
                   '<td>' + esc(r.coalOilGasPrice) + '</td>' +
                   '<td>' + esc(r.spotAndAdequacy) + '</td>' +
-                  '<td>' + esc(r.basisAndSource) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl) + '</div></td>' +
+                  '<td>' + esc(r.basisAndSource) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl, r.institution) + '</div></td>' +
                 '</tr>';
               }).join('') +
             '</tbody></table></div>';

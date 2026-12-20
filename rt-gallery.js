@@ -105,7 +105,8 @@ function detail(host,x,cat,ctx){
   const related=x.kind==='case'?x.methods.map(id=>cat.byId.get(id)):cat.cases.filter(v=>v.methods.includes(x.id)).slice(0,3);
   const back=state.back==='#methods/chat'?'返回课题选法':state.back==='#methods/cases'?'返回应用案例':'返回方法库';
   const refs=(x.refs||[]).filter(([t,u])=>t&&g.RTCore.url(u));
-  const next=x.link?`<a class="rg-action" href="${E(x.link)}">${E(x.action)} ${icon('arrow')}</a>`:'';
+  const origin=x.kind==='model'&&g.LabReturnToModel?.(x.id);
+  const next=x.link?`<a class="rg-action" href="${E(origin||x.link)}">${origin?'返回原模型页面':E(x.action)} ${icon('arrow')}</a>`:'';
   const methods=x.kind==='case';
   function draw(){
     host.innerHTML=`<div class="rg-view rg-detail"><div class="rg-line"><a href="${state.back}" class="rg-back">← ${back}</a><a href="#methods/chat">课题选法 · 已选 ${state.selected.size} 项 →</a></div>

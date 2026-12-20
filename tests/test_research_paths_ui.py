@@ -144,6 +144,46 @@ class ResearchPathsUI(LabBrowser):
         expect(same.locator("time")).to_have_attribute("datetime", date)
         expect(same.locator('footer a[target="_blank"]')).to_have_attribute("href", source)
 
+    def test_model_help_returns_to_the_current_subpage(self):
+        p = self.page
+        for key in ("forecast/gd", "pe-did/compare", "midlong-forecast/CSG", "fuel/peak", "flex-demand/compare",
+                    "pe-prosperity/compare", "pe-midas-reconcile/compare", "green-power-carbon/compare"):
+            with self.subTest(view=key):
+                model = key.split("/")[0]
+                base = "#tools/" + key
+                self.goto(base, "#tool-work-body")
+                p.locator(f'[data-model-path] a[href="#methods/read/{model}"]').click()
+                self.ready("#methods/read/" + model, ".rg-detail")
+                back = p.locator(".rg-actions a.rg-action")
+                self.assertEqual(back.get_attribute("href"), base)
+                back.click()
+                self.ready(base, "#tool-work-body")
+        self.goto("#methods/read/forecast", ".rg-detail")
+        self.assertEqual(p.locator(".rg-actions a.rg-action").get_attribute("href"), "#tools/forecast")
+
+    def test_legacy_forecast_provenance_and_different_report_editions(self):
+        p = self.page
+        self.goto("#views/compare", "#b3-fc-host table")
+        iea = p.locator("#b3-fc-host tr").filter(has_text="Electricity Mid-Year")
+        expect(iea).to_contain_text("2025 版", timeout=1800)
+        expect(iea).to_contain_text("版本待核")
+        p.locator('[data-fc-mode="legacy"]').click()
+        p.set_viewport_size({"width": 320, "height": 720})
+        self.ready("#views/compare/legacy", "#comp-cn-electricity-demand")
+        first = p.locator("#comp-cn-electricity-demand")
+        expect(first.locator('[data-source-kind="outlook"]')).to_contain_text("国网能源研究院")
+        expect(first.locator('[data-source-kind="mixed"]')).to_contain_text("杨昆")
+        expect(first.locator('[data-source-kind="outlook"]')).not_to_contain_text("杨昆")
+        expect(first).to_contain_text("原始出处待核")
+        self.assertGreaterEqual(first.locator("tbody tr").count(), 9)
+        expect(p.locator('#comp-power-installed-capacity-mix [data-source-kind="planning"]')).to_contain_text("南方电网")
+
+    def test_multi_document_and_directory_links_are_qualified(self):
+        for key in ("MECH-03", "MECH-08"):
+            with self.subTest(card=key):
+                self.goto("#knowledge/mechanisms-" + key, "#" + key)
+                expect(self.page.locator("#" + key)).to_contain_text("原文待核", timeout=1500)
+
     def test_task_and_published_outputs_remain_distinct(self):
         self.goto("#load/lab/48", "[data-lr-hit]")
         p = self.page

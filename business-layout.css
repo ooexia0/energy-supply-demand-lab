@@ -73,6 +73,17 @@ body[data-route="load/lab"] #main-content .page-section{padding-top:18px}
 .dt-story .dt-meta span+span{color:#136d62}
 .dt-story .dt-sources{margin:10px 0 0}
 .dt-timeline .dt-digest:first-of-type{margin-top:12px}
+#dg-filters{display:flex;flex-direction:column;gap:10px}
+.gov-digest-toolbar [data-dg-toggle]{display:none}
+@media(max-width:720px){
+ .gov-digest-toolbar [data-dg-toggle]{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #c0d6d1;background:#f2f8f6;color:#0a5a53;text-align:left;border-radius:6px;font:inherit;font-size:13px;font-weight:650;line-height:1.6;padding:8px 10px;cursor:pointer}
+ .gov-digest-toolbar [data-dg-toggle]::after{content:"⌄";font-size:16px;line-height:1}
+ .gov-digest-toolbar [data-dg-toggle][aria-expanded=true]::after{transform:rotate(180deg)}
+ [data-dg-toggle][aria-expanded=false]+#dg-filters{display:none}
+}
+.vw-comps{grid-template-columns:minmax(0,1fr)}
+.vw-comp,.vw-comp .bn-outlook,.vw-comp .vw-tablewrap{min-width:0;max-width:100%}
+.vw-jump button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .dg-themes{margin-top:8px}
 .dg-themes span{font-size:13px;color:#415f64}
 .gov-digest-toolbar .dg-fields{margin:2px 0;gap:12px}
@@ -129,10 +140,23 @@ body[data-route="load/lab"] #main-content .page-section{padding-top:18px}
 @media print{.bn-menu{display:none}}
 
 @media(max-width:520px){
- #main-content :is(.s2-grid2,.b1-alert-grid),body[data-route="tools/forecast"] .rt-bars{grid-template-columns:minmax(0,1fr)}
+ #main-content :is(.s2-grid2,.b1-alert-grid),body:is([data-route="tools/forecast"],[data-route="tools/security"]) .rt-bars{grid-template-columns:minmax(0,1fr)}
  .s2-grid2>*,.b1-alert-grid>*{min-width:0}
  .s2-local-drawer input{max-width:100%}
- body[data-route="tools/forecast"] .rt-bars>div{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)!important}
- body[data-route="tools/forecast"] .rt-bars>div>div{grid-column:1/-1;grid-row:2}
- body[data-route="tools/forecast"] .rt-bars span{overflow-wrap:anywhere}
+ #main-content :is(.s1-controls,.s1-controls label,.kg-toolbar label,.vw-searchbox,.s2-range-row>*,.b1-sec-head>*){
+    min-width:0;max-width:100%;overflow-wrap:anywhere
+ }
+ #main-content :is(.s1-controls,.s1-controls label,.kg-toolbar label){flex-wrap:wrap}
+ #main-content :is(.s1-controls,.kg-toolbar) select,
+ body:is([data-route="atlas"],[data-route="tools/aidc-forecast"]) #main-content select{
+    min-width:0;max-width:100%;text-overflow:ellipsis
+ }
+ #main-content .b1-sec-head .b1-outline-btn{white-space:normal}
+ body[data-route="tools/aidc-forecast"] #main-content label:has(select){min-width:0;max-width:100%;flex-wrap:wrap}
+ #main-content .dt-quotes-grid,#main-content .s2-range-row{grid-template-columns:minmax(0,1fr)}
+ #main-content .s2-range-row small{white-space:normal}
+ #main-content .vw-searchbox{flex-basis:100%}
+ body:is([data-route="tools/forecast"],[data-route="tools/security"]) .rt-bars>div{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)!important}
+ body:is([data-route="tools/forecast"],[data-route="tools/security"]) .rt-bars>div>div{grid-column:1/-1;grid-row:2}
+ body:is([data-route="tools/forecast"],[data-route="tools/security"]) .rt-bars span{overflow-wrap:anywhere}
 }

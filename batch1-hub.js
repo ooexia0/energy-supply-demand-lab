@@ -235,20 +235,22 @@
       const parsed = new URL(doc.url);
       if (/^https?:$/.test(parsed.protocol)) url = parsed;
     } catch { /* 仍保留文件名和文号 */ }
-    const direct = url && url.pathname !== '/' && !url.pathname.endsWith('/');
+    const direct = url && !/\/(?:index(?:_\d+)?\.(?:s?html?|jsp|php))?$/i.test(url.pathname);
     const code = String(doc.docCode || '').trim();
     const fullCode = /^[^\s、·]+〔\d{4}〕\d+号$/.test(code);
+    const multiple = /[·、]/.test(code) || (code.match(/〔\d{4}〕/g) || []).length > 1;
     const matches = policies.filter(p => p.id && (
       (fullCode && p.number === code) || (direct && p.url === doc.url)
     ));
-    const hit = matches.length === 1 && (!fullCode || matches[0].number === code) && !/[·、]/.test(code)
+    const hit = matches.length === 1 && (!fullCode || matches[0].number === code) && !multiple
       ? matches[0] : null;
     const source = url ? '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' +
       esc(doc.title) + ' ↗</a>' : esc(doc.title);
     const text = hit ? '<a class="bn-doc-link" data-policy-basis href="#policy/' + encodeURIComponent(hit.id) +
       '/document/' + encodeURIComponent(id) + '">对照政策正文</a>' : '';
     return '<li>' + source + ' <span class="b2-doccode">（' + esc(code) + '）</span>' + text +
-      (!direct ? '<small class="bn-pending">' + (url ? '机构入口，' : '') + '原文待核</small>' : '') + '</li>';
+      (multiple ? '<small class="bn-pending">多份文件合列，原文待核</small>' :
+        !direct ? '<small class="bn-pending">' + (url ? '机构入口，' : '') + '原文待核</small>' : '') + '</li>';
   }
 
   function renderKnowledgeMechanisms(mount, preFilter = '') {
