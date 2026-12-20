@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 23,
+    "digest7d": 22,
     "views7d": 84,
     "policies7d": 14
   },
@@ -808,13 +808,6 @@
         "basis": "autoPublication"
       },
       {
-        "id": "2026-12-20:11月全社会用电量同比增长4.3%，充换电与算力用电领跑",
-        "sha256": "ff9e2b11d96d0000e87e3ff22c3878a949068e447fb049593d0bcd077f1fec92",
-        "publishedAt": "2026-12-20T08:06:10+08:00",
-        "origin": "digest/2026-12-20.json#0",
-        "basis": "autoPublication"
-      },
-      {
         "id": "2026-12-20:霍尔木兹海峡油轮遇袭频发，原油流量恢复至战前约85%",
         "sha256": "46c7615af97136bddc3d52f17820362799042c00dc8d885e3a5ecad2be83eac1",
         "publishedAt": "2026-12-20T08:06:10+08:00",
@@ -1529,7 +1522,8 @@
       "digest/2026-12-18.json#3",
       "digest/2026-12-18.json#4",
       "digest/2026-12-18.json#5",
-      "digest/2026-12-18.json#6"
+      "digest/2026-12-18.json#6",
+      "digest/2026-12-20.json#0"
     ],
     "views": [],
     "policies": []
@@ -1537,7 +1531,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 23
+      "denominator": 22
     },
     "views": {
       "sampled": 5,
