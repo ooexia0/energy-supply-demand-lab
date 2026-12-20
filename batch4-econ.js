@@ -184,6 +184,15 @@
       function draw() {
         const curMain = periods.find(p => p.periodId === selectedMainPid) || periods[0] || {sectors: []};
         const clim = curMain.climateCoupling || {};
+        const options = indCmp.periodOptions || [];
+        const outputPeriod = options.find(opt => opt.id === selectedProdPid);
+        const available = options.some(opt => opt.id === curMain.periodId);
+        const aligned = available && selectedProdPid === curMain.periodId;
+        const matchNote = '<div class="bn-compare' + (aligned ? '' : ' bn-unmatched') + '" data-econ-match role="status">' +
+          '<strong>' + (aligned ? '同一统计期' : available ? '统计期不同，不能直接对比' : '缺少同期产量，不能直接对比') + '</strong>' +
+          '<span>全国用电　' + esc(curMain.periodLabel || '统计期待核') + '</span>' +
+          '<span>工业品产量　' + esc(outputPeriod?.label || '统计期待核') + '</span>' +
+          (available && !aligned ? '<button type="button" data-align-period>按用电统计期对齐</button>' : '') + '</div>';
         const curMacro = indCmp.macroPriceReference?.periods?.[selectedProdPid] || {};
         const prodUrl = (indCmp.sourceUrls || {})[selectedProdPid] || 'https://www.stats.gov.cn/';
         const dpvAlert = indCmp.provincialSelfGenAlerts?.distributedPvProvinces || {};
@@ -240,13 +249,15 @@
                 '</div>' +
                 '<div class="b4-period-pills" role="group" aria-label="切换统计期">' +
                   periods.map(p =>
-                    '<button type="button" class="b1-pill' + (p.periodId === selectedMainPid ? ' is-active' : '') + '" data-main-pid="' + esc(p.periodId) + '">' +
+                    '<button type="button" class="b1-pill' + (p.periodId === selectedMainPid ? ' is-active' : '') + '" aria-pressed="' + (p.periodId === selectedMainPid) + '" data-main-pid="' + esc(p.periodId) + '">' +
                       esc(p.periodLabel) +
                     '</button>'
                   ).join('') +
                 '</div>' +
               '</div>' +
 
+              matchNote +
+              '<p class="bn-scope" data-econ-method>单月、累计和全年分开比较。同比增速用 % 表示，按上年同期权重估算的拉动用百分点表示。同期变化不能单独证明因果关系，还需核对基数、行业结构、气温和自发自用电量。</p>' +
               '<div class="b4-meta-strip">' +
                 '<span>当前统计期：<strong>' + esc(curMain.periodLabel) + '</strong></span>' +
                 '<span>发布日期：' + esc(curMain.publishDate) + '</span>' +
@@ -374,13 +385,14 @@
                 '</div>' +
                 '<div class="b4-period-pills" role="group" aria-label="切换工业品对照期（含1-2月春节合并对齐）">' +
                   (indCmp.periodOptions || []).map(opt =>
-                    '<button type="button" class="b1-pill' + (opt.id === selectedProdPid ? ' is-active' : '') + '" data-prod-pid="' + esc(opt.id) + '">' +
+                    '<button type="button" class="b1-pill' + (opt.id === selectedProdPid ? ' is-active' : '') + '" aria-pressed="' + (opt.id === selectedProdPid) + '" data-prod-pid="' + esc(opt.id) + '">' +
                       esc(opt.label) +
                     '</button>'
                   ).join('') +
                 '</div>' +
               '</div>' +
 
+              matchNote +
               '<div class="b4-guard-grid" aria-label="四条统计口径把关">' +
                 (indCmp.fourStatisticalGuardrails || []).map(g =>
                   '<div class="b4-guard-card">' +
@@ -473,6 +485,13 @@
         const mainBtn = e.target.closest('[data-main-pid]');
         if (mainBtn) {
           selectedMainPid = mainBtn.dataset.mainPid;
+          // 只按相同统计期联动，不在缺月时借用相邻月或累计值。
+          if ((indCmp.periodOptions || []).some(opt => opt.id === selectedMainPid)) selectedProdPid = selectedMainPid;
+          draw();
+          return;
+        }
+        if (e.target.closest('[data-align-period]')) {
+          selectedProdPid = selectedMainPid;
           draw();
           return;
         }

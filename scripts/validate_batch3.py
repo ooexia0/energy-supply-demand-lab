@@ -98,6 +98,9 @@ def main() -> int:
     assert len(st_rows) >= 6, "Expected >= 6 short-term comparison rows"
     assert len(ml_rows) >= 8, "Expected >= 8 mid/long-term comparison rows"
     for r in ml_rows:
+        assert r.get("referenceKind") in ("outlook", "planning", "mixed", "unverified"), (
+            f"midLongTerm row missing source classification: {r.get('institution')}"
+        )
         for req in ("institution", "horizonYear", "demandForecast", "wholeSocietyPeakLoad", "dispatchPeakLoad", "electrificationRate", "scenarioAssumption"):
             assert len(str(r.get(req) or "").strip()) >= 2, f"midLongTerm row missing {req}: {r}"
 

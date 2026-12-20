@@ -5,6 +5,18 @@
   #subbar .topic-row:has(>a[href="#load/risk"]){grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 .pr{font-variant-numeric:tabular-nums}
+.pr [data-pr-context]{margin:0 0 15px;padding:13px 17px;border:1px solid #bfdad7;border-radius:10px;background:#f4faf9;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.pr [data-pr-context] :is(.pr-focus,nav){display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px}
+.pr .pr-focus b{margin-right:auto;font-size:16px;color:#143f48}
+.pr .pr-focus label:not(.rr-file){align-items:center;flex-direction:row;gap:7px}
+.pr [data-pr-context] nav{border-top:1px solid #d2e4e0;margin-top:11px;padding-top:9px}
+.pr [data-pr-context] nav span{font-size:13px;color:#536873}
+.pr [data-pr-context] p{margin:8px 0}
+.pr .pr-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin-top:9px;color:#365767;font-size:13px}
+.pr .pr-values span{display:block}
+.pr .pr-values strong{color:#0d514d;font-size:22px;margin-right:4px}
+.pr .pr-period{margin:20px 0 10px;font-size:18px}
+.pr .pr-period small{font-weight:500;color:#536873;font-size:14px}
 .pr .pr-summary,.pr .pr-caveat{font-size:14px;margin:5px 0;line-height:1.75}
 .pr .pr-summary{color:#235460}
 .pr .pr-caveat{color:#70501e;margin-bottom:15px}
@@ -24,8 +36,8 @@
 .pr .pr-matrix tr th:first-child{position:sticky;left:0;z-index:1;min-width:48px}
 .pr .pr-matrix button{border:2px solid transparent;min-width:58px;width:100%;font-weight:600;font-size:13px;padding:5px 3px;min-height:39px;border-radius:6px}
 .pr .pr-matrix button[aria-pressed=true],.pr .pr-matrix button:is(:hover,:focus-visible){border-color:#133d47;box-shadow:inset 0 0 0 1px white}
-.pr .pr-tabs{margin:18px 0 13px;scroll-margin-top:106px}
-.pr .pr-tabs button{border:1px solid #cbdbdf;border-radius:7px;padding-inline:17px}
+.pr .pr-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:18px 0 13px;scroll-margin-top:106px}
+.pr .pr-tabs button{height:100%;border:1px solid #cbdbdf;border-radius:7px;padding-inline:5px}
 .pr .pr-tabs button[aria-pressed=true]{background:#0b645e;color:#fff;border-color:#0b645e}
 .pr .pr-chart{margin:14px 0}
 .pr .pr-chart figcaption{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:700;color:#204052;margin:12px 0}
@@ -41,8 +53,20 @@
 .pr form input[type=number]{width:145px}
 .pr form input[type=month]{max-width:175px}
 @media(max-width:760px){
- .pr .pr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;scroll-margin-top:130px}
- .pr .pr-tabs button{font-size:13px;padding-inline:5px}
+ .pr .pr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;scroll-margin-top:130px}
+ .pr .pr-tabs button{height:100%;font-size:13px;padding-inline:5px}
+ .pr [data-pr-context]{padding:10px 12px;font-size:13px}
+ .pr [data-pr-context] :is(.pr-focus,nav){gap:6px 10px}
+ .pr [data-pr-context] nav a{font-size:13px}
+ .pr .pr-focus b{width:100%;font-size:15px}
+ .pr .pr-focus label:not(.rr-file){flex-direction:column;align-items:stretch;gap:2px}
+ .pr .pr-focus button{align-self:end}
+ .pr .pr-values{grid-template-columns:minmax(0,1fr);gap:2px}
+ .pr .pr-values div{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap}
+ .pr .pr-values span{margin-right:auto}
+ .pr .pr-values strong{font-size:17px;margin-right:0}
+ .pr :is(.rr-actions,.en-source) label,.pr details,.pr .rr-section{min-width:0;overflow-wrap:anywhere}
+ .pr .rv-fields p{grid-column:1/-1}
  .pr .rr-section{padding:13px}
  .pr .rr-actions{gap:10px}
  .pr form.rr-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));padding:9px}
@@ -69,7 +93,12 @@
 @media(max-width:640px){
   .pr .pc-record{flex-wrap:wrap;align-items:start}
   .pr .pc-record>:first-child{width:100%}
-  .pr .pr-tabs button{padding:6px 9px}
+  .pr .pr-tabs button{padding:5px 3px}
+}
+@media(max-width:360px){
+  .pr .pr-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr .pr-values span{font-size:12px}
+  .pr .pr-values strong{font-size:15px}
 }
 .pr .pc-hydro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
 .pr .pc-hydro div{padding:12px 16px;background:#eff6f5;border-radius:8px;font-size:14px;color:#41606c}
@@ -129,7 +158,7 @@
 .pr .rv-form legend{font-size:14px;font-weight:650;color:#164957}
 .pr .rv-fields{display:grid;gap:11px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
 .pr .rv-fields label{display:grid;gap:5px;font-size:13px;color:#355765;min-width:0}
-.pr .rv-fields input,.pr .rv-fields select{min-width:0;width:100%;box-sizing:border-box}
+.pr .rv-form .rv-fields :is(input,select){min-width:0;width:100%;box-sizing:border-box}
 .pr .rv-fields p{grid-column:span 2}
 .pr .rv-table th[scope=row]{position:sticky;left:0;z-index:1;background:white;text-align:left;padding:3px 7px}
 .pr .rv-table tr.rv-picked>*{background:#e2f2ee}
@@ -155,6 +184,11 @@
  .pr .rv-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pr .rv-table th[scope=row]{max-width:138px;white-space:normal}
  .pr .rv-table button[data-pr-act]{white-space:normal;min-width:100px;font-size:13px;padding:6px}
+}
+@media(max-width:450px){
+ .pr .rv-form fieldset{margin-inline:0;padding:9px}
+ .pr .rv-form .rv-fields{grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr))}
+ .pr .rv-form .rv-fields p{grid-column:1/-1}
 }
 @media print{.pr .rv-chart{min-width:0}.pr .rv-table th[scope=row] button[data-pr-act]{display:inline;color:#144c48}}
 /* 连续窗口的日序和资源台账 */

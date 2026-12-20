@@ -327,10 +327,12 @@
         '<div class="b1-wrap">' +
           '<div class="b1-toolbar">' +
             '<div class="b1-pills" role="tablist" aria-label="切换国内跨省或国际跨国规划对比表">' +
-              '<button type="button" data-pc-tab="cn" aria-pressed="true">国内国家与 15 省区“十四五收官 vs 十五五规划”横比总表 (19行)</button>' +
-              '<button type="button" data-pc-tab="intl" aria-pressed="false">国外主要经济体与国际基准 2030/2035 规划目标与统计口径横比总表 (42行)</button>' +
+              '<button type="button" data-pc-tab="cn" aria-pressed="true">国内规划（' + (dom.ledgers || []).length + ' 套）</button>' +
+              '<button type="button" data-pc-tab="intl" aria-pressed="false">国外规划与国际基准（' + (intl.plans || []).length + ' 份）</button>' +
             '</div>' +
           '</div>' +
+          '<nav class="bn-path" aria-label="规划与预测对照"><strong>规划文件</strong><a href="#views/compare/midlong">对照机构预测与研究情景 ↗</a>' +
+          '<span>先核目标性质和适用范围。规划目标、预测值与本次试算分列。</span></nav>' +
           '<div id="b3-pc-host"></div>' +
         '</div>';
 
@@ -387,6 +389,53 @@
     });
   }
 
+  // 站内综述、机构门户和专项资料的证据效力不同。对比页本身不能作为出处。
+  function comparisonSource(raw) {
+    const value = String(raw || '');
+    const missing = '<span class="bn-pending">原始出处待核</span>';
+    if (!value || value.startsWith('#views/compare')) return missing;
+    if (/^#(?:views|trends)\//.test(value)) {
+      return '<a href="' + esc(value) + '">站内相关材料 →</a> ' + missing;
+    }
+    try {
+      const url = new URL(value);
+      if (!/^https?:$/.test(url.protocol)) return missing;
+      const home = url.pathname === '/';
+      return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' +
+        (home ? '机构入口' : '核对来源与版本') + ' ↗</a>' +
+        (home ? ' <span class="bn-pending">原文待核</span>' : '');
+    } catch { return missing; }
+  }
+
+  function outlookTables(rows) {
+    const groups = [
+      ['outlook', '机构预测与研究情景', '核对基年、预测方法和各情景假设。机构观点及研究推算不作为约束性目标。'],
+      ['planning', '规划及配套展望', '规划引用的需求展望与约束性指标应逐项核对，目标性质以正式规划为准。'],
+      ['mixed', '规划与机构基准合列', '同一条资料同时引用规划和机构判断，拆出原始依据前，不能把整行数据作为规划目标。'],
+      ['unverified', '来源性质待核', '核对原始文件及适用范围后再作比较。']
+    ];
+    const keys = groups.map(([key]) => key);
+    return groups.map(([kind, title, note]) => {
+      const records = rows.filter(r => (keys.includes(r.referenceKind) ? r.referenceKind : 'unverified') === kind);
+      if (!records.length) return '';
+      return '<section class="bn-outlook" data-fc-kind="' + kind + '">' +
+        '<h3>' + title + '（' + records.length + ' 组）</h3>' +
+        '<p class="bn-scope">' + note + '</p>' +
+        '<div class="b1-table-wrap"><table class="b1-table" aria-label="' + title + '"><thead><tr>' +
+        '<th>来源及方案</th><th>水平年与范围</th><th>用电量或发电量</th><th class="b3-col-hi">全社会最大负荷</th>' +
+        '<th class="b3-col-hi">统调最高负荷</th><th>终端电气化率</th><th>分电源装机与新兴用电</th><th>情景假设与出处</th>' +
+        '</tr></thead><tbody>' + records.map(r =>
+          '<tr><th scope="row">' + esc(r.institution) + '</th>' +
+          '<td><strong>' + esc(r.horizonYear) + '</strong><div class="b1-td-sub">' + esc(r.targetRegion) + '</div></td>' +
+          '<td><strong>' + esc(r.demandForecast) + '</strong></td>' +
+          '<td class="b3-td-hi">' + esc(r.wholeSocietyPeakLoad) + '</td>' +
+          '<td class="b3-td-hi">' + esc(r.dispatchPeakLoad) + '</td>' +
+          '<td>' + esc(r.electrificationRate) + '</td><td>' + esc(r.capacityAndEmergingLoad) + '</td>' +
+          '<td>' + esc(r.scenarioAssumption) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl) + '</div></td></tr>'
+        ).join('') + '</tbody></table></div></section>';
+    }).join('');
+  }
+
   // 4. 【观点】→ 短期（今明两年）与中长期（2030/2035/2060年）分层预测对比表（显式分列全社会最大负荷与统调最高负荷）
   function renderSplitForecastCompare(mount, renderLegacyTopicsFn) {
     mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在读取短期与中长期多机构分层预测对比表…</p></div>';
@@ -394,19 +443,17 @@
       if (!mount.isConnected) return;
       const stRows = fc.shortTerm2026_2027 || [];
       const mlRows = fc.midLongTerm2030_2060 || [];
-      let mode = 'midlong'; // Default showcase or short/midlong/legacy; let's default to 'short' first with 1-click to 'midlong' & 'legacy'
-      mode = 'short';
+      const initial = location.hash.split('/')[2];
+      let mode = ['midlong', 'legacy'].includes(initial) ? initial : 'short';
 
       mount.innerHTML =
         '<div class="b1-wrap">' +
-          '<section class="b2-gov-banner">' +
-            '<div><strong>时间尺度分层与双负荷口径分列规范：</strong>' + esc(fc.governanceRule || '') + '</div>' +
-          '</section>' +
+          '<details class="bn-scope"><summary>查看预测期与负荷口径说明</summary><p>' + esc(fc.governanceRule || '') + '</p></details>' +
           '<div class="b1-toolbar">' +
             '<div class="b1-pills" role="tablist" aria-label="预测对比时间尺度切换">' +
-              '<button type="button" data-fc-mode="short" aria-pressed="true">一、短期预测对比表 · 今明两年（2026—2027年，' + stRows.length + ' 家权威机构）</button>' +
-              '<button type="button" data-fc-mode="midlong" aria-pressed="false">二、中长期预测对比表 · 2030 / 2035 / 2060年（分列全社会与统调最高负荷，' + mlRows.length + ' 组情景）</button>' +
-              '<button type="button" data-fc-mode="legacy" aria-pressed="false">三、分指标专题明细对照（现网 11 组完整存档）</button>' +
+              '<button type="button" data-fc-mode="short" aria-pressed="true">短期预测（2026—2027 年，' + stRows.length + ' 组）</button>' +
+              '<button type="button" data-fc-mode="midlong" aria-pressed="false">中长期预测与规划（' + mlRows.length + ' 组）</button>' +
+              '<button type="button" data-fc-mode="legacy" aria-pressed="false">分指标专题明细</button>' +
               '<a href="#tools/aidc-forecast" class="kg-chip" style="text-decoration:none;font-weight:600;padding:0.42rem 0.85rem">专项工作台：中美日欧算力用电预测 (2028/2030/2035/2040) ↗</a>' +
             '</div>' +
           '</div>' +
@@ -414,6 +461,10 @@
         '</div>';
 
       const host = mount.querySelector('#b3-fc-host');
+      function selectMode() {
+        mount.querySelectorAll('[data-fc-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fcMode === mode)));
+      }
+      selectMode();
 
       function draw() {
         if (mode === 'short') {
@@ -426,7 +477,6 @@
               '<th>预测机构 / 权威报告</th><th>发布时间与覆盖范围</th><th>今明两年用电增速预测</th><th>迎峰度夏/度冬最高负荷预测</th><th>5500大卡煤价与国际油气预测</th><th>现货电价与供需松紧判断</th><th>核心依据与出处</th>' +
             '</tr></thead><tbody>' +
               stRows.map(r => {
-                const isLocal = String(r.sourceUrl || '').startsWith('#');
                 return '<tr>' +
                   '<th scope="row">' + esc(r.institution) + '</th>' +
                   '<td class="b1-nowrap"><strong>' + esc(r.publishDate) + '</strong><div class="b1-td-sub">' + esc(r.targetRegion) + '</div></td>' +
@@ -434,33 +484,17 @@
                   '<td>' + esc(r.peakLoadOutlook) + '</td>' +
                   '<td>' + esc(r.coalOilGasPrice) + '</td>' +
                   '<td>' + esc(r.spotAndAdequacy) + '</td>' +
-                  '<td>' + esc(r.basisAndSource) + (r.sourceUrl ? '<div class="b1-td-sub"><a href="' + esc(r.sourceUrl) + '"' + (isLocal ? '' : ' target="_blank" rel="noopener noreferrer"') + '>核对出处' + (isLocal ? ' →' : ' ↗') + '</a></div>' : '') + '</td>' +
+                  '<td>' + esc(r.basisAndSource) + '<div class="b1-td-sub">' + comparisonSource(r.sourceUrl) + '</div></td>' +
                 '</tr>';
               }).join('') +
             '</tbody></table></div>';
         } else if (mode === 'midlong') {
-          host.innerHTML =
-            '<div class="b2-tbl-header">' +
-              '<h2>中长期预测对比表（2030 / 2035 / 2060 年 · 分列全社会最大负荷与统调最高负荷）</h2>' +
-              '<p>严格区分“全社会最大负荷（含分布式光伏自发自用与企业自备电厂还原全口径）”与“统调最高用电负荷（省级及以上调度统调口径）”，并逐条标注宏观经济、电气化或碳约束情景假设。</p>' +
-            '</div>' +
-            '<div class="b1-table-wrap"><table class="b1-table"><thead><tr>' +
-              '<th>预测机构 / 规划方案</th><th>目标水平年与对象</th><th>全社会用电量 / 发电量预测</th><th class="b3-col-hi">全社会最大负荷</th><th class="b3-col-hi">统调最高用电负荷</th><th>终端电气化率</th><th>分电源装机与新动能耗电</th><th>经济增长 / 电气化 / 碳约束情景假设</th>' +
-            '</tr></thead><tbody>' +
-              mlRows.map(r => {
-                const isLocal = String(r.sourceUrl || '').startsWith('#');
-                return '<tr>' +
-                  '<th scope="row">' + esc(r.institution) + '</th>' +
-                  '<td class="b1-nowrap"><strong>' + esc(r.horizonYear) + '</strong><div class="b1-td-sub">' + esc(r.targetRegion) + '</div></td>' +
-                  '<td><strong>' + esc(r.demandForecast) + '</strong></td>' +
-                  '<td class="b3-td-hi">' + esc(r.wholeSocietyPeakLoad) + '</td>' +
-                  '<td class="b3-td-hi">' + esc(r.dispatchPeakLoad) + '</td>' +
-                  '<td>' + esc(r.electrificationRate) + '</td>' +
-                  '<td>' + esc(r.capacityAndEmergingLoad) + '</td>' +
-                  '<td>' + esc(r.scenarioAssumption) + (r.sourceUrl ? '<div class="b1-td-sub"><a href="' + esc(r.sourceUrl) + '"' + (isLocal ? '' : ' target="_blank" rel="noopener noreferrer"') + '>原文出处' + (isLocal ? ' →' : ' ↗') + '</a></div>' : '') + '</td>' +
-                '</tr>';
-              }).join('') +
-            '</tbody></table></div>';
+          host.innerHTML = '<div class="b2-tbl-header">' +
+            '<h2>中长期规划、机构预测与研究情景</h2>' +
+            '<p>先核地区、基年和水平年，再核财年与自然年、全社会与统调范围、发电量与用电量、净受入及计量单位。口径不同不可直接排名。未单列的指标不按零处理。</p></div>' +
+            '<nav class="bn-path" aria-label="规划与研究情景"><a href="#policy/plan-compare">查阅规划目标</a>' +
+            '<a href="#load/scenarios">查看本次研究情景</a><span>本表供对标参考，不改写预测实绩或当前方案。</span></nav>' +
+            outlookTables(mlRows);
         } else {
           host.innerHTML = '<div id="b3-legacy-comp"></div>';
           if (typeof renderLegacyTopicsFn === 'function') {
@@ -473,7 +507,8 @@
         const btn = e.target.closest('[data-fc-mode]');
         if (!btn) return;
         mode = btn.dataset.fcMode;
-        mount.querySelectorAll('[data-fc-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        selectMode();
+        history.replaceState(history.state, '', '#views/compare' + (mode === 'short' ? '' : '/' + mode));
         draw();
       });
       draw();

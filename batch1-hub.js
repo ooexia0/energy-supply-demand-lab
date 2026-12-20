@@ -228,11 +228,35 @@
   }
 
   // 3. 【知识】→ 市场与政策机制详解（第 2 批人工主笔校对双签 · 首批 15 项核心机制）
+  // 只接受完整发文字号或唯一的文件地址。机构首页、多份文件合列及互相冲突的依据不能推定对应关系。
+  function mechanismBasis(doc, id, policies) {
+    let url;
+    try {
+      const parsed = new URL(doc.url);
+      if (/^https?:$/.test(parsed.protocol)) url = parsed;
+    } catch { /* 仍保留文件名和文号 */ }
+    const direct = url && url.pathname !== '/' && !url.pathname.endsWith('/');
+    const code = String(doc.docCode || '').trim();
+    const fullCode = /^[^\s、·]+〔\d{4}〕\d+号$/.test(code);
+    const matches = policies.filter(p => p.id && (
+      (fullCode && p.number === code) || (direct && p.url === doc.url)
+    ));
+    const hit = matches.length === 1 && (!fullCode || matches[0].number === code) && !/[·、]/.test(code)
+      ? matches[0] : null;
+    const source = url ? '<a href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(doc.title) + ' ↗</a>' : esc(doc.title);
+    const text = hit ? '<a class="bn-doc-link" data-policy-basis href="#policy/' + encodeURIComponent(hit.id) +
+      '/document/' + encodeURIComponent(id) + '">对照政策正文</a>' : '';
+    return '<li>' + source + ' <span class="b2-doccode">（' + esc(code) + '）</span>' + text +
+      (!direct ? '<small class="bn-pending">' + (url ? '机构入口，' : '') + '原文待核</small>' : '') + '</li>';
+  }
+
   function renderKnowledgeMechanisms(mount, preFilter = '') {
     mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在读取核心市场、价格与绿证核算机制详解卡…</p></div>';
     fetchJson('./data/knowledge/mechanism-cards.json').then(payload => {
       if (!mount.isConnected) return;
       const cards = payload.cards || [];
+      let policies = [];
       const counts = payload.stats?.byTheme || {};
       const themeOrder = ['market_price', 'fuel_cost', 'green_carbon', 'supply_flex'];
 
@@ -416,9 +440,7 @@
 
             '<div class="b2-meta-box">' +
               '<div class="b2-meta-row"><strong>依据文件与发文字号：</strong><ul>' +
-                (c.basisDocuments || []).map(d =>
-                  '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.title) + ' ↗</a> <span class="b2-doccode">（' + esc(d.docCode) + '）</span></li>'
-                ).join('') +
+                (c.basisDocuments || []).map(d => mechanismBasis(d, c.id, policies)).join('') +
               '</ul></div>' +
               '<div class="b2-meta-row"><strong>生效日期与新老划断时点：</strong><span>' + esc(c.effectiveAndCutoffDate) + '</span></div>' +
               '<div class="b2-meta-row is-resp"><strong>主笔与校对责任：</strong><span>主笔：' + esc(resp.leadAuthor || '') + ' ｜ 校对：' + esc(resp.reviewer || '') + '</span></div>' +
@@ -452,6 +474,14 @@
         qInput.addEventListener('input', () => { query = qInput.value; draw(); });
       }
       draw();
+      // 先让机制卡与外部原件可读，站内政策库暂不可用时不阻塞阅读。
+      Promise.resolve().then(() => window.LabEnsureChunk ? window.LabEnsureChunk('policies') : window.LabIntelData?.policies)
+        .then(doc => {
+          if (mount.isConnected && Array.isArray(doc?.items)) {
+            policies = doc.items;
+            draw();
+          }
+        }).catch(() => {});
     }).catch(() => {
       if (mount.isConnected) mount.innerHTML = '<p class="b1-empty">机制详解卡加载失败，请刷新页面重试。</p>';
     });

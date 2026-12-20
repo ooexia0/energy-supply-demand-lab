@@ -1,3 +1,54 @@
+.bn-catalog{display:none}
+@media(max-width:780px){
+ .bn-document-first .li-policy-controls,.bn-document-first .li-pgrid .li-list{display:none}
+ .bn-document-first .li-pgrid{display:block}
+ .bn-document-first .bn-catalog{display:inline-flex}
+}
+/* 已接入业务导航的工作台保留原六组专题，按需展开。 */
+.lr-shell[data-research-nav]>.lr-mast{display:none}
+.lr-shell[data-research-nav]>.lr-chooser{border:1px solid #d5e3e4;border-radius:10px}
+.lr-shell[data-research-nav]>.lr-chooser .lr-nav{border-radius:0}
+body[data-route="load/lab"] #main-content .page-section{padding-top:18px}
+#subbar .bn-menu .bn-row a[aria-current]{font-weight:650}
+.vw-foot [data-view-link]{flex-shrink:0;white-space:nowrap}
+@media(min-width:1250px){
+ body[data-group=study] .bn-menu #bn-groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px}
+ body[data-group=study] .bn-menu .bn-row{padding:0;gap:3px 5px}
+ body[data-group=study] #subbar .bn-menu .bn-row a{padding-left:7px;padding-right:7px}
+ body[data-group=study] .bn-menu .bn-row b{flex-basis:75px}
+}
+@media(max-width:700px){
+ body:is([data-group=policy],[data-group=knowledge],[data-group=views],[data-group=economy],[data-group=tools],[data-group=study],[data-group=balance]) .page-section>.pg-mast{
+    display:block;padding:14px 16px;margin:0 0 14px;min-height:0;border-radius:14px
+ }
+ .page-section>.pg-mast .pg-copy h1{font-size:22px;line-height:1.35;margin:4px 0 6px}
+ .page-section>.pg-mast .pg-copy .pg-lead{font-size:13.5px;line-height:1.6}
+ .page-section>.pg-mast .pg-facts{display:flex;gap:4px 14px;flex-wrap:wrap;margin:9px 0 0;min-width:0}
+ .page-section>.pg-mast .pg-facts>div{display:flex;align-items:baseline;gap:4px;padding:0;background:none;border:0;min-width:0;box-shadow:none}
+ .page-section>.pg-mast .pg-facts dt{font-size:12px}
+ .page-section>.pg-mast .pg-facts dd{margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+ .page-section>.pg-mast .pg-facts dd small{font-size:12px}
+}
+/* 对照分析、工作台与资料出处 */
+.bn-compare,.bn-path{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin:10px 0 14px;padding:10px 14px;background:#edf6f4;border-left:3px solid #197468;color:#294e4d;line-height:1.72;font-size:14px;overflow-wrap:anywhere}
+.bn-compare strong,.bn-path strong{color:#0e5953;font-weight:650}
+.bn-unmatched{background:#fdf6e9;border-left-color:#c68723;color:#684722}
+.bn-unmatched strong,.bn-pending{color:#8c5012}
+.bn-pending{display:inline-block;background:#fff4e0;border-radius:4px;margin:4px;padding:3px 8px;font-size:13px;line-height:1.65}
+.bn-compare button{border:1px solid #9c6527;border-radius:5px;background:white;padding:4px 10px;color:#744210;cursor:pointer;font:inherit}
+.bn-path a,.bn-doc-link{color:#075e58;text-underline-offset:3px;font-weight:650}
+.bn-path a:hover,.bn-doc-link:hover{text-decoration:underline}
+.bn-doc-link{display:inline-flex;align-items:center;margin:3px 4px;padding:3px 8px;font-size:13px;background:#e5f3ef;border-radius:5px}
+.bn-scope{font-size:14px;line-height:1.75;color:#4c6269;margin:8px 0 14px}
+.bn-outlook{margin-top:20px}
+.bn-outlook h3{font-size:17px;color:#143e44;line-height:1.6}
+.bn-outlook .b1-table-wrap{margin-top:8px}
+.bn-outlook .b1-table{min-width:1220px}
+@media(max-width:580px){
+ .bn-path,.bn-compare{font-size:13px;gap:5px 12px;padding:9px 11px}
+ .bn-compare span,.bn-path strong,.bn-compare strong{flex-basis:100%}
+}
+@media print{.bn-path,.bn-compare button,.bn-doc-link{display:none}}
 /* 站内业务导航。桌面端分行，窄屏优先显示当前入口。 */
 .bn-menu{max-width:var(--width);margin:auto;padding:8px clamp(20px,4vw,66px)}
 .bn-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}

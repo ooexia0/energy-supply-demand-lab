@@ -22,7 +22,11 @@ const date=(k,t,v)=>'<label>'+t+'<input data-peak-edit type="month" name="'+k+'"
 const form=(id,body,submit)=>'<form data-pr-form="'+id+'" class="rr-actions">'+body+'<button type="submit" class="rr-main">'+submit+'</button></form>';
 const table=(head,rows)=>'<div class="rr-scroll" tabindex="0"><table><thead><tr>'+head.map(k=>'<th scope="col">'+esc(k)+'</th>').join('')+
   '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-const tabs={inspect:'逐月核对',calibration:'数据校准',hydro:'水电预测',exchange:'跨省送受电',relief:'保供方案比较',endurance:'连续多日保供',cost:'保供成本与优选',robust:'方案稳健性',repair:'分省缺口与补强',actions:'电源与需求侧措施',weather:'气象与来水',boundary:'分月参数'};
+const tabs={inspect:'逐月核对',calibration:'数据校准',hydro:'水电预测',exchange:'跨省送受电',weather:'气象与来水',boundary:'分月参数',
+  actions:'电源与需求侧措施',relief:'保供方案比较',endurance:'连续多日保供',cost:'保供成本与优选',robust:'方案稳健性',repair:'分省缺口与补强'};
+const windowTab=k=>['endurance','cost','robust','repair'].includes(k);
+// 只在当前标签页保留核对位置。地址栏只记录栏目，不带方案、地区、月份或试算参数。
+let reading=null;
 const kind=a=>a.deficit>1e-7?'short':a.short>1e-7?'reserve':a.pending>1e-7?'energy':'ok';
 const formats={shift:'移峰并等量回补',cut:'可中断负荷'};
 function download(text,name){
@@ -35,7 +39,8 @@ function overview(report,area,current){
     ['含备用最小余量',sign(a.balance),a.worst+' '+hour(a.hour)+' · 万千瓦'],
     [area.rows.length+' 个月待替代电量合计',fmt(a.pending),a.gaps+' 个月有待替代电量 · 亿千瓦时']];
   const header=area.rows.map(x=>'<th scope="col">'+x.ym.slice(2).replace('-','/')+'</th>').join('');
-  return '<div class="rr-cards">'+cards.map(([k,v,h])=>'<div><span>'+names[area.id]+' · '+k+'</span><b>'+v+'</b><small>'+h+'</small></div>').join('')+'</div>'+
+  return '<h3 class="pr-period">'+names[area.id]+' · 全期概况 <small>'+report.start+' 至 '+report.end+'</small></h3>'+
+    '<div class="rr-cards">'+cards.map(([k,v,h])=>'<div><span>'+k+'</span><b>'+v+'</b><small>'+h+'</small></div>').join('')+'</div>'+
     section('五省区逐月余量 <small>万千瓦，已扣备用</small>',
     '<div class="pr-key"><span class="short">顶峰能力不足</span><span class="reserve">仅备用不足</span><span class="ok">满足功率要求</span><span class="energy">● 有待替代电量</span></div>'+
     '<div class="pr-matrix" tabindex="0"><table><thead><tr><th>省区</th>'+header+'</tr></thead><tbody>'+report.areas.map(g=>
@@ -44,7 +49,7 @@ function overview(report,area,current){
         return '<td><button type="button" class="'+kind(v)+'" data-pr-cell="'+g.id+'/'+x.ym+'" aria-pressed="'+(area.id===g.id&&current.ym===x.ym)+
           '" title="'+tip+'" aria-label="'+tip+'">'+(v.pending>1e-7?'● ':'')+(Math.abs(v.balance)<1&&Math.abs(v.balance)>1e-7?(v.balance<0?'−&lt;1':'+&lt;1'):fmt(v.balance,0))+'</button></td>';
       }).join('')+'</tr>').join('')+'</tbody></table></div>'+
-    note('点击方格查看该省该月。数字为措施后最紧时刻的余量，负值表示未满足负荷与备用之和。色块表示功率，圆点表示月度电量待替代。')+
+    note('选择方格查看该省当月结果。负值表示可用出力低于负荷与备用之和。只有可用出力低于负荷，才计顶峰缺口。圆点表示有待替代电量。')+
     fold('五省区同步负荷与分省结果',table(['省区','最大统调负荷','峰值月','最紧月份','不含备用最大不足','备用或顶峰不足月数','电量待替代月数','待替代电量'],report.areas.map(g=>{
       const z=g.summary.after;
       return [names[g.id],fmt(z.peak),z.peakMonth,z.worst,fmt(z.deficit),z.tight,z.gaps,fmt(z.pending)];
@@ -61,7 +66,7 @@ function graph(z){
     return '<path d="M68 '+Y(value)+'H950" stroke="#dbe5e6"/><text x="61" y="'+(Y(value)+5)+'" text-anchor="end">'+fmt(value,0)+'</text>';
   }).join('');
   const poly=(k,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.7" stroke-dasharray="'+dash+'" points="'+list.map(x=>X(x.h)+','+Y(x[k])).join(' ')+'"/>';
-  return '<figure class="pr-chart"><figcaption>最紧样本日 · 含备用余量 <span>措施后</span> <span>延期未响应</span> <span>按期投产</span></figcaption>'+
+  return '<figure class="pr-chart"><figcaption>最紧样本日 · 含备用余量（万千瓦） <span>措施后</span> <span>延期未响应</span> <span>按期投产</span></figcaption>'+
     '<div class="rr-scroll"><svg viewBox="0 0 '+w+' '+H+'" role="img" aria-label="同一样本日的逐时余量比较，单位为万千瓦">'+
     '<rect x="68" y="'+Y(0)+'" width="882" height="'+(197-Y(0))+'" fill="#fff2ef"/>'+grid+
     '<path d="M68 '+Y(0)+'H950" stroke="#a3554e" stroke-dasharray="4 3"/>'+poly('planned','#65809d','7 5')+poly('delayed','#b4661c','3 4')+poly('margin','#006a62','none')+
@@ -80,7 +85,7 @@ function comparePlans(report,ym){
     return [names[a.id],fmt(x.peak),sign(x.peak-b.peak),sign(x.balance),sign(b.balance),sign(x.balance-b.balance),
       fmt(x.pending),fmt(b.pending),sign(x.pending-b.pending,2)];
   });
-  return section(ym+' · 五省区方案比较',group(choose+link('load/scenarios','复制或切换研究方案'))+
+  return section(ym+' · 五省区方案比较 <small>峰值、余量用万千瓦，电量用亿千瓦时</small>',group(choose+link('load/scenarios','复制或切换研究方案'))+
     table(['省区','当前统调峰值','峰值变化','当前余量','对照余量','余量变化','当前待替代','对照待替代','待替代变化'],difference)+
     note('当前“'+esc(L.book.title)+'”减去对照“'+esc(other.title)+'”。各方案在同月独立寻找最紧时刻。余量增加表示供需缓解，待替代电量增加表示仍需落实更多电量。'));
 }
@@ -88,36 +93,38 @@ function inspect(a,z,s){
   const v=z.after,b=z.delayed,t=z.planned;
   const stages=[['按期投产',t],['按调整进度',b],['采取措施后',v]];
   const firm=K.detailAt(z);
-  const text=v.deficit>1e-7?'最大顶峰能力不足 '+fmt(v.deficit)+' 万千瓦。':v.short>1e-7?'可满足负荷，备用仍不足。':'功率满足所设备用要求。';
+  const text=v.deficit>1e-7?'不含备用的最大负荷缺口为 '+fmt(v.deficit)+' 万千瓦。':v.short>1e-7?'可满足负荷，备用仍不足。':'可满足负荷和备用要求。';
   const act=z.help< -1e-7?'措施后最紧时刻缺额反而增加 '+fmt(-z.help)+' 万千瓦，请核对回补时段和可用容量。':
     '含备用缺额减少 '+fmt(z.help)+' 万千瓦。';
   return section(names[a.id]+' · '+z.ym+'　'+z.status,
-    '<div class="pr-reading">最紧时刻 '+hour(v.hour)+'，可用能力 '+fmt(v.supply)+' 万千瓦，负荷 '+fmt(v.atLoad)+' 万千瓦，备用要求 '+fmt(v.reserve)+' 万千瓦。'+
-    text+' 当月待替代电量 '+fmt(v.pending)+' 亿千瓦时。</div>'+
+    '<div class="pr-reading">样本第 '+v.day+' 天 '+hour(v.hour)+' 最紧，可用出力 '+fmt(v.supply)+' 万千瓦，负荷 '+fmt(v.atLoad)+' 万千瓦，备用要求 '+fmt(v.reserve)+' 万千瓦。'+
+    text+' 晚峰（18—22 时）扣除备用后的最小余量为 '+sign(v.evening,2)+' 万千瓦。</div>'+
     table(['阶段','统调峰值','最紧时刻','最小余量','不含备用最大不足','含备用不足样本小时','月度待替代','月度待消纳'],stages.map(([name,x])=>
       [name,fmt(x.peak),hour(x.hour),sign(x.balance,2),fmt(x.deficit),x.tight,fmt(x.pending),fmt(x.excess)]))+
-    note('各阶段分别取全月最小余量。功率单位为万千瓦，电量单位为亿千瓦时。')+
+    note('各阶段分别取全月最小余量。功率用万千瓦，电量用亿千瓦时。措施后全月可供电量上限减去需求为 '+sign(v.source-v.demand,2)+
+      ' 亿千瓦时，负值的绝对值为待替代电量。待消纳电量按水电、核电、风光发电和净受入合计超过需求的部分核算。')+
     (z.relief?note('本月另有广东保供设置，煤电可用率下限 '+(z.relief.coalPct===null?'沿用':z.relief.coalPct+'%')+'，气电燃料小时下限 '+(z.relief.gasHours??'沿用')+
       '，储能'+(z.relief.battery?'计入':'沿用原设置')+'，需求响应'+(z.relief.response?'采用当月设置':'沿用原设置')+'。')+group(btn('rvClear','移除广东当月专项措施')):'')+
     (z.hydroLimited?note('该月水电顶峰能力已按月度水电量可每日支撑四小时的水平收紧。'):'')+
     (z.delayedCap?note('延期项目　'+esc(z.missing.join('、'))+'。装机 '+fmt(z.delayedCap)+' 万千瓦，按延期后最紧时刻核算，少计 '+fmt(z.lostPower)+' 万千瓦。可供电量上限减少 '+fmt(z.lostEnergy)+' 亿千瓦时，待替代电量变化 '+sign(z.newPending,2)+' 亿千瓦时。'):'')+
     (v.events||s.battery||z.relief?.battery?note('响应 '+v.events+' 个样本日，移出或中断 '+fmt(v.removed,4)+' 亿千瓦时，回补 '+fmt(v.returned,4)+' 亿千瓦时。储能放电 '+fmt(v.release,4)+' 亿千瓦时，损耗 '+fmt(v.loss,4)+' 亿千瓦时。'+act):'')+
     (v.rebound>1e-7?'<p class="pr-alert">回补时段出现缺额，最大 '+fmt(v.rebound)+' 万千瓦。建议缩小移峰规模或调整回补窗口。</p>':'')+
-    graph(z)+fold('最紧时刻供给构成与 24 小时明细',
+    graph(z)+fold('最紧时刻供给构成与 24 小时明细（万千瓦）',
       table(['煤电','气电','水电','核电','风电','光伏','净受入','储能净放电','合计'],[[...['coal','gas','hydro','nuclear','wind','solar','net','battery'].map(k=>fmt(firm[k])),fmt(v.supply)]])+
-      table(['时刻','原负荷','移峰或中断','措施后负荷','风电','光伏','储能净放电','按期余量','延期余量','措施后余量'],z.hours.map(x=>[hour(x.h),fmt(x.grid),sign(x.change),fmt(x.load),fmt(x.wind),fmt(x.solar),sign(x.battery),sign(x.planned),sign(x.delayed),sign(x.margin)])))+
-    fold('本月电量平衡与可用上限',table(['用电量','水电','核电','风电','光伏','净受入','煤电','气电','待替代','待消纳'],[[v.demand,z.unit.water,z.unit.nuclear,z.unit.wind,z.unit.solar,z.netE,v.coal,v.gas,v.pending,v.excess].map(x=>fmt(x))])+
+      table(['时刻','原负荷','响应净变化','措施后负荷','风电','光伏','储能净放电','按期余量','延期余量','措施后余量'],z.hours.map(x=>[hour(x.h),fmt(x.grid),sign(x.change),fmt(x.load),fmt(x.wind),fmt(x.solar),sign(x.battery),sign(x.planned),sign(x.delayed),sign(x.margin)]))+
+      note('响应净变化为负表示移出或中断，为正表示回补。对照回补时段的含备用余量，核实是否出现新的不足。'))+
+    fold('本月电量平衡与可用上限（亿千瓦时）',table(['用电量','水电','核电','风电','光伏','净受入','煤电','气电','待替代','待消纳'],[[v.demand,z.unit.water,z.unit.nuclear,z.unit.wind,z.unit.solar,z.netE,v.coal,v.gas,v.pending,v.excess].map(x=>fmt(x))])+
       note('煤电上限 '+fmt(z.coalLimit)+' 亿千瓦时，气电上限 '+fmt(z.gasLimit)+' 亿千瓦时。煤电受限后，气电额外补充 '+fmt(v.additionalGas)+' 亿千瓦时。储能充电计入电量需求，放电冲抵需求。')))+
     section(names[a.id]+'逐月核对',table(['月份','全社会最大负荷估计','原统调峰值','措施后统调峰值','最紧时刻','最小余量','晚峰余量','用电量','待替代','待消纳','状态'],a.rows.map(x=>
       [x.ym+(x.override?' *':''),fmt(x.whole,0),fmt(x.grid,0),fmt(x.after.peak,0),hour(x.after.hour),sign(x.after.balance),sign(x.after.evening),fmt(x.after.demand),fmt(x.after.pending),fmt(x.after.excess),x.status]))+
       note('晚峰取 18—22 时最小余量。星号表示采用手动月度参数。负荷形状、容量和净受入均为研究假设，样本小时数不宜推作实际停电时间。'));
 }
-function measures(s,a,cut){
-  const id=a.id,eg=K.sample(cut,id),x=s.responses.find(y=>y.id===id)||{...eg.response,power:0};
+function measures(s,a,cut,ym){
+  const id=a.id,eg=K.sample(cut,id),x=s.responses.find(y=>y.id===id)||{...eg.response,power:0,from:ym,to:ym};
   return section('增量电源 · '+names[id],
     note('仅添加尚未计入基准装机的电源。按计划月初投入，推迟月数只影响电源供给。产业项目的投产进度请在用电预测页另设。')+
     form('project','<label>项目名称<input data-peak-edit name="name" required maxlength="40" placeholder="填写项目或假设名称"></label>'+
-      pick('type','电源类型',K.technologies,'gas')+input('cap','装机（万千瓦）','',.01,20000,.01)+date('start','计划投产月',eg.project.start)+input('delay','推迟（月）',0,0,36),'加入方案')+
+      pick('type','电源类型',K.technologies,'gas')+input('cap','装机（万千瓦）','',.01,20000,.01)+date('start','计划投产月',ym)+input('delay','推迟（月）',0,0,36),'加入方案')+
     (s.calibration?.some(C.project)?note('数据校准中另有 '+s.calibration.filter(C.project).length+' 个增量项目。请在“数据校准”查看来源及调整进度。'):'')+
     (s.projects.length?table(['省区','项目','类型','万千瓦','计划投产','调整后投产','推迟月数'],s.projects.map(p=>[names[p.id],p.name,K.technologies[p.type],fmt(p.cap),p.start,shift(p.start,p.delay),p.delay]))+
     group(s.projects.map((p,i)=>btn('removeProject/'+i,'移除 '+names[p.id]+' · '+esc(p.name))).join('')):note('本栏未另加电源。可用上方“加载延期示例”试算。')))+
@@ -295,8 +302,7 @@ function calibration(report,s,a,z,r,evidence,draft,data){
       '<p>'+esc(note)+' · '+x.date+' · '+esc(x.source)+'</p></div>'+group((C.project(x)&&!reason?btn('retime/'+i,'调整投产'):'')+btn('deleteCal/'+i,'移除'))+'</article>';
   }).join('');
   return section(names[a.id]+' · '+z.ym+' 取值依据',
-    group(pick('id','省区',regions,a.id,true)+pick('ym','核对月份',Object.fromEntries(a.rows.map(q=>[q.ym,q.ym])),z.ym,true)+
-      btn('calTemplate','五省区模板')+btn('localTemplate','本省区模板')+'<label class="rr-file">导入校准资料<input data-pr-file="calibration" accept=".csv,text/csv" type="file" aria-label="选择校准 CSV"></label>'+
+    group(btn('calTemplate','五省区模板')+btn('localTemplate','本省区模板')+'<label class="rr-file">导入校准资料<input data-pr-file="calibration" accept=".csv,text/csv" type="file" aria-label="选择校准 CSV"></label>'+
       (rows.length?btn('exportCal','导出校准资料'):'')+btn('addData','补充本月资料')+btn('evidence','查看公开资料'))+
     table(['指标','当前采用值','取值依据'],statusOf(a,z,s))+
     (anch?note('以 '+anch.ym+' 的 '+fmt(anch.observed)+' 万千瓦为参照，该月模型回算 '+fmt(anch.model)+' 万千瓦。按 '+fmt(anch.multiplier,4)+' 倍校准同月统调曲线。'):'')+
@@ -369,9 +375,8 @@ function waterPanel(bundle,a,ym,s,report,r,settings){
   const batch=H.proposed(s,r,curves,scenario);
   const total=(rows,k)=>sum(rows,k);
   const title=groupName+' · '+report.start+' 至 '+report.end;
-  const reading=group(pick('id','省区',regions,id,true)+pick('waterMethod','水电方法',H.methods,method,true)+
-    pick('waterCase','拟采用情景',H.cases,scenario,true)+
-    pick('ym','查看月份',Object.fromEntries(list.map(q=>[q.ym,q.ym])),ym,true)+btn('hydroCsv','导出水电预测与回测'));
+  const reading=group(pick('waterMethod','水电方法',H.methods,method,true)+
+    pick('waterCase','拟采用情景',H.cases,scenario,true)+btn('hydroCsv','导出水电预测与回测'));
   const info=note('水电量截至 '+first.cut+'。'+(first.cut<report.cut?'水电资料落后于共同截止期，按实际间隔计算提前月数。':'')+
     '近 3 月发电量较前三年同期日均水平变化 '+phPct(Number.isFinite(gen[1])?gen[1]*100:null)+'。'+
     (!H.basins[id].length?'缺少匹配的本地流域代表点，采用发电资料。':
@@ -440,7 +445,7 @@ function method(a){
     '<p>水电采用 Ember 中国分省 '+a.water.start+'—'+a.water.end+' 年同月日均发电量并按流域情景折减。水电顶峰能力同时受原迎峰系数和月电量每天可支撑四小时的上限约束。分省基准按原公式考虑偏枯。跨省全量计划直接按表计入，增量追加在分省参数之上。</p>'+
     '<p>煤电、气电分别受可用率和燃料折算小时约束。气电先分担剩余电量的 35%，再由煤电补足，仍有缺口再调用可用气电。月度待替代量按两者能力上限校核。电力按四小时窗口核算可用能力，与全月燃料消耗分别筛查。</p>'+
     '<p>装机和受送电为平台基准假设。原始曲线源自 <a href="https://github.com/Zheng-Energy/CEpower/tree/main/input/profiles/2025" target="_blank" rel="noreferrer noopener">CEpower</a>，水电序列见 <a href="https://ember-energy.org/data/china-electricity-data/" target="_blank" rel="noreferrer noopener">Ember</a>。没有省间断面校核、机组排程和实时调度约束。</p>'+
-    group(link('load/match','风光时序匹配')+link('tools/flex-demand','逐时移峰与回补')+link('tools/fuel/peak','广东晚峰供气核对')));
+    group(link('load/match','风光时序匹配')+link('tools/flex-demand','逐时移峰与回补')));
 }
 
 const xStatus=m=>m.inactive?'整月停用':X.modes[m.mode]||'分省设定';
@@ -453,12 +458,12 @@ function exchangeInputs(report,r,ym){
   const source=()=>'<label>资料日期<input data-peak-edit name="date" type="date" required max="'+esc(C.cutoff(r))+'"></label>'+
     '<label class="pc-source">来源与口径<input data-peak-edit name="source" maxlength="360" required placeholder="计划表名、计量位置或假设依据"></label>';
   return section('编制送受电计划 <small>电量用亿千瓦时，电力用万千瓦</small>',
-    group(btn('xSample','试看丰枯季算例',true)+link('load/risk/relief','比较跨省保供方案')+link('load/tracking/execution','核对协议执行与实绩')+btn('xTemplate','下载计划模板')+
+    group(btn('xSample','试看丰枯季算例',true)+link('load/risk/relief','比较跨省保供方案')+btn('xTemplate','下载计划模板')+
       '<label class="rr-file">导入分月计划 CSV<input data-pr-file="exchange" accept=".csv,text/csv" type="file" aria-label="导入分月送受电计划"></label>')+
     note('增量在现有省区净额上加减。全量按月替换五省区净额，未列省区当月按零计。每月每对地区只保留一个净方向，更新同一对时保留其他线路。若要切换口径，请先撤回当月计划。')+
     fold('按丰枯季分解年度计划',
       note('按两季各自天数分摊，丰期可跨年。只采用预测期内的月份，年计划不会挤到剩余月份。丰期和枯期电力分别填报。')+
-      form('xSeason',input('year','年度',report.end.slice(0,4),+report.start.slice(0,4),+report.end.slice(0,4))+pair()+
+      form('xSeason',input('year','年度',ym.slice(0,4),+report.start.slice(0,4),+report.end.slice(0,4))+pair()+
         number('energy','年送出电量')+input('start','丰期起月',5,1,12)+input('end','丰期止月',10,1,12)+
         number('share','丰期电量占比（%）',100)+number('wet','丰期送出电力')+number('dry','枯期送出电力')+common()+source(),'预览分解结果'))+
     fold('录入或调整单月计划',
@@ -515,7 +520,7 @@ function exchangePanel(months,ym,s,report,r,o){
     [['待核电量差额',sign(m.diffE,2),'亿千瓦时'],['待核电力差额',sign(m.diffP,2),'万千瓦'],['分省待替代合计',fmt(m.pending),'亿千瓦时'],['最大同刻不足',fmt(m.short,1),'万千瓦']];
   const peak=months.reduce((a,b)=>b.short>a.short?b:a);
   const title=section('跨省送受电与区域平衡 <small>'+ym+' · '+xStatus(m)+'</small>',
-    group(pick('ym','核对月份',Object.fromEntries(months.map(z=>[z.ym,z.ym])),ym,true)+btn('xPeak','查看同刻不足最大月')+btn('xCsv','导出区域核对表',true)+
+    group(btn('xPeak','查看同刻不足最大月')+btn('xCsv','导出区域核对表',true)+
       (rows.length?btn('xExport','导出计划 CSV'):'')+(m.rows.length?btn('xRemove/'+m.ym,'撤回本月'):'')+(rows.length?btn('xRemove','撤回全部计划'):''))+
     '<div class="px-tiles">'+tiles.map(([k,v,u])=>'<div><small>'+k+'</small><strong>'+v+'</strong> '+u+'</div>').join('')+'</div>'+
     '<p class="pr-reading">'+desc+(full?'分省待替代合计 '+fmt(m.pending)+' 亿千瓦时。区域余量没有扣除省间送电限制，须同时查看分省不足。':
@@ -538,7 +543,7 @@ function exchangePanel(months,ym,s,report,r,o){
       [names[a.id],fmt(a.outE),fmt(a.inE),sign(a.actualE,2),fmt(a.outP),fmt(a.inP),sign(a.actualP,2),fmt(a.pending)]))+
     note('计划列只计本月已生效的线路。采用净额进入迎峰推演，正数为净受入。')+annualExchange(months,o));
   const senders=m.areas.filter(a=>a.outE||a.outP);
-  const outgoing=senders.length?section('送端能否支撑计划外送',
+  const outgoing=senders.length?section('送端能否支撑计划外送 <small>电力用万千瓦，电量用亿千瓦时</small>',
     table(['送端','计划送出电量','月电量余量','计划送出电力','最紧时含备用余量','最紧样本时刻','核对重点'],senders.map(a=>
       [names[a.id],fmt(a.outE),sign(a.energyRoom,2),fmt(a.outP),sign(a.powerRoom,2),'第 '+a.tightDay+' 天 '+hour(a.tightHour),X.senderStatus(a)]))+
     note('按计划送受后，分省检查可供电量和最紧时刻余量。负值提示应核实电源、来水或送受电安排，不能直接认定为无法履约的规模。各省最紧时刻可能不同。')+
@@ -550,7 +555,7 @@ function exchangePanel(months,ym,s,report,r,o){
       return [names[a.id],sign(a.margin,2),sign(a.energyRoom,2),fmt(sent),fmt(got),sign(a.margin+got-sent,2)];
     }))+ (m.moves.length?table(['试送方向','通道可增送','送端增送','损耗','受端增加'],m.moves.map(x=>
       [X.route(x),fmt(x.room),fmt(x.send),fmt(x.loss),fmt(x.receive)])):note('未找到同时满足方向、送端余量、月电量和通道上限的增送空间。')):'')+
-    note('取各省含备用不足之和最大的同一时刻，先看不足较大的受端。只用已填上限的区内正向通道，扣除计划占用、送端备用及损耗。电量按支撑一小时核对。结果不回写，也不代表全月缺口或调度方案。'));
+    note('取五省区含备用不足之和最大的同一时刻，优先支援不足较大的受端。增送电力受送端扣除备用后的同刻余量、月度可供电量余量和通道剩余能力共同限制。按一小时核对电量，扣除损耗后计入受端。试算不改变原计划。'));
   return title+exchangeInputs(report,r,ym)+ledger+outgoing+aid+
     section('分月区域核对 <small>亿千瓦时、万千瓦</small>',
       table(['年月','口径','区内线损','区外净受电量','待核电量','区域电量余量','分省待替代','同步最小余量','同刻不足','试送后不足'],months.map(z=>
@@ -663,7 +668,7 @@ function enduranceForm(t,menu,locked){
         field('gasUse','气耗（立方米/千瓦时）',.01,1,'any'))+
       note('可用存煤已扣除不能动用的底量。空白按各省当月煤气电上限折算，填 0 表示确无可用量。数值为减供前条件，减供期间统一按保留比例计算。')+
       provinces.map(id=>box(names[id],areaInput(id,'stock','可用存煤（万吨标煤）')+areaInput(id,'arrival','日到煤（万吨标煤）')+
-        areaInput(id,'gas','日供气（万立方米）')+areaInput(id,'flow','小时供气（万立方米）')+areaInput(id,'prior','本月此前已响应天数',false))).join(''))+
+        areaInput(id,'gas','日供气（万立方米）')+areaInput(id,'flow','小时供气（万立方米/小时）')+areaInput(id,'prior','本月此前已响应天数',false))).join(''))+
     fold('储能跨日与需求响应恢复',
       box('储能',pick('storage','储能范围',U.modes,p.storage)+field('soc','期初荷电率（%）',0,100,'any')+
         field('efficiency','往返效率（%）',1,100,'any'))+
@@ -692,10 +697,19 @@ function enduranceChart(t,area,day){
 }
 function enduranceArea(t,area,day){
   const v=t.results[area],d=v.days[day-1],z=t.zones[area];
+  const evening=d.hourly.slice(18,22),use=x=>x.gas*t.p.gasUse;
+  const peak=evening.reduce((a,b)=>b.gas>a.gas?b:a);
   return section(names[area]+' · 第 '+day+' 天 <small>参考样本第 '+(t.start+day-1)+' 天</small>',
     '<p class="pr-reading">'+names[area]+'当日缺口电量 '+fmt(d.total,3)+' 亿千瓦时，较常态补给 '+sign(d.delta,3)+' 亿千瓦时。'+
       '当日约束为 '+U.issuesText(d)+'。'+(d.dr.amount?'调用需求响应 '+fmt(d.dr.amount)+' 万千瓦。':'')+'</p>'+
-    table(['日初存煤','到煤','耗煤','日末存煤','供气上限','耗气','需补煤','需补气','流量需增加'],[
+    '<div data-pr-gas><h4>晚峰供气与响应回补</h4>'+
+    note('日供气上限 '+fmt(d.gasIn)+' 万立方米，全天耗气 '+fmt(d.gasUsed)+' 万立方米。18—22 时最高用气流量 '+fmt(use(peak))+
+      ' 万立方米/小时，逐时供气上限 '+fmt(d.flow)+' 万立方米/小时。日气量不能跨日结转。')+
+    table(['时刻','气电出力','用气流量','流量余量','响应净变化','含备用余量','负荷缺口'],evening.map(x=>
+      [hour(x.hour),fmt(x.gas),fmt(use(x)),fmt(d.flow-use(x)),sign(x.adjusted-x.load),sign(x.margin),fmt(x.missing)]))+
+    note('流量用万立方米/小时，按气耗 '+fmt(t.p.gasUse,3)+' 立方米/千瓦时折算。其余用万千瓦。响应净变化为负表示移出或中断，为正表示回补。当天移出或中断 '+
+      fmt(d.dr.removed)+' 万千瓦时，回补 '+fmt(d.dr.returned)+' 万千瓦时。流量有余时，日供气总量仍可能限制发电。')+'</div>'+
+    '<h4>煤气供需与补给</h4>'+table(['日初存煤','到煤','耗煤','日末存煤','日供气上限','耗气','需补煤','需补气','流量需增加'],[
       [d.stock,d.arrival,d.used,d.end,d.gasIn,d.gasUsed,d.moreCoal,d.moreGas,d.moreFlow].map(n=>fmt(n))])+
     note('煤为万吨标煤，气为万立方米，流量为万立方米/小时。补给需求按常态组的逐日耗用测算。')+
     '<h4>储能和响应能否接续</h4>'+
@@ -706,8 +720,9 @@ function enduranceArea(t,area,day){
       (z.dr?'响应申报 '+fmt(z.dr.power)+' 万千瓦，兑现率 '+fmt(z.dr.rate)+'%，每月上限 '+z.dr.days+' 天，期前已调用 '+z.prior+' 天。':'所选方案未给本省配置响应。'))+
     fold('逐日煤气收支与补给需求',table(['日序','期初煤','到煤','耗煤','期末煤','可供气量','耗气','需补煤','需补气','需增流量'],v.days.map(x=>
       [seqDay(x.day),...[x.stock,x.arrival,x.used,x.end,x.gasIn,x.gasUsed,x.moreCoal,x.moreGas,x.moreFlow].map(n=>fmt(n))])))+
-    fold('第 '+day+' 天逐小时平衡',table(['时刻','统调负荷','响应后负荷','非煤气出力及净受入','其中净受入','煤电','气电','储能充电','储能放电','可放电量','含备用余量','负荷缺口'],
-      d.hourly.map(x=>[hour(x.hour),...[x.load,x.adjusted,x.fixed,z.net[x.hour],x.coal,x.gas,x.charge,x.release,x.soc,x.margin,x.missing].map(n=>fmt(n))]))));
+    fold('第 '+day+' 天逐小时平衡',note('功率用万千瓦，储能可放电量用万千瓦时，用气流量用万立方米/小时。')+
+      table(['时刻','统调负荷','响应净变化','响应后负荷','非煤气出力及净受入','其中净受入','煤电','气电','用气流量','储能充电','储能放电','可放电量','含备用余量','负荷缺口'],
+      d.hourly.map(x=>[hour(x.hour),fmt(x.load),sign(x.adjusted-x.load),...[x.adjusted,x.fixed,z.net[x.hour],x.coal,x.gas,use(x),x.charge,x.release,x.soc,x.margin,x.missing].map(n=>fmt(n))]))));
 }
 function enduranceComparison(view){
   const list=view.alternatives;
@@ -776,7 +791,7 @@ function endurancePanel(view,menu){
       note('非煤气出力和送受电按日电量与小时能力分配。先用水电补高负荷，再按先煤后气顺序覆盖剩余需求。有限燃料优先分给缺口较大的时段。电力不足包括所列外送责任，备用按单小时可调用能力另核。')+
       note('煤炭逐日结转，未使用的日供气额度不跨日。储能按四小时装机的 80% 可用，10—16 时充电，18—22 时放电。充电新增煤气耗用同步扣除。响应先于储能，移峰同日等量回补。')+
       note('这是连续窗口的条件测算，不是实际调度结果。窗口内缺口按统调口径逐小时累积，不能与月度全社会待替代电量直接相加。')+
-      group(link('load/risk/relief','保供方案比较')+link('tools/fuel/peak','广东晚峰供气核对')))+'</div>';
+      group(link('load/risk/relief','保供方案比较')))+'</div>';
 }
 const W=root.CostStudy;
 function costForm(p){
@@ -1105,19 +1120,28 @@ async function mount(host){
       fetch('./data/forecast/peak-evidence.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
     if(!host.isConnected)return;
     const r=L.current(),o=L.book.options,requested=root.location?.hash?.split('/')[2];
-    let id=provinces.includes(requested)?requested:provinces.includes(o.supply)?o.supply:'gd';
-    let tab=['hydro','calibration','exchange','relief','endurance','cost','robust','repair'].includes(requested)?requested:'inspect',ym='',report=null,s,preview=null,draft=null,editing=false;
-    let rvParams=null,rvKey='joint',rvDemo=false,rvCache=null;
-    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=ym){
+    let tab=Object.hasOwn(tabs,requested)?requested:'inspect',shown=tab;
+    const same=reading&&reading.active===L.book.active&&reading.cut===r.common?reading:null;
+    const previous=same?.stamp===UI.workspace?.stamp()?same:null;
+    // 只在原方案和资料未变、返回同一栏目时恢复独立试算。其他页面只承接核对位置。
+    let resume=previous?.tab===tab?previous:null;
+    const savedArea=tab==='repair'?UI.risk.repair()?.area:null;
+    let id=provinces.includes(requested)?requested:same?.id||savedArea||(provinces.includes(o.supply)?o.supply:'gd');
+    let ym=same?.ym||(windowTab(tab)?UI.risk.conditions()?.ym:'')||'',report=null,s,preview=null,draft=null,editing=false;
+    const currentWeather=()=>({...V.defaults(),situation:'current'});
+    let rvParams=resume?.rvParams||(tab==='relief'&&same?currentWeather():null);
+    let rvKey=resume?.rvKey||'joint',rvDemo=!!resume?.rvDemo,rvCache=null;
+    function reliefRun(fields=rvParams||V.defaults(),demo=rvDemo,month=demo?(rvCache?.month||resume?.rvMonth||ym):ym){
       const env={r,o,bench,api:B,data,s};
       const out=demo?V.demo(env,month,fields):V.compare(env,month,fields);
-      rvCache={source:report,month,out};rvParams={...fields};rvDemo=demo;ym=month;
+      rvCache={source:report,month,out};rvParams={...fields};rvDemo=demo;
+      if(!demo)ym=month;
       if(!out.list.some(x=>x.key===rvKey&&!x.disabled))rvKey='local';
       return out;
     }
     function reliefView(menu){
       try{
-        const v=rvCache?.source===report&&rvCache.month===ym?rvCache.out:reliefRun();
+        const v=rvCache?.source===report&&(rvDemo||rvCache.month===ym)?rvCache.out:reliefRun();
         return reliefPanel(v,rvKey,menu);
       }catch(e){
         rvCache=null;
@@ -1125,9 +1149,17 @@ async function mount(host){
           group(btn('rvReset','沿用原气温水情重试')+btn('rvDemo','试看 7 月教学算例')+btn('calibrate','核对校准资料')));
       }
     }
-    let enPreview=null,enParams=null,enCache=null,enArea='sum',enDay=1;
+    let enPreview=resume?.enPreview||null,enParams=resume?.enParams||null,enCache=null;
+    let enArea=resume?.enArea||(same?id:'sum'),enDay=1;
     function resetWindow(){
-      enPreview=null;enCache=null;enParams=null;enArea='sum';enDay=1;
+      enPreview=null;enCache=null;enParams=null;enArea=id;enDay=1;
+    }
+    function ensureWindow(){
+      if(enCache?.report===report)return;
+      const saved=UI.risk.conditions();
+      const params=enPreview?enParams:enParams?.ym===ym?enParams:saved?.ym===ym?saved:U.defaults(ym);
+      calculateWindow(params);
+      if(resume?.enDay<=params.days)enDay=resume.enDay;
     }
     function calculateWindow(params,preview=enPreview){
       const plan=preview?.plan||s,options=preview?.opt||o;
@@ -1151,11 +1183,7 @@ async function mount(host){
     function windowView(menu){
       try{
         const saved=UI.risk.conditions();
-        if(enCache?.report!==report){
-          const keep=enParams||saved;
-          const p=keep&&menu[keep.ym]?keep:U.defaults(ym);
-          calculateWindow(p);
-        }
+        ensureWindow();
         return endurancePanel({...enCache,area:enArea,day:enDay,preview:enPreview,saved},menu);
       }catch(e){
         return section('连续多日保供能力评估','<p class="pr-alert">'+esc(e.message)+'</p>'+
@@ -1165,11 +1193,11 @@ async function mount(host){
     function showWindow(v,key){
       const selected=V.pick(v,key);
       const preview={label:(v.demo?'教学算例':'保供方案试算')+' · '+V.cases[v.p.situation]+' · '+selected.label,
-        demo:v.demo,plan:selected.plan,opt:v.opt,base:key==='base'?null:v.base,options:v.list};
+        demo:v.demo,key,plan:selected.plan,opt:v.opt,base:key==='base'?null:v.base,options:v.list};
       const old=UI.risk.conditions();
       const params=!v.demo&&old?.ym===v.ym?old:U.defaults(v.ym);
       calculateWindow(params,preview);
-      enArea='sum';enDay=enCache.t.results.sum.peakAt?.day||1;tab='endurance';
+      enArea=v.demo?'sum':id;enDay=enCache.t.results[enArea].peakAt?.day||1;tab='endurance';
     }
     let costing=null;
     function openCost(p,month){
@@ -1177,18 +1205,16 @@ async function mount(host){
       if(month){
         resetWindow();
         calculateWindow(saved?.ym===month?saved:U.defaults(month));
-      }else if(enCache?.report!==report){
-        resetWindow();
-        calculateWindow(saved&&saved.ym>=report.start&&saved.ym<=report.end?saved:U.defaults(ym));
-      }
+      }else ensureWindow();
       const {t,options,label}=enCache,preview=!!enPreview;
       const env={r,o:enPreview?.opt||o,bench,api:B,data,s};
       const items=L.book.list().map(x=>({key:x.id,label:x.title,settings:x.settings,plan:x.id===L.book.active?s:UI.risk.get(x.id)}));
       const raw=preview?W.collect(t,env,options,'base',label):W.live(t,env,items,UI.risk.reference(),L.book.active);
       const teaching=!!enPreview?.demo;
-      const inputs=p||(teaching?W.defaults(true):UI.risk.cost()||W.defaults());
-      stress=null;
-      costing={report,preview,teaching,env,items:preview?options:items,result:W.assess(raw,inputs),chosen:null};
+      const inputs=p||resume?.prices||(teaching?W.defaults(true):UI.risk.cost()||W.defaults());
+      stress=null;supplement=null;
+      const chosen=resume?.costRow??(teaching?null:enPreview?.key??null);
+      costing={report,preview,teaching,env,items:preview?options:items,result:W.assess(raw,inputs),chosen};
       tab='cost';
     }
     function costView(menu){
@@ -1203,7 +1229,7 @@ async function mount(host){
     }
     function reprice(p){
       const result=W.assess(costing.result.data,p);
-      costing={...costing,result,chosen:null};
+      costing={...costing,result};
       draw('已按新价格和目标筛选。窗口及逐时供需保持不变。');host.querySelector('.pr-tabs')?.scrollIntoView?.({block:'start'});
     }
     let stress=null;
@@ -1212,12 +1238,14 @@ async function mount(host){
       const raw=costing.result.data;
       const prior=stress?.ctx.data===raw?stress:null;
       const ctx=prior?.ctx||D.context(raw,costing.env,costing.items);
-      const s=spec||prior?.out.s||(!costing.teaching&&UI.risk.robust())||D.defaults();
+      const s=spec||prior?.out.s||resume?.pressure||(!costing.teaching&&UI.risk.robust())||D.defaults();
       const p=prices||costing.result.p;
       const out=D.analyze(ctx,p,s);
       if(prices)costing={...costing,result:out.initial};
-      const preferred=out.initial.best[0]?.key??out.ranked[0].key;
-      stress={ctx,out,chosen:prior?.chosen??preferred,scene:out.done.find(c=>c.id==='line')?.id||'base',lever:prior?.lever||'wear'};
+      const preferred=costing.chosen??prior?.chosen??resume?.rbChoice??out.initial.best[0]?.key??out.ranked[0].key;
+      const chosen=out.ranked.find(x=>String(x.key)===String(preferred))?.key;
+      if(chosen==null)throw Error('所选方案缺少可比结果，请返回成本页核对方案。');
+      stress={ctx,out,chosen,scene:resume?.rbScene||out.done.find(c=>c.id==='line')?.id||'base',lever:prior?.lever||resume?.rbRate||'wear'};
       tab='robust';
     }
     function stressView(menu){
@@ -1241,12 +1269,14 @@ async function mount(host){
       const out=stress.out,prior=supplement?.ctx.out===out?supplement:null;
       const ctx=prior?.ctx||Z.context(out,costing.env,costing.items);
       const saved=!costing.preview&&UI.risk.repair();
-      let settings=spec||prior?.q.s||saved||Z.defaults(out);
-      if(choice!==undefined)settings={...settings,plan:String(choice)};
+      const applicable=saved&&saved.area===id&&UI.risk.conditions()?.ym===out.data.window.ym;
+      let settings=spec||prior?.q.s||resume?.repair||(applicable?saved:{...Z.defaults(out),area:costing.teaching?'gd':id});
+      const selected=choice??(spec||resume?.repair?null:costing.chosen);
+      if(selected!=null)settings={...settings,plan:String(selected)};
       if(!out.ranked.some(x=>String(x.key)===settings.plan))throw Error('原补强方案不在当前可比清单，请点击“按现有方案重算”。');
       const q=Z.solve(ctx,settings);
-      const y=q.reports.find(x=>x.c.id===(prior?.scene||stress.scene))||q.reports[0];
-      supplement={ctx,q,scene:y.c.id,focus:chooseHour(y)};
+      const y=q.reports.find(x=>x.c.id===(choice!=null?stress.scene:prior?.scene||resume?.spScene||stress.scene))||q.reports[0];
+      supplement={ctx,q,scene:y.c.id,focus:resume?.spHour??chooseHour(y)};
       tab='repair';
     }
     function supplementView(){
@@ -1259,7 +1289,7 @@ async function mount(host){
           group(btn('spReset','按现有方案重算')+btn('spBack','核对稳健性条件')+btn('spDemo','试看广东补强算例')));
       }
     }
-    const hydroOptions={method:'short',scenario:'central'};
+    const hydroOptions={method:'short',scenario:'central',...previous?.hydroOptions};
     let engine=null,bundle=null;
     function waterData(){
       if(bundle?.source===report&&bundle.method===hydroOptions.method)return bundle;
@@ -1311,9 +1341,68 @@ async function mount(host){
       }
       if(warn)host.querySelector('[data-pr-body] [data-pr-message]')?.scrollIntoView?.({block:'center'});
     }
+    function context(z,menu){
+      const win=windowTab(tab),trial=tab==='relief'?rvCache?.out:null;
+      const month=win?enParams?.ym:trial?.ym;
+      const label=win&&enPreview?'独立预览 · '+enPreview.label:trial?.demo?'教学预览':L.book.title;
+      const title=names[id]+' · '+ym+'　'+esc(label);
+      const v=z.after;
+      let detail='';
+      if(tab==='inspect'){
+        detail='<div class="pr-values">'+[['扣除备用后最小余量',sign(v.balance,2),'万千瓦'],
+          ['最大顶峰缺口（不含备用）',fmt(v.deficit,2),'万千瓦'],['当月待替代电量',fmt(v.pending,2),'亿千瓦时']]
+          .map(([k,n,u])=>'<div><span>'+k+'</span><strong>'+n+'</strong> '+u+'</div>').join('')+'</div>';
+      }else if(tab==='exchange'&&!draft){
+        const m=exchangeMonths().find(x=>x.ym===ym),local=m.areas.find(x=>x.id===id);
+        detail='五省区同刻核对。'+(m.short?xMoment(m)+'，'+names[id]+'扣除备用后余量 '+sign(local.margin,2)+' 万千瓦。':'本月未出现含备用不足。')+
+          '增送还要核对送端月度电量余量和通道上限。';
+      }else if(tab==='relief'){
+        detail='比较五省区同刻不足。跨省措施限云南减送、贵州增送，本地措施仅计广东。'+
+          (trial?(trial.p.situation==='current'?'沿用当前气温和水情。':'按'+V.cases[trial.p.situation]+'情景试算。'):'');
+      }else if(tab==='endurance'){
+        detail=(enArea==='sum'?'五省区合计':names[enArea])+' · 第 '+enDay+' 天。逐时核对负荷缺口和备用，窗口内缺口电量与全月待替代电量分列。';
+      }else if(tab==='repair'&&supplement){
+        const q=supplement.q,saved=UI.risk.repair();
+        detail='仅对'+names[q.s.area]+'补强，逐省核对峰值缺口和缺口电量。'+
+          (saved&&!costing.preview&&(saved.area!==id||UI.risk.conditions()?.ym!==ym)?'已存补强条件与本次省区或月份不符，未套用。':'');
+      }else if((tab==='robust'||tab==='cost')&&costing){
+        detail='按五省区逐时缺口合计核对保供目标，费用按'+W.scopes[costing.result.p.scope]+'计列。';
+        const choice=costing.result.rows.find(x=>String(x.key)===String(costing.chosen));
+        if(choice)detail+='当前核对“'+esc(choice.label)+'”。';
+      }else if(tab==='hydro'){
+        detail='水电量按全期汇总，图中标出所选月份。'+H.cases[hydroOptions.scenario]+'情景须确认采用后才计入方案。';
+      }else if(tab==='calibration'){
+        detail='核对本省当月峰值、可用出力和送受电。历史实绩按资料月份填报，预览时核对生效月份。';
+      }else if(tab==='weather'){
+        detail='按全期比较最紧月份和待替代电量。气温和来水调整对整个研究方案生效。';
+      }else if(tab==='actions'){
+        detail='投产和响应按填报月份生效。核对移峰回补时段的剩余出力，避免形成新的缺口。';
+      }
+      if(draft||preview)detail='当前为批量预览，涉及的省区和月份以预览表为准。确认后才更新研究方案。';
+      return '<div data-pr-context><div class="pr-focus"><b>'+title+'</b>'+
+        (month&&month!==ym?'<b>本次试算月份 '+month+'</b>':'')+
+        (!win&&tab!=='relief'?pick('id','省区',regions,id,true)+pick('ym','核对月份',menu,ym,true)+btn('worst','定位最紧月'):'')+'</div>'+
+        (tab==='inspect'?detail:detail?'<p>'+detail+'</p>':'')+
+        '<nav aria-label="供气与执行核对">'+link('tools/fuel/peak','广东晚峰供气（独立试算）')+
+        link('load/tracking/execution','送受电执行复盘（实绩月）')+'<span>两页均不带入本次试算参数，返回后可继续核对。</span></nav></div>';
+    }
+    function remember(){
+      if(shown!==tab){
+        root.history?.pushState(null,'','#load/risk'+(tab==='inspect'?'':'/'+tab));
+        shown=tab;
+      }
+      reading={active:L.book.active,cut:r.common,stamp:UI.workspace?.stamp(),tab,id,ym,hydroOptions,
+        ...(tab==='relief'?{rvParams,rvKey,rvDemo,rvMonth:rvCache?.month}:{}),
+        ...(windowTab(tab)?{enPreview,enParams,enArea,enDay,prices:costing?.result.p,costRow:costing?.chosen,
+          pressure:stress?.out.s,rbChoice:stress?.chosen,rbScene:stress?.scene,rbRate:stress?.lever,
+          repair:supplement?.q.s,spScene:supplement?.scene,spHour:supplement?.focus}:{})};
+      resume=null;
+    }
     function draw(message='',refresh=false){
       if(!host.isConnected)return;
-      if(refresh||!report){s=UI.risk.get()||K.settings();report=renderReport(s,o)}
+      if(refresh||!report||!windowTab(tab)&&!report.areas.find(x=>x.id===id).rows[0].hours){
+        s=UI.risk.get()||K.settings();report=renderReport(s,o);
+      }
       const a=report.areas.find(x=>x.id===id);
       if(!a.rows.some(x=>x.ym===ym)){
         ym=tab==='hydro'?report.start:a.summary.after.worst;
@@ -1325,17 +1414,17 @@ async function mount(host){
       }
       const z=a.rows.find(x=>x.ym===ym),stage=a.summary.after;
       const menu=Object.fromEntries(a.rows.map(x=>[x.ym,x.ym]));
-      const header=group(pick('id','省区',regions,id,true)+pick('ym','核对月份',menu,ym,true)+
-        btn('worst','定位最紧月')+btn('calibrate','数据校准')+btn('sample','加载延期示例')+btn('csv','导出推演明细',true)+
+      const header=group(btn('sample','加载延期示例')+btn('csv','导出推演明细',true)+
         (UI.risk.get()?btn('reset','清除扩展设置'):btn('keep','纳入当前方案')));
       const options='<nav class="pr-tabs" aria-label="推演栏目">'+Object.entries(tabs).map(([k,t])=>
         '<button type="button" data-pr-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+t+'</button>').join('')+'</nav>';
       const view=tab==='repair'?supplementView():tab==='robust'?stressView(menu):tab==='cost'?costView(menu):tab==='endurance'?windowView(menu):tab==='relief'?reliefView(menu):tab==='exchange'?(draft?exchangePreview(draft):exchangePanel(exchangeMonths(),ym,s,report,r,o)):
         tab==='hydro'?(draft?hydroReview(draft):waterPanel(waterData(),a,ym,s,report,r,hydroOptions)):
-        tab==='calibration'?calibration(report,s,a,z,r,evidence,draft,data):tab==='inspect'?inspect(a,z,s)+comparePlans(report,z.ym):tab==='weather'?climate(a,o,s,compare()):tab==='actions'?measures(s,a,r.common):boundary(report,s,a,z,preview);
+        tab==='calibration'?calibration(report,s,a,z,r,evidence,draft,data):tab==='inspect'?inspect(a,z,s)+comparePlans(report,z.ym):tab==='weather'?climate(a,o,s,compare()):tab==='actions'?measures(s,a,r.common,ym):boundary(report,s,a,z,preview);
       const modified=UI.risk.get();
       const expired=s.overrides.filter(x=>x.ym<report.start||x.ym>report.end).length;
-      host.innerHTML='<div class="rr pr">'+UI.bar('risk')+((tab==='relief'||tab==='endurance'||tab==='cost'||tab==='robust'||tab==='repair')?'':header+
+      const regular=tab!=='relief'&&!windowTab(tab);
+      const assumptions=regular?
         '<p class="pr-summary"><b>'+report.start+' 至 '+report.end+'</b>　共同截止期 '+r.common+'　'+S.methods[o.method]+'　'+S.water[o.hydroPreset]+
         '　制冷 '+o.summer+' / 采暖 '+o.winter+' ℃·日　备用 '+s.reserve+'%　全区储能'+(s.battery?'计入':'不计入')+'　'+
         (s.relief?'广东保供措施 '+s.relief.length+' 个月　':'')+(s.exchange?'送受电 '+s.exchange.length+' 条　':'')+(s.calibration?'已录入 '+s.calibration.length+' 条校准资料　':'')+(modified?'已纳入当前研究方案':'预览中，未纳入研究包')+'</p>'+
@@ -1344,16 +1433,23 @@ async function mount(host){
         (s.exchange?.some(x=>x.source.startsWith('教学假设'))?'含送受电教学假设。':'')+
         (r.waiting.length?'各省资料进度不一，按共同截止期比较。':'')+'</p>'+
         (expired?note('有 '+expired+' 条月度参数在当前预测期外，已保留但不参与本期推演。'):'')+
-        (a.missing.length?note(esc(a.missing.join('。'))):'')+
-        '<div role="status" data-pr-message aria-live="polite"></div>'+overview(report,a,z))+
-        options+'<div data-pr-body><div data-pr-message role="status" aria-live="polite"></div>'+view+'</div>'+method(a)+
+        (a.missing.length?note(esc(a.missing.join('。'))):''):'';
+      host.innerHTML='<div class="rr pr">'+UI.bar('risk')+options+context(z,menu)+
+        '<div data-pr-body><div data-pr-message role="status" aria-live="polite"></div>'+
+        (tab==='inspect'?header+assumptions:'')+view+'</div>'+
+        (tab==='inspect'?overview(report,a,z):regular?fold('全期假设、逐月余量与导出',header+assumptions+overview(report,a,z)):'')+
+        method(a)+
         group(link('load/tracking/actuals','留档与供需实绩核对')+link('load/scenarios','管理研究方案与保存研究包')+link('load/monthly','分省月度预测')+link('tools/security','原迎峰电力电量平衡'))+'</div>';
+      remember();
       const wrap=host.querySelector('.pr');
       if(!wrap)return;
       editing=false;
       UI.bind(wrap,()=>{
-        draft=null;preview=null;costing=null;stress=null;resetWindow();
-        if(active!==L.book.active){ym='';active=L.book.active;rvDemo=false;rvParams=null;rvKey='joint'}
+        draft=null;preview=null;costing=null;stress=null;supplement=null;resetWindow();
+        if(active!==L.book.active){
+          active=L.book.active;rvDemo=false;rvParams=tab==='relief'?currentWeather():null;rvKey='joint';rvCache=null;
+          Object.assign(hydroOptions,{method:'short',scenario:'central'});
+        }
         reference=null;draw('',true);
       },bench);
       say(message);
@@ -1399,7 +1495,11 @@ async function mount(host){
           if(preview)throw Error('请先核对待应用的参数文件');
           const fields=readForm(el);
           if(k==='cost'){reprice(fields);return}
-          if(k==='repair'){inspectSupplement(fields);draw('已重算补强资源与费用。');focusBody();return}
+          if(k==='repair'){
+            inspectSupplement(fields);
+            if(!costing.teaching)id=enArea=fields.area;
+            draw('已重算补强资源与费用。');focusBody();return;
+          }
           if(k==='robust'){
             const {scope,rule,...spec}=fields;
             reviewStress(spec,{...costing.result.p,scope,rule});draw('已按新条件复算。');focusBody();return;
@@ -1474,21 +1574,29 @@ async function mount(host){
           }
           if(k==='rbScene'||k==='rbChoice'||k==='rbRate'){
             if(k==='rbScene')stress.scene=field.value;
-            if(k==='rbChoice')stress.chosen=stress.out.ranked.find(x=>String(x.key)===field.value).key;
+            if(k==='rbChoice')costing.chosen=stress.chosen=stress.out.ranked.find(x=>String(x.key)===field.value).key;
+            if(k!=='rbRate')supplement=null;
             if(k==='rbRate')stress.lever=field.value;
             draw();host.querySelector(k==='rbRate'?'.rb-prices':'.rb-details')?.scrollIntoView?.({block:'start'});return;
           }
           if(k==='costMonth'){openCost(costing.result.p,field.value);ym=field.value;draw();focusBody();return}
-          if(k==='costRow'){costing.chosen=field.value;draw();host.querySelector('.cs-details')?.scrollIntoView?.({block:'start'});return}
+          if(k==='costRow'){costing.chosen=field.value;stress=null;supplement=null;draw();host.querySelector('.cs-details')?.scrollIntoView?.({block:'start'});return}
           if(k==='enArea'||k==='enDay'){
-            if(k==='enArea')enArea=field.value;else enDay=+field.value;
+            if(k==='enArea'){
+              enArea=field.value;
+              if(enArea!=='sum'&&!enPreview?.demo)id=enArea;
+            }else enDay=+field.value;
             draw();focusBody();return;
           }
           if(k==='rvChoice'){V.pick(rvCache.out,field.value);rvKey=field.value;draw();focusBody();return}
           if(k==='rvWeather'){reliefRun({...rvParams,situation:field.value});draw();focusBody();return}
           if(k==='waterMethod'||k==='waterCase'){hydroOptions[k==='waterMethod'?'method':'scenario']=field.value;draw();focusBody();return}
-          if(k==='id'){id=field.value;ym='';draw('',true);if(tab==='calibration'||tab==='hydro'||tab==='exchange'||tab==='relief')focusBody();return}
-          if(k==='ym'){ym=field.value;draw();if(tab==='calibration'||tab==='hydro'||tab==='exchange'||tab==='relief')focusBody();return}
+          if(k==='id'){id=field.value;resetWindow();draw('',true);return}
+          if(k==='ym'){
+            if(tab==='relief'&&rvDemo)reliefRun(rvParams,true,field.value);
+            else{ym=field.value;resetWindow()}
+            draw();return;
+          }
           const file=field.files?.[0];field.value='';
           if(!file)return;
           if(file.size>5000000)throw Error('请选择 5 MB 以内的参数文件');
@@ -1501,6 +1609,10 @@ async function mount(host){
         }catch(err){if(k)field.value=k==='spScene'?supplement.scene:k==='rbMonth'?stress.out.data.window.ym:k==='rbScene'?stress.scene:k==='rbChoice'?String(stress.chosen):k==='rbRate'?stress.lever:k==='costMonth'?costing.result.data.window.ym:k==='costRow'?String(costing.chosen??costing.result.rows[0].key):k==='enArea'?enArea:k==='enDay'?enDay:k==='rvWeather'?rvParams?.situation:k==='rvChoice'?rvKey:k==='id'?id:ym;say(err.message,true)}
       };
       wrap.onclick=e=>{
+        if(e.target.closest?.('a[href^="#"]')?.getAttribute?.('href')){
+          try{if(!guard())e.preventDefault()}catch(err){e.preventDefault();say(err.message,true)}
+          return;
+        }
         const el=e.target.closest?.('button'),key=el?.dataset.prAct,page=el?.dataset.prTab,cell=el?.dataset.prCell;
         if(!key&&!page&&!cell)return;
         try{
@@ -1519,13 +1631,15 @@ async function mount(host){
           if(editing&&['rvSave','rvCsv','rvPick','enFrom','enSave','enCsv','enGo','enAll','costFrom','costWindow','costSave','costCsv','costPick','rbFrom','rbSave','rbCsv','rbPick','rbCost','rbLimit','spFrom','spChosen','spSave','spCsv','spHour','spPeak','spBack'].includes(key?.split('/')[0]))throw Error('参数已修改，请先点“按新参数重算”。');
           if(!guard())return;
           if(page){
-            if((page==='robust'||page==='repair')&&tab==='relief'&&rvCache)showWindow(rvCache.out,rvKey);
+            if(windowTab(page)&&tab==='relief'&&rvCache)showWindow(rvCache.out,rvKey);
             if(page==='cost'&&tab==='endurance'){openCost();draw();focusBody();return}
-            if(page==='cost'&&tab==='relief'&&rvCache){showWindow(rvCache.out,rvKey);openCost();draw();focusBody();return}
             if(page!=='cost'&&page!=='robust'&&page!=='repair'){costing=null;stress=null;supplement=null}
-            if(page!=='endurance'&&page!=='cost'&&page!=='robust'&&page!=='repair')resetWindow();
-            if(page==='relief'&&tab!=='relief'){rvDemo=false;rvParams=null;rvKey='joint';rvCache=null}
-            tab=page;if(tab==='hydro')ym=report.start;
+            if(!windowTab(page)||!windowTab(tab))resetWindow();
+            if(page==='relief'&&tab!=='relief'&&!rvCache){
+              rvDemo=false;rvParams=currentWeather();rvKey='joint';
+            }
+            if(page!=='relief'&&!windowTab(page))rvCache=null;
+            tab=page;
             draw();focusBody();return;
           }
           if(cell){const [next,date]=cell.split('/'),other=id!==next;id=next;ym=date;tab='inspect';draw('',other);focusBody();return}
@@ -1543,7 +1657,7 @@ async function mount(host){
           }
           if(action==='spReset'){
             if(!stress)reviewStress();
-            inspectSupplement(Z.defaults(stress.out));draw();focusBody();return;
+            inspectSupplement({...Z.defaults(stress.out),area:costing.teaching?'gd':id});draw();focusBody();return;
           }
           if(action==='spHour'||action==='spPeak'){
             const y=supplement.q.reports.find(x=>x.c.id===supplement.scene);
@@ -1583,7 +1697,7 @@ async function mount(host){
           if(action==='rbPick'){
             const scene=stress.out.tests[+k];
             if(!scene.result)throw Error('请先核对该情景缺失的资料');
-            stress.chosen=stress.out.ranked[+j].key;stress.scene=scene.id;
+            costing.chosen=stress.chosen=stress.out.ranked[+j].key;stress.scene=scene.id;supplement=null;
             const old=host.querySelector('.rb-grid');
             const x=old?.scrollLeft,y=old?.scrollTop;
             draw();
@@ -1617,7 +1731,7 @@ async function mount(host){
           }
           if(action==='costBack'){tab='endurance';costing=null;draw();focusBody();return}
           if(action==='costPick'){
-            costing.chosen=j;draw();host.querySelector('.cs-details')?.scrollIntoView?.({block:'start'});return;
+            costing.chosen=j;stress=null;supplement=null;draw();host.querySelector('.cs-details')?.scrollIntoView?.({block:'start'});return;
           }
           if(action==='costCsv'){
             const a=costing.result;
@@ -1645,7 +1759,9 @@ async function mount(host){
           }
           if(action==='enReset'){resetWindow();calculateWindow(U.defaults(ym));draw();focusBody();return}
           if(action==='enGo'){
-            enArea=j;enDay=+k;draw();
+            enArea=j;enDay=+k;
+            if(enArea!=='sum'&&!enPreview?.demo)id=enArea;
+            draw();
             host.querySelector('.en-scroll')?.scrollIntoView?.({block:'center'});return;
           }
           if(action==='enAll'){
@@ -1677,7 +1793,7 @@ async function mount(host){
           }
           if(action==='rvPick'){V.pick(rvCache.out,j);rvKey=j;draw();focusBody();return}
           if(action==='rvCsv'){
-            download(V.csv(rvCache.out,rvKey,L.book.title),(rvCache.out.examples?'教学算例_':'')+'跨省保供方案比较_'+ym);return;
+            download(V.csv(rvCache.out,rvKey,L.book.title),(rvCache.out.examples?'教学算例_':'')+'跨省保供方案比较_'+rvCache.month);return;
           }
           if(action==='rvSave'){
             const v=rvCache.out,chosen=V.pick(v,rvKey);
@@ -1686,7 +1802,7 @@ async function mount(host){
             if(!root.confirm('另存“'+chosen.label+'”，保留原研究方案。气温和水情用于整套新方案，送受电和广东措施只调整 '+ym+'。需要时将新建同天气对照。继续吗？'))return;
             const saved=UI.risk.saveComparison(v.opt,v.base,chosen.plan,label+'对照',label+chosen.label);
             active=L.book.active;reference=null;rvCache=null;rvDemo=false;rvParams=null;rvKey='joint';
-            id='gd';tab='inspect';draw('已另存“'+saved.title+'”，对照为同天气原措施。请保存并核对研究包。',true);focusBody();return;
+            tab='inspect';draw('已另存“'+saved.title+'”，对照为同天气原措施。请保存并核对研究包。',true);focusBody();return;
           }
           if(action==='rvClear'){
             if(!root.confirm('移除 '+ym+' 的广东专项保供设置？送受电计划和其他月份保留。'))return;

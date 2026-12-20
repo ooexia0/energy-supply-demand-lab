@@ -392,9 +392,13 @@
     const categoryLabel = id => categories.find(c => c.id === id)?.label || id || "未分类";
     const years = [...new Set(items.map(p => String(p.date || "").slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
     let category = "all", year = "", search = "", selected = items.find(p => p.id === focus)?.id;
-    let corpus, searchIndex = new Map(), failed = false, view = items.find(p => p.id === selected)?.reviewStatus === "reviewed" ? "research" : "document", attachment = 0, interpFilter = "all", hitPosition = -1;
+    const [, , reading, origin] = location.hash.split('/');
+    const openText = reading === "document" && selected;
+    const returnCard = openText && /^MECH-\d{2,3}$/.test(origin) ? origin : "";
+    let corpus, searchIndex = new Map(), failed = false, view = !openText && items.find(p => p.id === selected)?.reviewStatus === "reviewed" ? "research" : "document", attachment = 0, interpFilter = "all", hitPosition = -1;
     if (!selected && categories.some(c => c.id === focus)) category = focus;
     root.classList.add("li-policy-view");
+    if(openText)root.classList.add("bn-document-first");
     root.innerHTML = '<div class="li-policy-controls"><div class="li-chipset" role="group" aria-label="筛选政策专题"></div>' +
       '<div class="li-policy-filters"><label class="li-search"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke-width="2"><circle cx="8" cy="8" r="5"/><path d="m12 12 5 5"/></svg><input type="search" aria-label="检索标题、文号、适用对象、新表述或全文" placeholder="检索标题、文号、新表述、解读或全文"></label>' +
       '<label class="li-year">发布年份 <select aria-label="筛选发布年份"><option value="">全部年份</option>' + years.map(y => '<option>' + y + '</option>').join("") + '</select></label></div></div>' +
@@ -507,7 +511,7 @@
 
     function selectPolicy(item, showMatch = false) {
       if (selected !== item?.id) {
-        view = item?.reviewStatus === "reviewed" && !search.trim() ? "research" : (search.trim() ? "document" : "research");
+        view = item?.reviewStatus === "reviewed" && !search.trim() ? "research" : "document";
         attachment = 0;
         interpFilter = "all";
       }
@@ -531,7 +535,12 @@
           ? renderInterpretationsSection(item, true, interpFilter)
           : researchPanel(item);
 
-      detail.innerHTML = '<div class="li-date">' + esc(categoryLabel(item.category)) + '</div><h2>' + esc(item.title) + '</h2>' +
+      const back = returnCard && item.id === focus
+        ? '<a class="bn-doc-link" href="#knowledge/mechanisms-' + returnCard + '">← 返回机制卡 ' + returnCard + '</a>' : '';
+      const status = item.reviewStatus === "reviewed" ? "" :
+        '<p class="bn-pending" data-policy-review>平台研究要点待核。适用主体、生效日期及过渡条款请查阅正式文件。</p>';
+      const catalog = openText ? '<a class="bn-doc-link bn-catalog" href="#policy">浏览国家政策库</a>' : '';
+      detail.innerHTML = back + catalog + status + '<div class="li-date">' + esc(categoryLabel(item.category)) + '</div><h2>' + esc(item.title) + '</h2>' +
         '<div class="li-meta">' + [list(item.issuers).length > 3 ? list(item.issuers).join('、') : item.issuer, item.number, item.date && (item.dateType || "公开日期") + ' ' + item.date, item.issuedDate && item.issuedDate !== item.date && '成文日期 ' + item.issuedDate].filter(Boolean).map(v => '<span>' + esc(v) + '</span>').join('') + '</div>' +
         '<div class="li-modebar"><div class="li-modes" role="group" aria-label="政策阅读内容">' +
         trigger("reading", "research", "研究要点（五维分析）", view === "research", "li-mode") +

@@ -25,6 +25,30 @@ window.LabTopics=(()=>{
         ["tools/forecast","情景与历史回放"],["tools/model-ensemble","模型组合"],
         ["tools/midlong-forecast/CSG","区域对账"],["load/tracking","留档与实绩核对"],["load/scenarios","研究情景与研究包"]
       ]]
+    ],
+    balance:[
+      ["负荷与消纳",[
+        ["load/compare","负荷特性对比"],["tools/load-balance","持续负荷与同期出力"],
+        ["load/match","风光消纳与源荷匹配"],["tools/flex-demand","移峰与回补"]
+      ]],
+      ["电力电量平衡",[
+        ["load/risk","五省区迎峰风险"],["tools/security","迎峰平衡试算"],["tools/fuel","广东气电与顶峰能力"]
+      ]],
+      ["保供与复盘",[
+        ["load/risk/endurance","持续保供"],["load/risk/repair","缺口与补强"],
+        ["load/tracking/execution","送受电执行复盘 ↗"],["load/lab/69","编制情景专报 ↗"]
+      ]]
+    ],
+    economy:[
+      ["运行监测",[
+        ["econ","用电与工业生产"],["econ/south","五省区与全国对比"],["tools/pe-prosperity","用电景气与扩散指数"]
+      ]],
+      ["增长分解",[
+        ["tools/pe-gap-elasticity","用电与经济增速差"],["tools/econ","分行业增长拉动"],["load/lab/63","增长归因 ↗"]
+      ]],
+      ["事件评估",[
+        ["tools/pe-did","事件前后用电对照"],["tools/pe-did/compare","可比性与模拟冲击"]
+      ]]
     ]
   };
   function grouped(rows,active){
@@ -33,8 +57,11 @@ window.LabTopics=(()=>{
         '<div class="bn-row"><b>'+label+'</b>'+items.map(pair=>link(pair,active)).join('')+'</div>'
       ).join('')+'</div></div>';
   }
-  function bar(group,active){
-    if(layouts[group])return grouped(layouts[group],active);
+  function bar(group,active,detail){
+    if(layouts[group]){
+      const match=layouts[group].some(([,items])=>items.some(([key])=>key===detail));
+      return grouped(layouts[group],match?detail:active);
+    }
     return '<div class="topic-bar">'+sections.filter(s=>s.group===group).map(s=>
       '<div class="topic-row"><b>'+s.name+'</b>'+s.links.map(pair=>link(pair,active)).join("")+'</div>'
     ).join("")+'</div>';

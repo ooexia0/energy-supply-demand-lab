@@ -793,6 +793,7 @@ def build_split_forecast_comparisons() -> dict:
     mid_long_rows = [
         {
             "institution": "国家《新型能源体系建设“十五五”规划》/《新型电力系统建设“十五五”规划》及中电联基准",
+            "referenceKind": "mixed",
             "horizonYear": "2030年",
             "targetRegion": "中国全国",
             "demandForecast": "约 13.5 万亿千瓦时（2026—2030年均新增约6,000亿千瓦时，年均复合增速约 5.4%）",
@@ -805,6 +806,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "国网能源研究院 / 电力规划设计总院中长期参考情景",
+            "referenceKind": "outlook",
             "horizonYear": "2030年 / 2035年",
             "targetRegion": "中国全国",
             "demandForecast": "2030年 13.0—13.8 万亿千瓦时；2035年 15.2—16.2 万亿千瓦时",
@@ -817,6 +819,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "高算力与加速电气化高情景（国内头部券商 & 能源智库上限情景）",
+            "referenceKind": "outlook",
             "horizonYear": "2030年",
             "targetRegion": "中国全国",
             "demandForecast": "14.0—14.45 万亿千瓦时（年均复合增速 ~6.4%）",
@@ -829,6 +832,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "全球能源互联网发展合作组织 / 中国双碳远景路线图共识",
+            "referenceKind": "outlook",
             "horizonYear": "2060年（碳中和）",
             "targetRegion": "中国全国",
             "demandForecast": "18.0—21.0 万亿千瓦时（含电制绿氢合成氨醇耗电约 2.5—3.5 万亿千瓦时）",
@@ -841,6 +845,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "国际能源署 IEA《World Energy Outlook》既定政策情景（STEPS）",
+            "referenceKind": "outlook",
             "horizonYear": "2030年 / 2035年",
             "targetRegion": "全球总计",
             "demandForecast": "2030年全球总发电/用电约 37,800—38,650 TWh；2035年突破 43,500 TWh",
@@ -853,6 +858,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "国际能源署 IEA（APS 承诺情景）/ Ember & IRENA 高电气化转型情景",
+            "referenceKind": "outlook",
             "horizonYear": "2030年 / 2050年",
             "targetRegion": "全球总计",
             "demandForecast": "2030年全球电力需求达 39,500—40,400 TWh；2050年净零情景达 75,000—85,000 TWh",
@@ -865,6 +871,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "北美电力可靠性公司 NERC《LTRA》& 美国 EIA《AEO》/ 咨询机构算力上调共识",
+            "referenceKind": "outlook",
             "horizonYear": "2030年 / 2034年",
             "targetRegion": "美国（北美电网）",
             "demandForecast": "2030年全美全口径用电升至 4,900—5,250 TWh（较2025年4,431 TWh净增 500—800 TWh）",
@@ -877,6 +884,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "欧盟委员会《REPowerEU》& ENTSO-E《TYNDP / ERAA》规划情景",
+            "referenceKind": "planning",
             "horizonYear": "2030年 / 2040年",
             "targetRegion": "欧盟 27 国",
             "demandForecast": "2030年回升至 3,150—3,420 TWh（2025基数 2,718 TWh）；2040年达 4,100—4,600 TWh",
@@ -889,6 +897,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "日本经产省《第七次能源基本计划》& OCCTO 广域长期展望",
+            "referenceKind": "planning",
             "horizonYear": "2030财年 / 2040财年",
             "targetRegion": "日本全国（财年口径）",
             "demandForecast": "2030财年总发电量约 1,030—1,060 TWh；2040财年升至 1,100—1,200 TWh",
@@ -901,6 +910,7 @@ def build_split_forecast_comparisons() -> dict:
         },
         {
             "institution": "印度中央电力局《国家电力规划 NEP & 第20次电力调查》",
+            "referenceKind": "planning",
             "horizonYear": "2031—32财年",
             "targetRegion": "印度全国（财年口径）",
             "demandForecast": "2030—2032财年电网母线总需求达 2,474—2,750 TWh（较2025年 1,738 TWh 增长逾45%—58%）",

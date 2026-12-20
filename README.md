@@ -304,17 +304,24 @@ Python 脚本按统计口径计算总量、增速与结构比重，并核对图�
 | --- | --- | --- |
 | 总览 | `#overview`、`#overview/south` | 核对全国和南方五省区同月用电情况 |
 | 用电预测 | `#load/monthly`、`#load/national`、`#tools/forecast/gd` | 对比月度预测、起报日期和回测结果 |
-| 负荷与保供 | `#load/compare`、`#load/risk`、`#load/risk/endurance` | 比较逐时负荷、连续多日保供与补给条件 |
-| 电力看经济 | `#econ`、`#econ/south` | 对照经济与用电指标，区分单月、累计和推算值 |
+| 负荷与保供 | `#load/compare`、`#load/risk`、`#load/risk/endurance`、`#load/risk/repair` | 按省区、月份和情景核查备用、顶峰功率、电量余缺及补强措施 |
+| 电力看经济 | `#econ`、`#econ/south`、`#tools/econ`、`#tools/pe-did` | 对齐用电和产量统计期，分开核对同比、分项拉动及事件前后差异 |
 | 动态跟踪 | `#hotspot`、`#hotspot/projects`、`#hotspot/daily`、`#hotspot/calendar` | 跟踪五省区项目、供需事件和复核安排 |
 | 数据 | `#data`、`#data/updates`、`#data/sources-nav`、`#data/calendar` | 核对来源、资料期、发布窗口和补录状态 |
 | 政策 | `#policy`、`#policy/plan-compare` | 查阅政策原文和规划对照 |
-| 观点 | `#views`、`#views/compare` | 对比不同机构的判断和假设 |
-| 知识 | `#knowledge`、`#graph`、`#literature` | 查询术语、机制、文献和案例 |
-| 研究 | `#workbench`、`#load/scenarios`、`#briefs` | 按任务进入专题，保存与核对研究包，查阅专报 |
+| 观点 | `#views`、`#views/compare`、`#views/compare/midlong` | 从摘录回到原文，区分机构预测、规划及配套展望与混合引述 |
+| 知识 | `#knowledge`、`#knowledge/mechanisms`、`#graph`、`#ontology` | 查询术语、机制、图谱与规范实体词表，核对适用文件 |
+| 研究 | `#workbench`、`#hotspot/planning`、`#literature`、`#load/lab/69`、`#briefs` | 按任务查资料、形成草稿、核对版本并查阅已发布简报 |
 | 工具 | `#methods`、`#methods/chat`、`#tools` | 查阅方法、输入课题选法或进入定量测算 |
 
 `#directory` 用于跨栏目查找功能和导出目录。`#workbench` 按任务组织研究专题，`#verify` 打开本机版本核对。原来的 `#load/lab/48` 和 `#load/lab/70` 仍可直接打开。旧入口 `#resources`、`#resources/observations`、`#resources/products`、`#resources/models` 继续转到数据、序列、研究简报和定量工具。
+
+### 核对资料和研究方案
+
+- 从 `#knowledge/mechanisms-MECH-07` 可按文件分别打开容量电价政策正文，再回到同一张机制卡。机制卡的复核状态与发文机关公布的文件分别显示。
+- 在 `#views/compare/midlong` 对标前核对地区、基年、水平年、财年、电量范围和负荷口径。新增资料在 `scripts/build_batch3_assets.py` 维护 `referenceKind`。机构预测和研究情景填 `outlook`，规划及配套展望填 `planning`，合列资料填 `mixed`，尚未分清的填 `unverified`。
+- `#load/risk` 在同一标签页保留省月选择。广东晚峰供气试算与送受电执行复盘各按自己的地区和统计期读取，返回后可继续核对。试算不能作为实际缺电记录。
+- 从定量模型可打开适用边界和方法说明，例如 `#methods/read/forecast`。在 `#load/scenarios` 比较方案、保存和恢复研究包。草稿和本地输入需自行导出，切勿将教学算例当作实绩或正式发布的结论。
 
 ### 监测与同步
 
