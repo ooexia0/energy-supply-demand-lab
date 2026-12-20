@@ -9,7 +9,7 @@ const shared=['lab-records.js','lab-workbench.js','page-directory.js','study-pac
   'monthly-register.js','indicator-register.js','rolling-study.js','rolling-forecast.js','adaptive-forecast.js','project-core.js',
   'forecast-review.js','research-scenarios.js','site-check.js','views-detail.js'];
 const css=["style.css","dashboard.css","intel.css","series-browser.css","knowledge.css","public-research.css","hotspot.css","dynamic-tracking.css","tracking-projects.css","project-review.css","overview-ticker.css","overview-brief.css","planning-desk.css","research-memory.css","research-memory-dialogue.css","fuel-security.css","park-schedule.css","views.css","layout.css","step1-workbench.css","step2-tools.css","knowledge-graph.css","domain-trends.css","governance-ui.css","gd-fuel.css","load-study.css","match-study.css","monthly-study.css","rolling-study.css","scenario-workbench.css","forecast-log.css","peak-risk.css","data-updates.css","industry-study.css","sector-study.css","climate-study.css","cities-study.css","project-study.css","national-study.css","navigation.css","briefing.css","lab-workbench.css",
-  "rt-library.css","rt-experiments.css","rt-policy.css","rt-design.css","rt-compare.css","rt-topic.css","rt-gallery.css","research-assistant.css"];
+  "rt-library.css","rt-experiments.css","rt-policy.css","rt-design.css","rt-compare.css","rt-topic.css","rt-gallery.css","research-assistant.css","business-layout.css"];
 const bundle='lab-styles.css';
 const ledgers=['monthly','national','industry','cities','climate','sector','project'].map(k=>'data/forecast/'+k+'-study.json');
 const extra=['data/forecast/repair-teaching.json','data/forecast/dual-scale-forecast-benchmarks.json',

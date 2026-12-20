@@ -594,13 +594,14 @@
     });
   }
 
-  // 5. 【动态跟踪】→ 国内外 35 项权威统计与旗舰报告预计发布日历
+  // 5. 【数据】→ 国内外权威统计与旗舰报告预计发布日历
   function renderReleaseCalendar(mount) {
     mount.innerHTML = '<div class="b1-wrap"><p class="b1-loading" role="status">正在读取国内外权威数据预计发布日历…</p></div>';
     fetchJson('./data/calendar/release-calendar.json').then(cal => {
       if (!mount.isConnected) return;
       const items = cal.items || [];
-      const st = cal.stats || {};
+      const domestic=items.filter(it=>it.scope==='domestic').length;
+      const international=items.filter(it=>it.scope==='international').length;
       const activePending = items.filter(x => x.windowStatus === 'in_window_pending' || x.windowStatus === 'overdue_pending');
 
       let scope = '';
@@ -612,20 +613,20 @@
         '<div class="b1-wrap">' +
           '<header class="pg-mast">' +
             '<div class="pg-copy">' +
-              '<div class="pg-kicker">动态跟踪 · 统计资料发布与复核</div>' +
-              '<h1>国内外 35 项权威统计与旗舰报告发布日历</h1>' +
-              '<p class="pg-lead">按发布机构和频率查看预计发布时间。已接入的资料显示最新入库期次，进入预计发布窗口但尚未核实的数据列入周报提醒。</p>' +
+              '<div class="pg-kicker">数据 · 更新与发布</div>' +
+              '<h1>数据发布日历</h1>' +
+              '<p class="pg-lead">统计基准日 '+esc(cal.referenceDate||'待核')+'。窗口状态和确认期次按该日记录，实际发布以机构原文为准。<a href="#hotspot/calendar">项目复核日历 ↗</a></p>' +
             '</div>' +
             '<dl class="pg-facts">' +
-              '<div><dt>监测发数项目</dt><dd>' + (st.totalItems || items.length) + '<small>项</small></dd></div>' +
-              '<div><dt>国内 / 国际</dt><dd>' + (st.domesticItems || 23) + '·' + (st.internationalItems || 12) + '<small>项</small></dd></div>' +
-              '<div><dt>当前开窗待核</dt><dd>' + activePending.length + '<small>项</small></dd></div>' +
+              '<div><dt>跟踪事项</dt><dd>' + items.length + '<small>项</small></dd></div>' +
+              '<div><dt>国内 / 国际</dt><dd>' + domestic + '·' + international + '<small>项</small></dd></div>' +
+              '<div><dt>基准日待核</dt><dd>' + activePending.length + '<small>项</small></dd></div>' +
             '</dl>' +
           '</header>' +
 
           (activePending.length ? (
-            '<section class="b1-alert-box" aria-label="当前处于预计发布窗口待核实提醒">' +
-              '<div class="b1-alert-head"><strong>当前处于预计发布窗口 · 待核实新期次清单（共 ' + activePending.length + ' 项，自动同步至周报末尾防漏项提醒）</strong><span>统计基准日：' + esc(cal.referenceDate) + '</span></div>' +
+            '<section class="b1-alert-box" aria-label="基准日待核事项">' +
+              '<div class="b1-alert-head"><strong>已进入或超过预计发布窗口 · 待核实期次（共 ' + activePending.length + ' 项，周报按对应统计期另行核实）</strong><span>统计基准日：' + esc(cal.referenceDate) + '</span></div>' +
               '<div class="b1-alert-grid">' +
                 activePending.map(it =>
                   '<div class="b1-alert-item">' +
@@ -641,13 +642,13 @@
           '<div class="b1-toolbar">' +
             '<div class="b1-pills" role="group" aria-label="范围筛选">' +
               '<button type="button" data-cal-scope="" aria-pressed="true">全部 (' + items.length + ')</button>' +
-              '<button type="button" data-cal-scope="domestic" aria-pressed="false">国内统计与会商 (' + (st.domesticItems || 23) + ')</button>' +
-              '<button type="button" data-cal-scope="international" aria-pressed="false">国际机构与电网 (' + (st.internationalItems || 12) + ')</button>' +
+              '<button type="button" data-cal-scope="domestic" aria-pressed="false">国内统计与会商 (' + domestic + ')</button>' +
+              '<button type="button" data-cal-scope="international" aria-pressed="false">国际机构与电网 (' + international + ')</button>' +
             '</div>' +
             '<div class="b1-pills" role="group" aria-label="窗口状态筛选">' +
               '<button type="button" data-cal-win="" aria-pressed="true">全部窗口状态</button>' +
-              '<button type="button" data-cal-win="pending" aria-pressed="false">当前开窗待核 (' + activePending.length + ')</button>' +
-              '<button type="button" data-cal-win="upcoming_this_month" aria-pressed="false">本月即将开窗</button>' +
+              '<button type="button" data-cal-win="pending" aria-pressed="false">基准日待核 (' + activePending.length + ')</button>' +
+              '<button type="button" data-cal-win="upcoming_this_month" aria-pressed="false">基准月内待发布</button>' +
               '<button type="button" data-cal-win="confirmed_current_cycle" aria-pressed="false">本期已入库</button>' +
             '</div>' +
             '<div class="b1-pills" role="group" aria-label="发布频次筛选">' +
@@ -665,7 +666,7 @@
           '<div class="b1-table-wrap"><table class="b1-table"><thead><tr>' +
             '<th scope="col">统计/报告名称与发布机构</th>' +
             '<th scope="col">频次与历史发布规律</th>' +
-            '<th scope="col">下一预计发布窗口</th>' +
+            '<th scope="col">预计窗口与基准日状态</th>' +
             '<th scope="col">站内最新期次与核验方式</th>' +
             '<th scope="col">核心关注指标与口径提示</th>' +
             '<th scope="col">直达链接</th>' +
@@ -688,7 +689,7 @@
         const cls = (it.windowStatus === 'in_window_pending' || it.windowStatus === 'overdue_pending') ? 'is-pending'
           : it.windowStatus === 'confirmed_current_cycle' ? 'is-ok'
           : it.windowStatus === 'upcoming_this_month' ? 'is-soon' : 'is-next';
-        return '<span class="b1-win-badge ' + cls + '">' + esc(it.windowStatusLabel) + '</span>';
+        return '<span class="b1-win-badge ' + cls + '">' + esc(({upcoming_this_month:'基准月内预计发布',in_window_pending:'基准日处于窗口内，待核实',overdue_pending:'基准日已超过窗口，待核实'})[it.windowStatus]||it.windowStatusLabel) + '</span>';
       }
 
       function draw() {
@@ -710,7 +711,7 @@
             '<td><span class="b1-freq-pill">' + esc(it.frequency) + '</span><div class="b1-td-sub">' + esc(it.windowRule) + '</div></td>' +
             '<td class="b1-nowrap"><div>' + esc(it.nextWindowStart) + ' ~ ' + esc(it.nextWindowEnd) + '</div>' + statusBadge(it) + '</td>' +
             '<td><strong>' + esc(it.latestConfirmedPeriod) + '</strong><div class="b1-td-sub">' +
-              (it.verificationMode === 'auto_linked' ? '<span class="b1-sync-auto">自动直连同步</span>' : '<span>人工核实打勾</span>') + '</div></td>' +
+              (it.verificationMode === 'auto_linked' ? '<span class="b1-sync-auto">已接入自动更新</span>' : '<span>需人工核实</span>') + '</div></td>' +
             '<td>' + esc(it.keyMetricsAndBasisTip) + '</td>' +
             '<td class="b1-nowrap"><a href="' + esc(it.officialUrl) + '" target="_blank" rel="noopener noreferrer">官方发布页 ↗</a><br><a href="' + esc(it.inPlatformRoute) + '">站内模块 →</a></td>' +
           '</tr>'

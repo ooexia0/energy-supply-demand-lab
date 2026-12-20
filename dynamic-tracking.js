@@ -70,23 +70,56 @@ function eventCard(x){
     '<div class="dt-next"><b>预测核对</b><span>'+esc(p.forecast)+'</span></div>'+
     '<div class="dt-sources">'+sources.map(source).join('')+'</div></article>';
 }
-function overview(host,ctx){
+// 供需动态与项目台账分别读取。项目资料未同步时仍能浏览公开通报。
+function news(host){
+  const data=root.LabIntelData||{}, days=list(data.digest?.days);
+  const topics=list(data.hotspots?.topics), latest=days[0];
+  const total=data.digest?._isStub?data.metaStats?.digestItems:days.reduce((n,d)=>n+list(d.items).length,0);
+  const items=days.flatMap(d=>list(d.items).map(it=>({it,date:d.date}))).slice(0,10);
+  const shortcuts=anchor('hotspot/daily','全部收录动态'+(total?' · '+total+' 条':'')+' →','dt-action')+
+    anchor('hotspot/supply','电源电网动态')+anchor('hotspot/market','政策市场动态');
+  const expanded=({it,date})=>'<details class="dt-digest"><summary><time>'+esc(date.slice(5))+'</time>'+
+    '<span>'+esc(it.title)+'</span></summary><div class="dt-story"><div class="dt-meta">'+
+      '<span>收录日 '+esc(date)+'</span><span>'+esc(it.region||'地区未标明')+'</span>'+
+      list(it.topics).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><p>'+esc(it.summary)+'</p>'+
+      '<div class="dt-sources">'+list(it.sources).map(s=>source({...s,title:[s.publisher||s.title,s.date].filter(Boolean).join(' · ')})).join('')+
+      (topics.some(t=>t.id===it.hotspot)?anchor('hotspot/'+it.hotspot,'相关专题 →'):'')+'</div></div></details>';
+  const lead=latest?.overviewBrief||data.hotspots?.dailyOverview?.brief;
+  host.innerHTML='<section class="dt-page dt-news" data-dt-lead>'+
+    head('供需动态',latest?'最近收录 '+latest.date+'　·　展开标题查看内容与原始出处。':'按收录日期查看供需变化和原始出处。',shortcuts)+
+    '<div class="dt-columns"><div>'+(lead?'<section class="dt-bulletin"><h2>供需要点</h2><p>'+esc(lead)+'</p></section>':'')+
+    '<section class="dt-box dt-timeline">'+heading('最近收录',anchor('hotspot/daily','检索历史动态 →'))+
+      (items.length?items.map(expanded).join(''):tip('近期记录暂未载入，请打开全部收录动态查询。'))+
+    '</section></div><aside><section class="dt-box dt-actions">'+heading('项目跟踪',anchor('hotspot/projects','查看台账 →'))+
+      '<div data-dt-alerts>'+anchor('hotspot/changes','项目新披露')+anchor('hotspot/review','待核线索')+anchor('hotspot/calendar','项目复核日历')+'</div></section>'+
+    '<section class="dt-box">'+heading('热点专题',anchor('hotspot/topics','全部专题 →'))+
+      topics.map(t=>'<a class="dt-mini" href="#hotspot/'+esc(t.id)+'"><small>'+esc(t.updated)+' 更新</small>'+esc(t.short||t.title)+'</a>').join('')+
+    '</section></aside></div></section>';
+  const panel=host.querySelector('[data-dt-alerts]');
+  Promise.all([readPublic('projects'),readPublic('candidates').catch(()=>null)]).then(([data,review])=>{
+    if(!panel.isConnected)return;
+    const asOf=review?.asOf>data.asOf?review.asOf:data.asOf;
+    const rows=changes(data,shift(asOf,-30),asOf);
+    const plan=reviewPlan(data,review||{},asOf);
+    const n=rows.filter(x=>!x.extra).length;
+    const task=(route,label,summary)=>'<a class="dt-mini" href="#hotspot/'+route+'">'+label+'<small>'+esc(summary)+'</small></a>';
+    panel.innerHTML=task('changes','项目新披露','近30天 · '+n+' 条事件 · '+(rows.length-n)+' 条补充报道')+
+      task('review','待核线索',review?review.candidates.length+' 条待核，尚未计入预测':'线索暂未同步')+
+      task('calendar','项目复核日历',plan.filter(x=>x.due).length+' 项到期 · 未来30天 '+plan.filter(x=>!x.due&&x.date<=shift(asOf,30)).length+' 项')+
+      '<p class="dt-caption">统计截至 '+esc(asOf)+'</p>';
+  }).catch(()=>{
+    if(panel.isConnected)panel.insertAdjacentHTML('beforeend',tip('项目资料暂未同步，可进入台账重试。'));
+  });
+}
+function disclosures(host,ctx){
   const {data,review,asOf,plan,candidates}=ctx;
-  const recent=list(root.LabIntelData?.digest?.days).slice(0,3);
-  const pulse=root.LabIntelData?.hotspots?.dailyOverview;
   const last=shift(asOf,-1);
-  const links=anchor('hotspot/projects','重大用电项目 →','dt-action')+anchor('hotspot/planning','AI＋规划工作台')+anchor('hotspot/assessment','查看方案已采纳项')+
-    (data.projects.some(p=>p.id==='gd-turing')?anchor('hotspot/assessment/gd-turing/example','广州试算示例'):'')+
-    anchor('hotspot/daily','精选动态归档');
-  host.innerHTML='<section class="dt-page">'+head('本期变化','按披露日期查看上次起报后新掌握的项目进度，核对计划与实际差异。',links)+
+  const links=anchor('hotspot/projects','查看项目台账 →','dt-action')+anchor('hotspot/review','待核线索')+
+    anchor('hotspot/assessment','查看方案已采纳项');
+  host.innerHTML='<section class="dt-page">'+head('项目新披露','按公开披露日比较两次起报之间的项目进度。补充报道只增加出处。',links)+
     '<div class="dt-period"><label>上次起报日 <input type="date" data-dt-start min="2000-01-01" max="'+last+'" value="'+shift(asOf,-30)+'"></label>'+
     '<span>至 <b>'+asOf+'</b>　不含起报日</span><div class="dt-switch">'+[7,30,90].map(n=>'<button type="button" data-dt-days="'+n+'">近'+n+'天</button>').join('')+'</div></div>'+
-    '<div data-dt-window></div>'+
-    '<section class="dt-box">'+heading('供需动态',anchor('hotspot/daily','全部归档 →'))+
-    (pulse?.brief?'<div class="dt-pulse"><b>'+esc(pulse.date)+'　供需综述</b><p>'+esc(pulse.brief)+'</p></div>':'')+
-    recent.flatMap(d=>d.items.map(it=>({it,date:d.date}))).slice(0,5).map(({it,date})=>
-      '<details class="dt-digest"><summary><time>'+esc(date)+'</time>'+esc(it.title)+'</summary><p>'+esc(it.summary)+'</p>'+
-      '<div class="dt-sources">'+list(it.sources).map(s=>source({...s,title:s.publisher||s.title})).join('')+'</div></details>').join('')+'</section></section>';
+    '<div data-dt-window></div></section>';
   const from=host.querySelector('[data-dt-start]'),out=host.querySelector('[data-dt-window]');
   const due=plan.filter(r=>r.due),soon=plan.filter(r=>!r.due&&r.date<=shift(asOf,30));
   function draw(after){
@@ -135,7 +168,7 @@ function reviewPage(host,ctx,detail){
   const dict=new Map();
   const filters=(kind,values,title)=>'<select aria-label="'+title+'" data-dt-'+kind+'>'+options(values,title)+'</select>';
   host.innerHTML='<section class="dt-page">'+
-    head('待核线索','按公开材料识别项目和进展。先核对项目归属、生产范围和披露日期，线索不改动台账或预测。',anchor('hotspot/projects','重大用电项目')+anchor('hotspot','本期变化'))+
+    head('待核线索','按公开材料识别项目和进展。先核对项目归属、生产范围和披露日期，线索不改动台账或预测。',anchor('hotspot/projects','重大用电项目')+anchor('hotspot/changes','项目新披露'))+
     '<div class="dt-box">'+
     '<div class="dt-tools">'+filters('region',Object.values(names),'全部省区')+filters('kind',[...new Set(rows.map(c=>c.type))],'全部类型')+
     '<input type="search" data-dt-q aria-label="搜索待核线索" placeholder="查找企业、地市、项目或原文">'+
@@ -202,9 +235,9 @@ async function digestPage(host,focus,digestItems){
   if(data.digest?._isStub&&root.LabEnsureChunk)await root.LabEnsureChunk('digest');
   if(!host.isConnected)return;
   const dig=root.LabIntelData?.digest||{},rows=focusItems(dig,focus);
-  host.innerHTML='<section class="dt-page">'+head(market?'政策与市场':'电源与电网',
+  host.innerHTML='<section class="dt-page">'+head(market?'政策市场动态':'电源电网动态',
     market?'按收录日期检索政策、市场交易和价格变化。执行范围和生效时间可在原文核对。':'跟踪电源、电网和储能项目的公开进度。供电条件变化单独列示，不直接计入用户新增用电。',
-    (market?anchor('policy','政策原文库'):anchor('load/risk','迎峰风险推演'))+anchor('hotspot/daily','精选动态归档'))+
+    (market?anchor('policy','政策原文库'):anchor('load/risk','迎峰风险推演'))+anchor('hotspot/daily','全部收录动态'))+
     '<div class="dt-box"><div class="dt-tools"><select data-dt-cat aria-label="类型">'+options([...new Set(rows.map(x=>x.category))],'全部类型')+'</select>'+
     '<select data-dt-year aria-label="年份">'+options([...new Set(rows.map(x=>x.date.slice(0,4)))],'全部年份')+'</select>'+
     '<input data-dt-q type="search" aria-label="搜索地区、机构或关键词" placeholder="搜索地区、机构或关键词"></div>'+
@@ -248,14 +281,14 @@ async function render(host,focus,detail,{digestItems}){
   const retry=()=>render(host,focus,detail,{digestItems});
   let mount=host;
   try{
+    if(!focus){news(host);return}
     if(focus==='supply'||focus==='market'){
       host.innerHTML=tip('正在核对动态归档…');
       await digestPage(host,focus,digestItems);return;
     }
     if(focus==='calendar'){
-      host.innerHTML='<div data-dt-plans></div><div data-dt-statistics></div>';
+      host.innerHTML='<div data-dt-plans></div>';
       mount=host.querySelector('[data-dt-plans]');
-      root.LabBatch1Hub.renderReleaseCalendar(host.querySelector('[data-dt-statistics]'));
     }
     mount.innerHTML=tip('正在读取五省区项目进度…');
     const [data,review]=await Promise.all([readPublic('projects'),readPublic('candidates')
@@ -266,8 +299,10 @@ async function render(host,focus,detail,{digestItems}){
     if(focus==='projects'){
       const title='公开资料截至 '+data.asOf+'，可按披露日回看项目进度。仅用于核查，不自动调整预测。';
       mount.innerHTML='<section class="dt-page">'+head('重大用电项目',title,
-        anchor('hotspot/review','待核线索'+(review.unavailable?'':' '+ctx.candidates.length),'dt-action')+
-        anchor('hotspot/assessment','查看方案已采纳项 →'))+'<div data-dt-projects></div></section>';
+        anchor('hotspot/changes','项目新披露','dt-action')+
+        anchor('hotspot/review','待核线索'+(review.unavailable?'':' '+ctx.candidates.length))+
+        anchor('hotspot/calendar','复核日历')+anchor('hotspot/assessment','查看方案已采纳项')+
+        anchor('hotspot/planning','规划研究 ↗'))+'<div data-dt-projects></div></section>';
       root.LabTrackingProjects.render(mount.querySelector('[data-dt-projects]'),{
         data,review,projectId:detail==='due'?'':detail,filter:detail==='due'?'due':''
       });
@@ -275,14 +310,15 @@ async function render(host,focus,detail,{digestItems}){
     else if(focus==='calendar'){
       const near=ctx.plan.filter(r=>r.date<=shift(asOf,30));
       mount.innerHTML='<section class="dt-page dt-calendar"><div class="dt-box">'+
-        heading('项目复核日历',anchor('hotspot/projects/due','到期待核 →')+anchor('hotspot/projects','全部项目 →'))+
+        head('项目复核日历','统计资料的预计发布时间见数据栏。',anchor('data/calendar','数据发布日历 ↗')+anchor('hotspot/projects','返回项目台账 →'))+
         '<p class="dt-caption">截至 '+asOf+'，展示到期和未来30天的建议复核安排。复核日不表示项目已投产或复产。</p>'+
-        (near.length?'<details><summary>查看 '+near.length+' 项复核安排（到期 '+near.filter(r=>r.due).length+' 项）</summary><div class="dt-dates">'+planCards(near)+'</div></details>':tip('近期暂无复核安排。'))+'</div></section>';
-    }else overview(mount,ctx);
+        (near.length?'<details open><summary>查看 '+near.length+' 项复核安排（到期 '+near.filter(r=>r.due).length+' 项）</summary><div class="dt-dates">'+planCards(near)+'</div></details>':tip('近期暂无复核安排。'))+'</div></section>';
+    }else if(focus==='changes')disclosures(mount,ctx);
+    else news(mount);
     if(review.unavailable)mount.insertAdjacentHTML('afterbegin','<p class="dt-empty" role="alert">待核线索未能加载。当前只显示已整理的项目资料。</p>');
   }catch(error){
     if(!mount?.isConnected)return;
-    mount.innerHTML='<div class="dt-empty" role="alert">跟踪资料未能载入，请检查本地预览服务与数据版本。 <button type="button" data-dt-retry>重新读取</button>　'+anchor('hotspot/daily','浏览动态归档')+'</div>';
+    mount.innerHTML='<div class="dt-empty" role="alert">跟踪资料未能载入，请检查本地预览服务与数据版本。 <button type="button" data-dt-retry>重新读取</button>　'+(focus==='calendar'?anchor('data/calendar','查看数据发布日历 ↗'):anchor('hotspot/daily','查看收录动态'))+'</div>';
     mount.querySelector('[data-dt-retry]')?.addEventListener('click',retry);
     root.console?.warn('动态跟踪加载失败',error);
   }

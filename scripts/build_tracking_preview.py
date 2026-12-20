@@ -51,9 +51,9 @@ def build(assistant=False):
     styles = ["style", "dashboard", "hotspot", "dynamic-tracking", "tracking-projects", "project-review",
               "overview-ticker", "overview-brief", "planning-desk", "research-memory", "fuel-security", "park-schedule", "layout",
               "step1-workbench", "step2-tools", "governance-ui", "gd-fuel", "rolling-study", "scenario-workbench",
-              "navigation", "briefing", "lab-workbench", "research-assistant"]
+              "navigation", "briefing", "lab-workbench", "research-assistant", "business-layout"]
     modules = ["batch1-hub", "park-schedule", "batch6-forecast", "gd-fuel", "fuel-security",
-               "hotspot", "dynamic-tracking", "tracking-projects", "tracking-impact", "tracking-worksheet",
+               "hotspot", "digest-browser", "dynamic-tracking", "tracking-projects", "tracking-impact", "tracking-worksheet",
                "project-core", "project-revisions", "monthly-register", "indicator-register", "rolling-forecast",
                "adaptive-forecast", "research-scenarios", "forecast-review", "rolling-study", "scenario-workbench",
                "project-review", "dashboard", "overview-ticker", "overview-brief", "planning-desk",
@@ -71,8 +71,8 @@ def build(assistant=False):
     if "</script" in (snapshot + js).lower():
         raise ValueError("脚本有结束标记，请检查来源。")
     menu = [("overview", "总览"), ("hotspot", "动态跟踪"), ("hotspot/projects", "重大用电项目"),
-            ("hotspot/planning", "AI＋规划工作台"), ("hotspot/assessment", "项目复核"),
-            ("load/monthly", "月度预测"), ("hotspot/calendar", "数据日历")]
+            ("hotspot/changes", "项目新披露"), ("hotspot/planning", "规划研究工作台"), ("hotspot/assessment", "项目复核"),
+            ("load/monthly", "月度预测"), ("hotspot/calendar", "复核日历"), ("data/calendar", "数据发布日历")]
     links = "".join('<a href="#' + route + '">' + label + '</a>' for route, label in menu)
     header = """<!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -113,11 +113,12 @@ window.fetch=async path=>{
 document.querySelector('#ra-launch').onclick=()=>window.LabOpenAssistant();
 const box=document.querySelector('#preview');
 function draw(){
+  if(window.LabPlanningDesk?.allowNavigation?.()===false)return;
   const [area,focus,detail]=location.hash.slice(1).split('/');
   const target=area==='hotspot'?focus:'';
   const overview=!area||area==='overview';
-  const name=overview?'#overview':area==='load'?'#load/monthly':target==='review'?'#hotspot/projects':
-    ['projects','planning','assessment','calendar'].includes(target)?'#hotspot/'+target:'#hotspot';
+  const name=overview?'#overview':area==='data'?'#data/calendar':area==='load'?'#load/monthly':target==='review'?'#hotspot/projects':
+    ['projects','planning','assessment','calendar','changes'].includes(target)?'#hotspot/'+target:'#hotspot';
   for(const a of document.querySelectorAll('.dt-banner-links a')){
     if(a.hash===name)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -139,13 +140,19 @@ function draw(){
     window.scrollTo(0,0);
     return;
   }
+  if(area==='data'&&focus==='calendar'){
+    LabBatch1Hub.renderReleaseCalendar(mount);
+    document.title='数据发布日历 · 本地预览';
+    window.scrollTo(0,0);
+    return;
+  }
   LabHotspot.render(mount,target,detail);
   document.title=LabHotspot.title(target)+' · 本地预览';
   window.scrollTo(0,0);
 }
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');
-  if(!link||link.hash.startsWith('#hotspot')||['#overview','#load/monthly','#load/projects'].includes(link.hash)||document.getElementById(link.hash.slice(1)))return;
+  if(!link||link.hash.startsWith('#hotspot')||['#overview','#load/monthly','#load/projects','#data/calendar'].includes(link.hash)||document.getElementById(link.hash.slice(1)))return;
   event.preventDefault();document.querySelector('#preview-note').showModal();
 });
 document.addEventListener('submit',event=>{

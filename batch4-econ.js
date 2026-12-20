@@ -617,7 +617,7 @@
                 '<td style="white-space:nowrap">' + esc(it.expectedWindow) + '</td>' +
                 '<td>' + esc(it.latestConfirmedPeriod) + '</td>' +
                 '<td><span class="b5-win-pill">' + esc(it.windowStatusLabel || '待确认入库') + '</span></td>' +
-                '<td style="white-space:nowrap"><a href="' + esc(it.officialUrl) + '" target="_blank" rel="noopener noreferrer">官网核查 ↗</a> · <a href="' + esc(it.inPlatformRoute) + '">站内归口</a></td>' +
+                '<td style="white-space:nowrap"><a href="' + esc(it.officialUrl) + '" target="_blank" rel="noopener noreferrer">官网核查 ↗</a> · <a href="' + esc(it.inPlatformRoute==='#hotspot/calendar'?'#data/calendar':it.inPlatformRoute) + '">站内归口</a></td>' +
               '</tr>'
             ).join('') +
           '</tbody>' +
@@ -912,7 +912,7 @@
                 '</select>' +
                 '<button type="button" class="b4-print-btn" id="b4-print-trigger">' + (note?'打印 / 导出 PDF':'打印 / 导出白底 A4 PDF') + '</button>' +
                 (isWeekly
-                  ? '<a class="b4-goto-econ" href="#hotspot/calendar">打开数据发布日历 ↗</a>'
+                  ? '<a class="b4-goto-econ" href="#data/calendar">打开数据发布日历 ↗</a>'
                   : (isMonthly
                     ? '<a class="b4-goto-econ" href="#econ">' + (note?'核对用电底表 ↗':'查看“电力看经济”底表 ↗') + '</a>'
                     : '<a class="b4-goto-econ" href="' + esc(curSp?.linkedWorkbenchRoute || '#tools/midlong-forecast') + '">' + esc(curSp?.linkedWorkbenchLabel || '打开配套预测工作台 ↗') + '</a>')) +

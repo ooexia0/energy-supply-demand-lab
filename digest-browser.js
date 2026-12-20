@@ -5,17 +5,38 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const unique=items=>[...new Set(items.filter(Boolean))];
 const options=(values,label)=>'<option value="">'+esc(label)+'</option>'+
   values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+// 同一条可有多个主题。地域、流向和时段等原词保留原义，不猜测主题。
+const taxonomy={
+  '电力供需与保供':["电力供需","保供"],
+  '电源电网与装备':["电力工程","电网与电力装备","水电"],
+  '新能源、储能与氢能':["新能源","新能源与转型","储能与氢能"],
+  '电力市场与价格':["电力市场","电力市场与价格"],
+  '电碳与绿证':["电碳与绿证","绿电交易"],
+  '算力与数字用能':["算力与AI用电","算电协同"],
+  '燃料供需与价格':["煤炭","原油","天然气"],
+  '国际运输与地缘':["霍尔木兹海峡","油气与地缘","航运"],
+  '政策与规划':["政策"]
+};
+const themes=Object.keys(taxonomy);
+function regions(raw){
+  const labels=String(raw||'').split(/[、·，,；;]/).map(x=>x.trim()).filter(Boolean);
+  return labels.length?unique(labels.map(x=>x.replace(/(维吾尔自治区|壮族自治区|回族自治区|自治区|省|市)$/,''))):['未标明'];
+}
 function select(days,filters){
-  const q=filters.q.trim().toLowerCase();
+  const q=String(filters.q||'').trim().normalize('NFKC').toLowerCase();
+  const terms=new Set((filters.themes||[]).flatMap(name=>taxonomy[name]||[]));
   const rows=[];
   for(const day of days){
-    if(!day.date.startsWith(filters.month||filters.year))continue;
+    if(!day.date.startsWith(filters.month||filters.year||''))continue;
+    if(filters.from&&day.date<filters.from||filters.to&&day.date>filters.to)continue;
     const items=day.items.filter(it=>{
       if(filters.topic&&it.hotspot!==filters.topic)return false;
+      if(terms.size&&!it.topics?.some(t=>terms.has(t)))return false;
+      if(filters.region&&!regions(it.region).includes(filters.region))return false;
       if(filters.tag&&!it.topics?.includes(filters.tag))return false;
       if(filters.stage==='ALL_ENG'?!it.projectStage:filters.stage&&filters.stage!==it.projectStage)return false;
       return !q||[it.title,it.summary,it.region,...it.topics||[],
-        ...(it.sources||[]).map(s=>s.publisher+' '+s.title)].join(' ').toLowerCase().includes(q);
+        ...(it.sources||[]).map(s=>s.publisher+' '+s.title)].join(' ').normalize('NFKC').toLowerCase().includes(q);
     });
     if(items.length)rows.push({...day,items});
   }
@@ -31,27 +52,46 @@ function render(mount, data, id, digestDays){
     mount.innerHTML='<p class="hs-sub" role="alert">未找到该专题。<a href="#hotspot/topics">返回专题</a>　<a href="#hotspot/daily">查看全部收录动态</a></p>';
     return;
   }
-  const goBack=topic?'<a data-dg-return href="#hotspot/'+esc(id)+'">返回'+esc(topic.short||topic.title)+'</a>':'';
+  const areas=unique(items.flatMap(it=>regions(it.region))).sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  const goBack='<a data-dg-return hidden></a>';
   mount.innerHTML='<section class="hs" aria-label="全部收录动态"><nav class="hs-crumb"><a href="#hotspot">供需动态</a><span>/</span>全部收录动态　'+goBack+'</nav>'+
     '<header class="section-intro"><h1>全部收录动态</h1><p>按收录日排列。原文公开时间见各条出处。</p></header>'+
     '<div class="gov-digest-toolbar"><div class="gov-digest-stats"><span>共收录 <strong>'+items.length+'</strong> 条</span>'+
     '<span>匹配 <strong data-dg-count aria-live="polite"></strong> 条</span>'+
     '<button type="button" class="gov-filter-pill" data-dg-clear>清空全部条件</button></div>'+
+    '<div class="gov-digest-pills dg-themes" aria-label="主题可多选"><span>主题 · 任一匹配</span>'+
+    themes.map(t=>'<button type="button" class="gov-filter-pill" data-dg-theme="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>').join('')+'</div>'+
     '<div class="dg-fields"><label>关联专题<select data-dg-topic>'+options([],'全部专题')+
     topics.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.short||t.title)+'</option>').join('')+'</select></label>'+
     '<label>原标签<select data-dg-tag>'+options(tags,'全部标签')+'</select></label>'+
+    '<label>地区<select data-dg-region>'+options(areas,'全部地区')+'</select></label>'+
     '<label>工程阶段<select data-dg-stage><option value="">不限阶段</option><option value="ALL_ENG">已标阶段</option>'+
     unique(items.map(it=>it.projectStage)).map(s=>'<option>'+esc(s)+'</option>').join('')+'</select></label>'+
-    '<label>收录年份<select data-dg-year>'+options(years,'全部年份')+'</select></label>'+
-    '<label>收录月份<select data-dg-month>'+options(months,'全部月份')+'</select></label></div>'+
+    '</div><div class="dg-fields dg-time"><label>收录年份<select data-dg-year>'+options(years,'全部年份')+'</select></label>'+
+    '<label>收录月份<select data-dg-month>'+options(months,'全部月份')+'</select></label>'+
+    '<label>起始日<input data-dg-from type="date"></label><label>截止日<input data-dg-to type="date"></label></div>'+
     '<input type="search" class="gov-digest-input" data-dg-q placeholder="标题、摘要、地区、机构或原标签" aria-label="检索收录动态"></div>'+
     '<div data-dg-results></div></section>';
   const field=k=>mount.querySelector('[data-dg-'+k+']');
   const topicField=field('topic'),month=field('month'),year=field('year'),out=field('results');
   topicField.value=id||'';
+  const chosen=new Set();
+  const buttons=mount.querySelectorAll('[data-dg-theme]');
   let limit=25;
   function draw(){
-    const filters=Object.fromEntries(['q','tag','month','year','topic','stage'].map(k=>[k,field(k).value]));
+    const filters=Object.fromEntries(['q','tag','month','year','topic','stage','region','from','to'].map(k=>[k,field(k).value]));
+    filters.themes=[...chosen];
+    const related=topics.find(t=>t.id===filters.topic);
+    field('return').hidden=!related;
+    if(related){
+      field('return').href='#hotspot/'+related.id;
+      field('return').textContent='返回'+(related.short||related.title)+' →';
+    }
+    if(filters.from&&filters.to&&filters.from>filters.to){
+      field('count').textContent='—';
+      out.innerHTML='<p class="hs-sub" role="alert">起始日不能晚于截止日。</p>';
+      return;
+    }
     const filtered=select(days,filters);
     field('count').textContent=filtered.reduce((n,d)=>n+d.items.length,0);
     out.innerHTML=filtered.length?'<p class="gov-digest-match">覆盖 '+filtered.length+' 个收录日'+
@@ -61,12 +101,25 @@ function render(mount, data, id, digestDays){
   }
   const reset=()=>{limit=25;draw()};
   const updateMonths=()=>{month.innerHTML=options(months.filter(m=>m.startsWith(year.value)),'全部月份')};
-  for(const control of [field('stage'),field('tag'),month])control.onchange=reset;
-  year.onchange=()=>{updateMonths();reset()};
+  for(const control of [field('stage'),field('tag'),field('region')])control.onchange=reset;
+  for(const button of buttons)button.onclick=()=>{
+    const name=button.dataset.dgTheme;
+    if(chosen.has(name))chosen.delete(name);else chosen.add(name);
+    button.setAttribute('aria-pressed',String(chosen.has(name)));reset();
+  };
+  const clearDates=()=>{field('from').value=field('to').value=''};
+  year.onchange=()=>{clearDates();updateMonths();reset()};
+  month.onchange=()=>{clearDates();reset()};
+  for(const key of ['from','to'])field(key).onchange=()=>{year.value='';updateMonths();reset()};
   field('q').oninput=reset;
-  topicField.onchange=()=>{location.hash='hotspot/daily'+(topicField.value?'/'+topicField.value:'')};
+  topicField.onchange=()=>{
+    history.replaceState(history.state,'','#hotspot/daily'+(topicField.value?'/'+topicField.value:''));
+    reset();
+  };
   field('clear').onclick=()=>{
-    if(id){location.hash='hotspot/daily';return}
+    if(topicField.value){location.hash='hotspot/daily';return}
+    chosen.clear();
+    for(const button of buttons)button.setAttribute('aria-pressed','false');
     for(const control of mount.querySelectorAll('input,select'))control.value='';
     updateMonths();reset();
   };
@@ -75,7 +128,7 @@ function render(mount, data, id, digestDays){
   };
   draw();
 }
-const api={render,select};
+const api={render,select,themes,regions};
 if(typeof module==='object'&&module.exports)module.exports=api;
 else root.LabDigestBrowser=api;
 })(globalThis);

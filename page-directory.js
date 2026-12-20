@@ -10,7 +10,7 @@
     "hotspot/supply":"按建设阶段筛选电源、电网和储能工程，核查供电条件。",
     "hotspot/market":"检索供需政策、市场交易和价格机制变化。",
     "hotspot/topics":"查看算力用电、保供与能源市场专题，进入情景试算。",
-    "hotspot/calendar":"查看项目复核安排与统计数据发布窗口。",
+    "hotspot/calendar":"按建议复核日查看到期及未来 30 天的项目安排。",
     "hotspot/daily":"按年度、月份、主题和工程进度检索历史动态。",
     "data/updates":"检查八类指标的统计期、资料日期、来源与缺项，分批补录，比较修订前后的预测。",
     "load/scenarios":"对比用电、气温、项目、迎峰及中长期方案，保存或恢复研究包，自动核对资料、参数和计算结果。",
@@ -156,13 +156,14 @@
       ["tools/pe-did/compare","可比性与模拟冲击","分析步骤",2]
     ]],
     ["动态跟踪","供需动态",[
-      ["hotspot","供需动态","主入口",1,"","本期变化"],
+      ["hotspot","供需动态","主入口",1],
       ["hotspot/daily","全部收录动态","列表",1,"","精选动态归档"],
       ["hotspot/supply","电源电网动态","快捷筛选",4,"","电源与电网"],
       ["hotspot/market","政策市场动态","快捷筛选",7,"","政策与市场"]
     ]],
     ["动态跟踪","重大用电项目",[
       ["hotspot/projects","项目台账与新披露","主入口",3,"","重大用电项目"],
+      ["hotspot/changes","项目新披露","列表",3,"按披露日期区分新事件和补充报道，核对上次起报后的变化。","本期变化"],
       ["hotspot/projects/due","到期复核对象","快捷筛选",3,"查看截至所选日建议复核的项目，复核日不代表投产日期。"],
       ["hotspot/review","待核线索","工作步骤",3],
       ["hotspot/calendar","项目复核日历","工作步骤",3,"","数据日历"],
@@ -196,6 +197,7 @@
       ["load/lab/43","分省地图跨期比较","研究应用",4]
     ]],
     ["数据","更新与发布",[
+      ["data/calendar","数据发布日历","列表",8,"核对统计数据与机构报告的预计发布窗口、实际更新期次和待核事项。","权威数据发布日历"],
       ["data/updates","数据更新中心","主入口",8,"","统一数据更新中心"],
       ["load/lab/47","资料质量与模型证据","研究应用",8],
       ["load/lab/51","月表差异与纠偏","研究应用",8],
@@ -302,11 +304,11 @@
     'load/lab/48':['#workbench'], 'load/lab/70':['#verify'], econ:['#data/econ-monitor','电力看经济监测'],
     data:['#resources','#resources/data'], series:['#resources/observations'],
     briefs:['#resources/products'], tools:['#resources/models','#experiment'],
-    'hotspot/projects':['项目新披露','项目变化'], 'hotspot/assessment':['项目复核'],
+    'hotspot/projects':['项目变化'], 'hotspot/assessment':['项目复核'],
     'hotspot/planning':['AI+规划'], 'hotspot/daily':['全部动态','动态归档']
   };
   const views = {
-    'overview/south':'overview', 'hotspot/projects/due':'hotspot/projects',
+    'overview/south':'overview', 'hotspot/projects/due':'hotspot/projects','hotspot/changes':'hotspot/projects',
     'hotspot/supply':'hotspot/daily','hotspot/market':'hotspot/daily',
     'demand/cn':'demand','views/press':'views','views/broker':'views'
   };

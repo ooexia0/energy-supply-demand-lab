@@ -306,7 +306,7 @@
             value:'最新确认 '+c.latestConfirmedPeriod,
             period:c.nextWindowStart+' ~ '+c.nextWindowEnd,
             source:c.org,
-            href:'#hotspot/calendar',
+            href:'#data/calendar',
             extra:['发布日历 发数窗口 防漏项', c.category, c.keyMetricsAndBasisTip].join(' '),
           });
         }
@@ -482,7 +482,7 @@
   }
 
   async function render(mount) {
-    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/updates">统一数据更新中心</a><a href="#data/sources-nav">一手数据源<span data-dh-total="一手数据源官网"></span></a><a href="#literature">文献题录<span data-dh-total="学术文献跟踪"></span> ↗</a><a href="#econ">“电力看经济”高频监测专区 →</a><a href="#hotspot/calendar">数据发布日历<span data-dh-total="权威数据发布日历"></span></a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
+    mount.innerHTML = '<div class="gov-subview-bar" aria-label="数据目录与一手网站导航切换"><span class="gov-subview-label">数据导航：</span><a href="#data" aria-current="page">全站数据集与统一检索</a><a href="#data/updates">统一数据更新中心</a><a href="#data/sources-nav">一手数据源<span data-dh-total="一手数据源官网"></span></a><a href="#literature">文献题录<span data-dh-total="学术文献跟踪"></span> ↗</a><a href="#econ">前往电力看经济 ↗</a><a href="#data/calendar">数据发布日历<span data-dh-total="权威数据发布日历"></span></a></div><section class="dh"><form class="dh-search" role="search"><label for="dh-q">检索全球 35 国能源电力与电气化率、燃料量价、电网/算力/空调采暖负荷、券商研报及机构观点</label><div class="dh-box"><input id="dh-q" type="search" autocomplete="off" placeholder="输入空调、降温、采暖、热泵、电气化率、国家、电网或数据中心，例如 空调 降温、曼谷、热泵、广东、ERCOT"><span class="dh-count" aria-live="polite">正在建立索引…</span></div>' +
       '<div class="dh-quick" aria-label="常用检索">' + quick.map(q => '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' +
       '<div class="dh-kinds" role="group" aria-label="数据类别"></div></form><div class="dh-results"></div></section><div class="dh-catalog"></div>';
     window.LabResources.catalog(mount.querySelector('.dh-catalog'));

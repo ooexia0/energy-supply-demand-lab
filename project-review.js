@@ -139,7 +139,7 @@ async function render(host,detail=''){
       const saved=!!selected,exampleOnly=id==='gd-turing'&&suffix==='example';
       const e=clone(selected||draft||(exampleOnly?example(data,r,X):null));
       const choices=Object.fromEntries(book.list().map(t=>[t.id,t.title]));
-      host.innerHTML='<div class="pr-page"><div class="pr-head"><div><p>动态跟踪　/　AI＋规划</p><h1>重大用电项目复核</h1></div>'+
+      host.innerHTML='<div class="pr-page"><div class="pr-head"><div><p>动态跟踪　/　重大用电项目</p><h1>重大用电项目复核</h1></div>'+
         '<div class="pr-actions"><label>研究方案 <select data-pr-book>'+opts(choices,book.active)+'</select></label>'+
         (id?link('hotspot/assessment','查看方案已采纳项'):'')+(p?link(go(p),'返回本项目'):link('hotspot/projects','返回项目台账'))+'</div></div>'+
         '<div data-pr-content></div></div><div class="tp-wrap" data-pr-sheet></div>';
@@ -287,7 +287,7 @@ async function render(host,detail=''){
               years.map(x=>row([x.year,fmt(x.demand,4),sign(x.delta),x.net===null?'待核':sign(x.net),fmt(x.test,4)])).join(''))+
               '<p>按同一项目规模和运行参数延伸至规划年。单项目情景单独展示，不回写原规划路径。未确认规划已含量时不推算调整后总量。</p>'+
               (plan?'<div class="pr-years">'+[['2027',plan.near],['2030',plan.mid],['2035',plan.far]].map(([y,t])=>'<div><b>'+y+'</b>'+esc(t)+'</div>').join('')+'</div>':''))+
-            card('AI＋规划 · 复核任务',summary.map(t=>'<p>'+esc(t)+'</p>').join('')+
+            card('规划复核任务',summary.map(t=>'<p>'+esc(t)+'</p>').join('')+
               '<div class="pr-actions"><button data-pr-brief>整理本地复核材料</button>'+(p?'<button data-pr-ask>将公开问题带到课题选法 →</button>':'')+'</div>'+
               '<p>以上按试算结果和核对规则整理。仅将台账公开事实带入选法对话，不传递试算输入和采纳依据。</p><textarea rows="9" readonly hidden data-pr-text aria-label="本地复核材料"></textarea>');
           value={q,years};

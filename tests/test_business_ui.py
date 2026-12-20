@@ -169,5 +169,97 @@ class BusinessUI(LabBrowser):
             self.assertEqual(page.evaluate("LabRolling.book.options.projectRevisions[0].legacy"), project_row["legacyId"])
 
 
+    def test_project_disclosures_and_two_independent_calendars(self):
+        self.goto("#overview", "[data-ot=all]")
+        p = self.page
+        link=p.locator('.ob-tools a[href="#hotspot/changes"]')
+        self.assertTrue(link.is_visible())
+        link.click()
+        self.ready("#hotspot/changes", "[data-dt-events]")
+        expect(p.locator('#subbar [aria-current]')).to_have_attribute("href","#hotspot/projects")
+        if self.data("data/tracking/candidates.json")["asOf"] == "2026-12-20":
+            expect(p.locator("[data-dt-window]")).to_contain_text("1 条事件 · 1 条补充报道")
+        self.goto("#hotspot/calendar", "[data-dt-plans]")
+        self.assertFalse(p.locator("#b1-cal-status").count())
+        self.goto("#data/calendar", "#b1-cal-status")
+        self.assertFalse(p.locator("[data-dt-plans]").count())
+        cal=self.data("data/calendar/release-calendar.json")
+        expect(p.locator("#b1-cal-tbody tr")).to_have_count(len(cal["items"]))
+        expect(p.locator('[data-nav="data"]')).to_have_attribute("aria-current","page")
+        self.assertTrue(p.locator('#main-content a[href="#hotspot/calendar"]').count())
+        self.goto("#data", ".dh-kinds button")
+        p.locator('[data-kind="权威数据发布日历"]').click()
+        expect(p.locator('.dh-results a[href="#data/calendar"]')).to_have_count(len(cal["items"]))
+
+    def test_mobile_forecast_keeps_inputs_and_current_scheme_first(self):
+        self.page.set_viewport_size({"width":390,"height":844})
+        self.goto("#load/monthly",".rr-cards")
+        p=self.page
+        nav=p.locator("#subbar")
+        self.assertLess(nav.bounding_box()["height"],145)
+        self.assertEqual(nav.locator("a").count(),15)
+        for path in ("#load/updates","#load/scenarios","#load/tracking"):
+            self.assertEqual(nav.locator('a[href="'+path+'"]').count(),1)
+        self.assertLess(p.locator(".rr-cards").first.bounding_box()["y"],830)
+        self.assertLess(p.locator('[data-sc-field="active"]').first.bounding_box()["y"],700)
+        expect(p.locator('#subbar [aria-current="page"]')).to_have_count(1)
+
+    def test_digest_filters_distinguish_location_and_topic(self):
+        self.goto("#hotspot/daily", "[data-dg-count]")
+        tags=self.page.locator("[data-dg-tag] option")
+        days=self.data("data/chunks/digest.json")["days"]
+        rows=[i for d in days for i in d["items"]]
+        self.assertEqual(tags.count(),len({tag for it in rows for tag in it["topics"]})+1)
+        p=self.page
+        self.assertEqual(p.locator("[data-dg-theme]").count(),9)
+        p.locator("[data-dg-region]").select_option("南方区域")
+        p.locator("[data-dg-tag]").select_option("南方区域")
+        n=sum(i.get("region")=="南方区域" and "南方区域" in i["topics"] for i in rows)
+        expect(p.locator("[data-dg-count]")).to_have_text(str(n))
+        p.locator("[data-dg-clear]").click()
+        p.locator("[data-dg-from]").fill(days[0]["date"])
+        expect(p.locator("[data-dg-count]")).to_have_text(str(len(days[0]["items"])))
+        p.locator("[data-dg-clear]").click()
+        p.locator("[data-dg-tag]").select_option("算力与AI用电")
+        p.locator("[data-dg-topic]").select_option("aidc-power-2026")
+        expect(p.locator("[data-dg-tag]")).to_have_value("算力与AI用电")
+        expect(p.locator("[data-dg-count]")).to_have_text(str(sum(i.get("hotspot")=="aidc-power-2026" and "算力与AI用电" in i["topics"] for i in rows)))
+
+    def test_calendar_is_still_reachable_if_project_list_fails(self):
+        self.responses["data/tracking/projects.json"]={"status":503,"body":""}
+        self.goto("#hotspot/calendar","[data-dt-retry]")
+        self.assertTrue(self.page.locator('#main-content a[href="#data/calendar"]').count())
+        self.page.locator('#main-content a[href="#data/calendar"]').first.click()
+        self.ready("#data/calendar","#b1-cal-status")
+
+    def test_forecast_replay_fits_small_mobile(self):
+        self.page.set_viewport_size({"width":360,"height":800})
+        self.goto("#tools/forecast",".rt-bars")
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),360)
+
+    def test_calendar_window_status_is_qualified_by_its_own_reference_date(self):
+        self.goto("#data/calendar", "#b1-cal-status")
+        p = self.page
+        date = self.data("data/calendar/release-calendar.json")["referenceDate"]
+        self.assertIn(date, p.locator("#main-content .pg-mast").inner_text())
+        self.assertNotIn("自动同步至周报", p.locator("#main-content").inner_text())
+        p.evaluate("location.hash = 'briefs/weekly'")
+        expect(p.locator(".b4-goto-econ").first).to_be_visible()
+        self.assertIn("#briefs/WEEKLY-", p.url)
+        expect(p.locator(".b4-goto-econ").first).to_have_attribute("href","#data/calendar")
+
+    def test_smallest_forecast_grids_and_calendar_do_not_widen_page(self):
+        self.page.set_viewport_size({"width": 320, "height": 780})
+        for route in ["tools/weather-norm", "tools/model-ensemble", "tools/midlong-forecast/CSG", "data/calendar"]:
+            with self.subTest(route=route):
+                self.goto("#" + route, "#b1-cal-status" if route == "data/calendar" else ".s2-grid2")
+
+    def test_news_can_be_read_without_project_file(self):
+        self.responses["data/tracking/projects.json"]={"status":503,"body":""}
+        self.goto("#hotspot","[data-dt-lead]")
+        expect(self.page.locator(".dt-digest").first).to_be_visible()
+        self.assertTrue(self.page.locator('#main-content a[href="#hotspot/daily"]').count())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

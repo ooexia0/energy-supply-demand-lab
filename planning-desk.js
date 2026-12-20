@@ -81,6 +81,18 @@ function approved(p,study,asOf){
 function samples(list,task,region=''){
   return list.filter(p=>(!region||region===p.region)&&(task!=='compute'||/数据中心|算力|智算/.test(p.industry)));
 }
+function selection(list,task,id='',region=''){
+  const subset=samples(list,task,region);
+  const p=id?subset.find(o=>o.id===id):subset.find(o=>o.id===definitions[task].first)||subset[0];
+  let warning='';
+  if(id&&!p){
+    const requested=list.find(o=>o.id===id);
+    if(!requested)warning='项目台账中未找到指定项目，请核对后重新选择。';
+    else if(!samples([requested],task).length)warning='“'+requested.name+'”不适用于算电协同，请选择数据中心或算力项目。';
+    else warning='“'+requested.name+'”不在当前研究范围内，请调整范围或另选项目。';
+  }
+  return {subset,p,warning};
+}
 // 多次披露只按跟踪对象计一次。配套工程、土建验收不能视同用户生产。
 function stage(p){
   const latest=p.events[0];
@@ -228,20 +240,85 @@ function contextPanel(ctx){
     '<p class="pd-dim">按项目和区域线索各计一次，不代表全部产业项目。复核日为建议时间。</p>'+
     '<div class="pd-keylist">'+urgent.slice(0,3).map(o=>'<button type="button" data-pd-pick="'+esc(o.id)+'"><span>'+esc(o.name)+'</span><small>'+esc(o.reviewOn)+'</small></button>').join('')+'</div></section>';
 }
+// 仅在当前视图保留输入。记录原地址，取消返回操作时保留浏览器的历史条目。
+let pending=null,question='',legacyEntry=null;
+// 旧浏览器只在历史条目中标记相对位置，不记录表单内容。已有前进条目时，
+// 点击新链接未必增加 history.length，因此另记本次点击的站内目标。
+function clickedLink(event){
+  legacyEntry.link=event.target.closest?.('a[href^="#"]')?.hash;
+}
+function historyIndex(){
+  const native=root.navigation?.currentEntry?.index;
+  if(native>=0)return native;
+  const {history}=root;
+  const saved=history.state?.labPlanningIndex;
+  if(Number.isSafeInteger(saved))return saved;
+  let index=history.length;
+  if(legacyEntry){
+    const forward=history.length>legacyEntry.length||legacyEntry.link===root.location.hash||
+      (question&&root.location.hash==='#methods/chat');
+    index=legacyEntry.index+(forward?1:-1);
+  }
+  history.replaceState({...history.state,labPlanningIndex:index},'');
+  return index;
+}
+function beforeUnload(event){
+  if(!pending?.host.isConnected)return;
+  event.preventDefault();event.returnValue='';
+}
+function markPending(host){
+  if(host){
+    pending={host,hash:root.location.hash,index:historyIndex()};
+    root.addEventListener('beforeunload',beforeUnload);
+  }else{
+    pending=null;
+    root.removeEventListener?.('beforeunload',beforeUnload);
+  }
+}
+function allowDiscard(){
+  if(!pending)return true;
+  if(pending.host.isConnected&&!root.confirm('当前试算有未保存的修改，继续将清空临时输入。确定放弃这些修改吗？'))return false;
+  markPending(null);
+  return true;
+}
+function allowNavigation(){
+  if(!pending&&!legacyEntry)return true;
+  // history.go 恢复原条目时会再次触发 hashchange，跳过重绘和二次确认。
+  if(pending?.host.isConnected&&root.location.hash===pending.hash)return false;
+  const index=historyIndex();
+  if(allowDiscard()){
+    if(legacyEntry){
+      root.removeEventListener('click',clickedLink);
+      legacyEntry=null;
+    }
+    return true;
+  }
+  question='';
+  if(legacyEntry){
+    legacyEntry.link='';
+    legacyEntry.length=root.history.length;
+  }
+  if(index!==pending.index)root.history.go(pending.index-index);
+  else root.history.replaceState(root.history.state,'',pending.hash);
+  return false;
+}
 function attach(host,ctx){
   const {task,p,plan,year,reference}=ctx,d=definitions[task];
   const get=attr=>host.querySelector('[data-pd-'+attr+']');
   const fields=[...host.querySelectorAll('[data-pd-number]')];
   const values=()=>Object.fromEntries(fields.map(i=>[i.dataset.pdNumber,i.value]));
-  let usingDemo=false,source='',result=null,dirty=false;
+  let usingDemo=false,source='',result=null,initial;
   function set(data={}){
     for(const i of fields)i.value=data[i.dataset.pdNumber]??'';
+    initial=values();
   }
   function update(){
     const output=get('output'),inputs=values();
+    const dirty=fields.some(i=>i.validity.badInput||i.value!==initial[i.dataset.pdNumber]);
+    if(dirty!==!!pending)markPending(dirty?host:null);
     result=null;get('export').disabled=false;
     source=usingDemo?(dirty?'教学假设已调整，非项目实绩':'教学假设，非项目实绩'):
-      dirty?'本地输入，未经核实':reference&&task==='compute'?'审查参数作参考，上架与运行水平待核':'参数待填';
+      dirty?'本地输入，未经核实':initial.kw?'审查参数作参考，上架与运行水平待核':'参数待填';
     get('origin').textContent=source;
     try{
       result=calculate(task,inputs,year,reference?.cap);
@@ -260,9 +337,14 @@ function attach(host,ctx){
   const seed=task==='compute'&&reference?{kw:reference.kw,pue:reference.pue,
     start:+reference.start.slice(0,4)===+year?+reference.start.slice(5):''}:{};
   set(seed);
-  for(const i of fields)i.oninput=()=>{dirty=true;update()};
-  get('demo').onclick=()=>{usingDemo=true;dirty=false;set({...d.demo,...seed,start:seed.start||d.demo.start});update()};
-  get('clear').onclick=()=>{usingDemo=false;dirty=false;set();update();get('origin').textContent=source='参数待填'};
+  for(const i of fields)i.oninput=update;
+  get('demo').onclick=()=>{
+    if(!allowDiscard())return;
+    usingDemo=true;
+    set({...d.demo,...seed,start:seed.start||d.demo.start});
+    update();
+  };
+  get('clear').onclick=()=>{usingDemo=false;set();update()};
   get('export').onclick=()=>download(report(ctx,values(),result,source));
   const offline=root.location.protocol==='file:';
   get('remember').onclick=()=>{
@@ -270,7 +352,7 @@ function attach(host,ctx){
     root.LabOpenMemory({kind:'待办',text:(p.name+'　'+p.next).slice(0,500),
       source:event.published+' · 规划工作台 · 公开进展',url:safeURL(event.sources[0]?.url)||''});
   };
-  get('consult').onclick=()=>root.LabOpenAssistant({title:'AI＋规划工作台',question:publicQuestion(task,p,plan,year)});
+  get('consult').onclick=()=>root.LabOpenAssistant({title:'规划研究工作台',question:publicQuestion(task,p,plan,year)});
   if(offline)get('ask').textContent='整理公开研究问题';
   get('ask').onclick=()=>{
     const text=publicQuestion(task,p,plan,year);
@@ -285,7 +367,6 @@ function attach(host,ctx){
   update();
 }
 
-let question='';
 async function read(path){
   const response=await fetch('./data/'+path+'.json',{cache:'no-cache'});
   if(!response.ok)throw Error('资料暂未载入。');
@@ -298,33 +379,57 @@ async function render(host,detail,{signals=[],through=''}={}){
     const [data,plans,study]=await Promise.all([read('tracking/projects'),read('tracking/planning').catch(()=>null),
       ['demand','compute'].includes(task)?read('forecast/project-study').catch(()=>null):null]);
     if(host.isConnected===false)return;
-    const list=projectsAt(data),all=samples(list,task);
+    const list=projectsAt(data);
     if(!list.length)throw Error('没有可用的项目进展，请核对资料版本。');
-    const picked=root.location.hash.split('/')[3];
-    let year=2027,region='',id=all.some(p=>p.id===picked)?picked:d.first;
-    host.innerHTML='<div class="pd-desk"><header class="pd-header"><div><h1>AI＋规划研究工作台</h1>'+
+    if(!(root.navigation?.currentEntry?.index>=0)){
+      legacyEntry={index:historyIndex(),length:root.history.length};
+      root.addEventListener('click',clickedLink);
+    }
+    let year=2027,region='',id=root.location.hash.split('/')[3]||'';
+    host.innerHTML='<div class="pd-desk"><header class="pd-header"><div><h1>规划研究工作台</h1>'+
       '<p>项目资料截至 '+esc(data.asOf)+'　·　按任务核对进度、试算需求并生成研究任务单</p></div>'+
       '<button type="button" class="pd-main" data-pd-export disabled>导出研究任务单 ↓</button></header>'+
-      '<nav class="pd-modes" aria-label="规划研究任务">'+Object.entries(definitions).map(([k,o],i)=>
-      '<a href="#hotspot/planning/'+k+'"'+(task===k?' aria-current="page"':'')+'><span>0'+(i+1)+'</span><div><b>'+o.title+'</b><small>'+o.hint+'</small></div></a>').join('')+
-      '</nav><section class="pd-panel pd-select"><label>研究范围<select data-pd-region>'+
+      '<nav class="pd-modes" aria-label="规划研究任务"></nav>'+
+      '<section class="pd-panel pd-select"><label>研究范围<select data-pd-region>'+
         options([['','南方五省区'],...Object.entries(provinces)],region)+'</select></label>'+
       '<label>项目或区域线索<select data-pd-project></select></label><label>规划年份<select data-pd-year>'+
       options(Object.keys(horizons).map(y=>[y,y+' 年']),year)+'</select></label>'+
-      '<small>切换任务、项目或年份后清空临时输入。试算不写入预测。</small></section><div data-pd-result></div></div>';
+      '<small>切换任务、范围、项目或年份将清空临时输入。试算结果不计入预测或规划。</small></section><div data-pd-result></div></div>';
     const get=k=>host.querySelector('[data-pd-'+k+']'),target=get('result');
     function draw(){
-      const subset=samples(list,task,region);
-      const p=subset.find(t=>t.id===id)||subset[0];
-      get('project').disabled=!p;
+      const {subset,p,warning}=selection(list,task,id,region);
+      // 地区筛选显示的样本随任务切换，保留显式指定但尚待核对的项目编号。
+      const subject=id||(region&&p?.id);
+      host.querySelector('.pd-modes').innerHTML=Object.entries(definitions).map(([k,o],i)=>{
+        const href=k===task?root.location.hash:'#hotspot/planning/'+k+(subject?'/'+subject:'');
+        return '<a href="'+esc(href)+'"'+(task===k?' aria-current="page"':'')+'><span>0'+(i+1)+'</span><div><b>'+o.title+'</b><small>'+o.hint+'</small></div></a>';
+      }).join('');
+      get('project').disabled=!subset.length;
+      get('project').innerHTML=(p?'':'<option value="" selected disabled>'+(subset.length?'请选择项目':'暂无对应样本')+'</option>')+
+        options(subset.map(o=>[o.id,(region?'':provinces[o.region]+' · ')+o.name]),p?.id);
+      const previous={project:p?.id||'',region,year:String(year)};
+      function changeContext(key,value){
+        if(value===previous[key])return true;
+        if(!allowDiscard()){
+          get(key).value=previous[key];
+          return false;
+        }
+        if(key==='project'){
+          id=value;
+          root.history.replaceState(root.history.state,'','#hotspot/planning/'+task+'/'+id);
+        }else if(key==='region')region=value;
+        else year=Number(value);
+        draw();
+        return true;
+      }
+      for(const key of Object.keys(previous))get(key).onchange=e=>changeContext(key,e.target.value);
       get('export').disabled=!p;
       if(!p){
-        get('project').innerHTML='<option>暂无对应样本</option>';
-        target.innerHTML='<div class="pd-panel"><h2>所选范围暂无可核实的'+(task==='compute'?'算力':'项目')+'样本</h2><p>样本缺失不能推断当地没有项目。可切换至其他地区，或'+route('hotspot/projects','查看项目台账')+'。</p></div>';
+        get('export').onclick=null;
+        target.innerHTML='<section class="pd-panel" role="alert">'+(warning?'<p class="pd-next">'+esc(warning)+'</p>':'')+
+          (subset.length?'':'<h2>所选范围暂无可核实的'+(task==='compute'?'算力':'项目')+'样本</h2><p>样本缺失不能推断当地没有项目。可切换至其他地区，或'+route('hotspot/projects','查看项目台账')+'。</p>')+'</section>';
         return;
       }
-      id=p.id;
-      get('project').innerHTML=options(subset.map(o=>[o.id,(region?'':provinces[o.region]+' · ')+o.name]),id);
       const ctx={p,task,year,subset,asOf:data.asOf,plan:planningFor(p,plans,data.asOf),reference:approved(p,study,data.asOf)};
       const relatedRows=related(signals,p,task,date(through)?through:data.asOf);
       target.innerHTML='<div class="pd-cols"><div class="pd-stack">'+analysisPanel(ctx)+calculator(task,year,ctx.reference)+
@@ -340,14 +445,11 @@ async function render(host,detail,{signals=[],through=''}={}){
         (p.events.length>1?'<details><summary>再看 '+(p.events.length-1)+' 条历史进展</summary><ol class="pd-evidence">'+p.events.slice(1).map(evidence).join('')+'</ol></details>':'')+
         '</section>'+panelSignals(relatedRows)+contextPanel(ctx)+'</aside></div>';
       for(const button of target.querySelectorAll('[data-pd-pick]'))button.onclick=()=>{
-        if(button.dataset.pdPick!==id){id=button.dataset.pdPick;draw()}
+        if(!changeContext('project',button.dataset.pdPick))return;
         get('project').focus({preventScroll:true});get('project').scrollIntoView({block:'center'});
       };
       attach(host,ctx);
     }
-    get('project').onchange=e=>{id=e.target.value;draw()};
-    get('region').onchange=e=>{region=e.target.value;draw()};
-    get('year').onchange=e=>{year=Number(e.target.value);draw()};
     draw();
   }catch{
     if(host.isConnected===false)return;
@@ -356,7 +458,7 @@ async function render(host,detail,{signals=[],through=''}={}){
     host.querySelector('[data-pd-retry]').onclick=()=>render(host,detail,{signals,through});
   }
 }
-const api={render,takeQuestion(){const text=question;question='';return text}};
-if(typeof module==='object'&&module.exports)module.exports={...api,projectsAt,samples,planningFor,approved,distribution,related,calculate,publicQuestion,report,safeURL,safeRoute};
+const api={render,allowNavigation,takeQuestion(){const text=question;question='';return text}};
+if(typeof module==='object'&&module.exports)module.exports={...api,projectsAt,samples,selection,planningFor,approved,distribution,related,calculate,publicQuestion,report,safeURL,safeRoute};
 else root.LabPlanningDesk=api;
 })(globalThis);

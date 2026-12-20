@@ -175,7 +175,7 @@ function render(host,ctx,cat){
     const before=get('feed')?.scrollTop||0,st=status();
     host.innerHTML=`<div class="rg-view rc-view">
       <header class="rg-top"><div><h1>课题选法与方案助手</h1><p>${service?'本机服务已连接 · '+E(service.name):'本地匹配 · 无需密钥'}　对话仅保留在当前页面</p></div>
-        <div class="rc-row">${g.LabOpenAssistant?button('consult','AI 研究助手'):''}${offered?button('insertProject','插入研究问题'):''}<a class="rc-small" href="#hotspot/assessment">AI＋规划 · 项目复核</a>${button('new','新对话')}<a class="rc-small" href="#methods">返回方法库</a></div></header>
+        <div class="rc-row">${g.LabOpenAssistant?button('consult','AI 研究助手'):''}${offered?button('insertProject','插入研究问题'):''}<a class="rc-small" href="#hotspot/assessment">项目复核与采纳</a>${button('new','新对话')}<a class="rc-small" href="#methods">返回方法库</a></div></header>
       ${memoryBar(st)}<div class="rc-layout"><section class="rc-chat">
         <div class="rc-feed" data-rc-feed role="log" aria-label="研究对话">${s.history.length?s.history.map((m,i)=>reply(m,i,st)).join(''):welcome()}
         ${s.busy?`<p role="status">正在等待模型回复… ${button('abort','停止等待')}</p>`:''}

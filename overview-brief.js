@@ -87,11 +87,11 @@ function headHTML(c){
   return '<section class="ob-section" aria-label="近期要点"><div class="ob-top"><div class="ob-brand">'+
     '<h2>'+icon+'近期要点</h2><small class="ob-origin">'+source+'</small><span>截至 '+esc(c.asOf)+'</span></div>'+
     '<div class="ob-tools">'+review+'<button type="button" data-ob-open="all">全部提醒 →</button>'+
-    '<a href="#hotspot/daily">全部收录动态 →</a><button type="button" data-ob-memory>研究记忆</button><a href="#hotspot/planning">AI＋规划工作台 →</a></div></div>'+
+    '<a href="#hotspot/daily">全部收录动态 →</a><a href="#hotspot/changes">项目新披露 →</a><button type="button" data-ob-memory>研究记忆</button><a href="#hotspot/planning">规划研究工作台 →</a></div></div>'+
     (old?'<p class="ob-stale">当前显示已归档资料。'+(c.latest?'最近披露日为 '+esc(c.latest)+'。':'')+'</p>':'')+
     (c.headline?'<p class="ob-lead">'+esc(c.headline)+'</p>':'')+
     (c.focus.length?'<div class="ob-grid">'+c.focus.map(card).join('')+'</div>':
-      '<p class="ob-empty">本次没有符合条件的公开事项。<a href="#hotspot/daily">查看动态归档 →</a></p>')+'</section>';
+      '<p class="ob-empty">本次没有符合条件的公开事项。<a href="#hotspot/daily">查看收录动态 →</a></p>')+'</section>';
 }
 function filter(c,scope,query=''){
   const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -101,7 +101,7 @@ function filter(c,scope,query=''){
 }
 function detail(x){
   const task=next(x),related=x.route.startsWith('#hotspot/projects/')?'查看项目台账':
-    x.route.startsWith('#policy/')?'查看政策研判':x.route==='#hotspot/daily'?'动态归档':'查看相关专题';
+    x.route.startsWith('#policy/')?'查看政策研判':x.route==='#hotspot/daily'?'收录动态':'查看相关专题';
   const subject=x.route.match(/^#hotspot\/projects\/([a-z0-9-]+)$/)?.[1]||'';
   const label=x.ai?'DeepSeek 提炼':'规则筛选';
   return '<article class="ob-detail">'+meta(x)+'<h3>'+esc(x.topic||x.title)+'</h3>'+

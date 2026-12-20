@@ -94,7 +94,7 @@ class TrackingUI(LabBrowser):
         project = dialog.locator(".ob-links a").first.get_attribute("href").split("/")[-1]
         dialog.locator(".ob-links a").nth(1).click()
         expect(page.locator("[data-pd-project]")).to_have_value(project)
-        expect(page.locator('#subbar [aria-current="page"]')).to_have_text("AI＋规划")
+        expect(page.locator('#subbar [aria-current="page"]')).to_have_text("规划研究工作台")
         self.goto("#overview", "[data-ot=detail]")
         expect(page.locator(".ovt")).to_have_count(1)
 
@@ -150,7 +150,7 @@ class TrackingUI(LabBrowser):
         page.locator(".ob-item").first.click()
         self.assertEqual(page.locator(".ob-source a").get_attribute("href"),signal["url"])
         page.keyboard.press("Escape")
-        self.goto("#hotspot","[data-dt-events]")
+        self.goto("#hotspot","[data-dt-lead]")
         self.responses[path]={"status":503,"body":""}
         self.goto("#overview", "[data-home-alerts] a")
         expect(page.locator("#home-editorial-hero")).to_be_visible()
@@ -258,6 +258,7 @@ class TrackingUI(LabBrowser):
         self.assertNotIn("74693", m.locator("[name=text]").input_value())
         expect(m.locator("[name=kind]")).to_have_value("待办")
         m.locator("[data-rm=close]").click()
+        p.once("dialog", lambda dialog: dialog.accept())
         self.open_launch_review()
         p.locator("[data-pr-reason]").fill("私有说明不得写入")
         p.locator("[data-pr-remember]").click()
@@ -271,14 +272,14 @@ class TrackingUI(LabBrowser):
         before = page.locator("[data-sc-scope] table").first.inner_text()
         self.assertFalse(page.locator(FORECAST).is_checked())
         page.locator('[data-nav="hotspot"]').click()
-        self.ready("#hotspot", '.dt-page h1:has-text("本期变化")')
+        self.ready("#hotspot", '.dt-page h1:has-text("供需动态")')
         links = page.locator('#subbar a[href^="#hotspot"]').evaluate_all(
             "(links) => links.map(link => link.hash)"
         )
-        self.assertEqual(links, ["#hotspot", "#hotspot/projects", "#hotspot/planning", "#hotspot/supply",
-                                 "#hotspot/market", "#hotspot/topics", "#hotspot/calendar"])
-        for key, title in (("supply", "电源与电网"), ("market", "政策与市场")):
-            page.locator(f'#subbar a[href="#hotspot/{key}"]').click()
+        self.assertEqual(links, ["#hotspot", "#hotspot/projects", "#hotspot/topics"])
+        for key, title in (("supply", "电源电网动态"), ("market", "政策市场动态")):
+            self.goto("#hotspot", "[data-dt-lead]")
+            page.locator(f'#main-content a[href="#hotspot/{key}"]').first.click()
             self.ready("#hotspot/" + key, '.dt-page h1:has-text("' + title + '")')
             page.locator("[data-dt-q]").fill("无匹配资料-abc-13756")
             expect(page.locator("[data-dt-rows] .hs-day")).to_have_count(0)
@@ -291,8 +292,12 @@ class TrackingUI(LabBrowser):
         expect(page.locator("[data-dg-results] .gov-digest-match")).to_have_count(0)
         page.locator("[data-dg-q]").clear()
         expect(page.locator("[data-dg-results] .gov-digest-match")).to_be_visible()
-        self.goto("#hotspot/calendar", '[data-cal-scope="domestic"]')
+        self.goto("#hotspot/calendar", "[data-dt-plans]")
         expect(page.locator("[data-dt-plans]")).to_contain_text("项目复核日历")
+        expect(page.locator("[data-cal-scope]")).to_have_count(0)
+        page.locator('[data-dt-plans] a[href="#data/calendar"]').click()
+        self.ready("#data/calendar", '[data-cal-scope="domestic"]')
+        expect(page.locator('#subbar [aria-current]')).to_have_attribute("href", "#data/calendar")
         domestic = page.locator('[data-cal-scope="domestic"]')
         domestic.click()
         expect(domestic).to_have_attribute("aria-pressed", "true")
@@ -324,7 +329,7 @@ class TrackingUI(LabBrowser):
         )]
         self.responses[path] = {"json": sample}
         page = self.page
-        self.goto("#hotspot", "[data-dt-start]")
+        self.goto("#hotspot/changes", "[data-dt-start]")
         start = page.locator("[data-dt-start]")
         end = date.fromisoformat(start.get_attribute("max")) + timedelta(days=1)
         for days in (7, 90):
@@ -349,7 +354,7 @@ class TrackingUI(LabBrowser):
         self.assertEqual(decisions["decisions"], [
             dict(id="review-example", decision="duplicate", reason=reason, date=(end + timedelta(days=1)).isoformat())
         ])
-        self.goto("#hotspot", "[data-dt-start]")
+        self.goto("#hotspot/changes", "[data-dt-start]")
         self.goto("#hotspot/review", "[data-decision]")
         expect(export).to_be_disabled()
         expect(page.locator("[data-decision]")).to_have_value("")
@@ -363,7 +368,7 @@ class TrackingUI(LabBrowser):
         page.locator("[data-dt-retry]").click()
         expect(page.locator(AREA)).to_be_visible()
         self.responses["data/tracking/candidates.json"] = {"status": 503, "body": ""}
-        self.goto("#hotspot", "[data-dt-start]")
+        self.goto("#hotspot/changes", "[data-dt-start]")
         expect(page.locator('[role="alert"]').first).to_contain_text("待核线索")
         expect(page.locator('.dt-figures a[href="#hotspot/review"] strong')).to_have_text("—")
 
@@ -758,9 +763,9 @@ class TrackingUI(LabBrowser):
         page.locator(AREA).click()
         page.locator(PROJECT).click()
         expect(page.locator(".tp-detail")).to_contain_text("凯美特")
-        self.goto("#hotspot", '.dt-page h1:has-text("本期变化")')
-        self.goto("#hotspot/supply", '.dt-page h1:has-text("电源与电网")')
-        self.goto("#hotspot/market", '.dt-page h1:has-text("政策与市场")')
+        self.goto("#hotspot", '.dt-page h1:has-text("供需动态")')
+        self.goto("#hotspot/supply", '.dt-page h1:has-text("电源电网动态")')
+        self.goto("#hotspot/market", '.dt-page h1:has-text("政策市场动态")')
         self.goto("#hotspot/review", '.dt-page h1:has-text("待核线索")')
 
 

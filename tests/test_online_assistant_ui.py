@@ -5,7 +5,7 @@ import re
 import unittest
 from urllib.parse import unquote, urlsplit
 
-import test_dynamic_tracking_ui as ui
+import browser_case as ui
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://ooexia0.github.io/energy-supply-demand-lab/"
@@ -24,7 +24,7 @@ class OnlineAssistantUI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # 使用与动态跟踪验收相同的已打包网站、浏览器及清理流程。
-        ui.TrackingUI.setUpClass.__func__(cls)
+        ui.LabBrowser.setUpClass.__func__(cls)
 
     def setUp(self):
         self.captured = []

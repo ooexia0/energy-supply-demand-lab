@@ -205,7 +205,7 @@ def _load_anti_omission_reminders(ref_date: dt.date, data_dir=None) -> list[dict
                 "windowStatus": "overdue_pending" if overdue else "in_window_pending",
                 "windowStatusLabel": "已逾窗口待核录" if overdue else "已入发布窗口待确认",
                 "latestConfirmedPeriod": it.get("latestConfirmedPeriod") or "待核",
-                "officialUrl": it["officialUrl"], "inPlatformRoute": it.get("inPlatformRoute") or "#hotspot/calendar",
+                "officialUrl": it["officialUrl"], "inPlatformRoute": it.get("inPlatformRoute") or "#data/calendar",
             })
         return out
     return None

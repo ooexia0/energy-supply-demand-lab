@@ -24,12 +24,17 @@ def table(root):
     with (root / "docs/branch1-pages.csv").open(encoding="utf-8-sig", newline="") as stream:
         pages = len(list(csv.DictReader(stream)))
     counts = corpus['stats']['moduleCounts']
+    source = (root / "page-directory.js").read_text("utf8")
+    groups, _ = json.JSONDecoder().raw_decode(source.split("const sectionsByTask =", 1)[1].lstrip())
+    routes = [row[0] for _, _, group in groups for row in group]
+    if len(set(routes)) != len(routes) or {top for top, _, _ in groups} != set(nav):
+        raise ValueError("Check duplicate routes or missing sections in the shared directory.")
     return "\n".join([
         "| 统计项 | 当前仓库快照 |",
         "| --- | --- |",
         f"| 顶部导航 | {len(nav)} 栏，{'、'.join(nav)} |",
-        f"| 功能目录 | {pages} 项主目录功能，另有 {counts['M23_workbench']} 个研究专题 |",
-        f"| 数据与动态 | {stats['primarySourceSites']} 个一手数据源，{stats['digestItems']} 条精选动态，覆盖 {stats['digestDays']} 个发布日 |",
+        f"| 功能目录 | {len(routes)} 个导航地址，含 {counts['M23_workbench']} 个研究专题。原试用版 {pages} 项另作回归核对 |",
+        f"| 数据与动态 | {stats['primarySourceSites']} 个一手数据源，{stats['digestItems']} 条精选动态，覆盖 {stats['digestDays']} 个收录日 |",
         f"| 政策与观点 | {stats['policiesTotal']} 份政策，其中 {stats['policiesReviewed']} 份标记为已复核，另有 {stats['viewsTotal']} 条观点 |",
         f"| 知识图谱 | {stats['kgNodes']} 个节点，{stats['kgEdges']} 条关系 |",
         f"| 研究工具箱 | {len(methods)} 项方法（含 {len(models)} 项定量模型），另有 {counts['M22_examples']} 个应用案例 |",

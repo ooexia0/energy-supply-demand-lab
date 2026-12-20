@@ -109,7 +109,8 @@ class LabBrowser(unittest.TestCase):
         expect(page.locator("#main-content " + selector).first).to_be_visible(timeout=15_000)
         self.assertEqual(urlsplit(page.url).fragment, address[1:])
         if address.startswith("#hotspot"):
-            expect(page.locator('[data-nav="hotspot"][aria-current="page"]')).to_have_text("动态跟踪")
+            current = page.locator('.nav [aria-current="page"]')
+            expect(current).to_have_text("研究" if address.startswith("#hotspot/planning") else "动态跟踪")
             expect(page.locator('#subbar [aria-current="page"]')).to_have_count(1)
         self.assertEqual(page.locator("[data-module-retry]").count(), 0)
         self.assertLessEqual(page.evaluate(

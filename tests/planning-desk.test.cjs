@@ -38,6 +38,26 @@ test('核查原文、披露日和规划依据，过滤未来事项及无证据�
   assert.equal(desk.safeRoute('#hotspot/projects/gd-turing'),'#hotspot/projects/gd-turing');
   assert.equal(desk.safeRoute('https://example.org'),'');
 });
+test('未指定项目时使用任务样本，指定后仅能核对同一项目',()=>{
+  assert.equal(typeof desk.selection,'function');
+  assert.equal(desk.selection(records,'industry').p.id,'yn-honghe');
+  for(const task of ['industry','demand','compute','economy']){
+    const chosen=desk.selection(records,task,'gz-telecom');
+    assert.equal(chosen.p,project('gz-telecom'));
+    assert.equal(chosen.warning,'');
+  }
+  for(const [task,id,region,reason] of [
+    ['demand','gd-missing','',/未找到/],
+    ['compute','yn-honghe','',/不适用/],
+    ['industry','yn-honghe','gx',/研究范围/]
+  ]){
+    const choice=desk.selection(records,task,id,region);
+    assert.ok(!choice.p);
+    assert.match(choice.warning,reason);
+    assert.deepEqual(choice.subset,desk.samples(records,task,region));
+  }
+  assert.equal(desk.selection(records,'compute','','gx').subset.length,0);
+});
 test('审查上限只在项目编号、原文及投产计划一致时引用',()=>{
   for(const p of records.filter(t=>t.legacyId))assert.ok(desk.approved(p,study,data.asOf));
   assert.equal(desk.approved(project('gz-telecom'),study,data.asOf),null);

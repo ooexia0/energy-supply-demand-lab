@@ -1687,9 +1687,9 @@ def build_rag_corpus() -> dict[str, Any]:
         add(
             f"calendar:batch:{c_idx//5 + 1}",
             "M20_calendar_sources",
-            "国内外35项权威数据发布日历",
+            "国内外数据发布日历",
             f"统计与旗舰报告发布时间表（第{c_idx//5 + 1}组：{sub_c[0].get('org','')}等）",
-            "#hotspot/calendar",
+            "#data/calendar",
             f"发布日历 发数日历 什么时候公布 发布时间 统计局 能源局 中电联 IEA EIA {c_kws}",
             c_body,
         )
