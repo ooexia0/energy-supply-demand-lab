@@ -501,13 +501,15 @@
     }
     const kinds = [...totals.keys()];
     kindsBox.innerHTML = ['', ...kinds].map(k => '<button type="button" data-kind="' + esc(k) + '" aria-pressed="' + (k === kind) + '">' + (k || '全部类别') + ' <small>' + (k ? totals.get(k) : rows.length) + '</small></button>').join('');
+    window.LabDataLens?.guide(kindsBox, rows);
+    const recordIndex = new Map(rows.map((record, i) => [record, i]));
     function show() {
       const terms = clean(input.value).trim().split(/\s+/).filter(Boolean);
       const hits = rows.filter(r => (!kind || r.kind === kind) && terms.every(t => r.search.includes(t)));
       count.textContent = terms.length || kind ? '找到 ' + hits.length + ' 项' : '共 ' + rows.length + ' 项可检索';
       if (!terms.length && !kind) { out.innerHTML = ''; return; }
-      out.innerHTML = hits.length ? '<div class="dh-tablewrap" role="region" aria-label="检索结果" tabindex="0"><table class="dh-table"><thead><tr><th scope="col">指标或观点</th><th scope="col">类别</th><th scope="col">地区或维度</th><th scope="col">频率或类型</th><th scope="col">最新值或期间</th><th scope="col">出处</th></tr></thead><tbody>' +
-        hits.slice(0, shown).map(r => '<tr><th scope="row"><a href="' + esc(r.href) + '">' + esc(r.name) + '</a></th><td><span class="dh-kind">' + esc(r.kind) + '</span></td><td>' + esc(r.region) + '</td><td>' + esc(r.freq) + '</td><td>' + (r.value ? '<b>' + esc(r.value) + '</b> ' : '') + '<small>' + esc(r.period) + '</small></td><td>' + esc(r.source) + '</td></tr>').join('') + '</tbody></table></div>' +
+      out.innerHTML = hits.length ? '<div class="dh-tablewrap" role="region" aria-label="检索结果" tabindex="0"><table class="dh-table"><thead><tr><th scope="col">指标或观点</th><th scope="col">类别</th><th scope="col">地区或维度</th><th scope="col">频率或类型</th><th scope="col">最新值或期间</th><th scope="col">出处</th>' + (window.LabDataLens ? '<th scope="col">详情</th>' : '') + '</tr></thead><tbody>' +
+        hits.slice(0, shown).map(r => '<tr><th scope="row"><a href="' + esc(r.href) + '">' + esc(r.name) + '</a></th><td><span class="dh-kind">' + esc(r.kind) + '</span></td><td>' + esc(r.region) + '</td><td>' + esc(r.freq) + '</td><td>' + (r.value ? '<b>' + esc(r.value) + '</b> ' : '') + '<small>' + esc(r.period) + '</small></td><td>' + esc(r.source) + '</td>' + (window.LabDataLens ? '<td><button type="button" data-lx-read="' + recordIndex.get(r) + '" class="ls-link" aria-label="速览 ' + esc(r.name) + '">速览</button></td>' : '') + '</tr>').join('') + '</tbody></table></div>' +
         (hits.length > shown ? '<button type="button" class="dh-more" data-more>再显示 ' + Math.min(PAGE, hits.length - shown) + ' 项（共 ' + hits.length + ' 项）</button>' : '')
         : '<p class="dh-empty">没有匹配的数据或观点。可以减少关键词，或换用指标的常用简称。</p>';
     }
@@ -517,7 +519,7 @@
       const b = e.target.closest('button');
       if (!b) return;
       if (b.dataset.q !== undefined) { input.value = b.dataset.q; shown = PAGE; show(); input.focus(); }
-      else if (b.dataset.kind !== undefined) { kind = b.dataset.kind; shown = PAGE; kindsBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }
+      else if (b.dataset.kind !== undefined) { kind = b.dataset.kind; shown = PAGE; mount.querySelectorAll('[data-kind]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }
       else if (b.hasAttribute('data-more')) { shown += PAGE; show(); }
     });
     show();

@@ -12,7 +12,7 @@ function mount(el,items){
   const n=rows.length;
   if(!n){el.replaceChildren();return ()=>{}}
   const doc=el.ownerDocument,reduce=root.matchMedia?.('(prefers-reduced-motion: reduce)');
-  let active=0,paused=!!reduce?.matches,hover=false,focus=false,dead=false,timer,observer;
+  let active=0,paused=root.LabStudio?.quiet?.()??!!reduce?.matches,hover=false,focus=false,dead=false,timer,observer;
   const panel=doc.createElement('section');
   panel.className='ovt';
   panel.setAttribute('aria-label','动态提醒');
@@ -42,7 +42,7 @@ function mount(el,items){
     if(count)count.textContent=(active+1)+' / '+n;
     const old=item.firstElementChild;
     item.replaceChildren(line);
-    if(step&&old&&!reduce?.matches&&line.animate){
+    if(step&&old&&!reduce?.matches&&!root.LabStudio?.quiet?.()&&line.animate){
       old.setAttribute('aria-hidden','true');
       item.append(old);
       const style={duration:360,easing:'cubic-bezier(.25,.6,.25,1)'};

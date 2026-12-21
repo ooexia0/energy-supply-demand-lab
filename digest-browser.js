@@ -80,6 +80,7 @@ function render(mount, data, id, digestDays){
     '<label>起始日<input data-dg-from type="date"></label><label>截止日<input data-dg-to type="date"></label></div></div>'+
     '<input type="search" class="gov-digest-input" data-dg-q placeholder="标题、摘要、地区、机构或原标签" aria-label="检索收录动态"></div>'+
     '<div data-dg-results></div></section>';
+  if(root.LabReading)mount.querySelector('.hs').classList.add('ls-archive');
   const field=k=>mount.querySelector('[data-dg-'+k+']');
   const topicField=field('topic'),month=field('month'),year=field('year'),out=field('results');
   topicField.value=id||'';
@@ -108,6 +109,10 @@ function render(mount, data, id, digestDays){
     }
     const filtered=select(days,filters);
     field('count').textContent=filtered.reduce((n,d)=>n+d.items.length,0);
+    if(filtered.length&&root.LabReading){
+      root.LabReading.list(out,filtered,limit,items.length);
+      return;
+    }
     out.innerHTML=filtered.length?'<p class="gov-digest-match">覆盖 '+filtered.length+' 个收录日'+
       (limit<filtered.length?'，先显示最近 '+limit+' 日。':'。')+'</p>'+digestDays(filtered.slice(0,limit),topics)+
       (filtered.length>limit?'<div class="gov-digest-more"><button type="button" class="s2-btn" data-dg-more>展开其余 '+(filtered.length-limit)+' 个收录日</button></div>':''):
@@ -143,7 +148,11 @@ function render(mount, data, id, digestDays){
     updateMonths();reset();
   };
   out.onclick=e=>{
-    if(e.target.closest('[data-dg-more]')){limit=days.length;draw()}
+    if(e.target.closest('[data-dg-more]')){
+      const before=limit;
+      limit=root.LabReading?limit+25:days.length;draw();
+      out.querySelector?.('[data-story="'+before+'"]')?.focus({preventScroll:true});
+    }
   };
   draw();
 }

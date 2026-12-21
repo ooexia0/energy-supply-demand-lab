@@ -472,6 +472,7 @@
             '</section>' +
           '</section>';
 
+        window.LabDataLens?.sectors(mount, curMain);
         const qInput = mount.querySelector('#b4-prod-q');
         if (qInput) {
           qInput.addEventListener('input', e => {

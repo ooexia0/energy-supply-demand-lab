@@ -546,7 +546,7 @@
         trigger("reading", "research", "研究要点（五维分析）", view === "research", "li-mode") +
         trigger("reading", "interp", "官方与权威解读" + (interpCount ? "（" + interpCount + "）" : ""), view === "interp", "li-mode") +
         trigger("reading", "document", "全文与附件", view === "document", "li-mode") +
-        '</div>' + official + '</div><div class="li-document-panel">' + panelHtml + '</div><div data-kg-policy-slot></div>';
+        '</div>' + official + (window.LabSelections?.policy(item) || '') + '</div><div class="li-document-panel">' + panelHtml + '</div><div data-kg-policy-slot></div>';
       if (window.LabKnowledgeGraph) {
         window.LabKnowledgeGraph.mountWidget(detail.querySelector("[data-kg-policy-slot]"), "policy", item.id);
       }

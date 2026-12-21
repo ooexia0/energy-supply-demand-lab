@@ -603,6 +603,8 @@ def build_rag_corpus() -> dict[str, Any]:
         snap_txt = ""
         if snap:
             snap_txt = ' 工业与居民等分项请在分省页核对具体统计期。'
+        weather = (pm.get("weatherText") or "").strip()
+        weather_note = f"保供与气象水文特征：{weather}。" if weather else ""
 
         add(
             f"prov:{code}",
@@ -614,7 +616,7 @@ def build_rag_corpus() -> dict[str, Any]:
             f"2025年全社会用电量 {_fmt_num(pm.get('demand2025'))} 亿千瓦时（全国第{pm.get('rank2025')}位，十四五CAGR {_fmt_num(pm.get('cagr14'))}%，人均 {_fmt_num(pm.get('perCapita'))} 千瓦时），"
             f"规上发电量 {_fmt_num(pm.get('gen2025'))} 亿千瓦时，{gap_lbl}，发用电量比值 {_fmt_num(pm.get('selfSuff'))}%，清洁发电占比 {_fmt_num(pm.get('cleanPct'))}%。"
             f"2025分品种发电：{', '.join(mix_parts) or '见分省序列'}。2020—2025用电序列[{hist_d}]亿度，发电序列[{hist_g}]亿度。"
-            f"保供与气象水文特征：{pm.get('weatherText','')}。{snap_txt}"
+            f"{weather_note}{snap_txt}"
             + (f" 省内一次能源/燃料监测：{'；'.join(f_notes)}。" if f_notes else ""),
         )
 

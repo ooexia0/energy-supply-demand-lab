@@ -95,6 +95,7 @@ function news(host){
     '<section class="dt-box">'+heading('热点专题',anchor('hotspot/topics','全部专题 →'))+
       topics.map(t=>'<a class="dt-mini" href="#hotspot/'+esc(t.id)+'"><small>'+esc(t.updated)+' 更新</small>'+esc(t.short||t.title)+'</a>').join('')+
     '</section></aside></div></section>';
+  root.LabReading?.quick(host,items);
   const panel=host.querySelector('[data-dt-alerts]');
   Promise.all([readPublic('projects'),readPublic('candidates').catch(()=>null)]).then(([data,review])=>{
     if(!panel.isConnected)return;

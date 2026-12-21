@@ -2427,37 +2427,37 @@ html, body {
   padding: 8px;
   overflow: hidden;
 }
-.at-main {
+.at-work .at-main {
   height: clamp(255px, 25vw, 395px) !important;
 }
-.at-main path,
+.at-work .at-main path,
 .at-inset path {
   stroke: #FFFFFF !important;
   stroke-width: 1.05px !important;
   stroke-linejoin: round;
 }
-.at-main path.at-out {
+.at-work .at-main path.at-out {
   opacity: 0.34;
 }
-.at-main path.at-active:hover,
-.at-main path.at-active:focus {
+.at-work .at-main path.at-active:hover,
+.at-work .at-main path.at-active:focus {
   stroke: #0F172A !important;
   stroke-width: 1.6px !important;
   filter: brightness(0.97);
 }
-.at-main path.at-picked,
+.at-work .at-main path.at-picked,
 .at-inset path.at-picked {
   stroke: #0F172A !important;
   stroke-width: 2.15px !important;
   filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.18));
 }
-.at-main path.at-sea,
+.at-work .at-main path.at-sea,
 .at-inset path.at-sea {
   stroke: #94A3B8 !important;
   stroke-width: 1px !important;
   stroke-dasharray: 3 2;
 }
-.at-main text {
+.at-work .at-main text {
   font: 700 8.6px "Inter", "PingFang SC", "Microsoft YaHei", sans-serif !important;
   fill: #1E293B !important;
   paint-order: stroke;
@@ -2518,7 +2518,7 @@ html, body {
   color: #64748B !important;
   font-weight: 650;
 }
-.at-tooltip {
+.at-work .at-tooltip {
   background: rgba(15, 23, 42, 0.92) !important;
   color: #FFFFFF !important;
   border-radius: 8px !important;

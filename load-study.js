@@ -96,6 +96,7 @@
       '<div class="lc-presets"><button data-do="world">广东、加州和德国</button><button data-do="five">南方五省区</button><button data-do="pacific">东京、加州和澳大利亚新州</button></div>';
     const foot='各地按本地钟点对照。虚线为五省区模型，实线为运营商或本地输入。境外选取 2025 年数据，五省区采用 CEpower 2025 情景，原表标注 2024 年 1 月 1 日至 12 月 30 日，仅比较形状。';
     const details='<div class="lc-cards" style="--n:'+rows.length+'">'+hints+'</div>'+
+      (root.LabSelections?.load(rows,desc,unit,foot,clock,kindName)||'')+
       chart(rows,unit,desc+' · 典型日负荷')+
       '<p class="lc-note">'+foot+' 未剔除法定节假日，南北半球同月季节不同。</p>'+
       table(compareHeads,htmlRows)+

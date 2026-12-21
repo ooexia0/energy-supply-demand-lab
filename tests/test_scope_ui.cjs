@@ -51,7 +51,7 @@ test('hotspot KPI pairs include the NEA source; legacy mislabelled stats are not
   assert.match(box.innerHTML, /待核/);
 });
 
-test('map, ranking, selection and tooltip compare statistical scopes and mark configured corridors', async () => {
+test('map, ranking, selection and tooltip keep statistical differences separate from configured corridors', async () => {
   const w = load('map-view.js');
   const map = new w['province-energy-map']();
   const tip = {offsetWidth: 0, style: {}};
@@ -59,8 +59,12 @@ test('map, ranking, selection and tooltip compare statistical scopes and mark co
   map.querySelector = q => q === '.at-main' ? svg : q === '.at-tooltip' ? tip : null;
   await map.connectedCallback();
   assert.match(map.innerHTML, /统计差额 \+2,118\.73 亿千瓦时/);
-  assert.match(map.innerHTML, /配置示意，非实绩/);
-  for (const v of ['1,816', '423', '380']) assert.ok(map.innerHTML.includes(`配置 ${v} 亿千瓦时`));
+  const assertStatisticalMap = () => {
+    assert.match(map.innerHTML, /不能据此判断跨省交换电量或供电自给程度/);
+    assert.doesNotMatch(map.innerHTML, /ma-flow|ma-routes|ma-dash|data-ma="flows"|通道示意|配置示意|送粤|配置 [\d,]+ 亿千瓦时/);
+  };
+  assertStatisticalMap();
+  assert.match(map.innerHTML, /class="ma-labels"/);
   assert.doesNotMatch(map.innerHTML, /净受入|净外送|全口径发电|外电受入比|来水距平/);
   svg.onpointermove({target: {dataset: {area: '44'}}, clientX: 80, clientY: 80});
   assert.match(tip.textContent, /统计差额 \+2,118\.73.*规上发电\/用电 77\.9%/);
@@ -69,6 +73,11 @@ test('map, ranking, selection and tooltip compare statistical scopes and mark co
   map.onclick(click('[data-pick-code]', {pickCode: '53'}));
   assert.match(map.innerHTML, /用电低于规上发电/);
   assert.match(map.innerHTML, /金沙江下游.*降水/);
+  map.onclick(click('[data-mview]', {mview: 'map'}));
+  assertStatisticalMap();
+  map.onclick(click('[data-ma]', {ma: 'compare'}));
+  assert.match(map.innerHTML, /3,935\.17/);
+  assertStatisticalMap();
   map.onclick(click('[data-scope]', {scope: 'exporter'}));
   assert.equal(map.allowed('44'), false);
   assert.equal(map.allowed('53'), true);

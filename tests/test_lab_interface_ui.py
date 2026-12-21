@@ -1,0 +1,147 @@
+"""Business checks for the local overview, map, quick forecast and presentation."""
+from browser_case import LabBrowser, expect
+
+
+class LabInterfaceUI(LabBrowser):
+    def test_intro_directory_theme_and_feed(self):
+        self.goto("#overview", ".lo-intro")
+        p = self.page
+        self.assertEqual(p.locator(".nav [data-nav]").count(), 11)
+        p.locator(".lo-intro [data-ls=about]").click()
+        dialog = p.locator("#lab-sheet")
+        expect(dialog).to_be_visible()
+        expect(dialog).to_contain_text("关于实验室")
+        expect(dialog.locator('a[href="#data/sources-nav"]')).to_be_visible()
+        p.keyboard.press("Escape")
+        p.locator("[data-ls=directory]").click()
+        expect(dialog.locator("[data-ls=about]")).to_be_visible()
+        p.keyboard.press("Escape")
+        p.locator("[data-ls=theme]").click()
+        expect(p.locator("html")).to_have_attribute("data-theme", "night")
+        p.locator("[data-ls=theme]").click()
+        expect(p.locator("html")).to_have_attribute("data-theme", "day")
+        p.locator(".lo-row").first.click()
+        expect(dialog.locator(".lr-prose")).to_be_visible()
+        p.keyboard.press("Escape")
+        p.keyboard.press("Control+k")
+        expect(dialog.locator("input")).to_be_focused()
+        p.keyboard.press("Escape")
+
+    def test_atlas_zoom_swap_keyboard_and_readouts(self):
+        self.goto("#atlas", ".ma-geo .at-main")
+        p = self.page
+        geo = p.locator(".ma-geo .at-main")
+        expect(geo.locator("circle, line, polyline, path[stroke-dasharray]")).to_have_count(0)
+        expect(p.locator(".ma-routes, [data-ma=flows]")).to_have_count(0)
+        expect(geo.locator(".ma-labels")).to_contain_text("广东")
+        original = geo.get_attribute("viewBox")
+        expect(p.locator(".ma-directions")).to_contain_text("正差额")
+        p.locator("[data-zoom=in]").click()
+        self.assertNotEqual(geo.get_attribute("viewBox"), original)
+        p.locator("[data-zoom=reset]").click()
+        self.assertEqual(geo.get_attribute("viewBox"), original)
+        p.locator("[data-ma=compare]").click()
+        code, peer = p.locator("[data-key=code]"), p.locator("[data-key=compare]")
+        initial = (code.input_value(), peer.input_value())
+        p.locator("[data-ma=swap]").click()
+        expect(geo.locator("circle, line, polyline, path[stroke-dasharray]")).to_have_count(0)
+        self.assertEqual((peer.input_value(), code.input_value()), initial)
+        p.locator("[data-trend]").press("Home")
+        expect(p.locator("[data-trend]")).to_have_attribute("aria-valuenow", "1")
+        p.locator("[data-trend]").press("ArrowRight")
+        expect(p.locator("[data-trend]")).to_have_attribute("aria-valuenow", "2")
+        p.locator("[data-mview=rank]").click()
+        expect(p.locator(".ma-rank-row")).to_have_count(31)
+        p.locator("[data-scope=south]").click()
+        expect(p.locator(".ma-rank-row")).to_have_count(5)
+
+    def test_quick_forecast_does_not_edit_the_research_case(self):
+        self.goto("#load/monthly", "#lt-amend")
+        p = self.page
+        official = p.locator(".rr-cards").first
+        before = official.inner_text()
+        initial = p.locator(".lt-totals strong").all_text_contents()
+        p.locator("#lt-amend").fill("2")
+        trial = p.locator(".lt-totals strong").all_text_contents()
+        self.assertEqual(initial[0], trial[0])
+        self.assertNotEqual(initial[-1], trial[-1])
+        self.assertEqual(official.inner_text(), before)
+        p.locator(".lt-wrap .lb-save").click()
+        p.locator("[data-lt-reset]").click()
+        self.assertEqual(p.locator(".lt-totals strong").all_text_contents(), initial)
+        p.locator("[data-lt-p='0']").press("ArrowRight")
+        p.keyboard.press("Enter")
+        expect(p.locator('.lt-ledger [data-lt-row="1"]')).to_be_visible()
+        self.goto("#econ", ".lx-chart")
+        p.locator('[data-lx-metric="yoyPct"]').click()
+        p.locator('[data-lx-sector="secondary"]').click()
+        expect(p.locator(".b4-main-tbl tr.lt-mark")).to_contain_text("第二产业")
+        p.locator(".lx-chart .lb-save").click()
+        p.locator("[data-ls=report]").click()
+        expect(p.locator(".lb-paper")).to_be_visible()
+        p.keyboard.press("ArrowRight")
+        slide = p.locator(".lb-paper")
+        expect(slide).to_contain_text(trial[-1])
+        expect(slide).to_contain_text("+2.0 个百分点")
+        p.locator("[data-lb=list]").click()
+        expect(p.locator(".lb-entry")).to_have_count(3)
+        p.locator("[data-lb=down-1]").click()
+        expect(slide).to_contain_text(trial[-1])
+        p.locator("[data-lb=remove-2]").click()
+        expect(p.locator(".lb-entry")).to_have_count(2)
+        p.locator("[data-lb=undo]").click()
+        expect(slide).to_contain_text(trial[-1])
+        p.keyboard.press("Escape")
+        p.reload()
+        expect(p.locator("[data-ls-count]")).to_be_hidden()
+
+    def test_small_screen_forecast_opens_and_data_filters_reset(self):
+        self.page.set_viewport_size({"width": 360, "height": 790})
+        self.goto("#load/national", "[data-lt-open]")
+        p = self.page
+        expect(p.locator(".lt-body")).to_be_hidden()
+        p.locator("[data-lt-open]").click()
+        expect(p.locator("#lt-amend")).to_be_visible()
+        p.locator("[data-lt-step='1']").click()
+        expect(p.locator("#lt-amend")).to_have_value("0.1")
+        self.goto("#data", ".lx-set")
+        p.locator('[data-kind="国内分省用电"]').click()
+        p.locator("[data-lx-read]").first.click()
+        expect(p.locator(".lx-sample")).to_be_visible()
+        p.keyboard.press("Escape")
+        p.locator("[data-lx-clear]").click()
+        expect(p.locator(".dh-results tbody tr")).to_have_count(0)
+        expect(p.locator('.dh [aria-pressed=true]')).to_have_count(1)
+
+    def test_sector_scroll_keeps_the_clicked_row_until_the_pointer_moves(self):
+        p = self.page
+        p.emulate_media(reduced_motion="reduce")
+        p.set_viewport_size({"width": 1366, "height": 720})
+        self.goto("#econ", "[data-lx-sector=secondary]")
+        bar = p.locator("[data-lx-sector=secondary]")
+        # After jumping to the table, a different row is under the stationary cursor.
+        bar.evaluate("""el => window.scrollBy({top: el.getBoundingClientRect().top
+                       - innerHeight * .75, behavior: 'instant'})""")
+        bar.click()
+        p.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        active = p.locator(".b4-main-tbl tr.lt-mark")
+        expect(active).to_contain_text("第二产业")
+        expect(active).to_be_focused()
+        expect(p.locator(".lx-hi")).to_have_attribute("data-lx-sector", "secondary")
+        other = p.locator(".b4-main-tbl tbody tr").filter(has_text="第三产业合计").first
+        other.hover()
+        expect(active).to_contain_text("第三产业")
+        expect(p.locator(".lx-hi")).to_have_attribute("data-lx-sector", "tertiary")
+
+    def test_mobile_load_chart_keeps_the_brief_button_compact(self):
+        p = self.page
+        p.set_viewport_size({"width": 390, "height": 844})
+        self.goto("#load/compare", ".lc-panel .lb-save")
+        button = p.locator(".lc-panel .lb-save").first
+        for width in (320, 390, 768):
+            p.set_viewport_size({"width": width, "height": 844})
+            expect(button).to_be_visible()
+            self.assertLessEqual(button.locator(".ls-ico").evaluate("e => e.getBoundingClientRect().width"), 22)
+            self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+        button.click()
+        expect(p.locator("[data-ls-count]").first).to_have_text("1")

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#F3F5F8">
+  <meta name="theme-color" content="#f2f5f6">
   <meta name="description" content="利用公开数据研究全球主要国家与全国各省区能源电力供需：涵盖五省区重大用电项目动态跟踪与35项数据发布日历、108个一手数据源导航、35经济体与31省发用电、国家政策、各方观点、独立知识专栏（知识图谱·30项专业名词口径·250篇实证案例）、49篇现状趋势专报、研究工具箱与定量回测工具。">
   <title>能源电力供需研究平台</title>
   <meta name="lab-version" content="1.0-rc.1">
@@ -60,12 +60,10 @@
   <link rel="stylesheet" href="./research-assistant.css">
   <link rel="stylesheet" href="./business-layout.css">
   <script defer src="./data/snapshot.js"></script>
-  <script defer src="./map-view.js"></script>
   <script defer src="./hotspot.js"></script>
   <script defer src="./views.js"></script>
   <script defer src="./dashboard.js"></script>
   <script defer src="./app.js"></script>
-  <script defer src="./ai-guide.js"></script>
 </head>
 <body>
   <a class="skip" href="#main-content">跳到主要内容</a>
@@ -86,7 +84,14 @@
         <a href="#knowledge" data-nav="knowledge">知识</a>
         <a href="#workbench" data-nav="study" title="研究工作台">研究</a>
         <a href="#methods" data-nav="tools" title="研究方法库、课题选法与定量模型">工具</a>
+        <button type="button" class="ls-directory" data-ls="directory" aria-haspopup="dialog">全部栏目 <i data-ls-icon="down"></i></button>
       </nav>
+      <div class="ls-actions">
+        <button type="button" class="ls-search" data-ls="search" aria-label="检索动态、项目和栏目" title="检索动态、项目和栏目（Ctrl K）"><i data-ls-icon="search"></i><span>检索动态、项目</span><kbd>Ctrl K</kbd></button>
+        <button type="button" class="ls-icon" data-ls="theme" title="切换为夜间模式" aria-label="切换为夜间模式"><i data-ls-icon="moon"></i></button>
+        <button type="button" class="aig-restore-pill" id="aig-restore-pill" data-ls="launch-ai" aria-label="AI 研究助手" title="AI 研究助手"><span aria-hidden="true">AI</span><span>研究助手</span></button>
+        <button type="button" class="ls-primary" data-ls="report" aria-label="汇报视图"><i data-ls-icon="present"></i><span>汇报视图</span><b data-ls-count hidden>0</b></button>
+      </div>
       <button id="tour-start" class="tour-start" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 18 3-4 3 4M8 6l5 2.5L8 11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>研究导览</button>
     </div>
   </header>
@@ -94,7 +99,10 @@
   <nav id="subbar" aria-label="栏目内导航" hidden></nav>
   <div id="tourbar" hidden></div>
   <main id="main-content" tabindex="-1"></main>
-  <footer class="page-footer"><div><strong>能源电力供需研究平台</strong><span>V1.0 公开试用版 · 归档资料与教学算例</span></div><a href="#verify">版本核对</a><a href="#directory">功能与页面索引</a><a href="#overview">回到总览 ↑</a></footer>
+  <footer class="page-footer"><div><strong>能源电力供需研究平台</strong><span>V1.0 公开试用版 · 归档资料与教学算例</span></div><button type="button" data-ls="about">关于实验室</button><a href="#verify">版本核对</a><a href="#directory">功能与页面索引</a><a href="#overview">回到总览 ↑</a></footer>
+  <dialog id="lab-sheet" class="ls-surface" aria-labelledby="ls-title"></dialog>
+  <dialog id="lab-report" class="ls-surface" aria-label="研究简报"></dialog>
+  <div class="ls-toast" role="status" aria-live="polite" hidden></div>
   <noscript>请启用 JavaScript 查看研究框架和交互模型。</noscript>
 </body>
 </html>

@@ -135,7 +135,7 @@ function projectDetail(p,view,review,limited){
   return '<button class="tp-back" type="button" data-tp-back>返回项目列表</button>'+
     '<div class="tp-line"><span>'+esc(place(p))+' · '+esc(p.industry)+'</span>'+
     (view.historical?'':'<a href="#hotspot/projects/'+encodeURIComponent(p.id)+'">项目链接</a>')+'</div>'+
-    '<h3>'+esc(p.name)+'</h3>'+(p.scope?'<p class="tp-scope">'+esc(p.scope)+'</p>':'')+tip+
+    '<h3>'+esc(p.name)+'</h3>'+(view.historical?'':globalThis.LabReading?.projectAction?.(p,view.asOf)||'')+(p.scope?'<p class="tp-scope">'+esc(p.scope)+'</p>':'')+tip+
     (view.historical?'':'<div class="tp-actions tp-review"><a href="#hotspot/assessment/'+encodeURIComponent(p.id)+'">核对本项目</a>'+
       '<button type="button" aria-haspopup="dialog" data-tp-study="'+esc(p.id)+'">分月试算</button></div>')+
     '<h4>公开进展 <span>'+p.events.length+' 条'+(limited?' · 匹配 '+p.matches.length+' 条':'')+'</span></h4>'+

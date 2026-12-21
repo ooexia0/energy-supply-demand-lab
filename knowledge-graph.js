@@ -351,6 +351,7 @@
           '</div>' +
           '<div class="kg-side-card">' +
             '<h3 class="kg-inspector-title">' + esc(cNode.label) + '</h3>' +
+            (window.LabSelections?.graph(cNode, sub.allInteractions, kg._nodeMap) || '') +
             '<div class="kg-inspector-meta">' +
               '<span class="s2-tag">' + esc(CAT_META[cNode.category]?.label || cNode.category) + '</span>' +
               '<span>编码：<code>' + esc(cNode.id) + '</code></span>' +

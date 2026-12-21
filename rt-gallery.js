@@ -98,7 +98,7 @@ function card(x){
     <h2><a href="${link(x)}" data-rg-read="${E(x.id)}">${E(x.name)}</a></h2>
     <p>${E(lead)}</p>
     <div class="rg-example"><b>${x.kind==='case'?'分析思路':'应用举例'}</b><span>${E(question)}</span></div>
-    <div class="rg-line rg-foot"><a href="${link(x)}" data-rg-read="${E(x.id)}">${x.kind==='case'?'查看研究设计':'查看介绍与用法'} ${icon('arrow')}</a>${x.kind==='case'?'':pickButton(x)}</div>
+    <div class="rg-line rg-foot"><a href="${link(x)}" data-rg-read="${E(x.id)}">${x.kind==='case'?'查看研究设计':'查看介绍与用法'} ${icon('arrow')}</a>${x.kind==='case'?'':pickButton(x)}${g.LabSelections?.method(x,link(x),lead,question)||''}</div>
   </article>`;
 }
 function detail(host,x,cat,ctx){

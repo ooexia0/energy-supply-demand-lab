@@ -37,6 +37,21 @@ def precipitation_label(st: dict) -> str:
     return f"{name} {ym}降水{mm:.1f}毫米（{period}）"
 
 
+def summer_reference(row: dict) -> dict:
+    """Only an explicitly verified, daily-average % per degree is comparable."""
+    cell = row.get("summer1CElasticity") or {}
+    label = str(cell.get("value") or "").strip()
+    if cell.get("status") != "verified" or not cell.get("sourceUrl") or label == "待核":
+        return {"val": None}
+    match = re.fullmatch(r"日均负荷(?:仅)?\s*\+?(\d+(?:\.\d+)?)\s*[%％]\s*/\s*℃(?:（[^（）]*）)?", label)
+    return {
+        "val": float(match.group(1)) if match else None,
+        "text": label,
+        "source": cell.get("sourceLabel"),
+        "url": cell["sourceUrl"],
+    }
+
+
 def main() -> None:
     ed = json.loads((ROOT / "assets/public-data/electricity-demand.json").read_text(encoding="utf-8"))
     geo = json.loads((ROOT / "assets/public-data/china-areas.json").read_text(encoding="utf-8"))
@@ -49,15 +64,7 @@ def main() -> None:
     temp_by_prov: dict[str, dict] = {}
     for row in t1["rows"]:
         p_short = short_prov(str(row.get("region", "")).split("（")[0])
-        s_el = (row.get("summer1CElasticity") or {}).get("value", "")
-        s_pk = (row.get("summerCoolingShare") or {}).get("value", "")
-        m_pct = re.search(r"(\d+(?:\.\d+)?)\s*[%％]", str(s_el) + " " + str(s_pk))
-        num_val = float(m_pct.group(1)) if m_pct else 3.2
-        temp_by_prov[p_short] = {
-            "val": round(num_val, 1),
-            "elasticity": s_el if s_el and s_el != "待核" else "纳入全国温敏基准表",
-            "peakShare": s_pk if s_pk and s_pk != "待核" else "季节性温敏负荷跟踪",
-        }
+        temp_by_prov[p_short] = summer_reference(row)
 
     plan_by_prov: dict[str, dict] = {}
     for pl in plans.get("ledgers", []):
@@ -88,11 +95,15 @@ def main() -> None:
                 st_by_prov[ps] = {"id": "ST-CN-01", "title": "全国短期电力供需与迎峰保供专报"}
 
     weather_by_prov: dict[str, list[str]] = {}
+    temperature_by_prov: dict[str, dict] = {}
     for st in wea.get("stations", []):
         if st.get("group") == "hydro_basin":
             label = precipitation_label(st)
         elif st.get("latestObsTemp") is not None:
-            label = f"{st['name']}实测 {st['latestObsTemp']}℃"
+            label = f"{st.get('latestObsDate', '')} {st['name']}日均气温 {st['latestObsTemp']}℃"
+            temperature_by_prov[short_prov(st["province"])] = {
+                "name": st["name"], "date": st.get("latestObsDate"), "value": st["latestObsTemp"]
+            }
         else:
             continue
         for province in (st.get("province") or "").split("/"):
@@ -106,7 +117,7 @@ def main() -> None:
         code = p["code"]
         sn = p["snapshot"]
         ps = short_prov(p["name"])
-        t_info = temp_by_prov.get(ps, {"val": 2.9, "elasticity": "纳入27省温敏基准", "peakShare": ""})
+        t_info = temp_by_prov.get(ps, {"val": None})
         weather = "；".join(weather_by_prov.get(ps, []))
         difference, ratio, comparison = provincial_comparison(sn["demand2025"], sn["gen2025"])
 
@@ -117,8 +128,8 @@ def main() -> None:
             "rank2025": sn.get("rank2025"),
             "demand2025": round(float(sn["demand2025"]), 2),
             "yoy2025": round(float(sn["yoy2025Pct"]), 2) if sn.get("yoy2025Pct") is not None else None,
-            "cagr14": round(float(sn.get("cagr14thFypPct") or 0), 2),
-            "perCapita": int(sn.get("perCapitaKWh") or 0),
+            "cagr14": round(float(sn["cagr14thFypPct"]), 2) if sn.get("cagr14thFypPct") is not None else None,
+            "perCapita": int(sn["perCapitaKWh"]) if sn.get("perCapitaKWh") is not None else None,
             "gen2025": round(float(sn["gen2025"]), 2) if sn.get("gen2025") is not None else None,
             "cleanPct": round(float(sn["cleanShareGenPct"]), 1) if sn.get("cleanShareGenPct") is not None else None,
             "demandMinusGen": difference,
@@ -127,7 +138,12 @@ def main() -> None:
             "selfSuff": ratio,
             "role": comparison,
             "tempVal": t_info["val"],
-            "weatherText": weather or (str(t_info["peakShare"])[:18] or "季节温敏跟踪省区"),
+            "summerReference": t_info,
+            "cityTemperature": temperature_by_prov.get(ps),
+            "weatherText": weather,
+            "basis": sn.get("basis2025"),
+            "source": sn.get("sourceName"),
+            "sourceUrl": sn.get("sourceUrl"),
             "planId": (plan_by_prov.get(ps) or {}).get("id"),
             "stId": st_by_prov[ps]["id"],
             "demHist": [round(float(x), 1) if x is not None else None for x in (p.get("annualDemand") or [])[-6:]],
@@ -176,10 +192,12 @@ def main() -> None:
         "scopeNotes": {
             "demandMinusGen": "全社会用电量减规模以上工业发电量的统计差额（亿千瓦时），非跨省交换电量。netImport 仅为兼容旧版的同值字段。",
             "genDemandRatioPct": "规上发电量与全社会用电量之比（%），不代表供电自给程度。selfSuff 仅为兼容旧版的同值字段。",
+            "tempVal": "仅取有明确出处的夏季日均负荷温敏系数（%/℃）。尖峰占比、最高负荷弹性及分时段数据不得代填。",
             "weatherText": "代表点降水并非流域来水。非整月仅列已统计天数及累计降水量，不作整月比较。",
             "corridors": "通道方向为示意，vol 为配置值（亿千瓦时），非实绩，不代表高峰可用功率。",
             "dataService": "互联网数据服务行业用电，非全部算力用电。",
         },
+        "weatherSource": wea.get("sourceUrl"),
         "years": y_periods,
         "nationalPulse": {
             "demand2025YiKwh": 103682,
