@@ -103,7 +103,7 @@ function register(s,env){
     local.push(...items);
   }
   const events=env.publicRows.concat(local);
-  const r=R.load(env.source,events,s.edition);
+  const r=I.versions(R.load(env.source,events,s.edition),[]);
   const obs=I.parse(s.observations||[]);
   check(['base','latest'].includes(s.edition)||r.editions.includes(s.edition)||obs.some(x=>x.published===s.edition)||actualTransfers.some(x=>x.published===s.edition),'所选资料日期不在台账内');
   // 每个历史批次都必须能单独回看。限制异常文件的重放规模。
@@ -202,7 +202,7 @@ function results(r,o,env,activeSupply){
   check(Object.values(out).every(Number.isFinite),'存在无效的测算结果');
   return out;
 }
-async function compute(s,env){
+async function compute(s,env,reports){
   const {r,local,obs,actualTransfers}=register(s,env);
   const fingerprintsNow=await fingerprints(s,r,env);
   if(s.lab){
@@ -257,14 +257,18 @@ async function compute(s,env){
               const ctx=robust().context(trial,envNow,items);
               const analysis=robust().analyze(ctx,s.cost,s.robust);
               Object.assign(byId[id],robust().values(analysis));
-              fingerprintsNow.robustReport=await digest(robust().csv(analysis));
+              const robustCsv=robust().csv(analysis);
+              if(reports)reports.robustReport=robustCsv;
+              fingerprintsNow.robustReport=await digest(robustCsv);
               if(s.repair){
                 const available=analysis.ranked.some(x=>String(x.key)===s.repair.plan);
                 byId[id]['补强 方案可用']=Number(available);
                 if(available){
                   const view=repair().solve(repair().context(analysis,envNow,items),s.repair);
                   Object.assign(byId[id],repair().values(view));
-                  fingerprintsNow.repairReport=await digest(repair().csv(view));
+                  const repairCsv=repair().csv(view);
+                  if(reports)reports.repairReport=repairCsv;
+                  fingerprintsNow.repairReport=await digest(repairCsv);
                 }
               }
             }
@@ -607,8 +611,42 @@ async function migrationPlan(body,session,env,snapshot,failed){
   if(met.length&&(met.length!==2||!await replayWeather(body,env,session,snapshot)))return null;
   return {labVersion,weatherUpgrade:!!met.length};
 }
+// 公开月表从空表首次增加全国实绩时，旧包里的 latest 需保留此前已生效的研究假设。
+// 只识别已验收的整批台账。分别按旧台账和锁定后的当前台账复算，不修改原文件。
+const novemberLedger='8b4f35c333f7934bd8546df5e81aba59b681296f986845098be50640550e4bbf';
 async function verify(body,env,session=body.session){
-  const {snapshot,local}=await compute(session,env);
+  const saved=body.session,prior=body.snapshot.fingerprints.publicRows;
+  if(env.publicRows.length&&['base','latest'].includes(saved.edition)&&!saved.local.length&&
+     prior===await digest([])&&await digest(env.publicRows.map(r=>r.fields))===novemberLedger){
+    const pinned={...saved,edition:saved.edition==='base'?'base':I.preNovember};
+    if(canonical(session)===canonical(saved)||canonical(session)===canonical(pinned)){
+      const oldEnv={...env,publicRows:[]};
+      const priorReports={},pinnedReports={};
+      const before=await compute(saved,oldEnv,priorReports);
+      const original=await verifyVersion(body,oldEnv,saved,before);
+      if(original.ok||original.migration){
+        const after=await compute(pinned,env,pinnedReports);
+        // 两种逐时导出表都在第二行写入资料版本。逐字核对整份表，仅表头的版本值可以不同。
+        const headerOnly=key=>{
+          if(!priorReports[key]||!pinnedReports[key])return false;
+          const lines=priorReports[key].split('\n');
+          lines[1]=lines[1].replace('"资料版本","latest"','"资料版本","'+pinned.edition+'"');
+          return lines.join('\n')===pinnedReports[key];
+        };
+        const changes=compare({session:saved,snapshot:before.snapshot},pinned,after.snapshot).failed;
+        if(changes.every(x=>(x.group==='版本及内容'&&x.label==='公开补录')||
+                           (x.group==='研究信息'&&x.label==='资料版本')||
+                           (x.group==='保供稳健性'&&x.label==='稳健性及分省核对表'&&headerOnly('robustReport'))||
+                           (x.group==='分省补强'&&x.label==='分省逐时归因与配置比较'&&headerOnly('repairReport')))){
+          return {...original,...compare(body,pinned,after.snapshot),local:after.local,
+                  ledgerPin:pinned.edition,migration:true};
+        }
+      }
+    }
+  }
+  return verifyVersion(body,env,session,await compute(session,env));
+}
+async function verifyVersion(body,env,session,{snapshot,local}){
   const result=compare(body,session,snapshot);
   const fp=body.snapshot.fingerprints;
   const plan=await migrationPlan(body,session,env,snapshot,result.failed);
@@ -647,6 +685,7 @@ function report(body,checkResult,mode,stale=false){
     ['结论',checkResult.ok?'一致':'存在差异'],['差异项',checkResult.failed.length],['合计项',checkResult.rows.length],
     ['说明',stale?'核对后会话已更改，请重新核对。':'电量单位为亿千瓦时，负荷和余量单位为万千瓦。数值容差 0.000001。'],
     [],['分组','核对项','包内记录',mode==='当前会话核对'?'当前值':'复算值','后者减包内','结论']];
+  if(checkResult.ledgerPin)rows.splice(-2,0,['资料版本','全国实绩已更新。恢复时锁定原资料版本 '+checkResult.ledgerPin+'，采用新实绩需另行切换资料版本。']);
   for(const q of [...checkResult.failed,...checkResult.rows.filter(q=>q.ok)])rows.push([q.group,q.label,q.a,q.b,q.diff,q.ok?'一致':'差异']);
   return R.encode(rows.map(row=>row.map(csvText)));
 }

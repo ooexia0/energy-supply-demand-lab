@@ -409,15 +409,18 @@
             extra:pr.mappedIndustry+' '+pr.couplingDiagnosis
           });
         }
+        const cumulative = (em.monthlyMainTable?.periods || [])
+          .filter(row => row.periodType === 'cumulative' && /^\d{4}-01_\d{2}$/.test(row.periodId))
+          .sort((a,b) => b.periodId.localeCompare(a.periodId))[0];
         for (const sub of (em.emergingSubsectorsTable?.subsectors || [])) {
-          const ytd = sub.observations?.['2026-01_10'] || {};
+          const ytd = sub.observations?.[cumulative?.periodId] || {};
           rows.push({
             kind:'新动能用电',
-            name:sub.name,
+            name:sub.id==='EMERG-05' ? '互联网数据服务（行业统计）' : sub.name,
             region:'全国',
             freq:sub.frequencyBadge,
             value:ytd.display || '未发布',
-            period:'2026年1—10月',
+            period:cumulative?.periodLabel || '待核',
             source:sub.sourceOrg,
             href:'#econ',
             extra:sub.gbCode+' '+sub.physicalProxyNote

@@ -88,13 +88,37 @@ test('旧程序只迁移已核实的历史包，当前包逐项回读，未知�
   for(const [name,version] of [['parallel-study',50],['joint-study',70],['round90-standard',90],['round100-standard',100]]){
     const pkg=await P.read(read('docs/branch1-'+name+'.json')),res=await P.verify(pkg,env);
     assertArchive(res,version);
-    ws.restore(pkg.session,res.local);
+    assert.equal(res.ledgerPin,'2026-12-18');
+    ws.restore({...pkg.session,edition:res.ledgerPin},res.local);
     const post=await P.verify(pkg,env,ws.installed());
     assertArchive(post,version);
     await assertReexport(P,pkg,env,ws.installed());
     pkg.snapshot.fingerprints.lab='0'.repeat(64);
     const altered=await P.verify(pkg,env);assert(!altered.ok&&!altered.migration,'拒绝未知程序');
   }
+});
+
+test('全国实绩发布后，历史研究包锁定公布前的资料版本。未知台账、旧结果差异及本地改动不能迁移',async()=>{
+  const {L,P,api}=await makeDock();
+  const {source,publicRows}=L.packageContext();
+  const env={manifest,source,publicRows,api,bench:json('data/forecast/dual-scale-forecast-benchmarks.json')};
+  const session=(await P.read(read('docs/branch1-round100-standard.json'))).session;
+  const pkg=await P.read(await P.save(session,{...env,publicRows:[]}));
+  const original=await P.digest(pkg);
+  const result=await P.verify(pkg,env);
+  assert.equal(result.ok,false);
+  assert.equal(result.migration,true);
+  assert.equal(result.ledgerPin,'2026-12-18');
+  assert.equal(await P.digest(pkg),original);
+  const pinned={...session,edition:result.ledgerPin};
+  const next=await P.read(await P.save(pinned,env));
+  assert.deepEqual(next.snapshot.actuals,pkg.snapshot.actuals);
+  assert.deepEqual(next.snapshot.results,pkg.snapshot.results);
+  assert.equal((await P.verify(next,env)).ok,true);
+  assert.equal((await P.verify(pkg,{...env,publicRows:publicRows.slice(0,1)})).migration,false);
+  assert.equal((await P.verify(pkg,env,{...pinned,study:{...pinned.study,notes:'参数有修改'}})).migration,false);
+  pkg.snapshot.results[0]['全国 2026 年用电量']+=1;
+  assert.equal((await P.verify(pkg,env)).migration,false);
 });
 
 test('变更索引后仅接受已核验的上一版工作台脚本，模型和参数仍逐项核对',async()=>{

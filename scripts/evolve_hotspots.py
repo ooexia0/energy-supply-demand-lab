@@ -249,7 +249,9 @@ def internet_service_stats(econ: dict[str, Any] | None = None) -> list[dict[str,
     if econ is None:
         path = DATA / "econ" / "power-economy-monitor.json"
         econ = json.loads(path.read_text("utf-8")) if path.is_file() else {}
-    rows = internet_service_observations(econ, econ.get("latestMatchedMonth"))
+    # 行业实绩随国家能源局原文更新，电经联合简报可另有资料期。
+    period = (econ.get("monthlyMainTable") or {}).get("defaultPrimaryPeriod") or econ.get("latestMatchedMonth")
+    rows = internet_service_observations(econ, period)
     if not rows:
         return [{"label": "互联网数据服务用电", "value": "待核", "unit": "", "note": "尚无可核对的统计期"}]
     cards = []

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-19",
   "referenceDate": "2026-12-10",
   "title": "国内外 35 项权威统计与旗舰报告预计发布日历",
   "weeklyBriefAntiOmissionRule": "每周日自动生成的《每周能源电力供需参阅周报》末尾固定附列当前处于预计发布窗口或已逾窗口但尚未确认入库的项目提醒清单，形成防漏项闭环。",
@@ -10,7 +10,7 @@
     "internationalItems": 12,
     "autoLinkedItems": 7,
     "activeWindowPendingItems": 8,
-    "upcomingThisMonthItems": 11
+    "upcomingThisMonthItems": 10
   },
   "items": [
     {
@@ -96,15 +96,15 @@
       "scope": "domestic",
       "category": "国内高频统计",
       "frequency": "月度",
-      "windowRule": "次月 18—24 日发布（与统计局规上工业数据双双出齐后触发平台月度电经简报）",
+      "windowRule": "预计次月18—24日发布。国家能源局公布后即登记全国用电实绩，同期工业数据齐备后再编制月度电经简报。",
       "nextWindowStart": "2026-12-18",
       "nextWindowEnd": "2026-12-24",
       "verificationMode": "auto_linked",
       "autoSyncKey": "nea_demand_monthly",
-      "latestConfirmedPeriod": "2026-10",
-      "windowStatus": "upcoming_this_month",
-      "windowStatusLabel": "本月内即将进入发布窗口",
-      "officialUrl": "https://www.nea.gov.cn/xwzx/nyyw.htm",
+      "latestConfirmedPeriod": "2026-11",
+      "windowStatus": "confirmed_current_cycle",
+      "windowStatusLabel": "全国实绩已入库（2026-12-19发布）",
+      "officialUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html",
       "keyMetricsAndBasisTip": "全社会用电总量及一、二、三产与城乡居民用电当月与累计同比，为终端电力需求最权威口径",
       "inPlatformRoute": "#demand/cn"
     },

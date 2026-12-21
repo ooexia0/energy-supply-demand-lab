@@ -12,6 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+if __package__:
+    from . import nea_actuals
+else:
+    import nea_actuals
+
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "assets" / "public-data"
 DEFAULT_CACHE = ROOT.parent / "raw_global_cache"
@@ -971,6 +976,13 @@ def sync_nea_national_bulletins(sectoral_periods):
     """Discover newly published NEA monthly/annual national electricity consumption bulletins."""
     known_periods = {p["period"] for p in sectoral_periods}
     known_urls = {p.get("sourceUrl") for p in sectoral_periods}
+    # 本地已核实的原发数据不依赖列表页的标题格式、排序或网络连通性。
+    for item in nea_actuals.read():
+        record = nea_actuals.sector_period(item)
+        if record["period"] not in known_periods:
+            sectoral_periods.append(record)
+            known_periods.add(record["period"])
+            known_urls.add(record["sourceUrl"])
     ds_url = "https://www.nea.gov.cn/xwzx/ds_8839d76f7cb542ca8cbaab7122cc9b83.json"
     try:
         req = Request(ds_url, headers={"User-Agent": UA})
@@ -982,7 +994,8 @@ def sync_nea_national_bulletins(sectoral_periods):
 
     for row in items[:120]:
         title = re.sub(r"<[^>]+>", "", str(row.get("showTitle") or "")).strip()
-        if "全社会用电量" not in title or "发布" not in title:
+        monthly_title = re.fullmatch(r"(20\d\d)年(1[0-2]|0?[3-9])月份?全社会用电量同比(?:增长|下降)\d+(?:\.\d+)?%", title)
+        if "全社会用电量" not in title or ("发布" not in title and not monthly_title):
             continue
         pub_url = str(row.get("publishUrl") or "").strip()
         if pub_url.startswith("../"):
@@ -991,7 +1004,25 @@ def sync_nea_national_bulletins(sectoral_periods):
             full_url = pub_url.replace("http://www.nea.gov.cn/", "https://www.nea.gov.cn/")
         else:
             continue
-        if full_url in known_urls:
+        if full_url in known_urls or not full_url.startswith("https://www.nea.gov.cn/"):
+            continue
+        if monthly_title:
+            ym = f"{monthly_title[1]}-{int(monthly_title[2]):02}"
+            period_label = f"{ym[:4]}年1—{int(ym[5:])}月" if ym[5:] != "12" else ym[:4] + "全年"
+            if period_label in known_periods:
+                continue
+            try:
+                with urlopen(Request(full_url, headers={"User-Agent": UA}), timeout=15) as response:
+                    release = nea_actuals.parse_release(response.read().decode("utf-8"), response.geturl())
+                if release["month"] != ym or release["title"] != title:
+                    raise ValueError("列表与原文不符")
+                record = nea_actuals.sector_period(release)
+                if record["period"] not in known_periods:
+                    sectoral_periods.append(record)
+                    known_periods.add(record["period"])
+                    known_urls.add(record["sourceUrl"])
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"::warning::国家能源局{ym}通报尚未同步 ({exc})")
             continue
 
         pub_year_m = re.search(r"(20\d{2})", str(row.get("publishTime") or full_url))
@@ -1015,6 +1046,15 @@ def sync_nea_national_bulletins(sectoral_periods):
             with urlopen(art_req, timeout=15) as r:
                 html = r.read().decode("utf-8", errors="ignore")
             plain = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", html))
+            if m_range:
+                # 先限定累计段，禁止把前面的当月分产业用电量配到累计总量。
+                span = re.search(fr"1[-—~～至]0?{end_m}月份?[，,]?全社会用电量", plain)
+                if not span:
+                    continue
+                plain = plain[span.start():]
+                next_month = re.search(fr"(?<![—~～至\d-])0?{end_m}月份?[，,]?全社会用电量", plain)
+                if next_month:
+                    plain = plain[:next_month.start()]
             m_tot = re.search(r"(?:累计|全社会用电量)(\d{4,7}(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
             m_p1 = re.search(r"第一产业用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
             m_p2 = re.search(r"第二产业用电量(\d+(?:\.\d+)?)亿千瓦时，同比(增长|下降)(\d+(?:\.\d+)?)%", plain)
@@ -1032,6 +1072,8 @@ def sync_nea_national_bulletins(sectoral_periods):
             p2_v, p2_y = val_yoy(m_p2)
             p3_v, p3_y = val_yoy(m_p3)
             res_v, res_y = val_yoy(m_res)
+            if abs(tot_v - p1_v - p2_v - p3_v - res_v) > 2:
+                continue
             sectoral_periods.append({
                 "period": period_label,
                 "totalYiKWh": tot_v, "yoyPct": tot_y,

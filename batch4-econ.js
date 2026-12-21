@@ -153,15 +153,17 @@
     mount.innerHTML = '<p class="b1-loading" role="status">正在按需加载“电力看经济”高频联动监测数据库…</p>';
     fetchJson('data/econ/power-economy-monitor.json').then(doc => {
       if (!mount.isConnected) return;
-      const periods = doc.monthlyMainTable.periods || [];
+      const periods = [...(doc.monthlyMainTable.periods || [])];
       const emerg = doc.emergingSubsectorsTable || {};
       const indCmp = doc.industrialProductsComparison || {};
 
-      const latest = periods.filter(p => p.periodType === 'monthly' && Number.isFinite(p.totalYiKWh) && Number.isFinite(p.nbsGenYiKWh))
+      const latest = periods.filter(p => p.periodType === 'monthly' && Number.isFinite(p.totalYiKWh))
         .sort((a, b) => b.periodId.localeCompare(a.periodId))[0];
       const [year, mm] = (latest?.periodId || '').split('-');
       const ytdId = year + '-01_' + mm;
       const ytd = periods.find(p => p.periodId === ytdId);
+      const priority = p => p === latest ? 0 : p === ytd ? 1 : 2;
+      periods.sort((a,b) => priority(a) - priority(b));
       const monthLabel = esc(year) + '年' + Number(mm) + '月';
       const ytdLabel = esc(year) + '年1—' + Number(mm) + '月';
       const highTech = p => p?.sectors?.find(r => r.id === 'sec_high_tech_eq');
@@ -210,17 +212,21 @@
         mount.innerHTML =
           '<section class="b1-wrap b4-econ-wrap">' +
           '<p><a href="#load/industry" style="color:#08655f;font-weight:700">五省区产业用电与预测检验 →</a>　分省对照工业增加值、产品产量和用电增长，查看分产业增量及共同月份的预测误差。</p>' +
-            (latest ? '<div class="b4-kpi-grid" aria-label="监测表最新同月发用电指标">' +
+            (latest ? '<div class="b4-kpi-grid" aria-label="国家能源局最新用电实绩">' +
               '<div class="b4-kpi-card">' +
-                '<span class="b4-kpi-label">' + monthLabel + '全社会用电与规上发电</span>' +
+                '<span class="b4-kpi-label">' + monthLabel + '全社会用电量</span>' +
                 '<strong>' + fmtNum(latest.totalYiKWh, 0) + ' <small>亿千瓦时（' + fmtSigned(latest.totalYoYPct) + '）</small></strong>' +
-                '<p>规上发电 ' + fmtNum(latest.nbsGenYiKWh) + ' 亿千瓦时（' + fmtSigned(latest.nbsGenYoYPct) + '）' +
-                  (Number.isFinite(latest.totalYoYPct) && Number.isFinite(latest.nbsGenYoYPct) ? '，增速差 ' + fmtSigned(latest.totalYoYPct - latest.nbsGenYoYPct, ' 个百分点') : '') + '</p>' +
+                (Number.isFinite(latest.nbsGenYiKWh) && Number.isFinite(latest.nbsGenYoYPct)
+                  ? '<p>规上发电 ' + fmtNum(latest.nbsGenYiKWh) + ' 亿千瓦时（' + fmtSigned(latest.nbsGenYoYPct) + '）' +
+                    (Number.isFinite(latest.totalYoYPct) ? '，增速差 ' + fmtSigned(latest.totalYoYPct - latest.nbsGenYoYPct, ' 个百分点') : '') + '</p>'
+                  : '<p>本表尚未匹配同期规上发电量。</p>') +
               '</div>' +
               '<div class="b4-kpi-card">' +
                 '<span class="b4-kpi-label">' + ytdLabel + '累计全社会用电</span>' +
                 '<strong>' + fmtNum(ytd?.totalYiKWh, 0) + ' <small>亿千瓦时（' + fmtSigned(ytd?.totalYoYPct) + '）</small></strong>' +
-                '<p>规上工业增加值同比：累计 ' + fmtSigned(ytd?.nbsIndVaYoYPct) + '，当月 ' + fmtSigned(latest.nbsIndVaYoYPct) + '</p>' +
+                (Number.isFinite(ytd?.nbsIndVaYoYPct) || Number.isFinite(latest.nbsIndVaYoYPct)
+                  ? '<p>规上工业增加值同比：累计 ' + fmtSigned(ytd?.nbsIndVaYoYPct) + '，当月 ' + fmtSigned(latest.nbsIndVaYoYPct) + '</p>'
+                  : '<p>本表尚未匹配同期规上工业增加值。</p>') +
               '</div>' +
               '<div class="b4-kpi-card">' +
                 '<span class="b4-kpi-label">高技术及装备制造业用电（' + ytdLabel + '）</span>' +

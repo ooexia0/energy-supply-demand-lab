@@ -43,8 +43,8 @@ test('hotspot KPI pairs include the NEA source; legacy mislabelled stats are not
   const box = new Box();
   await w.LabHotspot.stats(box, topic.id);
   const cards = box.innerHTML.split('<div class="hs-stat">').slice(1);
-  assert.match(cards[0], /10月当月.*99.*34\.7%.*非全部算力.*www\.nea\.gov\.cn\/20261123/);
-  assert.match(cards[1], /1—10月累计.*892.*40\.8%.*非全部算力.*www\.nea\.gov\.cn\/20261123/);
+  assert.match(cards[0], /11月当月.*97.*36\.3%.*非全部算力.*www\.nea\.gov\.cn\/20261219/);
+  assert.match(cards[1], /1—11月累计.*989.*40\.3%.*非全部算力.*www\.nea\.gov\.cn\/20261219/);
   topic.stats = [{label: '互联网数据服务用电同比', value: '+40.8%', note: '2026年10月（当月）'}];
   await w.LabHotspot.stats(box, topic.id);
   assert.doesNotMatch(box.innerHTML, /40\.8%/);
@@ -98,6 +98,10 @@ test('weather shows only full-calendar-month anomalies and preserves zero rainfa
 test('China demand view and 28-column CSV distinguish the difference from CEC exports', async () => {
   const w = load('electricity-demand.js'), box = new Box();
   await w.ElectricityDemand.render(box, 'cn-44');
+  assert.match(box.innerHTML, /2026年1—11月全国全社会用电量/);
+  assert.match(box.innerHTML, /11月当月97亿千瓦时（同比\+36\.3%）.*1—11月累计989亿千瓦时（同比\+40\.3%）/);
+  const october=json('assets/public-data/electricity-demand.json').china.national.sectoralPeriods.findIndex(r=>r.period==='2026年1—10月');
+  box.events.click(click('[data-cn-sec]', {cnSec: String(october)}));
   assert.match(box.innerHTML, /10月当月99亿千瓦时（同比\+34\.7%）.*1—10月累计892亿千瓦时（同比\+40\.8%）/);
   assert.match(box.innerHTML, /统计差额.*\+2,118\.73/);
   box.events.click(click('[data-cn-rank]', {cnRank: 'balance'}));

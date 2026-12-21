@@ -194,7 +194,7 @@ function printAnalysis(p){
  '<div>数据来源　'+esc(p.sourceTitle)+'<br>各项拉动按上年同期全社会用电量计算。受取整影响，合计与公布增速可能略有差异。</div></section>';
 }
 function miniKpiSpark(pts,col){const lo=Math.min(...pts),hi=Math.max(...pts);const x=i=>2+i*70/(pts.length-1),y=v=>24-(v-lo)/(hi-lo||1)*20;const d=pts.map(((v,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1))).join(" ");return'<svg class="obs-pulse-spark" viewBox="0 0 74 26" aria-hidden="true"><path d="'+d+' L72,26 L2,26Z" fill="'+col+'" opacity=".13"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/></svg>'}function extraReadings(data) {
-  const period = data.metaStats?.monthlyBriefLatestMonth;
+  const period = data.homeDemand?.monthly?.periodId;
   const [year, month] = String(period||'').split('-');
   function card(url,title,value,unit,badge,note,line='') {
     return '<a class="obs-pulse-card" href="'+esc(url)+'"><div class="obs-pulse-top"><span>'+esc(title)+
@@ -206,7 +206,8 @@ function miniKpiSpark(pts,col){const lo=Math.min(...pts),hi=Math.max(...pts);con
     if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)||!finite(r?.totalYiKWh)||!finite(r.totalYoYPct)||r.periodId!==(kind==="monthly"?period:year+"-01_"+month)) return card('#econ', label,'待核','','统计期','未取得对应的原发数据，查看底表');
     const span = kind==='monthly' ? Number(month)+'月' : '1—'+Number(month)+'月';
     const date=year+'年'+span;
-    return card('#briefs/BRIEF-ECON-'+period, label, number(r.totalYiKWh),'亿千瓦时',
+    const target = period===data.metaStats?.monthlyBriefLatestMonth ? '#briefs/BRIEF-ECON-'+period : '#econ';
+    return card(target, label, number(r.totalYiKWh),'亿千瓦时',
       '同比 '+(r.totalYoYPct>0?'+':'')+number(r.totalYoYPct)+'%', date+' · 国家能源局');
   }
   function price(key,title) {

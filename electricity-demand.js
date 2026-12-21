@@ -536,6 +536,13 @@
     if (!mount.isConnected) return;
 
     const init = parseFocus(focus);
+    // 列表可能补入往期通报，按全国统计期选择，不依赖数组顺序或分省共同期。
+    const periods = payload.china.national.sectoralPeriods;
+    const endMonth = sp => {
+      const m = /^(\d{4})(?:年?全年|年1[—–-](\d{1,2})月)$/.exec(sp.period);
+      return m && Number.isFinite(sp.totalYiKWh) ? Number(m[1])*100+Number(m[2]||12) : 0;
+    };
+    const latest = periods.reduce((best,sp,i) => endMonth(sp)>endMonth(periods[best]) ? i : best,0);
     const state = {
       mode: init.mode,
       // Global state
@@ -551,7 +558,7 @@
       cnQuery: '',
       cnCode: payload.china.provinces.some(p => p.code === init.target) ? init.target
         : (payload.china.provinces.find(p => p.name === init.target)?.code || '44'),
-      cnNatPeriodIdx: 3, // default 2026年1—10月
+      cnNatPeriodIdx: latest,
       cnRankMetric: 'demand', // demand | balance | perCapita | cagr
       cnProvChart: 'annual', // annual | seasonal | monthly
       cnSubgrid: '',
@@ -566,7 +573,7 @@
         </a>
         <a href="#demand/cn" data-switch-mode="cn" class="pl-mode-tab${state.mode === 'cn' ? ' is-active' : ''}">
           <strong>中国全国及 31 省区全社会用电量</strong>
-          <span>2025 破 10 万亿里程碑 · 2026 年 1—10 月分产结构 · 31 省用电与规上发电对比、214 期月度序列</span>
+          <span>${esc(periods[latest]?.period || '')}全国分产业用电 · 31 省区用电与规上发电对比</span>
         </a>
       </nav>`;
 
@@ -793,7 +800,7 @@
         ${modeSwitch}
 
         <section class="pl-sheet ed-nat-banner">
-          <p><a href="#load/national" style="font-weight:700;color:#08655f">全国全社会用电量预测 →</a>　查看2026年后两个月和2027年逐月预测、分产业增量及历史回测。</p>
+          <p><a href="#load/national" style="font-weight:700;color:#08655f">全国全社会用电量预测 →</a>　查看最新实绩之后的逐月预测、分产业增量及历史回测。</p>
           <div class="pl-charthead">
             <div>
               <div class="pl-kicker">国家能源局（NEA）· 中电联（CEC）官方发布</div>

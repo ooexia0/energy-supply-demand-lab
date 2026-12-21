@@ -632,7 +632,7 @@ def build():
         'decisionDigest': decision_digest(decision_notes),
         'decisionSources': input_hashes(),
         'crudeImports': validate_topic(oil_topic) if oil_topic else None,
-        'homeDemand': home_demand(monitor, meta_stats['monthlyBriefLatestMonth']),
+        'homeDemand': home_demand(monitor, monthly[-1]["periodId"] if monthly else None),
         "metaStats": meta_stats,
         "toolUsage": json.loads((DATA / "knowledge" / "tool-usage.json").read_text(encoding="utf-8")),
         "flagshipBriefs": {

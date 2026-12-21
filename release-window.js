@@ -1,4 +1,4 @@
-/* 发布通报只作核对线索。预测仍由月度台账按所选版本计算。 */
+/* 全国正式实绩按国家能源局公开日进入月度台账。新闻收录日独立。 */
 (function(root) {
 'use strict';
 function dateOf(raw) {
@@ -27,6 +27,21 @@ function latestNotice(days,edition) {
   }
   return best;
 }
+function noticeFor(days,r,publicRows=[]) {
+  if(r.edition==='base')return null;
+  const story=latestNotice(days,r.edition);
+  const cn=r.areas.cn, row=cn.map.get(cn.asOf);
+  // 公开日期与动态收录日分别处理。只认归档底表或完整匹配的公开记录。
+  const original=row&&(!row.fields||publicRows.some(x=>x.id==='cn'&&x.kind==='用电'&&
+    x.ym===cn.asOf&&x.published===row.published&&x.origin===row.origin&&
+    x.actual===row.actual&&x.ytd===row.ytd));
+  if(original&&dateOf(row.published)&&/^https:\/\/(?:www\.)?nea\.gov\.cn\/\d{8}\/[a-z0-9]+\/c\.html$/i.test(row.origin)&&
+     (r.edition==='latest'||row.published<=r.edition)&&(!story||story.period<=cn.asOf)){
+    const same=story?.url===row.origin&&story.period===cn.asOf&&story.published===row.published;
+    return {period:cn.asOf,published:row.published,url:row.origin,collected:same?story.collected:'',registered:true};
+  }
+  return story&&{...story,registered:false};
+}
 function mount(host) {
   const L=root.LabRolling;
   if(!host.isConnected||!host.querySelector('.rr-cards'))return;
@@ -40,14 +55,15 @@ function mount(host) {
     const cards=host.querySelector('.rr-cards');
     if(!cards)return;
     const r=L.current(), cn=r.areas.cn, registered=cn.map.get(cn.asOf);
-    const n=latestNotice(days,r.edition);
+    const n=noticeFor(days,r,L.packageContext().publicRows);
     const note=n?'<a target="_blank" rel="noopener noreferrer" href="'+esc(n.url)+'">国家能源局通报 ↗</a>　统计期 '+n.period+
-        '　公开日 '+n.published+'　动态收录日 '+n.collected+'。'+
-        (n.period>cn.asOf?'通报晚于全国月表，核对后方可补录。':'通报仅供对照。'):
+        '　公开日 '+n.published+(n.collected?'　动态收录日 '+n.collected:'')+'。'+
+        (n.period>cn.asOf?'本版全国月表尚未收录该期实绩。':
+          n.registered?'国家能源局公布值已计入本版全国实绩。':'通报与本版实绩来源可分别核对。'):
         (r.edition==='base'?'原始归档只显示底表，不引入后续通报。':esc(status));
     box.innerHTML='<h3>资料时点与预测版本</h3><p><strong>'+esc(L.nameOf(r))+'</strong>　全国月表 '+esc(cn.asOf)+
       '（资料日期 '+esc(registered?.published||'待核')+'）　五省区共同期 '+esc(r.common)+'</p>'+
-      '<p>'+note+'</p><p class="rr-note">预测采用所选版本的月表。动态不写入实绩或历史预测。'+
+      '<p>'+note+'</p><p class="rr-note">全国实绩按国家能源局原文登记，五省区按各自资料期更新。新闻摘要不替代实绩，历史预测保留原版。'+
       '<a href="#hotspot/daily">查看收录动态 →</a>　<a href="#load/lab/52">核对逐期出处 →</a></p>';
     if(cards.after)cards.after(box);
     else cards.parentElement.appendChild(box);
@@ -60,6 +76,6 @@ function mount(host) {
     status=days?'当前版本没有可核对的全国用电通报。':'公开通报暂未载入。';
   }).catch(()=>{status='公开通报暂未载入。'}).then(show);
 }
-if(typeof module==='object'&&module.exports)module.exports={latestNotice};
+if(typeof module==='object'&&module.exports)module.exports={latestNotice,noticeFor};
 else root.LabReleaseWindow={mount};
 })(globalThis);

@@ -91,10 +91,14 @@ function selected(events,edition='latest'){
   }
   return [...map.values()];
 }
+// 全国实绩首次进表的前一日。此前的研究包还可包含底表更新后登记的送受电假设。
+const preNovember='2026-12-18';
 function versions(r,obs){
-  if(obs.length)r.editions=[...new Set([...r.editions,...obs.map(x=>x.published)])].sort();
+  const cutoff=r.editions.includes('2026-12-19')&&(r.edition===preNovember||
+    r.chosen?.some(x=>x.id==='cn'&&x.ym==='2026-11'&&x.published==='2026-12-19'&&x.kind==='用电'));
+  if(obs.length||cutoff)r.editions=[...new Set([...r.editions,...obs.map(x=>x.published),...(cutoff?[preNovember]:[])])].sort();
   return r;
 }
-const api={columns,definitions,regions,exchange,template,today,closed,parse,decode,selected,versions};
+const api={columns,definitions,regions,exchange,template,today,closed,parse,decode,selected,versions,preNovember};
 if(node)module.exports=api;else root.IndicatorRegister=api;
 })(globalThis);

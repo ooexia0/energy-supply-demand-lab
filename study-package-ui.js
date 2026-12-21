@@ -77,10 +77,11 @@ function renderReport(item,stale){
   if(stage&&!stale&&result.ok)actions='<p class="sp-warning">确认后将替换本标签页的工作方案、补录、预测台账和工作台草稿。需要保留原内容时，请先取消并保存现有研究包。</p>'+
     '<div class="sp-actions">'+button('apply','确认恢复',true)+button('cancel','取消')+'</div>';
   if(result.migration)actions='<p class="sp-warning">'+
+    (result.ledgerPin?'全国用电实绩已更新。恢复时锁定原资料版本（'+(result.ledgerPin==='base'?'原始归档':esc(result.ledgerPin))+'），保留包内用电实绩、研究假设和预测结果。如需采用新增实绩，请在恢复后切换到最新资料。':'')+
     (result.weatherUpgrade?'2026 年 11 月的分省和城市气象资料有修订。已用原版和新版资料分别复算，均与包内核对值一致。恢复后使用新版气象资料。':'')+
     (result.labUpgrade?
     '已核对第 '+result.labVersion+' 轮工作台的原始程序和记录。可恢复方案、专题参数和草稿。程序或资料变化涉及的旧成果须返回专题重算，再核对简报文字。':
-    '已识别旧版程序，方案参数和包内核对值均已复核。')+
+    '方案参数和包内核对值均已复核。')+
     (mode.startsWith('已迁移')?'请另存新版研究包，原文件保持不变。':stage?'确认迁移后将替换本页方案、补录、预测台账和工作台草稿。请先保存现有内容，迁移后另存新版研究包。':'如需迁移，请选择“恢复研究包”。')+'</p>'+
     (stage&&!stale?'<div class="sp-actions">'+button('apply','确认迁移旧版方案',true)+button('cancel','取消')+'</div>':'');
   else if(!result.ok)actions='<p class="sp-warning">'+(stage?'未恢复，原会话保留。请检查原平台版本、底表和模型参数。':'原会话未改动。请核对资料版本、补录及方案设置。')+
@@ -162,7 +163,7 @@ function mount(host,ws,b,draw){
       unchanged(key);
       result.time=new Date().toISOString();
       last={body,result,scopeIssue,stage,mode:stage?'恢复前核对':replay.ok?'当前会话核对':'文件复算核对',
-        periods:edition(body.session,replay.local),stamp:key,revision:roll.packageContext().revision};
+        periods:edition(replay.ledgerPin?{...body.session,edition:replay.ledgerPin}:body.session,replay.local),stamp:key,revision:roll.packageContext().revision};
       if(last.scopeIssue){say(last.scopeIssue,true);return}
       if(!stage&&result.ok&&other){
         say('所选文件与当前已纳入的内容一致，但并非最近生成的研究包。请选回“'+pending.name+'”核对。',true);
@@ -204,12 +205,13 @@ function mount(host,ws,b,draw){
         const prev=ws.dirty(),draft=root.LabRoundRecords?.draft();
         host.closest('.sc-hub').inert=true;
         try{
-          ws.restore(body.session,result.local);
+          ws.restore(result.ledgerPin?{...body.session,edition:result.ledgerPin}:body.session,result.local);
           const precheck=last;
           const key=ws.stamp();
           const post=await P.verify(body,env(b),ws.installed());
           // 恢复后的允许差异必须与用户确认的预检逐项相符。
           if(post.ok!==result.ok||post.migration!==result.migration||post.labVersion!==result.labVersion||
+             post.ledgerPin!==result.ledgerPin||
              post.weatherUpgrade!==result.weatherUpgrade||JSON.stringify(post.failed)!==JSON.stringify(result.failed)||
              key!==ws.stamp())throw Error('恢复复核不一致，本次未生效。');
           post.time=new Date().toISOString();

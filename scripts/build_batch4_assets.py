@@ -22,6 +22,11 @@ import csv
 import json
 from pathlib import Path
 
+if __package__:
+    from . import nea_actuals
+else:
+    import nea_actuals
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "data" / "econ"
 
@@ -1016,6 +1021,61 @@ def build_industrial_products_comparison() -> dict:
     }
 
 
+def apply_nea_release(payload: dict, release: dict) -> None:
+    """同一份原发资料分别写入当月、累计和细分行业。统计局对账期独立。"""
+    year, mm = release["month"].split("-")
+    table, emerging = payload["monthlyMainTable"], payload["emergingSubsectorsTable"]
+    cumulative = f"{year}-01_{mm}"
+    new_month = release["month"]
+    known = {p["periodId"] for p in table["periods"]}
+    if known.intersection({new_month, cumulative}):
+        raise ValueError(f"{new_month} 已有实绩，不覆盖原始记录")
+    for kind, pid, label in (
+        ("monthly", new_month, f"{year}年{int(mm)}月（当月）"),
+        ("cumulative", cumulative, f"{year}年1—{int(mm)}月（累计）"),
+    ):
+        source = release[kind]
+        amount, growth = source["total"]
+        def note(name, key):
+            if key not in source:
+                return ""
+            v, rate = source[key]
+            return f"{name}用电量{v:,}亿千瓦时，同比{rate:+.1f}%。"
+        sectors = []
+        for key, title, field, sub, comment in [
+            ("total", "全社会用电量合计", "total", 0, "全国全社会用电量。"),
+            ("primary", "第一产业", "primary", 0, ""),
+            ("secondary", "第二产业合计", "secondary", 0, note("其中，工业", "industrial")),
+            ("sec_high_energy", "其中：四大高载能行业合计", None, 1, "本次通报未单列。"),
+            ("sec_high_tech_eq", "其中：高技术及装备制造业合计", "advanced", 1, "已包含在第二产业中。"),
+            ("tertiary", "第三产业合计", "tertiary", 0,
+             note("充换电服务业", "charge") + note("互联网数据服务", "internet")),
+            ("residential", "城乡居民生活", "residential", 0, ""),
+        ]:
+            v, rate = source.get(field, (None, None))
+            sectors.append(_sector_row(key, title, sub, v, rate, amount, growth, "国家能源局月度通报",
+                                       comment if v is not None else "本次通报未单列。"))
+        table["periods"].append(dict(
+            periodId=pid, periodLabel=label, periodType=kind, publishDate=release["published"],
+            sourceName=f'国家能源局《{release["title"]}》', sourceUrl=release["url"],
+            nbsIndVaYoYPct=None, nbsGenYiKWh=None, nbsGenYoYPct=None, totalYiKWh=amount,
+            totalYoYPct=growth, twoYearCagrNote="", climateCoupling={"climateTag": "本期尚未匹配同期气象资料。"},
+            sectors=sectors,
+        ))
+        emerging["columns"].append({"colId": pid, "label": label.replace("（", "").replace("）", "")})
+        for s in emerging["subsectors"]:
+            values = source.get({"EMERG-05": "internet", "EMERG-06": "charge"}.get(s["id"]))
+            cell = dict(status="unpublished", display="未发布", yoyPct="未发布", yiKWh="未发布")
+            if values:
+                v, rate = values
+                cell = dict(status="published", display=f"{v:,} 亿千瓦时（{rate:+.1f}%）",
+                            yoyPct=rate, yiKWh=v, sourceUrl=release["url"])
+            s["observations"][pid] = cell
+    if new_month > table["defaultPrimaryPeriod"]:
+        table.update(defaultPrimaryPeriod=new_month, defaultComparePeriod=cumulative)
+    payload["updatedAt"] = max(payload["updatedAt"], release["published"])
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     weather = _load_weather_summary()
@@ -1039,8 +1099,10 @@ def main() -> None:
         "industrialProductsComparison": products,
     }
 
+    for release in nea_actuals.read():
+        apply_nea_release(payload, release)
     out_path = OUT_DIR / "power-economy-monitor.json"
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_path.write_bytes((json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print(
         f"[BATCH4-ECON-OK] wrote {out_path.relative_to(ROOT)} | "
         f"mainPeriods={len(main_table['periods'])} | "

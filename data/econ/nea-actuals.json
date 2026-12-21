@@ -1,0 +1,84 @@
+[
+  {
+    "month": "2026-11",
+    "published": "2026-12-19",
+    "url": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html",
+    "title": "2026年11月份全社会用电量同比增长4.3%",
+    "monthly": {
+      "total": [
+        8720,
+        4.3
+      ],
+      "primary": [
+        115,
+        2.5
+      ],
+      "secondary": [
+        5767,
+        2
+      ],
+      "tertiary": [
+        1714,
+        11.7
+      ],
+      "residential": [
+        1124,
+        6.3
+      ],
+      "industrial": [
+        5716,
+        2.1
+      ],
+      "advanced": [
+        1099,
+        7.3
+      ],
+      "charge": [
+        196,
+        67.2
+      ],
+      "internet": [
+        97,
+        36.3
+      ]
+    },
+    "cumulative": {
+      "total": [
+        98162,
+        3.7
+      ],
+      "primary": [
+        1421,
+        3.3
+      ],
+      "secondary": [
+        62652,
+        3.7
+      ],
+      "tertiary": [
+        19538,
+        7.2
+      ],
+      "residential": [
+        14551,
+        -0.3
+      ],
+      "industrial": [
+        62088,
+        3.9
+      ],
+      "advanced": [
+        11829,
+        8.4
+      ],
+      "charge": [
+        1697,
+        57.1
+      ],
+      "internet": [
+        989,
+        40.3
+      ]
+    }
+  }
+]

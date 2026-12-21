@@ -14,6 +14,11 @@ import datetime as dt
 import json
 from pathlib import Path
 
+if __package__:
+    from . import nea_actuals
+else:
+    import nea_actuals
+
 ROOT = Path(__file__).resolve().parents[1]
 
 SIX_THEMES = [
@@ -463,12 +468,14 @@ def _detect_live_periods() -> dict[str, str]:
         if periods:
             out["nbs_energy_monthly"] = max(periods)
 
+    releases = nea_actuals.read()
+    if releases:
+        latest = releases[-1]
+        out.update(nea_demand_monthly=latest["month"], nea_demand_published=latest["published"],
+                   nea_demand_url=latest["url"])
     ed_p = ROOT / "assets" / "public-data" / "electricity-demand.json"
     if ed_p.is_file():
         ed = json.loads(ed_p.read_text("utf-8"))
-        sps = [x.get("period", "") for x in ed.get("china", {}).get("national", {}).get("sectoralPeriods", []) if "-" in str(x.get("period", ""))]
-        if sps:
-            out["nea_demand_monthly"] = sorted(sps)[-1]
         months = [x.get("snapshot", {}).get("latestMonth") for x in ed.get("global", {}).get("economies", []) if x.get("snapshot", {}).get("latestMonth")]
         if months:
             out["ember_global_monthly"] = max(months)
@@ -516,7 +523,7 @@ def build_release_calendar() -> dict:
          "次月 16—20 日在国家数据网更新全国及分省月度库（1—2月合并）", "2026-12-16", "2026-12-20", "manual_confirm", "2026-10", None,
          "https://data.stats.gov.cn/easyquery.htm?cn=A01", "必须采用统计局官方发布的同口径可比同比增速，严禁用跨年绝对产量直接相除", "#tools/lmdi-econ"),
         ("CAL-05", "国家能源局全国全社会用电量及三次产业与城乡居民用电月度快报", "国家能源局（NEA）", "domestic", "国内高频统计", "月度",
-         "次月 18—24 日发布（与统计局规上工业数据双双出齐后触发平台月度电经简报）", "2026-12-18", "2026-12-24", "auto_linked", live.get("nea_demand_monthly", "2026-10"), "nea_demand_monthly",
+         "预计次月18—24日发布。国家能源局公布后即登记全国用电实绩，同期工业数据齐备后再编制月度电经简报。", "2026-12-18", "2026-12-24", "auto_linked", live.get("nea_demand_monthly", "2026-10"), "nea_demand_monthly",
          "https://www.nea.gov.cn/xwzx/nyyw.htm", "全社会用电总量及一、二、三产与城乡居民用电当月与累计同比，为终端电力需求最权威口径", "#demand/cn"),
         ("CAL-06", "中电联《全国电力工业统计月度简况》及四大高载能/高技术装备用电明细", "中国电力企业联合会统计与数据中心", "domestic", "国内高频统计", "月度",
          "次月 20—26 日发布", "2026-12-20", "2026-12-26", "manual_confirm", "2026-10", None,
@@ -628,9 +635,15 @@ def build_release_calendar() -> dict:
             tok in str(last_period)
             for tok in ("2026-11", "2026-12-W", "2026/27")
         ) and cid in {"CAL-02", "CAL-16", "CAL-26", "CAL-35"}
+        if cid == "CAL-05" and live.get("nea_demand_published"):
+            expected = dt.date.fromisoformat(win_start).replace(day=1) - dt.timedelta(days=1)
+            already_confirmed_current = last_period >= expected.strftime("%Y-%m")
+            url = live["nea_demand_url"]
         if already_confirmed_current:
             w_status = "confirmed_current_cycle"
             w_label = "本期窗口已同步入库"
+            if cid == "CAL-05":
+                w_label = f"全国实绩已入库（{live['nea_demand_published']}发布）"
         elif win_start <= ref_date <= win_end:
             w_status = "in_window_pending"
             w_label = "当前处于预计发布窗口（待核实新期次）"
@@ -670,7 +683,7 @@ def build_release_calendar() -> dict:
 
     return {
         "schemaVersion": 1,
-        "updatedAt": ref_date,
+        "updatedAt": max(ref_date, live.get("nea_demand_published", "")),
         "referenceDate": ref_date,
         "title": "国内外 35 项权威统计与旗舰报告预计发布日历",
         "weeklyBriefAntiOmissionRule": "每周日自动生成的《每周能源电力供需参阅周报》末尾固定附列当前处于预计发布窗口或已逾窗口但尚未确认入库的项目提醒清单，形成防漏项闭环。",

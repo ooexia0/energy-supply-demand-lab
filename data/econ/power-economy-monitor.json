@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "moduleId": "batch4-power-economy-monitor",
   "title": "“电力看经济”高频联动监测数据库（按真实公开频次分层建表）",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-19",
   "latestMatchedMonth": "2026-10",
   "boundaryStatement": "严格遵循公开统计真实粒度：每月稳定公开的四分法与高技术装备制造列入月度固定主表；6类新动能细分行业单列多频次观察附表，未公开期次一律如实标“未发布”严禁插值；国家统计局12类重点工业品严守官方同口径可比同比增速，同步配套1—2月合并视角、PPI价格指数参照及鲁苏浙冀粤分布式光伏与鲁疆蒙桂滇自备电厂表观售电影响提示。",
   "monthlyMainTable": {
-    "defaultPrimaryPeriod": "2026-10",
-    "defaultComparePeriod": "2026-01_10",
+    "defaultPrimaryPeriod": "2026-11",
+    "defaultComparePeriod": "2026-01_11",
     "periods": [
       {
         "periodId": "2026-10",
@@ -1003,6 +1003,212 @@
             "note": "一季度寒潮闰年与盛夏高温双重拉动"
           }
         ]
+      },
+      {
+        "periodId": "2026-11",
+        "periodLabel": "2026年11月（当月）",
+        "periodType": "monthly",
+        "publishDate": "2026-12-19",
+        "sourceName": "国家能源局《2026年11月份全社会用电量同比增长4.3%》",
+        "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html",
+        "nbsIndVaYoYPct": null,
+        "nbsGenYiKWh": null,
+        "nbsGenYoYPct": null,
+        "totalYiKWh": 8720,
+        "totalYoYPct": 4.3,
+        "twoYearCagrNote": "",
+        "climateCoupling": {
+          "climateTag": "本期尚未匹配同期气象资料。"
+        },
+        "sectors": [
+          {
+            "id": "total",
+            "label": "全社会用电量合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 8720,
+            "sharePct": 100.0,
+            "yoyPct": 4.3,
+            "pullPp": 4.3,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "全国全社会用电量。"
+          },
+          {
+            "id": "primary",
+            "label": "第一产业",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 115,
+            "sharePct": 1.32,
+            "yoyPct": 2.5,
+            "pullPp": 0.03,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": ""
+          },
+          {
+            "id": "secondary",
+            "label": "第二产业合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 5767,
+            "sharePct": 66.14,
+            "yoyPct": 2,
+            "pullPp": 1.35,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "其中，工业用电量5,716亿千瓦时，同比+2.1%。"
+          },
+          {
+            "id": "sec_high_energy",
+            "label": "其中：四大高载能行业合计",
+            "level": 1,
+            "status": "unpublished",
+            "yiKWh": "未发布",
+            "sharePct": "未发布",
+            "yoyPct": "未发布",
+            "pullPp": "未发布",
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "本次通报未单列。"
+          },
+          {
+            "id": "sec_high_tech_eq",
+            "label": "其中：高技术及装备制造业合计",
+            "level": 1,
+            "status": "published",
+            "yiKWh": 1099,
+            "sharePct": 12.6,
+            "yoyPct": 7.3,
+            "pullPp": 0.89,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "已包含在第二产业中。"
+          },
+          {
+            "id": "tertiary",
+            "label": "第三产业合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 1714,
+            "sharePct": 19.66,
+            "yoyPct": 11.7,
+            "pullPp": 2.15,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "充换电服务业用电量196亿千瓦时，同比+67.2%。互联网数据服务用电量97亿千瓦时，同比+36.3%。"
+          },
+          {
+            "id": "residential",
+            "label": "城乡居民生活",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 1124,
+            "sharePct": 12.89,
+            "yoyPct": 6.3,
+            "pullPp": 0.8,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "periodId": "2026-01_11",
+        "periodLabel": "2026年1—11月（累计）",
+        "periodType": "cumulative",
+        "publishDate": "2026-12-19",
+        "sourceName": "国家能源局《2026年11月份全社会用电量同比增长4.3%》",
+        "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html",
+        "nbsIndVaYoYPct": null,
+        "nbsGenYiKWh": null,
+        "nbsGenYoYPct": null,
+        "totalYiKWh": 98162,
+        "totalYoYPct": 3.7,
+        "twoYearCagrNote": "",
+        "climateCoupling": {
+          "climateTag": "本期尚未匹配同期气象资料。"
+        },
+        "sectors": [
+          {
+            "id": "total",
+            "label": "全社会用电量合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 98162,
+            "sharePct": 100.0,
+            "yoyPct": 3.7,
+            "pullPp": 3.7,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "全国全社会用电量。"
+          },
+          {
+            "id": "primary",
+            "label": "第一产业",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 1421,
+            "sharePct": 1.45,
+            "yoyPct": 3.3,
+            "pullPp": 0.05,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": ""
+          },
+          {
+            "id": "secondary",
+            "label": "第二产业合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 62652,
+            "sharePct": 63.83,
+            "yoyPct": 3.7,
+            "pullPp": 2.36,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "其中，工业用电量62,088亿千瓦时，同比+3.9%。"
+          },
+          {
+            "id": "sec_high_energy",
+            "label": "其中：四大高载能行业合计",
+            "level": 1,
+            "status": "unpublished",
+            "yiKWh": "未发布",
+            "sharePct": "未发布",
+            "yoyPct": "未发布",
+            "pullPp": "未发布",
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "本次通报未单列。"
+          },
+          {
+            "id": "sec_high_tech_eq",
+            "label": "其中：高技术及装备制造业合计",
+            "level": 1,
+            "status": "published",
+            "yiKWh": 11829,
+            "sharePct": 12.05,
+            "yoyPct": 8.4,
+            "pullPp": 0.97,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "已包含在第二产业中。"
+          },
+          {
+            "id": "tertiary",
+            "label": "第三产业合计",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 19538,
+            "sharePct": 19.9,
+            "yoyPct": 7.2,
+            "pullPp": 1.39,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": "充换电服务业用电量1,697亿千瓦时，同比+57.1%。互联网数据服务用电量989亿千瓦时，同比+40.3%。"
+          },
+          {
+            "id": "residential",
+            "label": "城乡居民生活",
+            "level": 0,
+            "status": "published",
+            "yiKWh": 14551,
+            "sharePct": 14.82,
+            "yoyPct": -0.3,
+            "pullPp": -0.05,
+            "disclosureFreq": "国家能源局月度通报",
+            "note": ""
+          }
+        ]
       }
     ],
     "southernProvincesLatest": [
@@ -1105,6 +1311,14 @@
       {
         "colId": "2026-01_10",
         "label": "2026年1—10月累计"
+      },
+      {
+        "colId": "2026-11",
+        "label": "2026年11月当月"
+      },
+      {
+        "colId": "2026-01_11",
+        "label": "2026年1—11月累计"
       }
     ],
     "caliberDistinction": {
@@ -1175,6 +1389,18 @@
             "yoyPct": "未发布",
             "yiKWh": "未发布",
             "note": "能源局1—10月快报仅定性提及用电量较高，未披露四位码定量增速"
+          },
+          "2026-11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-01_11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
           }
         }
       },
@@ -1232,6 +1458,18 @@
             "yiKWh": "未发布"
           },
           "2026-01_10": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-01_11": {
             "status": "unpublished",
             "display": "未发布",
             "yoyPct": "未发布",
@@ -1299,6 +1537,18 @@
             "display": "未发布",
             "yoyPct": "未发布",
             "yiKWh": "未发布"
+          },
+          "2026-11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-01_11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
           }
         }
       },
@@ -1356,6 +1606,18 @@
             "yiKWh": "未发布"
           },
           "2026-01_10": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-11": {
+            "status": "unpublished",
+            "display": "未发布",
+            "yoyPct": "未发布",
+            "yiKWh": "未发布"
+          },
+          "2026-01_11": {
             "status": "unpublished",
             "display": "未发布",
             "yoyPct": "未发布",
@@ -1427,6 +1689,20 @@
             "yoyPct": 40.8,
             "yiKWh": 892,
             "sourceUrl": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+          },
+          "2026-11": {
+            "status": "published",
+            "display": "97 亿千瓦时（+36.3%）",
+            "yoyPct": 36.3,
+            "yiKWh": 97,
+            "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html"
+          },
+          "2026-01_11": {
+            "status": "published",
+            "display": "989 亿千瓦时（+40.3%）",
+            "yoyPct": 40.3,
+            "yiKWh": 989,
+            "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html"
           }
         }
       },
@@ -1494,6 +1770,20 @@
             "yoyPct": 55.9,
             "yiKWh": 1500,
             "sourceUrl": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+          },
+          "2026-11": {
+            "status": "published",
+            "display": "196 亿千瓦时（+67.2%）",
+            "yoyPct": 67.2,
+            "yiKWh": 196,
+            "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html"
+          },
+          "2026-01_11": {
+            "status": "published",
+            "display": "1,697 亿千瓦时（+57.1%）",
+            "yoyPct": 57.1,
+            "yiKWh": 1697,
+            "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html"
           }
         }
       }

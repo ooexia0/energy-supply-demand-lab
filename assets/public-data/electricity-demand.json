@@ -16934,6 +16934,21 @@
           "residentialYoYPct": -0.8,
           "highlights": "高技术及装备制造业10729亿千瓦时（+8.5%）；充换电服务业1500亿千瓦时（+55.9%）；互联网数据服务892亿千瓦时（+40.8%）；10月当月8709亿千瓦时（+1.6%）。",
           "sourceUrl": "https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html"
+        },
+        {
+          "period": "2026年1—11月",
+          "totalYiKWh": 98162,
+          "yoyPct": 3.7,
+          "primaryYiKWh": 1421,
+          "primaryYoYPct": 3.3,
+          "secondaryYiKWh": 62652,
+          "secondaryYoYPct": 3.7,
+          "tertiaryYiKWh": 19538,
+          "tertiaryYoYPct": 7.2,
+          "residentialYiKWh": 14551,
+          "residentialYoYPct": -0.3,
+          "highlights": "11月当月全社会用电量8720亿千瓦时，同比增长4.3%。互联网数据服务按行业统计，不能代表全部算力中心用电。11月当月97亿千瓦时（同比+36.3%），2026年1—11月累计989亿千瓦时（同比+40.3%）。",
+          "sourceUrl": "https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html"
         }
       ],
       "regionalGrowth": [

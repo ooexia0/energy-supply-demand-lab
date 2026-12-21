@@ -647,7 +647,7 @@
             '<div class="pg-copy">' +
               '<div class="pg-kicker">数据 · 更新与发布</div>' +
               '<h1>数据发布日历</h1>' +
-              '<p class="pg-lead">统计基准日 '+esc(cal.referenceDate||'待核')+'。窗口状态和确认期次按该日记录，实际发布以机构原文为准。<a href="#hotspot/calendar">项目复核日历 ↗</a></p>' +
+              '<p class="pg-lead">统计基准日 '+esc(cal.referenceDate||'待核')+'。预计窗口按基准日列示，已入库期次更新至 '+esc(cal.updatedAt||cal.referenceDate||'待核')+'。实际发布以机构原文为准。<a href="#hotspot/calendar">项目复核日历 ↗</a></p>' +
             '</div>' +
             '<dl class="pg-facts">' +
               '<div><dt>跟踪事项</dt><dd>' + items.length + '<small>项</small></dd></div>' +
@@ -698,7 +698,7 @@
           '<div class="b1-table-wrap"><table class="b1-table"><thead><tr>' +
             '<th scope="col">统计/报告名称与发布机构</th>' +
             '<th scope="col">频次与历史发布规律</th>' +
-            '<th scope="col">预计窗口与基准日状态</th>' +
+            '<th scope="col">预计窗口与核实情况</th>' +
             '<th scope="col">站内最新期次与核验方式</th>' +
             '<th scope="col">核心关注指标与口径提示</th>' +
             '<th scope="col">直达链接</th>' +
