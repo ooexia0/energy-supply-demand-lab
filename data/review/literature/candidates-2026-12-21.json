@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-21T19:51:42+08:00",
+  "candidateCount": 3,
+  "items": [
+    {
+      "id": "arxiv-2612.31039v1",
+      "title": "A Residential Heat-Pump Virtual Power Plant: Scalable Flexibility Aggregation and Dispatch for Wholesale Markets",
+      "authors": [
+        "Thijs Peirelinck",
+        "Gargya Gokhale",
+        "Jonas Van Gompel",
+        "Muhammad Hafeez Saeed"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-18",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.31039v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.31039v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "Power systems with a growing share of intermittent renewable generation need increasing amounts of flexibility. Heat pumps create such a resource: the thermal inertia of buildings allows the heat pump's consumption to be shifted in time without sacrificing comfort. This flexibility can be exploited on wholesale energy markets by actively managing a fleet's day-ahead and imbalance market positions. Doing so is challenging, however: the aggregate flexibility of a heat-pump fleet has no tractable exact description and…",
+      "candidateHint": "In simulation on a 200-home fleet over three Belgian winters, dispatch delivers the committed plan with an imbalance of about 11% of the committed energy.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.29795v1",
+      "title": "Deep Splitting for the Filtering Equations of Regime-Switching Diffusions, with an Application to Power System State Estimation under Hidden Line Outages",
+      "authors": [
+        "Tadashi Kikuchi"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-17",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.29795v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.29795v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "Filtering a diffusion that is modulated by a hidden finite-state Markov chain and observed discretely in noise requires, between observations, the solution of a system of coupled Fokker--Planck equations, one per regime. The system has no closed form once the drift is nonlinear or the switching intensities depend on the state. This paper extends the deep splitting method to that system. The system is rewritten as a single Feynman--Kac expectation over a dual hybrid process whose chain has the transposed intensities…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.29753v1",
+      "title": "AgentiGrid: Agentic AI for Hardware in the Loop Simulations",
+      "authors": [
+        "Slaven Peles",
+        "Joshua Hambrick",
+        "Samim Konjicija",
+        "Eve Tsybina"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-17",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.29753v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.29753v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "The U.S. energy system faces growing pressure on reliability and affordability, as the nation transitions to information economy. The evolution of artificial intelligence (AI) solutions comes timely to support and accelerate decision making and ensure that the power system is studied and tested to the necessary extent. Multiple agentic AI prototypes for power system analysis are emerging from public research and development and industry, and so far these prototypes exist purely in computational domain. This paper p…",
+      "candidateHint": "",
+      "citedBy": 0
+    }
+  ]
+}

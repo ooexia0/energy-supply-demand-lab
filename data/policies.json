@@ -26,9 +26,9 @@
   ],
   "sync": {
     "status": "partial",
-    "lastAttempt": "2026-12-21T08:36:29+08:00",
+    "lastAttempt": "2026-12-21T19:49:47+08:00",
     "lastSuccess": "2026-12-14T17:38:43+08:00",
-    "message": "已检查8/8个栏目，新增0份待研判政策。",
+    "message": "已检查8/8个栏目，新增2份待研判政策。",
     "sources": [
       {
         "id": "ndrc-notices",
@@ -49,7 +49,7 @@
         "id": "ndrc-rules",
         "name": "国家发展改革委 · 规范性文件",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -64,7 +64,7 @@
         "id": "ndrc-orders",
         "name": "国家发展改革委 · 部门规章",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -79,7 +79,7 @@
         "id": "ndrc-plans",
         "name": "国家发展改革委 · 规划文本",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -109,9 +109,9 @@
         "id": "nea-home",
         "name": "国家能源局 · 本部正式文件",
         "url": "https://www.nea.gov.cn/",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 33,
-        "added": 0,
+        "added": 2,
         "pagesChecked": 1,
         "status": "ok",
         "message": "已检查1页官方目录"
@@ -120,7 +120,7 @@
         "id": "nea-index",
         "name": "国家能源局贵州监管办 · 国家政策索引",
         "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -131,7 +131,7 @@
         "id": "gov-mirror",
         "name": "生态环境部 · 国务院有关文件",
         "url": "https://www.mee.gov.cn/zcwj/gwywj/",
-        "lastSuccess": "2026-12-21T08:36:29+08:00",
+        "lastSuccess": "2026-12-21T19:49:47+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -145,6 +145,57 @@
     ]
   },
   "items": [
+    {
+      "id": "auto-df169b70d902b0d4",
+      "title": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+      "category": "supply",
+      "issuer": "国家能源局综合司",
+      "number": "",
+      "date": "2026-12-21",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-14",
+      "url": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件"
+    },
+    {
+      "id": "auto-0f95345365cbbced",
+      "title": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+      "category": "planning",
+      "issuer": "国家能源局",
+      "number": "",
+      "date": "2026-12-21",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-10",
+      "url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "…一次调频可用率、调节容量、调节速率、调节精度…",
+        "…AGC）可用率、调节容量、调节速率、调节精度…"
+      ],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件",
+      "interpretations": {
+        "official": [
+          {
+            "kind": "司局解读",
+            "type": "司局解读",
+            "title": "《电力并网运行管理规定》政策解读",
+            "source": "国家能源局",
+            "date": "2026-12-21",
+            "summary": "为深入贯彻党中央和国务院决策部署，全面落实能源安全新战略，构建新型电力系统，保障电力系统安全稳定可靠运行，近日，国家能源局修订印发了《电力并网运行管理规定》（以下简称《规定》）。现从三个方面对《规定》进行解读。 并网运行管理是保障电力系统安全稳定可靠运行的一项基础性工作。",
+            "url": "https://www.nea.gov.cn/20261221/63ed17eaa1354508aed36451c86b9bd9/c.html"
+          }
+        ],
+        "expert": []
+      }
+    },
     {
       "id": "auto-bb0a3ccc10501fd5",
       "title": "国家能源局综合司关于开展煤炭洗选提质增效试点工作的通知",

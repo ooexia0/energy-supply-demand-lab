@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T08:40:36+08:00",
+  "updatedAt": "2026-12-21T19:54:22+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 188
+      "count": 191
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 639,
+  "totalEntities": 642,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -1358,6 +1358,24 @@
           "加工增值免关税"
         ],
         "subType": "mechanism"
+      },
+      {
+        "id": "POL-DOC-auto-df169b70d902b0d4",
+        "policyId": "auto-df169b70d902b0d4",
+        "name": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+        "docNumber": "",
+        "date": "2026-12-21",
+        "category": "supply",
+        "subType": "official_document"
+      },
+      {
+        "id": "POL-DOC-auto-0f95345365cbbced",
+        "policyId": "auto-0f95345365cbbced",
+        "name": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+        "docNumber": "",
+        "date": "2026-12-21",
+        "category": "planning",
+        "subType": "official_document"
       },
       {
         "id": "POL-DOC-auto-bb0a3ccc10501fd5",
@@ -2824,6 +2842,12 @@
         "id": "POL-REF-国能发监管规-2021-56号",
         "name": "前序引用政策文件（国能发监管规〔2021〕56号）",
         "docNumber": "国能发监管规〔2021〕56号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发监管规-2021-60号",
+        "name": "前序引用政策文件（国能发监管规〔2021〕60号）",
+        "docNumber": "国能发监管规〔2021〕60号",
         "subType": "predecessor_cited_document"
       },
       {
