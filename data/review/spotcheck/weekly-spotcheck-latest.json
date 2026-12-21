@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W52",
-  "windowStart": "2026-12-15",
-  "windowEnd": "2026-12-21",
+  "windowStart": "2026-12-16",
+  "windowEnd": "2026-12-22",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 26,
+    "digest7d": 33,
     "views7d": 84,
     "policies7d": 14
   },
@@ -203,6 +203,55 @@
         "sha256": "8f88f9e6518c1ce971b9a43ed3d71e7eb412a685bbea29cb191268644ac22d45",
         "publishedAt": "2026-12-21T00:20:19+08:00",
         "origin": "digest/2026-12-21.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:全年用电量预计10.8万亿千瓦时 电力供应保障扎实有效",
+        "sha256": "f6de2ac4a76fd284b200831a0df9aeb5819a127fc842996f6d47b7bd7db1757b",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:电力法修订草案公开征求意见 确立源网荷储协同治理主线",
+        "sha256": "d517e3359c8d595abf3d3dd18c76e8bc3a9af0581a25f361ed56adac9689fe80",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:并网运行管理规定修订印发 新型储能按可调度性纳入管理",
+        "sha256": "b9da14513ff1b9b15fae257a32228c7503a82a0efdcd6d1b4c7cf49fe58f7568",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:全球陆上最大风电项目第二批工程首台风机并网",
+        "sha256": "b5c6034a10dbb28e0b3c143d144b8f97f38816a19011e4903126b280861cb39e",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:西北独立储能省间中长期交易电量达3.5亿千瓦时",
+        "sha256": "5efcf183d9c677b391dd604091bd49d81ef22f7feb2a63088594cc41f619e6d3",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:国家能源局通报6起电力市场典型违规案件",
+        "sha256": "836fbbacd9441eb5aa3e39841fe5275037cfdd3a317441c0f68a39dcb517e767",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-22:国际能源署：2026年全球煤炭需求将达89亿吨创历史新高",
+        "sha256": "9515aa1759d9c954eea809b2ed47b37b7ff03c77e17e193cc6bab4ebebb7da99",
+        "publishedAt": "2026-12-22T04:25:35+08:00",
+        "origin": "digest/2026-12-22.json#7",
         "basis": "autoPublication"
       }
     ],
@@ -915,7 +964,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 26
+      "denominator": 33
     },
     "views": {
       "sampled": 5,

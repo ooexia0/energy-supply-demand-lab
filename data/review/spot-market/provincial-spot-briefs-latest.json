@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T19:51:17+08:00",
+  "updatedAt": "2026-12-22T04:25:11+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 8,
+  "matchedCount": 7,
   "items": [
     {
       "sourcePortal": "福建能源监管办",
@@ -143,23 +143,6 @@
       "title": "虚拟电厂如何参与市场交易？指引来了",
       "url": "https://xbj.nea.gov.cn/dtyw/hyxx/202612/t20261214_314316.html",
       "date": "2026-12-14",
-      "linkedPdfs": [],
-      "metrics": {
-        "flex_entities": [
-          "2042.8万千瓦"
-        ]
-      },
-      "keySentences": [
-        "截至2026年6月底，我国已建成并投运的虚拟电厂项目数量达到592个，最大调节能力已达2042.8万千瓦。"
-      ]
-    },
-    {
-      "sourcePortal": "山东能源监管办",
-      "publisher": "国家能源局山东监管办",
-      "region": "山东",
-      "title": "虚拟电厂如何参与市场交易？指引来了",
-      "url": "https://www.nea.gov.cn/20261211/4cd2b4cfd8e64b368cc90fd7dd6b0460/c.html",
-      "date": "2026-12-11",
       "linkedPdfs": [],
       "metrics": {
         "flex_entities": [
