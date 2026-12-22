@@ -3,6 +3,29 @@
   "asOf": "2026-12-22",
   "candidates": [
     {
+      "id": "lead-84a35059a1619fb4a675",
+      "projectId": null,
+      "region": "gx",
+      "title": "中国广西建晖纸业年产30万吨高强瓦楞纸生产线投产",
+      "type": "投产",
+      "signals": [
+        "投产"
+      ],
+      "source": "维度网",
+      "url": "https://www.wedoany.com/shortnews/555753.html",
+      "published": "2026-12-22",
+      "firstSeen": "2026-12-22",
+      "evidence": [
+        {
+          "source": "维度网",
+          "url": "https://www.wedoany.com/shortnews/555753.html",
+          "published": "2026-12-22",
+          "firstSeen": "2026-12-22"
+        }
+      ],
+      "summary": "涉及投产。区分试产、投产和稳定运行。"
+    },
+    {
       "id": "lead-6c6c6febaa48515ad099",
       "projectId": null,
       "region": "yn",

@@ -1,24 +1,104 @@
 {
-  "generatedAt": "2026-12-22T11:23:44+08:00",
-  "candidateCount": 2,
+  "generatedAt": "2026-12-22T19:39:47+08:00",
+  "candidateCount": 6,
   "items": [
     {
-      "id": "cr-10.1016/j.gloei.2026.11.001",
-      "title": "Suppression of low- and medium-frequency oscillations and multi-objective optimal configuration of grid-forming direct-drive wind turbines under weak-grid conditions",
+      "id": "arxiv-2612.34974v1",
+      "title": "Measurement-Driven Configurable Load Power Profiles for AI Data Centers",
       "authors": [
-        "Wang Yaxian",
-        "Wu Lizhen",
-        "Ma Xiping",
-        "Xian Long"
+        "Rui Kong",
+        "Subham Sahoo"
       ],
-      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
-      "pubDate": "2026-12-18",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-21",
       "year": 2026,
-      "doi": "10.1016/j.gloei.2026.11.001",
-      "url": "https://doi.org/10.1016/j.gloei.2026.11.001",
-      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.11.001",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.34974v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.34974v1",
       "isOpenAccess": true,
-      "channel": "Crossref核心期刊目录",
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Dynamic response studies of AI data centers require practical workload power profiles that generally exhibit large periodic fluctuations. Using a predefined periodic power signal is too ideal to reflect realistic fluctuating load behavior, while raw power measurements prevent flexible demand adjustment for characterizing different load conditions. This paper develops a measurement-driven method to generate configurable GPU workload power profiles, providing a practical load excitation framework for evaluating the d…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.34466v1",
+      "title": "Calibrating Market-Operator Look-Ahead Prices for Battery Scheduling",
+      "authors": [
+        "Fanxing Ning",
+        "Jianguo Zhu"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-21",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.34466v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.34466v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "计量回归与因素分解",
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "Market operators publish look-ahead price projections that battery operators can use at no cost, but the projections are point outputs of deterministic market-clearing runs, and in Australia's National Electricity Market (NEM) large positive projections overstate settled prices, increasingly with lead time. This paper calibrates the five-minute (P5MIN) and pre-dispatch (PD) projections with isotonic distributional regression (IDR), using only data published before each decision, and schedules a battery on the calib…",
+      "candidateHint": "On 1004 held-out days in five NEM regions, IDR significantly lowered the continuous ranked probability score in all 13 contrasts with competing baselines, by 9.1% for P5MIN and 25.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.34338v1",
+      "title": "Physics-informed and safe reinforcement learning for power and energy systems: A critical review",
+      "authors": [
+        "Eduardo J. Salazar",
+        "Josh Eichman",
+        "Mario Martín",
+        "Mauro Jurado"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-21",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.34338v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.34338v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "Reinforcement learning (RL) is a machine-learning approach to sequential decision-making in which an agent improves its control policy through interaction with a dynamic environment. This capability is attractive for power and energy systems, where renewable integration, distributed energy resources, storage, electric vehicles, flexible demand, and sector coupling create high-dimensional, time-dependent decision problems that are difficult to prescribe in advance. Conventional RL, however, does not inherently encod…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.32952v1",
+      "title": "Closely Spaced Pole-Induced Oscillations in Renewable Energy-Integrated Power Systems",
+      "authors": [
+        "Peng Zhang"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-20",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.32952v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.32952v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
         "电力电量平衡与保供充裕度"
@@ -26,36 +106,64 @@
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "",
+      "abstract": "Oscillations pose a persistent and critical challenge to power systems. Over the past three decades, the large-scale integration of renewables has given rise to sustained oscillations excited by small perturbations, posing a serious threat to power system security. Existing theories still lack a clear mechanistic account of this behavior. Here we show that, under persistent random disturbances, oscillation risk is dominated by the location of the pole associated with the oscillatory mode of interest relative to all…",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "cr-10.1016/j.gloei.2026.12.001",
-      "title": "Optimization of integrated energy systems: Enhancing demand response and carbon tax strategies",
+      "id": "arxiv-2612.32421v1",
+      "title": "Joint CLR-ESR Dispatch of a Co-Located Data Center and Battery Storage System in Electric Reliability Council of Texas",
       "authors": [
-        "Du Pengcheng",
-        "Zhang Dongdong",
-        "Liu Tianhao",
-        "Zhu Hongyu"
+        "Viswamithra B",
+        "Pratyush Chakraborty"
       ],
-      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
-      "pubDate": "2026-12-22",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-19",
       "year": 2026,
-      "doi": "10.1016/j.gloei.2026.12.001",
-      "url": "https://doi.org/10.1016/j.gloei.2026.12.001",
-      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.12.001",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.32421v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.32421v1",
       "isOpenAccess": true,
-      "channel": "Crossref核心期刊目录",
-      "domain": "软硬交叉",
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
       "topics": [
+        "数据中心与新型负荷特性",
         "需求侧灵活性与虚拟电厂",
-        "电力市场机制与能源政策"
+        "电力电量平衡与保供充裕度"
       ],
       "methods": [
         "随机与概率规划优化"
       ],
-      "abstract": "",
+      "abstract": "We formulate a mixed-integer linear program (MILP) for joint day-ahead dispatch of a hyperscale data center (DC) co-located with a battery energy storage system (BESS) in the Electric Reliability Council of Texas (ERCOT) market, jointly registered as a Controllable Load Resource (CLR) and Energy Storage Resource (ESR). The formulation encodes the post-RTC+B (Real-Time Co-optimization plus Batteries) state-of-charge (SOC) duration stacking constraint, requiring the battery to hold enough energy in reserve to honor e…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.32355v1",
+      "title": "Deliverable Electric-Vehicle Flexibility for Power-System Operation and Markets: A Critical Review",
+      "authors": [
+        "Jing Huang",
+        "Jiale Guo",
+        "Xialin Zhang",
+        "Yang Chen"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-19",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.32355v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.32355v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力经济耦合与行业分解"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Transport electrification creates substantial distributed flexibility, but EV battery and charger capacity does not equate to flexibility that power-system operators can reliably use. Mobility, user control, aggregation errors, network constraints, availability uncertainty, service requirements, and market rules progressively limit deliverable capability. This review develops a unified framework distinguishing four capability sets: potential, accessible, network-feasible, and firm flexibility, with realized respons…",
       "candidateHint": "",
       "citedBy": 0
     }
