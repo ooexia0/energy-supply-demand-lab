@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "scannedAt": "2026-12-16T08:51:52Z",
+  "scannedAt": "2026-12-22T23:37:10Z",
   "lookbackCutoffDate": "2026-09-11",
   "mechanismFileSha256Unchanged": true,
   "totalCardsScanned": 15,
-  "cardsWithReviewReminders": 9,
+  "cardsWithReviewReminders": 12,
   "alerts": [
     {
       "cardId": "MECH-02",
@@ -34,6 +34,17 @@
       "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
       "matchedPolicies": [
         {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "统一电力市场"
+          ],
+          "matchedDocCodes": []
+        },
+        {
           "policyId": "vpp-814",
           "policyDate": "2026-12-01",
           "policyTitle": "虚拟电厂参与电力市场交易工作指引",
@@ -58,12 +69,43 @@
       ]
     },
     {
+      "cardId": "MECH-04",
+      "cardTitle": "省间电力现货市场正式运行与跨区余缺互济出清机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "北京电力交易中心"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
       "cardId": "MECH-05",
       "cardTitle": "南方区域电力市场正式运行与西电东送中长期协议衔接机制",
       "lastManualVerifiedDate": "2026-12-10",
       "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
       "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
       "matchedPolicies": [
+        {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "广州电力交易中心"
+          ],
+          "matchedDocCodes": []
+        },
         {
           "policyId": "southern-market-715",
           "policyDate": "2026-10-28",
@@ -108,6 +150,17 @@
       "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
       "matchedPolicies": [
         {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "代理购电"
+          ],
+          "matchedDocCodes": []
+        },
+        {
           "policyId": "vpp-814",
           "policyDate": "2026-12-01",
           "policyTitle": "虚拟电厂参与电力市场交易工作指引",
@@ -135,6 +188,26 @@
           "isNewerThanCardVerification": false,
           "matchedKeywords": [
             "电解铝"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-10",
+      "cardTitle": "燃煤自备电厂系统备用费、政府性基金及政策性交叉补贴征缴机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "自发自用电量"
           ],
           "matchedDocCodes": []
         }
@@ -178,6 +251,27 @@
           "isNewerThanCardVerification": false,
           "matchedKeywords": [
             "枯水期"
+          ],
+          "matchedDocCodes": []
+        }
+      ]
+    },
+    {
+      "cardId": "MECH-12",
+      "cardTitle": "中国绿证（GEC）全覆盖核发、存量水电无偿划转与交易核销机制",
+      "lastManualVerifiedDate": "2026-12-10",
+      "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
+      "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
+      "matchedPolicies": [
+        {
+          "policyId": "auto-5c0d304b3ca320db",
+          "policyDate": "2026-12-17",
+          "policyTitle": "关于核发核电零碳电力证书的通知(发改能源〔2026〕1770号)",
+          "policyUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261217_1410678.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "绿色电力证书",
+            "绿证核发"
           ],
           "matchedDocCodes": []
         }

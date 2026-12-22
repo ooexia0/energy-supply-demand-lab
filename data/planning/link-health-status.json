@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-16T08:52:08Z",
+  "checkedAt": "2026-12-22T23:37:26Z",
   "mode": "live",
   "totalPlansChecked": 61,
-  "brokenDirectLinksCount": 7,
+  "brokenDirectLinksCount": 6,
   "byId": {
     "CN-NAT-01": {
       "status": "ok",
       "httpStatus": 200
     },
     "CN-NAT-02": {
-      "status": "ok_bot_filtered",
-      "httpStatus": 405
-    },
-    "CN-NAT-03": {
       "status": "ok",
       "httpStatus": 200
     },
-    "CN-NAT-04": {
+    "CN-NAT-03": {
       "status": "ok_bot_filtered",
       "httpStatus": 405
+    },
+    "CN-NAT-04": {
+      "status": "ok",
+      "httpStatus": 200
     },
     "CN-PROV-GD": {
       "status": "timeout_or_unreachable",
@@ -94,12 +94,12 @@
       "httpStatus": 200
     },
     "INTL-T1-04": {
-      "status": "broken_use_archive",
-      "httpStatus": 503
+      "status": "ok_bot_filtered",
+      "httpStatus": 403
     },
     "INTL-T1-05": {
-      "status": "ok_bot_filtered",
-      "httpStatus": 429
+      "status": "ok",
+      "httpStatus": 200
     },
     "INTL-T1-06": {
       "status": "ok",
@@ -110,20 +110,20 @@
       "httpStatus": 200
     },
     "INTL-T1-08": {
-      "status": "ok_bot_filtered",
-      "httpStatus": 429
-    },
-    "INTL-T1-09": {
       "status": "ok",
       "httpStatus": 200
+    },
+    "INTL-T1-09": {
+      "status": "timeout_or_unreachable",
+      "httpStatus": 0
     },
     "INTL-T1-10": {
       "status": "ok",
       "httpStatus": 200
     },
     "INTL-T1-11": {
-      "status": "timeout_or_unreachable",
-      "httpStatus": 0
+      "status": "ok",
+      "httpStatus": 200
     },
     "INTL-T1-12": {
       "status": "ok",
@@ -134,8 +134,8 @@
       "httpStatus": 200
     },
     "INTL-T1-14": {
-      "status": "ok_bot_filtered",
-      "httpStatus": 429
+      "status": "broken_use_archive",
+      "httpStatus": 404
     },
     "INTL-T1-15": {
       "status": "ok_bot_filtered",
@@ -246,8 +246,8 @@
       "httpStatus": 403
     },
     "INTL-T2-23": {
-      "status": "broken_use_archive",
-      "httpStatus": 520
+      "status": "ok_bot_filtered",
+      "httpStatus": 403
     }
   }
 }
