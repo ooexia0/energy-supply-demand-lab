@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W52",
-  "windowStart": "2026-12-16",
-  "windowEnd": "2026-12-22",
+  "windowStart": "2026-12-17",
+  "windowEnd": "2026-12-23",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,47 +17,12 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 26,
+    "digest7d": 29,
     "views7d": 84,
     "policies7d": 14
   },
   "population": {
     "digest": [
-      {
-        "id": "2026-12-16:山西进一步收紧非化石能源电力消费刚性约束",
-        "sha256": "ea8ed2e08b2ae0a49ebbb233720d73fc3496b3aebf6456224d261cd1e4758595",
-        "publishedAt": "2026-12-16T17:38:27+08:00",
-        "origin": "digest/2026-12-16.json#0",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-16:1.382亿千瓦！江苏冬季用电负荷创历史新高",
-        "sha256": "2a267c986e7c64f53730c134fdf51572093faa028bffac93ab47632d595dd82e",
-        "publishedAt": "2026-12-16T17:38:27+08:00",
-        "origin": "digest/2026-12-16.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-16:OceanBase助力天津能源集团智能客服轻装上线",
-        "sha256": "8c2f328fceb5bd36e260059ca043a399ee6bb6c029709df6b0b3f72a99453af8",
-        "publishedAt": "2026-12-16T17:38:27+08:00",
-        "origin": "digest/2026-12-16.json#3",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-16:华润电力：严正声明",
-        "sha256": "dfbf82f36ccfe5e634cd7bacf7c9e7e360e58059ff36d140387f261be249b0aa",
-        "publishedAt": "2026-12-16T17:38:27+08:00",
-        "origin": "digest/2026-12-16.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-16:9.41亿给中煤！东方电气挂牌转让风电场",
-        "sha256": "0bedffa05e25ff928cf7738aa53a0c791895aeb8376cf9cfda3f3e71ba08c843",
-        "publishedAt": "2026-12-16T17:38:27+08:00",
-        "origin": "digest/2026-12-16.json#5",
-        "basis": "autoPublication"
-      },
       {
         "id": "2026-12-17:南方电网启动低温雨雪冰冻四级应急响应",
         "sha256": "b51495522389cbb8c28f1e4228815f42ca761e7f18d18fe233a67eccb3f0f5dd",
@@ -203,6 +168,62 @@
         "sha256": "8f88f9e6518c1ce971b9a43ed3d71e7eb412a685bbea29cb191268644ac22d45",
         "publishedAt": "2026-12-21T00:20:19+08:00",
         "origin": "digest/2026-12-21.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:11月全社会用电量同比增长4.3%，新业态用电拉动明显",
+        "sha256": "415161c790fab156205ce482394a02cca79f9061c8ecfccc0a790dde569d79d0",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:国家能源局部署迎峰度冬民生用能保障",
+        "sha256": "296d1d6484b9cb6f0c4f0fa8c8fb6aa7ebe8563f8ffa636d4f34beac9fe1af6d",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:国内海拔最高超超临界火电项目在青海全容量投产",
+        "sha256": "4d5a37f55123d14bda7201d210b2b41d508a9def0cf764fab2cf2bf929876870",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:四川力争2030年新能源总装机达1亿千瓦",
+        "sha256": "13292906f74044875eb379f1373100bc63ca9aa14d72e4932551acedec958186",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:重庆独立储能以“报量报价”方式参与电力现货市场",
+        "sha256": "60c68cf0b14fe0adc79b3b6f5c536ed405955f323ecaf235ea10b6469be5a6d4",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:河北“十五五”谋划实施总投资超8000亿元能源项目",
+        "sha256": "081f91c52117ba23f72c0e0f696da72229da90bc3fd481018ed95f6730913ecd",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:霍尔木兹海峡周边商船遇袭风险持续升级",
+        "sha256": "6fd2e0d7517dc369e5df722a70285bded59479ed2e285fc99e64de1df03c00a3",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-23:长庆油田天然气产量连续五年超500亿立方米",
+        "sha256": "a320eb1520d57e14dd3fd5d677f3b515f51c840c5483add5de9afef3b528d105",
+        "publishedAt": "2026-12-23T02:10:16+08:00",
+        "origin": "digest/2026-12-23.json#8",
         "basis": "autoPublication"
       }
     ],
@@ -899,7 +920,6 @@
   },
   "unmatchedReceipts": {
     "digest": [
-      "digest/2026-12-16.json#2",
       "digest/2026-12-18.json#0",
       "digest/2026-12-18.json#1",
       "digest/2026-12-18.json#2",
@@ -922,7 +942,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 26
+      "denominator": 29
     },
     "views": {
       "sampled": 5,

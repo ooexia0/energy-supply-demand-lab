@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T19:39:15+08:00",
+  "updatedAt": "2026-12-23T02:09:43+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 2,
+  "matchedCount": 1,
   "items": [
     {
       "feedId": "arxiv_ai_power",
@@ -23,45 +23,6 @@
         "keySentences": []
       },
       "keySentences": []
-    },
-    {
-      "title": "Today in Energy",
-      "publisher": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
-      "date": "2026-12-18",
-      "snippet": "Data source: U.S. Energy Information Administration, Form EIA-860M , Monthly Update to Annual Electric Generator Report U.S. nuclear power plant operators plan to add about 1,049 megawatts of nuclear capacity additions through planned uprates by 2034, according to reports filed to us in our latest Preliminary Monthly E",
-      "feedId": "eia_today",
-      "defaultHotspot": "",
-      "defaultTopics": [
-        "电力供需",
-        "天然气",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {
-          "macro_power_energy": [
-            "110 MW",
-            "75 MW",
-            "150 MW",
-            "162 MW",
-            "2,740 MW",
-            "1,401 MW"
-          ],
-          "efficiency_ratio": [
-            "16% increase",
-            "14% increase"
-          ]
-        },
-        "keySentences": [
-          "The largest uprates in this region are expected at Catawba Unit 1, with an increase of 75 MW, and McGuire, units 1 and 2, with a total increase of 150 MW.",
-          "In the Northwest, the Energy Northwest plans a capacity uprate at the Columbia Generating Station of 162 MW in 2031—a 14% increase in its current summer capacity."
-        ]
-      },
-      "keySentences": [
-        "The largest uprates in this region are expected at Catawba Unit 1, with an increase of 75 MW, and McGuire, units 1 and 2, with a total increase of 150 MW.",
-        "In the Northwest, the Energy Northwest plans a capacity uprate at the Columbia Generating Station of 162 MW in 2031—a 14% increase in its current summer capacity."
-      ]
     }
   ]
 }
