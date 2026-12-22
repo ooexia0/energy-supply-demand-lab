@@ -1,10 +1,66 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T04:25:34+08:00",
+  "updatedAt": "2026-12-22T10:51:29+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 90,
-  "oaCount": 61,
+  "paperCount": 93,
+  "oaCount": 64,
   "papers": [
+    {
+      "id": "arxiv-2612.31937v1",
+      "title": "Every Watt Counts: Tracing Power Conversion Efficiency Losses from 'Grid to GPU' Under Fluctuating AI Training/Inference Loads",
+      "authors": [
+        "Heetarth Joshi",
+        "Fang Chen Lin",
+        "Ali Alenezi",
+        "Prasad Enjeti"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-19",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.31937v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.31937v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "AI training and inference workloads introduce repetitive load fluctuations, typically swinging from 1 pu to 0.2 pu at approximately 0.1Hz to 3Hz, that propagate through the cascaded power conversion stages of data centers, affecting their conversion efficiency. This paper presents an analytical and experimental investigation of power conversion efficiency under fluctuating AI loads. An energy-based cycle average methodology is proposed to estimate conversion efficiency under square wave loading. Experimental invest…",
+      "candidateHint": "Experimental investigations are performed on a laboratory scale 3kW AI rack using representative AI load profiles and controlled square wave loads with varying duty ratios, current excursions and fluctuation frequencies.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.31786v1",
+      "title": "Power Flexibility Aggregation of Distributed Energy Resources via Deformed Polytopes",
+      "authors": [
+        "Danyang Xu",
+        "Zeyu Liu",
+        "Kai Hou",
+        "Hongjie Jia"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-19",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.31786v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.31786v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Accurately and efficiently characterizing the aggregate flexibility of heterogeneous distributed energy resources (DERs) is essential for power system operation. To this end, this paper proposes a deformed polytope-based flexibility aggregation method, which allows asymmetric deformations of individual flexibility sets within a common deformation family while enabling exact Minkowski summation of the reshaped sets through algebraic addition of their right-hand-side (RHS) vectors. We first formulate a joint aggregat…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.31039v1",
       "title": "A Residential Heat-Pump Virtual Power Plant: Scalable Flexibility Aggregation and Dispatch for Wholesale Markets",
@@ -33,6 +89,33 @@
       ],
       "abstract": "Power systems with a growing share of intermittent renewable generation need increasing amounts of flexibility. Heat pumps create such a resource: the thermal inertia of buildings allows the heat pump's consumption to be shifted in time without sacrificing comfort. This flexibility can be exploited on wholesale energy markets by actively managing a fleet's day-ahead and imbalance market positions. Doing so is challenging, however: the aggregate flexibility of a heat-pump fleet has no tractable exact description and…",
       "candidateHint": "In simulation on a 200-home fleet over three Belgian winters, dispatch delivers the committed plan with an imbalance of about 11% of the committed energy.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.31678v1",
+      "title": "Large Language Models as Bidders in Electricity Markets: When They Raise Prices and Why",
+      "authors": [
+        "Costas Mylonas",
+        "Georgios Tsaousoglou",
+        "Emmanouel Varvarigos"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-18",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.31678v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.31678v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "Large language models (LLMs) are new candidates for automated bidding in electricity markets. This paper shows that, in a single-zone uniform-price auction, three open-weight LLMs price far above the one-round Nash equilibrium, and it explains why. Under an offer cap near the European day-ahead limit, median prices reach 9 to 55 times the highest equilibrium price, against 6 to 10 for Q-learning. Experiments test four hypotheses, changing one condition at a time. A pivotal-supplier explanation is rejected, because …",
+      "candidateHint": "When the LLMs are not provided with the market rules, 96% of their first bids lie at the midpoint of the allowable range.",
       "citedBy": 0
     },
     {
