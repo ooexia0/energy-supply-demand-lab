@@ -1,88 +1,62 @@
 {
-  "generatedAt": "2026-12-22T10:51:29+08:00",
-  "candidateCount": 3,
+  "generatedAt": "2026-12-22T11:23:44+08:00",
+  "candidateCount": 2,
   "items": [
     {
-      "id": "arxiv-2612.31937v1",
-      "title": "Every Watt Counts: Tracing Power Conversion Efficiency Losses from 'Grid to GPU' Under Fluctuating AI Training/Inference Loads",
+      "id": "cr-10.1016/j.gloei.2026.11.001",
+      "title": "Suppression of low- and medium-frequency oscillations and multi-objective optimal configuration of grid-forming direct-drive wind turbines under weak-grid conditions",
       "authors": [
-        "Heetarth Joshi",
-        "Fang Chen Lin",
-        "Ali Alenezi",
-        "Prasad Enjeti"
+        "Wang Yaxian",
+        "Wu Lizhen",
+        "Ma Xiping",
+        "Xian Long"
       ],
-      "journal": "arXiv Preprint (Power & AI Infrastructure)",
-      "pubDate": "2026-12-19",
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-18",
       "year": 2026,
-      "doi": "",
-      "url": "http://arxiv.org/abs/2612.31937v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.31937v1",
+      "doi": "10.1016/j.gloei.2026.11.001",
+      "url": "https://doi.org/10.1016/j.gloei.2026.11.001",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.11.001",
       "isOpenAccess": true,
-      "channel": "arXiv开放预印本",
+      "channel": "Crossref核心期刊目录",
       "domain": "硬科学",
       "topics": [
-        "数据中心与新型负荷特性"
+        "电力电量平衡与保供充裕度"
       ],
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "AI training and inference workloads introduce repetitive load fluctuations, typically swinging from 1 pu to 0.2 pu at approximately 0.1Hz to 3Hz, that propagate through the cascaded power conversion stages of data centers, affecting their conversion efficiency. This paper presents an analytical and experimental investigation of power conversion efficiency under fluctuating AI loads. An energy-based cycle average methodology is proposed to estimate conversion efficiency under square wave loading. Experimental invest…",
-      "candidateHint": "Experimental investigations are performed on a laboratory scale 3kW AI rack using representative AI load profiles and controlled square wave loads with varying duty ratios, current excursions and fluctuation frequencies.",
-      "citedBy": 0
-    },
-    {
-      "id": "arxiv-2612.31786v1",
-      "title": "Power Flexibility Aggregation of Distributed Energy Resources via Deformed Polytopes",
-      "authors": [
-        "Danyang Xu",
-        "Zeyu Liu",
-        "Kai Hou",
-        "Hongjie Jia"
-      ],
-      "journal": "arXiv Preprint (Power & AI Infrastructure)",
-      "pubDate": "2026-12-19",
-      "year": 2026,
-      "doi": "",
-      "url": "http://arxiv.org/abs/2612.31786v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.31786v1",
-      "isOpenAccess": true,
-      "channel": "arXiv开放预印本",
-      "domain": "硬科学",
-      "topics": [
-        "需求侧灵活性与虚拟电厂"
-      ],
-      "methods": [
-        "理论与机制分析"
-      ],
-      "abstract": "Accurately and efficiently characterizing the aggregate flexibility of heterogeneous distributed energy resources (DERs) is essential for power system operation. To this end, this paper proposes a deformed polytope-based flexibility aggregation method, which allows asymmetric deformations of individual flexibility sets within a common deformation family while enabling exact Minkowski summation of the reshaped sets through algebraic addition of their right-hand-side (RHS) vectors. We first formulate a joint aggregat…",
+      "abstract": "",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "arxiv-2612.31678v1",
-      "title": "Large Language Models as Bidders in Electricity Markets: When They Raise Prices and Why",
+      "id": "cr-10.1016/j.gloei.2026.12.001",
+      "title": "Optimization of integrated energy systems: Enhancing demand response and carbon tax strategies",
       "authors": [
-        "Costas Mylonas",
-        "Georgios Tsaousoglou",
-        "Emmanouel Varvarigos"
+        "Du Pengcheng",
+        "Zhang Dongdong",
+        "Liu Tianhao",
+        "Zhu Hongyu"
       ],
-      "journal": "arXiv Preprint (Power & AI Infrastructure)",
-      "pubDate": "2026-12-18",
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-22",
       "year": 2026,
-      "doi": "",
-      "url": "http://arxiv.org/abs/2612.31678v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.31678v1",
+      "doi": "10.1016/j.gloei.2026.12.001",
+      "url": "https://doi.org/10.1016/j.gloei.2026.12.001",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.12.001",
       "isOpenAccess": true,
-      "channel": "arXiv开放预印本",
-      "domain": "软科学",
+      "channel": "Crossref核心期刊目录",
+      "domain": "软硬交叉",
       "topics": [
+        "需求侧灵活性与虚拟电厂",
         "电力市场机制与能源政策"
       ],
       "methods": [
-        "市场均衡与博弈分析"
+        "随机与概率规划优化"
       ],
-      "abstract": "Large language models (LLMs) are new candidates for automated bidding in electricity markets. This paper shows that, in a single-zone uniform-price auction, three open-weight LLMs price far above the one-round Nash equilibrium, and it explains why. Under an offer cap near the European day-ahead limit, median prices reach 9 to 55 times the highest equilibrium price, against 6 to 10 for Q-learning. Experiments test four hypotheses, changing one condition at a time. A pivotal-supplier explanation is rejected, because …",
-      "candidateHint": "When the LLMs are not provided with the market rules, 96% of their first bids lie at the midpoint of the allowable range.",
+      "abstract": "",
+      "candidateHint": "",
       "citedBy": 0
     }
   ]

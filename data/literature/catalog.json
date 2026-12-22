@@ -1,10 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T10:51:29+08:00",
+  "updatedAt": "2026-12-22T11:23:44+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 93,
-  "oaCount": 64,
+  "paperCount": 95,
+  "oaCount": 66,
   "papers": [
+    {
+      "id": "cr-10.1016/j.gloei.2026.12.001",
+      "title": "Optimization of integrated energy systems: Enhancing demand response and carbon tax strategies",
+      "authors": [
+        "Du Pengcheng",
+        "Zhang Dongdong",
+        "Liu Tianhao",
+        "Zhu Hongyu"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-22",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.12.001",
+      "url": "https://doi.org/10.1016/j.gloei.2026.12.001",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.12.001",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.31937v1",
       "title": "Every Watt Counts: Tracing Power Conversion Efficiency Losses from 'Grid to GPU' Under Fluctuating AI Training/Inference Loads",
@@ -116,6 +145,34 @@
       ],
       "abstract": "Large language models (LLMs) are new candidates for automated bidding in electricity markets. This paper shows that, in a single-zone uniform-price auction, three open-weight LLMs price far above the one-round Nash equilibrium, and it explains why. Under an offer cap near the European day-ahead limit, median prices reach 9 to 55 times the highest equilibrium price, against 6 to 10 for Q-learning. Experiments test four hypotheses, changing one condition at a time. A pivotal-supplier explanation is rejected, because …",
       "candidateHint": "When the LLMs are not provided with the market rules, 96% of their first bids lie at the midpoint of the allowable range.",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.gloei.2026.11.001",
+      "title": "Suppression of low- and medium-frequency oscillations and multi-objective optimal configuration of grid-forming direct-drive wind turbines under weak-grid conditions",
+      "authors": [
+        "Wang Yaxian",
+        "Wu Lizhen",
+        "Ma Xiping",
+        "Xian Long"
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-12-18",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.11.001",
+      "url": "https://doi.org/10.1016/j.gloei.2026.11.001",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.11.001",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
       "citedBy": 0
     },
     {
@@ -1588,7 +1645,7 @@
       ],
       "abstract": "The rapid growth of artificial intelligence (AI) is driving an unprecedented increase in the electricity demand of AI data centers, raising emerging challenges for electric power grids. Understanding the characteristics of AI data-center loads and their interactions with the grid is therefore critical for ensuring both reliable power-system operation and sustainable AI development. This paper provides a comprehensive review and vision of this evolving landscape. Specifically, this paper (1) presents an overview of …",
       "candidateHint": "",
-      "citedBy": 207
+      "citedBy": 222
     },
     {
       "id": "cr-10.1016/j.joule.2026.102547",
@@ -1783,7 +1840,7 @@
       ],
       "abstract": "This study investigates the differing trajectories of carbon dioxide (CO 2 ) emissions decoupling in the European Union (EU) and Gulf Cooperation Council (GCC) countries from 1990 to 2023. Using the Decoupling Consistency Index (DCI) in conjunction with the Logarithmic Mean Divisia Index (LMDI) decomposition, we analyze the contributions of CO 2 , energy intensity, economic growth, and population to emissions changes across distinct periods. The results reveal that the EU has achieved absolute decoupling, driven by…",
       "candidateHint": "",
-      "citedBy": 62
+      "citedBy": 63
     },
     {
       "id": "cr-10.17775/cseejpes.2022.02620",
@@ -1966,7 +2023,7 @@
       "authors": [
         "Russell McKenna",
         "Johan Lilliestam",
-        "Heidi Heinrichs",
+        "Heidi Ursula Heinrichs",
         "Jann Michael Weinand"
       ],
       "journal": "Joule",
@@ -1986,7 +2043,7 @@
       ],
       "abstract": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity. Although fully commercial, many challenges remain in achieving the required scale-up, relating to integrating wind farms into wider technical, economic, social, and natural systems. We review the main challenges, outline existing solutions, and propose future research needed to overcome existing problems. Although the techno-economic challenges of grid and market integration are seen as s…",
       "candidateHint": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity.",
-      "citedBy": 184
+      "citedBy": 192
     },
     {
       "id": "oa-10.1038/s41467-024-54853-3",
@@ -2016,7 +2073,7 @@
       ],
       "abstract": "As energy systems transform to rely on renewable energy and electrification to mitigate climate change, they encounter stronger year-to-year variability in energy supply and demand. Yet, most infrastructure planning relies on a single weather year, risking a potential lack of robustness. In this paper, we optimize capacity layouts for a European energy system under net-zero CO2 emissions for 62 different weather years. Subsequently, we fix the layouts and optimize their operation in every other weather year to asse…",
       "candidateHint": "Our analysis shows a variation of ± 10% in total system costs across weather years.",
-      "citedBy": 123
+      "citedBy": 127
     },
     {
       "id": "oa-10.1016/j.enbuild.2024.115067",
@@ -2024,7 +2081,7 @@
       "authors": [
         "Liana Toderean",
         "Tudor Cioara",
-        "Ionut Manuel Anghel",
+        "Ionuț Anghel",
         "Elissaios Sarmas"
       ],
       "journal": "Energy and Buildings",
@@ -2044,7 +2101,7 @@
       ],
       "abstract": "This paper provides a comprehensive overview and analysis of state-of-the-art technological advancements in building integration in smart grids, with a focus on enabling their participation in demand response (DR). We consolidate knowledge from high-quality sources on the main research topics, helping researchers, building owners, and energy stakeholders to stay informed about the latest developments, trends, and best practices in the field. Our review covers reputable journals papers that offer technological enabl…",
       "candidateHint": "",
-      "citedBy": 129
+      "citedBy": 131
     },
     {
       "id": "oa-10.1093/biosci/biae087",
@@ -2075,7 +2132,7 @@
       ],
       "abstract": "We are on the brink of an irreversible climate disaster. This is a global emergency beyond any doubt. Much of the very fabric of life on Earth is imperiled. We are stepping into a critical and unpredictable new phase of the climate crisis. For many years, scientists, including a group of more than 15,000, have sounded the alarm about the impending dangers of climate change driven by increasing greenhouse gas emissions and ecosystem change (Ripple et al. 2020). For half a century, global warming has been correctly p…",
       "candidateHint": "As of 2022, global fossil fuel combustion and industrial processes account for approximately 90% of these emissions, whereas land-use change, primarily deforestation, accounts for approximately 10% (supplemental figure S2).",
-      "citedBy": 657
+      "citedBy": 670
     },
     {
       "id": "oa-10.1038/s41558-024-02104-0",
@@ -2102,7 +2159,7 @@
       ],
       "abstract": "Climate change mitigation requires the large-scale deployment of carbon capture and storage (CCS). Recent plans indicate an eight-fold increase in CCS capacity by 2030, yet the feasibility of CCS expansion is debated. Using historical growth of CCS and other policy-driven technologies, we show that if plans double between 2023 and 2025 and their failure rates decrease by half, CCS could reach 0.37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways. Staying on-track to 2 °C would r…",
       "candidateHint": "37 GtCO2 yr-1 by 2030-lower than most 1.5 °C pathways but higher than most 2 °C pathways.",
-      "citedBy": 266
+      "citedBy": 272
     },
     {
       "id": "oa-10.51594/estj.v5i8.1460",
@@ -2132,13 +2189,13 @@
       ],
       "abstract": "The transition towards sustainable energy systems necessitates robust policy and regulatory frameworks to support the deployment of renewable energy microgrids and energy storage systems. This paper provides an overview of the critical components and benefits of these frameworks in facilitating the integration of renewable energy technologies. Renewable energy microgrids, which can operate independently or in conjunction with the main power grid, offer significant advantages in enhancing energy security, resilience…",
       "candidateHint": "",
-      "citedBy": 147
+      "citedBy": 150
     },
     {
       "id": "oa-10.1016/j.adapen.2024.100185",
       "title": "Planning reliable wind- and solar-based electricity systems",
       "authors": [
-        "Tyler Ruggles",
+        "Tyler H. Ruggles",
         "Edgar Virgüez",
         "Natasha D. Reich",
         "Jacqueline A. Dowling"
@@ -2162,7 +2219,7 @@
       ],
       "abstract": "Resource adequacy, or ensuring that electricity supply reliably meets demand, is more challenging for wind- and solar-based electricity systems than fossil-fuel-based ones. Here, we investigate how the number of years of past weather data used in designing least-cost systems relying on wind, solar, and energy storage affects resource adequacy. We find that nearly 40 years of weather data are required to plan highly reliable systems (e.g., zero lost load over a decade). In comparison, this same adequacy could be att…",
       "candidateHint": "In comparison, this same adequacy could be attained with 15 years of weather data when additionally allowing traditional dispatchable generation to supply 5 % of electricity demand.",
-      "citedBy": 96
+      "citedBy": 102
     },
     {
       "id": "oa-10.1049/stg2.12185",
@@ -2219,7 +2276,7 @@
       ],
       "abstract": "The increasing occurrence of severe vulnerabilities, such as natural catastrophes and man-made attacks, has resulted in a corresponding rise in power outages on a global scale. Given the growing recognition of such exceptional occurrences, there is a pressing need to examine the matters pertaining to resilience and the mitigation of risks. This study presents a comprehensive overview of the current state-of-the-art in power system resiliency, as well as an exploration of the measures required to ensure a sustainabl…",
       "candidateHint": "",
-      "citedBy": 165
+      "citedBy": 170
     },
     {
       "id": "oa-10.1016/j.ijhydene.2024.06.342",
@@ -2248,7 +2305,7 @@
       ],
       "abstract": "The global shift toward sustainable energy solutions emphasises the urgent need to harness renewable sources for green hydrogen production, presenting a critical opportunity in the transition to a low-carbon economy. Despite its potential, integrating renewable energy with electrolysis to produce green hydrogen faces significant technological and economic challenges, particularly in achieving high efficiency and cost-effectiveness at scale. This review systematically examines the latest advancements in electrolysis…",
       "candidateHint": "",
-      "citedBy": 542
+      "citedBy": 549
     },
     {
       "id": "oa-10.1016/j.apenergy.2024.123749",
@@ -2303,7 +2360,7 @@
       ],
       "abstract": "We scrutinize the environmental policies' efficacy in reducing ecological footprint by interweaving two other vibrant parameters of environmental degradation mitigation, i.e., renewable energy sources and innovation. To this end, we apply a Cross-Sectional Autoregressive Distributed Lags (CS-ARDL) approach to analyze panel time-series data (1990–2018) in the context of OECD countries. Our analysis shows that environmental policy significantly reduces ecological footprint through renewable energy and innovation chan…",
       "candidateHint": "",
-      "citedBy": 109
+      "citedBy": 110
     },
     {
       "id": "oa-10.1016/j.scs.2024.105570",
@@ -2332,7 +2389,7 @@
       ],
       "abstract": "The study investigates the impact of data normalization on the prediction of electricity consumption in buildings using four multilayer Artificial Neural Networks (ANN) algorithms: Long Short-Term Memory Networks (LSTM), Levenberg–Marquardt Back-propagation (LMBP), Recurrent Neural Networks (RNN), and General Regression Neural Network (GRNN). Four data normalization approaches, Min-Max Scaling, Mean, Z-score, and Gaussian function were assessed on experimental datasets. The LSTM algorithm, when combined with Min-Ma…",
       "candidateHint": "",
-      "citedBy": 404
+      "citedBy": 409
     },
     {
       "id": "oazh-W3205653965",
