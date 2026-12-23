@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W52",
-  "windowStart": "2026-12-17",
-  "windowEnd": "2026-12-23",
+  "windowStart": "2026-12-18",
+  "windowEnd": "2026-12-24",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,54 +17,12 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 29,
+    "digest7d": 31,
     "views7d": 84,
     "policies7d": 14
   },
   "population": {
     "digest": [
-      {
-        "id": "2026-12-17:南方电网启动低温雨雪冰冻四级应急响应",
-        "sha256": "b51495522389cbb8c28f1e4228815f42ca761e7f18d18fe233a67eccb3f0f5dd",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#2",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-17:晋陕蒙新五家煤炭交易机构上线跨区域交易商互认",
-        "sha256": "14c2ed491a6ea943784d370a3aaaf6786a2966f2be2dcd326a3f640d876d5bcd",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#3",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-17:习近平在二十国集团峰会提出全球能源富足四点主张",
-        "sha256": "1ecc88c92acb66065cf19d43f1ded84e4e43c00db6d8d4e093d4542f243d6541",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-17:霍尔木兹海峡油轮遇袭增多、中东发运暂近战前水平",
-        "sha256": "cdd2279ea9b349247b483431030e9754defe451764d67f7d131d510af2aa1a4e",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#5",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-17:高盛预计霍尔木兹海峡绕行管道投资将加快",
-        "sha256": "f22cb975ef0aec4e8fd71e3db7382cf01ea133306e691e4dfb013b73bf160df2",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#6",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-17:美国得州、路易斯安那州推进算力中心配套燃气电源审批",
-        "sha256": "67db6f7e836384a81ac677f321eb60b53b40ad49f0e821b71fb25b9a69dd2de1",
-        "publishedAt": "2026-12-17T04:27:01+08:00",
-        "origin": "digest/2026-12-17.json#7",
-        "basis": "autoPublication"
-      },
       {
         "id": "2026-12-19:全国能源工作会议召开 全年用电量预计达10.8万亿千瓦时",
         "sha256": "fd1a0482f24632f231e224b792ae85003a4a62c0b0d9d00efae33b59b232cc66",
@@ -224,6 +182,62 @@
         "sha256": "a320eb1520d57e14dd3fd5d677f3b515f51c840c5483add5de9afef3b528d105",
         "publishedAt": "2026-12-23T02:10:16+08:00",
         "origin": "digest/2026-12-23.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:电力法修订草案将电力市场单列专章 统一电力市场法治根基加快筑牢",
+        "sha256": "520d61835c42488c85731d87e46848883777a0557d50b12fb17e1d59ca1e77a7",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:海南印发电力零售市场实施细则 中长期现货零售规则齐备",
+        "sha256": "f6d7ca3a43e74e552f033fef9d281095e8b65c94bfe60fbc4475b0282222c5d6",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:藏粤直流贡山段建设全面推进 年送大湾区绿电超430亿千瓦时",
+        "sha256": "18725cacd404a1ed3f6f0af05ac8113a474381284b48aa1d82e62c236612b485",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:国家能源局建立新型电网建设调度协调机制 部署2027年工作",
+        "sha256": "5add123ac72e5faedc5b3127e6d1c08861a7dfb51749a7fbb12006f230a079aa",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:湖南积极应对入冬首轮低温雨雪冰冻 度冬保供进入实战检验期",
+        "sha256": "6147038bfd99067086cc67c8bfb42683c9ef5f2e1a12b3d9d9229d634ebd8b2d",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:东北三省冬季负荷屡创新高 区域互济与省间现货协同保供",
+        "sha256": "0d33756435ee77880534b31391e638a7bc1ddfa704719d7a355d142d18da0def",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:11月末港口5500大卡动力煤价1016元/吨 环比微涨1元",
+        "sha256": "20de7e359682f6b7bfbe1cdd4aa01b0f51179a0ac112ebac37fdb436250b3a5a",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-24:霍尔木兹海峡四艘油轮遇袭 国际油价当日回落约3%",
+        "sha256": "0bdd692548497ccbec1d8ac30f50689096157817623dcc49a36bf3347dcb0c2d",
+        "publishedAt": "2026-12-24T02:04:40+08:00",
+        "origin": "digest/2026-12-24.json#7",
         "basis": "autoPublication"
       }
     ],
@@ -942,7 +956,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 29
+      "denominator": 31
     },
     "views": {
       "sampled": 5,
@@ -954,34 +968,6 @@
     }
   },
   "sampledDigest": [
-    {
-      "title": "美国得州、路易斯安那州推进算力中心配套燃气电源审批",
-      "summary": "美国得克萨斯州监管机构12月16日核准雪佛龙与合资方Joulent建设大型燃气电厂，为微软在二叠纪盆地的大型数据中心供电。路易斯安那州公共服务委员会同日就Meta与Entergy在里奇兰堂区配套建设七座燃气电厂、电池储能及输电设施方案进行表决，据公开报道投资约150亿美元；反对意见集中于电价负担和输电线路征地。大型算力负荷正带动配套燃气电源和输变电设施建设，成本分摊、土地征用与审批周期成为算力配套电源项目落地的主要约束。",
-      "topics": [
-        "电力工程",
-        "电力供需",
-        "国际"
-      ],
-      "sources": [
-        {
-          "title": "Chevron wins Texas regulator permit approval for data center power plant",
-          "publisher": "Reuters",
-          "date": "2026-12-17 01:09",
-          "url": "https://www.reuters.com/business/energy/chevron-wins-texas-regulator-permit-approval-data-center-power-plant-2026-12-16/"
-        }
-      ],
-      "region": "全球",
-      "hotspot": "aidc-power-2026",
-      "projectStage": "规划核准",
-      "publishedAt": "2026-12-17T04:27:01+08:00",
-      "sha256": "67db6f7e836384a81ac677f321eb60b53b40ad49f0e821b71fb25b9a69dd2de1",
-      "origin": "digest/2026-12-17.json#7",
-      "basis": "autoPublication",
-      "date": "2026-12-17",
-      "id": "2026-12-17:美国得州、路易斯安那州推进算力中心配套燃气电源审批",
-      "url": "https://www.reuters.com/business/energy/chevron-wins-texas-regulator-permit-approval-data-center-power-plant-2026-12-16/",
-      "publisher": "Reuters"
-    },
     {
       "title": "三门核电3号机组启动首次装料 向建成投产迈出关键一步",
       "summary": "12月18日15时10分，中核集团三门核电3号机组启动首次核燃料装载，157组燃料组件将装入反应堆堆芯，标志二期工程向建成投产目标迈出关键一步。机组采用CAP1000三代核电技术，单机装机容量125万千瓦，是我国CAP系列三代核电技术首堆工程，装料后将依次开展临界前试验、首次临界、首次并网和功率提升试验。三门核电规划建设6台百万千瓦级核电机组，二期3、4号机组建成投产后，全厂年发电量将超过400亿千瓦时，每年可减少二氧化碳排放约3000万吨。机组投产将增强区域支撑性电源保障能力。",
@@ -1087,6 +1073,31 @@
       "id": "2026-12-19:前10月全国电力市场交易电量同比增18.3%",
       "url": "https://www.nea.gov.cn/20261218/6555dffe9b7c4ef089bbc39441b7a4d9/c.html",
       "publisher": "国家能源局"
+    },
+    {
+      "title": "重庆独立储能以“报量报价”方式参与电力现货市场",
+      "summary": "重庆完善电力现货交易规则，独立储能以“报量报价”方式参与现货市场。近日发布的《重庆电力现货交易实施细则（V3.0）》按主体分类施策：直调常规燃煤机组、新能源场站、燃气机组、具备自动发电控制的直调水电和独立储能以“报量报价”方式参与，新能源场站和独立储能可按自然月自愿选择参与日前市场；非直调新能源、分布式新能源原则上作为价格接受者，具备功率预测和“四可”条件后可独立或聚合参与。独立储能容量租赁不影响其全电量参与现货市场，细则设置缺省申报参数机制。规则落地有助于发挥储能分时价格信号作用，增强重庆电力平衡调节能力。",
+      "topics": [
+        "电力市场"
+      ],
+      "sources": [
+        {
+          "title": "重庆独立储能以“报量报价”方式参与现货市场",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-22 15:06",
+          "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261222_1934598.html"
+        }
+      ],
+      "region": "重庆",
+      "hotspot": "grid-storage-15fyp-2026",
+      "publishedAt": "2026-12-23T02:10:16+08:00",
+      "sha256": "60c68cf0b14fe0adc79b3b6f5c536ed405955f323ecaf235ea10b6469be5a6d4",
+      "origin": "digest/2026-12-23.json#5",
+      "basis": "autoPublication",
+      "date": "2026-12-23",
+      "id": "2026-12-23:重庆独立储能以“报量报价”方式参与电力现货市场",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261222_1934598.html",
+      "publisher": "中国能源新闻网"
     }
   ],
   "sampledViews": [
