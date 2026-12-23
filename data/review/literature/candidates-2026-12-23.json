@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-23T19:31:09+08:00",
+  "candidateCount": 1,
+  "items": [
+    {
+      "id": "arxiv-2612.36325v1",
+      "title": "A Physically Consistent Gradient-Boosted Surrogate for Adequacy Assessment in Wind-Integrated Power Systems with Battery Storage",
+      "authors": [
+        "Samita Rani Pani",
+        "Pallav Kumar Bera"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-22",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.36325v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.36325v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "Large-scale probabilistic adequacy studies, particularly chronological simulations, are computationally costly, which motivates machine-learning surrogates that predict loss-of-load hours (LOLH), loss-of-load expectation (LOLE) and expected energy not supplied (EENS) rapidly. This paper trains gradient-boosted surrogates on 10000 stochastically generated scenarios sampled around the adequacy standard, each combining a 32-unit conventional fleet, a Weibull-distributed wind resource and a battery energy storage syste…",
+      "candidateHint": "995 and a median error of 5-8%, and classifies compliance with the 3 h/yr and 0.",
+      "citedBy": 0
+    }
+  ]
+}

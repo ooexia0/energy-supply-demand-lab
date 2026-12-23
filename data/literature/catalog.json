@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T09:37:16+08:00",
+  "updatedAt": "2026-12-23T19:31:09+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 101,
-  "oaCount": 72,
+  "paperCount": 102,
+  "oaCount": 73,
   "papers": [
     {
       "id": "cr-10.1016/j.gloei.2026.12.001",
@@ -32,6 +32,33 @@
       ],
       "abstract": "",
       "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.36325v1",
+      "title": "A Physically Consistent Gradient-Boosted Surrogate for Adequacy Assessment in Wind-Integrated Power Systems with Battery Storage",
+      "authors": [
+        "Samita Rani Pani",
+        "Pallav Kumar Bera"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-22",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.36325v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.36325v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "Large-scale probabilistic adequacy studies, particularly chronological simulations, are computationally costly, which motivates machine-learning surrogates that predict loss-of-load hours (LOLH), loss-of-load expectation (LOLE) and expected energy not supplied (EENS) rapidly. This paper trains gradient-boosted surrogates on 10000 stochastically generated scenarios sampled around the adequacy standard, each combining a 32-unit conventional fleet, a Weibull-distributed wind resource and a battery energy storage syste…",
+      "candidateHint": "995 and a median error of 5-8%, and classifies compliance with the 3 h/yr and 0.",
       "citedBy": 0
     },
     {
