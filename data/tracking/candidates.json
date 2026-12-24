@@ -3,6 +3,29 @@
   "asOf": "2026-12-24",
   "candidates": [
     {
+      "id": "lead-679dfcb399c9adf3e2f5",
+      "projectId": null,
+      "region": "gz",
+      "title": "省能源局关于贵州鸿熙矿业有限公司威宁县炉山镇连昌煤矿产能置换的公示 2026-12-24",
+      "type": "置换",
+      "signals": [
+        "置换"
+      ],
+      "source": "贵州省能源局",
+      "url": "https://nyj.guizhou.gov.cn/xwzx/gsgg/202612/t20261224_91236056.html",
+      "published": "2026-12-24",
+      "firstSeen": "2026-12-24",
+      "evidence": [
+        {
+          "source": "贵州省能源局",
+          "url": "https://nyj.guizhou.gov.cn/xwzx/gsgg/202612/t20261224_91236056.html",
+          "published": "2026-12-24",
+          "firstSeen": "2026-12-24"
+        }
+      ],
+      "summary": "涉及置换。分别核实旧线退出和新线投产。"
+    },
+    {
       "id": "lead-84a35059a1619fb4a675",
       "projectId": null,
       "region": "gx",

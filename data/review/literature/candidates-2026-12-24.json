@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-24T19:34:08+08:00",
+  "candidateCount": 6,
+  "items": [
+    {
+      "id": "arxiv-2612.39663v1",
+      "title": "Screening Generator Exposure to Oscillating Data Center Loads: A Power Fluctuation Distribution Metric and Its Validity Limits",
+      "authors": [
+        "Shuchismita Biswas",
+        "Antos C. Varghese",
+        "Sameer Nekkalapu",
+        "Brett Ross"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-23",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.39663v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.39663v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Cyclic loads from hyperscale data centers training large language models can excite torsional oscillations that accumulate fatigue on generator shafts. To take appropriate monitoring and mitigation actions, utilities need efficient methods to identify the units most exposed to load-induced power fluctuations. Screening metrics proposed in prior work (e.g., unit interaction factor and current-gain-based load sharing) were developed for closed-loop subsynchronous interactions or assume radial connections, and can und…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.39336v1",
+      "title": "Multi-Stage Data Center-Grid Co-Expansion with Interacting Decision-Dependent Uncertainties",
+      "authors": [
+        "Ruizhang Yang",
+        "Hao Zhu",
+        "Charalambos Konstantinou"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-23",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.39336v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.39336v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "Expanding artificial intelligence (AI) data centers (DCs) changes both computing capacity and the disturbances the grid must accommodate. The planning value of anticipating one disturbance can therefore depend on which other risks influence investment. We develop a multi-stage robust DC--grid co-expansion framework incorporating four interacting channels of decision-dependent uncertainty (DDU). Computing expansion affects future workloads and synchronized power deviations, while renewable investment and progressive…",
+      "candidateHint": "Relative to planning with frozen exposures, full-DDU planning reduces discounted costs by 40.74% on IEEE RTS-24 and 6.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.39238v1",
+      "title": "Coordinated Cross-Condition Dynamic Modeling of Power Systems via Hierarchical Neural Structured Differential Equations",
+      "authors": [
+        "Weicheng Liu",
+        "Mengkai Hu",
+        "Di Liu",
+        "Zhanhe Li"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-23",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.39238v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.39238v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Large fluctuations in renewable generation broaden the operating range of power systems, making it difficult to model nonlinear device responses and their changing electrical interactions across operating conditions. This paper proposes a hierarchical neural structured differential equation (HNSDE) framework for coordinated dynamic modeling across operating conditions. Neural functions describe state evolution and port power along physical pathways within each device. Coupling these functions through differentiable…",
+      "candidateHint": "On a nine-bus prototype and a Guangdong grid model, mean normalized root-mean-square errors for electromechanical states are 0.917% and 1.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.38551v1",
+      "title": "Cross-Scenario Power System Trajectory Prediction With Hierarchical Neural Structured Differential Equations",
+      "authors": [
+        "Weicheng Liu",
+        "Di Liu",
+        "Zhanhe Li",
+        "Mengkai Hu"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-23",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.38551v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.38551v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Power system transients vary with renewable output and combinations of contingencies and network topologies. Neural predictors often encode nonlinear device dynamics and scenario-specific electrical coupling jointly, limiting generalization. For cross-scenario prediction from limited data, we propose a hierarchical neural structured differential equation (HNSDE) network based on node-network coupling. Physical-state neural nodes learn nonlinear device responses to electrical excitation across scenarios. An analytic…",
+      "candidateHint": "For these unseen generation and load patterns, the normalized root-mean-square error in electromechanical states is 0.216%.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.38466v1",
+      "title": "Recovering Secure AC Operating Points for Operational Simulation in Large-Scale Power Systems",
+      "authors": [
+        "Min Yang",
+        "Jiaxin Wang",
+        "Xiao Cai",
+        "Runpu Tang"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-23",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.38466v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.38466v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "A comprehensive analysis of operational simulation for large-scale power systems is fundamentally grounded in operating points that satisfy both power flow equations and security constraints. As renewable penetration increases, operating patterns become increasingly complex and diversified, significantly complicating the efficient acquisition of solutions that are simultaneously AC-feasible and operationally valid. Such operating points are referred to as secure AC operating points. To efficiently obtain secure AC …",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.37968v1",
+      "title": "Inventory-Position Reduction for Battery Offers Under Linear-Ramp Dispatch",
+      "authors": [
+        "Fanxing Ning",
+        "Jianguo Zhu"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-22",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.37968v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.37968v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "A battery in Australia's National Electricity Market ramps linearly to a new power target every 5 min and is settled on the energy under the ramp, so half of each target's energy settles at the next interval's price. Step valuation treats each target as constant power over its interval and prices this energy at the current price; dynamic programming needs the present power as a second state variable to price it correctly. This paper proposes the inventory-position reduction, which replaces both state variables by t…",
+      "candidateHint": "In a 1004-day simulation, the reduction earns 7.0% more profit than step valuation in the four mainland regions and is noninferior to two-dimensional dynamic programming with a median of 81% less computing time.",
+      "citedBy": 0
+    }
+  ]
+}
