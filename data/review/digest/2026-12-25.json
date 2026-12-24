@@ -1,0 +1,997 @@
+{
+ "date": "2026-12-25",
+ "status": "partial",
+ "items": [
+  {
+   "title": "全国发电装机达42.0亿千瓦 利用小时同比下降224小时",
+   "summary": "12月24日，国家能源局发布1—11月份全国电力统计数据。截至11月底，全国累计发电装机容量42.0亿千瓦，同比增长10.8%；其中太阳能发电装机13.4亿千瓦、同比增长15.7%，风电装机7.2亿千瓦、同比增长20.0%，新能源装机延续两位数增长。1—11月份，全国发电设备累计平均利用2633小时，比上年同期降低224小时。装机较快扩张与利用小时同比下降并存，反映新能源大规模并网后电源结构和出力特性深刻变化，电量平衡裕度相对充裕与高峰时段可靠出力不足的矛盾并存，对支撑性调节电源和系统灵活调节能力提出更高要求。",
+   "topics": [
+    "电力供需",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "装机与利用小时数据以国家能源局发布为准；分类型利用小时未公布，引用时注意与中电联口径衔接。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "国家能源局发布2026年1-11月份全国电力统计数据",
+     "publisher": "国家能源局",
+     "date": "2026-12-24 16:35",
+     "url": "https://www.nea.gov.cn/20261224/824aa8efe2e04c9c827b4e6d833a9574/c.html",
+     "feed": "国家能源局·官网发布"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "6139129ba9139effc9d3703e5e781e2c625e0943fcc1ae1de0a6046d4e32f5b9"
+   }
+  },
+  {
+   "title": "充电枪总数达2606.6万个 充换电服务业用电增长57.1%",
+   "summary": "国家能源局数据显示，截至2026年11月底，全国电动汽车充电基础设施（枪）总数达2606.6万个，支撑5500万辆汽车的充电需要。今年前11个月，全国充换电服务业用电量1697亿千瓦时，同比增长57.1%，明显高于3.7%的全社会用电增速，成为拉动用电增长的重要力量。同期，光伏发电装机历史性超越煤电、成为装机第一大电源，煤电发电量占比降至50%以下。充换电等新业态用电加快从“边际增量”成长为“核心增量”，既拉动全社会用电增长，也通过以电代油降低交通领域石油依赖，有助于增强能源供应保障韧性。",
+   "topics": [
+    "电力供需",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "充电枪数量与充换电用电量源自国家能源局；3.7%为前11个月全国全社会用电增速口径。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "2600万个充电枪算出中国能源安全账",
+     "publisher": "中国新闻网",
+     "date": "2026-12-24 13:42",
+     "url": "https://www.chinanews.com.cn/cj/2026/12-24/10754038.shtml",
+     "feed": "中国新闻网·财经能源"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "5a92d2ef7ae2f48935a79a09f35774c74ff79c76f9320362579a5a348885c742"
+   }
+  },
+  {
+   "title": "云南新能源成为第一大电源 西电东送前11月增送87亿千瓦时",
+   "summary": "截至11月底，云南能源装机总量超1.83亿千瓦，绿色能源装机超1.66亿千瓦、占比约91%，规模位列全国第三；新能源超越水电成为全省第一大电源，能源结构由“水电独大”迈向“水新协同、多能互补”。前11个月，全省全社会用电量2796亿千瓦时、同比增长4.9%，其中第二产业用电量2018亿千瓦时、增长3.9%，发电量4619亿千瓦时、增长1.6%。面对流域来水偏枯，云南统筹“水火风光储”协同发力，建成27项500千伏输变电工程，加快抽水蓄能与共享储能建设，前11月西电东送较计划增送87亿千瓦时，守牢“不拉闸限电”底线。",
+   "topics": [
+    "电力供需",
+    "新能源",
+    "电力工程"
+   ],
+   "projectStage": null,
+   "region": "云南",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "云南装机、用电与西电东送数据为省级口径；条目为年度综合综述，涉及工程建成、抽蓄与共享储能投运等多阶段进展，projectStage按null处理。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "2026云南经济观察丨绿电成势产业向新- 云南新闻",
+     "publisher": "云南日报",
+     "date": "2026-12-24 21:38",
+     "url": "http://www.yndaily.com/html/2026/yunxinwen_1224/147676.html",
+     "feed": "电力供需"
+    }
+   ]
+  },
+  {
+   "title": "动力煤价格涨破1100元/吨 寒潮降温与库存偏低叠加",
+   "summary": "12月24日，国内动力煤价格涨破1100元/吨整数关口，市场分析认为本轮上涨主要受寒潮降温、库存偏低等因素叠加带动。近期多地出现强降雪、大幅降温过程，取暖用能需求快速释放，叠加电厂库存处于相对低位，电煤阶段性补库需求集中释放。动力煤价格上行将直接推高迎峰度冬期间煤电燃料成本，需密切关注电煤中长期合同履约与重点电厂存煤水平，统筹做好运力衔接与储备调节，防范阶段性、区域性电煤供应偏紧影响顶峰发电能力。",
+   "topics": [
+    "煤炭",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "winter-supply-2026",
+   "confidence": "medium",
+   "reviewNote": "仅有标题信息，具体煤种、热值、库存与日耗水平未见正文，定量引用前需向市场机构核实。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "动力煤涨破1100元整数关口！寒潮低库存共振",
+     "publisher": "大河财立方",
+     "date": "2026-12-24 21:17",
+     "url": "https://www.dahecube.com/live/915114.html",
+     "feed": "燃料价格"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "f19421c4edc03b1b1d93d559ad8252f62197c27ea321fc7d119c37c08413f078"
+   }
+  },
+  {
+   "title": "霍尔木兹海峡附近油轮遇袭 海湾能源运输风险上升",
+   "summary": "12月24日，海湾地区商业航运遇袭事件接连发生。伊朗革命卫队称，三艘油轮在霍尔木兹海峡附近触雷后爆炸起火，该说法未获独立核实；英国海上贸易行动办公室通报，阿曼苏哈尔以北22海里一艘锚泊油轮被不明弹药击中，造成多人伤亡。近期系列袭击涉及油轮与液化天然气运输船，海湾能源出口通道安全风险上升。国际油价总体暂稳，航运企业运输成本趋于上升。若局势持续发酵，将抬升原油、液化天然气海运成本与到岸价格，对我国进口燃料成本和沿海燃气机组用能成本形成传导压力。",
+   "topics": [
+    "原油",
+    "霍尔木兹海峡",
+    "航运"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "伊朗方面“触雷”说法未获独立核实；伤亡与船位以英国海上贸易行动办公室通报为准，油价与运价影响待后续验证。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
+     "publisher": "The National",
+     "date": "2026-12-24 22:19",
+     "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
+     "feed": "International"
+    },
+    {
+     "title": "Tanker hit off Oman as Iran claims Strait of Hormuz mine strikes",
+     "publisher": "DNE Africa",
+     "date": "2026-12-24 20:35",
+     "url": "https://africa.dailynewsegypt.com/hormuz-oman-tankers-struck/",
+     "feed": "International"
+    },
+    {
+     "title": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
+     "publisher": "Bloomberg.com",
+     "date": "2026-12-25 00:35",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-23/latest-oil-market-news-and-analysis-for-dec-24",
+     "feed": "International"
+    },
+    {
+     "title": "Strait Of Hormuz Crisis: Uneven Gains And Rising Costs For Global Shipping Companies",
+     "publisher": "Forbes Middle East",
+     "date": "2026-12-24 21:01",
+     "url": "https://forbesmiddleeast.com/industry/transport/how-have-strait-of-hormuz-disruptions-affected-shipping-companies-winners-and-losers-in-the-middle-east-and-worldwide",
+     "feed": "International"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "dfde513631652213f943490059326ea360f2c04c6e17ad9b9a50c719e98c4dc5"
+   }
+  },
+  {
+   "title": "《电力法》修订草案征求意见 首次明确新型经营主体法律地位",
+   "summary": "近日，《中华人民共和国电力法（修订草案征求意见稿）》公开征求意见。修订草案共11章125条，对电力规划建设、生产运行、市场与电价、科技创新等作出系统制度安排，首次在国家法律层面明确新型经营主体法律地位，将分布式风电和光伏发电、新型储能、虚拟电厂、微电网等统一纳入调整范围。草案要求电网企业公平无歧视开放接网、公开接入与输送能力信息，调度机构公正履职、公平对待多元主体，并压实各类主体安全生产与市场秩序责任。本次修法有利于稳定虚拟电厂、新型储能等调节资源发展预期，为源网荷储协同和全国统一电力市场建设提供法治保障。",
+   "topics": [
+    "政策",
+    "电力市场"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "grid-storage-15fyp-2026",
+   "confidence": "high",
+   "reviewNote": "条文内容以征求意见稿及能源所、水电总院两篇解读为准，正式文本以立法程序通过稿为准。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑦",
+     "publisher": "中国能源新闻网",
+     "date": "2026-12-24 19:49",
+     "url": "https://www.cpnn.com.cn/news/hy/202612/t20261224_1935179.html",
+     "feed": "中国能源新闻网·要闻"
+    },
+    {
+     "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑧",
+     "publisher": "中国能源新闻网",
+     "date": "2026-12-24 19:49",
+     "url": "https://www.cpnn.com.cn/news/hy/202612/t20261224_1935180.html",
+     "feed": "中国能源新闻网·要闻"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "23ab16cc281274e534aa4c8ed9e53e6bf5f8a3854d42e1fc088e3896ff60b8a6"
+   }
+  },
+  {
+   "title": "多地强降雪降温 发电企业强化防寒防冻保障迎峰度冬",
+   "summary": "近日，我国多地迎来强降雪、大幅降温天气，用电用热负荷快速攀升，迎峰度冬能源保供进入攻坚阶段。12月13日，新疆多地出现降雪降温和大风，塔城老风口风电场阵风达11至12级，部分区域积雪深度达45厘米；12月12日，陕西关中地区遭遇强降雪降温；12日至13日，湖北多地出现降雪或雨夹雪，最大积雪深度10厘米，气温较前期下降12℃。中国大唐所属企业启动低温雨雪冰冻专项应急预案，对主变压器、升压站、热网管道、输煤系统开展专项特巡，落实24小时值班值守。寒潮期间设备覆冰、机组非计划停运风险与取暖负荷抬升叠加，需持续强化设备运维、燃料保障和应急抢修准备。",
+   "topics": [
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "winter-supply-2026",
+   "confidence": "medium",
+   "reviewNote": "天气实况与保供措施源自企业供稿，设备受损与负荷数据以调度机构发布为准。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "中国大唐多措并举筑牢迎峰度冬保供防线",
+     "publisher": "中国能源新闻网",
+     "date": "2026-12-24 10:16",
+     "url": "https://www.cpnn.com.cn/news/nyqy/202612/t20261224_1935011.html",
+     "feed": "中国能源新闻网·能源企业"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-25T01:52:04+08:00",
+    "sha256": "3471953a74869d8148f7ead798aebef3b20464af45b18fc86d3b5e2fdc3ade21"
+   }
+  },
+  {
+   "title": "研究显示算力中心推理业务占比上升将加大短时功率波动",
+   "summary": "美国得克萨斯农工大学与哈佛大学研究人员基于4400万次人工智能请求开展的研究显示，随着推理业务逐步替代批量训练业务，算力中心短时间尺度的负荷爬坡速率上升，功率波动幅度加大；相同的年度用电量可能对应明显不同的分钟级负荷形态。研究提示，算力中心用电对电网的影响不仅取决于年度电量规模，更取决于训练与推理业务结构及日内运行方式。随着国内算力中心加快布局，需在接入管理和调度运行中关注其短时爬坡、日内峰谷波动和可靠性需求，统筹配置调节电源、储能与需求侧响应资源。",
+   "topics": [
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "英文媒体转述研究成果，样本为4400万次人工智能请求，结论以论文原文为准；国内算力中心负荷特性需结合实测数据校验。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "What 44 Million AI Requests Reveal About Data Center Power Demand",
+     "publisher": "Securities.io",
+     "date": "2026-12-25 00:19",
+     "url": "https://www.securities.io/ai-data-center-power-demand/",
+     "feed": "International Grid & Power"
+    }
+   ]
+  }
+ ],
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-25T01:46:47+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 36.0,
+  "finalScore45": 36.75,
+  "scoreGain45": 0.75,
+  "reasoningTokens": 67766,
+  "completionTokens": 78121,
+  "totalTokens": 137221,
+  "totalLatencySec": 254.25,
+  "pricingWindow": "off_peak",
+  "charCount": 2164,
+  "uniqueDomainTerms": 20,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 17163,
+    "completionTokens": 19277,
+    "totalTokens": 31919,
+    "latencySec": 70.88,
+    "deterministicScore45": 36.0,
+    "anchorQuoteScore15": 13.13,
+    "terminologyScore12": 10.66,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.66,
+    "uniqueDomainTerms": 16,
+    "totalChars": 2070,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 24301,
+    "completionTokens": 26849,
+    "totalTokens": 42273,
+    "latencySec": 83.85,
+    "deterministicScore45": 36.68,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 10.69,
+    "disciplineScore10": 9.53,
+    "structureScore8": 2.28,
+    "uniqueDomainTerms": 16,
+    "totalChars": 2030,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语首句『今日能源电力供需呈转型提速、保供承压态势』提炼层级不足，随即罗列数据，未按『总体判断—核心指标—政策与市场动向』的专报脉络展开，且『大幅降温』等程度词缺少量化支撑。",
+      "发电装机条目以『利用小时同比明显下降』『风光装机持续快速增长』等程度词替代统计口径，未直接用『同比降低224小时』『同比增长15.7%和20.0%』等原始数据支撑判断。",
+      "霍尔木兹海峡条目『安全风险明显上升』『国际油价暂稳观望』含主观程度判断和口语化表述，且未清楚区分伊朗革命卫队说法与英国海上贸易行动办公室通报两种信源。",
+      "迎峰度冬保供条目沿用『大幅降温』『快速攀升』等无数据程度词，新疆阵风11至12级、湖北降温12℃等已载明数据未前置支撑；部分条目收尾影响句偏重企业运维细节，站位可回落到顶峰保供与燃料保障层面。"
+     ],
+     "upgradesApplied": [
+      "导语按『总体态势—核心统计指标—政策与市场动向』重构，首句给出『转型加快、保供承压』的总体判断，全篇压缩至180字以内。",
+      "全文以『同比增长10.8%』『同比降低224小时』『同比增长57.1%』『较计划增送87亿千瓦时』等原始统计口径替代『明显/大幅/快速』等程度词，删除4处无数据支撑表述。",
+      "各条摘编统一按『核心数据与同比—结构特征或规则内容—对电力供需、保供调节与燃料成本影响』三层组织，收尾影响判断提升至顶峰保供、系统调节与燃料成本层面。",
+      "霍尔木兹海峡条目改为分信源事实陈述（伊朗革命卫队称油轮触雷、英国海上贸易行动办公室通报阿曼以北油轮被击中），以系列袭击事实本身支撑『运输通道风险上升』判断，去除『明显』『观望』等修饰。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 17381,
+    "completionTokens": 20222,
+    "totalTokens": 35847,
+    "latencySec": 61.71,
+    "deterministicScore45": 37.0,
+    "anchorQuoteScore15": 14.18,
+    "terminologyScore12": 10.85,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.42,
+    "uniqueDomainTerms": 18,
+    "totalChars": 2081,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语中“保供承压态势”“寒潮降温与低库存共振”带有媒体化色彩，“国际能源运输通道风险需跟踪”提炼偏弱，不符合中电联、国网能源院专报导语庄重平实的语态。",
+      "第1条“装机规模扩张与利用小时下行并存”表述平铺直叙、提炼层级不足，未点明新能源大规模并网后顶峰保供对支撑性调节电源和系统灵活调节能力的要求。",
+      "第4条标题及正文“寒潮低库存形成共振”“归因于……共振”偏市场评论语态，宜改用“寒潮降温叠加库存偏低”“受……叠加影响”等行业专报平实表述。",
+      "第6条“将……纳入覆盖”不符合法律文本语境，宜改为“统一纳入调整范围”；第3条“由‘水电独大’转向”与原文“迈向”衔接不够顺畅，第2条“正从边际增量成长为核心增量”宜加引号规范表述。"
+     ],
+     "upgradesApplied": [
+      "导语按“总体态势定性+核心统计指标+燃料量价+政策市场动向”的专报导语结构重写，以“保供压力上升”“寒潮降温叠加库存偏低”“海湾航运安全风险需跟踪”等规范表述替换媒体化用词。",
+      "第1条把落脚点提升到“新能源大规模并网后电源结构和出力特性深刻变化，迎峰度冬顶峰保供对支撑性调节电源和系统灵活调节能力提出更高要求”，贴合中电联供需分析报告惯用论证脉络。",
+      "第4条、第5条等燃料与航运条目统一采用“市场分析认为”“主要受……叠加带动”“总体暂稳”等平实表述，删去“共振”等评论化用词。",
+      "第3条、第6条按行业与法律文本规范润色，分别采用“由‘水电独大’迈向‘水新协同、多能互补’”“统一纳入调整范围”“本次修法有利于……”等表述，并补齐“规模位列全国第三”等结构性事实。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 8921,
+    "completionTokens": 11773,
+    "totalTokens": 27182,
+    "latencySec": 37.81,
+    "deterministicScore45": 36.75,
+    "anchorQuoteScore15": 13.66,
+    "terminologyScore12": 10.98,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.56,
+    "uniqueDomainTerms": 20,
+    "totalChars": 2164,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮导语首句未先对当日供需总体态势作出定性判断，直接罗列数据和事件，不符合权威专报导语“先定调、再举证”的行文习惯。",
+      "电力统计条目末句“反映新能源大规模并网后电源结构和出力特性深刻变化”提炼偏笼统，未点出“电量平衡裕度相对充裕与高峰时段可靠出力不足并存”的行业共识性矛盾。",
+      "充换电条目使用“远超”“最强动力”等媒体化表述，用语分寸不够稳妥；动力煤条目标题“寒潮低库存共振”借用市场行情口语，标题语气不统一。",
+      "霍尔木兹海峡条目中“伊朗称触雷”与“UKMTO通报锚泊油轮遇袭”两类信息并列但归属交代不清，通报主体和统计口径容易被混淆。"
+     ],
+     "upgradesApplied": [
+      "导语改为“总体定性、核心数据、政策市场动向”的递进结构，先点明“总体平稳、迎峰度冬保供进入攻坚阶段”，再引证装机、利用小时、新业态用电与煤价、法治与航运风险。",
+      "各条摘要统一按“数据与时间口径、结构特征或规则要点、对供需平衡、保供调节或燃料成本的影响”组织，强化提炼层级；电力统计条目补充“电量与电力平衡总体协调、高峰可靠出力相对不足”的平衡判断。",
+      "改“远超”为“明显高于”，删去“共振”等行情用语，标题统一为庄重陈述句；境外航运事件按伊朗革命卫队与英国海上贸易行动办公室各自主张分别表述，注明“未获独立核实”。",
+      "云南条目标题与正文强化“水新协同、多能互补”“余缺互济”等行业通用话语，并在电网、抽蓄、共享储能等工程节点表述上对照“电力工程”主题要求，保持内容衔接。"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "今日能源电力供需总体平稳，迎峰度冬保供进入攻坚阶段。截至11月底全国发电装机42.0亿千瓦、同比增长10.8%，1—11月发电设备利用小时同比降低224小时；充换电服务业用电量同比增长57.1%，新业态拉动作用增强。寒潮降温叠加库存偏低，动力煤价格涨破1100元/吨。《电力法》修订草案首次明确新型经营主体法律地位；霍尔木兹海峡附近油轮遇袭，海湾能源运输风险需跟踪。",
+ "skipped": "未收录：广西水库河湖安全执法、高速公路车辆起火救援、国家能源局会见沙特阿美等非电力供需主题；纽约州数据中心相关立法为2021年旧闻，墨西哥电力年度综述、美国可再生能源政策评论属境外一般性综述；铁路绿电替代项目、燃料电池企业订单偏企业案例且规模有限；湖南迎峰度冬能源保供会议仅有标题、缺少正文数据支撑。",
+ "dataNotes": [
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-12-20为1042.2元/吨，比上期（2026-12-10）上升2.4%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-12-20为6329.4元/吨，比上期（2026-12-10）下降3.2%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-12-20为6266.4元/吨，比上期（2026-12-10）下降4.5%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-18为1130元/吨，比上期（2026-12-11）上升4.1%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  },
+  {
+   "text": "新收录政策：国家能源局综合司《国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告》（2026-12-21），待研究人员补充政策要点。",
+   "policy": "auto-df169b70d902b0d4",
+   "source": "国家能源局",
+   "url": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html"
+  },
+  {
+   "text": "新收录政策：国家能源局《国家能源局关于修订印发《电力并网运行管理规定》的通知》（2026-12-21），待研究人员补充政策要点。",
+   "policy": "auto-0f95345365cbbced",
+   "source": "国家能源局",
+   "url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html"
+  }
+ ],
+ "feedWarnings": [
+  "EIA Today in Energy /todayinenergy/ 目录 17，原文可读 0/2，窗口内 0，原文异常 2（日期缺失或超前）"
+ ],
+ "candidates": [
+  {
+   "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑧",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-24 19:49",
+   "url": "https://www.cpnn.com.cn/news/hy/202612/t20261224_1935180.html",
+   "feed": "中国能源新闻网·要闻",
+   "snippet": "中国能源新闻网一手直连发布：《中华人民共和国电力法（修订草案）》征求意见解读⑧",
+   "isDirect": true,
+   "text": "来源： 中国能源新闻网 时间： 2026-12-24 19:49 《电力法》修订以法治护航新型经营主体高质量发展 国家发改委能源所系统中心高级工程师 赵晓东；副主任、副研究员 刘坚 随着新型电力系统加快构建，分布式风电和光伏发电、新型储能等单一技术类主体，以及虚拟电厂、微电网等资源聚合类主体迅速成长。这些具备电力、电量调节能力且兼具新技术特征与新运营模式的新型经营主体，正成为增强系统灵活调节、促进绿色电力就近消纳的重要力量。 近日，《中华人民共和国电力法》（以下简称征求意见稿）面向社会公开征求意见，首次在国家法律层面明确新型经营主体的法律地位。本次修法直面虚拟电厂、绿电直连等社会关注焦点，在回应实践需求、完善制度衔接的同时，为新型经营主体高质量发展注入稳定的法治动能。 一、从政策培育走向法律定型，为新型经营主体立规矩稳预期 新型经营主体在培育初期主要依托政策文件和地方试点探索推进。随着产业规模扩大和运营模式深化，政策文件多围绕单一品种或局部环节施策，侧重阶段性引导激励，行业发展对更高位阶制度支撑的需求日益显现。而受限于制定时的行业条件，现行《电力法》并未对新型经营主体作出专门界定，相关主体在身份认定、市场注册和权益保障等方面存在缺失，亟须在法律层面予以明确。 征求意见稿将近年来我国推动新型经营主体发展的成熟改革经验上升为国家法律制度。在调整范围上，首次统一界定新型经营主体，使其成为贯穿电力规划建设、系统运行、供应使用、市场交易与监督管理全链条的独立法律主体。在规范效力上，既保障新型经营主体依法参与投资建设、电网接入、供电服务和市场交易并兑现多元价值，又同步压实其在安全生产、系统运行和市场秩序等方面的法定义务与法律责任。在治理结构上，面对快速迭代的技术与模式，通过固化核心原则与制度接口，将具体细则交由配套法规规章动态完善。 通过修法推动新型经营主体从政策试点对象转变为电力法律关系中独立完整的权利义务主体，既以国家法律信用给各类投资运营主体吃下长效“定心丸”，又为后续配套法规和规则协同立改确立了上位法标尺。 二、明晰并网与调度权责，保障各类调节性资源和聚合主体规范参与运行 新型经营主体开展业务最普遍的场景是接入公共电网参与系统运行调节，既包括分布式风电和光伏发电、新型储能、可调节负荷等单一资源主体，也包括虚拟电厂等资源聚合主体。这类主体往往兼具发电、用电、调节和交易服务等复合功能，在电源与负荷角色之间灵活转换，难以套用传统将发电与用电严格分置的管理模式。 征求意见稿跳出按单一业务板块归类的传统思路，以各类主体实际参与的业务活动为基准配置运行权责。一方面，在并网环节压实电网企业公平无歧视开放义务，要求其公开电网接入、输送能力与运行信息，依法平等签订并网协议，保障相关经营主体公平接网和获取电力输送服务的权利。另一方面，在调度环节要求电力调度机构公正履职、公平对待多元",
+   "id": "c1",
+   "directPrimary": true
+  },
+  {
+   "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑦",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-24 19:49",
+   "url": "https://www.cpnn.com.cn/news/hy/202612/t20261224_1935179.html",
+   "feed": "中国能源新闻网·要闻",
+   "snippet": "中国能源新闻网一手直连发布：《中华人民共和国电力法（修订草案）》征求意见解读⑦",
+   "isDirect": true,
+   "text": "来源： 中国能源新闻网 时间： 2026-12-24 19:49 水电水利规划设计总院副院长 张益国；能源信息中心/政策与市场研究中心高级工程师 李泽坤 近日，国家能源局公布了《中华人民共和国电力法修订草案（征求意见稿）》（以下简称修订草案），对电力规划建设、生产运行、市场交易、供应与使用、监督管理、科技创新等各个环节作出制度安排，系统构建了促进电力行业高质量发展的法律体系，为加快构建新型能源体系、建设能源强国筑牢法治根基。 修订草案共11个章节，按照“一横一纵”展开。横向上，从电力“生产—传输—使用”的基本时序链条展开，围绕电力规划、建设、生产、运行、供应和使用等环节，设置了3个章节。一是电力规划与建设，以“规划”开道，让电源、电网、负荷、储能在一张图上统筹，强化通道、消纳能力、用地用海等要素衔接，保障项目“建得成”；二是电力生产与运行，以“运行”立章，把单一的企业行为转向整体的系统行为，强化电力系统源网荷储协同理念，促进电力“发得出”和“送得到”；三是电力供应与使用，以“供应”兜底，强化供电保障和民生用电底线，保障电力“供得上”和“用得好”。 纵向上，在电力发输配用各环节基础上，叠加电力市场、科技创新、农村电力建设与农业用电、电力设施保护等方面新制度，设置了4个章节。一是电力市场与电价，更加突出电力市场改革成效，发挥市场优化电力资源配置、促进电力系统经济高效运行的作用；二是新增电力科技创新章节，鼓励科技创新与电力工程、产业深度融合，促进电力新质生产力形成；三是农村电力建设与农业用电，顺应全面推进乡村振兴和农村能源转型要求，加强对农村地区的电力建设和供电保障；四是电力设施保护，守住电力系统安全运行的物理基础。 此外，为促进立法的完整性、系统性和协调性，修订草案以监管立规、以法律定责，通过设置“监督管理”和“法律责任”两个章节，将适应电力行业高质量发展的各项制度紧紧压实、形成合力。 修订草案立足电力行业三十年深刻变革，对电力法律体系进行系统性重构，共125条，主要内容包括： （一）总则。修订草案贯彻新发展理念和能源安全新战略，将坚持中国共产党的领导、系统观念和适度超前发展要求贯穿电力工作全过程。围绕保障电力安全可靠供应、促进绿色低碳转型和推动高质量发展，拓展法律适用范围，明确新型电力系统建设目标，对绿色发展、安全保障、供应服务、电力市场、科技创新、监督管理和国际合作等作出基础性规定，为各章具体制度提供总体遵循。 （二）电力规划与建设。按照全国统筹、地方落实、相互衔接、动态调整的思路完善规划建设制度，强化电力规划对发展布局、建设规模和实施时序的引导作用，健全规划评估、调整和要素保障机制。围绕源网荷储以及主配微协同发展，明确各类电源、电网、调节能力的建设方向，对支持各类资本参与电力建设、保障工程和设备质量等作出制度安排。 （三）电力生产与运行。针对新能源大规模接",
+   "id": "c2",
+   "directPrimary": true
+  },
+  {
+   "title": "全国首个铁路绿电替代综合智慧能源项目发电量超5000万千瓦时",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-24 10:11",
+   "url": "https://www.cpnn.com.cn/news/hy/202612/t20261224_1935004.html",
+   "feed": "中国能源新闻网·要闻",
+   "snippet": "中国能源新闻网一手直连发布：全国首个铁路绿电替代综合智慧能源项目发电量超5000万千瓦时",
+   "isDirect": true,
+   "text": "来源： 国家电投 时间： 2026-12-24 10:11 截至12月8日，国家电投集团内蒙古公司赤峰铁路分公司8.56兆瓦绿电替代综合智慧能源项目发电量超5000万千瓦时。该项目作为全国首个铁路绿电替代综合智慧能源项目，成功入选全国交通领域分布式可再生能源典型案例，为全国铁路提供了可复制、可借鉴、可推广的绿电替代综合智慧能源样板。 该项目采用“自发自用、余电上网”的创新模式，充分利用铁路沿线车站的自有资源，将闲置房屋屋顶、路基边坡及站场内土地转化为光伏发电的新载体。同时，该项目与铁路环保电采暖改造紧密结合，实现了光伏发电与供热的一体化，不仅为沿线铁路运行、生产生活和供暖提供了稳定可靠的电能，还有效降低了运维成本，提升了企业竞争力和盈利能力。 自该项目投入运行以来，赤峰铁路分公司严守安全红线，紧抓光伏发电黄金时段，从隐患排查、电力生产、设备运维技能培养等多方面入手，全面消除潜在缺陷，全面提升设备运行稳定性与可靠性。同时，依托“天枢一号”管控平台，对设备状态和后台数据实施24小时实时监控，实现智能化运维和精细化管理，最大程度降低能耗，提高铁路环保水平与经济效益，做到“度电必争”。 本网站所刊登的《中国电力报》、《中国能源观察》上的新闻，版权归中国能源传媒集团有限公司所有。未经授权，禁止下载使用。 《中华人民共和国电信与信息服务业务经营许可证》 编号：京ICP证090268号 京公网安备 11010202010453号 广告直拨：赵飞 13511058150",
+   "id": "c3",
+   "directPrimary": true
+  },
+  {
+   "title": "中国大唐多措并举筑牢迎峰度冬保供防线",
+   "publisher": "中国能源新闻网",
+   "date": "2026-12-24 10:16",
+   "url": "https://www.cpnn.com.cn/news/nyqy/202612/t20261224_1935011.html",
+   "feed": "中国能源新闻网·能源企业",
+   "snippet": "中国能源新闻网一手直连发布：中国大唐多措并举筑牢迎峰度冬保供防线",
+   "isDirect": true,
+   "text": "来源： 中国大唐集团有限公司 时间： 2026-12-24 10:16 近日，我国多地迎来强降雪、大幅降温天气，用电用热负荷快速攀升，迎峰度冬能源保供进入攻坚阶段。中国大唐所属各单位从严落实防寒防冻各项举措，多点发力筑牢能源保供防线。 大唐新疆塔城老风口风电场运维人员开展风机覆冰排查。 12月13日，新疆多地先后出现降雪降温并伴随着大风，大唐新疆塔城老风口风电场阵风达到11至12级，伴随风吹雪灾害，部分区域积雪深度达45厘米，现场能见度极低。该公司逐项落实防寒防冻措施，运维人员徒步穿行开展风机覆冰与箱变巡检，全力保障区域稳定供电供热。 12月12日，陕西关中地区遭遇强降雪降温，富平热电公司迅速启动低温雨雪冰冻专项应急预案，组织运维人员对主变压器、升压站、热网管道、输煤系统开展专项特巡，建立隐患清单，逐项闭环销号。运行人员精细调控机组与热网参数，备齐除冰备品，以稳定电力热力守护群众温暖过冬。 12月12日至13日，湖北省多地出现降雪或雨夹雪，最大积雪深度10厘米，气温较前期下降12℃，低温雨雪冰冻天气持续。大唐湖北公司恩施运维中心密切跟踪天气变化和设备负荷变化趋势，实时监控运行状态，优化调整运行方式，严格落实24小时值班值守，加强巡检频次，累计完成32处关键点位监测。 寒潮仍在持续，中国大唐将持续绷紧保供之弦，从严抓实设备防寒防冻、隐患排查和应急处置，以可靠能源供应守护万家温暖。 本网站所刊登的《中国电力报》、《中国能源观察》上的新闻，版权归中国能源传媒集团有限公司所有。未经授权，禁止下载使用。 《中华人民共和国电信与信息服务业务经营许可证》 编号：京ICP证090268号 京公网安备 11010202010453号 广告直拨：赵飞 13511058150",
+   "id": "c4",
+   "directPrimary": true
+  },
+  {
+   "title": "国家能源局负责人会见沙特阿美高级副总裁",
+   "publisher": "国家能源局",
+   "date": "2026-12-24 16:36",
+   "url": "https://www.nea.gov.cn/20261224/a4c657e8a69a489cab59341855577f4e/c.html",
+   "feed": "国家能源局·官网发布",
+   "snippet": "国家能源局一手直连发布：国家能源局负责人会见沙特阿美高级副总裁",
+   "isDirect": true,
+   "text": "12月22日，中国国家能源局副局长万劲松在京会见沙特阿美高级副总裁法赫德·杜拜卜，双方围绕能源安全、中沙石油和天然气合作等议题交换意见。 中国国家能源局油气司、国际司负责同志参加会见。",
+   "id": "c5",
+   "directPrimary": true
+  },
+  {
+   "title": "国家能源局发布2026年1-11月份全国电力统计数据",
+   "publisher": "国家能源局",
+   "date": "2026-12-24 16:35",
+   "url": "https://www.nea.gov.cn/20261224/824aa8efe2e04c9c827b4e6d833a9574/c.html",
+   "feed": "国家能源局·官网发布",
+   "snippet": "国家能源局一手直连发布：国家能源局发布2026年1-11月份全国电力统计数据",
+   "isDirect": true,
+   "text": "12月24日，国家能源局发布1-11月份全国电力统计数据。 截至11月底，全国累计发电装机容量42.0亿千瓦，同比增长10.8%。其中，太阳能发电装机容量13.4亿千瓦，同比增长15.7%；风电装机容量7.2亿千瓦，同比增长20.0%。 1-11月份，全国发电设备累计平均利用2633小时，比上年同期降低224小时。",
+   "id": "c6",
+   "directPrimary": true
+  },
+  {
+   "title": "广西开展水库河湖安全专项执法行动",
+   "publisher": "中国新闻网",
+   "date": "2026-12-24 21:56",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754395.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：广西开展水库河湖安全专项执法行动",
+   "isDirect": true,
+   "text": "中新网 南宁12月24日电(陈昱霖 黎满山)广西壮族自治区防汛抗旱指挥部近日印发《全区水库河湖安全专项执法行动方案》，决定自2026年12月至2027年5月，在全区集中开展水库河湖安全专项执法行动，依法严厉打击侵占水库库容、妨碍溢洪道行洪、破坏水工程等违法行为，切实保障水库河湖防洪安全和工程运行安全。 --> 此次行动聚焦水库库区、河湖管理范围等重点区域和关键环节，重点查处三类违法行为：一是水库安全管理领域的违法问题，包括侵占泄洪通道、侵占水库库容、破坏水工程以及不按照规定操作闸门等其他问题；二是河道及堤防安全管理领域的违法问题，包括侵占和破坏堤防、侵占河湖岸线、围垦河道、非法采砂等问题；三是其他严重危害水库河湖安全的违法问题。 行动期间将集中清理整治一批影响防洪安全、威胁人民群众生命财产安全的突出问题，查处一批典型违法案件，曝光一批社会关注度高、警示教育意义强的典型案例，建立健全一批长效执法监管机制，做到“查处一案、警示一片”。(完) 【编辑:苏亦瑜】 更多精彩内容请进入社会新闻 发表评论 文明上网理性发言，请遵守新闻评论服务协议 社会新闻精选： 人这一辈子，一定要在冬天看一场“吉林雾凇”！ 2026年12月24日 22:53:28 微短剧带火辽宁铁岭风物 文化流量变产业增量 2026年12月24日 15:29:54 遇到火灾如何科学逃生？国家消防救援局：两大误区要警惕 2026年12月24日 15:24:13 国家消防救援局披露太原“11·8”重大火灾细节：消防设施停用瘫痪、消防通道占用堵塞 2026年12月24日 15:22:17 山东文旅赴广州发出“冬游齐鲁”邀约 2026年12月24日 09:15:20 试用限时、续费才能用 汽车方向盘加热订阅合理吗？ 2026年12月24日 09:00:51 儿童贪玩误吞磁力珠 不料“吸”进消化道 医生提醒 2026年12月24日 08:24:47 高架飙车189km/h？一男子AI合成视频博流量被查 2026年12月24日 07:35:20 山西新绛化工厂爆炸事故已致5人失联1人轻伤 2026年12月24日 07:11:23 2026，你的时间都去哪儿了 2026年12月24日 06:38:11 --> 换一批 --> 推荐阅读 1/6 2/6 3/6 4/6 5/6 6/6 人这一辈子，一定要在冬天看一场“吉林雾凇”！ 中国推出“一揽子”政策包回应民企核心关切 从神舟、天舟到梦舟、轻舟、揽月，2027年度中国载人航天飞行任务公布 2600万个充电枪算出中国能源安全账 2026年，世界都在流行什么词？全球年度字词盘点来了 驱逐移民被称“胜利”，美国经济或先“入不敷出” 太空梦想无国界——记三名中外航天员天外归来首次亮相 一座“会移动”的关，何以写进两千年的诗与史？ 当“AI生成”遇上“手搓” 年轻人乐享“小需求",
+   "id": "c7",
+   "directPrimary": true
+  },
+  {
+   "title": "高速上一辆运载新能源汽车的半挂货车轮胎起火，4名“00后”大学生教科书式救火：“喊我们一声爷们！”",
+   "publisher": "中国新闻网",
+   "date": "2026-12-24 21:30",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-24/10754412.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：高速上一辆运载新能源汽车的半挂货车轮胎起火，4名“00后”大学生教科书式救火：“喊我们一声爷们！”",
+   "isDirect": true,
+   "text": "“能不能喊我们几个一声爷们！”近日，一段大学生在高速上“教科书式”救火的视频在全网爆火。其中一位学生的社交平台上，相关视频点赞量已超过200万。 视频：青春有勇亦有谋！四名大学生高速挺身救火 网友：勇敢大义 为他们点赞 来源：中国新闻网 据视频主人公北方民族大学学生于金辉回忆，12月23日清晨，他与同学谢济鸿、闫润杭、李心龙在外出拍摄回银川的路上途经福银高速宁夏段时，发现一辆运载新能源汽车的半挂货车轮胎起火。当时天色尚黑，但远远便看见前方浓烟滚滚并伴有明火，现场已因火渣产生拥堵。“我们当即便决定下车帮忙。”于金辉说。 4名大学生分工协作，摆放警示牌、用灭火器压制火势、报警并向消防部门提供准确位置和现场情况， 当发现使用灭火器无法完全控制现场火势后，他们当机立断将半挂车上末尾的新能源汽车转移下车，避免火情蔓延至该车动力电池，从而产生更大火情造成更大损失。 转移过程中，半挂车司机手脚颤抖，情绪崩溃，操作转移车辆时出现意外，但4名大学生一直陪伴着他并轻声安慰。与此同时，路过的大货车司机们也纷纷伸出援手，提供了十余个灭火器，但火势仍然无法完全扑灭，仅勉强压制。 直至6时47分许，宁夏固原市泾源县消防救援大队滨河路消防站救援人员抵达现场。消防救援人员迅速按规程处置，出动一支水枪灭火冷却，同步防护平板车上的小轿车，持续监测起火点，严防火势蔓延、复燃。 最终，事故仅造成两条轮胎受损，车上运载的8辆新能源轿车均完好，现场未引发二次事故。 据封面新闻，12月24日，宁夏固原市泾源县消防救援大队表示，这起事故及4名学生见义勇为的情况均属实。消防部门表示，救援人员赶到现场后，处置过程耗时约40分钟。几名小伙子在消防抵达前， 采取了有效的火情处置与过往车辆警示措施，避免了火势蔓延及可能的二次事故发生。 据了解，救火的4名大学生均为“00后”，他们表示：“我们只是普通的大学生，对于这件事处理得不算专业，只是希望能帮助司机减少损失，控制事态。作为青年人，我们应该承担起这样的社会责任。” 人这一辈子，一定要在冬天看一场“吉林雾凇”！ 中国推出“一揽子”政策包回应民企核心关切 从神舟、天舟到梦舟、轻舟、揽月，2027年度中国载人航天飞行任务公布 2600万个充电枪算出中国能源安全账 2026年，世界都在流行什么词？全球年度字词盘点来了 驱逐移民被称“胜利”，美国经济或先“入不敷出” 太空梦想无国界——记三名中外航天员天外归来首次亮相 一座“会移动”的关，何以写进两千年的诗与史？ 当“AI生成”遇上“手搓” 年轻人乐享“小需求的春天” “立春除夕春节三连下次在2084年”冲上热搜 专家回应 评论：只把童星当摇钱树，还会长出更多“荣某某” 脆皮捏捏变解压神器，情绪消费还需理性“捏一捏” 年底通车！京冀首条跨省地铁22号线为何备受关注？ 范恩实：所谓“突厥民族”只是语言学分类催生的想象共同体 D",
+   "id": "c8",
+   "directPrimary": true
+  },
+  {
+   "title": "2600万个充电枪算出中国能源安全账",
+   "publisher": "中国新闻网",
+   "date": "2026-12-24 13:42",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-24/10754038.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：2600万个充电枪算出中国能源安全账",
+   "isDirect": true,
+   "text": "中新社 北京12月24日电 (记者 王梦瑶)傍晚时分，城市街头的车流渐渐散入小区。电动汽车停稳，车主插上充电枪，转身回家。这看似寻常的下班一幕，背后连接着一笔中国能源安全账。 国家能源局最新数据显示，截至2026年11月底，中国电动汽车充电基础设施(枪)总数已经达到2606.6万个，支撑了5500万辆汽车的充电需要。 2600多万个充电枪，不仅反映新能源汽车普及程度，也折射出中国能源消费结构的变化：越来越多汽车从烧油转向用电，交通领域对石油的依赖随之降低。在今年中东局势持续动荡、国际油价高企的情况下，这为能源保供增添了底气。 华北电力大学能源互联网研究中心副主任王永利对 中新社 记者表示，中国能源资源禀赋具有富煤、贫油、少气的特点，石油资源供需矛盾长期存在。交通运输是石油消费的重要领域，汽车电气化对缓解石油资源相对不足，降低国际石油供应变化对国内交通运输的影响，具有重要战略意义。 这一进程正在高速推进。今年前11个月，中国充换电服务业用电量达到1697亿千瓦时，同比增速57.1%，远超3.7%的全社会用电增速，成为拉动用电量增长的最强动力。 国家能源局局长王宏志表示，到“十五五”末，电力新业态发展可能大幅超出预期，进一步推升用电增长，拉高能源消费总量。 汽车用电越来越多，“电从哪来”同样关乎能源安全。过去中国电力供应更多依赖烧煤，如今“风吹日晒”正逐渐成为主要来源。 今年以来，中国能源领域接连实现历史性跨越。光伏发电装机历史性超越煤电、成为装机第一大电源，煤电发电量占比降至50%以下。全社会每发出10度电，就有4度来自绿电。 升降之间，中国能源保障体系发生深刻变化：既有传统能源提供稳定支撑，也有风能、太阳能等可再生能源加快发展，能源自主保障能力不断增强。 王永利表示，中国可再生能源资源丰富，且具备大规模开发利用的良好条件。提高其在能源供应体系中的比重，有助于增强依靠自身资源保障经济社会发展所需能源的能力，减少对化石能源的依赖，降低国际能源市场波动带来的风险，提升能源供应的经济稳定性。 官方预计，到今年底，中国风电、光伏装机规模将超过21亿千瓦，可再生能源年发电量达到4.2万亿千瓦时，支撑非化石能源消费占比达到22.7%。 国际能源署警告，美以伊战事正导致“史上最严重的能源危机”。王永利称，在此背景下，传统能源安全保障措施提高了中国应对能源供应不足的能力，绿色低碳转型则进一步降低了能源供应不足对经济社会造成冲击的可能性。 从遍布城市各处的充电枪，到戈壁滩上的一片光伏板，再到旷野中的一排排风机，中国能源安全的底气，正由越来越多具体而微的变化汇聚而成。(完) 人这一辈子，一定要在冬天看一场“吉林雾凇”！ 中国推出“一揽子”政策包回应民企核心关切 从神舟、天舟到梦舟、轻舟、揽月，2027年度中国载人航天飞行任务公布 2600万个充电枪算出中国能源安全账 2026年，",
+   "id": "c9",
+   "directPrimary": true
+  },
+  {
+   "title": "Oil Steadies With Attacks on Middle Eastern Shipping in Focus",
+   "publisher": "Bloomberg.com",
+   "date": "2026-12-25 00:35",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-23/latest-oil-market-news-and-analysis-for-dec-24",
+   "feed": "International",
+   "snippet": "Bloomberg.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVGN4ZFdsbXRBdzJEc3o1MGstUUJUVmlOZzVBbEN2M3RrbjlyTWdUZnlSQkxoa0c5YlcxaXhVNm9qeldJNjY3U3RIVVpBR1Q3ZUVmV1JXNmdCTU53ZjdSV3F6MzVsX2JIUFY1UElIYWdTTkJuTWthZGlpc0dxMzItUTdNVW5xRTNVNjdWV2JjbUtzaGhXa2l0YTloOTMxQQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c10",
+   "directPrimary": true
+  },
+  {
+   "title": "What 44 Million AI Requests Reveal About Data Center Power Demand",
+   "publisher": "Securities.io",
+   "date": "2026-12-25 00:19",
+   "url": "https://www.securities.io/ai-data-center-power-demand/",
+   "feed": "International Grid & Power",
+   "snippet": "Securities.io",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9wQ3JLMl9yaEl6QWpGd1FQNDBjLUpudmRMTU9NMzV6RGs1Q3hoRW0xTThHeEZWVkdyRWFYYVNrOG9LeHVNdlZYc0ZfSjZDVHBhTHFEVjdlZjZmYXhmYzRSX2t2b1k?oc=5",
+   "text": "Key Points Rising inference share first stabilizes aggregate GPU power demand before destabilizing… View more Rising inference share first stabilizes aggregate GPU power demand before destabilizing it again. Short-horizon ramp rates climb as inference replaces batch work because inference causes larger power swings. Identical annual electricity use can hide very different minute-to-minute power demand patterns. When discussing the power and computing demands of AI data centers, confusion often arises between AI training and AI inference. Training is the compute-intensive process of creating an AI model, while inference is the subsequent use of this model to produce useful answers. Both rely on similar equipment, but the way this equipment is used differs. As a result, the impact of AI data centers on the electric grid can also differ depending on how they are used. But the exact impact is hard to predict, especially when both activities take place within the same facility. A new study by researchers at Texas A&M University and Harvard University is looking to address this issue for hybrid AI data centers, where time-sensitive inference requests share graphics processing units (GPUs",
+   "id": "c11",
+   "directPrimary": true
+  },
+  {
+   "title": "New data center protections signed into law by NY Gov. Hochul",
+   "publisher": "ABC7 New York",
+   "date": "2021-09-30 15:56",
+   "url": "https://abc7ny.com/story/ny-gov-hochul-signs-new-data-center-protections-law/20193163/",
+   "feed": "International Grid & Power",
+   "snippet": "ABC7 New York",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeFZYUTFGTTFRUmhEM3NHaXNOU1cxWXdJNGFVd19TS0x5dzFmVlhicndEdERHSXRDd2ppZVpZc2ZFWmlsY1lIUUFSV0NocVhjUkJlSDZTR0VrQXpHT1dod2N5SmhQWXo4b0dTcmxUeTBTeEg1YUZ2c04waXNuODRCOENJX3h4MTdqTkNHLVhMcw?oc=5",
+   "text": "Share NEW YORK (WABC) -- Gov. Kathy Hochul has signed legislation imposing new regulations on large-scale data centers in New York, requiring developers to cover more of their energy costs, meet renewable energy standards and provide financial benefits to communities hosting the facilities. The Responsible Data Center Development Act also eliminates certain tax incentives and extends a statewide moratorium on new hyperscale data centers through 2027. “If Big Tech wants to do business in New York, these companies will have to pay their own electric bills, invest in our communities, and give New Yorkers a say in what gets built in their own backyards,” Hochul said. Under the law, data centers with an energy capacity of 20 megawatts or more must obtain at least 70% of their electricity from renewable sources by 2040. The legislation also eliminates state sales tax exemptions for those facilities and makes them ineligible for discounted hydropower and financial incentives from the New York Power Authority. Data centers with a capacity of 36 megawatts or more must notify affected communities, hold at least two public hearings in each host community and negotiate legally binding communit",
+   "id": "c12",
+   "directPrimary": true
+  },
+  {
+   "title": "全省迎峰度冬能源保供会议召开 全力打好打赢能源保供攻坚战",
+   "publisher": "新湖南",
+   "date": "2026-12-24 22:40",
+   "url": "https://m.voc.com.cn/xhn/news/202612/34605988.html",
+   "feed": "电力供需",
+   "snippet": "新湖南",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5SWGg3MzFicmNqa2RCYWFPTzdEQnQyODkyZnlGR2VxRXk3SFFjaTF6Z1YzaUJoVlo5LTJnc0lOT3NzLU1DdG11NmtERHRFeGl6SXFsMFJPUzZRWmx0WmVN?oc=5",
+   "id": "c13",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
+   "publisher": "The National",
+   "date": "2026-12-24 22:19",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
+   "feed": "International",
+   "snippet": "The National",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZmIxVkxuYUJqMzJqeW9GRENvQzB6dXRyR3A1dWJKSW5sQlpZbmkwT3czZTN0c2hmREJyRVFiRnlJaC1RMHEwRl9iZGI5dDJ0MXJheUJydkZnd0RJYk5jWFJmSkRFVEhPWEZRUDgtRmxQQ2lVYzlFM1RFVnNFR3dmaXpzVjBnZkZUMlhmc2JuV1hlbjM4aWE0RmVLUm5aNXFEeG5LX2tPTXBWUlFGeFlwVmFtUW1LMnl3aGU5Yi1xMU1iQ21vOWZldw?oc=5",
+   "text": "Sticky Menu Search News Business Opinion Future Climate Health Culture Lifestyle Sport Puzzles Newsletters TN Magazine User My Profile Saved articles Newsletters Sign out Register User Sign in User Sign in (sticky header) Register Sign in AI Summarise Listen to article Play/Pause Play in English Play/Pause Play in Arabic Listen to article Save article Share article Link Copy link X Share on X Facebook Share on Facebook LinkedIn Share on LinkedIn WhatsApp Share on WhatsApp Bluesky Share on Blue Sky Threads Share on Threads Mail Share on Email Printer Print Share native Other Close Print Options Choose how you want to print Print with images Print without images News Gulf The IRGC said on Thursday that three oil tankers had exploded and caught fire near the Strait of Hormuz after striking naval mines. Reuters Show caption: The IRGC said on Thursday that three oil tankers had explode… Iran steps up attacks on shipping as year draws to close Series of strikes suggest Tehran is widening threat across energy export network David Vujanovic December 24, 2026 Add on Google Iran has escalated attacks on commercial shipping across the Gulf, targeting tankers and LNG carriers in multiple incid",
+   "id": "c14",
+   "directPrimary": true
+  },
+  {
+   "title": "Hochul reaches last-minute deal with lawmakers to pause data centers",
+   "publisher": "Times Union",
+   "date": "2026-12-24 22:19",
+   "url": "https://www.timesunion.com/capitol/article/hochul-approves-data-center-moratorium-22591271.php",
+   "feed": "International Grid & Power",
+   "snippet": "Times Union",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRW9LRkpuX2dUVlZCZExlbXhSQklzTEUwVWNnODVLVldMLVNCS1JXeDl2TE8waUsxNnJGcENKc3F2RDdHTkw1RlZYUHZOUEY1MGJ1WFc0SUpTNUwtbmFMRjZQQjVyQkpPNnhXM0hpTEpyRm9ZVmI2TGMtV0RjbUVNOWRrYVpYd3d0MTV1VDFpWThMWGtqa09DSjFB?oc=5",
+   "text": "Please enable JavaScript to proceed.",
+   "id": "c15",
+   "directPrimary": true
+  },
+  {
+   "title": "2026云南经济观察丨绿电成势产业向新- 云南新闻",
+   "publisher": "云南日报",
+   "date": "2026-12-24 21:38",
+   "url": "http://www.yndaily.com/html/2026/yunxinwen_1224/147676.html",
+   "feed": "电力供需",
+   "snippet": "云南日报",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzOW9BZ2RzU1p5ckRaTDZyallySk93a0FlUXpqWjdJeUx6bzhuWkdPdXZfbGJpcjZ4cXo3c2ZDdHhyUFNpZGpNUWtCY3Q2V1hCSFZfb2FYdVR1RnNVSVE3bnh1SGJyVXBUdWpj?oc=5",
+   "text": "原标题：2026云南经济观察丨绿电成势 产业向新 新能源超越水电成为云南第一大电源，能源结构从“水电独大”迈向“水新协同、多能互补”的新阶段；源源不断的绿电赋能先进制造、算力、园区发展，这一资源标签正转变为推动产业升级的核心驱动力。 回望2026年，云南能源交出了一份结构优、保供稳的厚重答卷：截至11月底，全省能源装机总量超1.83亿千瓦，比去年年底增加约1100万千瓦；绿色能源装机超1.66亿千瓦、占比约91%，规模位列全国第三。绿色底色更加鲜明，保供能力更加扎实，为全省经济社会发展提供了坚实可靠的支撑。 结构之变，变的不只是电源排名，更是能源系统的抗风险能力。 水电是云南的优势，也长期面临“靠天吃饭”的约束。来水偏枯时，单靠水电难以从容应对持续攀升的用电需求。新能源成为第一大电源，意味着云南在保有强大水电基本盘的同时，增加了新的增量支撑。风电、光伏与水电在时间上互补、在出力上协同，为电力保供提供了更充足的腾挪空间。 绿电发得出，更要送得走、用得好。风电、光伏具有随机性、波动性，高比例接入对电网调度和系统调节提出更高要求。云南一手强网架、一手补调节，加快推进新型电力系统建设，推动“源网荷储”一体化发展。建成27项500千伏输变电工程，富民、禄丰等抽水蓄能电站加快建设，一批共享储能项目相继投运，虚拟电厂调节能力和新型储能装机规模均居全国前列，过去分散的各类调节资源逐步汇聚成支撑系统稳定运行的整体能力。 项目攻坚同步发力。500千伏德茂变等一批项目建成投产，集中式新能源新增开工、投产规模达到全年目标任务，有力支撑全省能源投资规模持续居重点行业第一，能源第一支柱产业优势持续夯实。 保供之稳，稳在“水火风光储”协同，也稳在跨区域余缺互济。 今年以来，在超强厄尔尼诺背景下，面对来水偏枯的不利影响，省能源局多次组织电力企业及有关政府部门滚动分析研判，强化电力运行调度，统筹“水火风光储”协同发力，优化存煤蓄水方式。今年前11月，全省全社会用电量达2796亿千瓦时、同比增长4.9%，其中，第二产业用电量2018亿千瓦时、同比增长3.9%；全省发电量达到4619亿千瓦时、同比增长1.6%，电力保供平稳有序，守牢“不拉闸限电”底线。与此同时，持续发挥南方电网大平台余缺互济作用，动态优化西电东送优先计划安排，前11月较计划增送87亿千瓦时，有力支持东部地区经济社会发展和节能减排。 一边是省内用电需求稳步增长，一边是区域电网互济能力持续增强；一边加强存量电源保供，一边扩大绿色增量供给。云南以系统思维统筹发展和安全，推动能源保障从单点发力转向多能协同、余缺互济，为经济平稳运行提供了坚实支撑。 绿色之效，最终要体现在产业竞争力上。 在云南，绿电的价值正从生产要素升级为产业发展的重要变量。1至11月，电解铝、新能源电池等主要行业用电量分别同比增长6.7%、41%，魏桥10.4万吨电解铝",
+   "id": "c16",
+   "directPrimary": true
+  },
+  {
+   "title": "Mexico's 2026 Power Sector: Tenders, BESS, and Grid Limits",
+   "publisher": "Mexico Business News",
+   "date": "2026-12-24 21:27",
+   "url": "https://mexicobusiness.news/energy/news/mexicos-2026-power-sector-tenders-bess-and-grid-limits",
+   "feed": "International Grid & Power",
+   "snippet": "Mexico Business News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUkwzODY4Yy1EVWJXYnMxVG5HWVJDMkFOejJJUjBwa0lBeVZkcGhrNTZ0U1JCZEtHR0Q5THZZaTZSLS1FeTRmTlZiZFJRdi05bzdGN05seFBsaTlSbng5S1g0cElZT1Rrc1Y0d2JfWDMxX3ExTGhneTZYclZVWENYNTkyeXFNcml2R1FSM2dLckd6cGxxMHJ5YUlB?oc=5",
+   "text": "Join our expert contributor program 0 min read DIA READ ARTICLE Ready to read Reading... 1x Mexico’s electricity sector spent 2026 operationalizing the 2025 Electricity Sector Law (LESE) under SENER and the National Energy Commission (CNE), marked by 7,411MW in mixed-development renewable awards, mandatory battery storage rules, and 142% two-year data center capacity growth. While CFE advanced 245 planned transmission and substation works backed by multilateral financing, substation saturation and medium-voltage interconnection delays persisted. Heading into 2027, Mexico’s 59th-place WEF Energy Transition Index ranking and ongoing USMCA review talks frame the balance between state-led grid planning and private deployment. Mexico’s electricity sector spent 2026 operationalizing the structural framework enacted under the 2025 Electricity Sector Law (LESE), navigating a year defined by renewed utility-scale renewable tenders, mandatory battery storage rules, rapid data center load growth, and persistent transmission bottlenecks. Across generation, grid operations, and industrial power procurement, market participants adapted to a centralized institutional architecture led by the Minis",
+   "id": "c17",
+   "directPrimary": true
+  },
+  {
+   "title": "动力煤涨破1100元整数关口！寒潮低库存共振",
+   "publisher": "大河财立方",
+   "date": "2026-12-24 21:17",
+   "url": "https://www.dahecube.com/live/915114.html",
+   "feed": "燃料价格",
+   "snippet": "大河财立方",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1fNEF0U1B2elFrRUJOcnFid3J1Sko0WEplTHJabHVKR0w0b21oam5WYWNLdW84bldwN3dMLTVpeTJpLTBSWXV6VTRGMjQ0cGN1c2Nv?oc=5",
+   "text": "2026-12-24 17:37:04 2026-12-24 15:47:56 2026-12-24 20:55:09 2026-12-24 17:31:55 2026-12-24 15:25:20 2026-12-24 16:00:00 2026-12-24 20:30:00 2026-12-24 20:52:00 2026-12-24 19:14:54 2026-12-24 12:32:54",
+   "id": "c18",
+   "directPrimary": true
+  },
+  {
+   "title": "Every renewable energy law needs to be rewritten",
+   "publisher": "Latitude Media",
+   "date": "2026-12-24 21:02",
+   "url": "https://www.latitudemedia.com/news/every-renewable-energy-law-needs-to-be-rewritten/",
+   "feed": "International Grid & Power",
+   "snippet": "Latitude Media",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZmFKN3U1WkxUSVFka3V3cDh0TnVqT0hQOXVtRUg5T1h0Nm4wclplTDBuZUk2Yko4U20zazhPWW90SXFjQWJueHYxWXdRUFcxcVVndXB2bXprRFp2Umd1UnVmOE1rUjFmUEF1Wll0YjRkNEszSEJJamNaZVE4SDlHUFBLN2RRWmNHVkNqRw?oc=5",
+   "text": "U.S. clean energy laws assume flat electricity demand. Data centers are making that a dangerous assumption. Copied to clipboard Add Latitude on Google Photo credit: Leonid Sorokin / Shutterstock For two decades, America’s clean energy policy has been built around one goal: raise the share of electricity that comes from renewables to cut emissions. This logic worked as long as electricity demand stayed relatively flat, as it did from the mid-2000s until the early 2020s, because every new wind farm or solar field could push a coal or gas plant aside. Then the data centers arrived. Demand is growing at its fastest sustained pace since the turn of the century, so much of the new wind and solar now goes to meeting that growth instead of replacing coal and gas. The amount of renewable energy keeps rising — but existing fossil plants have also kept running, and new gas plants are being built. A state can now hit its renewable target, and still see its emissions rise. No one is breaking the rules. The rules are the problem. Nearly every tool the U.S. uses to grow clean power measures a percentage: renewables as a share of the total. State standards require a share of electricity sales, cor",
+   "id": "c19",
+   "directPrimary": true
+  },
+  {
+   "title": "Strait Of Hormuz Crisis: Uneven Gains And Rising Costs For Global Shipping Companies",
+   "publisher": "Forbes Middle East",
+   "date": "2026-12-24 21:01",
+   "url": "https://forbesmiddleeast.com/industry/transport/how-have-strait-of-hormuz-disruptions-affected-shipping-companies-winners-and-losers-in-the-middle-east-and-worldwide",
+   "feed": "International",
+   "snippet": "Forbes Middle East",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNdmlXR3ZRT1NwQk5fQk1PY1Q1ZDZZM2JMaFNGSDFuY0dkTC1Cak1BaFdoNS1UT29XU0RZUXhQdnZPaERadXZySDNWVUtLQW9UbE9EcmdtNGV2TXVsOG9MUzBOVFVGRWxiSEtSLXNuYy1BVUNFamtVVDV2TXlLTWVtS2dZaGIzbkRNTEJxbUdGblhxNFFnQTFUVDFmdWdQTGNpNUpPRkp2RkhQa3pjZlE2UnJmdzVOc0pXR0RuTk51UWE4dXdqcXNiYndwTmEwaW5pSVJvcWZudlI2Q3k5VVZDbG9oUGFicGk3X09DdmRoVXhYN01xbFQ2aA?oc=5",
+   "id": "c20",
+   "directPrimary": true
+  },
+  {
+   "title": "Family sued over Meta data center power line",
+   "publisher": "MoneyWise.com",
+   "date": "2026-12-24 21:00",
+   "url": "https://moneywise.com/news/top-stories/louisiana-farm-entergy-meta-data-center-power-lines-lawsuit",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "MoneyWise.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcUZOR3BBT0FFRXpOMVdjbkNXM2k0cXJXR3NSVGhKZWxzWkliNC1LRWZTREpfTmUtdUNkME10cm1oUVM2TEhmTmdWSFotYkVIazMxa0hSUUMtMGxMaGxxZE5CZElfeVF1M0pFVFBiZDZFMGg2ZDViV0tZSUV0SEE5T0wxX3l0dDQ3Y2lvbGNvX2hUWGdRcFo5YU9iVmtDOEU?oc=5",
+   "text": "BND +0.01% QQQ +1.92% DIA +1.50% VNQ +1.87% GLD +0.87% BTC +5.63% AAPL +1.00% GOOGL +0.93% NVDA +5.55% MSFT +1.09% META +0.52% AMZN +0.19% TSLA +0.68% UBER +1.08% GS +1.20% BAC +1.88% JPM +1.43% BRK.A +0.24% COST +0.40% XOM +0.89% BABA +1.03% WMT +1.37% SPCX +3.49% DIS +3.02% F +2.04% This is an exclusive story from our newsletter — subscribe for more Discounts and special offers Subscriber-only articles and interviews Breaking news and trending topics Join 200K subscribers Already a subscriber? Sign in. By signing up, you accept Moneywise's Terms of Use , Subscription Agreement , and Privacy Policy . Not interested ? Continue reading News Top Stories Associated Press Louisiana family rejected a $2K offer to run power lines through their farm to $50B Meta data center — now they’re being sued for access Emma Caplan-Fisher Dec 24, 2026 = 5\" x-text=\"Intl.NumberFormat('en', { notation: 'compact' }).format(count)\" class=\"text-[12px] font-primary font-semibold leading-[20px] text-current mb-0\" x-cloak > Share Email Facebook X LinkedIn Reddit Follow us Newsletter Instagram Facebook Tiktok X Youtube Money news moves fast. See more Moneywise on Google Add to favorites Emma Caplan-Fisher Dec",
+   "id": "c21",
+   "directPrimary": true
+  },
+  {
+   "title": "Tanker hit off Oman as Iran claims Strait of Hormuz mine strikes",
+   "publisher": "DNE Africa",
+   "date": "2026-12-24 20:35",
+   "url": "https://africa.dailynewsegypt.com/hormuz-oman-tankers-struck/",
+   "feed": "International",
+   "snippet": "DNE Africa",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4yNXNjSFUtZWl6azQ3VlBncjNCYVd2a3pCbEdrUjVqemF0RjNYOWZYVkUxdFpOVDJJUVhZU0JvQmtNOU1uM25xOW9WVXNUTkp3UGdFbjJnb0JoczVXVFlDSDVsQzdhTVhreUFSekxR?oc=5",
+   "text": "Font Resizer Aa Home Politics Business Culture Opinion Technology Sports World My Bookmarks Search Have an existing account? Sign In Follow US © 2026 DNE Africa. All rights reserved. SHARE A tanker was struck by an unknown projectile off Oman on Thursday 24 December, causing multiple casualties, as Iran’s Revolutionary Guards said mines hit three tankers in the Strait of Hormuz. The two accounts add to a run of attacks around the waterway that carries much of the Gulf’s energy exports, and the mine claim could not be independently verified. What it means for Africa The UK Maritime Trade Operations centre (UKMTO) said local authorities had reported a tanker struck while at anchor 22 nautical miles north of Sohar, at 07:00 GMT. It reported multiple casualties and no environmental impact , and advised vessels to transit with caution. The agency had earlier reported a second incident near Shinas at 05:00 GMT. It then corrected that warning : the anchored tanker was not struck, and the impact was on a tug attached to it. All crew were safe and accounted for. UKMTO did not say who fired the projectiles. It gave no number for the casualties off Sohar and did not name either vessel. Author",
+   "id": "c22",
+   "directPrimary": true
+  },
+  {
+   "title": "Can FuelCell Energy Turn Its $4B Backlog Into Revenue Growth?",
+   "publisher": "TradingView",
+   "date": "2026-12-24 20:15",
+   "url": "https://www.tradingview.com/news/zacks:5b8d796ad094b:0-can-fuelcell-energy-turn-its-4b-backlog-into-revenue-growth/",
+   "feed": "International Grid & Power",
+   "snippet": "TradingView",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZzNMVjZFYWJ1dl9mcW1yVWxYVHFueTVkakZxSGpxcnRpVXFLLWxkV29rTzlxZkVZYndYZTQ0R2FwNXg0bVhobURGYUFXaUFnZl9rZXA3YUNzRHFBaEhzSkdoS3VOTS1BMmR2bWhyZ3lBRjY1QVQyVmg5YUdzc0FjNkR5dnlmYVNuc205QXZEem04RnA3dERxRTl6b2xOQmxxSjBKNUdJdDMtVVRiRmg2UWIwN2hlQQ?oc=5",
+   "text": "Search EN Get started Can FuelCell Energy Turn Its $4B Backlog Into Revenue Growth? 3 min read FCEL FuelCell Energy FCEL is gaining traction in the data center power market as growing electricity demand from artificial intelligence (AI) applications drives interest in reliable, on-site power generation. The clean energy technology provider ended fiscal 2026 with a combined, committed and awarded capacity backlog of $4.03 billion, comprising $1.18 billion in committed backlog and $2.85 billion in awarded capacity backlog. However, not all of this amount represents secured business. While committed backlog consists of definitive, non-cancelable customer agreements, awarded capacity backlog includes potential projects awaiting binding contracts. Converting these opportunities into firm orders remains crucial to FCEL's revenue growth. FuelCell Energy made progress in the fourth quarter of fiscal 2026, delivering 8.75 megawatts (MW) of fuel cell equipment to Fit Energy, completing approximately 29% of its initial 30 MW order. The agreement also includes the possibility of supplying up to 350 MW of additional equipment in three future phases. Separately, FCEL secured an agreement to rese",
+   "id": "c23",
+   "directPrimary": true
+  },
+  {
+   "title": "寒潮来袭 天津军粮城发电公司全链条保供迎峰度冬",
+   "publisher": "中国科技网",
+   "date": "2026-12-24 20:11",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MU1dabFJobUNGaEhJTFg4Um5JLXBDbVE2aFdkZWJKZDZoMmNBV0JhUEJQOWNYc0g1MXdmWjZzWG05NVlNaTg5Wkd5OXphQktRRXFDUVBBWGVpZExEVlRwdkpCeHNvYWYzWGxKWjJsOWU?oc=5",
+   "feed": "电力供需",
+   "snippet": "中国科技网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c24",
+   "directPrimary": false
+  },
+  {
+   "title": "CHARTED: Oil Trade Through the Strait of Hormuz by Country – Visual Capitalist",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-24 19:49",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeU1tdWFDbEwyc2R5ZEFYN3Y4Q3czZEZKX2ZMWUZWUjVDaHljOVZXY1dTX1h1LXFMSlNJcGtad1VURWhBaHFPWm5nNmY5YzJDX1B1RU1ISDFKWEs1US1TNkptS3lIYXVyWUZsdUM4OTFzRk8zOU1abWE5M3IwV0dtX2VqWlhBUW5mbERvOVVoU2EyR25PQk5qbk9PNXBfbmZ3NTFlR1hXVVZNUQ?oc=5",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c25",
+   "directPrimary": false
+  },
+  {
+   "title": "Oil Supply Shortfall Worsens Despite Hit to Demand From Iran War, Says IEA",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-24 19:49",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYThiVERSbWtEOC05djduOWlQZlpRMVAxWXJHS1lORWhFN01MTXVpWF9MOHlvcG5Rblp1ZG9NRF9zdGJKT1JHVGlkQXBTOTBsYThrVkQxLWhRSG11a09FRkMyTVJnYmIyOWVZREluTDlVeVlMUTVCLVV0d0tHQktlZnJFQVZSOHEtZk5pQUozSS00SExWcnhOMTN3Y2RabDJoblRWM2lvMA?oc=5",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c26",
+   "directPrimary": false
+  },
+  {
+   "title": "Iran: IRGC says sea mines cause fires on tankers in Hormuz Strait",
+   "publisher": "Prensa Latina - Latin American News Agency",
+   "date": "2026-12-24 19:33",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT0poT0QwQmJ6cF9nYXF5ZzJCN2Q5c0E4U2NwNEdrNWlBUVRWdWVUZVRCeTFRN19mcWhKdFZhck1EVHBwZ3RNNXoyVWZTRzN6UVhuQjNxNmkyTXJ6Sl83YlZLV1RSQm9IamJsQ3ZCaFphNVliNjRTVXBBOXItelo5dHlPQm5qanFxNTZJZXZFWlpLcG8wZ05rblBjX2x4MmhfQThaNHpnMlhqUTg?oc=5",
+   "feed": "International",
+   "snippet": "Prensa Latina - Latin American News Agency",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c27",
+   "directPrimary": false
+  },
+  {
+   "title": "Saudi Oil Supply Hits More Than Three-Decade Low After Houthi Attacks, IEA Says",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-24 19:33",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcDFNcFFKRVRpV0Zza251X0FJaVRGOUxsM3pmbk5manNwSWFQRnJvUU04Q19Uc3RWS2pNNkpUaDgtV3dMOFF6OEZMak9nUm9jWXRtOHQzcTZHQ1c1OUJsbC1sSGl6U3JwSWg5dUtvZFBKQTg4b0pMV1JhTVJjVFk0SzVsVnBiLV81ZFZ0SGtPMGZ3Wi1fV2dDYzZEX2xwUURIVGp6N2pFUThVS0g4T3c?oc=5",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c28",
+   "directPrimary": false
+  },
+  {
+   "title": "Natural gas power plants add up for Central Ohio data centers, bypassing the grid - Columbus Business First",
+   "publisher": "The Business Journals",
+   "date": "2026-12-24 19:00",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTXo0bWNubkUzWURmMndQaGdVNXBIUnQ2UThzZ1JGNlVLQWFMcVd4Qm5Da011YmlXbWNvSjQ0bHNqZTJfdmN1S29xREhub3lQcVpadGthSVpZUXRiblBTSndURTNWcVVJX3ZYSEFFaklVUW5LbXpOcEp3TVNPR2J2M01XMHM0QUtIaGZEYkw2RnhoSVJjaF9ic2tmbEJRc3J5Z1lydVVmOA?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "The Business Journals",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c29",
+   "directPrimary": false
+  },
+  {
+   "title": "中电联：11月算力中心用电指数为276.7，同比增长22.3%",
+   "publisher": "36Kr",
+   "date": "2026-12-24 18:55",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9sVktIVVBYQjd4SW1PTjA2R2tpNUpULVhuMFhKalY4cXRhSnlxWktub2JhMXJxX2NzNFRvZEdRTXNWeWN4dGlkbmxiNTNqSE02UURtUENLZXk?oc=5",
+   "feed": "算力与新型负荷",
+   "snippet": "36Kr",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c30",
+   "directPrimary": false
+  },
+  {
+   "title": "遂宁蓬南110千伏输变电工程带电试运行",
+   "publisher": "四川在线",
+   "date": "2026-12-24 18:28",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBtc0J1TWdvUy13U191QUgtcmt5djZTa3RRRFBZTEFXX3I4NGk4WERUYUx3Sy1zNDBjdEt4cTViWGE2ZXVxVDlVX2U5U1lsbWgxQ3dhV2MwcjBUYTRnWDBYSjlyLVRadw?oc=5",
+   "feed": "特高压与输变电工程",
+   "snippet": "四川在线",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c31",
+   "directPrimary": false
+  },
+  {
+   "title": "Iran says 3 oil tankers explode after hitting naval mines in Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-24 17:47",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSm10Uko3c3ptU2swSWViQmMxTDEzRzJNZ3RmOWNpQ2lZUVpVekFxWjRQSFA5My1jM0phd1V0eUtGeTZGTWkyeGtnTFJUU0pTZ0pDOXVGclNfY1hlcEZTRlRJTHNpYllTSnllZEhJVG9jcFltbmZJX2RoTWFmd3dUdktWNG1LOEx3LW1LcmtkWUhFVURLa19tLUhqdGRHaXdOLWZSUDg1M2ROU3RfTjZEcE96TEczaUNsWXY3WXFYdw?oc=5",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c32",
+   "directPrimary": false
+  },
+  {
+   "title": "中国能建华北院“基于算电协同的园区新型电力网络与智能调控系统研发应用”项目获批北京市科技服务专项",
+   "publisher": "国际能源网",
+   "date": "2026-12-24 17:46",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA1TldaWEYwVk9aSnhNeHhXR1ZyWEdfUm5EUGxHWGl5SHBxVmN0S2lFbldVcHFFanYtTEI1aHVabWE2OFFrQVBfOGxaamg2UWxmRjVyaS1aRTMwMXU3?oc=5",
+   "feed": "算力与新型负荷",
+   "snippet": "国际能源网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c33",
+   "directPrimary": false
+  },
+  {
+   "title": "特朗普伊朗言论引发欧洲天然气价格跌至四个月低点 提供者 Investing.com",
+   "publisher": "英为财情 Investing.com",
+   "date": "2026-12-24 17:38",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9JT1VsU1RCb08xZ001YmpmZE40dUVLQXZTMTA1OXEzRGtmYUxjQVBIT0Npb253ZUdEa3NRU0hRS19Sc1l6NkJockh6dVZ3dUJxa2ZVbnF0RS1Oclo5eVNmUnNPV1RGZnhWOUhwVlF6dw?oc=5",
+   "feed": "燃料价格",
+   "snippet": "英为财情 Investing.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c34",
+   "directPrimary": false
+  },
+  {
+   "title": "油轮袭击创单周新高！高盛：中东石油出口总体持稳 但油价仍存上行风险",
+   "publisher": "财联社",
+   "date": "2026-12-24 17:32",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5GcXcteXBKZTlEd0tiT3l3N0dOUDJTZDBBQ0pONzJtU2pzYzUtaURiRHNYRmJFV2wyeUVFS0NzdkJtUjI2LW5uaA?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "财联社",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c35",
+   "directPrimary": false
+  },
+  {
+   "title": "Four oil tankers hit mines and catch fire in Strait of Hormuz: Iran",
+   "publisher": "Euronews.com",
+   "date": "2026-12-24 17:28",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbm9vb3pjeGZtYTlCdlMwSlZ6aHVWcldRTHZSbEVoZ29UZXppQ2NJbHJvbHpXMW5HbEhmTUxDaXpfNWRhekxCWVhiNzROWFAwMWxGTm92b09XN0ttcl9ENUxIb01sQzlmcGhtVGh3NzNiNkhWMEZpR3RnN1AtRXBBTVdyV1lZekt2dlI3cEs5SEpiSE9jV3MzZldjR0M4YllHMGttNTFGbERzaTQ3MXAxMFBB?oc=5",
+   "feed": "International",
+   "snippet": "Euronews.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c36",
+   "directPrimary": false
+  },
+  {
+   "title": "【中国煤炭资源网】港口市场延续偏强走势",
+   "publisher": "中国煤炭资源网",
+   "date": "2026-12-24 17:22",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE01Nnd1bjdPdDlXc3FNdlUxZkNieHBUUG9qRG9TMllJbkhkTkFycXB1OGlsamJHUDZ6Tk9EZnRfeHQ0b3VLLW41U3JqLTMyT0VZTFVObU9VeXZySVhNVU4zMEh5Y3M?oc=5",
+   "feed": "燃料价格",
+   "snippet": "中国煤炭资源网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c37",
+   "directPrimary": false
+  },
+  {
+   "title": "华金资本：子公司拟签不超1267万元电力交易合同",
+   "publisher": "财中社",
+   "date": "2026-12-24 17:21",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tbmZlaWJkb2dHdnpoWDhJdjFWYTRDbGpiTjdmSUZKUmwtUFRQbXJzNXBnaWN5R1Y3dzBYV3VhR2Vod3pfZXdORGxVOUxxYzhYWmNjMjd3Ti1BUzJQSHNDZ0hBUE4?oc=5",
+   "feed": "电力市场",
+   "snippet": "财中社",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c38",
+   "directPrimary": false
+  },
+  {
+   "title": "南网储能(600995):南方电网储能股份有限公司2026年第三次临时股东会会议材料",
+   "publisher": "中财网",
+   "date": "2026-12-24 17:12",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5qbjBTaU81cXFDcFV3dXpfQnoxNkRlek5ISWQ3djBKWWR2VU5TRjZJeVFSNlBmMXJON05aYlRMOWIwdU44NGljTU1tcW1tOVFjOFdkV01n?oc=5",
+   "feed": "南方区域",
+   "snippet": "中财网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c39",
+   "directPrimary": false
+  },
+  {
+   "title": "温和天气叠加供应尚足欧洲气价或创2023年来最长连续周跌纪录_滚动新闻_财经",
+   "publisher": "证券之星",
+   "date": "2026-12-24 17:07",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE83U1RQV2thZjA4Z21pS05ySDQzVlNjSDRfU0owRWtRemR6NUdudFF3QmVFUksyNXcwdFNaRDd4UmItQ2hEOEVsT2xmY0QzZEFUcWI5Q1BENHU3OXBuM19nNg?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c40",
+   "directPrimary": false
+  },
+  {
+   "title": "华金资本：子公司拟与关联方签2027年电力交易合同，预计电费不超1267.2万元_股市直击",
+   "publisher": "证券之星",
+   "date": "2026-12-24 17:06",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE05MzJWTG9nOV9aVHAwVlZNM2ZadzJOT2lzSnhyd2NCbUtwd252TVZfVGVFVmJZdEFuQWRjY0NSMXZwRnRuUk04OW5zeDVMc2xpUHZwcjlhQ3dwQWw4R1IxNlVR?oc=5",
+   "feed": "电力市场",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c41",
+   "directPrimary": false
+  },
+  {
+   "title": "北港库存创多年同期新低 寒潮叠加事故另报价坚挺",
+   "publisher": "中国煤炭资源网",
+   "date": "2026-12-24 17:06",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5IQnBqaWl1elliZ3k1VWhuZWFuN1dpT1MteTM5aml6bXBDNmpQTTRxUEpPNmw3aDJPTGFxX0JpVm9DTTlPZTJrZnRRRERxcTZQT1lnRW8yUTRNVnR4RXdDXzR5aGs?oc=5",
+   "feed": "燃料价格",
+   "snippet": "中国煤炭资源网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c42",
+   "directPrimary": false
+  },
+  {
+   "title": "华金资本(000532.SZ)：子公司签署《2027年电力交易合同》",
+   "publisher": "TradingView",
+   "date": "2026-12-24 17:01",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1sNE9TWm5xV29Zb0k2SXJmUHJuckcwb2wyd1BNOUxCbVpHanRjRmppTGtjWWxYWGNSZUMxTzZqNkF6YjFITVV2aUtJaW1oc0NwWWxBNWZ0WmtWN3lYdkJoQW9qc1hqa3VzQ3c?oc=5",
+   "feed": "电力市场",
+   "snippet": "TradingView",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c43",
+   "directPrimary": false
+  },
+  {
+   "title": "算电协同哪家公司在做？2026 落地路径与方案选择指南",
+   "publisher": "碳索储能网",
+   "date": "2026-12-24 17:01",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9NSHJlMkR5VlJXN3Y2X19WNGlzcVRXaTlRZi14bWdmS2xaN0RCTzM0c1dqN3U2R1ZTczVmZV9JOUhld0xSS0ZoR1UtdGk5VnlZUVQtNmNhVk1POXd5Y0pDYw?oc=5",
+   "feed": "算力与新型负荷",
+   "snippet": "碳索储能网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c44",
+   "directPrimary": false
+  },
+  {
+   "title": "AI狂飙下的能源新解：打造算电协同的“广东样本”",
+   "publisher": "21财经",
+   "date": "2026-12-24 16:51",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOa3Z5YWJ0TURERS1WdG1HY3QxZUNNQ05zU1FabTRWeEVMMFk0ZWxubkxwUmx5T3ZIVXFva0Utd2hxU2R3YnAtT09GQTJqUzlMS083X2ZfQkZIOUVFNFJQUkxhZmgyMXFSaEpDY0x6N3U0eU1zOXRYNXVvSmhHdlA5SjB1djRjRWJ3cUhUeA?oc=5",
+   "feed": "南方区域",
+   "snippet": "21财经",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c45",
+   "directPrimary": false
+  }
+ ]
+}

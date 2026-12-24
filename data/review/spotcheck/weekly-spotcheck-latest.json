@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W52",
-  "windowStart": "2026-12-18",
-  "windowEnd": "2026-12-24",
+  "windowStart": "2026-12-19",
+  "windowEnd": "2026-12-25",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 30,
+    "digest7d": 36,
     "views7d": 84,
     "policies7d": 14
   },
@@ -231,6 +231,48 @@
         "sha256": "0bdd692548497ccbec1d8ac30f50689096157817623dcc49a36bf3347dcb0c2d",
         "publishedAt": "2026-12-24T02:04:40+08:00",
         "origin": "digest/2026-12-24.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:全国发电装机达42.0亿千瓦 利用小时同比下降224小时",
+        "sha256": "6139129ba9139effc9d3703e5e781e2c625e0943fcc1ae1de0a6046d4e32f5b9",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:充电枪总数达2606.6万个 充换电服务业用电增长57.1%",
+        "sha256": "5a92d2ef7ae2f48935a79a09f35774c74ff79c76f9320362579a5a348885c742",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:动力煤价格涨破1100元/吨 寒潮降温与库存偏低叠加",
+        "sha256": "f19421c4edc03b1b1d93d559ad8252f62197c27ea321fc7d119c37c08413f078",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:霍尔木兹海峡附近油轮遇袭 海湾能源运输风险上升",
+        "sha256": "dfde513631652213f943490059326ea360f2c04c6e17ad9b9a50c719e98c4dc5",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:《电力法》修订草案征求意见 首次明确新型经营主体法律地位",
+        "sha256": "23ab16cc281274e534aa4c8ed9e53e6bf5f8a3854d42e1fc088e3896ff60b8a6",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-25:多地强降雪降温 发电企业强化防寒防冻保障迎峰度冬",
+        "sha256": "3471953a74869d8148f7ead798aebef3b20464af45b18fc86d3b5e2fdc3ade21",
+        "publishedAt": "2026-12-25T01:52:04+08:00",
+        "origin": "digest/2026-12-25.json#6",
         "basis": "autoPublication"
       }
     ],
@@ -927,13 +969,6 @@
   },
   "unmatchedReceipts": {
     "digest": [
-      "digest/2026-12-18.json#0",
-      "digest/2026-12-18.json#1",
-      "digest/2026-12-18.json#2",
-      "digest/2026-12-18.json#3",
-      "digest/2026-12-18.json#4",
-      "digest/2026-12-18.json#5",
-      "digest/2026-12-18.json#6",
       "digest/2026-12-20.json#0",
       "digest/2026-12-22.json#0",
       "digest/2026-12-22.json#1",
@@ -950,7 +985,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 30
+      "denominator": 36
     },
     "views": {
       "sampled": 5,

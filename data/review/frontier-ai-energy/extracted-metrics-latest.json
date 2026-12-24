@@ -1,28 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T19:33:37+08:00",
+  "updatedAt": "2026-12-25T01:51:32+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 1,
-  "items": [
-    {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Measurement-Driven Configurable Load Power Profiles for AI Data Centers",
-      "url": "http://arxiv.org/abs/2612.34974v1",
-      "date": "2026-12-21",
-      "snippet": "Dynamic response studies of AI data centers require practical workload power profiles that generally exhibit large periodic fluctuations. Using a predefined periodic power signal is too ideal to reflect realistic fluctuating load behavior, while raw power measurements prevent flexible demand adjustment for characterizi",
-      "defaultHotspot": "aidc-power-2026",
-      "defaultTopics": [
-        "电力供需",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {},
-        "keySentences": []
-      },
-      "keySentences": []
-    }
-  ]
+  "matchedCount": 0,
+  "items": []
 }
