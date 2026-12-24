@@ -1667,6 +1667,11 @@
           "period": "2026-12-10",
           "value": 1017.6,
           "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html"
+        },
+        {
+          "period": "2026-12-20",
+          "value": 1042.2,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
         }
       ]
     },
@@ -1782,6 +1787,11 @@
           "period": "2026-12-10",
           "value": 6538.0,
           "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html"
+        },
+        {
+          "period": "2026-12-20",
+          "value": 6329.4,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
         }
       ]
     },
@@ -1827,6 +1837,11 @@
           "period": "2026-12-10",
           "value": 6561.4,
           "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html"
+        },
+        {
+          "period": "2026-12-20",
+          "value": 6266.4,
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
         }
       ]
     },

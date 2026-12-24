@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 31,
+    "digest7d": 30,
     "views7d": 84,
     "policies7d": 14
   },
@@ -196,13 +196,6 @@
         "sha256": "f6d7ca3a43e74e552f033fef9d281095e8b65c94bfe60fbc4475b0282222c5d6",
         "publishedAt": "2026-12-24T02:04:40+08:00",
         "origin": "digest/2026-12-24.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:藏粤直流贡山段建设全面推进 年送大湾区绿电超430亿千瓦时",
-        "sha256": "18725cacd404a1ed3f6f0af05ac8113a474381284b48aa1d82e62c236612b485",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#2",
         "basis": "autoPublication"
       },
       {
@@ -948,7 +941,8 @@
       "digest/2026-12-22.json#3",
       "digest/2026-12-22.json#5",
       "digest/2026-12-22.json#6",
-      "digest/2026-12-22.json#7"
+      "digest/2026-12-22.json#7",
+      "digest/2026-12-24.json#2"
     ],
     "views": [],
     "policies": []
@@ -956,7 +950,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 31
+      "denominator": 30
     },
     "views": {
       "sampled": 5,
