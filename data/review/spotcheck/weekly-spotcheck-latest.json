@@ -18,7 +18,7 @@
   },
   "recentPublishedCounts": {
     "digest7d": 34,
-    "views7d": 84,
+    "views7d": 189,
     "policies7d": 0
   },
   "population": {
@@ -850,6 +850,741 @@
         "publishedAt": "2026-12-20T00:58:39+08:00",
         "origin": "views/2026-12-20.json#83",
         "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-001",
+        "sha256": "4e5c55aac056e5b52d753375d475626ad071d010361758e96e3e4739e67fbcfe",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-002",
+        "sha256": "2d25ab28fd2fc6bec95db401e1ab625df678f63db1c38a1314e7742ef5e7acb1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-003",
+        "sha256": "c728aaee998b8bff801bc8792fcaa176f3a1a9f339d677bdf0cb85288441c8e3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-004",
+        "sha256": "01446fc8263e5fc7eac17204141c3f19dd67456d4eabc58f65a2efc64518986a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-005",
+        "sha256": "eecc457dbac63d6911715700cab358faba0fe4f17c883637eacf6fbb759a702d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-006",
+        "sha256": "390b96a1b7a616ffda7a45fc152382ccdc25ecea3e519fad4a8c559516e5afea",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-007",
+        "sha256": "47c7c8227d7660bd5e1d113e0d5cad3bc58aef2f822c4b0a9cd561478489e49b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-008",
+        "sha256": "d53e8a11a92b352a57328291c95ba03caedddb2e991ad620734205ca79a16b8e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-009",
+        "sha256": "f3ae4565baa5d5c60c16052198f20b813457136f7aa991411aeb89f0138359cf",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-010",
+        "sha256": "33bca8802cbf724c9b3d231dfec6f3c556b06a22591f821642d10fdcdc8c02b4",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#9",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-011",
+        "sha256": "384096cb4cdc428b81916e13e9174b27a6087ac656f3a72e7e1093e0c26313aa",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#10",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-012",
+        "sha256": "638f25cf5ef64ce4995ddeef9868817694c25208f14e13e339c058c799515aae",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#11",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-013",
+        "sha256": "6c25a6199654a666d7ae1d426fab6c8984c8e55b9e67b2f008c70d2855e8546f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#12",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-014",
+        "sha256": "c8fba48c2f44f3b7a34b467a764fe3363a861f87f2bceaf85b7975cd167ba9eb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#13",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-015",
+        "sha256": "279a91c40d01ff618ca95dc9b4a411039a36f28fe6e130461fb8e6003c7a395d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#14",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-016",
+        "sha256": "7f1df682374fa92684dad584cb208ec8ae92b4aaa73df89c7c81eba3fdc693a6",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#15",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-017",
+        "sha256": "2e7040993502a38717ba9da4b63c167145c56b27fb563bda55ffe19037fbe7b1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#16",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-018",
+        "sha256": "cf244c66d1e4622b12a8c7fc5a334172c03e78bee92f66ed8ee1deeb6f7e1a29",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#17",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-019",
+        "sha256": "433125d8c726f814e554166721dd77fa18e5fb7de675753ebead68b36031b244",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#18",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-020",
+        "sha256": "df3b85acee5d813a1eb56beb698c1dab19adb256c69fa047b239ddd38c5deee2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#19",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-021",
+        "sha256": "ec333e9f13a259d260a2119b857849764acb86f801ff4d1d7a0d4ce720304acd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#20",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-022",
+        "sha256": "903bcc5c2c95ddb616c4e97315c024851ea483dcec86f177058636d97daef004",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#21",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-023",
+        "sha256": "0ccd2c7196078927aedf4ad75c39ab4f21ee3312907d3bffd3cf8f1115b7a0b5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#22",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-024",
+        "sha256": "1cc28f020544359cccfdf2307d6e8d848a0b9bfcb75405d29044cd5c46766c22",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#23",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-025",
+        "sha256": "7dbd3cf45005db724187374b69c7b365b8b449c9dfbbae10351597942095374a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#24",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-026",
+        "sha256": "8043405d34619b66ba12d4608fed2b507db6f0beec7a85a79104bbedd84baac7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#25",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-027",
+        "sha256": "dd7925c07ca8e4c944f14b8bbb43cc4485616d1a02ce3b331ba8fbfb078864b1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#26",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-028",
+        "sha256": "36564df6c305a2876f09ba221f1fbf12d0de5cb2200690ea132bed3fb4db56a9",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#27",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-029",
+        "sha256": "f42c98720e287ce27dc0495b67f8a8bb1794a2c712e96a5a38c3e7ea66925a0e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#28",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-030",
+        "sha256": "39b202aa3faf04c4a91ae0abfbf4fdafe68ba52804ce4a3cf083ae4ec34bfd1c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#29",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-031",
+        "sha256": "da62360d3a68181d6a66b207518b4d5442335e5d6490dca658d2782ee4eaac3c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#30",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-032",
+        "sha256": "5d4db17a19246de24fd4df6a1551c310501e6ba09302338b5b05dffc7360f56c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#31",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-033",
+        "sha256": "b6cb0b8edfc5128944b3b0f0c21156454c7d32897c7e22736b4e98a2cae060de",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#32",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-034",
+        "sha256": "5ae7e42fed8422f6283d85b14f7694cd0f2b4bfe45aecf69010b7f134503bbc2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#33",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-035",
+        "sha256": "3ee942da53145f7c3742f867a4dcc9f186955345adc0e44357d19c916690cbcb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#34",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-036",
+        "sha256": "66816bf1eb0a39f47e80385b174967cd9b72783f72e887907b670f7acef4466c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#35",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-037",
+        "sha256": "0e73883ea974b4d1e7c9e08bd96445c0a4ccae0d792f100f02ef2e439639f80b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#36",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-038",
+        "sha256": "b445877faf236919a71f97083e68ecdfe91466944d7883a2fe35cc22dcba737b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#37",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-039",
+        "sha256": "0e3860cb2752b224956b6f219397409c9a7371c3f62b459a19a261b688b11679",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#38",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-040",
+        "sha256": "1809cd2b5c7cb94dbab006bef4807aa0708bb008a3ec9296472e113af87399da",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#39",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-041",
+        "sha256": "4531fb7a30a58367d7ada317a57221c6612e86358eb1af7c3b86490767484473",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#40",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-042",
+        "sha256": "9541122ed183959e833ecdb3d50ee66741d3cc4bd0979c98fe6264eeecca76bd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#41",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-043",
+        "sha256": "8856b62fce1bf19edf28a4e9fcddc90bf4c17d377758f42784c9d90703adaa69",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#42",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-044",
+        "sha256": "41adcc6beea38b150c2e90a088fcb5b5f77de4a92b5b64817591d07683cd9322",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#43",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-045",
+        "sha256": "c57800165d6381a4495393ec7093bf6abfd17ac3b38bb0250515c1149f6b4a7d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#44",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-046",
+        "sha256": "904d0613937ec8dbf9f85696edcc8fe6b37dd2d43d13aac3fc5610361a84a89f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#45",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-047",
+        "sha256": "8d7fbaea6f309fae722624f6d02df7f332dc5558524c42660ff987add18e5fdc",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#46",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-048",
+        "sha256": "cf06784fa1f55285426d0381526c2bcb10fc9c901d0c4594510871d25a1aa666",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#47",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-049",
+        "sha256": "ef1e181dbff4efd2b04d675dc276c02c2a2cbcd9bfefbe3a05ef872383456ad8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#48",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-050",
+        "sha256": "55d846fe085ebebad07aa233a6c22c4864baed12f27c6d5f77bb07b792fbdf83",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#49",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-051",
+        "sha256": "397ef8913bb8fe7fd9621c6e549013e6b1002ebf077ef025bdc85d9a65789b05",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#50",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-052",
+        "sha256": "236d2b301250866b97f5f160b452f4cd32887de598830a3bd88e5d024334624a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#51",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-053",
+        "sha256": "c57561d57963878d777f7a62c8f42c51346e89cb921d1d1bfbb3693d8d69336f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#52",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-054",
+        "sha256": "20d9a58401e21042860ea8caa15ad47fb5fa872b7915c65a45617889eefadb07",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#53",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-055",
+        "sha256": "a555bf9c5129db474807ad03dd885450e7782c7a49610275f5e7eddbf3c99db2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#54",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-056",
+        "sha256": "e24cd5acafb9aec36043bda50802144fc4712ddb41d9ace80e289ab33643fe0d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#55",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-057",
+        "sha256": "45d2ab3747c806df5383d40ed3099721b1db100772b7a2f275ec84094b7a46e7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#56",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-058",
+        "sha256": "a1d814b9853c309fb1746ed1c05f1db6f60efbadc4847d7afff846d25ce7a772",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#57",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-059",
+        "sha256": "76dfa7568a2eede8d9ed90d75ae3c4a5996fa0f4a5b592560c73d0b1e69b381e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#58",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-060",
+        "sha256": "94f478766fdcb6c6a17af8746f3c862061ebe7e732b00884858a10d098302236",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#59",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-061",
+        "sha256": "8836b215565707042c7cf7e980368956c64c59f9fa8dcc85c3b6b4b9b22f4f42",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#60",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-062",
+        "sha256": "1ec49c90824dad3fe6d11d6df28626452a7e923ba272154d8f632a3c6014412a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#61",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-063",
+        "sha256": "157dd17de9ec5dc472a63a52442233b64baaef6611b63d02f8f371a5de9938fd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#62",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-064",
+        "sha256": "924e01bafa5c6e5d3c4d11312703e337791e171bb162a9b4f8c8d36bd2c7bcfa",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#63",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-065",
+        "sha256": "b100c287bc44c812cfedd54c3f9e3d61aac8175b861998f51e854a9e35b111d3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#64",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-066",
+        "sha256": "2befd919888258da4735c7f447d412e9e209e8b165b79a4d684ac16203c5d273",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#65",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-067",
+        "sha256": "84c2dd7145b7d18f56c926a575c8e95e222882149b0da0a5df4a4d5238aecef0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#66",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-068",
+        "sha256": "5951fe9fe1372567535ed3e7f1e0b4ea4b0df875f7e2af48adc1aa8103449520",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#67",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-069",
+        "sha256": "94f0fbd7427b386abf13326d91a1b21033a5fb52acedc1797b0d08853dac671d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#68",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-070",
+        "sha256": "2072423d4d9b8c761abfab44709ac6a875d0d0ab62b1b4d09fb0a3cafa24f63c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#69",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-071",
+        "sha256": "3da2c45326c8b929329e07887a3eff88532952ebbc5b82781011f4946e889efd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#70",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-072",
+        "sha256": "4d9b82dbef0e7eab17b92c65a4783cf9efd05e9f08758b9f4715390d0e060844",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#71",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-073",
+        "sha256": "f293e28a6765689e9a328f1487e7a03011e69d384cde3c3536d960b6085ac3c2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#72",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-074",
+        "sha256": "57b0f70f0dc64d724d65dae937426d335b33f79ada2e05fbf278e454ea15224f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#73",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-075",
+        "sha256": "8cef292f7e0d50433af2b82188f50425fedb6581f241cda46a8d4a9132594670",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#74",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-076",
+        "sha256": "db0712e44b2b3a1daff2eb82187d77df53348db04b9b376785378951eef63771",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#75",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-077",
+        "sha256": "c7ac332aec4a0a9d3cc951aef839fcfbe117cfa55637e01b91efd786b1aff5e8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#76",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-078",
+        "sha256": "52bb9f7198975ae3bed0d50cd689791d4b195ab190ffd6dbbfddc62e4b54ddbb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#77",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-079",
+        "sha256": "88ad285ef85477b46ba0b778b18c9db1d65160a2a06dafd53704081f4a0674f0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#78",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-080",
+        "sha256": "9d8db662cc272f32fd15623e542d761cc7ad2327c3d497b7dea17ff085daae94",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#79",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-081",
+        "sha256": "5a78d66c7a146610fac9152df951329677f334e0f60735748186362bb5afa884",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#80",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-082",
+        "sha256": "b398fe0e6ec4ae4db10182f31d9a97de4aa796908ea5f5b7606bed856859209e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#81",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-083",
+        "sha256": "3c09c3ba8cc459b70ac24c91a9f0dabab7d7330477ba96acc5585d2f085b44ab",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#82",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-084",
+        "sha256": "9b899997c281a387e576747a25d768abfd6ae9ed5de72e6207b6392b95ed79e0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#83",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-085",
+        "sha256": "26bcdad9904c17c46c41f22920ef5c24ace8598b6faeaee933d2d9743de4f950",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#84",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-086",
+        "sha256": "08b2bbc3a8d6f24121fbb3ca197b84e5d82aeca91c8d231fcb38d0a013f8e894",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#85",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-087",
+        "sha256": "ca6c17f72d8400b6da5aa32949152c8467d47eb4036b8bcdadbe6c1129e9a744",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#86",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-088",
+        "sha256": "cc4bd3230e7fe7f90ad3f7b10b2dbed6a5184d9457c0e9e3b7a2c67bf08998d7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#87",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-089",
+        "sha256": "a3434241ea355257b9b111097dba59f7ad4934023e99f5ceffac7e12bd6453c5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#88",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-090",
+        "sha256": "a71f4ba6901bfcc4c5996f9262262ef12bda12a6bfe9c21a09d420954e27738a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#89",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-091",
+        "sha256": "935a3b5d5c10cea836921feb8304b79d8918fc360d9282b011807d300ad60d9d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#90",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-092",
+        "sha256": "aec1b43e2bbc193768d21c072483d39c1ab854d0e40486c3f07beacd5e9028e7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#91",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-093",
+        "sha256": "f84a206e8c5536f24a1bb7116ddf3f8c4adcf1d341c59e01ed2840d7d90a9b4e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#92",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-094",
+        "sha256": "c9340cb0a6fbcfe07f719c868f00bb746ab8c6e96d48e4af2526b55903bfc6f3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#93",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-095",
+        "sha256": "cf77aa38dab669abcd925dced667c6d82d1e37ab253f0553884f1719b860665e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#94",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-096",
+        "sha256": "d058aba0112344dd9c3008728abea958e0ab1a3923890961d33dfa2001ffbaa5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#95",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-097",
+        "sha256": "5d5fc1bbc7021d7fd79c1947a11f190a869527e845b89030c4937355e44325d6",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#96",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-098",
+        "sha256": "11ae34f0af7d6ee303f5ac1fe20db3403a40e43af39eda21318e0eeb0058ac77",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#97",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-099",
+        "sha256": "d08a61ccd582c722ba1bdb07010e21d161d7fd46f5c80117e3d52857744c7e7f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#98",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-100",
+        "sha256": "e1d0e0e6ad4ae56188bad3c6e79772e571adfc3bfd6982a74e71160000d78ff0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#99",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-101",
+        "sha256": "0678096eab569292cc3b98d1b484d7131677b067db6b8b4c6b92149c2b5ac132",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#100",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-102",
+        "sha256": "c24a609d93e6c0bcfe5770910b7aea52a20eebc85f698edc9a15c039bc67791c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#101",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-103",
+        "sha256": "dd6bab8fc1e25330b927d1abf81d178d0aef45fa959ec9fd1e19d0127716ca0e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#102",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-104",
+        "sha256": "76645e7a5caa416777bb4de3a9732f8ca0209080b46bab5bcd5681640404b96b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#103",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-105",
+        "sha256": "1687f4c20299eb4fc3e16debda412d38db12a910dd872431d23d299ee6e2bec8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#104",
+        "basis": "autoPublication"
       }
     ],
     "policies": []
@@ -876,7 +1611,7 @@
     },
     "views": {
       "sampled": 5,
-      "denominator": 84
+      "denominator": 189
     },
     "policies": {
       "sampled": 0,
