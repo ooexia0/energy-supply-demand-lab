@@ -1,8 +1,28 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T09:36:36+08:00",
+  "updatedAt": "2026-12-25T19:33:35+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 0,
-  "items": []
+  "matchedCount": 1,
+  "items": [
+    {
+      "feedId": "arxiv_ai_power",
+      "publisher": "arXiv (AI & Power Infrastructure)",
+      "title": "Dynamic Modeling of Bursty AI Training Workload of Data Centers for Grid Simulations",
+      "url": "http://arxiv.org/abs/2612.40329v1",
+      "date": "2026-12-24",
+      "snippet": "Bursty power consumption during AI training poses emerging challenges to grid stability. This letter develops a mechanistic dynamic model linking AI model architecture, training hyperparameters, hardware, and parallelization strategies to IT power load trajectories through computation, communication, and resource conte",
+      "defaultHotspot": "aidc-power-2026",
+      "defaultTopics": [
+        "电力供需",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {},
+        "keySentences": []
+      },
+      "keySentences": []
+    }
+  ]
 }

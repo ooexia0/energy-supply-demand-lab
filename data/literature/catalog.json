@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T10:41:39+08:00",
+  "updatedAt": "2026-12-25T19:34:07+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 112,
-  "oaCount": 79,
+  "paperCount": 113,
+  "oaCount": 80,
   "papers": [
+    {
+      "id": "arxiv-2612.40329v1",
+      "title": "Dynamic Modeling of Bursty AI Training Workload of Data Centers for Grid Simulations",
+      "authors": [
+        "Jiaqi Ma",
+        "Yuzhang Lin",
+        "Jiansheng Wang",
+        "Wenqi Cui"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-24",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.40329v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.40329v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Bursty power consumption during AI training poses emerging challenges to grid stability. This letter develops a mechanistic dynamic model linking AI model architecture, training hyperparameters, hardware, and parallelization strategies to IT power load trajectories through computation, communication, and resource contention. Complementing existing electrical-component-focused data center models, it is validated against real-world AI training datasets and demonstrated in electromagnetic transient (EMT) simulation.",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.39663v1",
       "title": "Screening Generator Exposure to Oscillating Data Center Loads: A Power Fluctuation Distribution Metric and Its Validity Limits",

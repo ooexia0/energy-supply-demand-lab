@@ -1,114 +1,32 @@
 {
-  "generatedAt": "2026-12-25T10:41:39+08:00",
-  "candidateCount": 4,
+  "generatedAt": "2026-12-25T19:34:07+08:00",
+  "candidateCount": 1,
   "items": [
     {
-      "id": "cr-10.1109/tsg.2026.3746277",
-      "title": "GFM and GFL Battery Energy Storage Systems for Spatial Virtual Inertia Optimization in Renewable Energy Power Systems",
+      "id": "arxiv-2612.40329v1",
+      "title": "Dynamic Modeling of Bursty AI Training Workload of Data Centers for Grid Simulations",
       "authors": [
-        "Wang Guoteng",
-        "Wang Chongyu",
-        "Shahidehpour Mohammad",
-        "Wang Qin"
+        "Jiaqi Ma",
+        "Yuzhang Lin",
+        "Jiansheng Wang",
+        "Wenqi Cui"
       ],
-      "journal": "IEEE Transactions on Smart Grid",
-      "pubDate": "2026-10-23",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-24",
       "year": 2026,
-      "doi": "10.1109/tsg.2026.3746277",
-      "url": "https://doi.org/10.1109/tsg.2026.3746277",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.40329v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.40329v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
-        "需求侧灵活性与虚拟电厂"
-      ],
-      "methods": [
-        "随机与概率规划优化"
-      ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 0
-    },
-    {
-      "id": "cr-10.1016/j.apenergy.2026.129591",
-      "title": "Transferring laboratory cell aging models to field battery storage systems: Quantifying uncertainty in lifetime predictions",
-      "authors": [
-        "Graner Melina",
-        "Figgener Jan",
-        "Jossen Andreas",
-        "Hesse Holger"
-      ],
-      "journal": "Applied Energy",
-      "pubDate": "2026-12-22",
-      "year": 2026,
-      "doi": "10.1016/j.apenergy.2026.129591",
-      "url": "https://doi.org/10.1016/j.apenergy.2026.129591",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
-      "domain": "硬科学",
-      "topics": [
-        "需求侧灵活性与虚拟电厂"
+        "数据中心与新型负荷特性"
       ],
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 0
-    },
-    {
-      "id": "cr-10.1016/j.eneco.2026.109766",
-      "title": "Learning market volatility distributions: A distributional graph neural architecture for probabilistic price forecasting in the Australian National Electricity Market",
-      "authors": [
-        "Puthi Jayakrishna",
-        "Schwerin Belinda",
-        "Sanjari Mohammad J.",
-        "Stegen Sascha"
-      ],
-      "journal": "Energy Economics",
-      "pubDate": "2026-12-17",
-      "year": 2026,
-      "doi": "10.1016/j.eneco.2026.109766",
-      "url": "https://doi.org/10.1016/j.eneco.2026.109766",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
-      "domain": "软科学",
-      "topics": [
-        "电力市场机制与能源政策"
-      ],
-      "methods": [
-        "随机与概率规划优化",
-        "时序建模与机器学习"
-      ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 0
-    },
-    {
-      "id": "cr-10.1016/j.eneco.2026.109770",
-      "title": "Smoothing retail electricity prices in Spain’s PVPC: Hourly expenditure dispersion and system effects",
-      "authors": [
-        "Baudino Marco"
-      ],
-      "journal": "Energy Economics",
-      "pubDate": "2026-12-19",
-      "year": 2026,
-      "doi": "10.1016/j.eneco.2026.109770",
-      "url": "https://doi.org/10.1016/j.eneco.2026.109770",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
-      "domain": "软科学",
-      "topics": [
-        "电力市场机制与能源政策"
-      ],
-      "methods": [
-        "理论与机制分析"
-      ],
-      "abstract": "",
+      "abstract": "Bursty power consumption during AI training poses emerging challenges to grid stability. This letter develops a mechanistic dynamic model linking AI model architecture, training hyperparameters, hardware, and parallelization strategies to IT power load trajectories through computation, communication, and resource contention. Complementing existing electrical-component-focused data center models, it is validated against real-world AI training datasets and demonstrated in electromagnetic transient (EMT) simulation.",
       "candidateHint": "",
       "citedBy": 0
     }

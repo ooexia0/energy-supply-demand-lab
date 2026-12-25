@@ -1,10 +1,28 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T09:37:08+08:00",
+  "updatedAt": "2026-12-25T19:33:40+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 9,
+  "matchedCount": 10,
   "items": [
+    {
+      "sourcePortal": "中国能源新闻网·电力频道",
+      "publisher": "中国电力报（中能传媒）",
+      "region": "江苏",
+      "title": "江苏电力现货市场转入正式运行",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261225_1935299.html",
+      "date": "2026-12-25",
+      "linkedPdfs": [],
+      "metrics": {
+        "flex_entities": [
+          "327家售电公司",
+          "1家虚拟电厂"
+        ]
+      },
+      "keySentences": [
+        "目前，全省有192台燃煤、燃气、核电机组，333家新能源场站，以及327家售电公司、24家一类用户、1家虚拟电厂参与现货市场。"
+      ]
+    },
     {
       "sourcePortal": "浙江能源监管办",
       "publisher": "国家能源局浙江监管办",
