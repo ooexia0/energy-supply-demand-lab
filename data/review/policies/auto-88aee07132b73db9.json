@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-88aee07132b73db9",
+ "title": "关于引导加大金融支持力度 促进风电和光伏发电等行业健康有序发展的通知(发改运行〔2021〕266号)",
+ "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202103/t20210312_1269410.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-26T07:12:25+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 27.05,
+  "finalScore45": 27.75,
+  "scoreGain45": 0.7,
+  "reasoningTokens": 10487,
+  "completionTokens": 17402,
+  "totalTokens": 42740,
+  "totalLatencySec": 119.48,
+  "pricingWindow": "off_peak",
+  "charCount": 876,
+  "uniqueDomainTerms": 4,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4625,
+    "completionTokens": 6286,
+    "totalTokens": 11251,
+    "latencySec": 46.8,
+    "deterministicScore45": 27.05,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.78,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.52,
+    "uniqueDomainTerms": 4,
+    "totalChars": 893,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1788,
+    "completionTokens": 3446,
+    "totalTokens": 10194,
+    "latencySec": 23.45,
+    "deterministicScore45": 27.28,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.79,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.74,
+    "uniqueDomainTerms": 4,
+    "totalChars": 882,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“该通知以疏导可再生能源补贴拖欠引发的企业现金流紧张为主线”提炼层级略显具体，未直接点明其在能源绿色低碳转型与补贴退坡过渡阶段中的制度坐标。",
+      "supplyDemandImpact首句“本通知不直接改变电量电价形成机制”仅作否定式说明，未正面指出其对新能源有效供应能力形成节奏的传导逻辑。",
+      "micro首句“机制传导链条为”略带说明文腔，与行业专报惯常的“从……到……的传导链条”表述略有差距。",
+      "impact部分“调贷款利率和核发绿证规模”指示稍显笼统，未明确校核指标的测算层级。"
+     ],
+     "upgradesApplied": [
+      "将macro首句提升为“针对风电、光伏发电等可再生能源行业在补贴退坡与平价上网过渡阶段出现的现金流紧张和融资约束”，直接锚定政策出台的转型阶段与核心矛盾。",
+      "将supplyDemandImpact首句改为“该通知不直接调整电力市场价格形成机制，但通过改善新能源项目现金流和稳定投运预期，影响风电、光伏有效供应能力的形成节奏”，正面揭示其结构性影响。",
+      "将micro首句调整为“传导链条为……”，去除“机制”赘语，使表述更简洁顺畅。",
+      "impact部分明确按“项目偿债备付率、资本金内部收益率及按期投运率”逐项校核，并据此反向校正分省新增并网容量与高峰可靠出力假设。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 654,
+    "completionTokens": 2371,
+    "totalTokens": 9313,
+    "latencySec": 15.73,
+    "deterministicScore45": 27.09,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.79,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.55,
+    "uniqueDomainTerms": 4,
+    "totalChars": 882,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观制度定位首句“针对……阶段出现的现金流紧张和融资约束”略显就事论事，未上升至“机制失灵—政策修复—行业预期稳定”的专报定论高度。",
+      "“引导金融资源稳定行业预期”表述偏泛，未体现对存量项目资金压力和新增投资预期的具体作用。",
+      "微观拆解用“传导链条为：”带有说明书写法，可改为更自然的行业专报叙述。",
+      "对电力供需研究参考意义的表述中“不计入电能量市场价格”虽准确，但衔接可更平滑，进一步突出绿证收益作为环境收益的定位。"
+     ],
+     "upgradesApplied": [
+      "宏观定位首句改写为“在风电、光伏发电等新能源由补贴支持向平价上网过渡阶段，部分存量项目现金流压力突出、融资受限，该通知通过补贴确权贷款、封闭还贷和绿证收益补偿等安排，缓解企业经营困难，稳定行业投融资预期，促进新能源持续健康发展和碳达峰碳中和目标落地”，突出制度修复与预期管理。",
+      "将“引导金融资源稳定行业预期”细化为“缓解存量项目资金压力、稳定新增投资预期”，更贴近行业专报话语。",
+      "去除了“传导链条为：”等技术说明用语，微观部分改为直接叙述政策操作与权责衔接。",
+      "supplyDemandImpact 中把绿证收益明确为“环境收益”，并自然引出不进入电能量市场价格的判断，语感更顺畅。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3420,
+    "completionTokens": 5299,
+    "totalTokens": 11982,
+    "latencySec": 33.5,
+    "deterministicScore45": 27.75,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.8,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.75,
+    "uniqueDomainTerms": 4,
+    "totalChars": 876,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮macro定位平铺政策内容，未凝练点破制度坐标与机制失灵",
+      "micro表述偏操作流程描述，行业专报所需的“准入—定价—拨付—补偿”传导链条不够突出",
+      "highlight提炼多直接复述条文，缺乏对量化约束与权责边界的概括",
+      "supplyDemandImpact缺少总起判断，行文与行业研判惯用表述尚有差距"
+     ],
+     "upgradesApplied": [
+      "macro改为“过渡期金融支持稳定投运预期”的定论式判断，首句点明补贴拖欠与融资约束传导机制",
+      "micro按“贷款准入—风险增信—封闭拨付—利息补偿—资金保障”逻辑重写，强化制度间衔接",
+      "highlight重写为核心机制量化提炼，突出“以应收未收补贴为上限”“专户直达”“绿证收益留存”等关键点",
+      "supplyDemandImpact首句给出总体影响判断，再展开对新能源有效容量、并网节奏和市场价格的具体校核建议"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1983,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "风电、光伏发电、生物质发电等可再生能源项目业主",
+   "各类银行金融机构（含既有开户银行）",
+   "电网企业（负责补贴资金拨付与封闭还贷专户衔接）",
+   "承担可再生能源电价附加的电力用户",
+   "燃煤自备电厂（限期补缴拖欠的可再生能源电价附加）"
+  ],
+  "newExpressions": [
+   {
+    "term": "补贴确权贷款",
+    "note": "将已确权应收未收财政补贴作为增信手段和贷款上限基准，由金融机构按市场化、法治化原则自主确定贷款金额、期限与利率；企业须提供确权证明等材料作为凭证和抵押依据。",
+    "locator": "通知第三、四条"
+   },
+   {
+    "term": "封闭还贷制度",
+    "note": "要求企业当年实际获得的补贴资金由电网企业直接拨付至贷款行专户，不经过企业周转；企业须在银行开设补贴确权贷款专户，降低银行运行风险。",
+    "locator": "通知第五条"
+   },
+   {
+    "term": "以核发绿色电力证书弥补企业利息成本",
+    "note": "国家依据备案贷款合同、已确权应收未收财政补贴、贷款金额和贷款利率等信息，向企业核发相应规模绿色电力证书，允许通过指标交易市场买卖；交易收益大于利息支出的部分作为企业合理收益留存。",
+    "locator": "通知第六条"
+   }
+  ],
+  "macro": "我国风电、光伏发电等新能源正由补贴依赖向平价上网过渡，存量项目补贴长期拖欠导致现金流紧张、融资渠道受阻，影响新能源装机有效供应能力形成。该通知通过补贴确权贷款、封闭还贷与绿证收益补偿等金融安排，缓解企业经营困难，稳定行业投融资预期，助力新能源健康有序发展与碳达峰碳中和目标落地。",
+  "micro": "已纳入可再生能源补贴清单的项目，可凭确权证明等材料向金融机构申请以已确权应收未收财政补贴为上限的补贴确权贷款，银企自主协商贷款金额、期限和利率，鼓励优先与既有开户银行合作。补贴资金到位后，由电网企业直接拨付至贷款行还贷专用账户，不经过企业周转，实现闭环风险控制。贷款利息由企业自行承担，国家依据备案贷款合同等信息核发绿色电力证书，企业可出售绿证以弥补利息支出，超出部分留存企业。同时，足额征收可再生能源电价附加、燃煤自备电厂限期补缴拖欠，保障补贴资金来源；自愿转为平价项目的企业可优先拨付资金。",
+  "supplyDemandImpact": "该通知不直接调整电力市场价格机制，但通过改善新能源企业现金流和稳定项目投运预期，影响风电、光伏有效供应能力形成节奏。开展新能源有效供应能力评估时，应将补贴确权贷款可得性、封闭还贷专户到账情况和绿证交易收益作为企业持续经营与按期投运的校核项；若补贴拖欠缓解有限，应下调受影响项目新增并网预期和高峰时段可靠出力折算，防止高估新能源顶峰能力；市场价格分析中应区分电能量价格与绿证环境价值。"
+ },
+ "highlights": [
+  {
+   "text": "已纳入补贴清单的项目，以应收未收财政补贴为增信上限申请补贴确权贷款，需提供确权证明等材料，贷款金额、期限、利率由银企自主协商。",
+   "quote": "已纳入补贴清单的可再生能源项目所在企业，对已确权应收未收的财政补贴资金，可申请补贴确权贷款。",
+   "locator": "通知第三条",
+   "quoteFound": true
+  },
+  {
+   "text": "补贴资金实行封闭还贷，由电网企业直接拨付至企业在贷款行开设的还贷专用账户，不经过企业周转，保障贷款安全。",
+   "quote": "即企业当年实际获得的补贴资金直接由电网企业拨付给企业还贷专用账户，不经过企业周转。",
+   "locator": "通知第五条",
+   "quoteFound": true
+  },
+  {
+   "text": "以备案贷款合同等为依据，核发相应规模绿色电力证书；企业出售绿证收益大于利息支出部分留存，形成利息成本补偿。",
+   "quote": "向企业核发相应规模的绿色电力证书，允许企业通过指标交易市场进行买卖。在指标交易市场的收益大于利息支出的部分，作为企业的合理收益留存企业。",
+   "locator": "通知第六条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在新能源项目财务评估中，将已确权应收未收补贴视为可质押资产，设置“封闭还贷+绿证补偿”与“补贴继续拖欠”两情景；按情景测算贷款可得性与利率、核发绿证规模，逐项校核项目偿债备付率、资本金内部收益率及按期投运率，据此校正分省风电、光伏新增并网容量与高峰可靠出力预期。",
+ "locator": "通知第一条至第十条；重点第三、五、六、七、八条",
+ "keyTerms": [
+  "补贴确权贷款",
+  "绿色电力证书"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家发展改革委",
+  "国家能源局"
+ ],
+ "reviewNote": "原文未明确补贴确权贷款利率、期限和绿证交易价格等量化参数，开展量化测算时应仅作情景假设，不得作为政策承诺；绿证指标交易市场规则未在本通知中细化；发文机关以正式发布版为准。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-26T07:13:01+08:00",
+  "sha256": "7051e681af4a1f7507f06a6768b51a9f0ddf744b3e270b3e24657e0ca5d44111",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "已纳入补贴清单的项目，以应收未收财政补贴为增信上限申请补贴确权贷款，需提供确权证明等材料，贷款金额、期限、利率由银企自主协商。",
+    "quote": "已纳入补贴清单的可再生能源项目所在企业，对已确权应收未收的财政补贴资金，可申请补贴确权贷款。",
+    "locator": "通知第三条"
+   },
+   {
+    "text": "补贴资金实行封闭还贷，由电网企业直接拨付至企业在贷款行开设的还贷专用账户，不经过企业周转，保障贷款安全。",
+    "quote": "即企业当年实际获得的补贴资金直接由电网企业拨付给企业还贷专用账户，不经过企业周转。",
+    "locator": "通知第五条"
+   },
+   {
+    "text": "以备案贷款合同等为依据，核发相应规模绿色电力证书；企业出售绿证收益大于利息支出部分留存，形成利息成本补偿。",
+    "quote": "向企业核发相应规模的绿色电力证书，允许企业通过指标交易市场进行买卖。在指标交易市场的收益大于利息支出的部分，作为企业的合理收益留存企业。",
+    "locator": "通知第六条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-26T07:13:01+08:00"
+}

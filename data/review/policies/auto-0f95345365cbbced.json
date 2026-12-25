@@ -1,0 +1,256 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-0f95345365cbbced",
+ "title": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+ "url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2026-12-26T07:12:57+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 25.15,
+  "finalScore45": 25.02,
+  "scoreGain45": -0.13,
+  "reasoningTokens": 16659,
+  "completionTokens": 23328,
+  "totalTokens": 66989,
+  "totalLatencySec": 151.48,
+  "pricingWindow": "off_peak",
+  "charCount": 846,
+  "uniqueDomainTerms": 2,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3059,
+    "completionTokens": 4462,
+    "totalTokens": 13854,
+    "latencySec": 33.1,
+    "deterministicScore45": 25.15,
+    "anchorQuoteScore15": 13.11,
+    "terminologyScore12": 2.34,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.75,
+    "uniqueDomainTerms": 2,
+    "totalChars": 999,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 1450,
+    "completionTokens": 3280,
+    "totalTokens": 14592,
+    "latencySec": 22.43,
+    "deterministicScore45": 26.23,
+    "anchorQuoteScore15": 13.11,
+    "terminologyScore12": 2.3,
+    "disciplineScore10": 8.4,
+    "structureScore8": 2.42,
+    "uniqueDomainTerms": 2,
+    "totalChars": 1107,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位首句“该规定是新型电力系统建设背景下电力并网运行管理的基础性制度”站位略显平淡，未直接点出当前电力系统转型关键阶段及并网运行管理面临的突出矛盾。",
+      "微观机制拆解采用并列罗列方式，条目感较强，缺少“总体要求—具体机制—监管保障”的层次递进。",
+      "供需影响分析首句就事论事，未上升到对电力需求研判、电力平衡分析的整体影响，提炼层级不足。",
+      "个别表述如“强化了”“测算系统灵活性成本时需区分”偏口语化或直译感，不符合权威专报的庄重平实文风。"
+     ],
+     "upgradesApplied": [
+      "宏观定位首句改为“当前电力系统清洁低碳转型深入推进……统一调度和涉网性能管理面临更高要求”，再点出规定从制度层面理顺边界、强化考核的基础性作用，拔高制度站位。",
+      "微观机制按“并网管理—性能考核—市场衔接—资金闭环—信息披露”逻辑重新组织，句间衔接更自然，突出传导链条。",
+      "供需影响首句提升为“随着并网运行考评对新能源功率预测精度和涉网性能管理要求进一步收紧，电力需求研判和电力平衡分析中应将……纳入不确定性范围”，将规定要求与规划研究任务直接挂钩。",
+      "统一采用“进一步收紧”、“分别考虑”、“提供基础”等更符合国内行业研究专报的用语，增强内行语感。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2765,
+    "completionTokens": 4500,
+    "totalTokens": 16106,
+    "latencySec": 29.63,
+    "deterministicScore45": 25.36,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.29,
+    "disciplineScore10": 7.95,
+    "structureScore8": 2.32,
+    "uniqueDomainTerms": 2,
+    "totalChars": 1116,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "新表述 note 中『从制度上杜绝既参加市场又接受计划考核的双重负担』表述稍显口语化，专报语感不足。",
+      "新表述 note 中『辅助服务费用疏导』用词不够规范，宜用『成本疏导』。",
+      "宏观影响分析中『随着并网运行考评对新能源功率预测精度和涉网性能管理要求进一步收紧』句式较长，略显生硬。",
+      "测算校准指令中『可适当降低预测误差标准差10%至20%』为无原文依据的量化建议，不够审慎。"
+     ],
+     "upgradesApplied": [
+      "将口语化表述改为『避免并网主体既参与市场又接受重复考评』等更符合专报语态的表述。",
+      "统一使用『成本疏导』等规范行业用词。",
+      "适当调整句式，使逻辑层次更清晰，如将长句拆分为短句。",
+      "将量化建议改为原则性表述『适度缩小功率预测误差区间』，更符合政策分析审慎要求。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 9385,
+    "completionTokens": 11086,
+    "totalTokens": 22437,
+    "latencySec": 66.32,
+    "deterministicScore45": 25.02,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.41,
+    "disciplineScore10": 7.95,
+    "structureScore8": 1.86,
+    "uniqueDomainTerms": 2,
+    "totalChars": 846,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观定位首句仍偏泛化，未直接点破并网考核与电力市场重复计费等机制衔接问题，提炼层级不足。",
+      "supplyDemandImpact与impact中“考评缓冲”“可用系数可取实际运行统计值”等表述带有装置化痕迹，专报语感不够纯正。",
+      "首条highlight原文引语超过80字约束，不符合逐字连续复制且从严控长的硬性要求。",
+      "newExpressions与keyTerms中“考评缓冲”“首台（套）豁免”等词不够准确，原文为“合理降低考评标准”，属规则表述偏移。"
+     ],
+     "upgradesApplied": [
+      "宏观重新立论，以“基础性制度安排，重点回应多元主体并网后统一调度难度加大、并网考核与电力市场衔接不充分等新挑战”点破制度坐标与机制失灵。",
+      "将“考评缓冲”统一规范为“降低考评标准”，机组可用率情景设定表述调整为“按实际统计值设定”，更贴近中电联、国网能源院专报行文。",
+      "逐字压缩首条highlight引语至80字以内并重新核对条款位置，确保数字、日期、引语与原文零误差。",
+      "keyTerms中删除“奖惩资金池”“首台（套）豁免”等不准确表述，改为“奖惩资金收支平衡”“首台（套）降低考评标准”。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 9195,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "省级及以上电力调度机构直接调度的火电、水电、核电、风电、光伏发电、光热发电、抽水蓄能、自备电厂等发电侧并网主体",
+   "能够响应电力调度指令的新型储能",
+   "传统高载能工业负荷、工商业可中断负荷、电动汽车充电网络等负荷侧并网主体",
+   "新型经营主体（新型储能除外）",
+   "省级以下电力调度机构调度管辖范围内的并网主体（参照执行）",
+   "电力调度机构",
+   "电力交易机构",
+   "电网企业"
+  ],
+  "newExpressions": [
+   {
+    "term": "现货市场连续运行地区调峰考评与现货市场规则衔接",
+    "note": "首次在并网运行管理规定中明确，现货连续运行地区发电侧并网主体调峰考评依据现货市场相关规则执行，其他地区仍按调峰能力缺额考评，从制度上划清市场机制与计划考评边界，避免重复考核。",
+    "locator": "第十三条"
+   },
+   {
+    "term": "已通过市场机制完全实现的，不得在实施细则中重复考评",
+    "note": "确立市场机制优先原则，对已由电能量、辅助服务市场完全覆盖的调节行为不再重复考评收费，保障现货分时价格信号和辅助服务成本疏导清晰，防止变相增加并网主体调节成本。",
+    "locator": "第二十一条"
+   },
+   {
+    "term": "首台（套）重大技术装备示范项目非人为责任类非计划停运降低考评标准",
+    "note": "对承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际合理降低考评标准，在鼓励重大技术装备示范与维护系统涉网性能考核之间形成衔接。",
+    "locator": "第十四条"
+   }
+  ],
+  "macro": "《电力并网运行管理规定》修订发布，是保障新型电力系统安全稳定运行、规范源网荷储各类并网主体涉网行为的基础性制度安排，重点回应了多元主体并网后统一调度难度加大、并网考核与电力市场衔接不充分等新挑战，进一步划清调度纪律、考核监管与市场交易之间的权责边界。",
+  "micro": "并网主体须签订并网调度协议，无协议不得并网运行；涉网一、二次设备及参数未经调度许可不得擅自改变。发电侧并网主体须具备一次调频、二次调频、调压能力；调峰考评与电力市场衔接，现货连续运行地区按现货市场规则考评，其他地区按调峰能力缺额考评。调度机构对非计划停运、调度指令执行偏差和新能源功率预测偏差进行考评，首台（套）重大技术装备示范项目三年内非人为责任类非计划停运可合理降低考评标准。考评资金专门记账、收支平衡，惩罚资金在并网主体间分享，不得形成资金池；调整考评科目需经能源监管机构论证并征求价格主管部门意见。奖惩结果于次月10日前公示，并网主体有异议可在3个工作日内复核。",
+  "supplyDemandImpact": "并网考评细化新能源功率预测精度和涉网性能要求，供需平衡分析宜将预测偏差纳入可用出力不确定区间，极端天气情景适当加大折减。调峰考评与现货市场衔接后，调节成本疏导路径分化：现货连续运行地区由现货价格和辅助服务市场体现，其他地区按调峰缺额考核形成辅助服务费用，测算系统灵活性成本应分别处理。首台（套）示范项目三年内非计划停运降低考评标准，机组可用率按实际统计值设定。"
+ },
+ "highlights": [
+  {
+   "text": "现货连续运行地区调峰按现货市场规则考评，其他地区按调峰能力缺额考评，防止重复考核。",
+   "quote": "发电侧并网主体调峰根据电力现货市场相关规则进行考评。其他地区，发电侧并网主体调峰能力达不到国家能源局派出机构有关规定要求的，按照其调峰能力的缺额进行考评。",
+   "locator": "第十三条",
+   "quoteFound": true
+  },
+  {
+   "text": "已通过市场机制完全实现的，不得在实施细则中重复考评，确保考核与市场机制衔接。",
+   "quote": "各地应根据当地电力系统运行和电力市场建设实际，统筹做好衔接，已通过市场机制完全实现的，不得在实施细则中重复考评。",
+   "locator": "第二十一条",
+   "quoteFound": true
+  },
+  {
+   "text": "首台（套）重大技术装备示范项目自投产之日起三年内发生非人为责任类非计划停运的，可合理降低考评标准。",
+   "quote": "对于承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际，合理降低考评标准。",
+   "locator": "第十四条",
+   "quoteFound": true
+  }
+ ],
+ "impact": "测算先区分现货连续运行与其他地区：现货地区调峰成本由现货价格体现，不重复计列考核费用；其他地区按调峰缺额计算辅助服务成本。新能源可用出力预测误差结合功率预测考评适度收窄。首台（套）项目投运前三年内可用系数按实际统计值设定。负荷侧可调参数纳入需求响应资源库。",
+ "locator": "第二条、第七条、第十三条、第十四条、第二十一条、第二十二条、第二十五条、第二十八条、第三十五条",
+ "keyTerms": [],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家能源局"
+ ],
+ "reviewNote": "注意区分现货连续运行地区和其他地区调峰考评路径；奖惩资金收支平衡、不得形成资金池；首台（套）示范项目降低考评标准期限为投产之日起三年内；施行日期为2027年1月1日，2021年文件同时废止。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-26T07:13:01+08:00",
+  "sha256": "45c51e9839b35ae27c269e10bac5f4bd5dd7f5e2d3f95c705ed98f919963a8b4",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "现货连续运行地区调峰按现货市场规则考评，其他地区按调峰能力缺额考评，防止重复考核。",
+    "quote": "发电侧并网主体调峰根据电力现货市场相关规则进行考评。其他地区，发电侧并网主体调峰能力达不到国家能源局派出机构有关规定要求的，按照其调峰能力的缺额进行考评。",
+    "locator": "第十三条"
+   },
+   {
+    "text": "已通过市场机制完全实现的，不得在实施细则中重复考评，确保考核与市场机制衔接。",
+    "quote": "各地应根据当地电力系统运行和电力市场建设实际，统筹做好衔接，已通过市场机制完全实现的，不得在实施细则中重复考评。",
+    "locator": "第二十一条"
+   },
+   {
+    "text": "首台（套）重大技术装备示范项目自投产之日起三年内发生非人为责任类非计划停运的，可合理降低考评标准。",
+    "quote": "对于承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际，合理降低考评标准。",
+    "locator": "第十四条"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-26T07:13:01+08:00"
+}

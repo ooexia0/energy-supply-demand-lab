@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-df169b70d902b0d4",
+ "title": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+ "url": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html",
+ "category": "supply",
+ "status": "published",
+ "generatedAt": "2026-12-26T07:13:01+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 3,
+  "initialScore45": 24.3,
+  "finalScore45": 25.3,
+  "scoreGain45": 1.0,
+  "reasoningTokens": 17015,
+  "completionTokens": 22559,
+  "totalTokens": 46229,
+  "totalLatencySec": 155.6,
+  "pricingWindow": "off_peak",
+  "charCount": 852,
+  "uniqueDomainTerms": 2,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3681,
+    "completionTokens": 4840,
+    "totalTokens": 9465,
+    "latencySec": 40.12,
+    "deterministicScore45": 24.3,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.39,
+    "disciplineScore10": 8.4,
+    "structureScore8": 0.71,
+    "uniqueDomainTerms": 2,
+    "totalChars": 892,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 6453,
+    "completionTokens": 7906,
+    "totalTokens": 14216,
+    "latencySec": 49.88,
+    "deterministicScore45": 24.75,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.4,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.15,
+    "uniqueDomainTerms": 2,
+    "totalChars": 864,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“本公告处于核电零碳电力证书制度落地前的标识准备环节”中“标识准备环节”表述偏过程化，提炼站位不够高，未充分点出制度坐标与绿色电力证书体系的关系。",
+      "supplyDemandImpact首句“本次公告不直接改变电力负荷、机组出力或供需平衡参数”作为开篇判断略显平铺，未结合行业研判视角提升到制度前置环节的定性。",
+      "newExpressions中“可视化识别准备”一词略显生造，不符合国内行业通用表达习惯。",
+      "macro中“存在绿色价值变现不畅的机制缺位”表述偏学术化，可调整为更符合专报语态的“绿色价值实现渠道相对单一”。"
+     ],
+     "upgradesApplied": [
+      "将macro首句升级为“本公告是我国核电零碳电力证书制度落地前的基础性制度准备，以统一标识规范证书核发管理，推动核电清洁低碳价值合理体现”，点明在绿色电力证书体系中的基础性定位。",
+      "supplyDemandImpact开头增加“本次标识征集属于制度前置环节”的定性判断，使总体判断更符合专报层次。",
+      "将“可视化识别准备”改为“为证书核发管理提供统一的视觉识别基础”，表述更规范。",
+      "macro中“机制缺位”调整为“绿色价值实现渠道相对单一”，语言更平实内行。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3659,
+    "completionTokens": 5080,
+    "totalTokens": 11580,
+    "latencySec": 31.8,
+    "deterministicScore45": 25.3,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.41,
+    "disciplineScore10": 8.4,
+    "structureScore8": 1.69,
+    "uniqueDomainTerms": 2,
+    "totalChars": 852,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "“权责让渡边界清晰”与“量化约束”带有法律与管理术语色彩，与能源电力专报平实语感尚有差距。",
+      "“统一的视觉识别基础”“基础性制度准备”“制度推进信号”等提法偏于抽象，未直接落到标识规范、制度观察项等具体环节。",
+      "highlight第一条中“逾期不再接收”系无原文依据的推断性表述，易引发误读。",
+      "微观拆解中个别句子衔接略生硬，如“设计要求圆形构图、突出清洁低碳属性”可调整语序。"
+     ],
+     "upgradesApplied": [
+      "将“权责让渡边界清晰”改为“权利归属清晰”，将“量化约束”改为“设置入围数量上限”，更贴近行业表达习惯。",
+      "将宏观定位中“基础性制度准备”“制度推进信号”具体化为“标识规范准备环节”“制度推进的观察项”。",
+      "删除highlights中“逾期不再接收”的推断性表述，并对部分长句进行拆分，使语序更符合中文专报阅读节奏。",
+      "统一了语态与描述口径，如“增加零碳电力供给品种”替换“丰富零碳电力供给品种”，保持行文平实稳重。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3222,
+    "completionTokens": 4733,
+    "totalTokens": 10968,
+    "latencySec": 33.8,
+    "deterministicScore45": 24.04,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 2.41,
+    "disciplineScore10": 8.4,
+    "structureScore8": 0.43,
+    "uniqueDomainTerms": 2,
+    "totalChars": 850,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "macro首句“本公告是我国核电零碳电力证书制度落地前的标识规范准备环节”提炼层级不足，未直接点破核电尚未纳入绿证体系导致清洁低碳价值缺乏统一凭证的机制失灵。",
+      "targets表述“参与核电零碳电力证书标识设计方案征集活动的自然人、法人及组织”偏口语化，未使用行业规范的主体界定方式。",
+      "newExpressions首条“核电零碳电力证书标识设计方案公开征集”边际增量说明不够突出，未强调其作为核电纳入绿色证书管理前首个实操准备环节的制度意义。",
+      "supplyDemandImpact中“不直接改变电力负荷、机组出力或供需平衡参数”表述略技术化，可转换为更贴近行业分析语态的“不涉及机组出力、负荷特性及市场结算参数调整”。"
+     ],
+     "upgradesApplied": [
+      "macro调整为“本公告是核电纳入绿色电力证书管理体系的前置准备工作，旨在通过统一标识为后续证书核发交易和清洁低碳价值实现奠定规则基础”，提高制度站位并显性化机制失灵问题。",
+      "targets改写为“核电零碳电力证书标识设计方案应征主体（含自然人、法人和组织）”及“国家能源局电力业务资质管理中心”，规范主体界定。",
+      "newExpressions强化“标识公开征集是核电绿色价值认证的首个制度化准备安排”，突出边际增量与制度推进意义。",
+      "supplyDemandImpact改为“本次标识征集处于制度准备阶段，不涉及机组出力、负荷特性及市场结算参数调整”，更符合供需研究专报语感。"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 1208,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "参与核电零碳电力证书标识设计方案征集活动的自然人、法人及组织",
+   "国家能源局电力业务资质管理中心（征集单位，负责活动组织实施与最终采用方案的确定）"
+  ],
+  "newExpressions": [
+   {
+    "term": "核电零碳电力证书标识设计方案公开征集",
+    "note": "首次就核电零碳电力证书标识及配套设计说明向社会公开征集，要求突出清洁低碳发展理念，为后续证书核发管理统一标识基础。",
+    "locator": "公告一、征集内容"
+   },
+   {
+    "term": "应征方案著作权、使用权归征集单位所有",
+    "note": "明确应征方案一经提交，著作权、使用权等相关权利即归征集单位所有，征集单位有权修改、公开展示、出版及宣传推广，权利归属清晰。",
+    "locator": "公告五、活动规则（二）"
+   },
+   {
+    "term": "初步评选入围方案不超过5个",
+    "note": "评选流程设置入围数量上限，初步评选按合规性、符合性初审，择优遴选不超过5个方案入围，最终评选确定1个采用方案。",
+    "locator": "公告三、评选流程（二）（三）"
+   }
+  ],
+  "macro": "本公告是我国核电零碳电力证书制度落地前的标识规范准备环节，通过统一标识规范证书核发管理，推动核电清洁低碳价值合理体现。当前核电尚未全面纳入绿色电力证书核发范围，其清洁低碳属性缺乏统一凭证支撑，绿色价值实现渠道有限。本次公告仅就标识征集与使用规则作出安排，不涉及核发条件、交易衔接与成本疏导机制，应作为制度推进的观察项持续跟踪。",
+  "micro": "公告明确征集对象为所有支持清洁低碳事业发展的自然人、法人及组织。评选流程分发布公告、初步评选、最终评选、结果公布四个环节，方案征集截止时间为2027年1月15日24时，初选入围方案不超过5个，最终确定1个采用方案。设计要求突出清洁低碳属性，采用圆形构图；投稿须提交原创无侵权书面承诺，提交文件分辨率不低于300DPI、RGB色彩模式、jpg或png格式，入选后提供PSD或AI源文件。应征方案一经提交，著作权、使用权归征集单位所有，征集单位可修改、公开展示、出版及宣传推广；最终入选作者仅获纪念证书。",
+  "supplyDemandImpact": "本次标识征集属于制度准备环节，不直接改变电力负荷、机组出力或供需平衡参数。后续若核电零碳电力证书纳入绿色电力证书交易体系，将增加零碳电力供给品种，对绿电市场供需结构与价格信号产生结构性影响，并可能分流新能源绿证需求、补充核电企业收益。当前阶段应作为制度观察项持续跟踪，不宜对电力电量平衡测算或电价预测作参数调整。"
+ },
+ "highlights": [
+  {
+   "text": "征集活动按发布公告、初步评选、最终评选和结果公布4个环节组织实施，方案征集截止时间为2027年1月15日24时。",
+   "quote": "方案征集截止时间为2027年1月15日24时。",
+   "locator": "公告三、评选流程（一）",
+   "quoteFound": true
+  },
+  {
+   "text": "初步评选按合规性、符合性初审，择优遴选不超过5个方案入围最终评选；最终评选确定1个采用方案。",
+   "quote": "择优遴选出不超过5个方案入围最终评选。",
+   "locator": "公告三、评选流程（二）",
+   "quoteFound": true
+  },
+  {
+   "text": "应征方案须为原创，投稿人须出具原创无侵权书面承诺；方案一经提交，著作权、使用权等相关权利归征集单位所有，征集单位可修改、公开展示、出版及宣传推广。",
+   "quote": "应征方案一经提交，著作权、使用权等相关权利归征集单位所有。",
+   "locator": "公告五、活动规则（二）",
+   "quoteFound": true
+  }
+ ],
+ "impact": "本次仅涉及标识征集，不调整电力供需测算参数。建议在绿电交易模拟中增设“核电零碳电力证书核发交易规则落地”情景，待正式规则出台后增加核电零碳证书供应量，校验其对新能源绿证价格的分流；同步跟踪核电企业收益与上网电量安排。",
+ "locator": "公告一、征集内容；三、评选流程（一）（二）（三）；五、活动规则（一）（二）；六、提交方式（三）；七、作品奖励",
+ "keyTerms": [
+  "原创无侵权书面承诺",
+  "截止时间"
+ ],
+ "relevance": "low",
+ "confidence": "high",
+ "issuers": [
+  "国家能源局综合司"
+ ],
+ "reviewNote": "本公告仅为标识设计方案征集，不含核发条件、交易规则、电价机制、调度安排或并网要求，不得据此推断核电零碳证书交易或核发已启动；引文、截止时间及格式条款均须逐字核验原文。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2026-12-26T07:13:01+08:00",
+  "sha256": "c0ee43405067c7fe6207ca8e5257a788cf5b16e3701255bd6b844259908dc600",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "征集活动按发布公告、初步评选、最终评选和结果公布4个环节组织实施，方案征集截止时间为2027年1月15日24时。",
+    "quote": "方案征集截止时间为2027年1月15日24时。",
+    "locator": "公告三、评选流程（一）"
+   },
+   {
+    "text": "初步评选按合规性、符合性初审，择优遴选不超过5个方案入围最终评选；最终评选确定1个采用方案。",
+    "quote": "择优遴选出不超过5个方案入围最终评选。",
+    "locator": "公告三、评选流程（二）"
+   },
+   {
+    "text": "应征方案须为原创，投稿人须出具原创无侵权书面承诺；方案一经提交，著作权、使用权等相关权利归征集单位所有，征集单位可修改、公开展示、出版及宣传推广。",
+    "quote": "应征方案一经提交，著作权、使用权等相关权利归征集单位所有。",
+    "locator": "公告五、活动规则（二）"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-26T07:13:01+08:00"
+}
