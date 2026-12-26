@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "archivedEntries": [
     {
+      "file": "draft-2026-12-10-us_eu_adequacy_release-USA,EU-ALL.json",
+      "date": "2026-12-10",
+      "status": "auto_published",
+      "triggerEvent": "us_eu_adequacy_release",
+      "cardCount": 14,
+      "cardIds": [
+        "TREND-USA-ENERGY",
+        "TREND-USA-DEMAND",
+        "TREND-USA-GENERATION",
+        "TREND-USA-PLANNING",
+        "TREND-USA-INDUSTRY",
+        "TREND-USA-FORECAST",
+        "TREND-USA-BUSINESS",
+        "TREND-EU-ENERGY",
+        "TREND-EU-DEMAND",
+        "TREND-EU-GENERATION",
+        "TREND-EU-PLANNING",
+        "TREND-EU-INDUSTRY"
+      ],
+      "sizeBytes": 253883,
+      "archivedOn": "2026-12-26"
+    },
+    {
       "file": "draft-2026-12-10-us_eu_adequacy_release-JPN-ALL.json",
       "date": "2026-12-10",
       "status": "auto_published",
@@ -235,6 +258,6 @@
       "archivedOn": "2026-12-10"
     }
   ],
-  "updatedAt": "2026-12-19",
-  "totalArchivedFiles": 13
+  "updatedAt": "2026-12-26",
+  "totalArchivedFiles": 14
 }
