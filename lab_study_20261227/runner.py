@@ -1,4 +1,4 @@
-"""One manually approved public-data study. No retry, model-supplied code, URLs or tools."""
+"""Final two calls for one manually approved public-data study. One earlier call produced no valid proposal. No retry, model-supplied code, URLs or tools."""
 from datetime import datetime, timedelta, timezone
 import gzip
 import json
@@ -63,7 +63,7 @@ def send(key, body):
     req = Request(ENDPOINT, method="POST", data=body, headers={
         "Content-Type": "application/json", "Authorization": "Bearer " + key,
         "User-Agent": "Energy-Lab-ResearchTrial/2.0"})
-    with op.open(req, timeout=510) as res:
+    with op.open(req, timeout=760) as res:
         check(res.status == 200 and res.geturl() == ENDPOINT)
         b = res.read(5 * 1024 * 1024)
         check(len(b) < 5 * 1024 * 1024)
@@ -78,7 +78,8 @@ def run():
     FOLDER.mkdir(exist_ok=False)
     z = dict(run=os.environ["GITHUB_RUN_ID"], commit=os.environ["GITHUB_SHA"], version=VERSION,
              source=SOURCE, started=now(), calls=[], answers=[])
-    for i in range(3):
+    check(len(STEPS) == 2)
+    for i in range(2):
         require_context()
         payload = request_for(i, b, z["answers"])
         raw = compact(payload).encode("utf8")
@@ -87,7 +88,7 @@ def run():
                    effort=payload["reasoning_effort"], thinking=payload["thinking"]["type"], max_tokens=LIMITS[i])
         z["calls"].append(row)
         save(z, key)
-        print("Starting study step", i + 1, "of 3")
+        print("Starting study step", i + 2, "of 3")
         try:
             reply = send(key, raw)
             check(reply.get("model") == MODEL)
@@ -97,8 +98,16 @@ def run():
                             "prompt_cache_hit_tokens", "prompt_cache_miss_tokens")
                             if type(u.get(k)) is int and 0 <= u[k] < 500000}
             part = reply["choices"][0]
-            check(part.get("finish_reason") == "stop")
-            a = clean(i, json.loads(part["message"]["content"]), b, z["answers"])
+            flag = part.get("finish_reason")
+            row["finish"] = flag if flag in ("stop", "length", "content_filter") else "other"
+            check(flag == "stop")
+            content = part["message"]["content"]
+            clean_text = " ".join(content.split())
+            # If the structure fails, retain only the public answer for manual review in the sealed copy.
+            if len(clean_text) < 7000 and not UNSAFE.search(clean_text) and key not in clean_text:
+                row["unverified"] = clean_text
+            a = clean(i, json.loads(content), b, z["answers"])
+            row.pop("unverified", None)
             check(key not in compact(a))
             z["answers"].append(a)
             row.update(state="ok", answer=digest(a))
@@ -111,9 +120,9 @@ def run():
         row["end"] = now()
         save(z, key)
         if row["state"] != "ok":
-            print("Stopped without retries at step", i + 1, row["state"])
+            print("Stopped without retries at step", i + 2, row["state"])
             return False
-        print("Completed study step", i + 1)
+        print("Completed study step", i + 2)
     z["finished"] = now()
     verify(b, z)
     save(z, key)
