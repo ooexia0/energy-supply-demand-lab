@@ -2,6 +2,80 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-28",
+      "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
+      "items": [
+        {
+          "title": "霍尔木兹海峡油轮遇袭事件反复 中东LNG运输恢复至五成",
+          "summary": "霍尔木兹海峡能源运输总体有所恢复，但安全扰动仍较频繁。Kpler数据显示，11月经海峡LNG货船44艘，为冲突以来新高；中东LNG运输恢复至危机前约五成，中东原油供应基本回到战前水平，卡塔尔受损LNG设施产能恢复至80%。但12月27日伊朗军方与革命卫队通报，4艘油轮在海峡附近触雷，其中2艘起火；12月15日至20日另有4艘油轮遇袭，22日两艘LNG货船成为目标。当前约50艘运输船承运波斯湾天然气，低于恢复战前出口所需的约90艘。海峡运输恢复仍不稳固，将扰动国际油气价格和LNG供应预期，抬升气电燃料成本与保供不确定性。",
+          "topics": [
+            "霍尔木兹海峡",
+            "航运",
+            "天然气"
+          ],
+          "sources": [
+            {
+              "title": "Two Oil Tankers Catch Fire East of Strait of Hormuz",
+              "publisher": "WANA News Agency",
+              "date": "2026-12-27 20:42",
+              "url": "https://wanaen.com/two-oil-tankers-catch-fire-east-of-strait-of-hormuz/"
+            },
+            {
+              "title": "Iran says 4 oil tankers hit naval mines near Strait of Hormuz",
+              "publisher": "Anadolu Ajansı",
+              "date": "2026-12-27 20:26",
+              "url": "https://www.aa.com.tr/en/middle-east/iran-says-4-oil-tankers-hit-naval-mines-near-strait-of-hormuz/4172207"
+            },
+            {
+              "title": "Iran reports fresh tanker incidents in Strait of Hormuz - anews",
+              "publisher": "A News",
+              "date": "2026-12-27 19:59",
+              "url": "https://www.anews.com.tr/webtv/middle-east/iran-reports-fresh-tanker-incidents-in-strait-of-hormuz-1798381381"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        },
+        {
+          "title": "广东揭阳寒潮推升取暖负荷 山区覆冰风险上升",
+          "summary": "迎峰度冬期间，寒潮降温对南方山区电网运维和民生用电保障形成阶段性压力。受强冷空气影响，广东揭阳气温明显下降，取暖用电负荷快速攀升；揭西部分高海拔乡镇最低气温降至0℃左右，揭西、普宁部分高海拔山区存在霜冻、覆冰风险。揭阳供电局提前梳理特巡特维线路清单，对易霜冻、易覆冰区段开展巡检和红外测温；配备30架无人机排查山脊杆塔和线路通道，并在山区供电所提前配置小型发电机。普宁供电局夜巡处置空气开关发热隐患3处。后续需持续跟踪负荷变化、覆冰发展和末端低电压治理情况。",
+          "topics": [
+            "电力供需",
+            "南方区域"
+          ],
+          "sources": [
+            {
+              "title": "南方电网广东揭阳供电局：迎战寒潮筑防线 保障民生护温暖",
+              "publisher": "21财经",
+              "date": "2026-12-27 23:16",
+              "url": "https://m.21jingji.com/article/20261227/herald/0a89f9fe0cc109d2ee99d51bb361f31a.html"
+            }
+          ],
+          "region": "广东",
+          "hotspot": "winter-supply-2026"
+        },
+        {
+          "title": "煤炭日耗大幅上升、港口去库 煤价突破1100",
+          "summary": "迎峰度冬用煤需求进入季节性高位，煤炭日耗与价格同步走强。煤炭行业定期报告显示，近期煤炭日耗大幅上升、港口库存回落，煤价突破1100。日耗走高与港口去库并行，反映煤炭消费走强、港口库存消化提速。若高日耗延续，煤价及到厂标煤成本可能进一步抬升；需关注其对煤电燃料成本和电力现货市场分时价格的传导。公开材料仅有标题，未载明具体日耗、库存降幅、煤种热值及价格单位，相关数据需以原始研报核实。",
+          "topics": [
+            "煤炭",
+            "电力供需"
+          ],
+          "sources": [
+            {
+              "title": "煤炭行业定期报告：日耗大涨港口去库，煤价突破1100_行业研究_研报",
+              "publisher": "证券之星",
+              "date": "2026-12-27 21:45",
+              "url": "https://stock.stockstar.com/JC2026122700009238.shtml"
+            }
+          ],
+          "region": "全国",
+          "hotspot": "winter-supply-2026"
+        }
+      ],
+      "overviewBrief": "霍尔木兹海峡油轮遇袭事件反复 中东LNG运输恢复至五成；广东揭阳寒潮推升取暖负荷 山区覆冰风险上升；煤炭日耗大幅上升、港口去库 煤价突破1100。"
+    },
+    {
       "date": "2026-12-27",
       "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
       "items": [

@@ -1,0 +1,1036 @@
+{
+ "date": "2026-12-28",
+ "status": "partial",
+ "items": [
+  {
+   "title": "2027年新增跨省跨区输电通道保障能力2200万千瓦",
+   "summary": "多部门研究部署2027年重点任务，明确新增跨省跨区输电通道保障能力2200万千瓦，并同步安排扩大内需、城市更新、能源电网建设及农村公路养护等工作。跨省跨区输电通道扩容，是统筹送受端电力电量平衡、增强余缺互济和错峰支援能力的重要基础。做好通道落点与送受端配套电源、负荷的衔接，有利于迎峰度夏度冬顶峰保供和新能源大范围消纳，也将为全国统一电力市场建设提供网架支撑；后续需关注年度保障能力目标落地及具体通道投产时序。",
+   "topics": [
+    "政策",
+    "电力工程",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "grid-storage-15fyp-2026",
+   "confidence": "high",
+   "reviewNote": "材料为多部门2027年重点任务综合快讯，明确的是年度保障能力目标，未披露具体通道清单与投产时序，引用时不宜等同于新增线路规模。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "多部门部署2027年重点任务：居民医保个人缴费标准400元，实施10万公里农村公路养护- 7×24 快讯",
+     "publisher": "金股讯",
+     "date": "2026-12-27 19:48",
+     "url": "https://jinguxun.com/kuaixun/8688",
+     "feed": "官方发布"
+    }
+   ]
+  },
+  {
+   "title": "霍尔木兹海峡油轮遇袭事件反复 中东LNG运输恢复至五成",
+   "summary": "霍尔木兹海峡能源运输总体有所恢复，但安全扰动仍较频繁。Kpler数据显示，11月经海峡LNG货船44艘，为冲突以来新高；中东LNG运输恢复至危机前约五成，中东原油供应基本回到战前水平，卡塔尔受损LNG设施产能恢复至80%。但12月27日伊朗军方与革命卫队通报，4艘油轮在海峡附近触雷，其中2艘起火；12月15日至20日另有4艘油轮遇袭，22日两艘LNG货船成为目标。当前约50艘运输船承运波斯湾天然气，低于恢复战前出口所需的约90艘。海峡运输恢复仍不稳固，将扰动国际油气价格和LNG供应预期，抬升气电燃料成本与保供不确定性。",
+   "topics": [
+    "霍尔木兹海峡",
+    "航运",
+    "天然气"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "high",
+   "reviewNote": "当日油轮遇袭数量存2艘与4艘两种口径，摘要按伊朗军方与革命卫队合并通报采用4艘，并区分“触雷4艘、起火2艘”；LNG恢复比例、卡塔尔设施产能及运输船数来自Kpler、彭博口径，需注意统计时点。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "荷莫茲海峽航運逐漸恢復 中東LNG運輸已回到危機前50%水準",
+     "publisher": "世界新聞網",
+     "date": "2026-12-27 07:20",
+     "url": "https://www.worldjournal.com/wj/story/121209/9964959?zh-cn",
+     "feed": "中东局势与油气"
+    },
+    {
+     "title": "Qatar's LNG ships are creeping back through Hormuz despite fresh attacks",
+     "publisher": "Startup Fortune",
+     "date": "2026-12-27 18:56",
+     "url": "https://startupfortune.com/qatars-lng-ships-are-creeping-back-through-hormuz-despite-fresh-attacks/",
+     "feed": "International"
+    },
+    {
+     "title": "IRGC says two tankers hit naval mines in Strait of Hormuz",
+     "publisher": "The New Region",
+     "date": "2026-12-27 23:25",
+     "url": "https://thenewregion.com/posts/7546",
+     "feed": "International"
+    },
+    {
+     "title": "Four oil tankers struck by naval mines near Strait of Hormuz: Iran",
+     "publisher": "Türkiye Today",
+     "date": "2026-12-27 22:35",
+     "url": "https://www.turkiyetoday.com/region/four-oil-tankers-struck-by-naval-mines-near-strait-of-hormuz-iran-says-3235364",
+     "feed": "International"
+    },
+    {
+     "title": "Two Oil Tankers Catch Fire East of Strait of Hormuz",
+     "publisher": "WANA News Agency",
+     "date": "2026-12-27 20:42",
+     "url": "https://wanaen.com/two-oil-tankers-catch-fire-east-of-strait-of-hormuz/",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says 4 oil tankers hit naval mines near Strait of Hormuz",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-27 20:26",
+     "url": "https://www.aa.com.tr/en/middle-east/iran-says-4-oil-tankers-hit-naval-mines-near-strait-of-hormuz/4172207",
+     "feed": "International"
+    },
+    {
+     "title": "Iran reports fresh tanker incidents in Strait of Hormuz - anews",
+     "publisher": "A News",
+     "date": "2026-12-27 19:59",
+     "url": "https://www.anews.com.tr/webtv/middle-east/iran-reports-fresh-tanker-incidents-in-strait-of-hormuz-1798381381",
+     "feed": "International"
+    },
+    {
+     "title": "Two Tankers Catch Fire in Strait of Hormuz",
+     "publisher": "Tasnim",
+     "date": "2026-12-27 18:57",
+     "url": "https://www.tasnimnews.ir/en/news/2026/12/27/3782283/two-tankers-catch-fire-in-strait-of-hormuz",
+     "feed": "International"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-28T01:30:37+08:00",
+    "sha256": "3540c680f57ce66527079f4056d726f9bcf9ab19d5dfe24195e2a07464546912"
+   }
+  },
+  {
+   "title": "卡塔尔能源转向外采美澳LNG弥补出口受阻",
+   "summary": "受霍尔木兹海峡冲突影响，卡塔尔液化天然气出口持续受阻，卡塔尔能源公司转为外采货源向客户转售，LNG贸易流向加快调整。据报道，卡塔尔能源公司10月已达成协议，每年采购700万吨LNG，其中300万吨来自澳大利亚伍德赛德能源、400万吨来自美国切尼尔能源。伍德赛德货源预计2030年开始交付、延续至2050年；切尼尔货源预计2031年开始交付、延续至2054年。战前卡塔尔供应全球近20%的LNG，多数经霍尔木兹海峡外运。上述采购属中长期合同安排，短期难以形成现货供应增量，但对气电燃料成本的中长期预期具有指示意义。",
+   "topics": [
+    "天然气",
+    "霍尔木兹海峡",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "采购协议为2026年10月宣布的中长期合同，交付始于2030年前后，不宜视为当前现货供应增量；来源为境外媒体转引报道。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Qatar to buy millions of tons of US LNG as Hormuz blockade, war cuts exports",
+     "publisher": "The Jerusalem Post",
+     "date": "2026-12-27 18:55",
+     "url": "https://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-919460",
+     "feed": "International"
+    }
+   ]
+  },
+  {
+   "title": "越南永昂LNG接收站项目开工 总投资11.39亿美元",
+   "summary": "越南中北部液化天然气枢纽建设启动，永昂LNG码头和港口项目已举行奠基仪式。项目由越南天然气公司（PV GAS）投资建设，总投资11.39亿美元，设计产能300万吨/年，计划2030年一季度竣工。项目将建成两座合计40万立方米储罐、372米码头和930米连接桥，可停靠12.3万吨级LNG运输船，并配套再气化系统和防波堤。项目初期保障永昂三期电厂及广泽二期、三期电厂用气，后续向北连通在建的北部LNG枢纽，有助于完善越南国家天然气基础设施、增强中北部气电供气保障。",
+   "topics": [
+    "电力工程",
+    "天然气",
+    "国际"
+   ],
+   "projectStage": "开工建设",
+   "region": "全球",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "项目位于越南河静省永昂经济区，为LNG接收站及配套码头，初期供气对象为永昂三期和广泽二期、三期电厂；投产时间预计2030年一季度。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "PV GAS 开始建设越南中北部的 Vung Ang 液化天然气接收站和建陶液化天然气枢纽站。",
+     "publisher": "Vietnam.vn",
+     "date": "2026-12-27 22:37",
+     "url": "https://www.vietnam.vn/zh-cn/pv-gas-khoi-cong-kho-cang-lng-vung-ang-kien-tao-lng-hub-bac-trung-bo",
+     "feed": "燃料价格"
+    }
+   ]
+  },
+  {
+   "title": "全球最大海上风电场Hornsea 3首次并网发电",
+   "summary": "全球海上风电规模化开发取得阶段性进展，Hornsea 3海上风电场已首次并网发电并接入英国电网。该风电场为全球最大海上风电场，首次并网标志着项目由建设阶段转入并网运行阶段，将增加英国低碳电力供应、优化电源结构，也为大型海上风电工程建设和并网运行提供参考。后续机组投产规模与时序尚待公开信息确认，其对英国电力电量平衡和系统调节需求的影响需进一步跟踪。",
+   "topics": [
+    "电力工程",
+    "新能源",
+    "国际"
+   ],
+   "projectStage": "并网投产",
+   "region": "全球",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "仅有标题、无正文，未载明装机容量、投资额和具体并网机组规模，摘要仅按标题事实提炼。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "全球最大海上风电场Hornsea 3发出首度电 并网英国电网",
+     "publisher": "www.itsdw.cn",
+     "date": "2026-12-27 20:14",
+     "url": "https://www.itsdw.cn/news/65607.html",
+     "feed": "电源与储能工程建设投产"
+    }
+   ]
+  },
+  {
+   "title": "广东揭阳寒潮推升取暖负荷 山区覆冰风险上升",
+   "summary": "迎峰度冬期间，寒潮降温对南方山区电网运维和民生用电保障形成阶段性压力。受强冷空气影响，广东揭阳气温明显下降，取暖用电负荷快速攀升；揭西部分高海拔乡镇最低气温降至0℃左右，揭西、普宁部分高海拔山区存在霜冻、覆冰风险。揭阳供电局提前梳理特巡特维线路清单，对易霜冻、易覆冰区段开展巡检和红外测温；配备30架无人机排查山脊杆塔和线路通道，并在山区供电所提前配置小型发电机。普宁供电局夜巡处置空气开关发热隐患3处。后续需持续跟踪负荷变化、覆冰发展和末端低电压治理情况。",
+   "topics": [
+    "电力供需",
+    "南方区域"
+   ],
+   "projectStage": null,
+   "region": "广东",
+   "hotspot": "winter-supply-2026",
+   "confidence": "high",
+   "reviewNote": "地方供电局保电动态，未披露统调负荷具体数值；揭西部分高海拔乡镇低温与覆冰风险、无人机和发电机配置为材料明确内容。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "南方电网广东揭阳供电局：迎战寒潮筑防线 保障民生护温暖",
+     "publisher": "21财经",
+     "date": "2026-12-27 23:16",
+     "url": "https://m.21jingji.com/article/20261227/herald/0a89f9fe0cc109d2ee99d51bb361f31a.html",
+     "feed": "南方区域"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-28T01:30:37+08:00",
+    "sha256": "1d624cf1ec894271a6d88337ab5053f55fe0deac9bfddbd07f53a1f478e446ef"
+   }
+  },
+  {
+   "title": "广州车网互动放电量居全国第一",
+   "summary": "车网互动作为负荷侧调节资源的应用价值进一步显现。公开信息显示，广州车网互动放电量居全国第一，反映广州车网互动应用规模居全国前列。车网互动可在用电高峰时段提供放电支撑、低谷时段吸纳充电，有助于削峰填谷、缓解局部配网重载，并为虚拟电厂和需求侧响应提供新的资源基础。公开材料仅有标题，未披露放电量、参与车辆规模、价格与结算机制及统计周期，其对保供和系统调节的实际贡献需结合调度数据进一步核实。",
+   "topics": [
+    "电力供需",
+    "南方区域",
+    "电力市场"
+   ],
+   "projectStage": null,
+   "region": "广东",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "仅有标题、无正文，放电量、参与规模、统计周期及价格机制均未披露，需向广州供电局或南方电网核实。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "广州车网互动放电量全国第一",
+     "publisher": "huacheng.gz-cmc.com",
+     "date": "2026-12-27 22:01",
+     "url": "https://huacheng.gz-cmc.com/pages/2026/12/27/1ef9ba2e8e7c46f6adc144b6da329171.html",
+     "feed": "算力与新型负荷"
+    }
+   ]
+  },
+  {
+   "title": "川藏算电协同生态联盟成立 推动算力与绿电协作",
+   "summary": "川藏算力与绿电跨区域协作机制建设取得进展。12月22日，第九届大数据应用实践大会在四川雅安举行，“川藏算电协同生态联盟”正式成立。联盟将打通川藏算力、数据和绿电协作通道，推动“订单在雅安、产能在西藏”等分工落地、促进项目合作。同期，四川围绕绿电转化为算力、算力转化为产品与服务开展探索。该联盟有利于以绿电资源支撑算力负荷合理布局，为算力与绿电协同提供机制载体；但公开材料未披露新增用电规模、绿电交易电量及项目投产时序，对电力供需平衡的影响仍需跟踪。",
+   "topics": [
+    "电力供需",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "四川",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "来源为地方一周综合报道，联盟成立时间为12月22日；未披露算力负荷、绿电交易和具体项目规模。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "算电协同起势，冬日暖事盈城丨这里是雅安·一周报㊿",
+     "publisher": "四川在线",
+     "date": "2026-12-27 22:12",
+     "url": "https://yaan.scol.com.cn/gdxx/202612/83382274.html",
+     "feed": "算力与新型负荷"
+    }
+   ]
+  },
+  {
+   "title": "煤炭日耗大幅上升、港口去库 煤价突破1100",
+   "summary": "迎峰度冬用煤需求进入季节性高位，煤炭日耗与价格同步走强。煤炭行业定期报告显示，近期煤炭日耗大幅上升、港口库存回落，煤价突破1100。日耗走高与港口去库并行，反映煤炭消费走强、港口库存消化提速。若高日耗延续，煤价及到厂标煤成本可能进一步抬升；需关注其对煤电燃料成本和电力现货市场分时价格的传导。公开材料仅有标题，未载明具体日耗、库存降幅、煤种热值及价格单位，相关数据需以原始研报核实。",
+   "topics": [
+    "煤炭",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "全国",
+   "hotspot": "winter-supply-2026",
+   "confidence": "low",
+   "reviewNote": "仅有标题、无正文，未载明煤种、热值、价格单位及统计口径，煤价与库存数据需以原始研报核实。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "煤炭行业定期报告：日耗大涨港口去库，煤价突破1100_行业研究_研报",
+     "publisher": "证券之星",
+     "date": "2026-12-27 21:45",
+     "url": "https://stock.stockstar.com/JC2026122700009238.shtml",
+     "feed": "燃料价格"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-28T01:30:37+08:00",
+    "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e"
+   }
+  }
+ ],
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-28T01:24:45+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 35.79,
+  "finalScore45": 36.73,
+  "scoreGain45": 0.94,
+  "reasoningTokens": 62005,
+  "completionTokens": 73843,
+  "totalTokens": 143018,
+  "totalLatencySec": 249.54,
+  "pricingWindow": "off_peak",
+  "charCount": 2176,
+  "uniqueDomainTerms": 14,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 19234,
+    "completionTokens": 21781,
+    "totalTokens": 36739,
+    "latencySec": 80.58,
+    "deterministicScore45": 35.79,
+    "anchorQuoteScore15": 13.52,
+    "terminologyScore12": 9.8,
+    "disciplineScore10": 9.33,
+    "structureScore8": 3.14,
+    "uniqueDomainTerms": 13,
+    "totalChars": 1984,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 8102,
+    "completionTokens": 11201,
+    "totalTokens": 29146,
+    "latencySec": 37.36,
+    "deterministicScore45": 35.96,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 9.77,
+    "disciplineScore10": 9.09,
+    "structureScore8": 3.32,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2191,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "初稿导语为热点逐条罗列，缺少“总体态势—国内保供与寒潮—国际油气—燃料量价”的专报层次，行业语感偏弱。",
+      "霍尔木兹海峡、越南永昂、Hornsea 3等条以数据源或工程名直接起句，未先给出总体判断，段落未按“总体判断—核心数据—结构特征—影响与关注点”组织。",
+      "部分表述偏生硬或堆叠，如“分布式可调负荷资源参与电网互动的规模走在前列”“错峰互济和迎峰度夏度冬顶峰保供”“对英国电力平衡和区域电网运行的具体影响”，语序不够顺畅、专报味不足。",
+      "多条标题为事实罗列而非判断式陈述，如“煤炭日耗大涨、港口去库，煤价突破1100”，且缺少规划与市场机制着力点的收尾表述。"
+     ],
+     "upgradesApplied": [
+      "导语改写为“总体判断＋国内保供扩容与寒潮＋国际油气运输扰动＋燃料量价”的专报式总览，控制在180字以内。",
+      "各条摘要统一前置总体判断句，再依次展开核心数据、结构特征或规则内容、影响与后续关注点，形成完整论证链条。",
+      "统一采用行业规范语汇，如跨省跨区余缺互济与错峰支援、迎峰度夏度冬顶峰保供、气电燃料成本、到厂标煤成本、车网互动、算力与绿电协同等，删去生硬堆叠表述与英文缩写。",
+      "标题改为规范化陈述句并突出关键指标；补充通道落点与送受端衔接、覆冰与末端低电压、中长期LNG合同对现货缺口无补等复核提示，强化规划与机制层面的着力点。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 23958,
+    "completionTokens": 27039,
+    "totalTokens": 45300,
+    "latencySec": 86.58,
+    "deterministicScore45": 36.78,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 9.8,
+    "disciplineScore10": 10.0,
+    "structureScore8": 3.2,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2138,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "总览导语将卡塔尔能源外采货源笼统表述为“转向采购美国LNG”，与材料中700万吨/年采购含澳大利亚伍德赛德300万吨、美国切尼尔400万吨的口径不符。",
+      "2027年跨省跨区输电通道条目中“跨省跨区输电能力持续扩容……网架支撑”一句偏长且分号切分不足，“重点举措”评价也略显空泛，需按专报习惯断句并改为平实表述。",
+      "“霍尔木兹海峡能源运输呈逐步恢复与安全扰动交织态势”“运输修复与袭击反复并存”等表述略显翻译腔，提炼不够自然平实。",
+      "川藏算电协同条目中“探索算力与电力协同调度”、越南永昂条目中“东南亚区域天然气储运体系互联”超出材料事实边界，应回到协作通道和国家天然气基础设施表述。"
+     ],
+     "upgradesApplied": [
+      "按“总体判断—数据支撑—供需影响”的专报语态重写导语和摘要，统一使用“总体有所恢复、安全扰动仍较频繁”“海峡运输恢复仍不稳固”等平实判断，删除“交织态势”“修复与袭击并存”等生硬表达。",
+      "校正事实口径：卡塔尔能源采购改为700万吨/年LNG并分列澳、美货源；揭阳低温范围限定为揭西高海拔乡镇；越南项目定位回到越南国家天然气基础设施和中北部气电供气保障。",
+      "对超长句按分号、句号切分，控制单句长度，增强专报可读性；将“重点举措”等评价性表述改为“重要基础”“机制载体”等贴合材料的行业用语。",
+      "保留9条高相关动态，继续以confidence和reviewNote提示仅有标题来源、统计口径和待核实事项。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 10711,
+    "completionTokens": 13822,
+    "totalTokens": 31833,
+    "latencySec": 45.02,
+    "deterministicScore45": 36.73,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 9.78,
+    "disciplineScore10": 10.0,
+    "structureScore8": 3.17,
+    "uniqueDomainTerms": 14,
+    "totalChars": 2176,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "总览导语中“油轮遇袭反复”表述偏口语，“国内保供能力扩容”提炼略显泛化，未充分体现跨省跨区通道扩容、迎峰度冬保供、国际油气扰动与燃料成本变化之间的层次关系。",
+      "霍尔木兹海峡条目原摘要“当日4艘油轮在海峡两侧触雷起火”将触雷与起火合并为同一口径，与实际“4艘触雷、其中2艘起火”不符；“约50艘油轮承运波斯湾天然气”也易与原油油轮混淆。",
+      "Hornsea 3条目摘要中“公开材料仅披露标题……”属复核提示，置于专报摘编中冲淡了正文；应移入reviewNote并强化并网阶段判断。",
+      "川藏算电协同条目“迈出机制化一步”略显口语、层级不足，需改为“协作机制建设取得进展”等专报表述。"
+     ],
+     "upgradesApplied": [
+      "总览导语改为“国内跨省跨区通道扩容与迎峰度冬保供、国际油气运输扰动与燃料成本变化”两条主线并提，句式更贴近行业专报总览。",
+      "霍尔木兹海峡条目按“4艘触雷、其中2艘起火”分列口径，并将“油轮承运波斯湾天然气”改为“运输船承运波斯湾天然气”，避免船型误导。",
+      "将Hornsea 3条目的材料局限提示移至reviewNote，摘要聚焦首次并网发电的阶段意义；川藏算电协同改为机制建设表述，提升专报语感。",
+      "统一各条“数据—结构—影响”的行文层次，删去与前文重复的泛化表述，使总览与分条各有侧重。"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "当日能源电力供需热点集中在国内跨省跨区通道扩容与迎峰度冬保供、国际油气运输扰动与燃料成本变化两条主线。多部门部署2027年新增跨省跨区输电通道保障能力2200万千瓦；广东揭阳寒潮天气推升山区取暖负荷，覆冰风险与末端保供压力上升。霍尔木兹海峡油轮遇袭事件反复发生，中东LNG运输恢复至危机前五成，卡塔尔能源公司转向外采货源，越南永昂LNG接收站开工；煤炭日耗上升、港口去库，煤价突破1100，燃料成本压力有所抬头。",
+ "skipped": "未收录供暖合同纠纷、供暖锅炉安全监管、南非地方水电中断等低相关材料；Fort Hood电站与数据中心项目为10月旧闻且仍处招标阶段；多篇煤炭、公用事业研报仅有标题无正文或属投资策略评论；IEA全球煤炭、俄油关税等时效性不足或侧重贸易制裁；AI数据中心评论及输电线争议等缺少供需数据。",
+ "dataNotes": [
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-12-20为1042.2元/吨，比上期（2026-12-10）上升2.4%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-12-20为6329.4元/吨，比上期（2026-12-10）下降3.2%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-12-20为6266.4元/吨，比上期（2026-12-10）下降4.5%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-18为1130元/吨，比上期（2026-12-11）上升4.1%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  }
+ ],
+ "feedWarnings": [
+  "EIA Today in Energy /todayinenergy/ 目录 17，原文可读 0/2，窗口内 0，原文异常 2（日期缺失或超前）"
+ ],
+ "candidates": [
+  {
+   "title": "暖气不够热 能少交供暖费吗？法官详解用暖纠纷",
+   "publisher": "中国新闻网",
+   "date": "2026-12-27 21:45",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-27/10755702.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：暖气不够热 能少交供暖费吗？法官详解用暖纠纷",
+   "isDirect": true,
+   "text": "正值供暖季，暖气不够热，找谁？温度不够不交费，行不行？暖气漏水家被泡了，应该谁来赔？一旦遇到这些烦心事，到底应该怎么处理？近日，北京市延庆区人民法院披露了相关案件的审理情况，法官回应了审理这类纠纷主要考量的因素。 --> 在供热公司起诉住户的一起供用热力合同纠纷中，要求住户支付七个供暖季的供暖费，而住户不交费的核心理由是家里暖气长期不热的问题一直没有得到解决。 北京延庆法院法官助理 王泽： 按照住户的说法，他们家客厅的暖气片是凉的，卧室的暖气片一半是凉的，一半是热的，他们不是没有找过供热公司，而是找了很多次，供热公司也上门处理过，但还是没有什么明显的改善，这样一来，七个供暖期的费用也就一直没有交。 北京延庆法院主审此案的法官石菲告诉记者，审理此类案件，除了看当事人提交的证据，法官还要到住户家里进行现场勘验。 石菲： 依据《中华人民共和国民法典》第五百八十二条的规定，供热不符合约定的，住户可以根据合同约定和实际情况，要求供热单位承担修理、减少价款或者报酬等违约责任。 现场勘验时，重点查看了房屋客厅、卧室的暖气片和相关管道，核实住户反映的不热位置和设施状况。结合现场勘验情况，房屋供暖设施多年未更换，供热公司认可楼宇管道存在设计缺陷等事实，综合认定温度不达标具有高度可能，最终对供暖费做了部分减免。 供暖温度不达标，本质是供热单位未按约定履行供用热力合同义务，住户有权依法要求减免供暖费，但不是“感觉不热就能少交钱”。住户需要提交证据。到底哪些证据有用？ 北京延庆法院法官助理 苗振刚： 供热单位上门测温的记录、报修工单、维修回执、双方沟通记录，都是重要证据。自行测温的照片、视频可以作为辅助参考，但证明效力有限；争议较大时，可以委托有资质的第三方检测机构出具检测报告。 至于费用减不减、减多少，法院还要看不达标的程度、持续时间、问题成因和双方过错。 苗振刚： 本案就是长期报修、设施老化、管道设计缺陷等情况能够相互印证，法院才支持了部分减免。如果不热是住户自己改动设施、遮挡暖气片造成的，那就不能据此要求减免。 供暖季容易产生的另一类多发纠纷，就是因暖气漏水引发的财产损害纠纷，暖气漏水泡坏家具、地板，甚至波及邻居……很多住户认为“水从谁家流出谁负责”，法官强调，没那么简单。 石菲： 《中华人民共和国民法典》第二百三十八条规定：“侵害物权，造成权利人损害的，权利人可以依法请求损害赔偿，也可以依法请求承担其他民事责任。”具体到暖气漏水，则要查漏水原因、设施由谁管理维修、各方有没有过错，再确定赔偿责任。 王泽介绍，如果是共用供热设施漏水，负有管理、维修义务的一方疏于检修，因此造成损失的，要承担相应责任。依据《商品房销售管理办法》第三十三条，如果是商品房还在保修期内，因为供热设施质量问题漏水，开发商也可能承担保修责任和相应赔偿责任。 如果是住户擅自拆改设施造成漏水，通常由住户承担责任",
+   "id": "c1",
+   "directPrimary": true
+  },
+  {
+   "title": "市场监管总局部署冬季供暖锅炉安全保供工作",
+   "publisher": "中国新闻网",
+   "date": "2026-12-27 18:43",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-27/10755627.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：市场监管总局部署冬季供暖锅炉安全保供工作",
+   "isDirect": true,
+   "text": "中新网 12月27日电 据“市说新语”微信公众号消息，近日，市场监管总局以视频形式组织召开冬季供暖锅炉安全保供调度会，部署供暖季以及元旦、春节前供暖锅炉安全保障和保供工作。据了解，目前全国供暖锅炉数量约1.2万台，锅炉安全形势总体平稳。 --> 市场监管总局要求各地聚焦酒店、集中供暖单位、小区换热站、商业综合体等人员密集场所、经营性场所和公共服务场所的供暖锅炉，紧盯高参数锅炉、高温高压管道、阀门等关键设备、关键部位，排查严寒天气引发的应力形变、低温老化、冻堵破损等隐患。重点排查安全附件超期未校验、擅自解除联锁保护、作业人员无证上岗或持证项目与岗位不符等，督促锅炉使用单位落实主体责任，督促检验机构严格执行检验规范标准，发现重大事故隐患及时报告，严防供暖锅炉“带病运行”，守牢安全底线。 此外，市场监管总局要求部分省份针对极端寒潮天气，加密调度频次，及时推送安全提示，指导供暖单位强化仪表冻堵、阀门失效、管道冻裂等风险管控，切实防范化解安全风险。受甘肃会宁地震影响，甘肃、宁夏要重点排查特种设备受灾状况，紧盯供暖锅炉受损情况。 【编辑:张子怡】 更多精彩内容请进入社会新闻 发表评论 文明上网理性发言，请遵守新闻评论服务协议 社会新闻精选： 京沪高铁一站直达、车次编码改革‌ 明天起铁路出行有变化 2026年12月27日 18:43:24 一个傈僳族家庭，一部怒江大峡谷减贫史 2026年12月27日 14:08:51 湖北赤壁打造生态警务 护航“候鸟食堂” 2026年12月27日 14:04:13 （八闽千姿）从庙檐到航站楼：厦门高崎机场的城市记忆 2026年12月27日 11:45:52 脚下是断层，头顶是雨林：华南最长公路隧道是如何建成的？ 2026年12月27日 10:59:43 特写：潮白河畔的协同新图景 2026年12月27日 09:14:06 （寻味中华｜技艺）赫哲族鱼皮载史 渔猎新艺传海内外 2026年12月27日 09:07:48 防寒“三件套”为动车组披上专属“防护铠甲” 2026年12月27日 08:54:33 新闻调查丨老人“去看病难” 陪诊行业需求大、订单少该如何破局？ 2026年12月27日 06:07:17 重庆一轿车坠塘5人被困 “00后”物业管家两度下水施救 2026年12月26日 17:26:41 --> 换一批 --> 推荐阅读 1/6 2/6 3/6 4/6 5/6 6/6 AI时代，看史前造物如何展示美学 互为近邻，中哈民众为何仍需“重新认识”彼此？ 寒风难抑“追箭”热 游客山东海阳近海见证“一箭十二星” 2026，中国竞技体育交出高分“成绩单” 从庙檐到航站楼：厦门高崎机场的城市记忆 不烧心、爱你老己、闪身步……2026热梗考试你能过第二关吗 没有流量明星没有\"狗血\"桥段 这部老剧凭什么火了20年 寒潮蓝色预警继续 为何预警级别低",
+   "id": "c2",
+   "directPrimary": true
+  },
+  {
+   "title": "Grid operators, UMass researchers eye ways to cope with data centers’ power demands",
+   "publisher": "Athol Daily News",
+   "date": "2026-12-28 01:00",
+   "url": "https://atholdailynews.com/2026/12/27/grid-operators-umass-researchers-eye-ways-to-cope-with-data-centers-power-demands/",
+   "feed": "International Grid & Power",
+   "snippet": "Athol Daily News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOS1FPZTBhRC1TOVFVYXZ6MXJ4Y0NicXBiR3VjQ1VISm9iT1BpRy1hMlNCQ3VHQnJpOWNBRU5wQU11dFpYREUycV9ENFBzQjUweGNvU2xPcTFUQ2xyUjdVcmIzWjRyaGl2emlsNFpxZkduMEs2SFJHWnRoOEdPVm1mZWJXbWw4M1JvVlFvTHZGdjJQTHRLSk52UFZoSmhTSGM0UVpYWVNNUlo1U09ROWFUbFVTQ016V1RJeXdheg?oc=5",
+   "text": "Close Search for: Search Search LOG IN LOG OUT DONATE – Support Local News SUBSCRIBE TODAY! Manage Your Account Newsletters Today’s e-Paper Police Log Opinion Letters Columns Arts & Life Obituaries Events Business Sports Games & Puzzles Legals Classifieds Place an announcement Advertise Close Search LOG IN LOG OUT DONATE – Support Local News SUBSCRIBE TODAY! Manage Your Account Newsletters Today’s e-Paper Police Log Opinion Letters Columns Arts & Life Obituaries Events Business Sports Games & Puzzles Legals Classifieds Place an announcement Advertise Skip to content WEBSITE ACCESS UPDATE Sign up for the Athol Daily News' morning newsletter and get essential news each day. High electricity demand from data centers has policymakers, grid operators and University of Massachusetts researchers exploring ways to develop them sustainably by managing demand rather than supply. Under the concept known as load flexibility, the timing or amount of electricity provided can be adjusted based on current electric demand across the system. On a consumer side, this could mean a smart thermostat or water heater that cycles on later at night, when fewer people are using electricity. Grid managers, on",
+   "id": "c3",
+   "directPrimary": true
+  },
+  {
+   "title": "IRGC says two tankers hit naval mines in Strait of Hormuz",
+   "publisher": "The New Region",
+   "date": "2026-12-27 23:25",
+   "url": "https://thenewregion.com/posts/7546",
+   "feed": "International",
+   "snippet": "The New Region",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5NT0Z2UXF5Xy1BLVVrV3JXa3ZZZjV3eDhFcVgyRThKd2pFRldjR0ZvUjJyTGk4TjJpdndad0VFUUg1LTFrcXl6LUJQdw?oc=5",
+   "text": "Follow us on X Facebook Linkedin Youtube Instagram Soundcloud Home News Opinion Features Watch Live Gallery Careers Contact About Follow us on X Facebook Linkedin Youtube Instagram Soundcloud { $wire.viewIncrement() }, 9000)\"> News IRGC says two tankers hit naval mines in Strait of Hormuz Dec. 27, 2026 • 2 min read The New Region Iranian boats pictured near an oil tanker in the Strait of Hormuz. File photo: AFP Strait of Hormuz Iran US-Iran conflict One incident occurred north of Oman’s Ghanam Island, near the Strait of Hormuz, while the other took place west of the waterway. ERBIL, Kurdistan Region of Iraq – Iran’s Islamic Revolutionary Guard Corps (IRGC) said Sunday that two oil tankers exploded and caught fire after hitting naval mines in the Strait of Hormuz, accusing the vessels of smuggling oil through the waterway. The IRGC said the two tankers struck naval mines in separate incidents while conducting what it described as “illegal” ship-to-ship oil transfers. One incident occurred north of Oman’s Ghanam Island, near the Strait of Hormuz, while the other took place west of the waterway. “In the early hours of this morning, two tankers involved in illegal activities, which wer",
+   "id": "c4",
+   "directPrimary": true
+  },
+  {
+   "title": "南方电网广东揭阳供电局：迎战寒潮筑防线 保障民生护温暖",
+   "publisher": "21财经",
+   "date": "2026-12-27 23:16",
+   "url": "https://m.21jingji.com/article/20261227/herald/0a89f9fe0cc109d2ee99d51bb361f31a.html",
+   "feed": "南方区域",
+   "snippet": "21财经",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORmpBQks3TmdGUzV0VFQtdnZfWEhMQnhtWWFsQ0lyY1VDZWV2LTVNN2xzTGZMTi1VRXJpZVY0emlZd0xTRXFGX3JzU2JIRWd3cmJsN3VXaU1iZWE1REQ5eFNsUTV0cVV2VWlMSHdDQWM4LS00Uk16bzZzQkwzY1BCVDdRQ3BSOFlDS2xzZg?oc=5",
+   "text": "连日来，受强冷空气影响，揭阳各地气温明显下降，取暖用电负荷快速攀升。面对低温霜冻、山区线路覆冰等风险， 南方电网 广东揭阳供电局坚持“周密部署、提早准备、提前处置、提级管控”，统筹各县区局因地制宜落实差异化保电举措，全力保障群众温暖过冬。 今冬冷空气活动频繁，揭阳出现阶段性低温霜冻的可能性增大，揭西、普宁部分高海拔山区存在霜冻、覆冰风险。揭阳供电局提前研判，梳理特巡特维线路清单，推动各县区局对照清单认领任务，把风险想在前、把措施落到位。 结合山区丘陵区域特点，揭阳供电局采取针对性措施，重点防范覆冰、山火和末端低电压问题，提前将小型发电机配置到山区供电所，必要时采取低压直流远供、加装调压器等措施，保障山区群众可靠用电。 冷空气影响期间，揭西县良田、上砂等高海拔乡镇最低气温降至0℃左右，霜冻覆冰风险增加，加之山高路远、线路分散，电网稳定运行面临考验。揭阳揭西供电局紧盯山区防寒保电重点区域，坚持“人防+技防”协同发力，守牢群众温暖用电底线。 该局聚焦山区线路特点，组织供电所特巡先遣队对易霜冻、易覆冰区段开展巡检，对关键设备进行红外测温，同时配备30架无人机，对地面人员难以抵达的山脊杆塔、线路通道开展快速排查，及时发现导线、金具和设备异常，消除巡检盲区。 “本次寒潮来袭，我们迅速组织人员对10千伏线路、自动化开关和配电变压器等设备进行拉网式排查，严查覆冰、松动等隐患。不管气温再低，我们保供电的措施都不能松。”良田供电所所长张咏华说道。作为高寒山区保电前沿阵地，该所严格执行24小时值班制度，备足抢修物资，全员坚守岗位、随时待命，确保出现故障能够快速响应、及时复电。 巡检期间，供电人员还主动上门走访独居老人、种养大户和茶叶加工用户，帮助排查取暖设备及户内线路隐患，讲解冬季安全用电常识，把服务送到群众家门口。 寒潮影响下，普宁市气温走低，取暖用电负荷同步上升。揭阳普宁供电局主动靠前，加强对重点线路设备和重载台区的巡视，及时消除安全隐患。 “这个开关温度超过40摄氏度，得马上处理！”25日晚，大坪供电所巡检人员的红外测温仪一对准空气开关接线端子就显示温度异常。经检查，发热是螺丝松动所致，巡检人员立即进行紧固处理，设备温度随即恢复正常。“取暖设备集中开启后，重载台区的空气开关容易发热，白天负荷低不易察觉，夜间才暴露出来。”巡检人员一边记录一边说道。 当晚，巡检队伍检查表箱30余只，处置开关发热隐患3处，有力保障了寒潮期间居民用电安全。 揭阳供电局相关负责人表示，将密切跟踪天气变化，强化高风险区域设备运维，推动隐患闭环整改，以可靠电力保障群众冬季生产生活用电。",
+   "id": "c5",
+   "directPrimary": true
+  },
+  {
+   "title": "Army advances potential power plant, data center development on 203 acres at Fort Hood",
+   "publisher": "The Killeen Daily Herald",
+   "date": "2026-10-28 22:25",
+   "url": "https://kdhnews.com/business/army-advances-potential-power-plant-data-center-development-on-203-acres-at-fort-hood/article_fa9ae0e2-ab7b-40d7-bd86-d384ba8d48c8.html",
+   "feed": "International Grid & Power",
+   "snippet": "The Killeen Daily Herald",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNQjNzOUtWWm5La0NfdXk2VWV2WHJLVkJ6dzZoaU5VdDFjcFZZV0d3VHpnNU1yT0ZEMk1IbWVGRXNIZ3lQYm5wbUtLSXF6b3BaMHhxMzhuMWJMRnRUdEQ5MnRTYlBBaVhCbGtha2lYNXlPOWpJTWhCeGhyeFJCamk2NmNucV9Lb3ptQTdCT1ZfdEVXX0FVR1QyWDFwa1BZektTQmJnRnZuTlZXd180aW9EY2Z6SjE5ZjN4eXUzS2lDTE5SMFlTZUk3cDJReU1LSl9YdEVpNFRYM3ZuY2dhMHBPN1VuRnY2dWtMTlAwU3ROeDVqZmMwVnhj?oc=5",
+   "text": "Approximately 203 acres of federally owned land at Fort Hood could become home to a commercial power generation facility and data center under a proposed 50-year lease agreement that could have long-term implications for Central Texas’ energy infrastructure, workforce and economic development. The U.S. Army Corps of Engineers’ Louisville District issued its fourth amendment to the request for proposals Wednesday, extending the submission deadline to Feb. 2, 2027, while releasing additional information addressing questions raised during a Dec. 8 site visit at Fort Hood. Fort Hood is one of nine military installations nationwide identified by the Department of the Army for potential commercial energy and data center development through a public-private partnership. Although the Army has expressed a preference for developments incorporating both power generation and data processing, prospective developers may submit proposals exclusively for power generation. Proposals consisting solely of a data center will not be considered. The solicitation represents a potential commercial development rather than an approved construction project. No developer, construction valuation, employment pr",
+   "id": "c6",
+   "directPrimary": true
+  },
+  {
+   "title": "PV GAS 开始建设越南中北部的 Vung Ang 液化天然气接收站和建陶液化天然气枢纽站。",
+   "publisher": "Vietnam.vn",
+   "date": "2026-12-27 22:37",
+   "url": "https://www.vietnam.vn/zh-cn/pv-gas-khoi-cong-kho-cang-lng-vung-ang-kien-tao-lng-hub-bac-trung-bo",
+   "feed": "燃料价格",
+   "snippet": "Vietnam.vn",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZDA3cnJKQ2duYTZTa3JTdEFaVDEwYXpCUUhZUl9raHBxaTdnX2M4LWtNRUtlS2JJMnhvMEVnSGdxMm1zRmw3WXFQSGM1OFc0eTRmalZPajc2bnpKN2IyQ003WXBRZmdpb3hGYUdHZ0ZoTjBfVFVnRGk4WG1CeXE0Uk1yZ1hQMUxJQXBJZkpYV3dhLVp3OVh5S0s4TlRJZw?oc=5",
+   "text": "（考察）——永昂液化天然气接收站总投资11.39亿美元，设计产能为每年300万吨液化天然气，是中北部地区液化天然气和天然气接收、储存和分销中心（液化天然气枢纽）的基础性项目，旨在与北部液化天然气枢纽连接，逐步发展同步互联的国家天然气基础设施系统。 0 在河静省环山坊永昂经济区，越南国家能源工业集团（ PETROVIETNAM ）旗下的越南天然气公司（PV GAS）举行了永昂液化天然气码头和港口项目（北中部液化天然气枢纽）的奠基仪式。 出席仪式的有：政治局委员、政府常务副总理 范家泽 同志，以及中央各委员会、各部委、各部门领导，河静省和各地方领导，越南石油公司和越南石油天然气公司领导。 越南常务副 总理 范家泽向越南天然气公司领导人赠送画作。 该项目预计将于2030年第一季度竣工，届时将建成两个总容量为40万立方米的液化天然气储罐、一座372米长的码头和一座930米长的连接桥，能够停靠载重吨位高达12.3万吨的液化天然气运输船。此外，一条长约1.5公里的防波堤和一条长约300米的沙障将有助于确保港口安全稳定运行。 该再气化系统利用海水的热量将液化天然气转化回天然气，然后再输送到管道网络。该项目还包括一套挥发性气体处理系统、一套控制系统以及防火和灭火设备。 在实施过程中，PV GAS 与管理机构和地方当局协调，以控制项目质量，确保劳动安全，保护环境。 据越南石油集团总经理黎孟强称，永昂液化天然气接收站和永昂三期液化天然气发电厂将为越南石油集团在当地建立工业和能源中心奠定基础。 Vung Ang液化天然气接收站被规划为越南中北部液化天然气枢纽的核心。该项目初期将满足Vung Ang III、Quang Trach II和Quang Trach III三座发电厂的天然气需求；同时为扩大向该地区电力中心、 经济 区和工业园区的天然气供应奠定基础。 北越中部液化天然气枢纽的建立有助于实现天然气供应来源多元化、提高储存能力、协调天然气资源，并满足日益增长的能源需求，从而为确保国家能源安全做出贡献。 越南副总理范家泽、 河静 省领导和越南石油集团向参加该项目奠基仪式的工人们赠送礼物，以示鼓励。 连接越南中北部和北部的液化天然气枢纽。 从永昂港出发，PV GAS计划向南建设沿海天然气管道，连接广泽省，并延伸至海陵的燃气发电厂；向北则扩大天然气供应至 义安 省和清化省，最终与目前正在建设中的北部液化天然气枢纽连接。东西向支线将逐步把天然气输送到内陆的经济区和工业园区。 连接这两个液化天然气枢纽将有助于双向天然气流动协调，优化储存和管道输送能力，并提高天然气供应系统的灵活性和可靠性。互联互通的基础设施也为日后从越南大陆架潜在区块和气田接收天然气奠定了基础，届时开发和连接条件将具备；这将有助于国家资源的利用，促进国家发展，并有效整合国内天然气和进口液化天然气。 河静省委副书记、人民",
+   "id": "c7",
+   "directPrimary": true
+  },
+  {
+   "title": "Four oil tankers struck by naval mines near Strait of Hormuz: Iran",
+   "publisher": "Türkiye Today",
+   "date": "2026-12-27 22:35",
+   "url": "https://www.turkiyetoday.com/region/four-oil-tankers-struck-by-naval-mines-near-strait-of-hormuz-iran-says-3235364",
+   "feed": "International",
+   "snippet": "Türkiye Today",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUFhnT1hVRlVtNkVyZUhYZ3liMWpydm9tSU1QQ01FZ05QWHc2WGNidzZvQ1o0M3ZmeFFBZWRjR0tPSmQ2QV9leEY5T1JRQ09pbU1relQwNDIxWHhZNGlqUG5pRFVHbV94b00wcG0zLU1SLU5KVU1OS2JkRlFNbXg0ZUk1RmI4RzRPdm9rc2Nfb0xjamNmVkx3MnV3ZlAySGpMSlNzWGQwQmVRSDQwRkhjeGVQT0Y?oc=5",
+   "text": "I ran said Sunday that four oil tankers were struck by naval mines near the Strait of Hormuz, with two vessels catching fire, as the Islamic Revolutionary Guard Corps (IRGC) warned ships against using alternative routes through the strategic waterway. The IRGC reported that two tankers had been hit by explosions west of the strait, north of Oman's Umm al-Ghanam Island, accusing both vessels of involvement in oil smuggling. The announcement followed an earlier statement by Iran's military that two other tankers had caught fire after striking a naval mine east of the Strait of Hormuz. Neither the IRGC nor the Iranian army identified the vessels or provided information about possible casualties or the extent of the damage. In its statement, the IRGC accused the two tankers struck west of the strait of participating in \"oil smuggling activities.\" The force warned that ships attempting to cross the Strait of Hormuz through an alternative southern route would face punitive measures. It also said such measures would not necessarily be limited to the locations where alleged maritime violations occurred. Earlier Sunday, Iran's army said two oil tankers had entered a restricted area east of ",
+   "id": "c8",
+   "directPrimary": true
+  },
+  {
+   "title": "算电协同起势，冬日暖事盈城丨这里是雅安·一周报㊿",
+   "publisher": "四川在线",
+   "date": "2026-12-27 22:12",
+   "url": "https://yaan.scol.com.cn/gdxx/202612/83382274.html",
+   "feed": "算力与新型负荷",
+   "snippet": "四川在线",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhQ3pCU2g2TVVSbWpNaVd4M29rNnkzb2dJVzEtMjBuZWpPVDZXMXluMDVNQXpRZWtHSlp6ZTFDZTB2WFV3blZGcTRWNUZ3SExTa1ZZT0RneEVtT0N3TE5Z?oc=5",
+   "text": "本周，《发言人在现场》第11期走进雅安，聚焦一度绿电如何转化为算力、算力又如何变为产品、服务与价值；第九届大数据应用实践大会举行，“川藏算电协同生态联盟”成立，待遇资格认证平台上线，算电协同与惠民应用同步推进。与此同时，各县区“两会”召开，318公路文化主题活动、宝兴好物成都推广、雨城半程马拉松等活动相继举行，冬日雅安既有发展热度，也有民生温度。 一度绿电怎样转化为算力？算力又如何变为产品、服务与价值？12月21日，由四川省人民政府新闻办公室主办、四川日报全媒体承办的《发言人在现场》第11期，把发布会现场搬进中国·雅安大数据产业园。从算力底座、词元工厂到应用场景，解码四川拥抱词元经济新机遇、推动绿色算力价值转化的探索。 >>>>点击查看 《四川日报》1、2版刊发 >>>>点击查看 民生智享-雅安市待遇资格认证平台正式上线并在线下全面铺开。该应用场景由雅安市数据局、市政管局等9个部门联合打造，首批将养老金、高龄津贴等12项高频待遇资格认证归集为“一件事”。今后，符合条件的群众动动手指、刷刷脸就能办理，不再需要来回跑、反复跑。 >>>>点击查看 12月22日，第九届大数据应用实践大会在雅安市雨城区举行，把“茶马古道”的旧脉络，接上了“算电协同”的新通道。当天正式成立的“川藏算电协同生态联盟”，通过打通川藏算力、数据和绿电的协作通道，推动“订单在雅安、产能在西藏”等分工落地，促进项目合作。 >>>>点击查看 12月25日，“原点启智程·两路谱新篇”2026国道318公路文化主题活动，在中国·雅安318自驾大本营启幕。活动立足川藏公路起点独特区位与文化禀赋，聚焦传承弘扬“两路”精神，围绕318公路文化发展、智慧交通、交旅融合、校地产学研合作等展开交流对接，为雅安加快建设川藏经济协作试验区、打造川西综合交通枢纽注入文化活力与发展动能。 >>>>点击查看 12月23日，雅安市雨城区第十八届人民代表大会第一次会议开幕会上，《政府工作报告》全面回顾了雨城区过去五年及2026年的亮眼成绩，科学擘画了未来五年发展蓝图，并对2027年重点工作作出系统部署。一串串跳动的数字、一项项务实的举措，勾勒出雨城作为“全市高品质宜居宜业首善区”的奋进轨迹，传递出主城担当与民生温度。 >>>>点击查看 在雅安市名山区第四届人民代表大会第一次会议上，一份沉甸甸的《政府工作报告》引发广泛关注。报告全面回顾了过去五年名山发展极不平凡、极不寻常的奋斗历程，晒出了过去五年的亮眼“成绩单”，并擘画了今后五年建设“融圈联藏先行区、茶文化名城”的宏伟蓝图。 >>>>点击查看 雅安市汉源县第十九届人民代表大会第一次会议开幕，政府工作报告回顾了过去五年，汉源县“极不平凡、极具挑战、极为不易”的奋斗历程，并锚定未来五年“市域副中心”使命。 >>>>点击查看 雅安市石棉县第十八届人民代表大会第一次会议开幕，县政府主要",
+   "id": "c9",
+   "directPrimary": true
+  },
+  {
+   "title": "广州车网互动放电量全国第一",
+   "publisher": "huacheng.gz-cmc.com",
+   "date": "2026-12-27 22:01",
+   "url": "https://huacheng.gz-cmc.com/pages/2026/12/27/1ef9ba2e8e7c46f6adc144b6da329171.html",
+   "feed": "算力与新型负荷",
+   "snippet": "huacheng.gz-cmc.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbDJQNWhES0Y2SzR5djJRakRRdmlVNmx5NWU0eTNoVl9jdWc3N3RINy05QWJWbjJMLVBzNDNzT09jaFQxYXNBQlJ5Q0RPaVQ0bnBUQnZnOE5RMFRhR3lNSDQwY21GRHJ0eWREUDJtcjNCRUVBX3dvODkwYjNoSGphUkpqOWF3Q2ZHZGc?oc=5",
+   "id": "c10",
+   "directPrimary": true
+  },
+  {
+   "title": "全球煤炭需求或将创新高！IEA：LNG运输若难恢复，明年或再破纪录",
+   "publisher": "财联社",
+   "date": "2026-09-10 20:00",
+   "url": "https://www.cls.cn/detail/2479851",
+   "feed": "中东局势与油气",
+   "snippet": "财联社",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE95SlFBZWxmWnRQbDZhU2NBN2dnd1QxUDR4VDFGRm5VSEw0bHViZEtZWVluLWlJLUtPOTljSjRvdkxpOWJxdHllZg?oc=5",
+   "text": "①IEA预计今年全球煤炭需求将创新高，同比增1.2%达89.4亿吨，主因天然气价格上涨、强厄尔尼诺推高制冷需求； ②该机构预测，由于高库存和政策措施抑制产出，2026年全球煤炭产量将下降0.7%； ③煤炭行业未来走势将高度取决于天然气价格、可再生能源发电、天气状况及地缘政治局势。 财联社9月10日讯（编辑 李莹） 据国际能源署（IEA）发布的最新报告，受天然气价格大幅上涨引发\"气转煤\"、强厄尔尼诺现象推高制冷需求等因素影响，今年全球煤炭需求将创新高；明年走势则主要取决于途经霍尔木兹海峡的液化天然气（LNG）运输能否恢复。 媒体援引IEA于当地时间9月10日发布的报告指出，天然气价格上涨，叠加强厄尔尼诺现象推高空调用电需求，今年全球煤炭消费量将创历史新高。 同时， 报道援引IEA预计，由于高库存和政策措施抑制产出，2026年全球煤炭产量将下降0.7% 。 当前煤炭库存处于高位，下游用户可优先消化存量，新增采购需求有限，煤矿企业缺乏增产动力；与此同时，部分产煤国的政策措施也对产出形成约束。 由于煤炭需求展现出较强韧性，IEA不得不修正其长期以来对煤炭消费将逐步下降的预判。 IEA去年底曾预测，2026年全球煤炭需求将小幅下滑并持续走低，至2030年较2025年下降约3%。而根据其最新预测， 今年全球煤炭需求将增长1.2%，达到创纪录的89.4亿吨 。 据媒体报道，2025年全球煤炭消费量为88.4亿吨，同比增长0.3%，同样创下纪录。 \"尽管几乎没有煤炭经由霍尔木兹海峡运输，中东既非主要产煤地区，也非主要消费地区，但由于途经该海峡的LNG运量骤降，天然气价格被推高，煤炭市场因此受到影响。这进而促使拥有燃气发电机组且煤电产能有富余的国家增加煤电出力。\" IEA7月发布的《2026年电力市场年中更新》（Electricity Mid-Year Update 2026）显示， 全球近20%的LNG供应暂时中断 ，推动亚洲和欧洲天然气价格升至2022—2023年能源危机以来的最高水平，并促使亚欧多国出现从天然气转向煤炭的燃料替代。 媒体报道指出，目前，中国、韩国、日本和欧洲等地均已出现发电结构\"气转煤\"现象。IEA在报告中称，上述地区的煤炭使用量均高于此前预期。 国际煤价一年以来明显走高。截至发稿，纽卡斯尔煤炭期货报每吨约150美元，较一年前上涨约四成。 此外，今年的强厄尔尼诺现象在推高制冷需求的同时，也导致印度、越南等国水电出力下降。 IEA预计今年印度煤炭消费量将增长4.2%至13.53亿吨，电力需求上升和工业活动扩张构成主要支撑。 媒体报道指出，在煤炭需求走强的同时，全球风电和光伏装机仍在持续推进。可再生能源的增长足以抑制化石燃料消费的上升势头，但由于全球电力需求不断增长，尚不足以使化石燃料消费步入下降通道。 若化石燃料消费不能大幅下降，随着地球持续升温，气候变化",
+   "id": "c11",
+   "directPrimary": true
+  },
+  {
+   "title": "煤炭行业定期报告：日耗大涨港口去库，煤价突破1100_行业研究_研报",
+   "publisher": "证券之星",
+   "date": "2026-12-27 21:45",
+   "url": "https://stock.stockstar.com/JC2026122700009238.shtml",
+   "feed": "燃料价格",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1wY0loXzcwYnV6VkVsODRuc3NWTTE2ZEpGQlk0eTViSV9vc3h2TjdNRzh5SnE3WWg0bWYwX2ZPRjJraG5OS0pETUN0LWsydUJ6VTlGbFlra2xQeUFiOHI5RG5n?oc=5",
+   "id": "c12",
+   "directPrimary": true
+  },
+  {
+   "title": "AI data centers may triple energy use. Oklahoma should take note | Opinion",
+   "publisher": "The Oklahoman",
+   "date": "2026-12-27 21:25",
+   "url": "https://www.oklahoman.com/story/opinion/columns/2026/12/27/ai-energy-demands-may-not-be-inevitable-opinion/93350173007/",
+   "feed": "International Grid & Power",
+   "snippet": "The Oklahoman",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWE9senRsVExtTnR3a2xfb2lrXy1qdzVTbWV1eEo1OFNBckpOaXMzZ1Y0Qk5hR1FpWkpVN2g5UmtHQ3VLWUxKY1psb1ZoZnhfNlpaMmpxOVBGSHdXblhTb1R2ZkhnS29lRjJXOEU1TjNXVF82NFE3Y3RfRVprWmNvOXVidW1FaHo5Q3Q4VWNRQ3BDTTZhYlpKU3VrTEVDS3NFeWlNV0ZNNDVraHp5LXlYUy1Ba0Fzb0NPNTFF?oc=5",
+   "enrichError": "HTTP Error 402: Payment Required",
+   "id": "c13",
+   "directPrimary": true
+  },
+  {
+   "title": "Continued Growth Forecast For Both Supply, Demand This Winter Heating Season | Cover Story | Magazine",
+   "publisher": "American Oil & Gas Reporter",
+   "date": "2026-12-27 21:06",
+   "url": "https://www.aogr.com/magazine/cover-story/continued-growth-forecast-for-both-supply-demand-this-winter-heating-season",
+   "feed": "International",
+   "snippet": "American Oil & Gas Reporter",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSXA5QWQwbnRwTWJoNXd5MjRQWEZHaFktRk44WGVnanVxcXFmSUdMc1d6NENrbXlrZ2FLSGoxMGJzc2p2eVdDQjlDV1JSUjQ3bnRnMmJ3WEJGcmEwSUstRmxIMTJnRlYzaktnVVBxWldldzYzTjRvRldnRThkUHVlWElRQUVJSGp6Z0RRV3pOYUJzMlppbF92eXV1UTlNdWE4X0t6ODlTeXhBR012VjllU21lUUgxQVJq?oc=5",
+   "text": "Landmark Permitting Reform Law To Accelerate Processes, Reduce Uncertainty Effective Safety Controls Key To Reducing Serious Injuries Continued Growth Forecast For Both Supply, Demand This Winter Heating Season Power-Hungry Facilities Favor Gas-Prone Basins To Ease On-Site Generation is available for you now! The “Better Business” publication of the exploration, drilling, and production industry. WASHINGTON—While robust supply additions, steadily increasing liquified natural gas exports and rising power sector demand position U.S. producers for continued market growth, ample storage inventories and record production output are expected to moderate seasonal pricing trends, according to the Natural Gas Supply Association’s Winter Outlook 2026-27 report. U.S. natural gas production and demand both continue to climb to record levels, supported by abundant domestic resources, expanding U.S. LNG export capacity and strong consumption in domestic markets. With production growth accelerating and export demand increasing, the U.S. natural gas industry continues its ongoing phase of expansion that is reshaping both domestic supply balances and the country’s role in international energy marke",
+   "id": "c14",
+   "directPrimary": true
+  },
+  {
+   "title": "Two Oil Tankers Catch Fire East of Strait of Hormuz",
+   "publisher": "WANA News Agency",
+   "date": "2026-12-27 20:42",
+   "url": "https://wanaen.com/two-oil-tankers-catch-fire-east-of-strait-of-hormuz/",
+   "feed": "International",
+   "snippet": "WANA News Agency",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9hTWhjRkVzRXlJLTB0RkdwcnBYOGVhY2ZUNUNCMDY4cXZoUmxFelRMaXJJdUNjSjdNUzBqaXdLM196RkVZVVQwVkx6UTFvYU85a1JkdkFMRm95Z1dCbHN0dDRsYS13RkYtNDVsR1ZDNFRzSm5zMnRhUHZZcw?oc=5",
+   "text": "WANA (Dec 27) – The Iranian Navy announced that Two oil tankers reportedly entered a restricted zone east of the Strait of Hormuz in disregard of issued warnings and established regulations. The vessels struck naval mines early today and caught fire. Both tankers caught fire following the mine strikes in the area. WANA . ALL RIGHTS RESERVED 2023",
+   "id": "c15",
+   "directPrimary": true
+  },
+  {
+   "title": "煤炭行业投资策略：能源安全内外共振，煤炭周期上行景气延续_行业研究_研报",
+   "publisher": "证券之星",
+   "date": "2026-12-27 20:38",
+   "url": "https://stock.stockstar.com/JC2026122700009232.shtml",
+   "feed": "燃料价格",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9oSHJxYXJUMmMxX2lvTVQ5dlRfLTBxNFFnc1Z2NVlXaFh1UEtZZDJsN0VoaUtpdFhXODBVQnEyTXRZdkVIX2JLaDZNMjZLQlZVMUZxOURlQjQzZm5NRFc1M253?oc=5",
+   "id": "c16",
+   "directPrimary": true
+  },
+  {
+   "title": "公用事业行业研究：金沙江流域证券化提速，红利分化重燃火电机遇",
+   "publisher": "证券之星",
+   "date": "2026-12-27 20:30",
+   "url": "https://stock.stockstar.com/JC2026122700009221.shtml",
+   "feed": "电力供需",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFByaTJpUlE2LURVRHAxQkFtSFVPSThwOEdmeEFUQVZ5QVRCX25Ra25OWm02cjRxOXU5Y3FtQzloQzI1YlJNQmZlWFRvVW0yMC1iMmtncWdWai1qVWVfU3UxeTRB?oc=5",
+   "id": "c17",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran says 4 oil tankers hit naval mines near Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-27 20:26",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-4-oil-tankers-hit-naval-mines-near-strait-of-hormuz/4172207",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZnQwMFhlYk12UjZWTzNRcFBORXpDd3MwUGxHa3NMemV4VjFKc1J3b2ZOa3NJRGZLX1RYcGpXdTcxTW15Zmp3VGNnSTdxalJnc3BZd1BrcnI0dUdmQjBHSEV5aGZ3aU5PSGdzTTVWM2VkWFJBSlFqaTVwV0tvU0lubVFCdlo3cDdpT2ZraTRVSTJZcURFQWtnOFdjTzRFdU5HaVYtRURPNUlGUQ?oc=5",
+   "text": "EDITION Middle East Iran says 4 oil tankers hit naval mines near Strait of Hormuz Iran’s Revolutionary Guard accuses 2 tankers of involvement in oil smuggling, threatens vessels using alternative southern route Mohammad Sio 27 December 2026 • Update : 27 December 2026 Archive ISTANBUL Two more oil tankers were hit by explosions after striking naval mines near the Strait of Hormuz, Iran’s Islamic Revolutionary Guard Corps (IRGC) said Sunday, bringing the number of such incidents on Sunday to four. In a statement, the IRGC said the two tankers struck naval mines west of the strait and north of Oman’s Umm al-Ghanam Island, claiming that both vessels were involved in “oil smuggling activities.” The force warned that it would punish vessels attempting to transit the Strait of Hormuz via an alternative southern route, saying punitive measures would not be confined to the area where the alleged maritime violations occurred. Earlier Sunday, the army said that two oil tankers caught fire after striking a naval mine east of the Strait of Hormuz. In a statement carried by the official IRNA news agency, the army claimed that the two tankers entered a restricted area east of the strategic water",
+   "id": "c18",
+   "directPrimary": true
+  },
+  {
+   "title": "煤炭行业周报：安监常态化，时间的煤贵_行业研究_研报",
+   "publisher": "证券之星",
+   "date": "2026-12-27 20:22",
+   "url": "https://stock.stockstar.com/JC2026122700009225.shtml",
+   "feed": "燃料价格",
+   "snippet": "证券之星",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1LdzNpUHFkeEt0NjJNZHlXeEZGMkxTNUVub3JiV2RiQ2M5S2dzXzV4YzF5emxEa1Zud1M2OWkxbnRaSzRiR29ycXVZMHNsTmRpUEdEbUZHdDBLTmlTbUpjNld3?oc=5",
+   "id": "c19",
+   "directPrimary": true
+  },
+  {
+   "title": "荷莫茲海峽航運逐漸恢復 中東LNG運輸已回到危機前50%水準",
+   "publisher": "世界新聞網",
+   "date": "2026-12-27 07:20",
+   "url": "https://www.worldjournal.com/wj/story/121209/9964959?zh-cn",
+   "feed": "中东局势与油气",
+   "snippet": "世界新聞網",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWOXh1b0hBYy1iWUtqUjNPVFJQNjBzNnczTzJBM1F2aWV1b0plM3dHMTdQaWtJdTl5eUh2MFJHZDZNSksxd2g0WnJzYmRxT3g1TnVoUEFEdTFMZHoxbEYxQ2NuLU1QcGptMkHSAWdBVV95cUxOTmwtRTZNX182XzBLR1lvYkhSM2xJLTQ5aC14bThyaG5INGp1WmZfQ2NFWFNnQnZHVndNRXlmaExhd1pwVTZ2Z1lmRnNrRlBnV3dJMFZIemRkcUZHaWt3Q0hobmNXNGxB?oc=5",
+   "text": "0:00 / 0:00 Your browser does not support HTML5 Audio! 😢 打开微信，点击底部的「发现」，使用「扫一扫」即可将网页分享至好友 荷莫兹海峡航运逐渐恢复，中东的LNG运输已回到美伊战争前的50%水准。 （路透） AI摘要 文章摘要整理： 荷莫兹海峡的原油与LNG运输持续回升，卡塔尔供应恢复带动中东出口改善，但近期攻击事件增加，仍让能源航运前景存在不确定性。 荷莫兹海峡 的原油和液化 天然气 （LNG）运输逐渐恢复，中东石油供应已回到美伊战争前水准，LNG也重回战争前50%水准。 欧洲研究公司Kpler报告指出，11月有44艘LNG货船通过荷莫兹海峡，为 伊朗 战争开打以来新高。通过该海峡的船只从9月起增加，这个趋势一直持续到12月，截至12月20日止，通过船只已有36艘。 据卫星影像热能分析，冲突初期遭伊朗攻击损毁的卡塔尔LNG设施，产能已恢复80%。从中东出发的LNG货船也陆续抵达目的地，主要为亚洲国家。 日本天然气协会会长内田高史在记者会表示，「卡塔尔恢复供应扩大了采购选项，可望有助稳定现货价格」。 原油供应也在恢复。11月底全球库存达到33亿桶，比10月增加1%，并为八个月来首次提高。中国大陆和日本库存分别攀升1%，印度则增加4%。南韩、新加坡、泰国的库存水准也持续恢复，超越2月底伊朗冲突开始时的水准。 国际能源署（IEA）在12月报告中预测，2027年的原油供应将达到每日1.069亿桶，比前一年成长6%。 Kpler首席分析师片山刚估计，明年全球LNG供应将扩大10%至4.644亿公吨。随着卡塔尔恢复出口和美国新设施上线，「2027年第4季供应成长，将超越需求增幅」。 但中东能源出口复苏，能否持续仍有变量。行经荷莫兹海峡的油轮，攻击案例再次上扬。华盛顿近东政策研究所表示，12月15日至20日间，共有四艘油轮在荷莫兹海峡或附近遭到攻击。Kpler也表示，22日有两艘LNG货船成为目标。 精华 FAQ Q1：荷莫兹海峡的LNG运输目前恢复到什么程度？ 根据Kpler报告，中东LNG运输已回到危机前50%水准，11月通过荷莫兹海峡的LNG货船达44艘，创下冲突以来新高，显示航运逐步正常化。 卫星热能分析显示，遭损毁的卡塔尔LNG设施产能已恢复80%，更多货船也陆续抵达亚洲市场。日本天然气协会认为，这有助扩大采购选项并稳定现货价格。 因为虽然原油与LNG运输回升，但荷莫兹海峡附近攻击事件又增加，12月中下旬已有多艘油轮与两艘LNG货船遭锁定，显示供应链仍受地缘风险威胁。",
+   "id": "c20",
+   "directPrimary": true
+  },
+  {
+   "title": "全球最大海上风电场Hornsea 3发出首度电 并网英国电网",
+   "publisher": "www.itsdw.cn",
+   "date": "2026-12-27 20:14",
+   "url": "https://www.itsdw.cn/news/65607.html",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "www.itsdw.cn",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5XRDV3am51ZVBCcWVXS3pNN3lfTzJQdmJrdDNmczMtZnlPN2phR1NhU05mOTZBY2hjaTN1elBZYkVKUDExc2lWaHRLeWY?oc=5",
+   "enrichError": "<urlopen error timed out>",
+   "id": "c21",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran reports fresh tanker incidents in Strait of Hormuz - anews",
+   "publisher": "A News",
+   "date": "2026-12-27 19:59",
+   "url": "https://www.anews.com.tr/webtv/middle-east/iran-reports-fresh-tanker-incidents-in-strait-of-hormuz-1798381381",
+   "feed": "International",
+   "snippet": "A News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcEdpamFqMi1tcDBrcUhuWkEyTFRhNTA0ZzQ3UHBXQU5GQ1VzVDBNUVJ2azdNSGVFcllzdTFYX0Z1Z2RHX2RkMC1IdTRBRmpuQzRYTlFtcFRfeFdaMFhoNWVJekpnSmJIaGRrT1M2VmNQdUIyNXR3ODF6cHdOem5FeG5KOGZxN29taEhsWkRJaTQwTmtiYXBSY3JNNFlTRG1qNUl0My1XLWliSEZPMGfSAbMBQVVfeXFMTk1lTC1IaDNWYUJMYXdfcmdGay1Cekx0QmE2VURMVjM3dEhDYXRSNXBnYWJJUmVEdXk3bmR5MlJidDQ3YXFES091TWFhdHlwd0FlVlhRNm1vdG9Pam5aazJVMUxtVFcwcm40TWQ3RWd0TUdQQ1FyaHlLVG1ISFdTRmJibGIxa2lGd1dUai0wd3ZpQkV2UTE2R0Z0Y1VTVXp5SEd2MHpuQmtUOVhxVzM1S1EzM2c?oc=5",
+   "id": "c22",
+   "directPrimary": true
+  },
+  {
+   "title": "多部门部署2027年重点任务：居民医保个人缴费标准400元，实施10万公里农村公路养护- 7×24 快讯",
+   "publisher": "金股讯",
+   "date": "2026-12-27 19:48",
+   "url": "https://jinguxun.com/kuaixun/8688",
+   "feed": "官方发布",
+   "snippet": "金股讯",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB4dTg1bzAzdzhSNU5lcWc5SFdIdk13a3o2U19aNVc0UWoyRVRxTE1YWDM2eVhzZ2FSX1RycExCbUtHZEtLUHJtSw?oc=5",
+   "text": "​‌‍⁠⁡‌⁠⁠‍⁠‍‌‌‍⁠‌⁠⁠‍⁠‌‍​‌‌​‍⁠⁠​‍‍​‍‍‌‍‍‍‍‍据央视新闻，财政部、国家发展改革委、住房和城乡建设部、国家医保局、国家能源局、交通运输部等部门研究部署2027年重点任务，明确2027年居民医保个人缴费标准为400元，实施10万公里农村公路修复性养护工程，新增跨省跨区输电通道保障能力2200万千瓦。 金股讯 据央视新闻，近期财政部、国家发展改革委、住房和城乡建设部、国家医保局、国家能源局、交通运输部等多部门召开工作会议，研究部署2027年重点任务，涉及财政政策提效、扩大内需、城市更新、医保缴费标准、能源电网建设及农村公路养护等安排。（AI摘要）",
+   "id": "c23",
+   "directPrimary": true
+  },
+  {
+   "title": "How the Iran War Oil and Gas Supply Shock Compares with Past Disruptions",
+   "publisher": "EnergyNow",
+   "date": "2026-12-27 19:12",
+   "url": "https://energynow.ca/2026/04/how-the-iran-war-oil-and-gas-supply-shock-compares-with-past-disruptions/",
+   "feed": "International",
+   "snippet": "EnergyNow",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWGlQNmpCMlQtd3hVb2VnR2ZtTHg2NzR1bHdfMWtMQ2J5akhxaUZhekxKOUs3S0xBQUJVelZrVkJjVzRVWFdqbDVYV2J1SGxwM2xQa20wdW9DbzJ0WVBpemEyNWVrc2xnb3B5SFNvN1d3bFNUTlVCbERvVlFFWlRnYzUweHB1RUZqQWNwbWNpZFptZE4xdjZ5aThjMV9TLVdUWi02Tg?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c24",
+   "directPrimary": true
+  },
+  {
+   "title": "Two Tankers Catch Fire in Strait of Hormuz",
+   "publisher": "Tasnim",
+   "date": "2026-12-27 18:57",
+   "url": "https://www.tasnimnews.ir/en/news/2026/12/27/3782283/two-tankers-catch-fire-in-strait-of-hormuz",
+   "feed": "International",
+   "snippet": "Tasnim",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdkJpVVFwb2N2cHFTZ0RxQkx2dWZZMGV4ZTBnZ0pFQlo2WDBEQ25Pd1hYQnhaYUJSTF9MdkRZZ2huT0NPcm55QUR2VHUwMzhmYXpnMzdreUJSSlkzUFo5LUxTN3NJZ3NoNDFzdzltcGVPZjRsa3lwakhnQXBsaDlrOHZoQjR1SEtuckFoUjFMQ245SmQzVDYyLU5mQdIBoAFBVV95cUxNYzd6S0d2dFU5ekNhNzhTd2hoRU9QYzM3S3M3cW4wQTVoYUJub0JxSHZTbFBfZWg4UWFhdnZBR0doVlRVT2FuS25EWTJfbzA4SEtoZ0NyMnFubUhLM0Npcmt0dnRzZWlxMDBtT05kZ3V0TWxZekhLcmJNelNFeXFSRndHbGhFSE1MNEJNZTgzQlVfM3R5V0xRbDZIZEEyUkJC?oc=5",
+   "text": "In a statement released on Sunday, the IRGC Navy said that in the early hours of the day, two violating oil tankers involved in the ship-to-ship (STS) transfer and smuggling of crude oil were hit by naval mines, triggering explosions and fires. According to the statement, one of the oil tankers was in waters north of Ghannam Island, while the other was in the western part of the Strait of Hormuz. The IRGC Navy issued an explicit warning to vessel owners and captains, saying any attempt to navigate unauthorized routes through the strategic waterway without coordination with its naval traffic control center would be met with a firm response. It also stressed that the scope of action against maritime violations would not be confined to the geographical area where the violations occur.",
+   "id": "c25",
+   "directPrimary": true
+  },
+  {
+   "title": "Qatar's LNG ships are creeping back through Hormuz despite fresh attacks",
+   "publisher": "Startup Fortune",
+   "date": "2026-12-27 18:56",
+   "url": "https://startupfortune.com/qatars-lng-ships-are-creeping-back-through-hormuz-despite-fresh-attacks/",
+   "feed": "International",
+   "snippet": "Startup Fortune",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOd29LU0Q3cEZJUGtqU2lQVERhMnpKeUc3VDZwZHZXMmxOSjhEc1hpOVFzdmg4eUpKb1RLeFpUWlVHRm1fVnpoT2g4UG9PUVE4SXJUMDhWb2l5cHZJWjNSaWVsSlBFV3owRC1TMzBKanM5UkFhUVlyTDBiRjFBQ2RXUlJhQnYxZDNDNXF2RXhnMThHMEF4Z0E1bG16YnE3Mkxi?oc=5",
+   "text": "Most Read Slate Auto's $24,950 electric pickup is… OpenAI says its model proved the… Grok Bot users burn through weekly… Douyin will cap uploads for accounts… Slate Auto's $24,950 electric pickup is… OpenAI says its model proved the… Grok Bot users burn through weekly… Douyin will cap uploads for accounts… Create your next viral video for just $0.0062 per second One sentence. That's all it takes. Script, characters, voices, music and animation, all included. No extra AI subscriptions. From the Startup Fortune team Create your next viral video for just $0.0062 per second Your idea goes in. Your video comes out. No editor. No crew. No studio. Rate based on the $37 a month Studio plan. Bloomberg News estimates that about 50 tankers are now hauling Persian Gulf gas, well short of the 90 or so needed to restore pre-war exports. Their average age is about 19 years, and Qatar is looking for even older ships. this.classList.remove('sf-copied'),1500)\" aria-label=\"Copy link\"> If you pay for gas or power in Asia or Europe, this winter's relief rests on a small group of tankers and the crews willing to sail them into range of attack. So, are LNG ships getting through the Strait of Hormuz? Yes,",
+   "id": "c26",
+   "directPrimary": true
+  },
+  {
+   "title": "Qatar to buy millions of tons of US LNG as Hormuz blockade, war cuts exports",
+   "publisher": "The Jerusalem Post",
+   "date": "2026-12-27 18:55",
+   "url": "https://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-919460",
+   "feed": "International",
+   "snippet": "The Jerusalem Post",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdnpsSW1ia29jcllnbUxhel9EOVdNNnY1U3BkS0hRNlRUTWNsX3BtUE5ZV2FnaXBqbThuS0ZpazBVdjhlY0hPeTJGUnJNQ1k2VzRwaHNGbS1POVhtZWU3dzVGS2RpZG9wX0ZzRGwxVGpPa09sandTcVBGb0ZmVzh1MVhZTEt1Z0w4Tl9nLVRqUQ?oc=5",
+   "text": "Follow us on Google A still image obtained from a social media video released on November 17, 2026 shows a tanker on fire in the Strait of Hormuz, off the coast of Oman. ( photo credit : Social Media/ via REUTERS ) By DANYA SAPERSTEIN DECEMBER 27, 2026 12:55 As conflict in the Strait of Hormuz continues to hamper Qatar's liquefied natural gas (LNG) exports, Qatar has turned to reselling to its customers rather than losing them altogether, buying up millions of tons of US-supplied LNG, the New York Times reported on Friday. State-owned oil and gas company QatarEnergy announced in October that it had agreed to buy seven million metric tons of US LNG per year, three from Australian company Woodside Energy and four from US company Cheniere. Under their agreements, deliveries are anticipated to begin in 2030 from Woodside Energy and continue until 2050, and deliveries from Cheniere are expected to begin in 2031 and will extend until 2054. Before the war, Qatar supplied nearly 20% of the world's LNG, most of which exited the Gulf through the Strait of Hormuz, according to the New York Times . However, Iranian attacks on oil facilities and the dangers of transiting the Strait of Hormuz ha",
+   "id": "c27",
+   "directPrimary": true
+  },
+  {
+   "title": "Oil, Gas Recovery May Take Two Years After War, IEA’s Birol Says",
+   "publisher": "EnergyNow",
+   "date": "2026-12-27 18:31",
+   "url": "https://energynow.ca/2026/04/oil-gas-recovery-may-take-two-years-after-war-ieas-birol-says/",
+   "feed": "International",
+   "snippet": "EnergyNow",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdnBfdnpYVXpGZXYxV283WTZXdTQ4VWxGbWRSY1FfZUxFOWtJQ3BPQmp4enJHQkdzc0MyNUthRkdrZlRsM0sxUGw5dGk4SXlVMTJkQmJ3dmxCck80T0RBQXRnSEpIQUp5a1FENndHVUpvSkgyLVBMSC1JNnBEdWFCZUNyNjNrY1U1ZWtNUG1HMXFvdm5jUkE?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c28",
+   "directPrimary": true
+  },
+  {
+   "title": "Sell less, charge more: Cape Town's electricity tariff strategy laid bare",
+   "publisher": "IOL",
+   "date": "2026-12-27 18:31",
+   "url": "https://iol.co.za/capeargus/opinion/2026-12-27-sell-less-charge-more-cape-towns-electricity-tariff-strategy-laid-bare/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "IOL",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUWxxSjl5RC16SXphRk1IZWMzMGVGWTgxTV8wQ1dGczlwU1FLRExScUx5VGxETkhoUlNpSG1CaUpXX2ljVlVaaHgwVm5UajA2bk9lUXgtNkc0ZHNXSVk3ajctQ0xsTHcta2UzWEpuZ2NlRS12TjZVb085Q0Y2akdOUmVnSU5NWElaZmp5em1ZWGhxdVFfOVZhZGlVWFlQQzlSc2JLOUdRdFpQbDRVbDduV1EzeDBLSWJMRkE?oc=5",
+   "text": "Ask AI 4 min Hill-Lewis said the new national tax incentive of a 25% rooftop solar panel tax rebate up to R15 000 would further enhance the viability of solar PV investment. File Picture: Henk Kruger/African News Agency (ANA)Rooftop solar panels on residential properties in Cape Town. The GOOD Party has questioned the City’s bid to increase electricity tariffs to compensate for declining electricity sales linked to the growth in solar installations. Image: Henk Kruger/ANA Studio The City of Cape Town quietly withdrew a High Court application to charge residents extra for electricity six weeks before last month’s Local Government Elections. It made no public statement about either launching the application last December or withdrawing it 10 months later. Speaking shortly after the withdrawal, then Cape Town Mayoral Committee Member for Energy, Alderman Xanthea Limberg, who has since been promoted to Deputy Mayor, told a pre-election debate hosted by The Truth Report on 27 October 2027 that the City had “no record of taking NERSA (the national electricity regulator) to court over the 2025/26 tariffs”. Limberg’s public denial prompted the GOOD Party to launch an application to NERSA u",
+   "id": "c29",
+   "directPrimary": true
+  },
+  {
+   "title": "Oil Supply Shortfall Worsens Despite Hit to Demand From Iran War, Says IEA",
+   "publisher": "EnergyNow",
+   "date": "2026-12-27 18:30",
+   "url": "https://energynow.ca/2026/08/oil-supply-shortfall-worsens-despite-hit-to-demand-from-iran-war-says-iea/",
+   "feed": "International",
+   "snippet": "EnergyNow",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLXRDM0RjR1piU0dlZjQ0Z1pvbGFxNWp6ZGVtZS1ickIxc0tWWHNvQWhja01OMXZaM1FMRTl1LUVPYUlMM1U2d0Q3MzNQbXctMXNKTGxFVlF4WGJ6c3RyeVF3Vk5jQjY2Y0g0a1MySzFZWGprcHFWblJEb1htNWZZZ1djTFNxOVkzZHQ2SUs1bWMzWW9HTm13VmZrdGY0WkVUaEFqWndB?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c30",
+   "directPrimary": true
+  },
+  {
+   "title": "100%关税压顶，印度俄油贸易成特朗普新筹码-市场参考",
+   "publisher": "金十数据",
+   "date": "2026-09-24 13:13",
+   "url": "https://xnews.jin10.com/details/230926",
+   "feed": "中东局势与油气",
+   "snippet": "金十数据",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5GTWVxVG1mXzJ3dTA2aTVnSUliTmRrSjc0c3RrVWZKcEppS3JodTlEd3lVbW9mMjdnSzcyaTRHYkZIS0szQzVMSFc1ejlBbUU?oc=5",
+   "text": "夜间 评论 收藏 分享： 100%关税压顶，印度俄油贸易成特朗普新筹码 美国新法赋予特朗普对俄罗斯能源主要买家征收最高100%关税的权力，印度成为核心焦点。鲁比奥与苏杰生在纽约直接讨论新法，印度炼厂则已开始寻找俄油替代供应。 美国对印度俄油贸易施压进入更具体的阶段。美国国务卿马尔科·鲁比奥（Marco Rubio）与印度外长苏杰生（Subrahmanyam Jaishankar）周三在纽约会面，双方直接讨论美国新通过的对俄制裁法律及其可能影响。 印度方面重申了对《制裁俄罗斯和伊朗法》的关切，美国国务院则称，华盛顿有能力帮助地区伙伴应对能源安全问题。 这项法律由美国总统特朗普上周签署。法案要求总统在法律生效后的规定期限内，对俄罗斯原油或 天然气 的五大进口国，以及在生效30天后仍新增购买俄罗斯油气的国家，动用最高100%的进口关税工具。法案还覆盖被认定协助规避对俄制裁的主要国家。 印度之所以迅速成为这项法律的焦点，是因为其已是全球第三大原油进口国，也是俄罗斯海运原油最大的买家之一。彭博社称，近几个月俄罗斯原油在印度进口结构中的占比一度超过一半；路透社上周的报道则显示，俄罗斯原油在印度整体供应中的占比超过40%。 这并不意味着印度采购量一直单边上升。贸易数据表明，印度8月从俄罗斯进口的原油环比下降16.5%，至约每日210万桶，俄罗斯仍是第一大供应国。Kpler的初步数据预计，9月进口量可能进一步降至每日190万桶。 俄油在印度能源体系中的重要性，来自价格和供应两方面。俄乌冲突后，印度大幅增加折价俄罗斯原油采购；今年年初曾短暂减少，但美国和以色列同伊朗的战争造成中东供应冲击后，采购量再次回升。印度政府一直强调，拥有庞大人口和持续增长的能源需求，采购政策首先要保证供应可靠和价格可承受。 印度炼厂目前并没有等待制裁真正落地才行动。路透社称，炼厂正在为10月和11月装船的原油扩大现货采购，原因之一就是担心特朗普最终启动关税措施后，印度可能需要降低俄罗斯原油比例，以保护更广泛的经济和贸易利益。 替代供应已经部分出现。8月印度从伊拉克进口的原油环比增加约四分之一，达到每日17.1万桶；来自沙特阿拉伯的进口增加1.5%，至每日32.8万桶。阿联酋供应约每日62万桶，虽然环比下降5.4%，但阿布扎比国家石油公司正在利用富查伊拉和苏哈尔等霍尔木兹海峡外的储运能力扩大区域原油调配。 彭博社称，印度炼厂还在增加从美国、巴西、加拿大、委内瑞拉和非洲采购原油。供应来源更加分散可以降低单一制裁风险，但俄罗斯原油过去形成的折价优势和稳定供应并不能被简单复制，尤其是在中东运输风险仍然较高的情况下。 新的压力还来自美印贸易关系。美国目前吸收约五分之一的印度出口，是印度最大的单一出口市场。去年8月，特朗普政府曾把部分印度商品关税提高至最高50%，俄罗斯原油采购是其中一个原因；今年2月，美国又撤回",
+   "id": "c31",
+   "directPrimary": true
+  },
+  {
+   "title": "Global oil markets brace for 2027 surplus after turbulent year",
+   "publisher": "SunStar Publishing Inc.",
+   "date": "2026-12-27 10:02",
+   "url": "https://www.sunstar.com.ph/cebu/global-oil-markets-brace-for-2027-surplus-after-turbulent-year",
+   "feed": "International",
+   "snippet": "SunStar Publishing Inc.",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQT2JjNVZwenhOclBmb2R0ZEpZODBDeDg3Qk02cEhuQzJqRkVtNVh4czAwaVhGTVV2OUNrUG1tUDZPTTk2RHdhUlVrSk1qLXUwYl9YX3pDMXFRUDN2Q19Zd291T3JuUEJIa1pKTXd0a2k4ZGNDOGlDTy11bUZQOGlLSG1ZTm9MN3UtSUJWQzBDRkZvNjBXbDV5b2RR0gGnAUFVX3lxTFA1UkU1dlZNRWs4cmxzVDBPaHc1ejRSc3lWVUYwY2NnamsxME5iYm5heHZDaUo5VG1ueEVvNTFDMWVoXzJ5dXNtWGVnMThmT1NaNlVxcDFGc2hIQk0xQUQ0eTQ1ZEpjRUQ4TWFPNFctWXlrbzVXUHJCVEpNem1ZNWJsQ2xYQm5OVERaYVFYYm03VXVEalpEek5qSEFkMGVXQlBaQjVxODRJ?oc=5",
+   "text": "Copied GLOBAL oil markets are heading into 2027 expecting a supply-driven price pullback after a volatile 2026 shaped by conflict in the Middle East, shipping disruptions and sharp demand contractions. The turmoil began in late February when the outbreak of the US-Israeli war with Iran disrupted tanker traffic through the Strait of Hormuz, a strategic chokepoint that previously accounted for about 25 percent of global seaborne oil trade. A US blockade of Iranian ports, initially imposed from April 13 to June 18 and reinstated on July 14, along with escalating attacks on energy infrastructure in the Middle East and Russia, further strained global crude and fuel supplies. Brent crude surged from around US$60 per barrel in mid-December 2025 to above $110 in March 2026 as the outbreak of the war disrupted global energy supplies. Prices fluctuated sharply throughout the first half of the year, retreating to around $72 in early July amid diplomatic efforts to resolve the conflict before rebounding to around $117 in late October. US benchmark West Texas Intermediate (WTI) followed a similar trajectory, climbing to around $113 per barrel in early April before falling below $70 in early Jul",
+   "id": "c32",
+   "directPrimary": true
+  },
+  {
+   "title": "Fights over building power lines to data centers could test the question of who benefits from AI",
+   "publisher": "Inquirer.com",
+   "date": "2026-12-27 18:01",
+   "url": "https://www.inquirer.com/business/data-centers-electric-transmission-lines-eminent-domain-cases-landowners-fight-public-20261227.html",
+   "feed": "International Grid & Power",
+   "snippet": "Inquirer.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQU0wtUmZCQ2U1VVp0Z0ZZRjlBeHBSTXMtdEkxRlZyYlQ4dHoxYWxoSkY5YTRzb21WTXREcVgwLXA3NzZOOUg3VmR2LXBtVmlnTHBGOTNaVlpVQk96NklYeGpWYzk5WGVCTE81TXZEYlJuZGRCYko5elVFSXRtT05yQkdVZnhRX01sUFVVZTdUU1JNb3pXN0kzc3R3MDhPYy1WYnBLcDJ6OU9rVDdqV1Q1Z04tWHFMN2JnTEw0aEIxVmxhOS00bVBzZWp6NUtsUQ?oc=5",
+   "text": "Gift Close Gift this article Link Icon Copy Link Email Email Facebook Logo Facebook X X Bluesky Bluesky Threads Threads What's App WhatsApp Gift this article Link Icon Copy Link Email Email Facebook Logo Facebook X X Bluesky Bluesky Threads Threads What's App WhatsApp Close Link copied to clipboard Share Close Share this article Link Icon Copy Link Email Email Facebook Logo Facebook X X Bluesky Bluesky Threads Threads What's App WhatsApp Share this article Link Icon Copy Link Email Email Facebook Logo Facebook X X Bluesky Bluesky Threads Threads What's App WhatsApp Close Link copied to clipboard Fights over building power lines to data centers could test the question of who benefits from AI In eminent domain cases, utilities are insisting that new transmission lines serve a broader public purpose to upgrade the electric grid. Landowners say the lines only benefit private tech giants. Listen to article • 0:00 min ARCADIA, La. — Randy and Becky Hood once dreamed of living out retirement in a log cabin on their north Louisiana farm surrounded by oaks and rolling hills. That’s before the electric utility Entergy sued them to build a high-voltage transmission line across their land to p",
+   "id": "c33",
+   "directPrimary": true
+  },
+  {
+   "title": "iSimangaliso monitors water and electricity disruptions at key tourism sites",
+   "publisher": "The Citizen",
+   "date": "2026-12-27 18:38",
+   "url": "https://www.citizen.co.za/zululand-observer/news-headlines/local-news/2026/12/27/isimangaliso-monitors-water-and-electricity-disruptions-at-key-tourist-sites/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "The Citizen",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOUmFMckJ3MkhZRDd1NFlPM3l1TjhkRjgzWk0wam9lb3lEMlNUejdVRktaX29VeHpGcG8ybHZlTG93RGN5S2x0TGk3ZGNVQld1cGtWeG15YmkxN3VwdFdxZjBYZzMtb2pGNjB6YzJUYXVoeFNoZUI4SlVYcUhiOEhiUnlTczdyeUxKeHhaLXE0UUtmQnZJWms4a3dicXNFcHJ4VHNzZlhBQXlKMTVsNnVfSVV0NE8xbmNDQ1gtbVZTRkFZb1JWaUhvS29qcTRWX1pWTWpQbVdRTFBtVjkzSXBTZTJnNUtBRVFyd2ZXLUZRZw?oc=5",
+   "text": "THE iSimangaliso Wetland Park authority says it is closely monitoring and implementing measures to minimise water and electricity disruptions at its facilities over the festive season. This as ‘persistent Eskom electricity supply interruptions’ have affected municipal water supply systems, water pumping infrastructure and replenishment of reservoirs, which have had a negative impact on these services in the park, notably at Cape Vidal and Sodwana Bay. ALSO READ: Nine family members killed in Pongola crash to be laid to rest Water was reportedly restored to St Lucia and surrounding areas in the run-up to Christmas following a 19 December thunderstorm-related power outage that affected the Mtubatuba Water Treatment Works abstraction point. However, iSimangaliso said despite the restoration of water, ‘persistent electricity supply interruptions have affected the continuous operation of pumping systems, preventing reservoir levels from recovering sufficiently to sustain adequate water pressure and distribution to affected tourism facilities’. Meanwhile, in Sodwana Bay, iSimangaliso has been forced to use a generator to operate its water pumping infrastructure. “While this intervention ",
+   "id": "c34",
+   "directPrimary": true
+  },
+  {
+   "title": "【独家】核能发电倒计时——AI时代的电荒考题：没有核电，大马的灯会暗吗？（上）| 马放眼2044年全面淘汰煤电 数据中心用电狂飙谁买单？ - 国内 - 全国综合",
+   "publisher": "Sin Chew",
+   "date": "2026-12-27 17:51",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGVGNxNTNsQnRwZjBsbFNXb1VLTlF1WEJCQTNyV3l4eE9fQ0RXWHpRZUlTOHVhckNjUDVhNXJxWkUtdm5kMkR2UlRuRzRBOE50X0RjdFJtWDRtYzVsVFNNQlA1akJoQQ?oc=5",
+   "feed": "算力与新型负荷",
+   "snippet": "Sin Chew",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c35",
+   "directPrimary": false
+  },
+  {
+   "title": "分析：明年受管制电价料先涨后跌 中东局势改善为前提",
+   "publisher": "联合早报",
+   "date": "2026-12-27 17:44",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9TcGRIektRekZjamZ1YnF5NEhpczF0OWtQWnBLRk5XVnFVa2RxdlNINjBNRS1SQlFUYTk1MnlLM0Q3aHUyeElsMUw0T3hFYmNzdjEyV0VFTmZGYmU2Z1l4Rzlkdmx3aHg1MGhuZEJMcElyR3RX?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "联合早报",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c36",
+   "directPrimary": false
+  },
+  {
+   "title": "Hormuz mines: Iran claims more tankers hit, with no independent confirmation",
+   "publisher": "Oil & Gas Middle East",
+   "date": "2026-12-27 17:15",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9FVmdoOENsazROQ2hKbVBvdkJjX3lkam5jVmNOM1BOMFRuX3NVV09jUlNZVlgxWUhnYnphalFSMlVkbW9tN0FneUxsODhDVGRkTWhTYnBlMnhHT0JoVi03S09JR1ZKOUhRMEk0ajlGSjJJV1FZOTQ3MzZNWQ?oc=5",
+   "feed": "International",
+   "snippet": "Oil & Gas Middle East",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c37",
+   "directPrimary": false
+  },
+  {
+   "title": "国家能源局进疆，给电投新疆安全把脉",
+   "publisher": "见道网",
+   "date": "2026-12-27 17:12",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRNFgtVkpHclpsY2g0enhkZmd5MGpGNzhUVjFKb1RIZ09IMXN0UUhqS0h6S3hlWENSVHBVSVhGYWNsc3NKMmNHOWFON0lTOHhWRERZdQ?oc=5",
+   "feed": "官方发布",
+   "snippet": "见道网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c38",
+   "directPrimary": false
+  },
+  {
+   "title": "海运受阻迫使卡塔尔转型中间商 向美国采购天然气转售",
+   "publisher": "联合早报",
+   "date": "2026-12-27 16:58",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYTlfR3p4WjlKVzFpMW1qZVRxM3lhT2lTWU81VmcwOExnbGZrU3Z0VnhNaGFYRkpPenZsU2ZNTGJkNEdrcVdhRElEb2tsRFpCcTJSMFhLSUZkRmhfcW9ZYm44VXlhUnQ5eE1LRV9xRkZ2b1N3ekZiNDlKUWgyaFFBLWV6N1BLcE0?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "联合早报",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c39",
+   "directPrimary": false
+  },
+  {
+   "title": "徐圩核能供热电厂2号机组开工 核能石化耦合项目全面铺开",
+   "publisher": "www.itsdw.cn",
+   "date": "2026-12-27 16:48",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1aUlRNU05yWllHVkItRFpvZTFEamxzcV90M1UwMWhrZTB3cjFpZzkwaDQzRlFDeTZvTXpwZy1jdTBCMG1HQnJLR1dfRTg?oc=5",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "www.itsdw.cn",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c40",
+   "directPrimary": false
+  },
+  {
+   "title": "Shafaq News..Iranian Navy reports two tanker fires near Strait of Hormuz",
+   "publisher": "شفق نيوز",
+   "date": "2026-12-27 16:18",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNExOTFRpeVRJS19ob1VvLTg2eGJBQUFER2xrRF9xWmlEVEIyM3V6aC1uNXR3Tmh5dlVpNEUyc1VYWEtqRzRZcGV4dFMtQklNY2V2NUZVY2FIS0hMWnpsMkZpWHFEWGtMM2J6bERDUEFrT3h4SXp2ZHdZeEFjX3hnUjNfVXZfU18wUHE1Q25nZTE?oc=5",
+   "feed": "International",
+   "snippet": "شفق نيوز",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c41",
+   "directPrimary": false
+  },
+  {
+   "title": "中东冲突下，油轮运价相关美国ETF“大赚”",
+   "publisher": "매일경제",
+   "date": "2026-12-27 15:54",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRbExvbDlRb04tUnViQW9LeHBqSEhtMUZvcmlQbS05SmZIakp0Y3pQcWMzLVBoVGpLMUsyQ01rWTBvcXpUeHNfS0pCcTd1Z0k?oc=5",
+   "feed": "中东局势与油气",
+   "snippet": "매일경제",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c42",
+   "directPrimary": false
+  },
+  {
+   "title": "What will happen to global oil prices in 2028? Forecasts from leading banks and energy agencies",
+   "publisher": "Latest news from Azerbaijan",
+   "date": "2026-12-27 15:26",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONmZ1dE1Td0pqZFhRV1BsOTFGdmZJZkNfUHlac09QdGdkb1ktendjRl8xVkJ1QldHV3VVNmNiV2hwb0VCQzVzemFLRGVhT0gtaEwtLUhLaFlHUFFrME55elEzbG4xWkhyX2E5elVWamVpQmxxVjZXX3haZ0ZaQWhDWEhna1ljd0FwLWowWWx4Z1FobXZKNTlLVFYwdTYzalhWYzAtNGVndXo4ZDBUTXQ1T2FUbU42QQ?oc=5",
+   "feed": "International",
+   "snippet": "Latest news from Azerbaijan",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c43",
+   "directPrimary": false
+  },
+  {
+   "title": "厄尔尼诺让鱼油涨价近八成！下一个盯上什么？",
+   "publisher": "上观",
+   "date": "2026-12-27 14:57",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PZEpCYnkxV0x0RVRxeXNVenB4d3Fqd0c1eFdJUWJXVVVUbk1ZcTlRYUFFNVRoQ2NTM3F3Sm00Z2xHVU5INXA1ZXZTel9qT2dZLTdZeHlTTWp6QQ?oc=5",
+   "feed": "官方发布",
+   "snippet": "上观",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c44",
+   "directPrimary": false
+  },
+  {
+   "title": "Iran Army reports more tanker blasts in Strait of Hormuz",
+   "publisher": "Mehr News Agency",
+   "date": "2026-12-27 14:52",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSnJIeXU5c3g4Q1U0Q3FRaU1UcTJ4QjJ6ZnB3NkthMHhxckFvUlBVdXBhOU01S1VmaF9rSmFpTFhyek5ySUFTU0EzRVBOUHpyUndwZFczc2tDNjEwZEhQS3pTZ0xFbmUyeHFEckFhOFRQZDRTUU5tZEVoRVdRdUZvQ1Z4VWhveHBvMHlCRDFSSDZEUEV4M0dj?oc=5",
+   "feed": "International",
+   "snippet": "Mehr News Agency",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c45",
+   "directPrimary": false
+  }
+ ]
+}

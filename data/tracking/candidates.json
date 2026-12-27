@@ -1,7 +1,53 @@
 {
   "version": 1,
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "candidates": [
+    {
+      "id": "lead-0afbce478e5dcfdcba47",
+      "projectId": null,
+      "region": "yn",
+      "title": "新湖期货：云南铝厂停产 实际产量影响或在10万吨以内",
+      "type": "停运",
+      "signals": [
+        "停运"
+      ],
+      "source": "观点网",
+      "url": "https://www.guandian.cn/article/20261227/648734.html",
+      "published": "2026-12-27",
+      "firstSeen": "2026-12-28",
+      "evidence": [
+        {
+          "source": "观点网",
+          "url": "https://www.guandian.cn/article/20261227/648734.html",
+          "published": "2026-12-27",
+          "firstSeen": "2026-12-28"
+        }
+      ],
+      "summary": "涉及停运。核实停运装置、起始时间和剩余用电。"
+    },
+    {
+      "id": "lead-bd78ee9bb80f0e6c3468",
+      "projectId": null,
+      "region": "gd",
+      "title": "中国石化佛山平南充电站项目备案通过 总投资65.98万元",
+      "type": "计划",
+      "signals": [
+        "计划"
+      ],
+      "source": "观点网",
+      "url": "https://m.guandian.cn/m/show/648219",
+      "published": "2026-12-25",
+      "firstSeen": "2026-12-28",
+      "evidence": [
+        {
+          "source": "观点网",
+          "url": "https://m.guandian.cn/m/show/648219",
+          "published": "2026-12-25",
+          "firstSeen": "2026-12-28"
+        }
+      ],
+      "summary": "涉及计划。核实后续进展，不按计划日期自动认定投产。"
+    },
     {
       "id": "lead-679dfcb399c9adf3e2f5",
       "projectId": null,
@@ -332,49 +378,49 @@
       "projectId": "gd-gac-toyota",
       "region": "gd",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "gd-tapai",
       "region": "gd",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "gd-xpeng",
       "region": "gd",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "gx-longlin",
       "region": "gx",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "hn-baimajing",
       "region": "hn",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "yn-muguang",
       "region": "yn",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
       "projectId": "yn-yongchang",
       "region": "yn",
       "reviewOn": "2026-12-28",
-      "due": false,
+      "due": true,
       "reason": "建议复核"
     },
     {
