@@ -2,6 +2,44 @@
   "schemaVersion": 1,
   "days": [
     {
+      "date": "2026-12-27",
+      "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
+      "items": [
+        {
+          "title": "霍尔木兹海峡两油轮触雷起火 通航管控趋紧",
+          "summary": "伊朗革命卫队海军12月27日发表声明称，当日凌晨两艘涉嫌船对船原油转运和走私的油轮在霍尔木兹海峡附近水域触雷爆炸起火，其中一艘位于加纳姆岛以北水域，另一艘位于海峡西侧；伊方明确警告，未经其航行控制中心协调、擅自通行未授权航道的船舶将被坚决处置。海峡通航安全风险持续高企，将继续扰动中东原油外运和国际油价运行，并经由进口燃料成本传导影响国内电力热力供应保障。",
+          "topics": [
+            "原油",
+            "航运",
+            "霍尔木兹海峡"
+          ],
+          "sources": [
+            {
+              "title": "Two Oil Tankers Explode Near Strait of Hormuz",
+              "publisher": "WANA News Agency",
+              "date": "2026-12-27 17:58",
+              "url": "https://wanaen.com/two-oil-tankers-explode-near-strait-of-hormuz/"
+            },
+            {
+              "title": "Iran says 2 oil tankers catch fire after striking sea mine near Strait of Hormuz",
+              "publisher": "Anadolu Ajansı",
+              "date": "2026-12-27 15:30",
+              "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-striking-sea-mine-near-strait-of-hormuz/4172207"
+            },
+            {
+              "title": "Two more oil tankers ablaze after hitting mines in Hormuz Strait: IRGC Navy",
+              "publisher": "巴士的報",
+              "date": "2026-12-27 10:21",
+              "url": "https://www.bastillepost.com/global/article/6488182-two-more-oil-tankers-ablaze-after-hitting-mines-in-hormuz-strait-irgc-navy"
+            }
+          ],
+          "region": "全球",
+          "hotspot": "hormuz-2026"
+        }
+      ],
+      "overviewBrief": "霍尔木兹海峡两油轮触雷起火 通航管控趋紧。"
+    },
+    {
       "date": "2026-12-26",
       "process": "多源自动采集与DeepSeek深度提炼，经一手原发出处核验自动发布（每周人工抽查留痕）",
       "items": [

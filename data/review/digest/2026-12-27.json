@@ -1,0 +1,1030 @@
+{
+ "date": "2026-12-27",
+ "status": "partial",
+ "items": [
+  {
+   "title": "霍尔木兹海峡两油轮触雷起火 通航管控趋紧",
+   "summary": "伊朗革命卫队海军12月27日发表声明称，当日凌晨两艘涉嫌船对船原油转运和走私的油轮在霍尔木兹海峡附近水域触雷爆炸起火，其中一艘位于加纳姆岛以北水域，另一艘位于海峡西侧；伊方明确警告，未经其航行控制中心协调、擅自通行未授权航道的船舶将被坚决处置。海峡通航安全风险持续高企，将继续扰动中东原油外运和国际油价运行，并经由进口燃料成本传导影响国内电力热力供应保障。",
+   "topics": [
+    "原油",
+    "航运",
+    "霍尔木兹海峡"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "伊朗革命卫队单方声明，未经独立核实；事发方位有海峡西侧与东侧两种表述，涉事油轮数量另有“四艘”之说（c12），本条目按多数报道口径采用，以后续权威信息复核为准。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Two Tankers Catch Fire in Strait of Hormuz",
+     "publisher": "Tasnim",
+     "date": "2026-12-27 18:57",
+     "url": "https://www.tasnimnews.ir/en/news/2026/12/27/3782283/two-tankers-catch-fire-in-strait-of-hormuz",
+     "feed": "International"
+    },
+    {
+     "title": "Two violating oil tankers blast in Hormuz after hitting mines",
+     "publisher": "Mehr News Agency",
+     "date": "2026-12-27 14:03",
+     "url": "https://en.mehrnews.com/news/250396/Two-violating-oil-tanker-explode-in-Hormuz-after-hitting-mine",
+     "feed": "International"
+    },
+    {
+     "title": "Two Oil Tankers Explode Near Strait of Hormuz",
+     "publisher": "WANA News Agency",
+     "date": "2026-12-27 17:58",
+     "url": "https://wanaen.com/two-oil-tankers-explode-near-strait-of-hormuz/",
+     "feed": "International"
+    },
+    {
+     "title": "Shafaq News..Iranian Navy reports two tanker fires near Strait of Hormuz",
+     "publisher": "شفق نيوز",
+     "date": "2026-12-27 16:18",
+     "url": "https://shafaq.com/en/World/Iranian-Navy-reports-two-tanker-fires-near-Strait-of-Hormuz",
+     "feed": "International"
+    },
+    {
+     "title": "Iran says 2 oil tankers catch fire after striking sea mine near Strait of Hormuz",
+     "publisher": "Anadolu Ajansı",
+     "date": "2026-12-27 15:30",
+     "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-striking-sea-mine-near-strait-of-hormuz/4172207",
+     "feed": "International"
+    },
+    {
+     "title": "Two more oil tankers ablaze after hitting mines in Hormuz Strait: IRGC Navy",
+     "publisher": "巴士的報",
+     "date": "2026-12-27 10:21",
+     "url": "https://www.bastillepost.com/global/article/6488182-two-more-oil-tankers-ablaze-after-hitting-mines-in-hormuz-strait-irgc-navy",
+     "feed": "International"
+    }
+   ],
+   "autoPublication": {
+    "publishedAt": "2026-12-27T19:18:33+08:00",
+    "sha256": "dd72acf8de90d73b6c18c693d77465159ea26e1f0c5656ba9255ee1a36f5a34d"
+   }
+  },
+  {
+   "title": "卡塔尔液化天然气出口锐减 转向采购美国资源转售",
+   "summary": "受霍尔木兹海峡航运受阻及3月拉斯拉凡工业城液化天然气设施遇袭影响，卡塔尔约17%的能源产能受损，目前液化天然气出口量仅约为战前一半，全面恢复预计需三年。战前卡塔尔供应全球近20%的液化天然气，且几乎全部经霍尔木兹海峡外运；据彭博新闻社估算，当前约50艘船舶承担波斯湾天然气外运，低于恢复战前出口所需的约90艘。卡塔尔能源公司已于10月签约每年采购700万吨美国液化天然气，相关交付预计自2030年起启动，同时拟再寻购每年700万至1000万吨。全球液化天然气供应偏紧态势短期难改，进口国发电用气成本和调峰气电运行成本仍将承压。",
+   "topics": [
+    "天然气",
+    "航运",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "high",
+   "reviewNote": "产能受损比例、出口降幅与恢复时间来自外媒转引及卡塔尔能源公司既往公告，需以其最新官方口径复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Qatar's LNG ships are creeping back through Hormuz despite fresh attacks",
+     "publisher": "Startup Fortune",
+     "date": "2026-12-27 18:56",
+     "url": "https://startupfortune.com/qatars-lng-ships-are-creeping-back-through-hormuz-despite-fresh-attacks/",
+     "feed": "International"
+    },
+    {
+     "title": "Qatar to buy millions of tons of US LNG as Hormuz blockade, war cuts exports",
+     "publisher": "The Jerusalem Post",
+     "date": "2026-12-27 18:55",
+     "url": "https://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-919460",
+     "feed": "International"
+    },
+    {
+     "title": "海运受阻迫使卡塔尔转型中间商 向美国采购天然气转售",
+     "publisher": "联合早报",
+     "date": "2026-12-27 16:58",
+     "url": "https://www.zaobao.com.sg/news/world/story20261227-10210416",
+     "feed": "中东局势与油气"
+    }
+   ]
+  },
+  {
+   "title": "机构预计2027年全球原油市场转向供应宽松",
+   "summary": "菲律宾通讯社年终综述显示，2026年国际原油市场受美以伊冲突、霍尔木兹海峡航运中断、美国对伊朗港口封锁以及中东、俄罗斯能源设施遇袭等因素影响大幅波动。布伦特原油价格由2025年12月中旬约每桶60美元升至2026年3月逾110美元，7月初回落至约72美元，10月下旬反弹至约117美元；美国基准西得克萨斯轻质原油走势相近。随着供应增加、需求收缩，市场预计2027年全球原油供需趋于宽松、价格有所回落。国际油价中枢下移有利于缓解进口燃料成本和气电用气成本压力，为终端电价疏导创造条件；海峡通航与地缘冲突反复仍是主要不确定性。",
+   "topics": [
+    "原油",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "hormuz-2026",
+   "confidence": "medium",
+   "reviewNote": "为媒体年终综述与市场预测，价格路径及2027年宽松判断需结合国际能源机构和美国能源信息署平衡表复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Yearender: Global oil markets brace for 2027 surplus after turbulent year",
+     "publisher": "Philippine News Agency",
+     "date": "2026-12-27 10:11",
+     "url": "https://www.pna.gov.ph/article/yearender-global-oil-markets-brace-for-2027-surplus-after-turbulent-year",
+     "feed": "International"
+    }
+   ]
+  },
+  {
+   "title": "“十五五”首个高海拔特高压交流工程建成投运",
+   "summary": "据国际电力网报道，“十五五”全国首个高海拔特高压交流工程已建成投运，工程位于世界最高海拔地区。公开报道未披露工程具体电压等级、线路长度、变电容量、投资规模及送受端方案，相关参数以项目业主和主管部门正式发布为准。该工程投运标志着高海拔特高压交流输变电技术应用取得新进展，有利于提升高海拔地区清洁能源汇集外送和电网输电能力，为送受端电力电量平衡和迎峰度冬保供提供支撑；其实际送电能力及在区域电力平衡中的作用，需结合电网调度运行数据进一步核实。",
+   "topics": [
+    "电力工程",
+    "电力供需"
+   ],
+   "projectStage": "并网投产",
+   "region": "全国",
+   "hotspot": "grid-storage-15fyp-2026",
+   "confidence": "medium",
+   "reviewNote": "仅有标题无正文；电压等级、线路长度、变电容量、投资及送受端方案均待项目业主与主管部门发布。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "世界最高海拔！“十五五”全国首个高海拔特高压交流工程投运",
+     "publisher": "国际电力网",
+     "date": "2026-12-27 14:07",
+     "url": "https://mpower.in-en.com/html/power-2482992.shtml",
+     "feed": "特高压与输变电工程"
+    }
+   ]
+  },
+  {
+   "title": "徐圩核能供热电厂2号机组开工 核能石化耦合项目全面铺开",
+   "summary": "据公开报道，徐圩核能供热电厂2号机组已开工建设，核能石化耦合项目全面铺开。项目公开信息尚未披露机组装机容量、投资规模、供热能力及计划投产时间，具体建设方案以核准文件和业主公告为准。该厂集发电与供热于一体并推进核能石化耦合，有利于优化苏北沿海电源与热源结构、提升清洁电力和热力协同保障能力；对江苏沿海地区电力电量平衡和迎峰度冬顶峰的实际贡献，需待机组投运后结合运行数据评估。",
+   "topics": [
+    "电力工程",
+    "电力供需"
+   ],
+   "projectStage": "开工建设",
+   "region": "江苏",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "仅有标题无正文；装机容量、投资、供热能力及投产时间待核；省区按徐圩项目所在地标注。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "徐圩核能供热电厂2号机组开工 核能石化耦合项目全面铺开",
+     "publisher": "www.itsdw.cn",
+     "date": "2026-12-27 16:48",
+     "url": "https://www.itsdw.cn/news/65557.html",
+     "feed": "电源与储能工程建设投产"
+    }
+   ]
+  },
+  {
+   "title": "美国PJM容量拍卖价格连续第四次触及上限",
+   "summary": "TD Cowen在2026年12月发布的2027年投资展望报告中指出，美国地方政府对人工智能数据中心的审批阻力上升，电力供应趋紧、项目核准趋严，推高既有电力资源和数据中心容量的稀缺价值。美国PJM电网2029/2030年度容量拍卖缺口达16313兆瓦，容量价格连续第四次触及每兆瓦日337.83美元上限；亚马逊与Vistra旗下Beaver Valley核电站签署20年期购电协议，锁定1872兆瓦。数据中心负荷扩张正在改变区域电力市场供需格局和容量价格走势，对我国算力负荷接入管理、容量保障机制和中长期合同安排具有借鉴意义。",
+   "topics": [
+    "电力市场",
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "投行展望及媒体转引，PJM拍卖结果、容量价格上限与企业购电协议条款需以PJM及企业公告复核。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "US Data Center Approvals Hit Local Resistance, Turning Power and Existing Racks Into Scarce Assets",
+     "publisher": "BigGo Finance",
+     "date": "2026-12-27 11:05",
+     "url": "https://finance.biggo.com/news/3193c110-1aa8-4a45-be21-e615dc26653b",
+     "feed": "International Grid & Power"
+    }
+   ]
+  },
+  {
+   "title": "哈萨克斯坦规划建设1吉瓦数据中心园区",
+   "summary": "哈萨克斯坦人工智能与数字发展部提出，在东北部煤电基地埃基巴斯图兹建设中亚最大数据中心园区“Data Center Valley”，规划到2029年容量达到1吉瓦，满负荷年出口收入或达145亿美元。一期建设三座数据中心、合计304兆瓦，计划2027年底建成；其中一座164兆瓦设施由Firebird AI开发，潜在参与方已表达超过500兆瓦的容量需求。项目依托当地廉价电力，但煤电基地供能结构和生态环境约束受到关注。算力中心正成为中亚地区电力需求的新增长点，其用电规模、负荷特性与配套电源安排需持续跟踪。",
+   "topics": [
+    "电力供需",
+    "国际"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": "aidc-power-2026",
+   "confidence": "medium",
+   "reviewNote": "哈方规划与招商引资信息，实际投产规模、用电负荷及环境约束需持续跟踪。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "Kazakhstan's Data Center Valley faces energy and environmental concern",
+     "publisher": "Euronews.com",
+     "date": "2026-12-27 06:15",
+     "url": "https://www.euronews.com/2026/12/27/kazakhstans-1-gw-data-center-valley-project-moves-forward-amid-energy-and-environmental-co",
+     "feed": "International Grid & Power"
+    }
+   ]
+  },
+  {
+   "title": "新华社述评：中国绿色能源合作提升全球能源可及性",
+   "summary": "新华社12月26日播发述评，介绍习近平主席在二十国集团领导人峰会提出的能源合作四点主张。述评指出，2025年全球发电量超过30万亿千瓦时，但仍有约7亿人无电可用；2026年全球能源投资中，除中国外的新兴市场和发展中经济体占比预计不足30%。中国已与100多个国家和地区开展绿色能源项目合作，澜湄区域建成16条110千伏以上跨境互联网络，累计互济电量超过800亿千瓦时，推动全球风电和光伏平均度电成本分别下降超过60%和80%。跨境电力互联和新能源降本为区域电力余缺互济与电力供应保障提供支撑。",
+   "topics": [
+    "国际",
+    "政策",
+    "新能源"
+   ],
+   "projectStage": null,
+   "region": "全球",
+   "hotspot": null,
+   "confidence": "high",
+   "reviewNote": "国家能源局转载新华社述评，数据为文中引述的全球及澜湄区域统计口径，引用时保留原文口径。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "新华述评：相向而行 为世界能源格局注入稳定力量",
+     "publisher": "国家能源局",
+     "date": "2026-12-26 20:07",
+     "url": "https://www.news.cn/politics/leaders/20261226/2ece5a9a554f42e3826e685e7a1626ae/c.html",
+     "feed": "国家能源局·官网发布"
+    }
+   ]
+  },
+  {
+   "title": "河北可再生能源并网装机容量突破1.65亿千瓦",
+   "summary": "据光明网报道，河北可再生能源并网装机容量已超过1.65亿千瓦。公开报道未披露风电、光伏等分品种装机规模、同比增速以及发电量、利用率数据，具体运行情况以电网企业和主管部门统计发布为准。装机规模持续扩大，反映河北可再生能源基地化开发和并网消纳取得阶段性进展，对优化华北区域电源结构、增加清洁电力供应具有积极意义。随着新能源装机占比提升，系统调峰、汇集外送与新型储能配置需求同步上升，需在区域电力平衡和新能源消纳安排中统筹考虑。",
+   "topics": [
+    "新能源",
+    "电力供需"
+   ],
+   "projectStage": null,
+   "region": "河北",
+   "hotspot": null,
+   "confidence": "medium",
+   "reviewNote": "仅有标题无正文；分品种装机、同比增速、发电量及利用率待电网企业统计发布。",
+   "lengthWarning": false,
+   "sources": [
+    {
+     "title": "河北可再生能源并网装机容量超1.65亿千瓦",
+     "publisher": "光明网",
+     "date": "2026-12-27 12:38",
+     "url": "https://politics.gmw.cn/2026-12/27/content_39176828.htm",
+     "feed": "电源与储能工程建设投产"
+    }
+   ]
+  }
+ ],
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-27T19:11:54+08:00",
+ "model": "deepseek-flash",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-flash",
+  "requestedModel": "deepseek-flash",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 29.89,
+  "finalScore45": 33.98,
+  "scoreGain45": 4.09,
+  "reasoningTokens": 72683,
+  "completionTokens": 85126,
+  "totalTokens": 148520,
+  "totalLatencySec": 302.66,
+  "pricingWindow": "off_peak",
+  "charCount": 2282,
+  "uniqueDomainTerms": 8,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 19701,
+    "completionTokens": 22417,
+    "totalTokens": 35996,
+    "latencySec": 85.22,
+    "deterministicScore45": 29.89,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 3.85,
+    "disciplineScore10": 9.55,
+    "structureScore8": 2.71,
+    "uniqueDomainTerms": 5,
+    "totalChars": 1865,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 22896,
+    "completionTokens": 26270,
+    "totalTokens": 42549,
+    "latencySec": 92.99,
+    "deterministicScore45": 32.66,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 7.19,
+    "disciplineScore10": 9.1,
+    "structureScore8": 2.59,
+    "uniqueDomainTerms": 8,
+    "totalChars": 2264,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语以“国际能源运输通道扰动延续、国内重大工程落地与算力负荷约束凸显”开篇，落脚在“约束凸显”等偏碎表述，未按“通道扰动、工程落地、算力负荷重塑供需格局”的行业总判断分层定调，国际与国内板块衔接生硬。",
+      "“机构预计2027年全球油市转向供应驱动型价格回落”一条直接转引外媒判断，首句提炼层级偏低，且“供应驱动型价格回落”带有翻译腔，未落到“原油供需趋于宽松、燃料成本压力边际缓解”的电力供需落点。",
+      "PJM条目基本照搬投行展望用语（“推高现有电力资源与数据中心容量的稀缺价值”），“容量价格连续第四次触及每兆瓦日上限”表述生硬，缺少国内专报的转述口径与对容量保障机制的启示落点。",
+      "多条摘要沿用“材料未披露……有待核验”的程序化句式堆叠，层次呈“标题复述+数据缺口说明”，未按“总体判断—核心数据—结构特征—供需影响”的专报脉络展开；国际板块仅覆盖冲突与油价，未纳入国家能源局转载的新华社全球能源合作述评这一高层级信息。"
+     ],
+     "upgradesApplied": [
+      "导语改为“国际通道扰动延续、国内重大工程落地与算力负荷扩张并行”的总体定调，一句贯通国内外供需、燃料量价与市场动向，字数控制在170字左右。",
+      "各条摘要统一按“核心数据与时点—结构特征或规则内容—对电力供需、保供调节或燃料成本的影响”三层组织，删除重复核验句式，核验提示统一归入reviewNote。",
+      "将外媒与投行表述转写为国内专报语言：把“供应驱动型价格回落”改为“全球原油供需趋于宽松、价格中枢有所回落”，并落到煤电、气电燃料成本与终端电价疏导；PJM条目改为“容量拍卖价格连续第四次触及上限”，补充“算力负荷接入管理、容量保障机制和中长期合同安排”的借鉴落点。",
+      "补入国家能源局转载新华社述评条目，采用全球发电量超30万亿千瓦时、约7亿人无电、澜湄区域16条110千伏以上跨境互联、累计电力互济超800亿千瓦时等一手数据，抬升国际板块站位；相应移出境外零售电价预测等关联较弱条目，保持9条精选规模。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 16125,
+    "completionTokens": 19238,
+    "totalTokens": 36139,
+    "latencySec": 68.44,
+    "deterministicScore45": 33.02,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 7.22,
+    "disciplineScore10": 9.43,
+    "structureScore8": 2.59,
+    "uniqueDomainTerms": 8,
+    "totalChars": 2198,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上轮导语“国际通道扰动延续”表述偏笼统，未点明霍尔木兹海峡航运受阻这一主线，也不如“国际市场扰动延续”准确稳妥。",
+      "上轮“燃料成本压力边际缓解”“价格中枢有所回落”偏分析化，不够平实，未完全贴合国内行业专报的简洁表述习惯。",
+      "卡塔尔、PJM及特高压条目存在逗号连缀的长句，超过95字，影响专报阅读节奏。",
+      "上轮“算力负荷对电力供应的压力进一步显现”层级略低，未落到区域电力供应与容量保障这一供需研究层面。"
+     ],
+     "upgradesApplied": [
+      "按“国际市场—国内工程—算力负荷”三层重排导语，压缩修饰语，保留核心数据与判断，首句改为更平实的专报式总览。",
+      "对超长句按“数据事实—结构机制—影响提示”用句号、分号断开，增强专报可读性。",
+      "将“边际缓解”“价格中枢”改为“有所缓解”“有所回落”，将算力负荷影响改为“对电力供应和容量保障的压力显现”。",
+      "除PJM、TD Cowen等专有名称外，通用英文缩写统一改为中文全称，如人工智能、液化天然气；未补充材料之外的数据与事实。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-flash",
+    "reasoningEffort": "max",
+    "reasoningTokens": 13961,
+    "completionTokens": 17201,
+    "totalTokens": 33836,
+    "latencySec": 56.01,
+    "deterministicScore45": 33.98,
+    "anchorQuoteScore15": 13.78,
+    "terminologyScore12": 7.19,
+    "disciplineScore10": 9.55,
+    "structureScore8": 3.46,
+    "uniqueDomainTerms": 8,
+    "totalChars": 2282,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "导语首句“呈国际市场扰动延续、国内重大工程落地与算力负荷扩张并行态势”中“呈……并行态势”搭配生硬，“并行”与“态势”叠用，未形成“国际扰动—国内工程—市场机制”的清晰层次。",
+      "PJM条目结尾“我国在算力负荷接入管理、容量保障机制和中长期合同安排方面可予关注”表述空泛，缺少对国内规划研究的具体借鉴指向。",
+      "国际油价条目“有利于煤电、气电经营改善和终端电价疏导”把油价回落作用直接外推到煤电经营，因果链条不够严谨，行业表述不够精准。",
+      "特高压和徐圩条目沿用“材料未披露”等说明文口吻，与专报“公开报道未披露、以业主和主管部门发布为准”的审慎表述习惯不符。"
+     ],
+     "upgradesApplied": [
+      "导语按“国际能源市场扰动—国内重大工程节点—算力负荷扩容压力”三层归纳，统一采用“呈现……的态势”的专报判断句式。",
+      "各条摘编统一按“核心数据与时间口径—结构特征或规则内容—对电力供需、保供调节或燃料成本的影响”顺序重写，删去跨条重复表述。",
+      "将“煤电、气电经营改善”修正为“缓解进口燃料成本和气电用气成本压力，为终端电价疏导创造条件”，使燃料价格传导链条更严谨。",
+      "工程与装机信息统一采用“公开报道未披露……以项目业主和主管部门发布为准”的审慎口径，并将“表明”“可予关注”等表述改为“标志着”“具有借鉴意义”等规范专报语。"
+     ]
+    }
+   }
+  ]
+ },
+ "process": "DeepSeek（deepseek-flash · effort=max · 4轮专报自审迭代）初选起草，原文核验后发布",
+ "reviewChecklist": [
+  "逐条打开来源，核对数字、日期、机构名称与原文一致",
+  "把聚合链接替换为原始报道链接，publisher 写原发媒体或机构",
+  "按 docs/writing-style.md 核对专报提炼性与术语准确性",
+  "核对完成后由 auto_publish_verified.py 或 publish_digest.py 发布"
+ ],
+ "overviewBrief": "当日能源电力供需呈现国际扰动延续、国内重大工程落地与算力负荷扩张并行的态势。霍尔木兹海峡油轮触雷，卡塔尔液化天然气出口降至战前约一半并转购美国资源转售，机构预计2027年全球原油供需趋于宽松；国内“十五五”首个高海拔特高压交流工程投运，徐圩核能供热电厂2号机组开工；美国PJM容量拍卖价格连续第四次触及上限，算力负荷对电力供应充裕度的压力显现。",
+ "skipped": "未收录：供暖锅炉安全保供调度（c1，属特种设备安全监管，与电力电量平衡关联间接）；国家能源局进疆涉网安全调研（c11，属安全监管调研动态）；深圳港集装箱吞吐与岸电（c21，港航生产类）；新加坡受管制电价预测（c9，境外零售电价分析，其燃料成本传导逻辑已由国际油价条目覆盖）；全球油价2028年预测、油轮运价ETF与韩企股价（c18、c16、c29，市场与企业动态）；美国艾奥瓦州、加州配网报道（c28、c33，信息不完整）；阿塞拜疆—格鲁吉亚—土耳其—保加利亚可再生能源走廊（c23，正文缺失且未形成明确工程节点）；工业利润与汽车制造业利润（c34、c32，宏观月度统计，暂无对应电力需求口径）；多条仅标题或口径不一的重复油轮快讯及油污环境报道（c10、c12、c19）未单列。",
+ "dataNotes": [
+  {
+   "text": "中国全国山西优混流通价（旬度）2026-12-20为1042.2元/吨，比上期（2026-12-10）上升2.4%。",
+   "series": "cn-price-coal",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化天然气（LNG）流通价（旬度）2026-12-20为6329.4元/吨，比上期（2026-12-10）下降3.2%。",
+   "series": "cn-price-lng",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "中国全国液化石油气（LPG）流通价（旬度）2026-12-20为6266.4元/吨，比上期（2026-12-10）下降4.5%。",
+   "series": "cn-price-lpg",
+   "source": "国家统计局（中国统计信息服务中心、卓创资讯）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/"
+  },
+  {
+   "text": "广东广州港山西产动力煤库提价（Q5500）（周度）2026-12-18为1130元/吨，比上期（2026-12-11）上升4.1%。",
+   "series": "gd-guangzhou-port-coal",
+   "source": "长城证券《电力及公用事业行业周报》",
+   "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849411531930/index.phtml"
+  }
+ ],
+ "feedWarnings": [
+  "EIA Today in Energy /todayinenergy/ 目录 17，原文可读 0/2，窗口内 0，原文异常 2（日期缺失或超前）"
+ ],
+ "candidates": [
+  {
+   "title": "市场监管总局部署冬季供暖锅炉安全保供工作",
+   "publisher": "中国新闻网",
+   "date": "2026-12-27 18:43",
+   "url": "https://www.chinanews.com.cn/sh/2026/12-27/10755627.shtml",
+   "feed": "中国新闻网·财经能源",
+   "snippet": "中国新闻网一手直连发布：市场监管总局部署冬季供暖锅炉安全保供工作",
+   "isDirect": true,
+   "text": "中新网 12月27日电 据“市说新语”微信公众号消息，近日，市场监管总局以视频形式组织召开冬季供暖锅炉安全保供调度会，部署供暖季以及元旦、春节前供暖锅炉安全保障和保供工作。据了解，目前全国供暖锅炉数量约1.2万台，锅炉安全形势总体平稳。 --> 市场监管总局要求各地聚焦酒店、集中供暖单位、小区换热站、商业综合体等人员密集场所、经营性场所和公共服务场所的供暖锅炉，紧盯高参数锅炉、高温高压管道、阀门等关键设备、关键部位，排查严寒天气引发的应力形变、低温老化、冻堵破损等隐患。重点排查安全附件超期未校验、擅自解除联锁保护、作业人员无证上岗或持证项目与岗位不符等，督促锅炉使用单位落实主体责任，督促检验机构严格执行检验规范标准，发现重大事故隐患及时报告，严防供暖锅炉“带病运行”，守牢安全底线。 此外，市场监管总局要求部分省份针对极端寒潮天气，加密调度频次，及时推送安全提示，指导供暖单位强化仪表冻堵、阀门失效、管道冻裂等风险管控，切实防范化解安全风险。受甘肃会宁地震影响，甘肃、宁夏要重点排查特种设备受灾状况，紧盯供暖锅炉受损情况。 【编辑:张子怡】 更多精彩内容请进入社会新闻 发表评论 文明上网理性发言，请遵守新闻评论服务协议 社会新闻精选： 一个傈僳族家庭，一部怒江大峡谷减贫史 2026年12月27日 14:08:51 湖北赤壁打造生态警务 护航“候鸟食堂” 2026年12月27日 14:04:13 （八闽千姿）从庙檐到航站楼：厦门高崎机场的城市记忆 2026年12月27日 11:45:52 脚下是断层，头顶是雨林：华南最长公路隧道是如何建成的？ 2026年12月27日 10:59:43 特写：潮白河畔的协同新图景 2026年12月27日 09:14:06 （寻味中华｜技艺）赫哲族鱼皮载史 渔猎新艺传海内外 2026年12月27日 09:07:48 防寒“三件套”为动车组披上专属“防护铠甲” 2026年12月27日 08:54:33 新闻调查丨老人“去看病难” 陪诊行业需求大、订单少该如何破局？ 2026年12月27日 06:07:17 重庆一轿车坠塘5人被困 “00后”物业管家两度下水施救 2026年12月26日 17:26:41 甘肃会宁地震志愿者马永宏的三个不眠之夜 2026年12月26日 12:08:59 --> 换一批 --> 推荐阅读 1/6 2/6 3/6 4/6 5/6 6/6 寒风难抑“追箭”热 游客山东海阳近海见证“一箭十二星” 2026，中国竞技体育交出高分“成绩单” 从庙檐到航站楼：厦门高崎机场的城市记忆 不烧心、爱你老己、闪身步……2026热梗考试你能过第二关吗 没有流量明星没有\"狗血\"桥段 这部老剧凭什么火了20年 寒潮蓝色预警继续 为何预警级别低，体感却如此寒冷？ 噱头之下漏洞百出 拆解“伪史论”传播套路 “进厂扫货”能否成为县域消费升级新",
+   "id": "c1",
+   "directPrimary": true
+  },
+  {
+   "title": "新华述评：相向而行 为世界能源格局注入稳定力量",
+   "publisher": "国家能源局",
+   "date": "2026-12-26 20:07",
+   "url": "https://www.news.cn/politics/leaders/20261226/2ece5a9a554f42e3826e685e7a1626ae/c.html",
+   "feed": "国家能源局·官网发布",
+   "snippet": "国家能源局一手直连发布：新华述评：相向而行 为世界能源格局注入稳定力量",
+   "isDirect": true,
+   "text": "新华社北京12月26日电 题：相向而行 为世界能源格局注入稳定力量——深入学习领会习近平主席二十国集团领导人峰会重要讲话述评之二 能源问题是发展中的战略问题，一头连着国家发展大局，一头连着千家万户冷暖。 “中方愿同各方一道，持续加强全球能源合作，共创清洁美丽的世界。”日前，在二十国集团领导人迈阿密峰会第二阶段会议上，习近平主席提出大力提高能源可及性、切实维护能源安全、稳步推进能源转型、积极开展矿产合作四点主张。 锚定全球能源共享富足的美好愿景，把中国在能源领域的实践成果转化为开放共享的治理经验，为全球能源治理提供兼顾公平与效率的中国智慧，对维护能源安全、推动能源发展具有重要意义。 合力实现美好愿景，必须弥合发展鸿沟，让能源发展红利惠及更多国家、更多群体。 “大力提高能源可及性”被置于四点主张之首，凸显人民至上的价值取向，意味着要优先回应发展中国家的发展诉求。 一组对比鲜明的数据，印证提高能源可及性的现实紧迫性：2025年全球发电量超30万亿千瓦时，广泛支撑工业生产、算力中心、交通电气化与居民生活，但全球仍有约7亿人无电可用；2026年全球能源投资中，除中国以外的新兴市场和发展中经济体拥有全球三分之二人口，投资占比预计不足30%。 这组反差，折射出全球能源发展不均衡的现实。电力供给规模持续扩张，但海量增长的能源红利却不会自动流向欠发达地区，要深化务实合作，为各国获得清洁、可靠、可负担的能源提供有力支撑。 “优先关注解决发展中国家需求，坚持人民至上，建设高效、普惠、可负担、有韧性的国际能源供给体系”，习近平主席的话掷地有声。 纵观能源发展进程，国际规则制定和议程设置常常由少数发达国家主导，不少发展中国家的用能权利和诉求容易被忽视，中国的主张把发展中国家的现实需求摆在突出位置，积极推动各国平等参与全球能源治理、共享发展红利。 建成全球最大可再生能源体系和最完整清洁能源产业链，推动全球风电和光伏发电平均度电成本分别下降超过60%和80%，为推进能源普惠带来成本优势； 与100多个国家和地区开展绿色能源项目合作，澜湄区域已建成16条110千伏以上跨境互联网络，累计电力互济超过800亿千瓦时，提升区域能源供给的稳定性； 依托各类多边平台凝聚共识，第十六次亚太经合组织（APEC）能源部长会议通过的《APEC高质量能源普惠愿景与行动》指引区域合作重心从基础用能覆盖向服务品质提升转变，第四届“一带一路”能源部长会议《部长联合声明》发起“电气化提速、2035无电人口减半”倡议……中国为各国共拓发展空间开辟合作路径。 合力实现美好愿景，必须兜牢能源安全底线，统筹应对风险挑战、把握发展机遇。 “维护全球能源市场稳定”“提升能源产业链供应链韧性”“维护能源价格稳定”……习近平主席洞察国际能源格局深度调整、机遇和挑战交织叠加的复杂形势，鲜明提出切实维护能源安全，为携手应对能源风险、实现",
+   "id": "c2",
+   "directPrimary": true
+  },
+  {
+   "title": "Two Tankers Catch Fire in Strait of Hormuz",
+   "publisher": "Tasnim",
+   "date": "2026-12-27 18:57",
+   "url": "https://www.tasnimnews.ir/en/news/2026/12/27/3782283/two-tankers-catch-fire-in-strait-of-hormuz",
+   "feed": "International",
+   "snippet": "Tasnim",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdkJpVVFwb2N2cHFTZ0RxQkx2dWZZMGV4ZTBnZ0pFQlo2WDBEQ25Pd1hYQnhaYUJSTF9MdkRZZ2huT0NPcm55QUR2VHUwMzhmYXpnMzdreUJSSlkzUFo5LUxTN3NJZ3NoNDFzdzltcGVPZjRsa3lwakhnQXBsaDlrOHZoQjR1SEtuckFoUjFMQ245SmQzVDYyLU5mQdIBoAFBVV95cUxNYzd6S0d2dFU5ekNhNzhTd2hoRU9QYzM3S3M3cW4wQTVoYUJub0JxSHZTbFBfZWg4UWFhdnZBR0doVlRVT2FuS25EWTJfbzA4SEtoZ0NyMnFubUhLM0Npcmt0dnRzZWlxMDBtT05kZ3V0TWxZekhLcmJNelNFeXFSRndHbGhFSE1MNEJNZTgzQlVfM3R5V0xRbDZIZEEyUkJC?oc=5",
+   "text": "In a statement released on Sunday, the IRGC Navy said that in the early hours of the day, two violating oil tankers involved in the ship-to-ship (STS) transfer and smuggling of crude oil were hit by naval mines, triggering explosions and fires. According to the statement, one of the oil tankers was in waters north of Ghannam Island, while the other was in the western part of the Strait of Hormuz. The IRGC Navy issued an explicit warning to vessel owners and captains, saying any attempt to navigate unauthorized routes through the strategic waterway without coordination with its naval traffic control center would be met with a firm response. It also stressed that the scope of action against maritime violations would not be confined to the geographical area where the violations occur.",
+   "id": "c3",
+   "directPrimary": true
+  },
+  {
+   "title": "Qatar's LNG ships are creeping back through Hormuz despite fresh attacks",
+   "publisher": "Startup Fortune",
+   "date": "2026-12-27 18:56",
+   "url": "https://startupfortune.com/qatars-lng-ships-are-creeping-back-through-hormuz-despite-fresh-attacks/",
+   "feed": "International",
+   "snippet": "Startup Fortune",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOd29LU0Q3cEZJUGtqU2lQVERhMnpKeUc3VDZwZHZXMmxOSjhEc1hpOVFzdmg4eUpKb1RLeFpUWlVHRm1fVnpoT2g4UG9PUVE4SXJUMDhWb2l5cHZJWjNSaWVsSlBFV3owRC1TMzBKanM5UkFhUVlyTDBiRjFBQ2RXUlJhQnYxZDNDNXF2RXhnMThHMEF4Z0E1bG16YnE3Mkxi?oc=5",
+   "text": "Most Read Slate Auto's $24,950 electric pickup is… OpenAI says its model proved the… Grok Bot users burn through weekly… Meta's Muse Network Is Either a… Slate Auto's $24,950 electric pickup is… OpenAI says its model proved the… Grok Bot users burn through weekly… Meta's Muse Network Is Either a… Create your next viral video for just $0.0062 per second One sentence. That's all it takes. Script, characters, voices, music and animation, all included. No extra AI subscriptions. From the Startup Fortune team Create your next viral video for just $0.0062 per second Your idea goes in. Your video comes out. No editor. No crew. No studio. Rate based on the $37 a month Studio plan. Bloomberg News estimates that about 50 tankers are now hauling Persian Gulf gas, well short of the 90 or so needed to restore pre-war exports. Their average age is about 19 years, and Qatar is looking for even older ships. this.classList.remove('sf-copied'),1500)\" aria-label=\"Copy link\"> If you pay for gas or power in Asia or Europe, this winter's relief rests on a small group of tankers and the crews willing to sail them into range of attack. So, are LNG ships getting through the Strait of Hormuz? Yes, and more ",
+   "id": "c4",
+   "directPrimary": true
+  },
+  {
+   "title": "Qatar to buy millions of tons of US LNG as Hormuz blockade, war cuts exports",
+   "publisher": "The Jerusalem Post",
+   "date": "2026-12-27 18:55",
+   "url": "https://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-919460",
+   "feed": "International",
+   "snippet": "The Jerusalem Post",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdnpsSW1ia29jcllnbUxhel9EOVdNNnY1U3BkS0hRNlRUTWNsX3BtUE5ZV2FnaXBqbThuS0ZpazBVdjhlY0hPeTJGUnJNQ1k2VzRwaHNGbS1POVhtZWU3dzVGS2RpZG9wX0ZzRGwxVGpPa09sandTcVBGb0ZmVzh1MVhZTEt1Z0w4Tl9nLVRqUQ?oc=5",
+   "text": "Follow us on Google A still image obtained from a social media video released on November 17, 2026 shows a tanker on fire in the Strait of Hormuz, off the coast of Oman. ( photo credit : Social Media/ via REUTERS ) By DANYA SAPERSTEIN DECEMBER 27, 2026 12:55 As conflict in the Strait of Hormuz continues to hamper Qatar's liquefied natural gas (LNG) exports, Qatar has turned to reselling to its customers rather than losing them altogether, buying up millions of tons of US-supplied LNG, the New York Times reported on Friday. State-owned oil and gas company QatarEnergy announced in October that it had agreed to buy seven million metric tons of US LNG per year, three from Australian company Woodside Energy and four from US company Cheniere. Under their agreements, deliveries are anticipated to begin in 2030 from Woodside Energy and continue until 2050, and deliveries from Cheniere are expected to begin in 2031 and will extend until 2054. Before the war, Qatar supplied nearly 20% of the world's LNG, most of which exited the Gulf through the Strait of Hormuz, according to the New York Times . However, Iranian attacks on oil facilities and the dangers of transiting the Strait of Hormuz ha",
+   "id": "c5",
+   "directPrimary": true
+  },
+  {
+   "title": "Two violating oil tankers blast in Hormuz after hitting mines",
+   "publisher": "Mehr News Agency",
+   "date": "2026-12-27 14:03",
+   "url": "https://en.mehrnews.com/news/250396/Two-violating-oil-tanker-explode-in-Hormuz-after-hitting-mine",
+   "feed": "International",
+   "snippet": "Mehr News Agency",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY09HT0JLSUtTZk9pNktkMTZGdDhwQ0JoeDJDNkZwMFgzMjZCME5vaDJPRTUtRUxxUkhxVjJjU0k5UWwwTUJMMG9kZmRjSExScGNTc1d5SEQ4XzhabDg1NW1pU180NWdYTXhpRnJORDNKaUhfa0ZlLU9qWTlrWHhzNTBMdGpLNUphaEE2dFc5bXg5UEF5QWQwMndxVHFKZw?oc=5",
+   "text": "TEHRAN, Dec. 27 (MNA) – Islamic Revolutionary Guards Corps (IRGC) Navy Force has said two non-compliant oil tankers, involved in smuggling crude oil through ship-to-ship (STS) transfers exploded and caught fire early Sunday after striking sea mines. One of the violating vessels was exploded in north of Ghanam Island, while the other vessel blasted in the west part of the strategic Strait of Hormuz, the Public Relations Office of the IRGC Navy added. In an explicit warning to vessel owners and commanders of the vessels, the IRGC Navy Force declares that any attempt to transit the unauthorized routes in the strategic Strait of Hormuz, without coordination with the IRGC Navy’s traffic control center, will be met with decisive action. The scope of addressing maritime violations will not be limited to the geographical location where the violation occurred.",
+   "id": "c6",
+   "directPrimary": true
+  },
+  {
+   "title": "Sell less, charge more: Cape Town's electricity tariff strategy laid bare",
+   "publisher": "IOL",
+   "date": "2026-12-27 18:00",
+   "url": "https://iol.co.za/capeargus/opinion/2026-12-27-sell-less-charge-more-cape-towns-electricity-tariff-strategy-laid-bare/",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "IOL",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUWxxSjl5RC16SXphRk1IZWMzMGVGWTgxTV8wQ1dGczlwU1FLRExScUx5VGxETkhoUlNpSG1CaUpXX2ljVlVaaHgwVm5UajA2bk9lUXgtNkc0ZHNXSVk3ajctQ0xsTHcta2UzWEpuZ2NlRS12TjZVb085Q0Y2akdOUmVnSU5NWElaZmp5em1ZWGhxdVFfOVZhZGlVWFlQQzlSc2JLOUdRdFpQbDRVbDduV1EzeDBLSWJMRkE?oc=5",
+   "text": "Ask AI 4 min Hill-Lewis said the new national tax incentive of a 25% rooftop solar panel tax rebate up to R15 000 would further enhance the viability of solar PV investment. File Picture: Henk Kruger/African News Agency (ANA)Rooftop solar panels on residential properties in Cape Town. The GOOD Party has questioned the City’s bid to increase electricity tariffs to compensate for declining electricity sales linked to the growth in solar installations. Image: Henk Kruger/ANA Studio The City of Cape Town quietly withdrew a High Court application to charge residents extra for electricity six weeks before last month’s Local Government Elections. It made no public statement about either launching the application last December or withdrawing it 10 months later. Speaking shortly after the withdrawal, then Cape Town Mayoral Committee Member for Energy, Alderman Xanthea Limberg, who has since been promoted to Deputy Mayor, told a pre-election debate hosted by The Truth Report on 27 October 2027 that the City had “no record of taking NERSA (the national electricity regulator) to court over the 2025/26 tariffs”. Limberg’s public denial prompted the GOOD Party to launch an application to NERSA u",
+   "id": "c7",
+   "directPrimary": true
+  },
+  {
+   "title": "Two Oil Tankers Explode Near Strait of Hormuz",
+   "publisher": "WANA News Agency",
+   "date": "2026-12-27 17:58",
+   "url": "https://wanaen.com/two-oil-tankers-explode-near-strait-of-hormuz/",
+   "feed": "International",
+   "snippet": "WANA News Agency",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1fNG1Jc2lTaExYWjZPUWkzQmhNZTYtWkdpaUsxVnFhQkxNcUo5dVM0eGtvblZ2cE04c29kYkZRWnE2dzAzYzczQzF1UWdnbVlEY0VFYnRTOUJ0OW1HcjhjelZsMjJSc0dQanpTTDBBazFFbkE?oc=5",
+   "text": "WANA (Dec 27) – The IRGC Navy’s Public Relations Office announced that two oil tankers allegedly involved in the ship-to-ship (STS) transfer and smuggling of crude oil exploded and caught fire early Sunday after striking naval mines north of Ghannam Island and west of the Strait of Hormuz. According to the statement, one tanker struck a naval mine in waters north of Ghannam Island, while the other was hit west of the Strait of Hormuz. The IRGC Navy also warned vessel owners and captains that any attempt to transit unauthorized routes through the Strait of Hormuz without coordination with its vessel traffic control center would be met with a firm response. The statement added that the pursuit of maritime violations would not be limited to the geographical area where the violation occurred. WANA . ALL RIGHTS RESERVED 2023",
+   "id": "c8",
+   "directPrimary": true
+  },
+  {
+   "title": "分析：明年受管制电价料先涨后跌 中东局势改善为前提",
+   "publisher": "联合早报",
+   "date": "2026-12-27 17:44",
+   "url": "https://www.zaobao.com.sg/finance/singapore/story20261227-10207651",
+   "feed": "中东局势与油气",
+   "snippet": "联合早报",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9TcGRIektRekZjamZ1YnF5NEhpczF0OWtQWnBLRk5XVnFVa2RxdlNINjBNRS1SQlFUYTk1MnlLM0Q3aHUyeElsMUw0T3hFYmNzdjEyV0VFTmZGYmU2Z1l4Rzlkdmx3aHg1MGhuZEJMcElyR3RX?oc=5",
+   "text": "订阅 王阳发 发布 / 2026年12月27日 17:44 小 标准 中 大 延伸阅读 电费和车资调整 经济师预计明年核心通胀更高 能源成本回落 第四季住家电价煤气价迎下调 分析：明年受管制电价料先涨后跌 中东局势改善为前提 订户 赠阅文章 随着中东局势改善，分析师预计油价在2027年将进一步回落，新加坡受管制电价也有望在第一季之后回跌，但全年多数时间仍可高于中东冲突前的每千瓦时（不含消费税）新元26.71分。 （吴先邦摄） 尽管布伦特原油期货价格从2026年10月间的高峰回跌至每桶90美元（约117新元）左右，新加坡受管制电价（electricity tariff）在2027年第一季仍可能进一步上升。 油价在2026年迄今上涨至少40%。布伦特油价在圣诞节前夕下跌0.7%，至每桶90.02美元，因美国总统特朗普表明眼下不会对伊朗采取军事行动，缓解了市场对中东石油供应中断的担忧。 随着中东局势改善，分析师预计油价在2027年将进一步回落，新加坡受管制电价也有望在第一季之后回跌，但全年多数时间仍可能高于中东冲突前的每千瓦时（不含消费税）新元26.71分。",
+   "id": "c9",
+   "directPrimary": true
+  },
+  {
+   "title": "Hormuz mines: Iran claims more tankers hit, with no independent confirmation",
+   "publisher": "Oil & Gas Middle East",
+   "date": "2026-12-27 17:15",
+   "url": "https://www.oilandgasmiddleeast.com/news/hormuz-mines-iran-tanker-claim",
+   "feed": "International",
+   "snippet": "Oil & Gas Middle East",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9FVmdoOENsazROQ2hKbVBvdkJjX3lkam5jVmNOM1BOMFRuX3NVV09jUlNZVlgxWUhnYnphalFSMlVkbW9tN0FneUxsODhDVGRkTWhTYnBlMnhHT0JoVi03S09JR1ZKOUhRMEk0ajlGSjJJV1FZOTQ3MzZNWQ?oc=5",
+   "enrichError": "HTTP Error 405: Not Allowed",
+   "id": "c10",
+   "directPrimary": true
+  },
+  {
+   "title": "国家能源局进疆，给电投新疆安全把脉",
+   "publisher": "见道网",
+   "date": "2026-12-27 17:12",
+   "url": "https://www.seetao.com/details/287389.html",
+   "feed": "官方发布",
+   "snippet": "见道网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRNFgtVkpHclpsY2g0enhkZmd5MGpGNzhUVjFKb1RIZ09IMXN0UUhqS0h6S3hlWENSVHBVSVhGYWNsc3NKMmNHOWFON0lTOHhWRERZdQ?oc=5",
+   "text": "2026年12月25日乌鲁木齐的冬夜来得早，国家能源局电力安全监管司相关负责同志走进国家电投新疆公司生产运营中心，大屏上新能源场站与涉网通道的实时曲线还在跳动。这场专题调研没走形式，从应急指挥中心一路坐到座谈会桌前，把涉网安全和网络安全摊开逐项核验。 同行的有新疆能源监管办相关负责同志，国家电投集团安环部副主任谢雷，公司党委书记董事长张玮，以及王震峰王正发等公司领导。调研组先实地察看乌鲁木齐生产运营中心与应急指挥中心，再听公司汇报在疆发展总体情况2026年主要工作成效，重点翻看电力监控系统安全防护和新能源网络安全防控两本账。 安全管理安全文化建设提质增效上的探索，被调研组当面点了头 。关键词：涉网安全、国家电投新疆公司 岁末年初各类安全风险交织叠加，调研组把话讲得很实，电力监控系统安全防护规定和电力安全事故应急处置和调查处理条例及配套文件得接着落地，统筹发展和安全，把涉网安全摆到电力安全的重中之重。 存量问题要闭环整改，新业态防护得跟上，监测预警与应急能力要建强，还要和电网企业多协同。 国家能源局电力安全监管司新疆能源监管办中国电力企业联合会，连同公司办公室营销部基产部新产部安环部战发部及乌鲁木齐生产运营中心相关负责同志都在座，一句守牢电力安全底线，落到了中国能源资源战略保障基地的底座上。（此文出自见道官网www.seetao.com未经允许不得转载否则必究，转载请注明见道网+原文链接）见道网基建栏目编辑/闵静 中国港湾与哈萨克斯坦国家铁路敲定三项工程节点 中国石油竞得兰州西固工业用地，232亿乙烯改造项目落地 中国电建签约埃塞俄比亚东部电网升级首标段 中国电建承建非洲首座地热电站升级改造项目竣工 中信建设等企业拿下阿根廷15.9亿美元地铁新线预授标 中广核宁都梅江风电项目正式获核准批复",
+   "id": "c11",
+   "directPrimary": true
+  },
+  {
+   "title": "Attacks on tankers in Strait of Hormuz causing 'catastrophic' oil spills: Report",
+   "publisher": "Hindustan Times",
+   "date": "2026-12-27 17:03",
+   "url": "https://www.hindustantimes.com/world-news/attacks-on-tankers-in-strait-of-hormuz-causing-catastrophic-oil-spills-report-101798361257223.html",
+   "feed": "International",
+   "snippet": "Hindustan Times",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOGF6NGcyTlVLMExXcFV0S2EzU0hYcjl6SWh4SExqYWEwaW8wbmlNX0dCRjYzUjcyU2g5LVVlcEVzOVlOa3dSRlJlTEp0OHBpbE9ZLUlVN0FxU1RxVjJNeXlvTnViTnFidzAyd3JEQlNURDcxWWlnUFVpYXAzV3NYUUJ3OWxjTkJ6V1NSOFNTb1RPSDNBZDdlMk9LUnRiMHJyMXYxUUlmdVpuZ3dZVGZsR1VfVEN0ZnZaanZYT3Uyazh1NW1tQmM0LUMtTDNvSDZ2c1FGLWc0cw?oc=5",
+   "text": "Share via Copy link A wave of attacks on oil tankers in the strategically vital Strait of Hormuz has caused \"catastrophic\" oil spills in the corridor, with several environmentalists warning that extensive pollution could inflict long-lasting and potentially irreversible damage on the ecosystem, according to a report by the Financial Times. Vessels in the Strait of Hormuz near the beach of Bandar Abbas, Iran. (Reuters) more On Saturday, the Iranian military said four tankers caught fire after hitting mines near the Strait of Hormuz on Saturday while trying to cross through channels not authorised by Iran, Reuters reported. Iran has taken control of the strategic waterway after the US and Israel launched coordinated strikes on February 28, resulting in soaring fuel prices worldwide. \"There have been oil spills, fuel leakages and cargo contamination. Naturally, the resulting environmental damage is catastrophic,\" Mohammad Darvish, head of the Tehran-based environment committee at the UNESCO Chair in Social Health, told FT. Iran has intensified its attacks on shipping in the Strait of Hormuz amid mounting tensions in the Gulf. Tehran is using its leverage on shipping to assert control ",
+   "id": "c12",
+   "directPrimary": true
+  },
+  {
+   "title": "海运受阻迫使卡塔尔转型中间商 向美国采购天然气转售",
+   "publisher": "联合早报",
+   "date": "2026-12-27 16:58",
+   "url": "https://www.zaobao.com.sg/news/world/story20261227-10210416",
+   "feed": "中东局势与油气",
+   "snippet": "联合早报",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE02dzhnY2pkeFhYcmJLMzUxdTg2YldkWlBmcUxpU3M3ampUU2FiNndOdnVJeENfbVFUdVpjN2xCRVF1QlZEZFpxdFBqaVE2SThPQmtRem5uMnFLQW5VZkxucFVKNUJtWWhYME00?oc=5",
+   "text": "订阅 发布 / 2026年12月27日 16:58 小 标准 中 大 延伸阅读 战火推高油气价 今年全球额外能源支出达8830亿新元 卡塔尔指伊朗袭击其液化天然气运输船 海运受阻迫使卡塔尔转型中间商 向美国采购天然气转售 由于战争导致出口受阻，天然气大国卡塔尔正大量向美国采购天然气，转型为中间商。图为卡塔尔能源公司位于拉斯拉凡工业城的液化天然气生产设施。 （路透社） （纽约讯）由于霍尔木兹海峡航运持续受阻，天然气大国卡塔尔不得不改变商业模式，把自己重塑为中间商，大量采购美国天然气，再转售给海外客户，以应对自身出口锐减的困境。 今年10月，卡塔尔能源公司（QatarEnergy）宣布将每年购买700万公吨美国液化天然气，并计划再寻求每年采购700万至1000万公吨。 得克萨斯大学奥斯汀分校能源分析师卡希尔指出：“这是这家公司历史运营方式的巨大转变，而这实际上是被战争和破坏所迫。” 《纽约时报》报道，卡塔尔坐拥全球最大的天然气储藏区之一，数十年来通过出口天然气建立起庞大的能源帝国。 美以伊冲突爆发前，卡塔尔供应全球近20%的液化天然气，是仅次于美国的第二大出口国，而卡塔尔几乎所有天然气都通过霍尔木兹海峡运出。 然而，这种情况在战争爆发后发生巨变。今年3月，伊朗袭击卡塔尔的拉斯拉凡工业城与两个液化天然气设施，摧毁了卡塔尔约17%的能源产能。 目前，卡塔尔出口量仅为战前的一半左右，全面恢复料需三年时间。与此同时，伊朗正加大袭击穿越霍尔木兹海峡的卡塔尔船只。 卡塔尔能源部长、卡塔尔能源公司首席执行官卡阿比早前说，霍尔木兹海峡航运受阻给卡塔尔带来数十亿美元甚至更多的损失，并迫使卡塔尔加快推进能源部门的多元化。 分析人士指出，卡塔尔能源过去也曾少量购买美国天然气，但如今霍尔木兹海峡已成为一个永久软肋，让卡塔尔不得不拓展天然气转售业务。 根据10月签订的两份合同，卡塔尔能源将从2031年起每年向美国切尼尔能源（Cheniere）采购多达400万吨天然气，直至2054年。 公司也签订另一项协议，从2030年起的20年里，每年向澳大利亚伍德赛德能源（Woodside Energy）位于美国的设施采购多达300万吨天然气。 这表明，卡塔尔正效仿英国壳牌（Shell）和法国道达尔能源（TotalEnergies）等能源巨头的做法，通过采购和交易多元化来规避风险。 不过，购买美国天然气无法解决燃眉之急，目前卡塔尔仍须依赖还能通过海峡的运输船，并应对违约带来的后果。 华盛顿Rapidan能源集团的天然气行业分析师蒙顿说：“这不是能迅速见效的权宜之计，而是着眼于长远的战略举措。”",
+   "id": "c13",
+   "directPrimary": true
+  },
+  {
+   "title": "徐圩核能供热电厂2号机组开工 核能石化耦合项目全面铺开",
+   "publisher": "www.itsdw.cn",
+   "date": "2026-12-27 16:48",
+   "url": "https://www.itsdw.cn/news/65557.html",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "www.itsdw.cn",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1aUlRNU05yWllHVkItRFpvZTFEamxzcV90M1UwMWhrZTB3cjFpZzkwaDQzRlFDeTZvTXpwZy1jdTBCMG1HQnJLR1dfRTg?oc=5",
+   "enrichError": "<urlopen error timed out>",
+   "id": "c14",
+   "directPrimary": true
+  },
+  {
+   "title": "Shafaq News..Iranian Navy reports two tanker fires near Strait of Hormuz",
+   "publisher": "شفق نيوز",
+   "date": "2026-12-27 16:18",
+   "url": "https://shafaq.com/en/World/Iranian-Navy-reports-two-tanker-fires-near-Strait-of-Hormuz",
+   "feed": "International",
+   "snippet": "شفق نيوز",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNExOTFRpeVRJS19ob1VvLTg2eGJBQUFER2xrRF9xWmlEVEIyM3V6aC1uNXR3Tmh5dlVpNEUyc1VYWEtqRzRZcGV4dFMtQklNY2V2NUZVY2FIS0hMWnpsMkZpWHFEWGtMM2J6bERDUEFrT3h4SXp2ZHdZeEFjX3hnUjNfVXZfU18wUHE1Q25nZTE?oc=5",
+   "text": "Iraq convicts three municipal employees in separate corruption cases Beirut airport resumes flights after roads blockade clear 50+ cancer cases reported among Basra refinery workers Iran urges Iraq to resolve disputes with armed factions 2026-12-27T08:17:47+00:00 Share font Enable Reading Mode A- A A+ Shafaq News- Tehran Two oil tankers caught fire after striking naval mines east of the Strait of Hormuz early Sunday, the Iranian Navy announced. In a statement, the Navy’s public relations department said the vessels had entered a “restricted area” despite warnings and established maritime regulations before hitting the mines. The Navy also claimed that US support “would not guarantee the vessels’ security,” maintaining that safe passage depended on compliance with Iran’s navigation restrictions. The statement did not identify the tankers, their flag states, or the condition of their crews. The Strait of Hormuz, which normally handles approximately 20% of global oil supplies, has witnessed escalating military and maritime tensions since the outbreak of the US-Israeli war against Iran on February 28, with Tehran imposing stringent restrictions on vessel movements. The restrictions hav",
+   "id": "c15",
+   "directPrimary": true
+  },
+  {
+   "title": "中东冲突下，油轮运价相关美国ETF“大赚”",
+   "publisher": "매일경제",
+   "date": "2026-12-27 16:54",
+   "url": "https://www.mk.co.kr/cn/stock/12243662",
+   "feed": "中东局势与油气",
+   "snippet": "매일경제",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRbExvbDlRb04tUnViQW9LeHBqSEhtMUZvcmlQbS05SmZIakp0Y3pQcWMzLVBoVGpLMUsyQ01rWTBvcXpUeHNfS0pCcTd1Z0k?oc=5",
+   "text": "Entire Menu JPN ENG KOR Search 每日经济 每日经济 Close 经济 金融 企业 证券 房地产 科技 观点 政治 社会 国际 文化 体育 娱乐 热门新闻 经济 首页 经济政策 经济指标 贸易通商 生活经济 金融 首页 金融政策 外汇 银行 保险 消费金融 金融科技 企业 首页 企业经营 半导体·电子 重化学 电子·通信 汽车 流通 中期风险投资 证券 首页 证券政策 国内股票 海外股票 债券·基金 企业信息 虚拟资产 房地产 首页 市场动态 预售·拍卖 投资产品 政策·产业 科技 首页 科技 人工智能 生物医药 科学 宇宙 健康 观点 首页 社论 署名专栏 MK-论坛 客座专栏 记者专栏 投稿 政治 首页 青瓦台 国会·政党 外交·国防·南北 行政 社会 首页 事件·事故 法院·檢察 劳动·就业 交通·环境 福利 教育 地区 人物动态 人事·讣告 国际 首页 国际经济 国际产业 国际政治 国际社会 文化 首页 展览·演出 书籍 宗教·学术 旅游·休闲 体育 首页 高尔夫 棒球 足球 一般 娱乐 首页 电视 音乐 电影 图片 全部 经济 金融 企业 证券 房地产 科技 观点 政治 社会 国际 文化 体育 娱乐 detail * 本文由AI翻译。 中东冲突推高油轮运费，美国ETF赚翻 TOP 本文由GripLabs的Mingo AI翻译。",
+   "id": "c16",
+   "directPrimary": true
+  },
+  {
+   "title": "Iran says 2 oil tankers catch fire after striking sea mine near Strait of Hormuz",
+   "publisher": "Anadolu Ajansı",
+   "date": "2026-12-27 15:30",
+   "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-striking-sea-mine-near-strait-of-hormuz/4172207",
+   "feed": "International",
+   "snippet": "Anadolu Ajansı",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbnJoVVM5Smd2RnJKWnM0QXM1SzhFRXF1bjF5R0dEZXU2dUN0c2txRjZxUjQ4bE1OSjdNOEgwNjdFRmRlMks2dmFBMEt4UEdxM0NLYTdTTXptSHpLZFY0RG1QbkN3RTNhWUNOQjZrVWJmZlVRclcyMFFDWTVCNWRoTVhQN2RlNlJGSVNWMzBFZE5EbTRYZ01jSUZVekxIcHo5LWNrZlZNTUlUNXlIV09zYmhoWi1oUjRoNmo1LWdn?oc=5",
+   "text": "Anadolu Ajansı © 2026 EDITION Middle East Iran says 2 oil tankers catch fire after striking sea mine near Strait of Hormuz Iranian army accuses vessels of entering restricted waters east of strategic waterway despite previous warnings Mohammad Sio 27 December 2026 • Update : 27 December 2026 Archive ISTANBUL Two oil tankers caught fire after striking a naval mine east of the Strait of Hormuz, the Iranian army said Sunday. In a statement carried by the official IRNA news agency, the army claimed that the two tankers entered a restricted area east of the strategic waterway, disregarding previously issued warnings and maritime regulations. Both vessels caught fire after striking the mine, it added. The statement did not identify the tankers or provide details on possible casualties or the extent of the damage. The Strait of Hormuz, which connects the Gulf with the Gulf of Oman, has been at the center of maritime tensions between Washington and Tehran. The US and Israel launched a war on Iran on Feb. 28, prompting Tehran to retaliate with strikes on Israel and US military facilities in Arab countries. Washington and Tehran signed a framework agreement in June, but its implementation st",
+   "id": "c17",
+   "directPrimary": true
+  },
+  {
+   "title": "What will happen to global oil prices in 2028? Forecasts from leading banks and energy agencies",
+   "publisher": "Latest news from Azerbaijan",
+   "date": "2026-12-27 15:24",
+   "url": "https://news.az/news/what-will-happen-to-global-oil-prices-in-2028-forecasts-from-leading-banks-and-energy-agencies",
+   "feed": "International",
+   "snippet": "Latest news from Azerbaijan",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONmZ1dE1Td0pqZFhRV1BsOTFGdmZJZkNfUHlac09QdGdkb1ktendjRl8xVkJ1QldHV3VVNmNiV2hwb0VCQzVzemFLRGVhT0gtaEwtLUhLaFlHUFFrME55elEzbG4xWkhyX2E5elVWamVpQmxxVjZXX3haZ0ZaQWhDWEhna1ljd0FwLWowWWx4Z1FobXZKNTlLVFYwdTYzalhWYzAtNGVndXo4ZDBUTXQ1T2FUbU42QQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c18",
+   "directPrimary": true
+  },
+  {
+   "title": "Four tankers catch fire near Strait of Hormuz, Iran’s military says",
+   "publisher": "NewsNation",
+   "date": "2026-12-27 14:46",
+   "url": "https://www.newsnationnow.com/world/four-tankers-fire-strait-of-hormuz/",
+   "feed": "International",
+   "snippet": "NewsNation",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB1Ynk2WEhPLVptTjVBX3lrUV9fR2tsM2JSUVZfOF84RzVIb05XUWVNQUItT0FpdkV3a3RvYTRBeXNvcnN5Z2JHRFN0SW5ueEpLOUNiT241M3JmLVZCUUJEVFRjWlBsNl9VNHh1eG1sRDBqTjNPZm1HR3VQd9IBgAFBVV95cUxOZHdPcDFfOThFUHhTc2k4YlpsVGc2Njl4bVdhVzY2YnF5QU5BaHVITW9maWVWRy1KYzEzZUtYY0dkeUlEd2RFVFRtNXlVd3JfbWo5MUxJNll5VGNINnFraFByNVJjRXdYc2wweVREWjFNVEtOWVprYzhwOTVBcnpkcg?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c19",
+   "directPrimary": true
+  },
+  {
+   "title": "Major Upheaval in Computing Power Infrastructure: Has the AI Competition Reached a New Inflection Point?",
+   "publisher": "36Kr",
+   "date": "2026-12-27 14:12",
+   "url": "https://eu.36kr.com/en/p/4129938832827141",
+   "feed": "International Grid & Power",
+   "snippet": "36Kr",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBtQk9BaFBDTHVQUHltRl9zSk5aTmJqT3JSUlY3VHR2aXQ2NHd2WlRlRGltTE9YVExtRGFoRlhhS2VMRWFkX05ZbzVyZWlQUk1rMi1N?oc=5",
+   "text": "Produced by | Silicon Carbon Variable Written by | Wen Ning A few days ago, the U.S. tech advocacy group \"American Edge Project\" released a report stating that the United States only retains its lead over China in the field of artificial intelligence in terms of computing power. However, this last remaining advantage is also likely to disappear soon. Over the past few months, large-scale data center projects across the United States have been suspended one after another. For example, QTS, a data center operator under Blackstone, halted the \"Digital Gateway\" project in Prince William County, which was once claimed to be built into the world's largest data center park; Amazon revoked the plan to build four data centers in Loudoun County, Virginia on October 20, after it had spent 427 million US dollars to purchase the corresponding land. According to statistics from S&P Global, 182 data center projects in the United States have been delayed or canceled. As the rapid expansion of AI infrastructure continuously squeezes land, electricity, water and other resources needed for people's daily lives, a wave of resistance to data centers has swept across all states, and the resulting \"blue ",
+   "id": "c20",
+   "directPrimary": false
+  },
+  {
+   "title": "3700万标箱！深圳港集装箱吞吐量迈上新台阶",
+   "publisher": "21财经",
+   "date": "2026-12-27 14:29",
+   "url": "https://m.21jingji.com/article/20261227/herald/296d6b0dba9b0b22e85e05507f5419b2.html",
+   "feed": "电力供需",
+   "snippet": "21财经",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON3FVZE5acGZzcDZtcVoxY2hqS0ZkMmk5QXZmX2JGZXU4bnRsTldyOFVBblVFdW1lNHdBbmx3Zkh4RHNBTlhNT1RRZmNsUmFXYUgtamtBcTZ1SUNsYmZLUXg2M1FuVjYwSjduRHpnOHdzeWp3UmFRWTZGNkpUb0c0U3RrYkE2dnI0UG5aUQ?oc=5",
+   "text": "近日，深圳港传来振奋人心的消息：港口集装箱吞吐量迈上3700万标箱新台阶，汽车海运出口量、LNG加注量双双刷新历史纪录。岸电用电量突破5000万千瓦时，东、西部港区实现绿色甲醇加注全覆盖。一组组跃动的数据，勾勒出深圳港枢纽能级更强、绿色底色更亮、服务功能更优的生动图景，也为深圳加快建设全球海洋中心城市注入澎湃动能。 枢纽能级再攀高峰，全球航线越织越密。大鹏湾畔，巨轮靠泊、吊臂舒展，集装箱堆场有序运转，繁忙景象背后是不断延伸的全球航运网络。2026年，深圳港国际班轮航线超270条。据企业统计，盐田港区今年新增15条APEC航线，并于12月22日率先迈上1700万标准箱新台阶。南山港区今年新增“泰国丝路快航”“印度直航快线”及“南非快线”等航线，持续丰富航线供给，拓宽外贸企业出海通道。组合港、内陆港新增5个、总数达84个，国际友好港新增2个、总数达31个。航线越织越密，腹地越连越广，“朋友圈”越扩越大，深圳港正把 粤港澳大湾区 和内陆腹地与全球市场更紧密地连接起来。 绿色航运动能澎湃，多项指标创历史新高。在深圳港，绿色正成为越来越鲜明的底色。1-11月，汽车海运出口突破38.8万辆，同比增长超40%。预计到年底，LNG加注量超60万立方米，岸电用电量突破5000万千瓦时，均创历史新高。东、西部港区实现绿色甲醇加注全覆盖，清洁能源加注服务网络进一步完善。与南通港、英国费利克斯托港、巴西TCP港区和比利时安特卫普布鲁日港签订绿色航运走廊协议，为深化绿色燃料加注、船舶减排和港航产业链协同合作搭建起新平台。从岸电使用到LNG加注，再到绿色甲醇加注全覆盖，深圳港正加快构建覆盖港口作业、船舶靠泊、燃料加注等环节的绿色航运服务体系。 港口建设提速增效，重大项目拔节生长。港口能级跃升，离不开基础设施的硬支撑。盐田港东作业区集装箱码头首批泊位竣工验收，大铲湾集装箱码头二期南段、小漠港二期等项目加快建设。项目现场塔吊林立、机械轰鸣，一批重点工程滚动推进，东、西部港区协同发展格局更加清晰，集装箱运输、汽车海运出口和临港产业服务保障能力进一步增强。今天的建设现场，正是明天的发展增量；一项项工程加速落地，为深圳港拓展航线、提升服务、增强国际竞争力筑牢根基。 航运服务持续完善，大湾区海上往来更便捷。粤港澳游艇自由行在蛇口邮轮母港完成首航，实现大湾区海上双向畅游。邮轮游艇、滨海旅游等新场景加快培育，前海注册航运单位增至650家，船舶租赁产业规模达240亿元，稳居全国前三、华南首位。航运交易、船舶租赁等现代航运服务加速集聚，深圳港正从传统装卸运输向多元服务延伸，港口综合服务功能和辐射带动能力持续增强。 站在3700万标箱的新起点上，深圳港将以更开放的姿态织密全球航线，以更高效的建设夯实枢纽支撑，以更优质的服务拓展港口功能，推动港口高质量发展不断取得新成效，为深圳加快建设全球海洋中心城市、服务国",
+   "id": "c21",
+   "directPrimary": true
+  },
+  {
+   "title": "世界最高海拔！“十五五”全国首个高海拔特高压交流工程投运",
+   "publisher": "国际电力网",
+   "date": "2026-12-27 14:07",
+   "url": "https://mpower.in-en.com/html/power-2482992.shtml",
+   "feed": "特高压与输变电工程",
+   "snippet": "国际电力网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4zeEt5eF83ZVltWk5vYXVRemVzcmVCYjYzX2dEY3dXSUJoQmpsWXRXSDFMWVhCXzdPQjJlVDFaVjItZGxET20yanVNeFdPb3RXQmNyZ0FVaEtQeG5TWFE?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c22",
+   "directPrimary": true
+  },
+  {
+   "title": "Azerbaijan-Georgia-Turkey-Bulgaria approve renewable electricity corridor",
+   "publisher": "Ink.com",
+   "date": "2026-12-27 13:50",
+   "url": "https://ink.com/en/articles/693963/azerbaijan-georgia-turkey-bulgaria-approve-renewable-electricity-corridor",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Ink.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcXA3aS1Ld1NRenhhQnRPVTBwM1lCM1o1TG9kVmJHa3BBZ3VCVnV6WVJFOHdXMkI5TzNQR0xrZzdJVGdzdXd5ZGs5MWFpbXowUFR3dS11TE9waFlhMDRVZWF0eUVBd1YyRlJkV0UzUGxEQkZhT21GNzBXZkZKVHJ6akt4U0JwU1k5VHhiYjNQSUhtcmVxUUEyRmhOdzVRMVJ5WlFIVHpvNXhzS3BR?oc=5",
+   "text": "INK is now an app All the news you need INK is now an app All the news you need -- --:-- --°C Seen something? Report it. Send it to INK. WhatsApp: 95 170 170 --> English Ελληνικά English -- -- Seen something? Report it. Send it to INK. And see it go viral WhatsApp: 95 170 170 HOT TOPICS #ai #cyprus problem #cyprus economy #schengen #great sea interconnector INK is now an app Available for iOS and Android Society Greece International Justice Health Crime & Police Education Defense Advertorials OFFSITE Politics Speakeasy Opinions BRIEF Cyprus Economy Who is Who International Economy Energy INKPACT Business Technology Hospitality Interviews Success Stories Property Market Features MYLIFE Celebrities People Fashion Beauty Good Life AVANT GARDE News Discover Cyprus Profiles Going Out Festivals Wishlist Kitchen Island More Weather Pharmacies Editors Radio Follow us --> -- -- English Seen something? Report it. Send it to INK. And see it go viral WhatsApp: 95 170 170 HOT TOPICS #ai #cyprus problem #cyprus economy #schengen NEWS Society Greece International Justice Health Crime & Police Education Defense Advertorials OFFSITE Politics Speakeasy Opinions BRIEF Cyprus Economy Who is Who Intern",
+   "id": "c23",
+   "directPrimary": true
+  },
+  {
+   "title": "Kazakhstan's Data Center Valley faces energy and environmental concern",
+   "publisher": "Euronews.com",
+   "date": "2026-12-27 06:15",
+   "url": "https://www.euronews.com/2026/12/27/kazakhstans-1-gw-data-center-valley-project-moves-forward-amid-energy-and-environmental-co",
+   "feed": "International Grid & Power",
+   "snippet": "Euronews.com",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORFFQbGt1NDM4ZTFtSFRlYlYzdEhNb0F0LXBKNmhKT25WaW5RMVBGdXdpX1JHZk9Zal9NS0ZkTU16bU5LamlrbWE4V0FDU2N4MlROemVvLWdhTEcwU2ptUWo4eWFNaWhRVnhRbC01Qnh0Z25HZTRMOXN2MXJObEZyVS1iczU0d0Y2ZXlxLVZMZGlQbzhmXzFPZUx2YnBfbm9BWmIyZjhtT1EzM2doblV3Yjg4WVhpcUlBTVBwRzFuVXNTS3lR?oc=5",
+   "text": "Kazakhstan plans to build Central Asia's largest data centre campus in Ekibastuz, a coal-mining and power generation hub in the north-east of the country. The project, known as Data Center Valley, aims to reach a capacity of up to 1 gigawatt (GW) by 2029, potentially generating $14.5 billion in annual export revenue at full capacity, according to the Ministry of Artificial Intelligence and Digital Development. The facilities are expected to use NVIDIA GPUs. According to the ministry’s latest update, the first phase will include three data centres with a combined capacity of 304 megawatts (MW), scheduled for completion by the end of 2027. One of them is a 164 MW facility being developed by Firebird AI. The ministry says potential participants, including international technology companies and digital infrastructure operators, have expressed demand for more than 500 MW of capacity. Talks with other international investors are ongoing. \"The project will help establish a new export-oriented industry in Kazakhstan and strengthen the country's position as a regional hub for digital infrastructure,\" the ministry told Euronews. Cheap power, but at what cost? One of the project's main sellin",
+   "id": "c24",
+   "directPrimary": true
+  },
+  {
+   "title": "河北可再生能源并网装机容量超1.65亿千瓦",
+   "publisher": "光明网",
+   "date": "2026-12-27 12:38",
+   "url": "https://politics.gmw.cn/2026-12/27/content_39176828.htm",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "光明网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qV19RWUpHTUM0YmhnXzZsSkw1cW5fTTg4cjBFd1NYVnc1VzQzbG1xSS1qNWJNb3puOTBySWxOX1J5Nnc1UlVLeDN2cUcxMlBpRXJwR3pOanBLZXRWREZoVmM3UGZiUQ?oc=5",
+   "id": "c25",
+   "directPrimary": true
+  },
+  {
+   "title": "US Data Center Approvals Hit Local Resistance, Turning Power and Existing Racks Into Scarce Assets",
+   "publisher": "BigGo Finance",
+   "date": "2026-12-27 11:05",
+   "url": "https://finance.biggo.com/news/3193c110-1aa8-4a45-be21-e615dc26653b",
+   "feed": "International Grid & Power",
+   "snippet": "BigGo Finance",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUVGplNVE0dHFqSjdickw4WmJ3SlNxLTJweV9pSWtqQ1RaRzVMbUZCZ2lSMWRQY2ZLQkFKQ0xHYlJ5VEhMZU41ZUhYcnhfaFVuYURnSmpCYXdBS05nak9CQi12WUVXZktoNUpKYVZvZ2lpWWZMdEE?oc=5",
+   "text": "Add preferred source In its 2027 investment outlook report released in December, TD Cowen noted that resistance from US local governments to AI data centers, tight power supply, and stricter project approvals are driving up the scarcity value of existing power resources, data center capacity, and networking equipment, with Vistra, Equinix, and Arista Networks as top picks. PJM's 2029/2030 capacity auction came up 16,313 megawatts short, with capacity prices hitting the $337.83 per megawatt-day cap for a fourth consecutive time; Amazon signed a 20-year power purchase agreement with Vistra's Beaver Valley nuclear plant, locking in 1,872 megawatts. Equinix's newly signed third-quarter contracts saw per-kilowatt prices rise 12% year over year, with 48 projects under construction. However, California's AI safety legislation extends regulatory risk to the demand side for models, with the AB 1 bill required to pass by September 10, 2027, adding uncertainty to the industry outlook. Key Elements TD Cowen Vistra Equinix Arista Networks PJM Amazon Texas California AB 1 Trump Anthropic METR Resistance to artificial intelligence (AI) data centers at the local level in the US is reshaping which ",
+   "id": "c26",
+   "directPrimary": true
+  },
+  {
+   "title": "120秒速览“十五五”开局！一张新兴产业版图，看见中国经济新未来",
+   "publisher": "云视网",
+   "date": "2026-12-27 11:04",
+   "url": "https://www.yntv.cn/news/20261227/1798336932837299.html",
+   "feed": "统计与规划发布",
+   "snippet": "云视网",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA2dXR4VXFiYjQtQjg4THZYQXJOdDRkdzhvMHJNOHpuRzZtSERuY1lvbGM2dUNSZzc3VUNmQ19WLUkzRk5XdERqTGNBZUZVemRMMkZYTmljd01aLUJzUkl4RnhDUkprUQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c27",
+   "directPrimary": true
+  },
+  {
+   "title": "Electricity demand is growing in Iowa. Here’s the plan.",
+   "publisher": "The Gazette",
+   "date": "2026-12-27 10:53",
+   "url": "https://www.thegazette.com/news/environment/electricity-demand-is-growing-in-iowa-here-s-the-plan/article_6aff4726-5a3d-4397-b608-fbbeb4f97895.html",
+   "feed": "International Grid & Power",
+   "snippet": "The Gazette",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOcWR3bFlBT2VLX1NjNFEzc0tpclVpQWwzdk5FeVV4UVkwQWM0NmxGV2xOaWJBR0MzOVpfV2dKZklOZjFUV1lKc2ZGWDBZUlk3OF9IaWhKcUdZSlZlUk5yRWlNU2F1cktUN0x0dVNHY2UzNlYzQmEwVjBZOThjam1WSVc3MHpaR21SV29JMmpCb1FaWDdkc2k0MlZMUVFhcjE5RzZuMmhDSWk0Y0NBWUliSGtaaXRfc1B0aWpFU3c3a0Y4TlM5NmtZdGExN1RESkVxUi1ETUxwYzlkMkcwM1B3cw?oc=5",
+   "text": "Jeff Ripp, assistant vice president of grid solutions and environmental strategy, Alliant Energy Kerry Koonce, vice president of communications and corporate relations, Central Iowa Power Cooperative, Des Moines and Cedar Rapids Transmission lines are seen near Alliant Energy's English Farms Wind Farm near Montezuma in rural Poweshiek County. Both Alliant and MidAmerican Energy operate wind farms near each other in the county. James McCalley, Iowa State University professor An Alliant Energy crew works on power lines along Bowling Street SW in Cedar Rapids on Aug. 12, 2020. A MidAmerican Energy worker installs sensors on a power line. Supporting new large load projects like data centers and manufacturing plants in the state could mean adding enough energy to power 4.4 million average U.S. homes. Transmission lines are seen near Alliant Energy's English Farms Wind Farm near Montezuma in rural Poweshiek County. Both Alliant and MidAmerican Energy operate wind farms near each other in the county. America’s energy appetite is growing. Energy demand in the U.S. has increased 2.1% each year, on average, for the past five years. That’s after 15 years of “nearly flat electricity consumptio",
+   "id": "c28",
+   "directPrimary": true
+  },
+  {
+   "title": "LS Electric shares ride on Bloom Energy's data center power boom",
+   "publisher": "The Korea Times",
+   "date": "2026-12-27 11:40",
+   "url": "https://www.koreatimes.co.kr/business/companies/20261227/ls-electric-shares-ride-on-bloom-energys-data-center-power-boom",
+   "feed": "International Grid & Power",
+   "snippet": "The Korea Times",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNndqeG1BYzdQa3Z0RmhWTEdhM3hlRmJFMDVVUUtWOC1SeUxvdTdJak5pT21sbWIwSlB2T0tXVXJmblVSQ05kQ01pcnFrX3pySWxIdmt6TThzZTRnUmZ6RXNEV2MyZXI1VDF0bGN3dkVVUkx1Q0Z3TjV3eVFZX2M5c2FMZlU5SGkyVjNVbktiMU9OUE1KOW16b0RIbjNyeWgwS3JzdjBrRTFaY0RYRlRteVlRQVRfQU4yZG9LZdIBwgFBVV95cUxQa205T0RDTDh2b1pVYzhIbEhERDdZeEtOdFR0RDRGdGtmcFlWb0NFV0N0QW5COWlGZ0o4by1COW15MHhfZkJoUENrOWtDUHdPN1VXMW9TcTN5ZmpZaGg5WDVXdTk0RDhraWxPNmloYnVXdDY0NzZROU5fNi1DUlp2NEZjd09OTUl1QUdFRnlTaTBkcVlxTUFhS2dweGlkN1Q0VElHM0REbFQ1cGlsR1lKNjZUbnFFbE9obUdNdVZ6VjVXQQ?oc=5",
+   "text": "Cumulative orders from US fuel cell maker surpass $500 mil. LS Electric's ultra-high-voltage transformer manufacturing site in Busan / Courtesy of LS Electric LS Electric shares are rising alongside those of U.S. fuel cell maker Bloom Energy, reflecting the close ties between the companies’ value chains in onsite power solutions, which are gaining traction in North America as artificial intelligence (AI) data centers increasingly install their own power generation facilities. On Dec. 17 (local time), Bloom Energy recorded the highest trading value among power equipment-related stocks on the New York Stock Exchange. Its shares surged 10.57 percent that day, with a total trading value of $2.648 billion. On Dec. 18, LS Electric shares gained 2.38 percent to close at 154,900 won. Of note was the strong buying by foreign and institutional investors, who net purchased 87,540 and 62,331 shares, respectively. Trading volume also reached nearly 1.2 million shares, almost double the levels recorded in subsequent trading sessions. Industry officials said this pattern is in line with the two companies’ close partnership in the onsite power generation business, which is gaining traction in the ",
+   "id": "c29",
+   "directPrimary": true
+  },
+  {
+   "title": "Two more oil tankers ablaze after hitting mines in Hormuz Strait: IRGC Navy",
+   "publisher": "巴士的報",
+   "date": "2026-12-27 10:21",
+   "url": "https://www.bastillepost.com/global/article/6488182-two-more-oil-tankers-ablaze-after-hitting-mines-in-hormuz-strait-irgc-navy",
+   "feed": "International",
+   "snippet": "巴士的報",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSy1vd2RjemZycTdEaGNIYUtxeEJTRWNBTWdmZ2c3dU44LVEtWGVpSUp2am9MTExXUG90bF82MkdyQUxfdDllX1hfX0dWcTRyRl9PX2pWdDd0S015RUlkb0dsbXhWQUZPMVFDcTZOOVIxUldmbER1X1p5N3BEbjlNSXUycEpyQXNOLXNoX3lIRWRvMkQweXhPMXNXVEd4XzF0c2hmQjdxbEszTWFKWE9ORHhvLTVwVG15WnMxU0ZFakJ0NEw5?oc=5",
+   "text": "The Islamic Revolution Guards Corps (IRGC) Navysaid in a statement on Saturday that two oil tankers caught fire after hitting naval mines in waters west of the Strait of Hormuz earlier that morning. The statement said that the oil tankers sought to secretly transport oil through the Strait of Hormuz under the protection of U.S. fighter jets but failed to complete their mission. Iran tightened its grip on the strait on Feb 28, barring safe passage for vessels belonging to or affiliated with Israel and the United States following their joint strikes on Iranian territory. Two more oil tankers ablaze after hitting mines in Hormuz Strait: IRGC Navy A teacher in a Gaza Strip refugee camp is turning cardboard aid cartons into desks and chairs so her students can keep learning, a stopgap that has become necessary amid severe shortages of school furniture in alternative learning spaces. Reem Jaarour works in a special education and counseling tent where pupils previously had to sit on the ground. She began repurposing boxes that had arrived carrying school stationery. \"There is a lack and scarcity of school furniture at the school, and I found the kids sitting on the floor in the special ed",
+   "id": "c30",
+   "directPrimary": true
+  },
+  {
+   "title": "Yearender: Global oil markets brace for 2027 surplus after turbulent year",
+   "publisher": "Philippine News Agency",
+   "date": "2026-12-27 10:11",
+   "url": "https://www.pna.gov.ph/article/yearender-global-oil-markets-brace-for-2027-surplus-after-turbulent-year",
+   "feed": "International",
+   "snippet": "Philippine News Agency",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUU1vTUtBU3VqRDBpYXVSSFpXakRuNS1fdFlNVWU2MHM2QjIwQmVVSlBlNC1hTlRtLTRZUHZESXdGMDRmZ05SMUZ2S2s5RkxpblhNdHJLZjZkazVZQU9RcUN6OG5IUTkzYWY2MXJVVEx3MUdPZElMX3I2Z2lET3pBREdPQlNPd0ZWQnFOV0xFU3lneVcxY3B1Q2xFMmh4YkZmbjg2RzV3?oc=5",
+   "text": "ISTANBUL – Global oil markets are heading into 2027 expecting a supply-driven price pullback after a volatile 2026 shaped by conflict in the Middle East, shipping disruptions and sharp demand contractions. The turmoil began in late February when the outbreak of the US-Israeli war with Iran disrupted tanker traffic through the Strait of Hormuz, a strategic chokepoint that previously accounted for about 25 percent of global seaborne oil trade. A US blockade of Iranian ports, initially imposed from April 13 to June 18 and reinstated on July 14, along with escalating attacks on energy infrastructure in the Middle East and Russia, further strained global crude and fuel supplies. Brent crude surged from around USD60 per barrel in mid-December 2025 to above USD110 in March 2026 as the outbreak of the war disrupted global energy supplies. Prices fluctuated sharply throughout the first half of the year, retreating to around USD72 in early July amid diplomatic efforts to resolve the conflict before rebounding to around USD117 in late October. US benchmark West Texas Intermediate (WTI) followed a similar trajectory, climbing to around USD113 per barrel in early April before falling below USD7",
+   "id": "c31",
+   "directPrimary": true
+  },
+  {
+   "title": "09:50:36【国家统计局：1—11月份汽车制造业利润同比下降28.5%】",
+   "publisher": "财联社",
+   "date": "2026-12-27 09:50",
+   "url": "https://www.cls.cn/detail/2573591",
+   "feed": "官方发布",
+   "snippet": "财联社",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1oam5yTWRVT04tdGhqLUd0OHMwMTltalg5LXNvUjBVTm5OSkdScWQwRGlBanZUZHZLa3BEN05vajFvYk0xemRVMg?oc=5",
+   "id": "c32",
+   "directPrimary": true
+  },
+  {
+   "title": "Grid operator warns of urgent need for more electricity — an...",
+   "publisher": "Rappahannock News",
+   "date": "2026-12-27 09:43",
+   "url": "https://www.rappnews.com/technology/regional-power-grid-operator-warns-of-urgent-need-for-more-electricity-18221365",
+   "feed": "International Grid & Power",
+   "snippet": "Rappahannock News",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM2pQYVd3M0hxWXJJYm1lSkNoTFJIMXhkQzFpeHJnSm1ZTUp3X2dQODd4YllsVlBYd2sxRTVHX1RfQk1QRHl4STBMRnJvWF9GRUVtWUtHbElDRDg0Z2hWTEp3WVlxZ0VPNjRMbEFsWXgycUtWU1lfSWo0d3FaazJfQ0pPYmZ0X0Iza2Z2aDY4SE5fSFNZZFZzUnRzSV9DRXA4N2NDWXk4OXhwam1taUxDR2ZUaXM0QQ?oc=5",
+   "enrichError": "HTTP Error 403: Forbidden",
+   "id": "c33",
+   "directPrimary": true
+  },
+  {
+   "title": "国家统计局：1至11月份全国规模以上工业企业利润增长14.8%",
+   "publisher": "新京报",
+   "date": "2026-12-27 09:39",
+   "url": "https://www.bjnews.com.cn/detail/1798334898129311.html",
+   "feed": "官方发布",
+   "snippet": "新京报",
+   "isDirect": false,
+   "aggregatorUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBneDk0WmVLWDFkbE5JNWs2Skk1RzhtQk9PbFhRZHplMHlWOGlNcERqRnExWlExNmxDbEFPVk90WGFyUHlvTlM0MnR6ckJ5Uy1kT2djRW9yN1VXbFdSSmhBdnFKdkM?oc=5",
+   "enrichError": "<urlopen error timed out>",
+   "id": "c34",
+   "directPrimary": true
+  },
+  {
+   "title": "OPEC was down in 2026, but the world shouldn’t want it out",
+   "publisher": "Awani International",
+   "date": "2026-12-27 09:37",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOUc4WEp6TndreDkyay1KdjcwS0ViVkhsUjIwdUtxazNIdlhLaDZqVEFVckI2NFNSQ3UtVjNGU3BvdDBWUURwV0NHOUllQ3JUNFoyZXExVG5sNXhoX1k1ZHpSRFNNbmk3T3AzMUJMMWJxTXMxS2hRV2gybVFCby15Mk9jS1ROSWlFbnphMW04WFNIdHdlV2ZJQ3Jkams?oc=5",
+   "feed": "International",
+   "snippet": "Awani International",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c35",
+   "directPrimary": false
+  },
+  {
+   "title": "阿坝—成都东1000千伏特高压交流工程建成投运_中国节能产业网",
+   "publisher": "中国节能产业网",
+   "date": "2026-12-27 09:08",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE41ZDdHLUM2X1dfNl9tam5xY1RnMWJIaUpRWVdSSlR2bTdzc0Vvd1I5OWVRby1pTUNLODVFd3R6bXpOUHNrdDJrVXVIQm1NdXE3dEg0?oc=5",
+   "feed": "官方发布",
+   "snippet": "中国节能产业网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c36",
+   "directPrimary": false
+  },
+  {
+   "title": "江西电力现货市场12月26日转入正式运行_中国节能产业网",
+   "publisher": "中国节能产业网",
+   "date": "2026-12-27 09:07",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5aY2pIRzJ0czVaVEFEM2xjTnlxRnlONE1HSUNtaG9WY2RjbFVzdWRhRS1CWGRGNmgwdDhKQVBsVWZLQzgtMDNpSXFKcnQwTWQzcTlySEFIbw?oc=5",
+   "feed": "电力市场",
+   "snippet": "中国节能产业网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c37",
+   "directPrimary": false
+  },
+  {
+   "title": "国家统计局：1—11月份规模以上工业企业利润同比增长14.8%",
+   "publisher": "财联社",
+   "date": "2026-12-27 09:03",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5LTm5JT1JwN3drT0l3a2Z5MmJCM2hPdm9WUHRLbXN6SFp1YzZ1OHJwYXVIbHBPd2Y3dUlTbkRLRzgtZHYwZEtCTQ?oc=5",
+   "feed": "官方发布",
+   "snippet": "财联社",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c38",
+   "directPrimary": false
+  },
+  {
+   "title": "iSimangaliso monitors water and electricity disruptions at key tourism sites",
+   "publisher": "The Citizen",
+   "date": "2026-12-27 08:01",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOUmFMckJ3MkhZRDd1NFlPM3l1TjhkRjgzWk0wam9lb3lEMlNUejdVRktaX29VeHpGcG8ybHZlTG93RGN5S2x0TGk3ZGNVQld1cGtWeG15YmkxN3VwdFdxZjBYZzMtb2pGNjB6YzJUYXVoeFNoZUI4SlVYcUhiOEhiUnlTczdyeUxKeHhaLXE0UUtmQnZJWms4a3dicXNFcHJ4VHNzZlhBQXlKMTVsNnVfSVV0NE8xbmNDQ1gtbVZTRkFZb1JWaUhvS29qcTRWX1pWTWpQbVdRTFBtVjkzSXBTZTJnNUtBRVFyd2ZXLUZRZw?oc=5",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "The Citizen",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c39",
+   "directPrimary": false
+  },
+  {
+   "title": "PERSPECTIVE: Iran War Risks Fracturing Saudi-Russia Oil Pact: Bousso",
+   "publisher": "EnergyNow.com",
+   "date": "2026-12-27 07:03",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZWZMaWpsUTZWSmZsY1lja0VrMXNQVExaWXRDNGtsckt5MG1aeE9lUUM1X2FoOWdzX3ltSkhFbVRkUDVfZkhydXpubS12dmtJNHlNRndnakpQQno0VmdWUHJkWHlHWGUtYkxOdktjTWF5LXBoZC1mSG5fcjVZZVVPM0s0cGNXdC04UEZDaU81MDJLb1EwelU3bGY2MHh3UQ?oc=5",
+   "feed": "International",
+   "snippet": "EnergyNow.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c40",
+   "directPrimary": false
+  },
+  {
+   "title": "New Harris County data center could span 78 football fields. Here's what to know",
+   "publisher": "Houston Chronicle",
+   "date": "2026-12-27 06:44",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZ3h2b0h4dW1UVjVaV1hDM3V1QWhDVURqeXNOTXltLXl4Z0V5VFhYZkVhSk1hUkp5M0dMeHJDUVFqQkRrZThEaHc0MHBxQV9GSmFfa0tWUXc1RHdNbEhJc3NLLTRuU3paaERQeXkwd3pjc0xabUppelRqckZSQ0NoYWN4S0F6dDgzcTFhM2lOeE1IWm1pQnlNd09tZ0E0dHl1d3U0RnlvMDk?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "Houston Chronicle",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c41",
+   "directPrimary": false
+  },
+  {
+   "title": "Strait of Hormuz: Extreme swimmer traverses contested waters",
+   "publisher": "DW.com",
+   "date": "2026-12-27 06:28",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRVVGYm1iWVNJbWNTQm9iV09NQnFiSkNvUGQ0Tm9tYjlDenhNdTRoYmF0SDJmaFdiNEZkZ2ZUMmVBTXVFWVo4ZkpsQ2tvRVgyeGtiVnlKeW8tZkRtbDIxMFJNZ0xqOVV2ZmZkcmNoamowbjVyRmlaNXlRYXhGenNic2pUXy1NX0pOYkh1dDBIdWVpOEpsczh3?oc=5",
+   "feed": "International",
+   "snippet": "DW.com",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c42",
+   "directPrimary": false
+  },
+  {
+   "title": "Fights over building power lines to data centers could test the question of who benefits from AI",
+   "publisher": "El Dorado News-Times",
+   "date": "2026-12-27 06:00",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYkluNXdOVG5RZUk5a1BiRk5PSERKcGUxTTdpSWhHWTZqUWI1Z0ZBVzVuM2VXWGVlWFppeUtaMGpfSnplOXlBN0FrQmstYlNaXzVtb2hzekJVbzdvM2JldndHSDZkemNSbHp5TGlmc2xVbHZsZ0pxZm5yb1kxMGk5OGVhQWo1dExkWllZbGVJcGh3U0xFWFJFMm5jZw?oc=5",
+   "feed": "International Grid & Power",
+   "snippet": "El Dorado News-Times",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c43",
+   "directPrimary": false
+  },
+  {
+   "title": "中国山东菏泽200兆瓦独立储能电站开工建设",
+   "publisher": "维度网",
+   "date": "2026-12-27 05:12",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE52MktXOV9Cd2tDRzlnQjdCd0JnZm5FWl9OM29TTUVKNzlBSFp1ekJVMEdwT2lnVzZLN0pzalZaTXN4YTRpRDFmYlo0MnNQSzJydE91R2pGZnM?oc=5",
+   "feed": "电源与储能工程建设投产",
+   "snippet": "维度网",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c44",
+   "directPrimary": false
+  },
+  {
+   "title": "Can you switch to Tesla for your home electricity in the UK? Not yet, but it must start supplying by March",
+   "publisher": "Nacionale",
+   "date": "2026-12-27 04:59",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPeWZ3aENHdEdsNGRYeFQteVh5aUxZdlNfSHRPakF5cFE0RVVXTDh6Tm0yQllxWTU5ZXc0bXNFX01KVW11eGdlUFpPT2hBei1KblNpS1NtNXNWQkRuU1pPU2plUW55RlRBc0MzczBCMmpVZ0hUU2ZJOUhNUUVxUmZjVVNLWlBHaVpINFF1X1ZhZUJuX3RyajNXalFpNmZGS1RTOFBLd1R2TWY4Y1FndHo0TC1hbXpoNXVBRi0wMw?oc=5",
+   "feed": "Frontier AI Power & Water",
+   "snippet": "Nacionale",
+   "isDirect": false,
+   "enrichError": "skipped (sufficient direct primary candidates)",
+   "id": "c45",
+   "directPrimary": false
+  }
+ ]
+}
