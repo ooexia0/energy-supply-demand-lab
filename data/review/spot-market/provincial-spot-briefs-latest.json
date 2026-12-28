@@ -1,10 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T01:30:11+08:00",
+  "updatedAt": "2026-12-28T09:31:35+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 10,
+  "matchedCount": 11,
   "items": [
+    {
+      "sourcePortal": "山西能源监管办",
+      "publisher": "国家能源局山西监管办",
+      "region": "山西",
+      "title": "28 2026-12 山西能源监管办深化“人工智能+”电力市场监管",
+      "url": "https://sxb.nea.gov.cn/dtyw/jgdt/202612/t20261228_315106.html",
+      "date": "2026-12-28",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
     {
       "sourcePortal": "中国能源新闻网·电力频道",
       "publisher": "中国电力报（中能传媒）",
