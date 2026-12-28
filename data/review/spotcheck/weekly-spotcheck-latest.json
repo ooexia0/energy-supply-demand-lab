@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W53",
-  "windowStart": "2026-12-22",
-  "windowEnd": "2026-12-28",
+  "windowStart": "2026-12-23",
+  "windowEnd": "2026-12-29",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 32,
+    "digest7d": 40,
     "views7d": 102,
     "policies7d": 3
   },
@@ -245,6 +245,62 @@
         "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e",
         "publishedAt": "2026-12-28T01:30:37+08:00",
         "origin": "digest/2026-12-28.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:前11月全国电力市场交易电量同比增长18.7%",
+        "sha256": "cf3163c64d883e70ec9459a15c9b363c4261b6a884e1d3e541eece87bc2c1c2d",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:江西电力现货市场转入正式运行",
+        "sha256": "9f02cac0c205a2d6ebc610d9bd56319a2fd146141819500fd0dd6516ac158f77",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+        "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:山东肥城盐穴压缩空气储能首台机组启动成功",
+        "sha256": "cd2235663288edf7a3a277d995321df0e9bd3a33c326c4815ff72ddbfaa6ef3e",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:黑龙江3项500千伏工程集中投运",
+        "sha256": "b5aa9320c6da259c27e004cadbdc1bc05991d1f7b1f0565e117c0bdec86799b3",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古阿风500千伏输变电工程建成投产",
+        "sha256": "dade97722c2c0850d3c467cfff2ab7fb73dd9fcadb602a598c0c4b6604439de9",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:寒潮影响我国大部地区 电网企业强化冬季保供",
+        "sha256": "b40a08e00bd17d7717a1d3e98bad1884b3622456daa7ae4b9efec01e4920609f",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:国家能源局部署充电设施提质增效 深化车网互动",
+        "sha256": "070e228d54e5deb53b838555034bcd263b3aa93c989056fd42abc816b8865b39",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#7",
         "basis": "autoPublication"
       }
     ],
@@ -990,13 +1046,6 @@
   },
   "unmatchedReceipts": {
     "digest": [
-      "digest/2026-12-22.json#0",
-      "digest/2026-12-22.json#1",
-      "digest/2026-12-22.json#2",
-      "digest/2026-12-22.json#3",
-      "digest/2026-12-22.json#5",
-      "digest/2026-12-22.json#6",
-      "digest/2026-12-22.json#7",
       "digest/2026-12-24.json#2"
     ],
     "views": [
@@ -1009,7 +1058,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 32
+      "denominator": 40
     },
     "views": {
       "sampled": 5,
