@@ -1,10 +1,34 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T20:35:27+08:00",
+  "updatedAt": "2026-12-30T02:59:55+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
   "matchedCount": 4,
   "items": [
+    {
+      "title": "Today in Energy",
+      "publisher": "U.S. EIA",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68664",
+      "date": "2026-12-29",
+      "snippet": "Data source: U.S. Energy Information Administration, U.S. Natural Gas Exports to Mexico Note: Monthly volumes divided by days in the month. 1Q15=first quarter of 2015 U.S. natural gas pipeline exports to Mexico averaged a record 7.6 billion cubic feet per day (Bcf/d) in the third quarter of 2026, marking the fourth con",
+      "feedId": "eia_today",
+      "defaultHotspot": "",
+      "defaultTopics": [
+        "电力供需",
+        "天然气",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {},
+        "keySentences": [
+          "natural gas pipeline exports to Mexico and Canada, which averaged 9.5 Bcf/d in 2025, will average 10.1 Bcf/d in 2026 and 11.1 Bcf/d in 2027, mainly because of growing exports to Mexico."
+        ]
+      },
+      "keySentences": [
+        "natural gas pipeline exports to Mexico and Canada, which averaged 9.5 Bcf/d in 2025, will average 10.1 Bcf/d in 2026 and 11.1 Bcf/d in 2027, mainly because of growing exports to Mexico."
+      ]
+    },
     {
       "feedId": "arxiv_ai_power",
       "publisher": "arXiv (AI & Power Infrastructure)",
@@ -66,25 +90,6 @@
             "700 MW"
           ]
         },
-        "keySentences": []
-      },
-      "keySentences": []
-    },
-    {
-      "feedId": "arxiv_ai_power",
-      "publisher": "arXiv (AI & Power Infrastructure)",
-      "title": "Quantum-Enabled Fast Characterization of Spatiotemporal Flexibility of AI Data Centers",
-      "url": "http://arxiv.org/abs/2612.42809v1",
-      "date": "2026-12-26",
-      "snippet": "The rapid growth of artificial intelligence (AI) has made data centers (DCs) a major electricity load. By deferring batch workloads and reallocating them across sites, DCs can provide spatiotemporal power flexibility to the grid. This paper studies the problem of characterizing AI DC power flexibility, which is timely ",
-      "defaultHotspot": "aidc-power-2026",
-      "defaultTopics": [
-        "电力供需",
-        "国际"
-      ],
-      "linkedPdfs": [],
-      "metrics": {
-        "mentions": {},
         "keySentences": []
       },
       "keySentences": []

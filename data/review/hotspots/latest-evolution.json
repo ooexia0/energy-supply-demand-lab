@@ -1,6 +1,6 @@
 {
-  "executedAt": "2026-12-29T12:36:24Z",
-  "latestDigestDate": "2026-12-29",
+  "executedAt": "2026-12-29T19:00:46Z",
+  "latestDigestDate": "2026-12-30",
   "windowDays": 32,
   "totalTopics": 4,
   "evolvedExistingTopics": 0,
@@ -26,18 +26,18 @@
     {
       "id": "winter-supply-2026",
       "title": "2026—2027年迎峰度冬寒潮保供与源荷储顶峰协同",
-      "updated": "2026-12-29",
-      "latestLinkedDate": "2026-12-29",
-      "timelineCount": 33,
-      "sourcesCount": 34
+      "updated": "2026-12-30",
+      "latestLinkedDate": "2026-12-30",
+      "timelineCount": 36,
+      "sourcesCount": 37
     },
     {
       "id": "grid-storage-15fyp-2026",
       "title": "“十五五”电力规划开局与新型储能及市场机制深化",
-      "updated": "2026-12-29",
-      "latestLinkedDate": "2026-12-29",
-      "timelineCount": 59,
-      "sourcesCount": 75
+      "updated": "2026-12-30",
+      "latestLinkedDate": "2026-12-30",
+      "timelineCount": 61,
+      "sourcesCount": 77
     }
   ]
 }

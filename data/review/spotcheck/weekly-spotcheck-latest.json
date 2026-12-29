@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W53",
-  "windowStart": "2026-12-23",
-  "windowEnd": "2026-12-29",
+  "windowStart": "2026-12-24",
+  "windowEnd": "2026-12-30",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -23,62 +23,6 @@
   },
   "population": {
     "digest": [
-      {
-        "id": "2026-12-23:11月全社会用电量同比增长4.3%，新业态用电拉动明显",
-        "sha256": "415161c790fab156205ce482394a02cca79f9061c8ecfccc0a790dde569d79d0",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#0",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:国家能源局部署迎峰度冬民生用能保障",
-        "sha256": "296d1d6484b9cb6f0c4f0fa8c8fb6aa7ebe8563f8ffa636d4f34beac9fe1af6d",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:国内海拔最高超超临界火电项目在青海全容量投产",
-        "sha256": "4d5a37f55123d14bda7201d210b2b41d508a9def0cf764fab2cf2bf929876870",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#2",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:四川力争2030年新能源总装机达1亿千瓦",
-        "sha256": "13292906f74044875eb379f1373100bc63ca9aa14d72e4932551acedec958186",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:重庆独立储能以“报量报价”方式参与电力现货市场",
-        "sha256": "60c68cf0b14fe0adc79b3b6f5c536ed405955f323ecaf235ea10b6469be5a6d4",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#5",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:河北“十五五”谋划实施总投资超8000亿元能源项目",
-        "sha256": "081f91c52117ba23f72c0e0f696da72229da90bc3fd481018ed95f6730913ecd",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#6",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:霍尔木兹海峡周边商船遇袭风险持续升级",
-        "sha256": "6fd2e0d7517dc369e5df722a70285bded59479ed2e285fc99e64de1df03c00a3",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#7",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-23:长庆油田天然气产量连续五年超500亿立方米",
-        "sha256": "a320eb1520d57e14dd3fd5d677f3b515f51c840c5483add5de9afef3b528d105",
-        "publishedAt": "2026-12-23T02:10:16+08:00",
-        "origin": "digest/2026-12-23.json#8",
-        "basis": "autoPublication"
-      },
       {
         "id": "2026-12-24:电力法修订草案将电力市场单列专章 统一电力市场法治根基加快筑牢",
         "sha256": "520d61835c42488c85731d87e46848883777a0557d50b12fb17e1d59ca1e77a7",
@@ -301,6 +245,62 @@
         "sha256": "070e228d54e5deb53b838555034bcd263b3aa93c989056fd42abc816b8865b39",
         "publishedAt": "2026-12-29T05:38:38+08:00",
         "origin": "digest/2026-12-29.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国家能源局印发新业态并网规范 首次统一四类新业态并网管理",
+        "sha256": "6d73291b46773df41afa4fe4c8631bb46f4cd614995916a98ffa1f8d292e4b58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:新疆大石峡75万千瓦水电全面投产 增强南疆电网清洁电力支撑",
+        "sha256": "341c5eca4b82b76965bd64111658eaf86b62d5f1bc95e286387f057d7bb20cee",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:宁夏电网统调装机突破1亿千瓦 新能源占比超65%",
+        "sha256": "39afd6c6621b3d0d5e9cead20a35c7462e3b6e89a40f63f174d1f8763b0ef4fe",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国内首个“双子并肩”双泊位LNG码头在盐城全面开建",
+        "sha256": "f2d614d637e54c5ee5288b834f598604e39d32c51068587ae933c7544f9eff26",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+        "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:南方能源监管局约谈新能源场站 推动涉网重大隐患整改销号",
+        "sha256": "a6b27f8c019a899cea43b03c63a2f5151fab9f8c9860d18e2fb415e8acb9ac35",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:山西能源监管办部署异常行为监测模型 提升电力市场监管效能",
+        "sha256": "41ebae49bd62ccd22567d07c9d27bfd42c9c1455103b3a08ff239a068c7ec7d9",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:美国对墨西哥管道气出口三季度创纪录 日均达76亿立方英尺",
+        "sha256": "0e8762fd72e462e1dd42004ab0c96bc60093cacafea89958873bc3c0b5f1a65f",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#7",
         "basis": "autoPublication"
       }
     ],
@@ -1071,34 +1071,6 @@
   },
   "sampledDigest": [
     {
-      "title": "国内海拔最高超超临界火电项目在青海全容量投产",
-      "summary": "青海支撑性调节电源和新能源消纳保障能力进一步增强。12月22日，青海华电格尔木一期2×66万千瓦火电项目2号机组完成168小时试运行，实现全容量投产。项目位于海西州格尔木市，平均海拔约2850米，建设2台66万千瓦超超临界间接空冷机组；1号机组为全国首台套高海拔区域燃用高碱煤的66万千瓦高效超超临界深度调峰机组，应用启动加氧、超低负荷稳燃技术。项目年发电量可达60亿千瓦时，将满足约660万居民用电需求，将为青海迎峰度冬保供、新能源大规模消纳和高海拔电网安全稳定运行提供支撑。",
-      "topics": [
-        "电力工程",
-        "电力供需",
-        "煤炭"
-      ],
-      "sources": [
-        {
-          "title": "国内海拔最高超超临界火电项目全容量投产发电",
-          "publisher": "中国能源新闻网",
-          "date": "2026-12-22 20:10",
-          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261222_1934729.html"
-        }
-      ],
-      "region": "青海",
-      "hotspot": "winter-supply-2026",
-      "projectStage": "并网投产",
-      "publishedAt": "2026-12-23T02:10:16+08:00",
-      "sha256": "4d5a37f55123d14bda7201d210b2b41d508a9def0cf764fab2cf2bf929876870",
-      "origin": "digest/2026-12-23.json#2",
-      "basis": "autoPublication",
-      "date": "2026-12-23",
-      "id": "2026-12-23:国内海拔最高超超临界火电项目在青海全容量投产",
-      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261222_1934729.html",
-      "publisher": "中国能源新闻网"
-    },
-    {
       "title": "电力法修订草案征求意见 明确新型经营主体法律地位",
       "summary": "电力领域基础性立法取得重要进展。12月21日，国家能源局就《中华人民共和国电力法（修订草案征求意见稿）》公开征求意见，首次在电力行业基本法层面将新型储能列为“单一技术类新型经营主体”，并明确新型经营主体包括单一技术类、资源聚合类两大类型。截至2025年底，全国电力交易机构注册经营主体数量已突破109万家，是2015年的22倍。修订草案明确各类经营主体平等受法律保护，提出加强配电网建设、支撑分布式风电和光伏发电、新型储能、微电网等广泛接入，并与能源法、可再生能源法做好制度衔接。",
       "topics": [
@@ -1206,6 +1178,33 @@
       "id": "2026-12-24:湖南积极应对入冬首轮低温雨雪冰冻 度冬保供进入实战检验期",
       "url": "https://www.nea.gov.cn/20261223/d8ddee874bec4ddb901e34f7dd39307b/c.html",
       "publisher": "国家能源局"
+    },
+    {
+      "title": "内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "summary": "近日，中国电建承建的内蒙古乌海20万千瓦/80万千瓦时电网侧储能电站完成“三充三放”试验，具备商业运行条件，成为国内装机规模最大的半固态锂电池电网侧独立新型储能项目。配套建设160个储能电池舱、40个变流升压一体舱及一座220千伏升压站，接入五虎山500千伏变电站，单次最大放电量80万千瓦时。项目投运后每年可向电网输送清洁电量约2.5亿千瓦时，节约标准煤7.5万吨、减排二氧化碳20.5万吨。电站将与周边储能集群联动，发挥削峰填谷、调频调压、紧急备用等功能，为蒙西电网迎峰度冬和新能源消纳提供支撑。",
+      "topics": [
+        "电力工程",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "国内最大半固态储能电站具备商运条件",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-28 13:18",
+          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html"
+        }
+      ],
+      "region": "内蒙古",
+      "hotspot": "grid-storage-15fyp-2026",
+      "projectStage": "并网投产",
+      "publishedAt": "2026-12-29T05:38:38+08:00",
+      "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+      "origin": "digest/2026-12-29.json#2",
+      "basis": "autoPublication",
+      "date": "2026-12-29",
+      "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html",
+      "publisher": "中国能源新闻网"
     }
   ],
   "sampledViews": [
