@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T11:56:53+08:00",
+  "updatedAt": "2026-12-29T12:15:48+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
-  "paperCount": 113,
+  "paperCount": 118,
   "oaCount": 80,
   "papers": [
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129647",
+      "title": "Energy savings potential of solar PV vacuum glazing (SPVG) for window retrofits",
+      "authors": [
+        "Zhou Hao",
+        "Peng Jinqing",
+        "Wu Yupeng",
+        "Lu Lin"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-27",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129647",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129647",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.40329v1",
       "title": "Dynamic Modeling of Bursty AI Training Workload of Data Centers for Grid Simulations",
@@ -1251,7 +1279,7 @@
       "id": "cr-10.1016/j.gloei.2026.08.005",
       "title": "A modified Energy Valley Optimizer: A robust metaheuristic for global and composite optimization with application to economic load dispatch",
       "authors": [
-        "Fattah Khaled",
+        "Fettah Khaled",
         "Salhi Ahmed",
         "Mouassa Souhil",
         "Bosisio Alessandro"
@@ -2114,6 +2142,113 @@
       "citedBy": 0
     },
     {
+      "id": "cr-10.1109/tsg.2026.3745161",
+      "title": "A Multi-Round FDIAs Approach Triggering Power System Blackouts Based on POORL and GBCGAN: Frequency as a State Indicator",
+      "authors": [
+        "Zhu Xingyu",
+        "Liang Gaoqi",
+        "Zhao Huan",
+        "Zhao Junhua"
+      ],
+      "journal": "IEEE Transactions on Smart Grid",
+      "pubDate": "2026-10-21",
+      "year": 2026,
+      "doi": "10.1109/tsg.2026.3745161",
+      "url": "https://doi.org/10.1109/tsg.2026.3745161",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3744758",
+      "title": "Robust Transient Stability-Constrained Multi-Objective Optimal Power Flow under Uncertain Load Dynamics",
+      "authors": [
+        "Xie Dunjian",
+        "Xu Yan"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-10-19",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3744758",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3744758",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3738230",
+      "title": "Resilient Transmission and Generation Expansion Planning Under High Renewable Penetration and Hurricanes: A Mobile Energy Storage Approach",
+      "authors": [
+        "Khajegili Akbar",
+        "Mahmoudnia Mehdi",
+        "Toulabi Mohammadreza",
+        "Amraee Turaj"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-09-28",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3738230",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3738230",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3733886",
+      "title": "Horizon-Aware Conformal Calibration of SOC Reserve Demand for Rolling Battery Scheduling",
+      "authors": [
+        "Lee Hyun-Suk"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-09-24",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3733886",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3733886",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
       "id": "oa-10.1016/j.ynexs.2026.100162",
       "title": "Electricity demand and grid impacts of AI data centers: Challenges and prospects",
       "authors": [
@@ -2140,7 +2275,7 @@
       ],
       "abstract": "The rapid growth of artificial intelligence (AI) is driving an unprecedented increase in the electricity demand of AI data centers, raising emerging challenges for electric power grids. Understanding the characteristics of AI data-center loads and their interactions with the grid is therefore critical for ensuring both reliable power-system operation and sustainable AI development. This paper provides a comprehensive review and vision of this evolving landscape. Specifically, this paper (1) presents an overview of …",
       "candidateHint": "",
-      "citedBy": 223
+      "citedBy": 228
     },
     {
       "id": "cr-10.1016/j.joule.2026.102547",
@@ -2335,7 +2470,7 @@
       ],
       "abstract": "This study investigates the differing trajectories of carbon dioxide (CO 2 ) emissions decoupling in the European Union (EU) and Gulf Cooperation Council (GCC) countries from 1990 to 2023. Using the Decoupling Consistency Index (DCI) in conjunction with the Logarithmic Mean Divisia Index (LMDI) decomposition, we analyze the contributions of CO 2 , energy intensity, economic growth, and population to emissions changes across distinct periods. The results reveal that the EU has achieved absolute decoupling, driven by…",
       "candidateHint": "",
-      "citedBy": 64
+      "citedBy": 65
     },
     {
       "id": "cr-10.17775/cseejpes.2022.02620",
@@ -2516,7 +2651,7 @@
       "id": "oa-10.1016/j.joule.2024.11.016",
       "title": "System impacts of wind energy developments: Key research challenges and opportunities",
       "authors": [
-        "Russell McKenna",
+        "Russell C. McKenna",
         "Johan Lilliestam",
         "Heidi Ursula Heinrichs",
         "Jann Michael Weinand"
@@ -2538,7 +2673,7 @@
       ],
       "abstract": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity. Although fully commercial, many challenges remain in achieving the required scale-up, relating to integrating wind farms into wider technical, economic, social, and natural systems. We review the main challenges, outline existing solutions, and propose future research needed to overcome existing problems. Although the techno-economic challenges of grid and market integration are seen as s…",
       "candidateHint": "Wind power accounted for 8% of global electricity generation in 2023 and is one of the cheapest forms of low-carbon electricity.",
-      "citedBy": 192
+      "citedBy": 194
     },
     {
       "id": "oa-10.1038/s41467-024-54853-3",
@@ -2568,7 +2703,7 @@
       ],
       "abstract": "As energy systems transform to rely on renewable energy and electrification to mitigate climate change, they encounter stronger year-to-year variability in energy supply and demand. Yet, most infrastructure planning relies on a single weather year, risking a potential lack of robustness. In this paper, we optimize capacity layouts for a European energy system under net-zero CO2 emissions for 62 different weather years. Subsequently, we fix the layouts and optimize their operation in every other weather year to asse…",
       "candidateHint": "Our analysis shows a variation of ± 10% in total system costs across weather years.",
-      "citedBy": 128
+      "citedBy": 129
     },
     {
       "id": "oa-10.1016/j.enbuild.2024.115067",
@@ -2596,7 +2731,7 @@
       ],
       "abstract": "This paper provides a comprehensive overview and analysis of state-of-the-art technological advancements in building integration in smart grids, with a focus on enabling their participation in demand response (DR). We consolidate knowledge from high-quality sources on the main research topics, helping researchers, building owners, and energy stakeholders to stay informed about the latest developments, trends, and best practices in the field. Our review covers reputable journals papers that offer technological enabl…",
       "candidateHint": "",
-      "citedBy": 131
+      "citedBy": 133
     },
     {
       "id": "oa-10.1093/biosci/biae087",
@@ -2714,7 +2849,7 @@
       ],
       "abstract": "Resource adequacy, or ensuring that electricity supply reliably meets demand, is more challenging for wind- and solar-based electricity systems than fossil-fuel-based ones. Here, we investigate how the number of years of past weather data used in designing least-cost systems relying on wind, solar, and energy storage affects resource adequacy. We find that nearly 40 years of weather data are required to plan highly reliable systems (e.g., zero lost load over a decade). In comparison, this same adequacy could be att…",
       "candidateHint": "In comparison, this same adequacy could be attained with 15 years of weather data when additionally allowing traditional dispatchable generation to supply 5 % of electricity demand.",
-      "citedBy": 102
+      "citedBy": 104
     },
     {
       "id": "oa-10.1049/stg2.12185",
@@ -2771,7 +2906,7 @@
       ],
       "abstract": "The increasing occurrence of severe vulnerabilities, such as natural catastrophes and man-made attacks, has resulted in a corresponding rise in power outages on a global scale. Given the growing recognition of such exceptional occurrences, there is a pressing need to examine the matters pertaining to resilience and the mitigation of risks. This study presents a comprehensive overview of the current state-of-the-art in power system resiliency, as well as an exploration of the measures required to ensure a sustainabl…",
       "candidateHint": "",
-      "citedBy": 170
+      "citedBy": 171
     },
     {
       "id": "oa-10.1016/j.ijhydene.2024.06.342",
@@ -2800,7 +2935,7 @@
       ],
       "abstract": "The global shift toward sustainable energy solutions emphasises the urgent need to harness renewable sources for green hydrogen production, presenting a critical opportunity in the transition to a low-carbon economy. Despite its potential, integrating renewable energy with electrolysis to produce green hydrogen faces significant technological and economic challenges, particularly in achieving high efficiency and cost-effectiveness at scale. This review systematically examines the latest advancements in electrolysis…",
       "candidateHint": "",
-      "citedBy": 551
+      "citedBy": 554
     },
     {
       "id": "oa-10.1016/j.apenergy.2024.123749",

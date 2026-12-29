@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-29T12:15:48+08:00",
+  "candidateCount": 5,
+  "items": [
+    {
+      "id": "cr-10.1109/tpwrs.2026.3744758",
+      "title": "Robust Transient Stability-Constrained Multi-Objective Optimal Power Flow under Uncertain Load Dynamics",
+      "authors": [
+        "Xie Dunjian",
+        "Xu Yan"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-10-19",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3744758",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3744758",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3733886",
+      "title": "Horizon-Aware Conformal Calibration of SOC Reserve Demand for Rolling Battery Scheduling",
+      "authors": [
+        "Lee Hyun-Suk"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-09-24",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3733886",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3733886",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tpwrs.2026.3738230",
+      "title": "Resilient Transmission and Generation Expansion Planning Under High Renewable Penetration and Hurricanes: A Mobile Energy Storage Approach",
+      "authors": [
+        "Khajegili Akbar",
+        "Mahmoudnia Mehdi",
+        "Toulabi Mohammadreza",
+        "Amraee Turaj"
+      ],
+      "journal": "IEEE Transactions on Power Systems",
+      "pubDate": "2026-09-28",
+      "year": 2026,
+      "doi": "10.1109/tpwrs.2026.3738230",
+      "url": "https://doi.org/10.1109/tpwrs.2026.3738230",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tsg.2026.3745161",
+      "title": "A Multi-Round FDIAs Approach Triggering Power System Blackouts Based on POORL and GBCGAN: Frequency as a State Indicator",
+      "authors": [
+        "Zhu Xingyu",
+        "Liang Gaoqi",
+        "Zhao Huan",
+        "Zhao Junhua"
+      ],
+      "journal": "IEEE Transactions on Smart Grid",
+      "pubDate": "2026-10-21",
+      "year": 2026,
+      "doi": "10.1109/tsg.2026.3745161",
+      "url": "https://doi.org/10.1109/tsg.2026.3745161",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.apenergy.2026.129647",
+      "title": "Energy savings potential of solar PV vacuum glazing (SPVG) for window retrofits",
+      "authors": [
+        "Zhou Hao",
+        "Peng Jinqing",
+        "Wu Yupeng",
+        "Lu Lin"
+      ],
+      "journal": "Applied Energy",
+      "pubDate": "2026-12-27",
+      "year": 2026,
+      "doi": "10.1016/j.apenergy.2026.129647",
+      "url": "https://doi.org/10.1016/j.apenergy.2026.129647",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    }
+  ]
+}
