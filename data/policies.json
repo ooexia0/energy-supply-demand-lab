@@ -26,9 +26,9 @@
   ],
   "sync": {
     "status": "partial",
-    "lastAttempt": "2026-12-29T11:54:49+08:00",
+    "lastAttempt": "2026-12-29T20:33:57+08:00",
     "lastSuccess": "2026-12-14T17:38:43+08:00",
-    "message": "已检查8/8个栏目，新增0份待研判政策。",
+    "message": "已检查8/8个栏目，新增1份待研判政策。",
     "sources": [
       {
         "id": "ndrc-notices",
@@ -49,7 +49,7 @@
         "id": "ndrc-rules",
         "name": "国家发展改革委 · 规范性文件",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -64,7 +64,7 @@
         "id": "ndrc-orders",
         "name": "国家发展改革委 · 部门规章",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -79,7 +79,7 @@
         "id": "ndrc-plans",
         "name": "国家发展改革委 · 规划文本",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -109,9 +109,9 @@
         "id": "nea-home",
         "name": "国家能源局 · 本部正式文件",
         "url": "https://www.nea.gov.cn/",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
-        "checked": 32,
-        "added": 0,
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
+        "checked": 31,
+        "added": 1,
         "pagesChecked": 1,
         "status": "ok",
         "message": "已检查1页官方目录"
@@ -120,7 +120,7 @@
         "id": "nea-index",
         "name": "国家能源局贵州监管办 · 国家政策索引",
         "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -131,7 +131,7 @@
         "id": "gov-mirror",
         "name": "生态环境部 · 国务院有关文件",
         "url": "https://www.mee.gov.cn/zcwj/gwywj/",
-        "lastSuccess": "2026-12-29T11:54:49+08:00",
+        "lastSuccess": "2026-12-29T20:33:57+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -145,6 +145,65 @@
     ]
   },
   "items": [
+    {
+      "id": "auto-b6cdf777b17a4156",
+      "title": "国家能源局关于印发《电力领域新业态并网技术经济规范（暂行）》的通知",
+      "category": "planning",
+      "issuer": "国家能源局",
+      "number": "国能发电力〔2026〕113号",
+      "date": "2026-12-29",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-11",
+      "url": "https://www.nea.gov.cn/20261229/4c941f60ab1f4720beb66e31763ef719/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "…、涉网安全、市场交易等工作",
+        "…网企业投资建设的保供型智能微电网，主责单位为…"
+      ],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件",
+      "interpretations": {
+        "official": [
+          {
+            "kind": "答记者问",
+            "type": "答记者问",
+            "title": "国家能源局有关负责同志就《电力领域新业态并网技术经济规范（暂行）》答记者问",
+            "source": "国家能源局",
+            "date": "2026-12-29",
+            "summary": "近日，国家能源局印发《电力领域新业态并网技术经济规范（暂行）》（国能发电力〔2026〕113号，以下简称《规范》），国家能源局有关负责同志接受采访，回答记者提问。 答：近年来，我国新能源规模高速增长、占比快速提升，大电网消纳压力持续增加。",
+            "url": "https://www.nea.gov.cn/20261229/6c3afb18d7144fb7b97a7cdd3b617334/c.html"
+          }
+        ],
+        "expert": [
+          {
+            "speaker": "国家能源局特邀专家",
+            "org": "国家能源局特邀专家",
+            "author": "",
+            "role": "",
+            "orgType": "国家级规划院与智库",
+            "source": "国家能源局",
+            "date": "2026-12-29",
+            "title": "以规范运营推动新业态高质量发展—《电力领域新业态并网技术经济规范（暂行）》解读之二 南方电网战略规划部",
+            "summary": "随着新型能源体系与新型电力系统建设纵深推进，源网荷储一体化、绿电直连、智能微电网、新能源接入增量配电网等电力领域新业态正逐渐从试点走向规模化，在促进新能源消纳利用、提升能源利用效率方面发挥了重要作用。近期。",
+            "url": "https://www.nea.gov.cn/20261229/1928c8a93dd7474fa33d07a0d61e4877/c.html"
+          },
+          {
+            "speaker": "国家能源局特邀专家",
+            "org": "国家能源局特邀专家",
+            "author": "",
+            "role": "",
+            "orgType": "国家级规划院与智库",
+            "source": "国家能源局",
+            "date": "2026-12-29",
+            "title": "明晰并网规则边界 支撑电力新业态高质量发展—《电力领域新业态并网技术经济规范（暂行）》解读之一 国家电网发展策划部",
+            "summary": "推动电力领域新业态健康有序发展，是拓宽新能源就地消纳渠道、服务绿色低碳转型、加快构建新型电力系统的重要举措。近日，《电力领域新业态并网技术经济规范（暂行）》（以下简称《规范》）正式印发实施，围绕各类新业态接入公共电网的关键环节。",
+            "url": "https://www.nea.gov.cn/20261229/7eaaa4ed01d84f94a19f4bdd4f274aca/c.html"
+          }
+        ]
+      }
+    },
     {
       "id": "auto-df169b70d902b0d4",
       "title": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",

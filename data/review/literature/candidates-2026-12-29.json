@@ -1,103 +1,77 @@
 {
-  "generatedAt": "2026-12-29T12:15:48+08:00",
-  "candidateCount": 5,
+  "generatedAt": "2026-12-29T20:36:00+08:00",
+  "candidateCount": 7,
   "items": [
     {
-      "id": "cr-10.1109/tpwrs.2026.3744758",
-      "title": "Robust Transient Stability-Constrained Multi-Objective Optimal Power Flow under Uncertain Load Dynamics",
+      "id": "arxiv-2612.45191v1",
+      "title": "Resilient Data Center Thermal Management: Cyberattacks and Real-Time Detection in Data-Center Cooling",
       "authors": [
-        "Xie Dunjian",
-        "Xu Yan"
+        "Hannan Chen",
+        "Ali Mahboub Rad",
+        "Jie Zhang"
       ],
-      "journal": "IEEE Transactions on Power Systems",
-      "pubDate": "2026-10-19",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-28",
       "year": 2026,
-      "doi": "10.1109/tpwrs.2026.3744758",
-      "url": "https://doi.org/10.1109/tpwrs.2026.3744758",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.45191v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.45191v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
-        "电力电量平衡与保供充裕度"
+        "数据中心与新型负荷特性",
+        "负荷预测与气象水文耦合"
       ],
       "methods": [
-        "随机与概率规划优化"
+        "实测数据与案例复盘"
       ],
-      "abstract": "",
+      "abstract": "The expansion of artificial intelligence and cloud services increases the need for secure, energy-efficient data-center cooling. However, false temperature readings or altered commands can change chiller power as the cooling plant responds, complicating attack assessment and detection. This paper develops a closed-loop evaluation framework and a method that pairs a physical detector (Physics multiview) with a graph-constrained predictor (Physics--Control Graph--VARX). Either can trigger an alarm; the graph model ra…",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "cr-10.1109/tpwrs.2026.3733886",
-      "title": "Horizon-Aware Conformal Calibration of SOC Reserve Demand for Rolling Battery Scheduling",
+      "id": "arxiv-2612.45163v1",
+      "title": "Benchmarking Methods for Linearizing BESS Degradation for Microgrids Optimal Operation",
       "authors": [
-        "Lee Hyun-Suk"
+        "Masoud Hajian Foroushani",
+        "Mostafa Farrokhabadi"
       ],
-      "journal": "IEEE Transactions on Power Systems",
-      "pubDate": "2026-09-24",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-28",
       "year": 2026,
-      "doi": "10.1109/tpwrs.2026.3733886",
-      "url": "https://doi.org/10.1109/tpwrs.2026.3733886",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
-      "domain": "硬科学",
-      "topics": [
-        "电力电量平衡与保供充裕度"
-      ],
-      "methods": [
-        "理论与机制分析"
-      ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 0
-    },
-    {
-      "id": "cr-10.1109/tpwrs.2026.3738230",
-      "title": "Resilient Transmission and Generation Expansion Planning Under High Renewable Penetration and Hurricanes: A Mobile Energy Storage Approach",
-      "authors": [
-        "Khajegili Akbar",
-        "Mahmoudnia Mehdi",
-        "Toulabi Mohammadreza",
-        "Amraee Turaj"
-      ],
-      "journal": "IEEE Transactions on Power Systems",
-      "pubDate": "2026-09-28",
-      "year": 2026,
-      "doi": "10.1109/tpwrs.2026.3738230",
-      "url": "https://doi.org/10.1109/tpwrs.2026.3738230",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.45163v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.45163v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
         "需求侧灵活性与虚拟电厂"
       ],
       "methods": [
-        "理论与机制分析"
+        "随机与概率规划优化",
+        "时序建模与机器学习"
       ],
-      "abstract": "",
+      "abstract": "Battery Energy Storage Systems (BESS) are crucial assets for mitigating uncertainty and enhancing reliability and efficiency in power systems. Microgrids, given their high share of distributed energy resources and tight capital and operational budgets, are among the most reliant systems on BESS. In this context, high-fidelity modeling of BESS degradation and its mutual impacts on microgrid operation is of critical importance. Thus, this paper benchmarks three linearization methods to model a high-fidelity non-linea…",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "cr-10.1109/tsg.2026.3745161",
-      "title": "A Multi-Round FDIAs Approach Triggering Power System Blackouts Based on POORL and GBCGAN: Frequency as a State Indicator",
+      "id": "arxiv-2612.44052v1",
+      "title": "PMU-Based Jacobian Estimation and Covariance Volatility Indicators for Dynamic Security Assessment with Grid-Following and Grid-Forming Inverters",
       "authors": [
-        "Zhu Xingyu",
-        "Liang Gaoqi",
-        "Zhao Huan",
-        "Zhao Junhua"
+        "Douglas A. Bowman",
+        "Roy A. McCann"
       ],
-      "journal": "IEEE Transactions on Smart Grid",
-      "pubDate": "2026-10-21",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-28",
       "year": 2026,
-      "doi": "10.1109/tsg.2026.3745161",
-      "url": "https://doi.org/10.1109/tsg.2026.3745161",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.44052v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.44052v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
         "电力电量平衡与保供充裕度"
@@ -105,27 +79,108 @@
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "",
+      "abstract": "Rising inverter-based generation increases the need for indicators that show, from measurements alone, how close a power system is to instability. This paper estimates the power flow Jacobian from phasor measurement unit (PMU) data and pairs it with a covariance volatility indicator (CVI) for dynamic security assessment. The Jacobian is shown to be the map between the covariances of power injections and of bus voltages and angles. It is recovered from time-lagged covariances, which PMU noise does not bias. The CVI …",
       "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "cr-10.1016/j.apenergy.2026.129647",
-      "title": "Energy savings potential of solar PV vacuum glazing (SPVG) for window retrofits",
+      "id": "arxiv-2612.43939v1",
+      "title": "Economic Dispatch With Coordinated Computing and Cooling Demand Response From Data Centers",
       "authors": [
-        "Zhou Hao",
-        "Peng Jinqing",
-        "Wu Yupeng",
-        "Lu Lin"
+        "Ahmed Alfatlawi",
+        "Masoud H. Nazari"
       ],
-      "journal": "Applied Energy",
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
       "pubDate": "2026-12-27",
       "year": 2026,
-      "doi": "10.1016/j.apenergy.2026.129647",
-      "url": "https://doi.org/10.1016/j.apenergy.2026.129647",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "Crossref核心期刊目录",
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.43939v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.43939v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Data center flexibility is constrained by computing deadlines, cooling dynamics, and recovery requirements. This paper develops a convex, multi-period, network-constrained economic dispatch formulation coordinating generation with delay-tolerant computing and cooling demand. Workload conservation ensures completion of deferred tasks, while terminal thermal constraints enforce recovery of the facility's thermal state. A marginal valuation condition relates load-shifting benefits to nodal electricity prices, recovery…",
+      "candidateHint": "The framework is evaluated on the IEEE 39-bus system with a 700 MW data center load.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.43933v1",
+      "title": "Physics-Informed AI and Stochastic Hybrid Systems for Early Contingency Detection in Data Center-Integrated Power Grids",
+      "authors": [
+        "Ahmed Alfatlawi",
+        "Masoud H. Nazari"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-27",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.43933v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.43933v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "时序建模与机器学习"
+      ],
+      "abstract": "The integration of hyperscale data centers into electric power systems introduces new challenges for grid reliability and dynamic security. Computational workloads, cooling systems, power electronic interfaces and uninterruptible power supplies can produce rapid demand variations resembling physical or cyber-induced disturbances. This paper proposes a physics-informed spatio-temporal graph neural network method for early detection, identification and risk assessment of contingencies. Continuous grid and data center…",
+      "candidateHint": "The accuracy of the contingency detection method is validated on the modified IEEE 39-bus system with 700 MW of integrated data center.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.43305v1",
+      "title": "An Estimation-Based Disturbance Rejection Approach to Enhance the Performance of Modern Data Centers Supplying AI Workloads",
+      "authors": [
+        "Bijit Kumar Dey",
+        "Mohammed Tuhin Rana",
+        "Murti Salapaka"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-27",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.43305v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.43305v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Modern data centers (MDCs) house the computational infrastructure associated with artificial intelligence (AI). The AI workloads go back and forth between high- and low-intensity computational phases. Consequently, the power demanded by these MDCs varies rapidly. With the growing adoption of AI, this unique power signature of MDCs, and its effect on the power system, demand critical attention. In general, MDCs can operate in two distinct modes: grid-connected mode and islanded mode. In this paper, we analyze the is…",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.42628v1",
+      "title": "Adaptive Frequency Trajectory Envelopes for Scheduling Low-Inertia Power Systems With Frequency Security Guarantees",
+      "authors": [
+        "Danyang Xu",
+        "Zeyu Liu",
+        "Zhongda Chu",
+        "Kai Hou"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-26",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.42628v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.42628v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
       "domain": "硬科学",
       "topics": [
         "电力电量平衡与保供充裕度"
@@ -133,7 +188,7 @@
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "",
+      "abstract": "As renewable energy sources (RESs) progressively displace synchronous generators (SGs), declining system inertia makes it increasingly important to incorporate post-contingency frequency dynamics into power system scheduling. This paper proposes an adaptive frequency trajectory envelope (AFTE) method to construct a tractable inner approximation of the frequency nadir (FN) constraint directly from a high-order nonlinear system frequency response (SFR) model that explicitly captures heterogeneous unit dynamics, deadb…",
       "candidateHint": "",
       "citedBy": 0
     }
