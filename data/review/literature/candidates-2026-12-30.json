@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-30T10:08:02+08:00",
+  "candidateCount": 1,
+  "items": [
+    {
+      "id": "arxiv-2612.45550v1",
+      "title": "Machine Learning-Based Day-Ahead Renewable Curtailment Forecasting",
+      "authors": [
+        "Michael Galsim",
+        "Keyi Wang",
+        "Robert Mieth",
+        "Ahmed Aziz Ezzat"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-28",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.45550v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.45550v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合",
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "The growing integration of renewable energy resources into power systems has led to more frequent occurrences of renewable generation curtailment. Accurate, day-ahead curtailment forecasts can support operational planning and market decisions, but their usefulness depends on being generated prior to market closure, using only information available at forecast issuance. This study investigates the extent to which machine learning methods can directly forecast day-ahead renewable generation curtailment events using p…",
+      "candidateHint": "on the day before delivery for CAISO), 24 hourly curtailment predictions are generated for the following day (00:00-23:00) using only information available at forecast issuance.",
+      "citedBy": 0
+    }
+  ]
+}

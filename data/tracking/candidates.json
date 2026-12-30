@@ -3,6 +3,29 @@
   "asOf": "2026-12-30",
   "candidates": [
     {
+      "id": "lead-28d19d21c8ea65f73918",
+      "projectId": null,
+      "region": "gd",
+      "title": "广东首批22座重卡超充站投运 国家零碳公路运输通道任务如期完成",
+      "type": "投产",
+      "signals": [
+        "投产"
+      ],
+      "source": "粤港澳都市网",
+      "url": "https://www.ygacity.com/news/20261230/28576.html",
+      "published": "2026-12-30",
+      "firstSeen": "2026-12-30",
+      "evidence": [
+        {
+          "source": "粤港澳都市网",
+          "url": "https://www.ygacity.com/news/20261230/28576.html",
+          "published": "2026-12-30",
+          "firstSeen": "2026-12-30"
+        }
+      ],
+      "summary": "涉及投产。区分试产、投产和稳定运行。"
+    },
+    {
       "id": "lead-0afbce478e5dcfdcba47",
       "projectId": null,
       "region": "yn",

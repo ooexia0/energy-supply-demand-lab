@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T03:00:31+08:00",
+  "updatedAt": "2026-12-30T10:08:02+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
   "paperCount": 120,
-  "oaCount": 87,
+  "oaCount": 88,
   "papers": [
     {
       "id": "arxiv-2612.45191v1",
@@ -84,6 +84,35 @@
       ],
       "abstract": "Rising inverter-based generation increases the need for indicators that show, from measurements alone, how close a power system is to instability. This paper estimates the power flow Jacobian from phasor measurement unit (PMU) data and pairs it with a covariance volatility indicator (CVI) for dynamic security assessment. The Jacobian is shown to be the map between the covariances of power injections and of bus voltages and angles. It is recovered from time-lagged covariances, which PMU noise does not bias. The CVI …",
       "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.45550v1",
+      "title": "Machine Learning-Based Day-Ahead Renewable Curtailment Forecasting",
+      "authors": [
+        "Michael Galsim",
+        "Keyi Wang",
+        "Robert Mieth",
+        "Ahmed Aziz Ezzat"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-28",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.45550v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.45550v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "负荷预测与气象水文耦合",
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "The growing integration of renewable energy resources into power systems has led to more frequent occurrences of renewable generation curtailment. Accurate, day-ahead curtailment forecasts can support operational planning and market decisions, but their usefulness depends on being generated prior to market closure, using only information available at forecast issuance. This study investigates the extent to which machine learning methods can directly forecast day-ahead renewable generation curtailment events using p…",
+      "candidateHint": "on the day before delivery for CAISO), 24 hourly curtailment predictions are generated for the following day (00:00-23:00) using only information available at forecast issuance.",
       "citedBy": 0
     },
     {
@@ -3291,34 +3320,6 @@
       ],
       "methods": [
         "理论与机制分析"
-      ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 0
-    },
-    {
-      "id": "oazh-W3193243554",
-      "title": "南方（以广东起步）调频辅助服务市场卡特尔形成机理分析",
-      "authors": [
-        "Liang Yanjie",
-        "Chen Han Xing",
-        "娄素华",
-        "刘起兴"
-      ],
-      "journal": "《电力系统自动化》",
-      "pubDate": "2021-08-05",
-      "year": 2021,
-      "doi": "",
-      "url": "https://openalex.org/W3193243554",
-      "oaUrl": "",
-      "isOpenAccess": false,
-      "channel": "OpenAlex中文核心收录",
-      "domain": "软科学",
-      "topics": [
-        "电力市场机制与能源政策"
-      ],
-      "methods": [
-        "市场均衡与博弈分析"
       ],
       "abstract": "",
       "candidateHint": "",
