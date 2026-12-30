@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T10:06:22+08:00",
+  "updatedAt": "2026-12-30T19:55:21+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 1,
+  "matchedCount": 4,
   "items": [
     {
       "title": "Today in Energy",
@@ -28,6 +28,71 @@
       "keySentences": [
         "natural gas pipeline exports to Mexico and Canada, which averaged 9.5 Bcf/d in 2025, will average 10.1 Bcf/d in 2026 and 11.1 Bcf/d in 2027, mainly because of growing exports to Mexico."
       ]
+    },
+    {
+      "feedId": "arxiv_ai_power",
+      "publisher": "arXiv (AI & Power Infrastructure)",
+      "title": "Resilient Data Center Thermal Management: Cyberattacks and Real-Time Detection in Data-Center Cooling",
+      "url": "http://arxiv.org/abs/2612.45191v1",
+      "date": "2026-12-28",
+      "snippet": "The expansion of artificial intelligence and cloud services increases the need for secure, energy-efficient data-center cooling. However, false temperature readings or altered commands can change chiller power as the cooling plant responds, complicating attack assessment and detection. This paper develops a closed-loop",
+      "defaultHotspot": "aidc-power-2026",
+      "defaultTopics": [
+        "电力供需",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {},
+        "keySentences": []
+      },
+      "keySentences": []
+    },
+    {
+      "feedId": "arxiv_ai_power",
+      "publisher": "arXiv (AI & Power Infrastructure)",
+      "title": "Economic Dispatch With Coordinated Computing and Cooling Demand Response From Data Centers",
+      "url": "http://arxiv.org/abs/2612.43939v1",
+      "date": "2026-12-27",
+      "snippet": "Data center flexibility is constrained by computing deadlines, cooling dynamics, and recovery requirements. This paper develops a convex, multi-period, network-constrained economic dispatch formulation coordinating generation with delay-tolerant computing and cooling demand. Workload conservation ensures completion of ",
+      "defaultHotspot": "aidc-power-2026",
+      "defaultTopics": [
+        "电力供需",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {
+          "macro_power_energy": [
+            "700 MW"
+          ]
+        },
+        "keySentences": []
+      },
+      "keySentences": []
+    },
+    {
+      "feedId": "arxiv_ai_power",
+      "publisher": "arXiv (AI & Power Infrastructure)",
+      "title": "Physics-Informed AI and Stochastic Hybrid Systems for Early Contingency Detection in Data Center-Integrated Power Grids",
+      "url": "http://arxiv.org/abs/2612.43933v1",
+      "date": "2026-12-27",
+      "snippet": "The integration of hyperscale data centers into electric power systems introduces new challenges for grid reliability and dynamic security. Computational workloads, cooling systems, power electronic interfaces and uninterruptible power supplies can produce rapid demand variations resembling physical or cyber-induced di",
+      "defaultHotspot": "aidc-power-2026",
+      "defaultTopics": [
+        "电力供需",
+        "国际"
+      ],
+      "linkedPdfs": [],
+      "metrics": {
+        "mentions": {
+          "macro_power_energy": [
+            "700 MW"
+          ]
+        },
+        "keySentences": []
+      },
+      "keySentences": []
     }
   ]
 }

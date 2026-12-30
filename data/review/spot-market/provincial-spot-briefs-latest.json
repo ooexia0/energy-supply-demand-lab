@@ -1,10 +1,43 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T10:07:11+08:00",
+  "updatedAt": "2026-12-30T19:55:38+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 10,
+  "matchedCount": 13,
   "items": [
+    {
+      "sourcePortal": "华中能源监管局",
+      "publisher": "国家能源局华中监管局",
+      "region": "江西",
+      "title": "江西电力现货市场转入正式运行",
+      "url": "https://hzj.nea.gov.cn/dtyw/jgdt/202612/t20261230_315370.html",
+      "date": "2026-12-30",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
+    {
+      "sourcePortal": "四川能源监管办",
+      "publisher": "国家能源局四川监管办",
+      "region": "四川",
+      "title": "30 2026-12 四川能源监管办约谈相关发电企业进一步规范电力市场秩序",
+      "url": "https://scb.nea.gov.cn/dtyw/jgdt/202612/t20261230_315345.html",
+      "date": "2026-12-30",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
+    {
+      "sourcePortal": "福建能源监管办",
+      "publisher": "国家能源局福建监管办",
+      "region": "福建",
+      "title": "30 2026-12 福建能源监管办深化电力市场数字化监管应用",
+      "url": "https://fjb.nea.gov.cn/dtyw/jgdt/202612/t20261230_315337.html",
+      "date": "2026-12-30",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
     {
       "sourcePortal": "山西能源监管办",
       "publisher": "国家能源局山西监管办",
