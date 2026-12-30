@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "weekTag": "2026-W53",
-  "windowStart": "2026-12-24",
-  "windowEnd": "2026-12-30",
+  "windowStart": "2026-12-25",
+  "windowEnd": "2026-12-31",
   "allowedAutoPublishScopes": [
     "digest",
     "policies",
@@ -17,61 +17,12 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 40,
+    "digest7d": 41,
     "views7d": 102,
     "policies7d": 3
   },
   "population": {
     "digest": [
-      {
-        "id": "2026-12-24:电力法修订草案将电力市场单列专章 统一电力市场法治根基加快筑牢",
-        "sha256": "520d61835c42488c85731d87e46848883777a0557d50b12fb17e1d59ca1e77a7",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#0",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:海南印发电力零售市场实施细则 中长期现货零售规则齐备",
-        "sha256": "f6d7ca3a43e74e552f033fef9d281095e8b65c94bfe60fbc4475b0282222c5d6",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:国家能源局建立新型电网建设调度协调机制 部署2027年工作",
-        "sha256": "5add123ac72e5faedc5b3127e6d1c08861a7dfb51749a7fbb12006f230a079aa",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#3",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:湖南积极应对入冬首轮低温雨雪冰冻 度冬保供进入实战检验期",
-        "sha256": "6147038bfd99067086cc67c8bfb42683c9ef5f2e1a12b3d9d9229d634ebd8b2d",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:东北三省冬季负荷屡创新高 区域互济与省间现货协同保供",
-        "sha256": "0d33756435ee77880534b31391e638a7bc1ddfa704719d7a355d142d18da0def",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#5",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:11月末港口5500大卡动力煤价1016元/吨 环比微涨1元",
-        "sha256": "20de7e359682f6b7bfbe1cdd4aa01b0f51179a0ac112ebac37fdb436250b3a5a",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#6",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2026-12-24:霍尔木兹海峡四艘油轮遇袭 国际油价当日回落约3%",
-        "sha256": "0bdd692548497ccbec1d8ac30f50689096157817623dcc49a36bf3347dcb0c2d",
-        "publishedAt": "2026-12-24T02:04:40+08:00",
-        "origin": "digest/2026-12-24.json#7",
-        "basis": "autoPublication"
-      },
       {
         "id": "2026-12-25:全国发电装机达42.0亿千瓦 利用小时同比下降224小时",
         "sha256": "6139129ba9139effc9d3703e5e781e2c625e0943fcc1ae1de0a6046d4e32f5b9",
@@ -301,6 +252,62 @@
         "sha256": "0e8762fd72e462e1dd42004ab0c96bc60093cacafea89958873bc3c0b5f1a65f",
         "publishedAt": "2026-12-30T03:00:31+08:00",
         "origin": "digest/2026-12-30.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安徽铜陵电厂二期两台百万千瓦机组启动建设",
+        "sha256": "b43c9dd0eaa840494164f55f816abd5b5d08e0ca0566d81665a149ef5aebd275",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古电力集团六座独立新型储能电站全部投运",
+        "sha256": "9b247f0ccc96a3989affa2420d5d897ef1a0cc65dbbe9320f859fc0f1db494ba",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安庆电厂三期首台百万千瓦机组投产，华东兜底保供能力增强",
+        "sha256": "92f0b818dd1984aa2b428fec73475027a9780f18989988d661d853fd9461b850",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:11月全国绿证核发量环比增52%，交易量同比仍降",
+        "sha256": "f5379e55290a36a02105855806fcdffbbac3cb2513cb13e820f8bd6e8e60b98e",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:国家能源局印发抽水蓄能高质量发展指导意见",
+        "sha256": "a8f7422daff65c0b48a23d3bd71363fbe0213f0e7b32be8608695b0d9241a4d0",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古部署绿电直连，2027年新增新能源3000万千瓦",
+        "sha256": "a22b089afd109b73f72e7320a0c40ee81319179167a77e951cc960f0cc90627f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:山西力争2030年电力外送能力达4562万千瓦",
+        "sha256": "b4d0eca950184d447fb9bc9b138968d86cbab14d97b6c5efce8e9e42ca30899f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:霍尔木兹海峡多艘油轮起火，航运风险上升",
+        "sha256": "514751a1d619e587d130587fd018859db2630dbf1d638bccfe0bbb001f3705d1",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#7",
         "basis": "autoPublication"
       }
     ],
@@ -1045,9 +1052,7 @@
     ]
   },
   "unmatchedReceipts": {
-    "digest": [
-      "digest/2026-12-24.json#2"
-    ],
+    "digest": [],
     "views": [
       "views/2026-12-26.json#23",
       "views/2026-12-26.json#24",
@@ -1058,7 +1063,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 40
+      "denominator": 41
     },
     "views": {
       "sampled": 5,
@@ -1155,31 +1160,6 @@
       "publisher": "证券之星"
     },
     {
-      "title": "湖南积极应对入冬首轮低温雨雪冰冻 度冬保供进入实战检验期",
-      "summary": "入冬以来首轮低温雨雪冰冻天气来袭，湖南迎峰度冬保供进入实战检验阶段。近日湖南迎来持续时间长、冻雨量大、雨雪相态多、影响范围广的低温雨雪冰冻过程，部分地区出现暴雪和冻雨叠加，对电网安全运行和电力可靠供应形成较大考验。湖南能源监管办启动全省供电保障应急机制，督促供电企业落实防冻融冰方案和应急值守制度；国网湖南省电力公司对14个市州公司全面督导，对前期梳理的2317个度冬风险台区开展现场核查和成效检验。当前保供重点在民生用电、重要用户和配网抗冰，需持续关注后续天气过程及春节前后负荷变化。",
-      "topics": [
-        "电力供需"
-      ],
-      "sources": [
-        {
-          "title": "湖南迎战首轮低温雨雪冰冻 保供电部署进入实战检验期",
-          "publisher": "国家能源局",
-          "date": "2026-12-23 14:25",
-          "url": "https://www.nea.gov.cn/20261223/d8ddee874bec4ddb901e34f7dd39307b/c.html"
-        }
-      ],
-      "region": "湖南",
-      "hotspot": "winter-supply-2026",
-      "publishedAt": "2026-12-24T02:04:40+08:00",
-      "sha256": "6147038bfd99067086cc67c8bfb42683c9ef5f2e1a12b3d9d9229d634ebd8b2d",
-      "origin": "digest/2026-12-24.json#4",
-      "basis": "autoPublication",
-      "date": "2026-12-24",
-      "id": "2026-12-24:湖南积极应对入冬首轮低温雨雪冰冻 度冬保供进入实战检验期",
-      "url": "https://www.nea.gov.cn/20261223/d8ddee874bec4ddb901e34f7dd39307b/c.html",
-      "publisher": "国家能源局"
-    },
-    {
       "title": "内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
       "summary": "近日，中国电建承建的内蒙古乌海20万千瓦/80万千瓦时电网侧储能电站完成“三充三放”试验，具备商业运行条件，成为国内装机规模最大的半固态锂电池电网侧独立新型储能项目。配套建设160个储能电池舱、40个变流升压一体舱及一座220千伏升压站，接入五虎山500千伏变电站，单次最大放电量80万千瓦时。项目投运后每年可向电网输送清洁电量约2.5亿千瓦时，节约标准煤7.5万吨、减排二氧化碳20.5万吨。电站将与周边储能集群联动，发挥削峰填谷、调频调压、紧急备用等功能，为蒙西电网迎峰度冬和新能源消纳提供支撑。",
       "topics": [
@@ -1205,6 +1185,31 @@
       "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
       "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html",
       "publisher": "中国能源新闻网"
+    },
+    {
+      "title": "安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "summary": "12月19日，安徽省遭遇强降雪，部分过境输电通道线路受覆冰影响，电网安全运行和民生用电保障面临考验。华东能源监管局第一时间赴安徽电力应急指挥中心开展联合值班值守，会同电力调度运行人员实时会商，紧盯气象预警、电网负荷、线路覆冰监测及故障处置动态，滚动研判电力供需和电网安全风险，同步核查应急响应、抢修力量、物资储备和重点线路特巡落实情况。此次强降雪与输电通道覆冰叠加，对跨省电力互济和设备运维提出更高要求，需持续做好融冰除险和故障抢修恢复，保障电网安全稳定运行。",
+      "topics": [
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "华东能源监管局做好雨雪冰冻天气应急值守工作",
+          "publisher": "国家能源局",
+          "date": "2026-12-29 17:39",
+          "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html"
+        }
+      ],
+      "region": "安徽",
+      "hotspot": "winter-supply-2026",
+      "publishedAt": "2026-12-30T03:00:31+08:00",
+      "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+      "origin": "digest/2026-12-30.json#4",
+      "basis": "autoPublication",
+      "date": "2026-12-30",
+      "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html",
+      "publisher": "国家能源局"
     }
   ],
   "sampledViews": [
