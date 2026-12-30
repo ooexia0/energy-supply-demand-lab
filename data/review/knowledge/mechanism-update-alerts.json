@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scannedAt": "2026-12-22T23:37:10Z",
+  "scannedAt": "2026-12-29T23:59:49Z",
   "lookbackCutoffDate": "2026-09-11",
   "mechanismFileSha256Unchanged": true,
   "totalCardsScanned": 15,
@@ -263,6 +263,17 @@
       "leadAuthor": "项目负责人 / 团队指定供需业务研究员",
       "notice": "新规或近期政策可能涉及本卡制度主题，请主笔人与校对人复核确认（系统严禁自动改写线上已核准正文）",
       "matchedPolicies": [
+        {
+          "policyId": "auto-df169b70d902b0d4",
+          "policyDate": "2026-12-21",
+          "policyTitle": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+          "policyUrl": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html",
+          "isNewerThanCardVerification": true,
+          "matchedKeywords": [
+            "绿色电力证书"
+          ],
+          "matchedDocCodes": []
+        },
         {
           "policyId": "auto-5c0d304b3ca320db",
           "policyDate": "2026-12-17",

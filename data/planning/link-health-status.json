@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T23:37:26Z",
+  "checkedAt": "2026-12-30T00:00:05Z",
   "mode": "live",
   "totalPlansChecked": 61,
-  "brokenDirectLinksCount": 6,
+  "brokenDirectLinksCount": 5,
   "byId": {
     "CN-NAT-01": {
       "status": "ok",
@@ -18,8 +18,8 @@
       "httpStatus": 405
     },
     "CN-NAT-04": {
-      "status": "ok",
-      "httpStatus": 200
+      "status": "ok_bot_filtered",
+      "httpStatus": 405
     },
     "CN-PROV-GD": {
       "status": "timeout_or_unreachable",
@@ -38,8 +38,8 @@
       "httpStatus": 0
     },
     "CN-PROV-HI": {
-      "status": "broken_use_archive",
-      "httpStatus": 400
+      "status": "timeout_or_unreachable",
+      "httpStatus": 0
     },
     "CN-PROV-JS": {
       "status": "ok_bot_filtered",
@@ -114,16 +114,16 @@
       "httpStatus": 200
     },
     "INTL-T1-09": {
-      "status": "timeout_or_unreachable",
-      "httpStatus": 0
+      "status": "ok",
+      "httpStatus": 200
     },
     "INTL-T1-10": {
       "status": "ok",
       "httpStatus": 200
     },
     "INTL-T1-11": {
-      "status": "ok",
-      "httpStatus": 200
+      "status": "timeout_or_unreachable",
+      "httpStatus": 0
     },
     "INTL-T1-12": {
       "status": "ok",
@@ -246,8 +246,8 @@
       "httpStatus": 403
     },
     "INTL-T2-23": {
-      "status": "ok_bot_filtered",
-      "httpStatus": 403
+      "status": "ok",
+      "httpStatus": 200
     }
   }
 }
