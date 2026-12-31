@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T10:22:55+08:00",
+  "updatedAt": "2026-12-31T20:46:22+08:00",
   "designPolicy": "一期仅允许基于结构化规则精确映射的四类机械可验证关系入图，严禁未经核验的自由文本猜测三元组进入线上图谱。",
   "categorySummary": {
     "region": {
@@ -21,7 +21,7 @@
     },
     "policy_mechanism": {
       "label": "市场机制与国家能源电力政策文件",
-      "count": 192
+      "count": 194
     },
     "literature_report": {
       "label": "核心学术期刊与权威研究机构及旗舰报告",
@@ -32,7 +32,7 @@
       "count": 287
     }
   },
-  "totalEntities": 643,
+  "totalEntities": 645,
   "phase1DeterministicRelations": [
     {
       "relationId": "REL-METRIC-BELONGS-TO",
@@ -1358,6 +1358,15 @@
           "加工增值免关税"
         ],
         "subType": "mechanism"
+      },
+      {
+        "id": "POL-DOC-auto-1fc8c4719069d8e5",
+        "policyId": "auto-1fc8c4719069d8e5",
+        "name": "国家能源局 国家矿山安全监察局关于印发《煤矿智能化建设指南（2026年）》的通知",
+        "docNumber": "国能发煤炭〔2026〕115号",
+        "date": "2026-12-31",
+        "category": "supply",
+        "subType": "official_document"
       },
       {
         "id": "POL-DOC-auto-b6cdf777b17a4156",
@@ -2839,6 +2848,12 @@
         "id": "POL-REF-国能发煤炭-2025-86号",
         "name": "前序引用政策文件（国能发煤炭〔2025〕86号）",
         "docNumber": "国能发煤炭〔2025〕86号",
+        "subType": "predecessor_cited_document"
+      },
+      {
+        "id": "POL-REF-国能发煤炭规-2021-29号",
+        "name": "前序引用政策文件（国能发煤炭规〔2021〕29号）",
+        "docNumber": "国能发煤炭规〔2021〕29号",
         "subType": "predecessor_cited_document"
       },
       {

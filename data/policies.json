@@ -26,9 +26,9 @@
   ],
   "sync": {
     "status": "partial",
-    "lastAttempt": "2026-12-31T09:51:37+08:00",
+    "lastAttempt": "2026-12-31T20:20:58+08:00",
     "lastSuccess": "2026-12-14T17:38:43+08:00",
-    "message": "已检查8/8个栏目，新增0份待研判政策。",
+    "message": "已检查8/8个栏目，新增1份待研判政策。",
     "sources": [
       {
         "id": "ndrc-notices",
@@ -49,7 +49,7 @@
         "id": "ndrc-rules",
         "name": "国家发展改革委 · 规范性文件",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/index.html",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -64,7 +64,7 @@
         "id": "ndrc-orders",
         "name": "国家发展改革委 · 部门规章",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/index.html",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -79,7 +79,7 @@
         "id": "ndrc-plans",
         "name": "国家发展改革委 · 规划文本",
         "url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/index.html",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
         "checked": 25,
         "added": 0,
         "pagesChecked": 1,
@@ -109,9 +109,9 @@
         "id": "nea-home",
         "name": "国家能源局 · 本部正式文件",
         "url": "https://www.nea.gov.cn/",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
-        "checked": 31,
-        "added": 0,
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
+        "checked": 30,
+        "added": 1,
         "pagesChecked": 1,
         "status": "ok",
         "message": "已检查1页官方目录"
@@ -120,7 +120,7 @@
         "id": "nea-index",
         "name": "国家能源局贵州监管办 · 国家政策索引",
         "url": "https://gzb.nea.gov.cn/xxgk/zcfg/",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -131,7 +131,7 @@
         "id": "gov-mirror",
         "name": "生态环境部 · 国务院有关文件",
         "url": "https://www.mee.gov.cn/zcwj/gwywj/",
-        "lastSuccess": "2026-12-31T09:51:37+08:00",
+        "lastSuccess": "2026-12-31T20:20:58+08:00",
         "checked": 15,
         "added": 0,
         "pagesChecked": 1,
@@ -145,6 +145,37 @@
     ]
   },
   "items": [
+    {
+      "id": "auto-1fc8c4719069d8e5",
+      "title": "国家能源局 国家矿山安全监察局关于印发《煤矿智能化建设指南（2026年）》的通知",
+      "category": "supply",
+      "issuer": "发文机关待复核",
+      "number": "国能发煤炭〔2026〕115号",
+      "date": "2026-12-31",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-20",
+      "url": "https://www.nea.gov.cn/20261231/cda3e05a67194bb3b155c4559d5529cb/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [],
+      "highlightKind": "自动定位原文片段",
+      "impact": "条款的适用范围、实施时间及对供需研究的影响待核读。",
+      "reviewStatus": "pending",
+      "locator": "官方正文或所附政策文件",
+      "interpretations": {
+        "official": [
+          {
+            "kind": "答记者问",
+            "type": "答记者问",
+            "title": "国家能源局煤炭司负责同志就《煤矿智能化建设指南（2026年）》答记者问",
+            "source": "国家能源局",
+            "date": "2026-12-31",
+            "summary": "近日，国家能源局、国家矿山安监局联合修订印发了《煤矿智能化建设指南（2026年）》（国能发煤炭〔2026〕115号，以下简称《建设指南》）。为做好《建设指南》的贯彻落实，记者采访了国家能源局煤炭司负责同志。 答：煤矿智能化建设指南。",
+            "url": "https://www.nea.gov.cn/20261231/a60f1f7ef86740a1bbcd422acb4e9fa1/c.html"
+          }
+        ],
+        "expert": []
+      }
+    },
     {
       "id": "auto-b6cdf777b17a4156",
       "title": "国家能源局关于印发《电力领域新业态并网技术经济规范（暂行）》的通知",
@@ -248,6 +279,18 @@
             "title": "建立并网技术经济规范体系 推动电力领域新业态规模化发展——《电力领域新业态并网技术经济规范（暂行）》解读之三",
             "summary": "源网荷储一体化、绿电直连、智能微电网、新能源接入增量配电网等电力领域新业态，是推动能源生产消费方式变革、加快构建新型电力系统的重要载体，其健康发展关系到新能源高水平消纳、用户绿电消费保障和电力系统安全稳定运行。近日。",
             "url": "https://www.nea.gov.cn/20261231/a6d81ae74c9f4c99813275024b04e4f8/c.html"
+          },
+          {
+            "speaker": "国家能源局特邀专家",
+            "org": "国家能源局特邀专家",
+            "author": "",
+            "role": "",
+            "orgType": "国家级规划院与智库",
+            "source": "国家能源局",
+            "date": "2026-12-31",
+            "title": "电力领域新业态并网规范出台",
+            "summary": "12月29日，国家能源局发布《电力领域新业态并网技术经济规范（暂行）》（以下简称《规范》），首次将源网荷储资源作为整体在并网环节予以规范，标志着电力新业态并网管理迈入系统化、规范化阶段。 国家能源局有关负责人表示，近年来，我国新能源规模高速增长，占比快速提升。",
+            "url": "https://www.nea.gov.cn/20261231/2b41d66429e448beb23d769d092f4851/c.html"
           }
         ]
       }
