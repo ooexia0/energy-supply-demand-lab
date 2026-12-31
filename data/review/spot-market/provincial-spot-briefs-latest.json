@@ -1,10 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T02:34:05+08:00",
+  "updatedAt": "2026-12-31T10:22:26+08:00",
   "lookbackDays": 10,
   "portalsPolled": 13,
-  "matchedCount": 11,
+  "matchedCount": 12,
   "items": [
+    {
+      "sourcePortal": "浙江能源监管办",
+      "publisher": "国家能源局浙江监管办",
+      "region": "浙江",
+      "title": "浙江能源监管办修订印发《浙江电力市场监管实施办法》及配套...",
+      "url": "https://zjb.nea.gov.cn/dtyw/jgdt/202612/t20261231_315382.html",
+      "date": "2026-12-31",
+      "linkedPdfs": [],
+      "metrics": {},
+      "keySentences": []
+    },
     {
       "sourcePortal": "华中能源监管局",
       "publisher": "国家能源局华中监管局",
