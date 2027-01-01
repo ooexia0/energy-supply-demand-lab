@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2027-01-01T10:04:43+08:00",
+  "candidateCount": 2,
+  "items": [
+    {
+      "id": "arxiv-2612.49457v1",
+      "title": "From One Request to a Planning Report: A Multi-Agent LLM Workflow for Large-Load Interconnection Studies across Steady-State, Phasor and EMT Tools",
+      "authors": [
+        "Tianqi Hong"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-30",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.49457v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.49457v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "Transmission interconnection studies for large loads, such as data center campuses, typically require multiple engineering specialists and simulation tools. This work demonstrates an end-to-end autonomous transmission planning framework driven by large language model (LLM) agents, integrating steady-state, phasor-domain dynamic, and electromagnetic transient (EMT) analyses. A master agent interprets study requirements, formulates a study plan, coordinates specialist agents, and synthesizes their findings into a uni…",
+      "candidateHint": "The framework is demonstrated through a 300 MW large-load interconnection study on the public ACTIVSg200 transmission network.",
+      "citedBy": 0
+    },
+    {
+      "id": "arxiv-2612.49254v1",
+      "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+      "authors": [
+        "Nikolaos Pavlidis",
+        "Christos L. Athanasiadis",
+        "Vasileios Perifanis",
+        "Pavlos S. Efraimidis"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-30",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.49254v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.49254v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "Non-Technical Losses (NTLs), such as electricity theft or metering irregularities, remain a persistent challenge for power distribution systems, leading to substantial financial losses and operational inefficiencies. In this study, we extend previous work on NTL detection by incorporating explainable machine learning (ML) techniques and evaluating emerging model architectures. Using a real-world dataset from the Hellenic Electricity Distribution Network Operator (HEDNO), we perform an in-depth analysis of consumpti…",
+      "candidateHint": "",
+      "citedBy": 0
+    }
+  ]
+}
