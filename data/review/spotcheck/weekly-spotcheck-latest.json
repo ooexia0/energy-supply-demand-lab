@@ -17,7 +17,7 @@
     "views": 38
   },
   "recentPublishedCounts": {
-    "digest7d": 42,
+    "digest7d": 35,
     "views7d": 102,
     "policies7d": 3
   },
@@ -266,55 +266,6 @@
         "sha256": "514751a1d619e587d130587fd018859db2630dbf1d638bccfe0bbb001f3705d1",
         "publishedAt": "2026-12-31T02:34:30+08:00",
         "origin": "digest/2026-12-31.json#7",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:抽水蓄能高质量发展指导意见印发 长时调节电源定位明确",
-        "sha256": "84671c703cedd091fc23aff18affad37689b09491d2f6b77ba81aaa24626adb8",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#0",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:电力新业态并网规范出台 源网荷储整体纳入并网管理",
-        "sha256": "ec383bcbfc64163893131c5f08290088eab10606967bc6e9ae13f265cf8ff7f2",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#1",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:前11月可再生能源装机占比61.3% 光伏装机超煤电",
-        "sha256": "d2d1c7fd13ce739469121d64d1d8d8b560a8b50213b72b8ac3465694c39e51d4",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#2",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:全国电力市场交易电量突破7万亿千瓦时 同比增长18.7%",
-        "sha256": "9b200d42ace0d9fe3832fe79f81e2ef04f9439aa683cab59daec741632e5ed94",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#3",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:国内核电零碳电力交易首单签约 核电绿色属性获认证",
-        "sha256": "59483d0ae36eb33e27e5a66b3118e94df7ccc75361318e962e38f3dff56ff920",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#4",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:美国Xcel能源签署4.4吉瓦算力中心供电协议",
-        "sha256": "9e6400c093e64e6d610a9fa0c68431075246473aa2607123df516ca72d88a47e",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#6",
-        "basis": "autoPublication"
-      },
-      {
-        "id": "2027-01-01:新疆强化迎峰度冬电煤调度 严防缺煤停机和停热",
-        "sha256": "73a078950e2c0c2429be86b0327f68b79ca5ac49c94e657e2543a470f17cc50c",
-        "publishedAt": "2027-01-01T02:55:51+08:00",
-        "origin": "digest/2027-01-01.json#8",
         "basis": "autoPublication"
       }
     ],
@@ -1059,7 +1010,15 @@
     ]
   },
   "unmatchedReceipts": {
-    "digest": [],
+    "digest": [
+      "digest/2027-01-01.json#0",
+      "digest/2027-01-01.json#1",
+      "digest/2027-01-01.json#2",
+      "digest/2027-01-01.json#3",
+      "digest/2027-01-01.json#4",
+      "digest/2027-01-01.json#6",
+      "digest/2027-01-01.json#8"
+    ],
     "views": [
       "views/2026-12-26.json#23",
       "views/2026-12-26.json#24",
@@ -1070,7 +1029,7 @@
   "coverage": {
     "digest": {
       "sampled": 5,
-      "denominator": 42
+      "denominator": 35
     },
     "views": {
       "sampled": 5,

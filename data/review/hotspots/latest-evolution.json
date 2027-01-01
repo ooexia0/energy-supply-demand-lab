@@ -1,5 +1,5 @@
 {
-  "executedAt": "2027-01-01T02:04:43Z",
+  "executedAt": "2027-01-01T12:56:06Z",
   "latestDigestDate": "2027-01-01",
   "windowDays": 32,
   "totalTopics": 4,
@@ -18,10 +18,10 @@
     {
       "id": "hormuz-2026",
       "title": "霍尔木兹海峡局势对能源电力供需的影响",
-      "updated": "2026-12-31",
-      "latestLinkedDate": "2026-12-31",
-      "timelineCount": 48,
-      "sourcesCount": 79
+      "updated": "2027-01-01",
+      "latestLinkedDate": "2027-01-01",
+      "timelineCount": 49,
+      "sourcesCount": 80
     },
     {
       "id": "winter-supply-2026",

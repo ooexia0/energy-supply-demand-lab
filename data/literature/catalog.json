@@ -1,10 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T10:49:11+08:00",
+  "updatedAt": "2027-01-01T20:55:47+08:00",
   "positioningNote": "本库定位为“学术文献题录摘要自动跟踪与人工参数录入辅助”：受国内核心期刊普遍不开放全文的客观约束，自动流程仅归集题录、标注研究主题与方法标签，并将开放摘要中出现的数值作为候选提示；正式技术经济基准参数须核对全文或公开权威报告附表后通过 data/ingest/ 标准模板录入。",
   "paperCount": 120,
   "oaCount": 90,
   "papers": [
+    {
+      "id": "arxiv-2612.50094v1",
+      "title": "Grakone: A GPU-Native Differentiable Conic Solver for Decision-Focused Learning in Power Systems",
+      "authors": [
+        "Hongzhang Sheng",
+        "Tingwei Cao",
+        "Dunjian Xie",
+        "Yan Xu"
+      ],
+      "journal": "arXiv Preprint (Power & AI Infrastructure)",
+      "pubDate": "2026-12-31",
+      "year": 2026,
+      "doi": "",
+      "url": "http://arxiv.org/abs/2612.50094v1",
+      "oaUrl": "http://arxiv.org/pdf/2612.50094v1",
+      "isOpenAccess": true,
+      "channel": "arXiv开放预印本",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "随机与概率规划优化",
+        "实测数据与案例复盘"
+      ],
+      "abstract": "Decision-focused learning has emerged as a new paradigm for power system decision-making, where prediction models are trained to improve downstream decision quality. Its training generally involves two steps: forward optimization under predicted parameters, and backward differentiation to obtain training gradients. However, this process is computationally expensive and may yield numerically unstable gradients at near-degenerate solutions. To address these challenges, this paper proposes and open-sources Grakone, a …",
+      "candidateHint": "",
+      "citedBy": 0
+    },
     {
       "id": "arxiv-2612.49457v1",
       "title": "From One Request to a Planning Report: A Multi-Agent LLM Workflow for Large-Load Interconnection Studies across Steady-State, Phasor and EMT Tools",
@@ -3292,34 +3321,6 @@
       "abstract": "The global shift toward sustainable energy solutions emphasises the urgent need to harness renewable sources for green hydrogen production, presenting a critical opportunity in the transition to a low-carbon economy. Despite its potential, integrating renewable energy with electrolysis to produce green hydrogen faces significant technological and economic challenges, particularly in achieving high efficiency and cost-effectiveness at scale. This review systematically examines the latest advancements in electrolysis…",
       "candidateHint": "",
       "citedBy": 560
-    },
-    {
-      "id": "oa-10.1016/j.apenergy.2024.123749",
-      "title": "Integrating system dynamics and agent-based modeling: A data-driven framework for predicting electric vehicle market penetration and GHG emissions reduction under various incentives scenarios",
-      "authors": [
-        "Weipeng Zhan",
-        "Zhenpo Wang",
-        "Junjun Deng",
-        "Peng Liu"
-      ],
-      "journal": "Applied Energy",
-      "pubDate": "2024-06-27",
-      "year": 2024,
-      "doi": "10.1016/j.apenergy.2024.123749",
-      "url": "https://doi.org/10.1016/j.apenergy.2024.123749",
-      "oaUrl": "https://eprints.whiterose.ac.uk/id/eprint/224170/1/Integrating%20System%20Dynamics%20and%20Agent-Based%20Modeling.pdf",
-      "isOpenAccess": true,
-      "channel": "OpenAlex高被引检索",
-      "domain": "硬科学",
-      "topics": [
-        "数据中心与新型负荷特性"
-      ],
-      "methods": [
-        "理论与机制分析"
-      ],
-      "abstract": "",
-      "candidateHint": "",
-      "citedBy": 55
     }
   ]
 }

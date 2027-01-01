@@ -1,10 +1,65 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T10:03:18+08:00",
+  "updatedAt": "2027-01-01T20:54:26+08:00",
   "lookbackDays": 4,
   "feedsPolled": 9,
-  "matchedCount": 1,
+  "matchedCount": 2,
   "items": [
+    {
+      "feedId": "carbon_brief",
+      "publisher": "Carbon Brief",
+      "title": "Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026",
+      "url": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026",
+      "date": "2027-01-01",
+      "snippet": "UK electricity demand rose for the third year in a row in 2026, after electric vehicle (EV) use surged, data… The post Analysis: EVs, data centres and summer heat lifts UK electricity use again in 2026 appeared first on Carbon Brief .",
+      "defaultHotspot": "",
+      "defaultTopics": [
+        "电力供需",
+        "新能源",
+        "国际"
+      ],
+      "linkedPdfs": [
+        "https://assets.publishing.service.gov.uk/media/6b225beafb80a545f4290ec9/Energy_Trends_December_2026.pdf",
+        "https://assets.publishing.service.gov.uk/media/6aba61e2fe72ed1e2b02f136/Energy_Trends_September_2026.pdf"
+      ],
+      "metrics": {
+        "mentions": {
+          "macro_power_energy": [
+            "269TWh",
+            "7TWh",
+            "94TWh",
+            "2TWh",
+            "22TWh",
+            "41TWh",
+            "91TWh",
+            "4TWh",
+            "8TWh",
+            "2.1TWh"
+          ],
+          "efficiency_ratio": [
+            "34.3% share"
+          ]
+        },
+        "keySentences": [
+          "The UK set new records for electricity generation from wind (up 7TWh to 94TWh), solar (up 2TWh to 22TWh) and biomass (up marginally to 41TWh).",
+          "Electricity generated from renewables rose by 6.0 per cent to reach 38.2 TWh, driven by increases in both solar (to 8.3 TWh) and wind (to 18.5 TWh) generation.",
+          "Gas-power generation fell slightly (down 2TWh to 91TWh), meaning it has been overtaken by wind as the single-largest source of electricity.",
+          "Based on figures from real-estate firm CBRE , which says data-centre demand grew by more than 200 megawatts (MW) in 2026, Carbon Brief estimates that their electricity usage could have risen by roughly 0.9TWh – similar to Neso’s estimate of 0.8TWh.",
+          "Chart 4.1 UK demand for natural gas (Energy Trends Table 4.1) Demand for natural gas reached a record low of 92 TWh in Quarter 3 2026, down from 104 TWh in Quarter 3 2025 with demand by final consumers falling 19 per cent.",
+          "Total electricity generation rose by 3.2 per cent to 67.9 TWh, and net imports fell by 16 per cent to 6.8 TWh.",
+          "Domestic (household) consumption fell by 2.1 per cent to 20.1 TWh; consumption by commercial and other users rose by 0.3 per cent to 20.3 TWh.",
+          "Net imports fell as total imports decreased by 11 per cent to 10.5 TWh and outweighed the 0.4 per cent fall in exports to 3.7 TWh."
+        ]
+      },
+      "keySentences": [
+        "The UK set new records for electricity generation from wind (up 7TWh to 94TWh), solar (up 2TWh to 22TWh) and biomass (up marginally to 41TWh).",
+        "Electricity generated from renewables rose by 6.0 per cent to reach 38.2 TWh, driven by increases in both solar (to 8.3 TWh) and wind (to 18.5 TWh) generation.",
+        "Gas-power generation fell slightly (down 2TWh to 91TWh), meaning it has been overtaken by wind as the single-largest source of electricity.",
+        "Based on figures from real-estate firm CBRE , which says data-centre demand grew by more than 200 megawatts (MW) in 2026, Carbon Brief estimates that their electricity usage could have risen by roughly 0.9TWh – similar to Neso’s estimate of 0.8TWh.",
+        "Chart 4.1 UK demand for natural gas (Energy Trends Table 4.1) Demand for natural gas reached a record low of 92 TWh in Quarter 3 2026, down from 104 TWh in Quarter 3 2025 with demand by final consumers falling 19 per cent.",
+        "Total electricity generation rose by 3.2 per cent to 67.9 TWh, and net imports fell by 16 per cent to 6.8 TWh."
+      ]
+    },
     {
       "title": "Today in Energy",
       "publisher": "U.S. EIA",
