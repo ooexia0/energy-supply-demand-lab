@@ -1,21 +1,80 @@
 {
-  "generatedAt": "2027-01-01T10:04:43+08:00",
-  "candidateCount": 2,
+  "generatedAt": "2027-01-01T10:49:11+08:00",
+  "candidateCount": 10,
   "items": [
     {
-      "id": "arxiv-2612.49457v1",
-      "title": "From One Request to a Planning Report: A Multi-Agent LLM Workflow for Large-Load Interconnection Studies across Steady-State, Phasor and EMT Tools",
+      "id": "cr-10.1016/j.gloei.2026.07.008",
+      "title": "Integrated microgrid control, energy storage optimization, and wireless power transfer for renewable-powered electric vehicle ecosystems: a comprehensive review",
       "authors": [
-        "Tianqi Hong"
+        "Tekumalla Dinesh Varma",
+        "Bajpai Prabodh",
+        "Kishore Nudurupati Krishna",
+        "Pullaguram Deepak Reddy"
       ],
-      "journal": "arXiv Preprint (Power & AI Infrastructure)",
-      "pubDate": "2026-12-30",
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-08-26",
       "year": 2026,
-      "doi": "",
-      "url": "http://arxiv.org/abs/2612.49457v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.49457v1",
+      "doi": "10.1016/j.gloei.2026.07.008",
+      "url": "https://doi.org/10.1016/j.gloei.2026.07.008",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.07.008",
       "isOpenAccess": true,
-      "channel": "arXiv开放预印本",
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性",
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1016/j.gloei.2026.06.006",
+      "title": "A comprehensive review of machine learning-based battery management and solar electric vehicle charging systems for intelligent energy management",
+      "authors": [
+        "Vasistakanth Purusottam",
+        "Kavya Santhoshi B.",
+        "Ravi Kishore D."
+      ],
+      "journal": "Global Energy Interconnection (全球能源互联网英文版)",
+      "pubDate": "2026-08-11",
+      "year": 2026,
+      "doi": "10.1016/j.gloei.2026.06.006",
+      "url": "https://doi.org/10.1016/j.gloei.2026.06.006",
+      "oaUrl": "https://doi.org/10.1016/j.gloei.2026.06.006",
+      "isOpenAccess": true,
+      "channel": "Crossref核心期刊目录",
+      "domain": "硬科学",
+      "topics": [
+        "数据中心与新型负荷特性"
+      ],
+      "methods": [
+        "时序建模与机器学习"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "cr-10.1109/tsg.2026.3746603",
+      "title": "Cross-Layer Communication-Aware Smart EV Charging for Grid Load Shaping in Cell-Free Massive MIMO Networks",
+      "authors": [
+        "Van Cuong Nguyen",
+        "Phi Long Nguyen",
+        "Ghaoui Laurent El",
+        "Cuong Do Danh"
+      ],
+      "journal": "IEEE Transactions on Smart Grid",
+      "pubDate": "2026-10-26",
+      "year": 2026,
+      "doi": "10.1109/tsg.2026.3746603",
+      "url": "https://doi.org/10.1109/tsg.2026.3746603",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "Crossref核心期刊目录",
       "domain": "硬科学",
       "topics": [
         "数据中心与新型负荷特性"
@@ -23,37 +82,205 @@
       "methods": [
         "理论与机制分析"
       ],
-      "abstract": "Transmission interconnection studies for large loads, such as data center campuses, typically require multiple engineering specialists and simulation tools. This work demonstrates an end-to-end autonomous transmission planning framework driven by large language model (LLM) agents, integrating steady-state, phasor-domain dynamic, and electromagnetic transient (EMT) analyses. A master agent interprets study requirements, formulates a study plan, coordinates specialist agents, and synthesizes their findings into a uni…",
-      "candidateHint": "The framework is demonstrated through a 300 MW large-load interconnection study on the public ACTIVSg200 transmission network.",
+      "abstract": "",
+      "candidateHint": "",
       "citedBy": 0
     },
     {
-      "id": "arxiv-2612.49254v1",
-      "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+      "id": "oazh-W3207802493",
+      "title": "计及碳排放的风-光-抽水蓄能系统容量优化配置方法",
       "authors": [
-        "Nikolaos Pavlidis",
-        "Christos L. Athanasiadis",
-        "Vasileios Perifanis",
-        "Pavlos S. Efraimidis"
+        "刘忠",
+        "陈星宇",
+        "邹淑云",
+        "潘宜桦"
       ],
-      "journal": "arXiv Preprint (Power & AI Infrastructure)",
-      "pubDate": "2026-12-30",
-      "year": 2026,
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-11-09",
+      "year": 2021,
       "doi": "",
-      "url": "http://arxiv.org/abs/2612.49254v1",
-      "oaUrl": "http://arxiv.org/pdf/2612.49254v1",
-      "isOpenAccess": true,
-      "channel": "arXiv开放预印本",
+      "url": "https://openalex.org/W3207802493",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软硬交叉",
+      "topics": [
+        "需求侧灵活性与虚拟电厂",
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "随机与概率规划优化"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3208695808",
+      "title": "机组协同-分布卸荷的风电场-柔直并网系统故障穿越方法",
+      "authors": [
+        "杨仁炘",
+        "王霄鹤",
+        "陈晴",
+        "施刚"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-11-03",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3208695808",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
       "domain": "硬科学",
       "topics": [
         "电力电量平衡与保供充裕度"
       ],
       "methods": [
-        "时序建模与机器学习"
+        "理论与机制分析"
       ],
-      "abstract": "Non-Technical Losses (NTLs), such as electricity theft or metering irregularities, remain a persistent challenge for power distribution systems, leading to substantial financial losses and operational inefficiencies. In this study, we extend previous work on NTL detection by incorporating explainable machine learning (ML) techniques and evaluating emerging model architectures. Using a real-world dataset from the Hellenic Electricity Distribution Network Operator (HEDNO), we perform an in-depth analysis of consumpti…",
+      "abstract": "",
       "candidateHint": "",
       "citedBy": 0
+    },
+    {
+      "id": "oazh-W3193243554",
+      "title": "南方（以广东起步）调频辅助服务市场卡特尔形成机理分析",
+      "authors": [
+        "Liang Yanjie",
+        "Chen Han Xing",
+        "娄素华",
+        "刘起兴"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-08-05",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3193243554",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "市场均衡与博弈分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3159081732",
+      "title": "“6⋅21”日环食对光伏发电及电网运行影响分析",
+      "authors": [
+        "Zhifeng Liang",
+        "秦放",
+        "Fang Cui"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-04-25",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3159081732",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 2
+    },
+    {
+      "id": "oazh-W3136060857",
+      "title": "南方（以广东起步）电力现货市场试运行分析体系与实例",
+      "authors": [
+        "陈中飞",
+        "于鹏",
+        "白杨",
+        "张轩"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-03-19",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3136060857",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "软科学",
+      "topics": [
+        "电力市场机制与能源政策"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3138742532",
+      "title": "支撑云-群-端协同调度的多能园区虚拟电厂：研发与应用",
+      "authors": [
+        "Zhao Haotian",
+        "Bin Wang",
+        "Zhaoguang Pan",
+        "Hongbin Sun"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-03-08",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3138742532",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "需求侧灵活性与虚拟电厂"
+      ],
+      "methods": [
+        "理论与机制分析"
+      ],
+      "abstract": "",
+      "candidateHint": "",
+      "citedBy": 0
+    },
+    {
+      "id": "oazh-W3194966645",
+      "title": "Time-Frequency Domain Location Method for Forced Oscillation Source in Power System",
+      "authors": [
+        "Tao Jiang",
+        "Menghao Li",
+        "Xue Li",
+        "Guoqing Li"
+      ],
+      "journal": "《电力系统自动化》",
+      "pubDate": "2021-01-01",
+      "year": 2021,
+      "doi": "",
+      "url": "https://openalex.org/W3194966645",
+      "oaUrl": "",
+      "isOpenAccess": false,
+      "channel": "OpenAlex中文核心收录",
+      "domain": "硬科学",
+      "topics": [
+        "电力电量平衡与保供充裕度"
+      ],
+      "methods": [
+        "实测数据与案例复盘"
+      ],
+      "abstract": "快速、准确定位电力系统强迫振荡源,对于预防由强迫振荡引起的电力系统大停电事故意义重大,但目前的强迫振荡源时域定位方法计算过程较为复杂,计算效率有待提升.为此,文中提出一种基于广域量测信息的电力系统强迫振荡源的时频域定位方法,该方法首先将电力系统广域量测数据进行连续小波变换,计算各小波系数矩阵的小波相对能量,进而甄别出电力系统强迫振荡模式对应的关键小波系数.基于所得关键小波系数,计算各发电机基于小波变换的耗散能量流;在此基础上,借鉴传统耗散能量流的定位方法,定位电力系统强迫振荡源,并通过振荡源定位量化指标直观地展示强迫振荡源定位结果.最后,将所提方法应用到WECC 179节点测试系统和中国辽宁电网的实测数据中进行分析、验证,结果验证了所提方法的正确性和有效性.",
+      "candidateHint": "",
+      "citedBy": 7
     }
   ]
 }
