@@ -1,0 +1,1593 @@
+{
+  "schemaVersion": 2,
+  "weekTag": "2026-W53",
+  "windowStart": "2026-12-26",
+  "windowEnd": "2027-01-01",
+  "allowedAutoPublishScopes": [
+    "digest",
+    "policies",
+    "views"
+  ],
+  "quarantinedSecondaryRepostsThisRun": {
+    "digest": 0,
+    "views": 0
+  },
+  "historicalSecondaryRepostInventory": {
+    "digest": 7,
+    "views": 38
+  },
+  "recentPublishedCounts": {
+    "digest7d": 35,
+    "views7d": 102,
+    "policies7d": 3
+  },
+  "population": {
+    "digest": [
+      {
+        "id": "2026-12-26:前11月全社会用电量同比增长3.7% 新动能用电较快增长",
+        "sha256": "3811e80f3e956758d8032d7a83e99d67d946d04cf0d71fcc58228901e0cfdf34",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:2027年全国能源工作会议部署七项重点任务",
+        "sha256": "02ae98f5d0105f4e21652e408b40c09898303ed1adf49ccbcf3b21630bb2897a",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:江苏电力现货市场转入正式运行",
+        "sha256": "597436eb324fbbf0c06cac3999582e0e2337b7fc4711432f925d4c5eb3e39676",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:湖南今冬明春最大用电负荷预计达4500万千瓦",
+        "sha256": "2fdbdf879e8c4b68d0a926bb036725e1bbd1287b7e483655001b8c6327bc78e3",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:海南封关首年电力负荷5次创新高 用电量增长约9%",
+        "sha256": "7492ab50ea9c7f546951e72bb79fe23920b393d107c90bf159a79f44a19a9ad9",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:电力法修订草案征求意见 明确新型经营主体法律地位",
+        "sha256": "827c22106d0dcab7e7f79eb9f95b83995bfc7491e71107115e80ac6232e20c64",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26:全国充电设施突破2600万个 车网互动加快规模化应用",
+        "sha256": "8fd758754096caf76851f36d8f4cf817ade7372604110d00fc4f59439898fcc9",
+        "publishedAt": "2026-12-26T01:59:33+08:00",
+        "origin": "digest/2026-12-26.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-27:霍尔木兹海峡两油轮触雷起火 通航管控趋紧",
+        "sha256": "dd72acf8de90d73b6c18c693d77465159ea26e1f0c5656ba9255ee1a36f5a34d",
+        "publishedAt": "2026-12-27T19:18:33+08:00",
+        "origin": "digest/2026-12-27.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:霍尔木兹海峡油轮遇袭事件反复 中东LNG运输恢复至五成",
+        "sha256": "3540c680f57ce66527079f4056d726f9bcf9ab19d5dfe24195e2a07464546912",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:广东揭阳寒潮推升取暖负荷 山区覆冰风险上升",
+        "sha256": "1d624cf1ec894271a6d88337ab5053f55fe0deac9bfddbd07f53a1f478e446ef",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:煤炭日耗大幅上升、港口去库 煤价突破1100",
+        "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:前11月全国电力市场交易电量同比增长18.7%",
+        "sha256": "cf3163c64d883e70ec9459a15c9b363c4261b6a884e1d3e541eece87bc2c1c2d",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:江西电力现货市场转入正式运行",
+        "sha256": "9f02cac0c205a2d6ebc610d9bd56319a2fd146141819500fd0dd6516ac158f77",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+        "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:山东肥城盐穴压缩空气储能首台机组启动成功",
+        "sha256": "cd2235663288edf7a3a277d995321df0e9bd3a33c326c4815ff72ddbfaa6ef3e",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:黑龙江3项500千伏工程集中投运",
+        "sha256": "b5aa9320c6da259c27e004cadbdc1bc05991d1f7b1f0565e117c0bdec86799b3",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古阿风500千伏输变电工程建成投产",
+        "sha256": "dade97722c2c0850d3c467cfff2ab7fb73dd9fcadb602a598c0c4b6604439de9",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:寒潮影响我国大部地区 电网企业强化冬季保供",
+        "sha256": "b40a08e00bd17d7717a1d3e98bad1884b3622456daa7ae4b9efec01e4920609f",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:国家能源局部署充电设施提质增效 深化车网互动",
+        "sha256": "070e228d54e5deb53b838555034bcd263b3aa93c989056fd42abc816b8865b39",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国家能源局印发新业态并网规范 首次统一四类新业态并网管理",
+        "sha256": "6d73291b46773df41afa4fe4c8631bb46f4cd614995916a98ffa1f8d292e4b58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:新疆大石峡75万千瓦水电全面投产 增强南疆电网清洁电力支撑",
+        "sha256": "341c5eca4b82b76965bd64111658eaf86b62d5f1bc95e286387f057d7bb20cee",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:宁夏电网统调装机突破1亿千瓦 新能源占比超65%",
+        "sha256": "39afd6c6621b3d0d5e9cead20a35c7462e3b6e89a40f63f174d1f8763b0ef4fe",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国内首个“双子并肩”双泊位LNG码头在盐城全面开建",
+        "sha256": "f2d614d637e54c5ee5288b834f598604e39d32c51068587ae933c7544f9eff26",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+        "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:南方能源监管局约谈新能源场站 推动涉网重大隐患整改销号",
+        "sha256": "a6b27f8c019a899cea43b03c63a2f5151fab9f8c9860d18e2fb415e8acb9ac35",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:山西能源监管办部署异常行为监测模型 提升电力市场监管效能",
+        "sha256": "41ebae49bd62ccd22567d07c9d27bfd42c9c1455103b3a08ff239a068c7ec7d9",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:美国对墨西哥管道气出口三季度创纪录 日均达76亿立方英尺",
+        "sha256": "0e8762fd72e462e1dd42004ab0c96bc60093cacafea89958873bc3c0b5f1a65f",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安徽铜陵电厂二期两台百万千瓦机组启动建设",
+        "sha256": "b43c9dd0eaa840494164f55f816abd5b5d08e0ca0566d81665a149ef5aebd275",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古电力集团六座独立新型储能电站全部投运",
+        "sha256": "9b247f0ccc96a3989affa2420d5d897ef1a0cc65dbbe9320f859fc0f1db494ba",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安庆电厂三期首台百万千瓦机组投产，华东兜底保供能力增强",
+        "sha256": "92f0b818dd1984aa2b428fec73475027a9780f18989988d661d853fd9461b850",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:11月全国绿证核发量环比增52%，交易量同比仍降",
+        "sha256": "f5379e55290a36a02105855806fcdffbbac3cb2513cb13e820f8bd6e8e60b98e",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:国家能源局印发抽水蓄能高质量发展指导意见",
+        "sha256": "a8f7422daff65c0b48a23d3bd71363fbe0213f0e7b32be8608695b0d9241a4d0",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古部署绿电直连，2027年新增新能源3000万千瓦",
+        "sha256": "a22b089afd109b73f72e7320a0c40ee81319179167a77e951cc960f0cc90627f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:山西力争2030年电力外送能力达4562万千瓦",
+        "sha256": "b4d0eca950184d447fb9bc9b138968d86cbab14d97b6c5efce8e9e42ca30899f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:霍尔木兹海峡多艘油轮起火，航运风险上升",
+        "sha256": "514751a1d619e587d130587fd018859db2630dbf1d638bccfe0bbb001f3705d1",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#7",
+        "basis": "autoPublication"
+      }
+    ],
+    "views": [
+      {
+        "id": "2026-12-26-001",
+        "sha256": "4e5c55aac056e5b52d753375d475626ad071d010361758e96e3e4739e67fbcfe",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-002",
+        "sha256": "2d25ab28fd2fc6bec95db401e1ab625df678f63db1c38a1314e7742ef5e7acb1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-003",
+        "sha256": "c728aaee998b8bff801bc8792fcaa176f3a1a9f339d677bdf0cb85288441c8e3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-004",
+        "sha256": "01446fc8263e5fc7eac17204141c3f19dd67456d4eabc58f65a2efc64518986a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-005",
+        "sha256": "eecc457dbac63d6911715700cab358faba0fe4f17c883637eacf6fbb759a702d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-006",
+        "sha256": "390b96a1b7a616ffda7a45fc152382ccdc25ecea3e519fad4a8c559516e5afea",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-007",
+        "sha256": "47c7c8227d7660bd5e1d113e0d5cad3bc58aef2f822c4b0a9cd561478489e49b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-008",
+        "sha256": "d53e8a11a92b352a57328291c95ba03caedddb2e991ad620734205ca79a16b8e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-009",
+        "sha256": "f3ae4565baa5d5c60c16052198f20b813457136f7aa991411aeb89f0138359cf",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-010",
+        "sha256": "33bca8802cbf724c9b3d231dfec6f3c556b06a22591f821642d10fdcdc8c02b4",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#9",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-011",
+        "sha256": "384096cb4cdc428b81916e13e9174b27a6087ac656f3a72e7e1093e0c26313aa",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#10",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-012",
+        "sha256": "638f25cf5ef64ce4995ddeef9868817694c25208f14e13e339c058c799515aae",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#11",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-013",
+        "sha256": "6c25a6199654a666d7ae1d426fab6c8984c8e55b9e67b2f008c70d2855e8546f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#12",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-014",
+        "sha256": "c8fba48c2f44f3b7a34b467a764fe3363a861f87f2bceaf85b7975cd167ba9eb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#13",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-015",
+        "sha256": "279a91c40d01ff618ca95dc9b4a411039a36f28fe6e130461fb8e6003c7a395d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#14",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-016",
+        "sha256": "7f1df682374fa92684dad584cb208ec8ae92b4aaa73df89c7c81eba3fdc693a6",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#15",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-017",
+        "sha256": "2e7040993502a38717ba9da4b63c167145c56b27fb563bda55ffe19037fbe7b1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#16",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-018",
+        "sha256": "cf244c66d1e4622b12a8c7fc5a334172c03e78bee92f66ed8ee1deeb6f7e1a29",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#17",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-019",
+        "sha256": "433125d8c726f814e554166721dd77fa18e5fb7de675753ebead68b36031b244",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#18",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-020",
+        "sha256": "df3b85acee5d813a1eb56beb698c1dab19adb256c69fa047b239ddd38c5deee2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#19",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-021",
+        "sha256": "ec333e9f13a259d260a2119b857849764acb86f801ff4d1d7a0d4ce720304acd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#20",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-022",
+        "sha256": "903bcc5c2c95ddb616c4e97315c024851ea483dcec86f177058636d97daef004",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#21",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-023",
+        "sha256": "0ccd2c7196078927aedf4ad75c39ab4f21ee3312907d3bffd3cf8f1115b7a0b5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#22",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-027",
+        "sha256": "dd7925c07ca8e4c944f14b8bbb43cc4485616d1a02ce3b331ba8fbfb078864b1",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#26",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-028",
+        "sha256": "36564df6c305a2876f09ba221f1fbf12d0de5cb2200690ea132bed3fb4db56a9",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#27",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-029",
+        "sha256": "f42c98720e287ce27dc0495b67f8a8bb1794a2c712e96a5a38c3e7ea66925a0e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#28",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-030",
+        "sha256": "39b202aa3faf04c4a91ae0abfbf4fdafe68ba52804ce4a3cf083ae4ec34bfd1c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#29",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-031",
+        "sha256": "da62360d3a68181d6a66b207518b4d5442335e5d6490dca658d2782ee4eaac3c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#30",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-032",
+        "sha256": "5d4db17a19246de24fd4df6a1551c310501e6ba09302338b5b05dffc7360f56c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#31",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-033",
+        "sha256": "b6cb0b8edfc5128944b3b0f0c21156454c7d32897c7e22736b4e98a2cae060de",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#32",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-034",
+        "sha256": "5ae7e42fed8422f6283d85b14f7694cd0f2b4bfe45aecf69010b7f134503bbc2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#33",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-035",
+        "sha256": "3ee942da53145f7c3742f867a4dcc9f186955345adc0e44357d19c916690cbcb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#34",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-036",
+        "sha256": "66816bf1eb0a39f47e80385b174967cd9b72783f72e887907b670f7acef4466c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#35",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-037",
+        "sha256": "0e73883ea974b4d1e7c9e08bd96445c0a4ccae0d792f100f02ef2e439639f80b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#36",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-038",
+        "sha256": "b445877faf236919a71f97083e68ecdfe91466944d7883a2fe35cc22dcba737b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#37",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-039",
+        "sha256": "0e3860cb2752b224956b6f219397409c9a7371c3f62b459a19a261b688b11679",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#38",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-040",
+        "sha256": "1809cd2b5c7cb94dbab006bef4807aa0708bb008a3ec9296472e113af87399da",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#39",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-041",
+        "sha256": "4531fb7a30a58367d7ada317a57221c6612e86358eb1af7c3b86490767484473",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#40",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-042",
+        "sha256": "9541122ed183959e833ecdb3d50ee66741d3cc4bd0979c98fe6264eeecca76bd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#41",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-043",
+        "sha256": "8856b62fce1bf19edf28a4e9fcddc90bf4c17d377758f42784c9d90703adaa69",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#42",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-044",
+        "sha256": "41adcc6beea38b150c2e90a088fcb5b5f77de4a92b5b64817591d07683cd9322",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#43",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-045",
+        "sha256": "c57800165d6381a4495393ec7093bf6abfd17ac3b38bb0250515c1149f6b4a7d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#44",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-046",
+        "sha256": "904d0613937ec8dbf9f85696edcc8fe6b37dd2d43d13aac3fc5610361a84a89f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#45",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-047",
+        "sha256": "8d7fbaea6f309fae722624f6d02df7f332dc5558524c42660ff987add18e5fdc",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#46",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-048",
+        "sha256": "cf06784fa1f55285426d0381526c2bcb10fc9c901d0c4594510871d25a1aa666",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#47",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-049",
+        "sha256": "ef1e181dbff4efd2b04d675dc276c02c2a2cbcd9bfefbe3a05ef872383456ad8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#48",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-050",
+        "sha256": "55d846fe085ebebad07aa233a6c22c4864baed12f27c6d5f77bb07b792fbdf83",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#49",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-051",
+        "sha256": "397ef8913bb8fe7fd9621c6e549013e6b1002ebf077ef025bdc85d9a65789b05",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#50",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-052",
+        "sha256": "236d2b301250866b97f5f160b452f4cd32887de598830a3bd88e5d024334624a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#51",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-053",
+        "sha256": "c57561d57963878d777f7a62c8f42c51346e89cb921d1d1bfbb3693d8d69336f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#52",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-054",
+        "sha256": "20d9a58401e21042860ea8caa15ad47fb5fa872b7915c65a45617889eefadb07",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#53",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-055",
+        "sha256": "a555bf9c5129db474807ad03dd885450e7782c7a49610275f5e7eddbf3c99db2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#54",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-056",
+        "sha256": "e24cd5acafb9aec36043bda50802144fc4712ddb41d9ace80e289ab33643fe0d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#55",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-057",
+        "sha256": "45d2ab3747c806df5383d40ed3099721b1db100772b7a2f275ec84094b7a46e7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#56",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-058",
+        "sha256": "a1d814b9853c309fb1746ed1c05f1db6f60efbadc4847d7afff846d25ce7a772",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#57",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-059",
+        "sha256": "76dfa7568a2eede8d9ed90d75ae3c4a5996fa0f4a5b592560c73d0b1e69b381e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#58",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-060",
+        "sha256": "94f478766fdcb6c6a17af8746f3c862061ebe7e732b00884858a10d098302236",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#59",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-061",
+        "sha256": "8836b215565707042c7cf7e980368956c64c59f9fa8dcc85c3b6b4b9b22f4f42",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#60",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-062",
+        "sha256": "1ec49c90824dad3fe6d11d6df28626452a7e923ba272154d8f632a3c6014412a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#61",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-063",
+        "sha256": "157dd17de9ec5dc472a63a52442233b64baaef6611b63d02f8f371a5de9938fd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#62",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-064",
+        "sha256": "924e01bafa5c6e5d3c4d11312703e337791e171bb162a9b4f8c8d36bd2c7bcfa",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#63",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-065",
+        "sha256": "b100c287bc44c812cfedd54c3f9e3d61aac8175b861998f51e854a9e35b111d3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#64",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-066",
+        "sha256": "2befd919888258da4735c7f447d412e9e209e8b165b79a4d684ac16203c5d273",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#65",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-067",
+        "sha256": "84c2dd7145b7d18f56c926a575c8e95e222882149b0da0a5df4a4d5238aecef0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#66",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-068",
+        "sha256": "5951fe9fe1372567535ed3e7f1e0b4ea4b0df875f7e2af48adc1aa8103449520",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#67",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-069",
+        "sha256": "94f0fbd7427b386abf13326d91a1b21033a5fb52acedc1797b0d08853dac671d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#68",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-070",
+        "sha256": "2072423d4d9b8c761abfab44709ac6a875d0d0ab62b1b4d09fb0a3cafa24f63c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#69",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-071",
+        "sha256": "3da2c45326c8b929329e07887a3eff88532952ebbc5b82781011f4946e889efd",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#70",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-072",
+        "sha256": "4d9b82dbef0e7eab17b92c65a4783cf9efd05e9f08758b9f4715390d0e060844",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#71",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-073",
+        "sha256": "f293e28a6765689e9a328f1487e7a03011e69d384cde3c3536d960b6085ac3c2",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#72",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-074",
+        "sha256": "57b0f70f0dc64d724d65dae937426d335b33f79ada2e05fbf278e454ea15224f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#73",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-075",
+        "sha256": "8cef292f7e0d50433af2b82188f50425fedb6581f241cda46a8d4a9132594670",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#74",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-076",
+        "sha256": "db0712e44b2b3a1daff2eb82187d77df53348db04b9b376785378951eef63771",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#75",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-077",
+        "sha256": "c7ac332aec4a0a9d3cc951aef839fcfbe117cfa55637e01b91efd786b1aff5e8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#76",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-078",
+        "sha256": "52bb9f7198975ae3bed0d50cd689791d4b195ab190ffd6dbbfddc62e4b54ddbb",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#77",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-079",
+        "sha256": "88ad285ef85477b46ba0b778b18c9db1d65160a2a06dafd53704081f4a0674f0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#78",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-080",
+        "sha256": "9d8db662cc272f32fd15623e542d761cc7ad2327c3d497b7dea17ff085daae94",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#79",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-081",
+        "sha256": "5a78d66c7a146610fac9152df951329677f334e0f60735748186362bb5afa884",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#80",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-082",
+        "sha256": "b398fe0e6ec4ae4db10182f31d9a97de4aa796908ea5f5b7606bed856859209e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#81",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-083",
+        "sha256": "3c09c3ba8cc459b70ac24c91a9f0dabab7d7330477ba96acc5585d2f085b44ab",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#82",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-084",
+        "sha256": "9b899997c281a387e576747a25d768abfd6ae9ed5de72e6207b6392b95ed79e0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#83",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-085",
+        "sha256": "26bcdad9904c17c46c41f22920ef5c24ace8598b6faeaee933d2d9743de4f950",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#84",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-086",
+        "sha256": "08b2bbc3a8d6f24121fbb3ca197b84e5d82aeca91c8d231fcb38d0a013f8e894",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#85",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-087",
+        "sha256": "ca6c17f72d8400b6da5aa32949152c8467d47eb4036b8bcdadbe6c1129e9a744",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#86",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-088",
+        "sha256": "cc4bd3230e7fe7f90ad3f7b10b2dbed6a5184d9457c0e9e3b7a2c67bf08998d7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#87",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-089",
+        "sha256": "a3434241ea355257b9b111097dba59f7ad4934023e99f5ceffac7e12bd6453c5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#88",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-090",
+        "sha256": "a71f4ba6901bfcc4c5996f9262262ef12bda12a6bfe9c21a09d420954e27738a",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#89",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-091",
+        "sha256": "935a3b5d5c10cea836921feb8304b79d8918fc360d9282b011807d300ad60d9d",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#90",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-092",
+        "sha256": "aec1b43e2bbc193768d21c072483d39c1ab854d0e40486c3f07beacd5e9028e7",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#91",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-093",
+        "sha256": "f84a206e8c5536f24a1bb7116ddf3f8c4adcf1d341c59e01ed2840d7d90a9b4e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#92",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-094",
+        "sha256": "c9340cb0a6fbcfe07f719c868f00bb746ab8c6e96d48e4af2526b55903bfc6f3",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#93",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-095",
+        "sha256": "cf77aa38dab669abcd925dced667c6d82d1e37ab253f0553884f1719b860665e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#94",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-096",
+        "sha256": "d058aba0112344dd9c3008728abea958e0ab1a3923890961d33dfa2001ffbaa5",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#95",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-097",
+        "sha256": "5d5fc1bbc7021d7fd79c1947a11f190a869527e845b89030c4937355e44325d6",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#96",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-098",
+        "sha256": "11ae34f0af7d6ee303f5ac1fe20db3403a40e43af39eda21318e0eeb0058ac77",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#97",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-099",
+        "sha256": "d08a61ccd582c722ba1bdb07010e21d161d7fd46f5c80117e3d52857744c7e7f",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#98",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-100",
+        "sha256": "e1d0e0e6ad4ae56188bad3c6e79772e571adfc3bfd6982a74e71160000d78ff0",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#99",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-101",
+        "sha256": "0678096eab569292cc3b98d1b484d7131677b067db6b8b4c6b92149c2b5ac132",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#100",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-102",
+        "sha256": "c24a609d93e6c0bcfe5770910b7aea52a20eebc85f698edc9a15c039bc67791c",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#101",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-103",
+        "sha256": "dd6bab8fc1e25330b927d1abf81d178d0aef45fa959ec9fd1e19d0127716ca0e",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#102",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-104",
+        "sha256": "76645e7a5caa416777bb4de3a9732f8ca0209080b46bab5bcd5681640404b96b",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#103",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-26-105",
+        "sha256": "1687f4c20299eb4fc3e16debda412d38db12a910dd872431d23d299ee6e2bec8",
+        "publishedAt": "2026-12-26T06:49:58+08:00",
+        "origin": "views/2026-12-26.json#104",
+        "basis": "autoPublication"
+      }
+    ],
+    "policies": [
+      {
+        "id": "auto-0f95345365cbbced",
+        "sha256": "45c51e9839b35ae27c269e10bac5f4bd5dd7f5e2d3f95c705ed98f919963a8b4",
+        "publishedAt": "2026-12-26T07:13:01+08:00",
+        "origin": "policies/auto-0f95345365cbbced.json",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "auto-88aee07132b73db9",
+        "sha256": "7051e681af4a1f7507f06a6768b51a9f0ddf744b3e270b3e24657e0ca5d44111",
+        "publishedAt": "2026-12-26T07:13:01+08:00",
+        "origin": "policies/auto-88aee07132b73db9.json",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "auto-df169b70d902b0d4",
+        "sha256": "c0ee43405067c7fe6207ca8e5257a788cf5b16e3701255bd6b844259908dc600",
+        "publishedAt": "2026-12-26T07:13:01+08:00",
+        "origin": "policies/auto-df169b70d902b0d4.json",
+        "basis": "autoPublication"
+      }
+    ]
+  },
+  "unmatchedReceipts": {
+    "digest": [
+      "digest/2027-01-01.json#0",
+      "digest/2027-01-01.json#1",
+      "digest/2027-01-01.json#2",
+      "digest/2027-01-01.json#3",
+      "digest/2027-01-01.json#4",
+      "digest/2027-01-01.json#6",
+      "digest/2027-01-01.json#8"
+    ],
+    "views": [
+      "views/2026-12-26.json#23",
+      "views/2026-12-26.json#24",
+      "views/2026-12-26.json#25"
+    ],
+    "policies": []
+  },
+  "coverage": {
+    "digest": {
+      "sampled": 5,
+      "denominator": 35
+    },
+    "views": {
+      "sampled": 5,
+      "denominator": 102
+    },
+    "policies": {
+      "sampled": 3,
+      "denominator": 3
+    }
+  },
+  "sampledDigest": [
+    {
+      "title": "电力法修订草案征求意见 明确新型经营主体法律地位",
+      "summary": "电力领域基础性立法取得重要进展。12月21日，国家能源局就《中华人民共和国电力法（修订草案征求意见稿）》公开征求意见，首次在电力行业基本法层面将新型储能列为“单一技术类新型经营主体”，并明确新型经营主体包括单一技术类、资源聚合类两大类型。截至2025年底，全国电力交易机构注册经营主体数量已突破109万家，是2015年的22倍。修订草案明确各类经营主体平等受法律保护，提出加强配电网建设、支撑分布式风电和光伏发电、新型储能、微电网等广泛接入，并与能源法、可再生能源法做好制度衔接。",
+      "topics": [
+        "政策",
+        "电力市场",
+        "新能源"
+      ],
+      "sources": [
+        {
+          "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑩",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-25 20:45",
+          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261225_1935412.html"
+        },
+        {
+          "title": "《中华人民共和国电力法（修订草案）》征求意见解读⑨",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-25 19:07",
+          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261225_1935398.html"
+        }
+      ],
+      "region": "全国",
+      "hotspot": "grid-storage-15fyp-2026",
+      "publishedAt": "2026-12-26T01:59:33+08:00",
+      "sha256": "827c22106d0dcab7e7f79eb9f95b83995bfc7491e71107115e80ac6232e20c64",
+      "origin": "digest/2026-12-26.json#6",
+      "basis": "autoPublication",
+      "date": "2026-12-26",
+      "id": "2026-12-26:电力法修订草案征求意见 明确新型经营主体法律地位",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261225_1935412.html",
+      "publisher": "中国能源新闻网"
+    },
+    {
+      "title": "前11月全社会用电量同比增长3.7% 新动能用电较快增长",
+      "summary": "电力消费保持平稳较快增长，用电结构持续优化、新旧动能转换加快。国家能源局数据显示，前11月全社会用电量98162亿千瓦时、同比增长3.7%；11月用电量8720亿千瓦时、同比增长4.3%。11月第三产业用电量同比增长11.7%，充换电服务业、互联网数据服务用电量分别为196亿、97亿千瓦时，增速67.2%、36.3%；第二产业用电量同比增长2.0%，工业用电量增长2.1%，高技术及装备制造业增长7.3%。充换电、算力等新动能用电快速增长，对负荷特性和配电网承载能力提出更高要求。",
+      "topics": [
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "全社会用电量同比增长3.7%",
+          "publisher": "国家能源局",
+          "date": "2026-12-25 09:58",
+          "url": "https://www.nea.gov.cn/20261225/185fea4d9d8c4bf097cb599e3adedfe6/c.html"
+        }
+      ],
+      "region": "全国",
+      "hotspot": "aidc-power-2026",
+      "publishedAt": "2026-12-26T01:59:33+08:00",
+      "sha256": "3811e80f3e956758d8032d7a83e99d67d946d04cf0d71fcc58228901e0cfdf34",
+      "origin": "digest/2026-12-26.json#0",
+      "basis": "autoPublication",
+      "date": "2026-12-26",
+      "id": "2026-12-26:前11月全社会用电量同比增长3.7% 新动能用电较快增长",
+      "url": "https://www.nea.gov.cn/20261225/185fea4d9d8c4bf097cb599e3adedfe6/c.html",
+      "publisher": "国家能源局"
+    },
+    {
+      "title": "煤炭日耗大幅上升、港口去库 煤价突破1100",
+      "summary": "迎峰度冬用煤需求进入季节性高位，煤炭日耗与价格同步走强。煤炭行业定期报告显示，近期煤炭日耗大幅上升、港口库存回落，煤价突破1100。日耗走高与港口去库并行，反映煤炭消费走强、港口库存消化提速。若高日耗延续，煤价及到厂标煤成本可能进一步抬升；需关注其对煤电燃料成本和电力现货市场分时价格的传导。公开材料仅有标题，未载明具体日耗、库存降幅、煤种热值及价格单位，相关数据需以原始研报核实。",
+      "topics": [
+        "煤炭",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "煤炭行业定期报告：日耗大涨港口去库，煤价突破1100_行业研究_研报",
+          "publisher": "证券之星",
+          "date": "2026-12-27 21:45",
+          "url": "https://stock.stockstar.com/JC2026122700009238.shtml"
+        }
+      ],
+      "region": "全国",
+      "hotspot": "winter-supply-2026",
+      "publishedAt": "2026-12-28T01:30:37+08:00",
+      "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e",
+      "origin": "digest/2026-12-28.json#8",
+      "basis": "autoPublication",
+      "date": "2026-12-28",
+      "id": "2026-12-28:煤炭日耗大幅上升、港口去库 煤价突破1100",
+      "url": "https://stock.stockstar.com/JC2026122700009238.shtml",
+      "publisher": "证券之星"
+    },
+    {
+      "title": "内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "summary": "近日，中国电建承建的内蒙古乌海20万千瓦/80万千瓦时电网侧储能电站完成“三充三放”试验，具备商业运行条件，成为国内装机规模最大的半固态锂电池电网侧独立新型储能项目。配套建设160个储能电池舱、40个变流升压一体舱及一座220千伏升压站，接入五虎山500千伏变电站，单次最大放电量80万千瓦时。项目投运后每年可向电网输送清洁电量约2.5亿千瓦时，节约标准煤7.5万吨、减排二氧化碳20.5万吨。电站将与周边储能集群联动，发挥削峰填谷、调频调压、紧急备用等功能，为蒙西电网迎峰度冬和新能源消纳提供支撑。",
+      "topics": [
+        "电力工程",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "国内最大半固态储能电站具备商运条件",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-28 13:18",
+          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html"
+        }
+      ],
+      "region": "内蒙古",
+      "hotspot": "grid-storage-15fyp-2026",
+      "projectStage": "并网投产",
+      "publishedAt": "2026-12-29T05:38:38+08:00",
+      "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+      "origin": "digest/2026-12-29.json#2",
+      "basis": "autoPublication",
+      "date": "2026-12-29",
+      "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html",
+      "publisher": "中国能源新闻网"
+    },
+    {
+      "title": "安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "summary": "12月19日，安徽省遭遇强降雪，部分过境输电通道线路受覆冰影响，电网安全运行和民生用电保障面临考验。华东能源监管局第一时间赴安徽电力应急指挥中心开展联合值班值守，会同电力调度运行人员实时会商，紧盯气象预警、电网负荷、线路覆冰监测及故障处置动态，滚动研判电力供需和电网安全风险，同步核查应急响应、抢修力量、物资储备和重点线路特巡落实情况。此次强降雪与输电通道覆冰叠加，对跨省电力互济和设备运维提出更高要求，需持续做好融冰除险和故障抢修恢复，保障电网安全稳定运行。",
+      "topics": [
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "华东能源监管局做好雨雪冰冻天气应急值守工作",
+          "publisher": "国家能源局",
+          "date": "2026-12-29 17:39",
+          "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html"
+        }
+      ],
+      "region": "安徽",
+      "hotspot": "winter-supply-2026",
+      "publishedAt": "2026-12-30T03:00:31+08:00",
+      "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+      "origin": "digest/2026-12-30.json#4",
+      "basis": "autoPublication",
+      "date": "2026-12-30",
+      "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html",
+      "publisher": "国家能源局"
+    }
+  ],
+  "sampledViews": [
+    {
+      "id": "2026-12-26-044",
+      "theme": "一次能源与燃料市场",
+      "speaker": "傅向升",
+      "speakerRole": "中国石油和化学工业联合会副会长",
+      "relay": "中国能源报",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "油气与地缘"
+      ],
+      "judgement": "10亿吨炼油产能红线约束下行业转入存量优化，“减油增化”应聚焦高端专用化学品及中间体与高性能材料，而非笼统扩大化学品产量。",
+      "quote": "减油增化的落点不是笼统地多产化学品，而是向高端专用化学品及其中间体、高性能材料方向转化。",
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/21/content_30199092.html",
+        "publisher": "中国能源报",
+        "title": "炼油行业告别“铺摊子”",
+        "date": "2026-12-21"
+      },
+      "publishedAt": "2026-12-26T06:49:58+08:00",
+      "sha256": "41adcc6beea38b150c2e90a088fcb5b5f77de4a92b5b64817591d07683cd9322",
+      "origin": "views/2026-12-26.json#43",
+      "basis": "autoPublication",
+      "sourceId": "a37",
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/21/content_30199092.html",
+      "publisher": "中国能源报"
+    },
+    {
+      "id": "2026-12-26-048",
+      "theme": "电力需求与终端电气化",
+      "speaker": "王永利",
+      "speakerRole": "华北电力大学能源互联网研究中心副主任",
+      "relay": "中国能源报",
+      "category": "cn-media",
+      "kind": "advice",
+      "topics": [
+        "电力供需"
+      ],
+      "judgement": "按2027年需求侧响应能力达最大负荷5%以上目标测算，冬季可调节潜力超过7000万千瓦；挖掘既有资源应对短时尖峰比新增装机更具经济性。",
+      "quote": "按照国家提出的到2027年需求侧响应能力达到最大负荷5%以上目标，以此次冬季最大负荷测算，对应调节潜力超过7000万千瓦。对于全年仅出现数十个小时的极端用电尖峰，充分挖掘现有资源的调节潜力，比专门为此新增发电装机更具经济性。",
+      "metric": {
+        "name": "需求侧响应调节潜力",
+        "value": "超过7000",
+        "unit": "万千瓦",
+        "period": "按2027年目标及2026年冬季最大负荷测算"
+      },
+      "source": {
+        "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/21/content_30199094.html",
+        "publisher": "中国能源报",
+        "title": "迎峰度冬负荷高 电力保供考验多",
+        "date": "2026-12-21"
+      },
+      "publishedAt": "2026-12-26T06:49:58+08:00",
+      "sha256": "cf06784fa1f55285426d0381526c2bcb10fc9c901d0c4594510871d25a1aa666",
+      "origin": "views/2026-12-26.json#47",
+      "basis": "autoPublication",
+      "sourceId": "a38",
+      "url": "http://paper.people.com.cn/zgnyb/pc/content/202612/21/content_30199094.html",
+      "publisher": "中国能源报"
+    },
+    {
+      "id": "2026-12-26-093",
+      "theme": "电力需求与终端电气化",
+      "speaker": "国家充电设施监测服务平台",
+      "speakerRole": "国家充电设施监测服务平台",
+      "relay": "中国经济网能源",
+      "category": "cn-official",
+      "kind": "assessment",
+      "topics": [
+        "电力供需"
+      ],
+      "judgement": "充电基础设施建设保持快速增长，总数达2606.6万个、同比增长34.9%，其中私人充电设施增长41.0%，终端电气化支撑能力持续增强。",
+      "quote": "截至11月底，我国电动汽车充电基础设施（枪）总数达到2606.6万个，同比增长34.9%。其中，公共充电设施（枪）534.1万个，同比增长15.5%；私人充电设施（枪）2072.5万个，同比增长41.0%。",
+      "metric": {
+        "name": "电动汽车充电基础设施（枪）总数",
+        "value": "2606.6",
+        "unit": "万个",
+        "period": "截至11月底"
+      },
+      "source": {
+        "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261225_3341771.shtml",
+        "publisher": "中国经济网能源",
+        "title": "全国累计发电装机容量同比增10.8%",
+        "date": "2026-12-25"
+      },
+      "publishedAt": "2026-12-26T06:49:58+08:00",
+      "sha256": "f84a206e8c5536f24a1bb7116ddf3f8c4adcf1d341c59e01ed2840d7d90a9b4e",
+      "origin": "views/2026-12-26.json#92",
+      "basis": "autoPublication",
+      "sourceId": "a106",
+      "url": "http://www.ce.cn/cysc/newmain/yc/jsxw/202612/t20261225_3341771.shtml",
+      "publisher": "中国经济网能源"
+    },
+    {
+      "id": "2026-12-26-029",
+      "theme": "算力电力与数字基建",
+      "speaker": "张阳",
+      "speakerRole": "中国移动通信集团新疆有限公司党委委员、副总经理",
+      "relay": "人民日报",
+      "category": "cn-media",
+      "kind": "assessment",
+      "topics": [
+        "算力与AI用电"
+      ],
+      "judgement": "‘东部场景+西部算力’已成为成熟的跨区域算力合作模式，新疆绿电与算力协同发展具备复制推广基础。",
+      "quote": "东部场景+西部算力，已经成为成熟的跨区域算力合作实践。",
+      "source": {
+        "url": "http://paper.people.com.cn/rmrb/pc/content/202612/25/content_30199673.html",
+        "publisher": "人民日报",
+        "title": "新疆加快推进算电协同发展",
+        "date": "2026-12-25"
+      },
+      "publishedAt": "2026-12-26T06:49:58+08:00",
+      "sha256": "f42c98720e287ce27dc0495b67f8a8bb1794a2c712e96a5a38c3e7ea66925a0e",
+      "origin": "views/2026-12-26.json#28",
+      "basis": "autoPublication",
+      "sourceId": "a27",
+      "url": "http://paper.people.com.cn/rmrb/pc/content/202612/25/content_30199673.html",
+      "publisher": "人民日报"
+    },
+    {
+      "id": "2026-12-26-085",
+      "theme": "宏观能源电力战略",
+      "speaker": "王宏志",
+      "speakerRole": "国家发展改革委党组成员、国家能源局党组书记、局长",
+      "category": "cn-official",
+      "kind": "advice",
+      "topics": [
+        "电力供需",
+        "电网与电力装备",
+        "电力市场与价格"
+      ],
+      "judgement": "面对新形势，能源行业要把增强安全韧性摆在更加突出位置，能源基础设施建设适度超前扩大有效投资，健全全国统一电力市场机制、有效防范化解风险。",
+      "quote": "面对新形势，能源行业要深刻认识能源安全保障责任重大、任务艰巨，要把增强安全韧性放在更加突出位置；深刻认识转型降碳有困难有挑战，要加力推进各项任务扎实落实；深刻认识新能源步入市场化发展阶段，要创新推动行业高质量发展；深刻认识能源基础设施建设事关长远，要适度超前扩大有效投资；深刻认识全国统一电力市场持续深化，要健全机制、有效防范化解风险。",
+      "source": {
+        "url": "https://www.nea.gov.cn/20261225/c2e125ad175c43558fb57f8442ac56d4/c.html",
+        "publisher": "国家能源局",
+        "title": "2027年我国能源工作聚焦7项重点任务",
+        "date": "2026-12-25"
+      },
+      "publishedAt": "2026-12-26T06:49:58+08:00",
+      "sha256": "26bcdad9904c17c46c41f22920ef5c24ace8598b6faeaee933d2d9743de4f950",
+      "origin": "views/2026-12-26.json#84",
+      "basis": "autoPublication",
+      "sourceId": "a95",
+      "url": "https://www.nea.gov.cn/20261225/c2e125ad175c43558fb57f8442ac56d4/c.html",
+      "publisher": "国家能源局"
+    }
+  ],
+  "sampledPolicies": [
+    {
+      "id": "auto-0f95345365cbbced",
+      "title": "国家能源局关于修订印发《电力并网运行管理规定》的通知",
+      "category": "planning",
+      "issuer": "国家能源局",
+      "number": "",
+      "date": "2026-12-21",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-10",
+      "url": "https://www.nea.gov.cn/20261221/c8932da61d244c9e81ce4a5cf870e260/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "现货连续运行地区调峰按现货市场规则考评，其他地区按调峰能力缺额考评，防止重复考核。",
+        "已通过市场机制完全实现的，不得在实施细则中重复考评，确保考核与市场机制衔接。",
+        "首台（套）重大技术装备示范项目自投产之日起三年内发生非人为责任类非计划停运的，可合理降低考评标准。"
+      ],
+      "impact": "测算先区分现货连续运行与其他地区：现货地区调峰成本由现货价格体现，不重复计列考核费用；其他地区按调峰缺额计算辅助服务成本。新能源可用出力预测误差结合功率预测考评适度收窄。首台（套）项目投运前三年内可用系数按实际统计值设定。负荷侧可调参数纳入需求响应资源库。",
+      "reviewStatus": "reviewed",
+      "locator": "第二条、第七条、第十三条、第十四条、第二十一条、第二十二条、第二十五条、第二十八条、第三十五条",
+      "interpretations": {
+        "official": [
+          {
+            "kind": "司局解读",
+            "type": "司局解读",
+            "title": "《电力并网运行管理规定》政策解读",
+            "source": "国家能源局",
+            "date": "2026-12-21",
+            "summary": "为深入贯彻党中央和国务院决策部署，全面落实能源安全新战略，构建新型电力系统，保障电力系统安全稳定可靠运行，近日，国家能源局修订印发了《电力并网运行管理规定》（以下简称《规定》）。现从三个方面对《规定》进行解读。 并网运行管理是保障电力系统安全稳定可靠运行的一项基础性工作。",
+            "url": "https://www.nea.gov.cn/20261221/63ed17eaa1354508aed36451c86b9bd9/c.html"
+          }
+        ],
+        "expert": []
+      },
+      "analysis": {
+        "targets": [
+          "省级及以上电力调度机构直接调度的火电、水电、核电、风电、光伏发电、光热发电、抽水蓄能、自备电厂等发电侧并网主体",
+          "能够响应电力调度指令的新型储能",
+          "传统高载能工业负荷、工商业可中断负荷、电动汽车充电网络等负荷侧并网主体",
+          "新型经营主体（新型储能除外）",
+          "省级以下电力调度机构调度管辖范围内的并网主体（参照执行）",
+          "电力调度机构",
+          "电力交易机构",
+          "电网企业"
+        ],
+        "newExpressions": [
+          {
+            "term": "现货市场连续运行地区调峰考评与现货市场规则衔接",
+            "note": "首次在并网运行管理规定中明确，现货连续运行地区发电侧并网主体调峰考评依据现货市场相关规则执行，其他地区仍按调峰能力缺额考评，从制度上划清市场机制与计划考评边界，避免重复考核。",
+            "locator": "第十三条"
+          },
+          {
+            "term": "已通过市场机制完全实现的，不得在实施细则中重复考评",
+            "note": "确立市场机制优先原则，对已由电能量、辅助服务市场完全覆盖的调节行为不再重复考评收费，保障现货分时价格信号和辅助服务成本疏导清晰，防止变相增加并网主体调节成本。",
+            "locator": "第二十一条"
+          },
+          {
+            "term": "首台（套）重大技术装备示范项目非人为责任类非计划停运降低考评标准",
+            "note": "对承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际合理降低考评标准，在鼓励重大技术装备示范与维护系统涉网性能考核之间形成衔接。",
+            "locator": "第十四条"
+          }
+        ],
+        "macro": "《电力并网运行管理规定》修订发布，是保障新型电力系统安全稳定运行、规范源网荷储各类并网主体涉网行为的基础性制度安排，重点回应了多元主体并网后统一调度难度加大、并网考核与电力市场衔接不充分等新挑战，进一步划清调度纪律、考核监管与市场交易之间的权责边界。",
+        "micro": "并网主体须签订并网调度协议，无协议不得并网运行；涉网一、二次设备及参数未经调度许可不得擅自改变。发电侧并网主体须具备一次调频、二次调频、调压能力；调峰考评与电力市场衔接，现货连续运行地区按现货市场规则考评，其他地区按调峰能力缺额考评。调度机构对非计划停运、调度指令执行偏差和新能源功率预测偏差进行考评，首台（套）重大技术装备示范项目三年内非人为责任类非计划停运可合理降低考评标准。考评资金专门记账、收支平衡，惩罚资金在并网主体间分享，不得形成资金池；调整考评科目需经能源监管机构论证并征求价格主管部门意见。奖惩结果于次月10日前公示，并网主体有异议可在3个工作日内复核。",
+        "supplyDemandImpact": "并网考评细化新能源功率预测精度和涉网性能要求，供需平衡分析宜将预测偏差纳入可用出力不确定区间，极端天气情景适当加大折减。调峰考评与现货市场衔接后，调节成本疏导路径分化：现货连续运行地区由现货价格和辅助服务市场体现，其他地区按调峰缺额考核形成辅助服务费用，测算系统灵活性成本应分别处理。首台（套）示范项目三年内非计划停运降低考评标准，机组可用率按实际统计值设定。"
+      },
+      "reviewedOn": "2026-12-26",
+      "noteProcess": "DeepSeek深度起草，原文引语逐字核验自动发布（纳入每周人工抽查台账）",
+      "relevance": "high",
+      "publishedAt": "2026-12-26T07:13:01+08:00",
+      "sha256": "45c51e9839b35ae27c269e10bac5f4bd5dd7f5e2d3f95c705ed98f919963a8b4",
+      "origin": "policies/auto-0f95345365cbbced.json",
+      "basis": "autoPublication",
+      "evidence": [
+        {
+          "text": "现货连续运行地区调峰按现货市场规则考评，其他地区按调峰能力缺额考评，防止重复考核。",
+          "quote": "发电侧并网主体调峰根据电力现货市场相关规则进行考评。其他地区，发电侧并网主体调峰能力达不到国家能源局派出机构有关规定要求的，按照其调峰能力的缺额进行考评。",
+          "locator": "第十三条"
+        },
+        {
+          "text": "已通过市场机制完全实现的，不得在实施细则中重复考评，确保考核与市场机制衔接。",
+          "quote": "各地应根据当地电力系统运行和电力市场建设实际，统筹做好衔接，已通过市场机制完全实现的，不得在实施细则中重复考评。",
+          "locator": "第二十一条"
+        },
+        {
+          "text": "首台（套）重大技术装备示范项目自投产之日起三年内发生非人为责任类非计划停运的，可合理降低考评标准。",
+          "quote": "对于承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际，合理降低考评标准。",
+          "locator": "第十四条"
+        }
+      ],
+      "quotes": [
+        "发电侧并网主体调峰根据电力现货市场相关规则进行考评。其他地区，发电侧并网主体调峰能力达不到国家能源局派出机构有关规定要求的，按照其调峰能力的缺额进行考评。",
+        "各地应根据当地电力系统运行和电力市场建设实际，统筹做好衔接，已通过市场机制完全实现的，不得在实施细则中重复考评。",
+        "对于承担能源领域首台（套）重大技术装备示范任务的项目，自投产之日起三年内发生非人为责任类非计划停运的，各地可结合实际，合理降低考评标准。"
+      ]
+    },
+    {
+      "id": "auto-88aee07132b73db9",
+      "title": "关于引导加大金融支持力度 促进风电和光伏发电等行业健康有序发展的通知(发改运行〔2021〕266号)",
+      "category": "planning",
+      "issuer": "国家发展改革委、国家能源局",
+      "number": "发改运行〔2021〕266号",
+      "date": "2021-03-12",
+      "dateType": "公开日期",
+      "issuedDate": null,
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202103/t20210312_1269410.html",
+      "sourceName": "国家发展改革委",
+      "highlights": [
+        "已纳入补贴清单的项目，以应收未收财政补贴为增信上限申请补贴确权贷款，需提供确权证明等材料，贷款金额、期限、利率由银企自主协商。",
+        "补贴资金实行封闭还贷，由电网企业直接拨付至企业在贷款行开设的还贷专用账户，不经过企业周转，保障贷款安全。",
+        "以备案贷款合同等为依据，核发相应规模绿色电力证书；企业出售绿证收益大于利息支出部分留存，形成利息成本补偿。"
+      ],
+      "impact": "在新能源项目财务评估中，将已确权应收未收补贴视为可质押资产，设置“封闭还贷+绿证补偿”与“补贴继续拖欠”两情景；按情景测算贷款可得性与利率、核发绿证规模，逐项校核项目偿债备付率、资本金内部收益率及按期投运率，据此校正分省风电、光伏新增并网容量与高峰可靠出力预期。",
+      "reviewStatus": "reviewed",
+      "locator": "通知第一条至第十条；重点第三、五、六、七、八条",
+      "analysis": {
+        "targets": [
+          "风电、光伏发电、生物质发电等可再生能源项目业主",
+          "各类银行金融机构（含既有开户银行）",
+          "电网企业（负责补贴资金拨付与封闭还贷专户衔接）",
+          "承担可再生能源电价附加的电力用户",
+          "燃煤自备电厂（限期补缴拖欠的可再生能源电价附加）"
+        ],
+        "newExpressions": [
+          {
+            "term": "补贴确权贷款",
+            "note": "将已确权应收未收财政补贴作为增信手段和贷款上限基准，由金融机构按市场化、法治化原则自主确定贷款金额、期限与利率；企业须提供确权证明等材料作为凭证和抵押依据。",
+            "locator": "通知第三、四条"
+          },
+          {
+            "term": "封闭还贷制度",
+            "note": "要求企业当年实际获得的补贴资金由电网企业直接拨付至贷款行专户，不经过企业周转；企业须在银行开设补贴确权贷款专户，降低银行运行风险。",
+            "locator": "通知第五条"
+          },
+          {
+            "term": "以核发绿色电力证书弥补企业利息成本",
+            "note": "国家依据备案贷款合同、已确权应收未收财政补贴、贷款金额和贷款利率等信息，向企业核发相应规模绿色电力证书，允许通过指标交易市场买卖；交易收益大于利息支出的部分作为企业合理收益留存。",
+            "locator": "通知第六条"
+          }
+        ],
+        "macro": "我国风电、光伏发电等新能源正由补贴依赖向平价上网过渡，存量项目补贴长期拖欠导致现金流紧张、融资渠道受阻，影响新能源装机有效供应能力形成。该通知通过补贴确权贷款、封闭还贷与绿证收益补偿等金融安排，缓解企业经营困难，稳定行业投融资预期，助力新能源健康有序发展与碳达峰碳中和目标落地。",
+        "micro": "已纳入可再生能源补贴清单的项目，可凭确权证明等材料向金融机构申请以已确权应收未收财政补贴为上限的补贴确权贷款，银企自主协商贷款金额、期限和利率，鼓励优先与既有开户银行合作。补贴资金到位后，由电网企业直接拨付至贷款行还贷专用账户，不经过企业周转，实现闭环风险控制。贷款利息由企业自行承担，国家依据备案贷款合同等信息核发绿色电力证书，企业可出售绿证以弥补利息支出，超出部分留存企业。同时，足额征收可再生能源电价附加、燃煤自备电厂限期补缴拖欠，保障补贴资金来源；自愿转为平价项目的企业可优先拨付资金。",
+        "supplyDemandImpact": "该通知不直接调整电力市场价格机制，但通过改善新能源企业现金流和稳定项目投运预期，影响风电、光伏有效供应能力形成节奏。开展新能源有效供应能力评估时，应将补贴确权贷款可得性、封闭还贷专户到账情况和绿证交易收益作为企业持续经营与按期投运的校核项；若补贴拖欠缓解有限，应下调受影响项目新增并网预期和高峰时段可靠出力折算，防止高估新能源顶峰能力；市场价格分析中应区分电能量价格与绿证环境价值。"
+      },
+      "reviewedOn": "2026-12-26",
+      "noteProcess": "DeepSeek深度起草，原文引语逐字核验自动发布（纳入每周人工抽查台账）",
+      "issuers": [
+        "国家发展改革委",
+        "国家能源局"
+      ],
+      "relevance": "high",
+      "keyTerms": [
+        "补贴确权贷款",
+        "绿色电力证书"
+      ],
+      "publishedAt": "2026-12-26T07:13:01+08:00",
+      "sha256": "7051e681af4a1f7507f06a6768b51a9f0ddf744b3e270b3e24657e0ca5d44111",
+      "origin": "policies/auto-88aee07132b73db9.json",
+      "basis": "autoPublication",
+      "evidence": [
+        {
+          "text": "已纳入补贴清单的项目，以应收未收财政补贴为增信上限申请补贴确权贷款，需提供确权证明等材料，贷款金额、期限、利率由银企自主协商。",
+          "quote": "已纳入补贴清单的可再生能源项目所在企业，对已确权应收未收的财政补贴资金，可申请补贴确权贷款。",
+          "locator": "通知第三条"
+        },
+        {
+          "text": "补贴资金实行封闭还贷，由电网企业直接拨付至企业在贷款行开设的还贷专用账户，不经过企业周转，保障贷款安全。",
+          "quote": "即企业当年实际获得的补贴资金直接由电网企业拨付给企业还贷专用账户，不经过企业周转。",
+          "locator": "通知第五条"
+        },
+        {
+          "text": "以备案贷款合同等为依据，核发相应规模绿色电力证书；企业出售绿证收益大于利息支出部分留存，形成利息成本补偿。",
+          "quote": "向企业核发相应规模的绿色电力证书，允许企业通过指标交易市场进行买卖。在指标交易市场的收益大于利息支出的部分，作为企业的合理收益留存企业。",
+          "locator": "通知第六条"
+        }
+      ],
+      "quotes": [
+        "已纳入补贴清单的可再生能源项目所在企业，对已确权应收未收的财政补贴资金，可申请补贴确权贷款。",
+        "即企业当年实际获得的补贴资金直接由电网企业拨付给企业还贷专用账户，不经过企业周转。",
+        "向企业核发相应规模的绿色电力证书，允许企业通过指标交易市场进行买卖。在指标交易市场的收益大于利息支出的部分，作为企业的合理收益留存企业。"
+      ]
+    },
+    {
+      "id": "auto-df169b70d902b0d4",
+      "title": "国家能源局综合司关于征集核电零碳电力证书标识设计方案的公告",
+      "category": "supply",
+      "issuer": "国家能源局综合司",
+      "number": "",
+      "date": "2026-12-21",
+      "dateType": "栏目收录日期",
+      "issuedDate": "2026-12-14",
+      "url": "https://www.nea.gov.cn/20261221/291dced6a505428c87d537c27aed85fa/c.html",
+      "sourceName": "国家能源局",
+      "highlights": [
+        "征集活动按发布公告、初步评选、最终评选和结果公布4个环节组织实施，方案征集截止时间为2027年1月15日24时。",
+        "初步评选按合规性、符合性初审，择优遴选不超过5个方案入围最终评选；最终评选确定1个采用方案。",
+        "应征方案须为原创，投稿人须出具原创无侵权书面承诺；方案一经提交，著作权、使用权等相关权利归征集单位所有，征集单位可修改、公开展示、出版及宣传推广。"
+      ],
+      "impact": "本次仅涉及标识征集，不调整电力供需测算参数。建议在绿电交易模拟中增设“核电零碳电力证书核发交易规则落地”情景，待正式规则出台后增加核电零碳证书供应量，校验其对新能源绿证价格的分流；同步跟踪核电企业收益与上网电量安排。",
+      "reviewStatus": "reviewed",
+      "locator": "公告一、征集内容；三、评选流程（一）（二）（三）；五、活动规则（一）（二）；六、提交方式（三）；七、作品奖励",
+      "analysis": {
+        "targets": [
+          "参与核电零碳电力证书标识设计方案征集活动的自然人、法人及组织",
+          "国家能源局电力业务资质管理中心（征集单位，负责活动组织实施与最终采用方案的确定）"
+        ],
+        "newExpressions": [
+          {
+            "term": "核电零碳电力证书标识设计方案公开征集",
+            "note": "首次就核电零碳电力证书标识及配套设计说明向社会公开征集，要求突出清洁低碳发展理念，为后续证书核发管理统一标识基础。",
+            "locator": "公告一、征集内容"
+          },
+          {
+            "term": "应征方案著作权、使用权归征集单位所有",
+            "note": "明确应征方案一经提交，著作权、使用权等相关权利即归征集单位所有，征集单位有权修改、公开展示、出版及宣传推广，权利归属清晰。",
+            "locator": "公告五、活动规则（二）"
+          },
+          {
+            "term": "初步评选入围方案不超过5个",
+            "note": "评选流程设置入围数量上限，初步评选按合规性、符合性初审，择优遴选不超过5个方案入围，最终评选确定1个采用方案。",
+            "locator": "公告三、评选流程（二）（三）"
+          }
+        ],
+        "macro": "本公告是我国核电零碳电力证书制度落地前的标识规范准备环节，通过统一标识规范证书核发管理，推动核电清洁低碳价值合理体现。当前核电尚未全面纳入绿色电力证书核发范围，其清洁低碳属性缺乏统一凭证支撑，绿色价值实现渠道有限。本次公告仅就标识征集与使用规则作出安排，不涉及核发条件、交易衔接与成本疏导机制，应作为制度推进的观察项持续跟踪。",
+        "micro": "公告明确征集对象为所有支持清洁低碳事业发展的自然人、法人及组织。评选流程分发布公告、初步评选、最终评选、结果公布四个环节，方案征集截止时间为2027年1月15日24时，初选入围方案不超过5个，最终确定1个采用方案。设计要求突出清洁低碳属性，采用圆形构图；投稿须提交原创无侵权书面承诺，提交文件分辨率不低于300DPI、RGB色彩模式、jpg或png格式，入选后提供PSD或AI源文件。应征方案一经提交，著作权、使用权归征集单位所有，征集单位可修改、公开展示、出版及宣传推广；最终入选作者仅获纪念证书。",
+        "supplyDemandImpact": "本次标识征集属于制度准备环节，不直接改变电力负荷、机组出力或供需平衡参数。后续若核电零碳电力证书纳入绿色电力证书交易体系，将增加零碳电力供给品种，对绿电市场供需结构与价格信号产生结构性影响，并可能分流新能源绿证需求、补充核电企业收益。当前阶段应作为制度观察项持续跟踪，不宜对电力电量平衡测算或电价预测作参数调整。"
+      },
+      "reviewedOn": "2026-12-26",
+      "noteProcess": "DeepSeek深度起草，原文引语逐字核验自动发布（纳入每周人工抽查台账）",
+      "relevance": "low",
+      "keyTerms": [
+        "原创无侵权书面承诺",
+        "截止时间"
+      ],
+      "publishedAt": "2026-12-26T07:13:01+08:00",
+      "sha256": "c0ee43405067c7fe6207ca8e5257a788cf5b16e3701255bd6b844259908dc600",
+      "origin": "policies/auto-df169b70d902b0d4.json",
+      "basis": "autoPublication",
+      "evidence": [
+        {
+          "text": "征集活动按发布公告、初步评选、最终评选和结果公布4个环节组织实施，方案征集截止时间为2027年1月15日24时。",
+          "quote": "方案征集截止时间为2027年1月15日24时。",
+          "locator": "公告三、评选流程（一）"
+        },
+        {
+          "text": "初步评选按合规性、符合性初审，择优遴选不超过5个方案入围最终评选；最终评选确定1个采用方案。",
+          "quote": "择优遴选出不超过5个方案入围最终评选。",
+          "locator": "公告三、评选流程（二）"
+        },
+        {
+          "text": "应征方案须为原创，投稿人须出具原创无侵权书面承诺；方案一经提交，著作权、使用权等相关权利归征集单位所有，征集单位可修改、公开展示、出版及宣传推广。",
+          "quote": "应征方案一经提交，著作权、使用权等相关权利归征集单位所有。",
+          "locator": "公告五、活动规则（二）"
+        }
+      ],
+      "quotes": [
+        "方案征集截止时间为2027年1月15日24时。",
+        "择优遴选出不超过5个方案入围最终评选。",
+        "应征方案一经提交，著作权、使用权等相关权利归征集单位所有。"
+      ]
+    }
+  ]
+}
