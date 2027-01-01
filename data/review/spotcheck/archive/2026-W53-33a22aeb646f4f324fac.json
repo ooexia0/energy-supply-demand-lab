@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "weekTag": "2026-W53",
+  "windowStart": "2026-12-27",
+  "windowEnd": "2027-01-02",
+  "allowedAutoPublishScopes": [
+    "digest",
+    "policies",
+    "views"
+  ],
+  "quarantinedSecondaryRepostsThisRun": {
+    "digest": 0,
+    "views": 0
+  },
+  "historicalSecondaryRepostInventory": {
+    "digest": 7,
+    "views": 38
+  },
+  "recentPublishedCounts": {
+    "digest7d": 28,
+    "views7d": 0,
+    "policies7d": 0
+  },
+  "population": {
+    "digest": [
+      {
+        "id": "2026-12-27:霍尔木兹海峡两油轮触雷起火 通航管控趋紧",
+        "sha256": "dd72acf8de90d73b6c18c693d77465159ea26e1f0c5656ba9255ee1a36f5a34d",
+        "publishedAt": "2026-12-27T19:18:33+08:00",
+        "origin": "digest/2026-12-27.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:霍尔木兹海峡油轮遇袭事件反复 中东LNG运输恢复至五成",
+        "sha256": "3540c680f57ce66527079f4056d726f9bcf9ab19d5dfe24195e2a07464546912",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:广东揭阳寒潮推升取暖负荷 山区覆冰风险上升",
+        "sha256": "1d624cf1ec894271a6d88337ab5053f55fe0deac9bfddbd07f53a1f478e446ef",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-28:煤炭日耗大幅上升、港口去库 煤价突破1100",
+        "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e",
+        "publishedAt": "2026-12-28T01:30:37+08:00",
+        "origin": "digest/2026-12-28.json#8",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:前11月全国电力市场交易电量同比增长18.7%",
+        "sha256": "cf3163c64d883e70ec9459a15c9b363c4261b6a884e1d3e541eece87bc2c1c2d",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:江西电力现货市场转入正式运行",
+        "sha256": "9f02cac0c205a2d6ebc610d9bd56319a2fd146141819500fd0dd6516ac158f77",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+        "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:山东肥城盐穴压缩空气储能首台机组启动成功",
+        "sha256": "cd2235663288edf7a3a277d995321df0e9bd3a33c326c4815ff72ddbfaa6ef3e",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:黑龙江3项500千伏工程集中投运",
+        "sha256": "b5aa9320c6da259c27e004cadbdc1bc05991d1f7b1f0565e117c0bdec86799b3",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:内蒙古阿风500千伏输变电工程建成投产",
+        "sha256": "dade97722c2c0850d3c467cfff2ab7fb73dd9fcadb602a598c0c4b6604439de9",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:寒潮影响我国大部地区 电网企业强化冬季保供",
+        "sha256": "b40a08e00bd17d7717a1d3e98bad1884b3622456daa7ae4b9efec01e4920609f",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-29:国家能源局部署充电设施提质增效 深化车网互动",
+        "sha256": "070e228d54e5deb53b838555034bcd263b3aa93c989056fd42abc816b8865b39",
+        "publishedAt": "2026-12-29T05:38:38+08:00",
+        "origin": "digest/2026-12-29.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国家能源局印发新业态并网规范 首次统一四类新业态并网管理",
+        "sha256": "6d73291b46773df41afa4fe4c8631bb46f4cd614995916a98ffa1f8d292e4b58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:新疆大石峡75万千瓦水电全面投产 增强南疆电网清洁电力支撑",
+        "sha256": "341c5eca4b82b76965bd64111658eaf86b62d5f1bc95e286387f057d7bb20cee",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:宁夏电网统调装机突破1亿千瓦 新能源占比超65%",
+        "sha256": "39afd6c6621b3d0d5e9cead20a35c7462e3b6e89a40f63f174d1f8763b0ef4fe",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:国内首个“双子并肩”双泊位LNG码头在盐城全面开建",
+        "sha256": "f2d614d637e54c5ee5288b834f598604e39d32c51068587ae933c7544f9eff26",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+        "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:南方能源监管局约谈新能源场站 推动涉网重大隐患整改销号",
+        "sha256": "a6b27f8c019a899cea43b03c63a2f5151fab9f8c9860d18e2fb415e8acb9ac35",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:山西能源监管办部署异常行为监测模型 提升电力市场监管效能",
+        "sha256": "41ebae49bd62ccd22567d07c9d27bfd42c9c1455103b3a08ff239a068c7ec7d9",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-30:美国对墨西哥管道气出口三季度创纪录 日均达76亿立方英尺",
+        "sha256": "0e8762fd72e462e1dd42004ab0c96bc60093cacafea89958873bc3c0b5f1a65f",
+        "publishedAt": "2026-12-30T03:00:31+08:00",
+        "origin": "digest/2026-12-30.json#7",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安徽铜陵电厂二期两台百万千瓦机组启动建设",
+        "sha256": "b43c9dd0eaa840494164f55f816abd5b5d08e0ca0566d81665a149ef5aebd275",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#0",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古电力集团六座独立新型储能电站全部投运",
+        "sha256": "9b247f0ccc96a3989affa2420d5d897ef1a0cc65dbbe9320f859fc0f1db494ba",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#1",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:安庆电厂三期首台百万千瓦机组投产，华东兜底保供能力增强",
+        "sha256": "92f0b818dd1984aa2b428fec73475027a9780f18989988d661d853fd9461b850",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#2",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:11月全国绿证核发量环比增52%，交易量同比仍降",
+        "sha256": "f5379e55290a36a02105855806fcdffbbac3cb2513cb13e820f8bd6e8e60b98e",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#3",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:国家能源局印发抽水蓄能高质量发展指导意见",
+        "sha256": "a8f7422daff65c0b48a23d3bd71363fbe0213f0e7b32be8608695b0d9241a4d0",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#4",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:内蒙古部署绿电直连，2027年新增新能源3000万千瓦",
+        "sha256": "a22b089afd109b73f72e7320a0c40ee81319179167a77e951cc960f0cc90627f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#5",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:山西力争2030年电力外送能力达4562万千瓦",
+        "sha256": "b4d0eca950184d447fb9bc9b138968d86cbab14d97b6c5efce8e9e42ca30899f",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#6",
+        "basis": "autoPublication"
+      },
+      {
+        "id": "2026-12-31:霍尔木兹海峡多艘油轮起火，航运风险上升",
+        "sha256": "514751a1d619e587d130587fd018859db2630dbf1d638bccfe0bbb001f3705d1",
+        "publishedAt": "2026-12-31T02:34:30+08:00",
+        "origin": "digest/2026-12-31.json#7",
+        "basis": "autoPublication"
+      }
+    ],
+    "views": [],
+    "policies": []
+  },
+  "unmatchedReceipts": {
+    "digest": [
+      "digest/2027-01-01.json#0",
+      "digest/2027-01-01.json#1",
+      "digest/2027-01-01.json#2",
+      "digest/2027-01-01.json#3",
+      "digest/2027-01-01.json#4",
+      "digest/2027-01-01.json#6",
+      "digest/2027-01-01.json#8"
+    ],
+    "views": [],
+    "policies": []
+  },
+  "coverage": {
+    "digest": {
+      "sampled": 5,
+      "denominator": 28
+    },
+    "views": {
+      "sampled": 0,
+      "denominator": 0
+    },
+    "policies": {
+      "sampled": 0,
+      "denominator": 0
+    }
+  },
+  "sampledDigest": [
+    {
+      "title": "煤炭日耗大幅上升、港口去库 煤价突破1100",
+      "summary": "迎峰度冬用煤需求进入季节性高位，煤炭日耗与价格同步走强。煤炭行业定期报告显示，近期煤炭日耗大幅上升、港口库存回落，煤价突破1100。日耗走高与港口去库并行，反映煤炭消费走强、港口库存消化提速。若高日耗延续，煤价及到厂标煤成本可能进一步抬升；需关注其对煤电燃料成本和电力现货市场分时价格的传导。公开材料仅有标题，未载明具体日耗、库存降幅、煤种热值及价格单位，相关数据需以原始研报核实。",
+      "topics": [
+        "煤炭",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "煤炭行业定期报告：日耗大涨港口去库，煤价突破1100_行业研究_研报",
+          "publisher": "证券之星",
+          "date": "2026-12-27 21:45",
+          "url": "https://stock.stockstar.com/JC2026122700009238.shtml"
+        }
+      ],
+      "region": "全国",
+      "hotspot": "winter-supply-2026",
+      "publishedAt": "2026-12-28T01:30:37+08:00",
+      "sha256": "8328b0643fb4980ebe7847c11cce01608846f068982992b82ee2d50ee78c202e",
+      "origin": "digest/2026-12-28.json#8",
+      "basis": "autoPublication",
+      "date": "2026-12-28",
+      "id": "2026-12-28:煤炭日耗大幅上升、港口去库 煤价突破1100",
+      "url": "https://stock.stockstar.com/JC2026122700009238.shtml",
+      "publisher": "证券之星"
+    },
+    {
+      "title": "内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "summary": "近日，中国电建承建的内蒙古乌海20万千瓦/80万千瓦时电网侧储能电站完成“三充三放”试验，具备商业运行条件，成为国内装机规模最大的半固态锂电池电网侧独立新型储能项目。配套建设160个储能电池舱、40个变流升压一体舱及一座220千伏升压站，接入五虎山500千伏变电站，单次最大放电量80万千瓦时。项目投运后每年可向电网输送清洁电量约2.5亿千瓦时，节约标准煤7.5万吨、减排二氧化碳20.5万吨。电站将与周边储能集群联动，发挥削峰填谷、调频调压、紧急备用等功能，为蒙西电网迎峰度冬和新能源消纳提供支撑。",
+      "topics": [
+        "电力工程",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "国内最大半固态储能电站具备商运条件",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-28 13:18",
+          "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html"
+        }
+      ],
+      "region": "内蒙古",
+      "hotspot": "grid-storage-15fyp-2026",
+      "projectStage": "并网投产",
+      "publishedAt": "2026-12-29T05:38:38+08:00",
+      "sha256": "5a9a4be0c28d4cc1e146af154d96fe379ad6e0404ece1ab1b6744348152690a8",
+      "origin": "digest/2026-12-29.json#2",
+      "basis": "autoPublication",
+      "date": "2026-12-29",
+      "id": "2026-12-29:内蒙古乌海20万千瓦半固态储能电站具备商业运行条件",
+      "url": "https://www.cpnn.com.cn/news/hy/202612/t20261228_1935555.html",
+      "publisher": "中国能源新闻网"
+    },
+    {
+      "title": "安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "summary": "12月19日，安徽省遭遇强降雪，部分过境输电通道线路受覆冰影响，电网安全运行和民生用电保障面临考验。华东能源监管局第一时间赴安徽电力应急指挥中心开展联合值班值守，会同电力调度运行人员实时会商，紧盯气象预警、电网负荷、线路覆冰监测及故障处置动态，滚动研判电力供需和电网安全风险，同步核查应急响应、抢修力量、物资储备和重点线路特巡落实情况。此次强降雪与输电通道覆冰叠加，对跨省电力互济和设备运维提出更高要求，需持续做好融冰除险和故障抢修恢复，保障电网安全稳定运行。",
+      "topics": [
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "华东能源监管局做好雨雪冰冻天气应急值守工作",
+          "publisher": "国家能源局",
+          "date": "2026-12-29 17:39",
+          "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html"
+        }
+      ],
+      "region": "安徽",
+      "hotspot": "winter-supply-2026",
+      "publishedAt": "2026-12-30T03:00:31+08:00",
+      "sha256": "f09268ebfc403f40d10713ec3de6e82f9a5792977366ca57c9be66c319dbcc58",
+      "origin": "digest/2026-12-30.json#4",
+      "basis": "autoPublication",
+      "date": "2026-12-30",
+      "id": "2026-12-30:安徽强降雪致部分过境输电通道覆冰 华东能源监管局联合值守保供",
+      "url": "https://www.nea.gov.cn/20261229/42b6307875704cff92dba800aa6b956d/c.html",
+      "publisher": "国家能源局"
+    },
+    {
+      "title": "11月全国绿证核发量环比增52%，交易量同比仍降",
+      "summary": "国家能源局发布2026年11月全国绿证核发及交易数据：当月核发绿证4.75亿个，环比增加52.00%，其中可交易绿证3.55亿个、占比74.74%。全国交易绿证1.10亿个，环比增加46.72%、同比减少16.43%；其中绿色电力交易绿证2151万个，单独交易绿证8886万个。单独交易绿证中，电量生产年为2024、2025、2026年的成交均价分别为1.16、4.30、5.73元/个。绿证核发与交易环比明显回升，但交易量同比仍下降，绿色电力环境价值实现与市场消纳的衔接情况需持续跟踪。",
+      "topics": [
+        "电力市场",
+        "新能源"
+      ],
+      "sources": [
+        {
+          "title": "国家能源局发布2026年11月全国可再生能源绿色电力证书核发及交易数据",
+          "publisher": "国家能源局",
+          "date": "2026-12-30 10:31",
+          "url": "https://www.nea.gov.cn/20261230/634394a6e6e64fffb3e19ad717505d85/c.html"
+        }
+      ],
+      "region": "全国",
+      "hotspot": "grid-storage-15fyp-2026",
+      "publishedAt": "2026-12-31T02:34:30+08:00",
+      "sha256": "f5379e55290a36a02105855806fcdffbbac3cb2513cb13e820f8bd6e8e60b98e",
+      "origin": "digest/2026-12-31.json#3",
+      "basis": "autoPublication",
+      "date": "2026-12-31",
+      "id": "2026-12-31:11月全国绿证核发量环比增52%，交易量同比仍降",
+      "url": "https://www.nea.gov.cn/20261230/634394a6e6e64fffb3e19ad717505d85/c.html",
+      "publisher": "国家能源局"
+    },
+    {
+      "title": "安徽铜陵电厂二期两台百万千瓦机组启动建设",
+      "summary": "国家能源集团安徽铜陵电厂二期2×1000兆瓦机组工程正式启动建设，是落实安徽省“十五五”能源战略布局、提升区域电力保供能力的关键项目。二期扩建两台超超临界一次再热燃煤机组，设计供电煤耗低至267.43克/千瓦时，同步建设脱硫、脱硝、除尘设施。项目在国内首次于百万千瓦机组汽轮机上应用中压调阀“大小阀”协同技术，并在百万千瓦一次再热机组π型锅炉中应用烟气再循环技术。建成后与一期形成能源集群，预计年发电量增加90亿千瓦时，成为安徽长江南岸规模最大的火力发电基地，将增强华东电网兜底保供能力。",
+      "topics": [
+        "电力工程",
+        "电力供需"
+      ],
+      "sources": [
+        {
+          "title": "安徽长江南岸规模最大的火力发电基地启动建设",
+          "publisher": "中国能源新闻网",
+          "date": "2026-12-30 20:06",
+          "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261230_1936068.html"
+        }
+      ],
+      "region": "安徽",
+      "hotspot": "grid-storage-15fyp-2026",
+      "projectStage": "开工建设",
+      "publishedAt": "2026-12-31T02:34:30+08:00",
+      "sha256": "b43c9dd0eaa840494164f55f816abd5b5d08e0ca0566d81665a149ef5aebd275",
+      "origin": "digest/2026-12-31.json#0",
+      "basis": "autoPublication",
+      "date": "2026-12-31",
+      "id": "2026-12-31:安徽铜陵电厂二期两台百万千瓦机组启动建设",
+      "url": "https://www.cpnn.com.cn/news/dianli2023/202612/t20261230_1936068.html",
+      "publisher": "中国能源新闻网"
+    }
+  ],
+  "sampledViews": [],
+  "sampledPolicies": []
+}
