@@ -1,38 +1,55 @@
-name: DeepSeek research integration
+name: Public electricity research 20270101 (one manual trial only)
 on:
   workflow_dispatch:
     inputs:
       scenario:
-        description: 'Run one predefined public test'
+        description: Public annual observations only
+        required: true
         type: choice
-        options: [policy, combined]
-        default: policy
+        default: skip
+        options: [skip, annual-check-20270101]
+      confirm:
+        description: Reviewed commit SHA
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: research-integration
+  group: one-annual-research-20270101
   cancel-in-progress: false
 jobs:
-  public-case:
-    if: github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+  study:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'ooexia0/energy-supply-demand-lab' && github.actor == github.repository_owner && github.triggering_actor == github.actor && github.ref == 'refs/heads/research/assistant-trial-20270101-a' && github.run_number == 21 && github.run_attempt == 1 && inputs.scenario == 'annual-check-20270101' && inputs.confirm == github.sha
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 46
     steps:
-      - uses: actions/checkout@v6
+      - name: Read reviewed public inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - name: Check offline evidence, request validation and public model
-        run: node --test tests/assistant-evidence.test.cjs tests/assistant-core.test.cjs tests/assistant-forecast.test.cjs tests/online-deepseek.test.cjs
-      - name: Test a fixed public case with the real API
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lab_study_20270101/
+      - name: Check inputs offline
+        run: python3 -B lab_study_20270101/runner.py preflight
+      - name: Select one question, analyse and revise once
         env:
+          DEEPSEEK_ENFORCE_OFFPEAK: '1'
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          SCENARIO: ${{ inputs.scenario }}
-        run: |
-          if [ "$SCENARIO" = "combined" ]; then
-            node scripts/check_online_research.mjs --live --combined
-          else
-            node scripts/check_online_research.mjs --live
-          fi
+          RESEARCH_CASE: ${{ inputs.scenario }}
+          REVIEWED_SHA: ${{ inputs.confirm }}
+        run: python3 -B -u lab_study_20270101/runner.py live
+      - name: Seal the review copy without API access
+        id: seal
+        if: always() && hashFiles('results/record.json') != ''
+        run: python3 -B lab_study_20270101/runner.py seal
+      - name: Keep the sealed record for one day
+        if: always() && steps.seal.outcome == 'success' && hashFiles('results/research.cms') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-research-trial-20270101
+          path: results/research.cms
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
