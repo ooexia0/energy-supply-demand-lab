@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2027-01-02",
   "europeGridFeedPolicy": "欧洲实时与逐时电网负荷曲线继续沿用德国 SMARD、法国 RTE、西班牙 REE、意大利 Terna、比利时 Elia 等各国公开直连源，不改接需认证且严格限速的 ENTSO-E 统一实时 API；ENTSO-E 仅归集其公开发布的 ERAA 与 TYNDP 规划报告及结构化基准指标。",
   "reportCount": 11,
   "reports": [
@@ -198,68 +198,68 @@
   ],
   "openDatasetsZenodo": [
     {
-      "id": "ZENODO-24167167",
-      "title": "SEA044 glider data from Schmidt Ocean Institute cruise FKt260806 SPICE",
-      "published": "2026-11-12",
-      "creators": "Voice Of The Ocean Foundation, Rollo, Callum",
-      "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.24167167"
+      "id": "ZENODO-25885530",
+      "title": "ECI candidate photos: 2024 Lok Sabha and state assemblies, November 2023 to May 2026",
+      "published": "2027-01-01",
+      "creators": "Sood, Gaurav, Amar, Priyadarshi",
+      "license": "other-open",
+      "url": "https://doi.org/10.5281/zenodo.25885530"
     },
     {
-      "id": "ZENODO-25277217",
-      "title": "Prepared inputs, model checkpoints and case-level results for cherry flowering prediction at 23 Korean stations",
-      "published": "2026-12-16",
-      "creators": "Kim, Minwoo, Oh, Yun-Ho, Jang, Jaeyoung",
+      "id": "ZENODO-25855064",
+      "title": "Roof Snow Removal Deaths — OSHA Accident Investigations of Snow and Ice Removal From Roofs and Elevated Building Surfaces (1987–2024)",
+      "published": "2027-01-01",
+      "creators": "Goldberg, Leonard",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25277217"
+      "url": "https://doi.org/10.5281/zenodo.25855064"
     },
     {
-      "id": "ZENODO-25080751",
-      "title": "PyPSA-Zambia Power Plant Inventory",
-      "published": "2026-12-11",
-      "creators": "Chitandula, Albert",
-      "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25080751"
+      "id": "ZENODO-25885206",
+      "title": "Beyond Fixed Conventional Grade Boundaries: Data-Adaptive Methods for CGPA-Based University Degree Classification — Research Data and Computational Reproducibil",
+      "published": "2027-01-02",
+      "creators": "Ayinde, Kayode, Vlieger, David, Adewuyi, Emmanuel Taiwo",
+      "license": "open",
+      "url": "https://doi.org/10.5281/zenodo.25885206"
     },
     {
-      "id": "ZENODO-25080854",
-      "title": "Zambia Total Electricity Exports",
-      "published": "2026-12-11",
-      "creators": "Energy Regulation Board - Zambia",
+      "id": "ZENODO-25876276",
+      "title": "Atmospheric visibility measurements from Automatic Weather Station (AWS) at Freiburg – Chemiehochhaus (FRCHEM) from 2026-01-01 to 2026-12-31 [L2]",
+      "published": "2027-01-01",
+      "creators": "Christen, Andreas, Matzarakis, Andreas, Schindler, Dirk",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25080854"
+      "url": "https://doi.org/10.5281/zenodo.25876276"
     },
     {
-      "id": "ZENODO-25277800",
-      "title": "Dataset and source‑code for Physics‑Aware Quantile TimesMamba one‑hour‑ahead precipitation forecasting",
-      "published": "2026-12-16",
-      "creators": "Dan, Wu",
+      "id": "ZENODO-25876631",
+      "title": "Wind measurements from Automatic Weather Station (AWS) at Freiburg – Chemiehochhaus (FRCHEM) from 2026-01-01 to 2026-12-31 [L2]",
+      "published": "2027-01-01",
+      "creators": "Christen, Andreas, Matzarakis, Andreas, Schindler, Dirk",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25277800"
+      "url": "https://doi.org/10.5281/zenodo.25876631"
     },
     {
-      "id": "ZENODO-25277763",
-      "title": "Reproduction package: Truck charging demand in Europe concentrates at predictable hotspots requiring targeted grid planning",
-      "published": "2026-12-16",
-      "creators": "Plötz, Patrick, Link, Steffen, Speth, Daniel",
+      "id": "ZENODO-25878106",
+      "title": "Solar irradiance measurements from Automatic Weather Station (AWS) at Freiburg – Chemiehochhaus (FRCHEM) from 2026-01-01 to 2026-12-31 [L2]",
+      "published": "2027-01-01",
+      "creators": "Christen, Andreas, Matzarakis, Andreas, Schindler, Dirk",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25277763"
+      "url": "https://doi.org/10.5281/zenodo.25878106"
     },
     {
-      "id": "ZENODO-23345017",
-      "title": "Craig Bampton",
-      "published": "2026-10-13",
-      "creators": "Willberg, Christian, Hesse, Jan-Timo",
+      "id": "ZENODO-25878816",
+      "title": "Precipitation measurements from Automatic Weather Station (AWS) at Freiburg – Chemiehochhaus (FRCHEM) from 2026-01-01 to 2026-12-31 [L2]",
+      "published": "2027-01-01",
+      "creators": "Christen, Andreas, Matzarakis, Andreas, Schindler, Dirk",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.23345017"
+      "url": "https://doi.org/10.5281/zenodo.25878816"
     },
     {
-      "id": "ZENODO-25238408",
-      "title": "PyPSA-Zambia SAPP Trade Data",
-      "published": "2026-12-15",
-      "creators": "Chitandula, Albert",
+      "id": "ZENODO-25878594",
+      "title": "Code and data for: Testing declared groundwater withdrawal with satellite gravity, crop water demand and unpumped desert: the North-Western Sahara Aquifer Syste",
+      "published": "2027-01-01",
+      "creators": "Attia, Moussa",
       "license": "cc-by-4.0",
-      "url": "https://doi.org/10.5281/zenodo.25238408"
+      "url": "https://doi.org/10.5281/zenodo.25878594"
     }
   ]
 }
