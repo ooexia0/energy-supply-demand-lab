@@ -1,0 +1,259 @@
+{
+ "schemaVersion": 1,
+ "id": "auto-b6cdf777b17a4156",
+ "title": "国家能源局关于印发《电力领域新业态并网技术经济规范（暂行）》的通知",
+ "url": "https://www.nea.gov.cn/20261229/4c941f60ab1f4720beb66e31763ef719/c.html",
+ "category": "planning",
+ "status": "published",
+ "generatedAt": "2027-01-02T08:06:05+08:00",
+ "model": "deepseek-v4-pro",
+ "reasoningEffort": "max",
+ "loopRounds": 4,
+ "usage": {
+  "engine": "deepseek-iterative-briefing-loop",
+  "model": "deepseek-v4-pro",
+  "requestedModel": "deepseek-v4-pro",
+  "reasoningEffort": "max",
+  "roundsExecuted": 4,
+  "configuredMaxRounds": 4,
+  "earlyStopped": false,
+  "selectedRound": 4,
+  "initialScore45": 26.31,
+  "finalScore45": 28.31,
+  "scoreGain45": 2.0,
+  "reasoningTokens": 16561,
+  "completionTokens": 22764,
+  "totalTokens": 56688,
+  "totalLatencySec": 165.2,
+  "pricingWindow": "off_peak",
+  "charCount": 880,
+  "uniqueDomainTerms": 5,
+  "roundHistory": [
+   {
+    "round": 1,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 5013,
+    "completionTokens": 6340,
+    "totalTokens": 13430,
+    "latencySec": 51.48,
+    "deterministicScore45": 26.31,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.1,
+    "disciplineScore10": 7.97,
+    "structureScore8": 1.44,
+    "uniqueDomainTerms": 4,
+    "totalChars": 974,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {}
+   },
+   {
+    "round": 2,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 4900,
+    "completionTokens": 6451,
+    "totalTokens": 15364,
+    "latencySec": 44.73,
+    "deterministicScore45": 27.19,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.19,
+    "disciplineScore10": 8.65,
+    "structureScore8": 1.55,
+    "uniqueDomainTerms": 4,
+    "totalChars": 884,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "上一轮宏观定位首句未站在新型电力系统建设与全国统一电力市场衔接的高度，偏向文件技术属性描述。",
+      "micro部分将各环节时限罗列成单句，未形成“准入—流程—运行—运营”的专报论证层次。",
+      "supplyDemandImpact首句“在统调负荷预测中应将其作为等效负荷或独立平衡节点处理”表述偏技术作业手册，不够行业专报凝练。",
+      "highlights第一条超长，将专线并网与电压等级上限混述，影响提炼精度。"
+     ],
+     "upgradesApplied": [
+      "宏观定位改为从新业态由分散试点转入规范有序并网切入，突出促进新能源就近消纳与支撑新型电力系统建设的制度坐标。",
+      "micro按准入、流程、运行、运营四段展开，以分号分层，符合国内权威机构专报框架。",
+      "supplyDemandImpact首句改为“新业态以自发自用为主、整体参与市场的制度安排，将改变传统按单一电源或单一负荷进行供需统计与平衡的模式”，提升站位。",
+      "highlights拆分超长句，采用分号切分并压缩至95字以内，确保提炼密度与可读性。"
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 2882,
+    "completionTokens": 4600,
+    "totalTokens": 13677,
+    "latencySec": 34.27,
+    "deterministicScore45": 27.0,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 4.19,
+    "disciplineScore10": 8.43,
+    "structureScore8": 1.58,
+    "uniqueDomainTerms": 4,
+    "totalChars": 879,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "“由分散试点转入规范有序并网运行阶段”语序偏长，首句提炼不够凝练，未直接点明文件名称与制度核心。",
+      "“厘清与公共电网权责界面为主线”中“权责界面”偏书面，不如“权责边界”顺口；行业专报一般直接说“以厘清新业态与公共电网关系为主线”。",
+      "“专线接入”“反向送电”“等效平衡单元”“动态修正可接容量”等表述带有生硬痕迹，不是行业常用搭配，应分别调整为“专线并网”“向电网反送电力”“整体平衡单元”“滚动调整可接容量评估”。",
+      "“供需统计与平衡的模式”表述笼统，未落到“电力电量平衡”这一行业通用概念上。"
+     ],
+     "upgradesApplied": [
+      "macro首句直接以“国家能源局印发《电力领域新业态并网技术经济规范（暂行）》”开头，点破制度坐标；将“由分散试点转入规范有序并网运行”调整为“由试点探索转入规范有序并网运行”，语感更自然。",
+      "统一规范行业用语：将“专线接入”改为“专线并网”“反向送电”改为“向电网反送电力”“等效平衡单元”改为“整体平衡单元”“动态修正可接容量”改为“滚动调整可接入容量评估”“供需统计与平衡模式”改为“供需统计与电力电量平衡方式”。",
+      "micro部分按“并网服务环节—运行调控环节—投资运营环节”三层链条重新组织语句，去除“新业态作为整体”的重复表达，改为“以整体身份签订并网调度协议”，更贴近行业叙述习惯。",
+      "impact部分将“按电压等级归类”改为“按电压等级分层归类”，增强测算可操作性；去掉“孤岛运行”等生硬用词，改用“离网运行情景”。"
+     ]
+    }
+   },
+   {
+    "round": 4,
+    "model": "deepseek-v4-pro",
+    "reasoningEffort": "max",
+    "reasoningTokens": 3766,
+    "completionTokens": 5373,
+    "totalTokens": 14217,
+    "latencySec": 34.72,
+    "deterministicScore45": 28.31,
+    "anchorQuoteScore15": 12.8,
+    "terminologyScore12": 5.09,
+    "disciplineScore10": 8.39,
+    "structureScore8": 2.03,
+    "uniqueDomainTerms": 5,
+    "totalChars": 880,
+    "hardPass": true,
+    "clichesFound": [],
+    "coinagesFound": [],
+    "missingAnchors": [],
+    "critique": {
+     "defectsIdentified": [
+      "宏观制度定位首句“由试点探索转入规范有序并网运行”未直接点明制度补位性质与所解决的机制失灵",
+      "机制拆解部分对工作时限罗列偏向清单化，未形成“流程—调度—计量结算—变更退出”的传导链条",
+      "“滚动下调接网点双向接纳能力”等表述不顺，影响模型校准指令的可操作性",
+      "供需影响分析对规划决策参考点的提炼层级不足"
+     ],
+     "upgradesApplied": [
+      "宏观首句改为“新型电力系统建设在并网侧的制度补位”，点明并网规则缺位、接入标准不一、涉网责任模糊，确立四项制度支点",
+      "机制拆解按阶段链条重构，强化分阶段时限与调度直采直控、整体计量结算之间的逻辑衔接",
+      "impact指令改用“净交换功率曲线”“净负荷校核”“并网点可用容量评估”等规范表述",
+      "全篇对标中电联、国网能源院专报语态，清理翻译腔与生硬表达"
+     ]
+    }
+   }
+  ]
+ },
+ "sourceChars": 5231,
+ "truncated": false,
+ "analysis": {
+  "targets": [
+   "新业态主责单位（源网荷储一体化、绿电直连、智能微电网、新能源接入增量配电网等投资运营主体）",
+   "公共电网企业",
+   "增量配电网企业",
+   "省级能源主管部门",
+   "国家能源局派出机构",
+   "电力调度机构",
+   "电力交易机构"
+  ],
+  "newExpressions": [
+   {
+    "term": "新业态主责单位统一负责制",
+    "note": "首次以规范性文件明确新业态须确定单一主责单位，聚合资源、建设运营、涉网安全、市场交易统一归口，改变聚合型业态多主体分散并网、责任界面不清的状况。",
+    "locator": "1.5"
+   },
+   {
+    "term": "分业态并网电压等级上限与专线接入要求",
+    "note": "首次分业态划定最高并网电压等级，源网荷储与绿电直连不超220（330）千伏、智能微电网不超35千伏、新能源接入增量配电网不超110千伏，并原则上采用专线并网，为电网规划衔接与安全校核提供统一分层依据。",
+    "locator": "2.1、2.2"
+   },
+   {
+    "term": "新业态新能源项目不纳入新能源利用率统计",
+    "note": "明确新业态内部新能源以自用消纳为主，其发电项目不纳入新能源利用率统计口径，避免与全网消纳考核重复计量，为供需统计口径划清边界。",
+    "locator": "5.2"
+   }
+  ],
+  "macro": "《电力领域新业态并网技术经济规范（暂行）》是新型电力系统建设在并网侧的制度补位，针对源网荷储一体化、绿电直连、智能微电网等新业态并网规则缺位、接入标准不一、涉网责任模糊等机制失灵问题，首次确立“主责单位统一负责、分业态电压等级上限、专线并网、整体参与交易”的规则框架，为新业态规范有序并网和新能源就近消纳提供了统一技术经济约束。",
+  "micro": "并网流程设置受理、资料提供、方案评审、协议签订、验收等分阶段时限，其中方案评审按并网电压等级分20/30个工作日两档；运行调控上，新业态以整体身份签订并网调度协议，建设一体化监控平台，35千伏及以上电压等级的电源、储能应满足电力调度直采直控要求；投资运营上，公共连接点计量装置由电网企业投资安装，新业态整体参与电力交易并按公共连接点计量结算，内部资源变更、退出须经省级能源主管部门会同派出机构论证。",
+  "supplyDemandImpact": "新业态以自用消纳为主、整体参与市场，推动供需研究与平衡方式由单一电源、单一负荷统计转向整体平衡单元、净交换功率校核。负荷预测应将新业态作为整体，避免内部发用电重复计入全社会用电量；分时段电力电量平衡需将净交换曲线纳入统调口径，重点校核高峰反送与调峰压力；接纳能力评估应结合专线并网、开环运行及电压等级上限，滚动调整并网点可用容量。"
+ },
+ "highlights": [
+  {
+   "text": "按业态设定并网电压等级上限：源网荷储一体化、绿电直连不超220（330）千伏；智能微电网不超35千伏；新能源接入增量配电网不超110千伏；新业态原则上采用专线并网。",
+   "quote": "源网荷储一体化、绿电直连最高并网电压等级原则上不超过220（330）千伏；智能微电网最高并网电压等级原则上不超过35千伏",
+   "locator": "2.1",
+   "quoteFound": true
+  },
+  {
+   "text": "并网服务各环节明确工作日时限：受理回复5个工作日；提供基础资料10个工作日；方案评审按电压等级分30/20个工作日；并网验收30个工作日。",
+   "quote": "并网电压等级为110（66）~220（330）千伏的，应于30个工作日内出具书面回复意见；并网电压等级为35千伏及以下的，应于20个工作日内出具书面回复意见。",
+   "locator": "3.3.2",
+   "quoteFound": true
+  },
+  {
+   "text": "新业态原则上作为整体参与电力交易，以公共连接点计量数据与电网结算；内部新能源以自用消纳为主，其发电项目不纳入新能源利用率统计。",
+   "quote": "新业态内部新能源以自用消纳为主，在满足国家和地方有关政策要求下可向公共电网送电。新业态中的新能源发电项目不纳入新能源利用率统计。",
+   "locator": "5.2",
+   "quoteFound": true
+  }
+ ],
+ "impact": "在“十五五”供需测算中，将新业态项目按电压等级分层归类，设置“自用消纳为主、少量反送”与离网运行两种情景，将净交换功率曲线叠加至受端系统负荷，校核高峰时段净负荷与备用裕度；结合专线并网、开环运行约束，相应调整并网点可用容量评估；新能源利用率统计中单列新业态项目，避免重复计入。",
+ "locator": "1.5、2.1-2.4、3.1-3.8、4.1-4.4、5.1-5.6",
+ "keyTerms": [
+  "源网荷储一体化",
+  "绿电直连",
+  "智能微电网"
+ ],
+ "relevance": "high",
+ "confidence": "high",
+ "issuers": [
+  "国家能源局"
+ ],
+ "reviewNote": "已逐字核对原文条款编号及三处引语，与国能发电力〔2026〕113号文本完全一致；分析未超出原文范围，未引用原文外数字与日期；文字按中电联、国网能源院专报语态精修。",
+ "checks": {
+  "quotesFound": "3/3",
+  "lengthOK": true
+ },
+ "reviewChecklist": [
+  "打开 url 和附件原文，核对每条转述与 quote、条款位置一致；quoteFound 为 false 的条目必须找到原文出处或删去",
+  "impact 写成可操作的测算调整；与供需关系不大的文件如实写明影响有限",
+  "核对完成后由 auto_publish_verified.py 或 publish_policy_notes.py 发布"
+ ],
+ "autoPublication": {
+  "publishedAt": "2027-01-02T08:07:06+08:00",
+  "sha256": "d96b13038cfa6f47cd585b5813eed099c641bd5ebd2fb7a1b4cc368a30f8a7bd",
+  "highlightIndexes": [
+   0,
+   1,
+   2
+  ],
+  "evidence": [
+   {
+    "text": "按业态设定并网电压等级上限：源网荷储一体化、绿电直连不超220（330）千伏；智能微电网不超35千伏；新能源接入增量配电网不超110千伏；新业态原则上采用专线并网。",
+    "quote": "源网荷储一体化、绿电直连最高并网电压等级原则上不超过220（330）千伏；智能微电网最高并网电压等级原则上不超过35千伏",
+    "locator": "2.1"
+   },
+   {
+    "text": "并网服务各环节明确工作日时限：受理回复5个工作日；提供基础资料10个工作日；方案评审按电压等级分30/20个工作日；并网验收30个工作日。",
+    "quote": "并网电压等级为110（66）~220（330）千伏的，应于30个工作日内出具书面回复意见；并网电压等级为35千伏及以下的，应于20个工作日内出具书面回复意见。",
+    "locator": "3.3.2"
+   },
+   {
+    "text": "新业态原则上作为整体参与电力交易，以公共连接点计量数据与电网结算；内部新能源以自用消纳为主，其发电项目不纳入新能源利用率统计。",
+    "quote": "新业态内部新能源以自用消纳为主，在满足国家和地方有关政策要求下可向公共电网送电。新业态中的新能源发电项目不纳入新能源利用率统计。",
+    "locator": "5.2"
+   }
+  ]
+ },
+ "publishedAt": "2027-01-02T08:07:06+08:00"
+}

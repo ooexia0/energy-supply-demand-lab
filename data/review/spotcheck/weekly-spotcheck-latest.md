@@ -21,8 +21,9 @@
 - [ ] Jian Ren：中国光伏产品出口帮助延缓古巴电力供应体系崩溃，但未根本解决其电力供应问题，仅能起到阶段性应急缓解作用。 · 原文：「Solar imports helped “delay the collapse of Cuban energy supply” but did not solve Cuba’s problem entirely, said Jian Ren, a research fellow at the Hoover Institution.」（[原文核对](https://www.rigzone.com/news/wire/chinas_economic_support_to_cuba_faces_test-01-jan-2027-185452-article/?rss=true)） <!-- 4ae4df7369f1527ce22ec1c2623efdd9f81dfa61655f96bf524b2c799842c447 -->
 - [ ] Naeem Aslam：油价反弹或主要反映地缘风险溢价上升，而非全球消费走强；美国商业原油库存单周增496万桶至4.283亿桶，与市场预期的减少210万桶明显背离。 · 原文：「The uncomfortable conclusion is that oil’s dramatic rebound may reflect the rising cost of geopolitical uncertainty rather than strengthening global consumption」（[原文核对](https://www.rigzone.com/news/analysts_explain_oil_price_rebound-31-dec-2026-185443-article/?rss=true)） <!-- 792f837f3a83138b3382ea525d60d3c914cd24850a5894153b640258c8d27a9d -->
 
-## 政策提要（抽样 0 / 入列 0，凭据不匹配 0）
+## 政策提要（抽样 1 / 入列 1，凭据不匹配 0）
 
+- [ ] 国家能源局关于印发《电力领域新业态并网技术经济规范（暂行）》的通知：在“十五五”供需测算中，将新业态项目按电压等级分层归类，设置“自用消纳为主、少量反送”与离网运行两种情景，将净交换功率曲线叠加至受端系统负荷，校核高峰时段净负荷与备用裕度；结合专线并网、开环运行约束，相应调整并网点可用容量评估；新能源利用率统计中单列新业态项目，避免重复计入。 · 原文：「源网荷储一体化、绿电直连最高并网电压等级原则上不超过220（330）千伏；智能微电网最高并网电压等级原则上不超过35千伏」；「并网电压等级为110（66）~220（330）千伏的，应于30个工作日内出具书面回复意见；并网电压等级为35千伏及以下的，应于20个工作日内出具书面回复意见。」；「新业态内部新能源以自用消纳为主，在满足国家和地方有关政策要求下可向公共电网送电。新业态中的新能源发电项目不纳入新能源利用率统计。」（[原文核对](https://www.nea.gov.cn/20261229/4c941f60ab1f4720beb66e31763ef719/c.html)） <!-- d96b13038cfa6f47cd585b5813eed099c641bd5ebd2fb7a1b4cc368a30f8a7bd -->
 
 本轮拦截二次转载：动态 0 条、观点 0 条。
 
